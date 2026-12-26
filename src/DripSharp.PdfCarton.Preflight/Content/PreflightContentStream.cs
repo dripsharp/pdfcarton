@@ -71,7 +71,7 @@ public class PreflightContentStream
     this.ValidateRenderingIntent(@operator, operands);
     this.CheckSetColorSpaceOperators(@operator, operands);
     this.ValidateNumberOfGraphicStates(@operator);
-    this.validateDefaultColorSpace(@operator);
+    this.ValidateDefaultColorSpace(@operator);
   }
 
   protected internal override void UnsupportedOperator(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
@@ -90,17 +90,17 @@ public class PreflightContentStream
       op))
       || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextLineAndSpace,
       op))) {
-      this.validateStringDefinition(@operator,
+      this.ValidateStringDefinition(@operator,
         global::DripSharp.Runtime.JavaCompat.CastObjects(arguments));
     }
     if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextAdjusted,
       op)) {
-      this.validateStringArray(@operator,
+      this.ValidateStringArray(@operator,
         global::DripSharp.Runtime.JavaCompat.CastObjects(arguments));
     }
   }
 
-  private void validateStringDefinition(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
+  private void ValidateStringDefinition(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IEnumerable<object> arguments) {
     if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextLineAndSpace,
       @operator.GetName())) {
@@ -143,11 +143,11 @@ public class PreflightContentStream
     }
   }
 
-  private void validateStringArray(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
+  private void ValidateStringArray(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IEnumerable<object> arguments) {
     foreach (object @object in arguments) {
       if ((@object is global::DripSharp.PdfCarton.Cos.COSArray)) {
-        this.validateStringArray(@operator,
+        this.ValidateStringArray(@operator,
           global::DripSharp.Runtime.JavaCompat.CastObjects(((global::DripSharp.PdfCarton.Cos.COSArray)(@object!)).ToList()));
       } else {
         if ((@object is global::DripSharp.PdfCarton.Cos.COSString)) {

@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Graphics.Blend;
 
 public class BlendModeTest {
-  internal virtual void testInstances() {
+  internal virtual void TestInstances() {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetInstance(global::DripSharp.PdfCarton.Cos.COSName.Normal),
       null);
@@ -71,7 +71,7 @@ public class BlendModeTest {
       null);
   }
 
-  internal virtual void testBlendModeNormal() {
+  internal virtual void TestBlendModeNormal() {
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.GetBlendFunction(),
@@ -87,7 +87,7 @@ public class BlendModeTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Compatible.GetCOSName(), null);
   }
 
-  internal virtual void testBlendModeMultiply() {
+  internal virtual void TestBlendModeMultiply() {
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.GetBlendFunction(),
@@ -101,7 +101,7 @@ public class BlendModeTest {
       5.0F), null);
   }
 
-  internal virtual void testBlendModeScreen() {
+  internal virtual void TestBlendModeScreen() {
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.GetBlendFunction(),
@@ -115,7 +115,7 @@ public class BlendModeTest {
       5.0F), null);
   }
 
-  internal virtual void testBlendModeOverlay() {
+  internal virtual void TestBlendModeOverlay() {
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.GetBlendFunction(),
@@ -132,7 +132,7 @@ public class BlendModeTest {
       0.3F), null);
   }
 
-  internal virtual void testBlendModeDarken() {
+  internal virtual void TestBlendModeDarken() {
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.GetBlendFunction(),
@@ -146,7 +146,7 @@ public class BlendModeTest {
       5.0F), null);
   }
 
-  internal virtual void testBlendModeLighten() {
+  internal virtual void TestBlendModeLighten() {
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.GetBlendFunction(),
@@ -160,7 +160,7 @@ public class BlendModeTest {
       5.0F), null);
   }
 
-  internal virtual void testBlendModeColorDodge() {
+  internal virtual void TestBlendModeColorDodge() {
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.GetBlendFunction(),
@@ -177,7 +177,7 @@ public class BlendModeTest {
       0.7F), null);
   }
 
-  internal virtual void testBlendModeColorBurn() {
+  internal virtual void TestBlendModeColorBurn() {
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.GetBlendFunction(),
@@ -194,7 +194,7 @@ public class BlendModeTest {
       0.3F), null);
   }
 
-  internal virtual void testBlendModeHardLight() {
+  internal virtual void TestBlendModeHardLight() {
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.GetBlendFunction(),
@@ -214,7 +214,7 @@ public class BlendModeTest {
       0.4F), null);
   }
 
-  internal virtual void testBlendModeSoftLight() {
+  internal virtual void TestBlendModeSoftLight() {
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.GetBlendFunction(),
@@ -234,7 +234,7 @@ public class BlendModeTest {
       0.2F), null);
   }
 
-  internal virtual void testBlendModeDifference() {
+  internal virtual void TestBlendModeDifference() {
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.GetBlendFunction(),
@@ -248,7 +248,7 @@ public class BlendModeTest {
       5.0F), null);
   }
 
-  internal virtual void testBlendModeExclusion() {
+  internal virtual void TestBlendModeExclusion() {
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Exclusion.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Exclusion.GetBlendFunction(),
@@ -259,7 +259,7 @@ public class BlendModeTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Exclusion.GetCOSName(), null);
   }
 
-  internal virtual void testBlendModeHue() {
+  internal virtual void TestBlendModeHue() {
     global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Hue.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Hue.GetBlendFunction(),
@@ -270,7 +270,7 @@ public class BlendModeTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Hue.GetCOSName(), null);
   }
 
-  internal virtual void testBlendModeSaturation() {
+  internal virtual void TestBlendModeSaturation() {
     global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Saturation.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Saturation.GetBlendFunction(),
@@ -281,7 +281,7 @@ public class BlendModeTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Saturation.GetCOSName(), null);
   }
 
-  internal virtual void testBlendModeLuminosity() {
+  internal virtual void TestBlendModeLuminosity() {
     global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Luminosity.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Luminosity.GetBlendFunction(),
@@ -292,7 +292,7 @@ public class BlendModeTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Luminosity.GetCOSName(), null);
   }
 
-  internal virtual void testBlendModeColor() {
+  internal virtual void TestBlendModeColor() {
     global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Color.IsSeparableBlendMode(),
       null);
     global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Color.GetBlendFunction(),
@@ -306,7 +306,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_3103164257_c1cca7d55d06c9fb() {
     try {
-      this.testBlendModeColor();
+      this.TestBlendModeColor();
     } finally {
     }
   }
@@ -314,7 +314,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_3251746000_3b808415eaddc528() {
     try {
-      this.testBlendModeColorBurn();
+      this.TestBlendModeColorBurn();
     } finally {
     }
   }
@@ -322,7 +322,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_2021532918_c69920078028e397() {
     try {
-      this.testBlendModeColorDodge();
+      this.TestBlendModeColorDodge();
     } finally {
     }
   }
@@ -330,7 +330,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_1724685921_dbe5844163958b6a() {
     try {
-      this.testBlendModeDarken();
+      this.TestBlendModeDarken();
     } finally {
     }
   }
@@ -338,7 +338,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_2485300223_0fbe677e6d3cfaee() {
     try {
-      this.testBlendModeDifference();
+      this.TestBlendModeDifference();
     } finally {
     }
   }
@@ -346,7 +346,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_2957960908_60f0ebdfe2304e8a() {
     try {
-      this.testBlendModeExclusion();
+      this.TestBlendModeExclusion();
     } finally {
     }
   }
@@ -354,7 +354,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_0561088489_ff0ef92e4b248a8d() {
     try {
-      this.testBlendModeHardLight();
+      this.TestBlendModeHardLight();
     } finally {
     }
   }
@@ -362,7 +362,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_3600995446_f4bd42ae944e1e41() {
     try {
-      this.testBlendModeHue();
+      this.TestBlendModeHue();
     } finally {
     }
   }
@@ -370,7 +370,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_0654550205_093a10040517047d() {
     try {
-      this.testBlendModeLighten();
+      this.TestBlendModeLighten();
     } finally {
     }
   }
@@ -378,7 +378,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_2931161219_6558d7b641d0a92b() {
     try {
-      this.testBlendModeLuminosity();
+      this.TestBlendModeLuminosity();
     } finally {
     }
   }
@@ -386,7 +386,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_2773050726_589a429d52026489() {
     try {
-      this.testBlendModeMultiply();
+      this.TestBlendModeMultiply();
     } finally {
     }
   }
@@ -394,7 +394,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_2023908521_e771830f4a248d4a() {
     try {
-      this.testBlendModeNormal();
+      this.TestBlendModeNormal();
     } finally {
     }
   }
@@ -402,7 +402,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_3687683278_9747b183cc54eac0() {
     try {
-      this.testBlendModeOverlay();
+      this.TestBlendModeOverlay();
     } finally {
     }
   }
@@ -410,7 +410,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_0526447252_c95deb87ab8ea8d1() {
     try {
-      this.testBlendModeSaturation();
+      this.TestBlendModeSaturation();
     } finally {
     }
   }
@@ -418,7 +418,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_2155964462_8dd54061d19b456d() {
     try {
-      this.testBlendModeScreen();
+      this.TestBlendModeScreen();
     } finally {
     }
   }
@@ -426,7 +426,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_3476390922_7499fa1198ff0ec0() {
     try {
-      this.testBlendModeSoftLight();
+      this.TestBlendModeSoftLight();
     } finally {
     }
   }
@@ -434,7 +434,7 @@ public class BlendModeTest {
   [Xunit.Fact]
   public void __Upstream_2846285324_7c44287d8ddee0d6() {
     try {
-      this.testInstances();
+      this.TestInstances();
     } finally {
     }
   }

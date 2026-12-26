@@ -5,15 +5,15 @@
 namespace DripSharp.PdfCarton.Fonts.Cmap;
 
 public class TestCMap {
-  internal virtual void testLookup() {
+  internal virtual void TestLookup() {
     byte[] bs = new byte[] { unchecked((byte)0xC8) };
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap cMap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMap();
-    cMap.addCharMapping(bs, global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "a"));
+    cMap.AddCharMapping(bs, global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "a"));
     global::DripSharp.Testing.JavaAssertions.Equal("a", cMap.ToUnicode(bs), null);
   }
 
-  internal virtual void testPDFBox3997() { {
+  internal virtual void TestPDFBox3997() { {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         "target/fonts/NotoEmoji-Regular.ttf")));
@@ -33,7 +33,7 @@ public class TestCMap {
   [Xunit.Fact]
   public void __Upstream_3670123692_e14a4774b2d417c9() {
     try {
-      this.testLookup();
+      this.TestLookup();
     } finally {
     }
   }
@@ -41,7 +41,7 @@ public class TestCMap {
   [Xunit.Fact]
   public void __Upstream_1724552495_2e4a79ed7f23a252() {
     try {
-      this.testPDFBox3997();
+      this.TestPDFBox3997();
     } finally {
     }
   }

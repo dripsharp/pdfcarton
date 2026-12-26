@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Common.Function;
 
 public class TestPDFunctionType4 {
-  private global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunctionType4 createFunction(string function,
+  private global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunctionType4 CreateFunction(string function,
     float[] domain, float[] range) {
     global::DripSharp.PdfCarton.Cos.COSStream stream
       = new global::DripSharp.PdfCarton.Cos.COSStream();
@@ -36,10 +36,10 @@ public class TestPDFunctionType4 {
     return new global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunctionType4(stream);
   }
 
-  internal virtual void testFunctionSimple() {
+  internal virtual void TestFunctionSimple() {
     string functionText = "{ add }";
     global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunctionType4 function
-      = this.createFunction(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      = this.CreateFunction(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       functionText), new float[] { -1.0F, 1.0F, -1.0F, 1.0F }, new float[] { -1.0F, 1.0F });
     float[] input = new float[] { 0.8F, 0.1F };
     float[] output = function.Eval(input);
@@ -55,10 +55,10 @@ public class TestPDFunctionType4 {
     global::DripSharp.Testing.JavaAssertions.Equal(1.0F, output[0], null);
   }
 
-  internal virtual void testFunctionArgumentOrder() {
+  internal virtual void TestFunctionArgumentOrder() {
     string functionText = "{ pop }";
     global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunctionType4 function
-      = this.createFunction(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      = this.CreateFunction(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       functionText), new float[] { -1.0F, 1.0F, -1.0F, 1.0F }, new float[] { -1.0F, 1.0F });
     float[] input = new float[] { -0.7F, 0.0F };
     float[] output = function.Eval(input);
@@ -69,7 +69,7 @@ public class TestPDFunctionType4 {
   [Xunit.Fact]
   public void __Upstream_0258251815_60aee73481269a1b() {
     try {
-      this.testFunctionArgumentOrder();
+      this.TestFunctionArgumentOrder();
     } finally {
     }
   }
@@ -77,7 +77,7 @@ public class TestPDFunctionType4 {
   [Xunit.Fact]
   public void __Upstream_4075092188_62e1fbd794cb75fd() {
     try {
-      this.testFunctionSimple();
+      this.TestFunctionSimple();
     } finally {
     }
   }

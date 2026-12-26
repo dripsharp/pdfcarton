@@ -18,7 +18,7 @@ public abstract class PDOutlineNode
 
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineNode getParent() {
+  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineNode GetParent() {
     global::DripSharp.PdfCarton.Cos.COSDictionary parent
       = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Parent);
     if ((parent != default!)) {
@@ -30,60 +30,60 @@ public abstract class PDOutlineNode
     return default!;
   }
 
-  internal virtual void setParent(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineNode parent) {
+  internal virtual void SetParent(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineNode parent) {
     this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Parent, parent);
   }
 
   public virtual void AddLast(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newChild) {
-    this.requireSingleNode(newChild);
-    this.append(newChild);
-    this.updateParentOpenCountForAddedChild(newChild);
+    this.RequireSingleNode(newChild);
+    this.Append(newChild);
+    this.UpdateParentOpenCountForAddedChild(newChild);
   }
 
   public virtual void AddFirst(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newChild) {
-    this.requireSingleNode(newChild);
-    this.prepend(newChild);
-    this.updateParentOpenCountForAddedChild(newChild);
+    this.RequireSingleNode(newChild);
+    this.Prepend(newChild);
+    this.UpdateParentOpenCountForAddedChild(newChild);
   }
 
-  internal virtual void requireSingleNode(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem node) {
+  internal virtual void RequireSingleNode(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem node) {
     if (((node.GetNextSibling() != default!) || (node.GetPreviousSibling() != default!))) {
       throw new global::System.ArgumentException("A single node with no siblings is required");
     }
   }
 
-  private void append(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newChild) {
-    newChild.setParent(this);
+  private void Append(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newChild) {
+    newChild.SetParent(this);
     if (!(this.HasChildren())) {
-      this.setFirstChild(newChild);
+      this.SetFirstChild(newChild);
     } else {
       global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem previousLastChild
         = this.GetLastChild();
-      previousLastChild.setNextSibling(newChild);
-      newChild.setPreviousSibling(previousLastChild);
+      previousLastChild.SetNextSibling(newChild);
+      newChild.SetPreviousSibling(previousLastChild);
     }
-    this.setLastChild(newChild);
+    this.SetLastChild(newChild);
   }
 
-  private void prepend(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newChild) {
-    newChild.setParent(this);
+  private void Prepend(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newChild) {
+    newChild.SetParent(this);
     if (!(this.HasChildren())) {
-      this.setLastChild(newChild);
+      this.SetLastChild(newChild);
     } else {
       global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem previousFirstChild
         = this.GetFirstChild();
-      newChild.setNextSibling(previousFirstChild);
-      previousFirstChild.setPreviousSibling(newChild);
+      newChild.SetNextSibling(previousFirstChild);
+      previousFirstChild.SetPreviousSibling(newChild);
     }
-    this.setFirstChild(newChild);
+    this.SetFirstChild(newChild);
   }
 
-  internal virtual void updateParentOpenCountForAddedChild(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newChild) {
+  internal virtual void UpdateParentOpenCountForAddedChild(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newChild) {
     int delta = 1;
     if (newChild.IsNodeOpen()) {
       delta += newChild.GetOpenCount();
     }
-    newChild.updateParentOpenCount(delta);
+    newChild.UpdateParentOpenCount(delta);
   }
 
   public virtual bool HasChildren() {
@@ -91,7 +91,7 @@ public abstract class PDOutlineNode
       != default!);
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem getOutlineItem(global::DripSharp.PdfCarton.Cos.COSName name) {
+  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem GetOutlineItem(global::DripSharp.PdfCarton.Cos.COSName name) {
     global::DripSharp.PdfCarton.Cos.COSDictionary outline
       = this.GetCOSObject().GetCOSDictionary(name);
     return ((outline != default!)
@@ -100,18 +100,18 @@ public abstract class PDOutlineNode
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem GetFirstChild() {
-    return this.getOutlineItem(global::DripSharp.PdfCarton.Cos.COSName.First);
+    return this.GetOutlineItem(global::DripSharp.PdfCarton.Cos.COSName.First);
   }
 
-  internal virtual void setFirstChild(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineNode outlineNode) {
+  internal virtual void SetFirstChild(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineNode outlineNode) {
     this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.First, outlineNode);
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem GetLastChild() {
-    return this.getOutlineItem(global::DripSharp.PdfCarton.Cos.COSName.Last);
+    return this.GetOutlineItem(global::DripSharp.PdfCarton.Cos.COSName.Last);
   }
 
-  internal virtual void setLastChild(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineNode outlineNode) {
+  internal virtual void SetLastChild(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineNode outlineNode) {
     this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Last, outlineNode);
   }
 
@@ -119,36 +119,36 @@ public abstract class PDOutlineNode
     return this.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.Count, 0);
   }
 
-  internal virtual void setOpenCount(int openCount) {
+  internal virtual void SetOpenCount(int openCount) {
     this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.Count, openCount);
   }
 
   public virtual void OpenNode() {
     if (!(this.IsNodeOpen())) {
-      this.switchNodeCount();
+      this.SwitchNodeCount();
     }
   }
 
   public virtual void CloseNode() {
     if (this.IsNodeOpen()) {
-      this.switchNodeCount();
+      this.SwitchNodeCount();
     }
   }
 
-  private void switchNodeCount() {
+  private void SwitchNodeCount() {
     int openCount = this.GetOpenCount();
-    this.setOpenCount(unchecked(-openCount));
-    this.updateParentOpenCount(unchecked(-openCount));
+    this.SetOpenCount(unchecked(-openCount));
+    this.UpdateParentOpenCount(unchecked(-openCount));
   }
 
   public virtual bool IsNodeOpen() {
     return (this.GetOpenCount() > 0);
   }
 
-  internal virtual void updateParentOpenCount(int delta) {
+  internal virtual void UpdateParentOpenCount(int delta) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineNode parent
-      = this.getParent();
+      = this.GetParent();
     if ((parent != default!)) {
       if ((this.GetCOSObject() == parent.GetCOSObject())) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineNode.LOG,
@@ -156,10 +156,10 @@ public abstract class PDOutlineNode
         return;
       }
       if (parent.IsNodeOpen()) {
-        parent.setOpenCount(unchecked((parent.GetOpenCount() + delta)));
-        parent.updateParentOpenCount(delta);
+        parent.SetOpenCount(unchecked((parent.GetOpenCount() + delta)));
+        parent.UpdateParentOpenCount(delta);
       } else {
-        parent.setOpenCount(unchecked((parent.GetOpenCount() - delta)));
+        parent.SetOpenCount(unchecked((parent.GetOpenCount() - delta)));
       }
     }
   }

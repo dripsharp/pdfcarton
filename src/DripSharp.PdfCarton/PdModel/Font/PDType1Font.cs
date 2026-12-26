@@ -148,8 +148,8 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
           if ((bytes.Length == 0)) {
             throw new global::System.IO.IOException("Font data unavailable");
           }
-          length1 = this.repairLength1(bytes, length1);
-          length2 = this.repairLength2(bytes, length1, length2);
+          length1 = this.RepairLength1(bytes, length1);
+          length2 = this.RepairLength2(bytes, length1, length2);
           if (((bytes[0] & 255)
             == global::DripSharp.PdfCarton.PdModel.Font.PDType1Font.PFB_START_MARKER)) {
             t1 = global::DripSharp.PdfCarton.Fonts.Type1.Type1Font.CreateWithPFB(bytes);
@@ -204,15 +204,15 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
       (double)(1000), (double)(1000));
   }
 
-  private int repairLength1(byte[] bytes, int length1) {
+  private int RepairLength1(byte[] bytes, int length1) {
     int offset = global::System.Math.Max(0, unchecked((length1 - 4)));
     if (((offset <= 0) || (offset > unchecked((bytes.Length - 4))))) {
       offset = unchecked((bytes.Length - 4));
     }
-    offset = global::DripSharp.PdfCarton.PdModel.Font.PDType1Font.findBinaryOffsetAfterExec(bytes,
+    offset = global::DripSharp.PdfCarton.PdModel.Font.PDType1Font.FindBinaryOffsetAfterExec(bytes,
       offset);
     if (((offset == 0) && (length1 > 0))) {
-      offset = global::DripSharp.PdfCarton.PdModel.Font.PDType1Font.findBinaryOffsetAfterExec(bytes,
+      offset = global::DripSharp.PdfCarton.PdModel.Font.PDType1Font.FindBinaryOffsetAfterExec(bytes,
         unchecked((bytes.Length - 4)));
     }
     if (((unchecked((length1 - offset)) != 0) && (offset > 0))) {
@@ -226,7 +226,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     return length1;
   }
 
-  private static int findBinaryOffsetAfterExec(byte[] bytes, int startOffset) {
+  private static int FindBinaryOffsetAfterExec(byte[] bytes, int startOffset) {
     int offset = startOffset;
     while ((offset > 0)) {
       if ((((((int)(bytes[unchecked((offset + 0))]) == (int)'e') && ((int)(bytes[unchecked((offset
@@ -245,7 +245,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     return offset;
   }
 
-  private int repairLength2(byte[] bytes, int length1, int length2) {
+  private int RepairLength2(byte[] bytes, int length1, int length2) {
     if (((length2 < 0) || (length2 > unchecked((bytes.Length - length1))))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDType1Font.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Ignored invalid Length2 ",
@@ -290,7 +290,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
           unicode, name, this.GetName(), this.genericFont.GetName(),
           base.Encoding.GetEncodingName()));
       }
-      string nameInFont = this.getNameInFont(name);
+      string nameInFont = this.GetNameInFont(name);
       if ((global::DripSharp.Runtime.JavaCompat.Equals(".notdef", nameInFont)
         || !(this.genericFont.HasGlyph(nameInFont)))) {
         throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.JavaStringFormat("No glyph for U+%04X in the font %s (generic: %s)",
@@ -367,12 +367,12 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
 
   public override global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetBoundingBox() {
     if ((this.fontBBox == default!)) {
-      this.fontBBox = this.generateBoundingBox();
+      this.fontBBox = this.GenerateBoundingBox();
     }
     return this.fontBBox;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Util.BoundingBox generateBoundingBox() {
+  private global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GenerateBoundingBox() {
     if ((this.GetFontDescriptor() != default!)) {
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox
         = this.GetFontDescriptor().GetFontBoundingBox();
@@ -386,10 +386,10 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
 
   public virtual string CodeToName(int code) {
     string name = ((this.GetEncoding() != default!) ? this.GetEncoding().GetName(code) : ".notdef");
-    return this.getNameInFont(name);
+    return this.GetNameInFont(name);
   }
 
-  private string getNameInFont(string name) {
+  private string GetNameInFont(string name) {
     if ((this.IsEmbedded() || this.genericFont.HasGlyph(name))) {
       return name;
     }
@@ -403,7 +403,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     string unicodes = this.GetGlyphList().ToUnicode(name);
     if (((unicodes != default!) && (unicodes.Length == 1))) {
       string uniName
-        = global::DripSharp.PdfCarton.PdModel.Font.UniUtil.getUniNameOfCodePoint(global::DripSharp.Runtime.JavaCompat.CodePointAt(unicodes,
+        = global::DripSharp.PdfCarton.PdModel.Font.UniUtil.GetUniNameOfCodePoint(global::DripSharp.Runtime.JavaCompat.CodePointAt(unicodes,
         0));
       if (this.genericFont.HasGlyph(uniName)) {
         return uniName;
@@ -414,7 +414,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
           name);
         if ((code != default!)) {
           uniName
-            = global::DripSharp.PdfCarton.PdModel.Font.UniUtil.getUniNameOfCodePoint(unchecked((global::DripSharp.Runtime.JavaCompat.Unbox(code)
+            = global::DripSharp.PdfCarton.PdModel.Font.UniUtil.GetUniNameOfCodePoint(unchecked((global::DripSharp.Runtime.JavaCompat.Unbox(code)
             + 61440)));
           if (this.genericFont.HasGlyph(uniName)) {
             return uniName;
@@ -430,7 +430,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
       && !(this.__field_isEmbedded))) {
       return global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
     } else {
-      return this.genericFont.GetPath(this.getNameInFont(name));
+      return this.genericFont.GetPath(this.GetNameInFont(name));
     }
   }
 
@@ -449,7 +449,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
   }
 
   public override bool HasGlyph(string name) {
-    return this.genericFont.HasGlyph(this.getNameInFont(name));
+    return this.genericFont.HasGlyph(this.GetNameInFont(name));
   }
 
   public virtual bool HasGlyph(int code) {

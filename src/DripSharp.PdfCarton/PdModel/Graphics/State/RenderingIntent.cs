@@ -30,7 +30,7 @@ public sealed class RenderingIntent {
     = new global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent("Perceptual");
 
   public static global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent FromString(string value) {
-    foreach (global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent instance in global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent.values()) {
+    foreach (global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent instance in global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent.Values()) {
       if (global::DripSharp.Runtime.JavaCompat.Equals(instance.value, value)) {
         return instance;
       }
@@ -48,9 +48,9 @@ public sealed class RenderingIntent {
     return this.value;
   }
 
-  public static RenderingIntent[] values()
+  public static RenderingIntent[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<RenderingIntent>();
-  public static RenderingIntent valueOf(string name)
+  public static RenderingIntent ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<RenderingIntent>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

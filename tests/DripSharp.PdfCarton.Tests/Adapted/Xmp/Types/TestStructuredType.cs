@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Xmp.Types;
 
 public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.AbstractTypeTester {
-  internal virtual void testInitializedToNull(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
+  internal virtual void TestInitializedToNull(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     global::DripSharp.Testing.JavaAssertions.Null(structured.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       fieldName)), null);
@@ -17,23 +17,23 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
     global::DripSharp.Testing.JavaAssertions.Null(result, null);
   }
 
-  internal virtual void testSettingValue(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
+  internal virtual void TestSettingValue(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
-    this.internalTestSettingValue(structured, clz,
+    this.InternalTestSettingValue(structured, clz,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", fieldName), type);
   }
 
-  internal virtual void testRandomSettingValue(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
+  internal virtual void TestRandomSettingValue(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     this.InitializeSeed(new global::DripSharp.PdfCarton.Tests.JavaRandom());
     for (int i = 0; (i < global::DripSharp.PdfCarton.Xmp.Types.AbstractTypeTester.RandLoopCount);
       i++) {
-      this.internalTestSettingValue(structured, clz,
+      this.InternalTestSettingValue(structured, clz,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", fieldName), type);
     }
   }
 
-  private void internalTestSettingValue(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
+  private void InternalTestSettingValue(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     object value = this.GetJavaValue(type);
     structured.AddSimpleProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -52,23 +52,23 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
     }
   }
 
-  internal virtual void testPropertyType(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
+  internal virtual void TestPropertyType(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
-    this.internalTestPropertyType(structured,
+    this.InternalTestPropertyType(structured,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", fieldName), type);
   }
 
-  internal virtual void testRandomPropertyType(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
+  internal virtual void TestRandomPropertyType(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     this.InitializeSeed(new global::DripSharp.PdfCarton.Tests.JavaRandom());
     for (int i = 0; (i < global::DripSharp.PdfCarton.Xmp.Types.AbstractTypeTester.RandLoopCount);
       i++) {
-      this.internalTestPropertyType(structured,
+      this.InternalTestPropertyType(structured,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", fieldName), type);
     }
   }
 
-  private void internalTestPropertyType(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
+  private void InternalTestPropertyType(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     object value = this.GetJavaValue(type);
     structured.AddSimpleProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -82,23 +82,23 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
       ((object)(asp)).GetType(), null);
   }
 
-  internal virtual void testSetter(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
+  internal virtual void TestSetter(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
-    this.internalTestSetter(structured, clz,
+    this.InternalTestSetter(structured, clz,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", fieldName), type);
   }
 
-  internal virtual void testRandomSetter(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
+  internal virtual void TestRandomSetter(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     this.InitializeSeed(new global::DripSharp.PdfCarton.Tests.JavaRandom());
     for (int i = 0; (i < global::DripSharp.PdfCarton.Xmp.Types.AbstractTypeTester.RandLoopCount);
       i++) {
-      this.internalTestSetter(structured, clz,
+      this.InternalTestSetter(structured, clz,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", fieldName), type);
     }
   }
 
-  private void internalTestSetter(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
+  private void InternalTestSetter(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     string setter
       = this.CalculateSimpleSetter(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -120,7 +120,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
     global::DripSharp.Testing.JavaAssertions.Equal(value, result, null);
   }
 
-  private static global::System.Collections.Generic.IEnumerable<object[]> initializeParameters() {
+  private static global::System.Collections.Generic.IEnumerable<object[]> InitializeParameters() {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp
       = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
     return global::DripSharp.Runtime.JavaCompat.StreamOf(new object[] { new global::DripSharp.PdfCarton.Xmp.Types.JobType(xmp,
@@ -222,7 +222,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_1d2320ae7fcd3d71() {
-    foreach (var value in initializeParameters()) {
+    foreach (var value in InitializeParameters()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType>(row[0]),
@@ -233,7 +233,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_71dfff13b59f5e62() {
-    foreach (var value in initializeParameters()) {
+    foreach (var value in InitializeParameters()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType>(row[0]),
@@ -244,7 +244,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_22e55d0e2cf77c21() {
-    foreach (var value in initializeParameters()) {
+    foreach (var value in InitializeParameters()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType>(row[0]),
@@ -255,7 +255,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_4f3ba6f314009ff6() {
-    foreach (var value in initializeParameters()) {
+    foreach (var value in InitializeParameters()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType>(row[0]),
@@ -266,7 +266,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_44d7df9c053689e1() {
-    foreach (var value in initializeParameters()) {
+    foreach (var value in InitializeParameters()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType>(row[0]),
@@ -277,7 +277,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_2acbceaa4cadee2c() {
-    foreach (var value in initializeParameters()) {
+    foreach (var value in InitializeParameters()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType>(row[0]),
@@ -288,7 +288,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_573fbae239eb371b() {
-    foreach (var value in initializeParameters()) {
+    foreach (var value in InitializeParameters()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType>(row[0]),
@@ -303,7 +303,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
   public void __Upstream_3540789284_14955959c3eb494b(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     try {
-      this.testInitializedToNull(structured, clz, fieldName, type);
+      this.TestInitializedToNull(structured, clz, fieldName, type);
     } finally {
     }
   }
@@ -313,7 +313,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
   public void __Upstream_2314091617_239795c7690ff50c(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     try {
-      this.testPropertyType(structured, clz, fieldName, type);
+      this.TestPropertyType(structured, clz, fieldName, type);
     } finally {
     }
   }
@@ -323,7 +323,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
   public void __Upstream_2357975876_db4c82ff530764af(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     try {
-      this.testRandomPropertyType(structured, clz, fieldName, type);
+      this.TestRandomPropertyType(structured, clz, fieldName, type);
     } finally {
     }
   }
@@ -333,7 +333,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
   public void __Upstream_2610188500_dbb8c6ca69991d40(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     try {
-      this.testRandomSetter(structured, clz, fieldName, type);
+      this.TestRandomSetter(structured, clz, fieldName, type);
     } finally {
     }
   }
@@ -343,7 +343,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
   public void __Upstream_3730436502_5a7aee327895a655(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     try {
-      this.testRandomSettingValue(structured, clz, fieldName, type);
+      this.TestRandomSettingValue(structured, clz, fieldName, type);
     } finally {
     }
   }
@@ -353,7 +353,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
   public void __Upstream_3861449649_3af26391d5dc9794(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     try {
-      this.testSetter(structured, clz, fieldName, type);
+      this.TestSetter(structured, clz, fieldName, type);
     } finally {
     }
   }
@@ -363,7 +363,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
   public void __Upstream_3686552243_be800700ce8db1fa(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured,
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     try {
-      this.testSettingValue(structured, clz, fieldName, type);
+      this.TestSettingValue(structured, clz, fieldName, type);
     } finally {
     }
   }

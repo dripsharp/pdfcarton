@@ -40,8 +40,8 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
     this.document = document;
     this.embedSubset = embedSubset;
     this.Ttf = ttf;
-    this.FontDescriptor = this.createFontDescriptor(ttf);
-    if (!(this.isEmbeddingPermitted(ttf))) {
+    this.FontDescriptor = this.CreateFontDescriptor(ttf);
+    if (!(this.IsEmbeddingPermitted(ttf))) {
       throw new global::System.IO.IOException("This font does not permit embedding");
     }
     if (!embedSubset) {
@@ -79,11 +79,11 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
       global::System.Exception __dripsharpPrimary_128_26_0 = null!;
       try {
         this.Ttf = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().ParseEmbedded(input);
-        if (!(this.isEmbeddingPermitted(this.Ttf))) {
+        if (!(this.IsEmbeddingPermitted(this.Ttf))) {
           throw new global::System.IO.IOException("This font does not permit embedding");
         }
         if ((this.FontDescriptor == default!)) {
-          this.FontDescriptor = this.createFontDescriptor(this.Ttf);
+          this.FontDescriptor = this.CreateFontDescriptor(this.Ttf);
         }
       } catch (global::System.Exception __dripsharpCaught_128_26_0) {
         __dripsharpPrimary_128_26_0 = __dripsharpCaught_128_26_0;
@@ -97,7 +97,7 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
     this.FontDescriptor.SetFontFile2(stream);
   }
 
-  internal bool isEmbeddingPermitted(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf) {
+  internal bool IsEmbeddingPermitted(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf) {
     global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable os2 = ttf.GetOS2Windows();
     if ((os2 != default!)) {
       int fsType = os2.GetFsType();
@@ -115,7 +115,7 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
     return true;
   }
 
-  private bool isSubsettingPermitted(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf) {
+  private bool IsSubsettingPermitted(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf) {
     global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable os2 = ttf.GetOS2Windows();
     if ((os2 != default!)) {
       int fsType = os2.GetFsType();
@@ -127,7 +127,7 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
     return true;
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor createFontDescriptor(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf) {
+  private global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor CreateFontDescriptor(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf) {
     string ttfName = ttf.GetName();
     global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable os2 = ttf.GetOS2Windows();
     if ((os2 == default!)) {
@@ -213,7 +213,7 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
     this.subsetCodePoints.Add(codePoint);
   }
 
-  internal virtual global::System.Collections.Generic.ISet<int> getSubsetCodePoints() {
+  internal virtual global::System.Collections.Generic.ISet<int> GetSubsetCodePoints() {
     return this.subsetCodePoints;
   }
 
@@ -222,7 +222,7 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
   }
 
   public virtual void Subset() {
-    if (!(this.isSubsettingPermitted(this.Ttf))) {
+    if (!(this.IsSubsettingPermitted(this.Ttf))) {
       throw new global::System.IO.IOException("This font does not permit subsetting");
     }
     if (!(this.embedSubset)) {

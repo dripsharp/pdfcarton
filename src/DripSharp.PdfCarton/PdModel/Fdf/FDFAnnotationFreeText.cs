@@ -36,33 +36,33 @@ public class FDFAnnotationFreeText : global::DripSharp.PdfCarton.PdModel.Fdf.FDF
         (global::System.Exception)ex,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("Error while evaluating XPath expression"));
     }
-    this.initCallout(element);
+    this.InitCallout(element);
     string rotation = element.GetAttribute("rotation");
     if (((rotation != default!) && !((rotation.Length == 0)))) {
       this.SetRotation(global::DripSharp.Runtime.JavaCompat.ParseInt(rotation, 10));
     }
-    this.initFringe(element);
+    this.InitFringe(element);
     string lineEndingStyle = element.GetAttribute("head");
     if (((lineEndingStyle != default!) && !((lineEndingStyle.Length == 0)))) {
       this.SetLineEndingStyle(lineEndingStyle);
     }
   }
 
-  private void initFringe(global::System.Xml.XmlElement element) {
+  private void InitFringe(global::System.Xml.XmlElement element) {
     string fringe = element.GetAttribute("fringe");
     if (((fringe != default!) && !((fringe.Length == 0)))) {
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect
-        = this.createRectangleFromAttributes(fringe,
+        = this.CreateRectangleFromAttributes(fringe,
         "Error: wrong amount of numbers in attribute 'fringe'");
       this.SetFringe(rect);
     }
   }
 
-  private void initCallout(global::System.Xml.XmlElement element) {
+  private void InitCallout(global::System.Xml.XmlElement element) {
     string callout = element.GetAttribute("callout");
     if (((callout != default!) && !((callout.Length == 0)))) {
       string[] calloutValues = global::DripSharp.Runtime.JavaCompat.StringSplit(callout, ",", 0);
-      float[] values = this.parseFloats(calloutValues);
+      float[] values = this.ParseFloats(calloutValues);
       this.SetCallout(values);
     }
   }

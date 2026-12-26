@@ -34,7 +34,7 @@ public class CFFCIDFont : global::DripSharp.PdfCarton.Fonts.Cff.CFFFont {
     return this.registry;
   }
 
-  internal virtual void setRegistry(string registry) {
+  internal virtual void SetRegistry(string registry) {
     this.registry = registry;
   }
 
@@ -42,7 +42,7 @@ public class CFFCIDFont : global::DripSharp.PdfCarton.Fonts.Cff.CFFFont {
     return this.ordering;
   }
 
-  internal virtual void setOrdering(string ordering) {
+  internal virtual void SetOrdering(string ordering) {
     this.ordering = ordering;
   }
 
@@ -50,7 +50,7 @@ public class CFFCIDFont : global::DripSharp.PdfCarton.Fonts.Cff.CFFFont {
     return this.supplement;
   }
 
-  internal virtual void setSupplement(int supplement) {
+  internal virtual void SetSupplement(int supplement) {
     this.supplement = supplement;
   }
 
@@ -59,7 +59,7 @@ public class CFFCIDFont : global::DripSharp.PdfCarton.Fonts.Cff.CFFFont {
     return this.fontDictionaries;
   }
 
-  internal virtual void setFontDict(global::System.Collections.Generic.IList<global::System.Collections.Generic.IDictionary<string,
+  internal virtual void SetFontDict(global::System.Collections.Generic.IList<global::System.Collections.Generic.IDictionary<string,
     object>> fontDict) {
     this.fontDictionaries = fontDict;
   }
@@ -69,7 +69,7 @@ public class CFFCIDFont : global::DripSharp.PdfCarton.Fonts.Cff.CFFFont {
     return this.privateDictionaries;
   }
 
-  internal virtual void setPrivDict(global::System.Collections.Generic.IList<global::System.Collections.Generic.IDictionary<string,
+  internal virtual void SetPrivDict(global::System.Collections.Generic.IList<global::System.Collections.Generic.IDictionary<string,
     object>> privDict) {
     this.privateDictionaries = privDict;
   }
@@ -78,11 +78,11 @@ public class CFFCIDFont : global::DripSharp.PdfCarton.Fonts.Cff.CFFFont {
     return this.fdSelect;
   }
 
-  internal virtual void setFdSelect(global::DripSharp.PdfCarton.Fonts.Cff.FDSelect fdSelect) {
+  internal virtual void SetFdSelect(global::DripSharp.PdfCarton.Fonts.Cff.FDSelect fdSelect) {
     this.fdSelect = fdSelect;
   }
 
-  private int getDefaultWidthX(int gid) {
+  private int GetDefaultWidthX(int gid) {
     int fdArrayIndex = this.fdSelect.GetFDIndex(gid);
     if (((fdArrayIndex == unchecked(-1)) || (fdArrayIndex
       >= global::DripSharp.Runtime.JavaCompat.CollectionCount(this.privateDictionaries)))) {
@@ -96,7 +96,7 @@ public class CFFCIDFont : global::DripSharp.PdfCarton.Fonts.Cff.CFFFont {
       : 1000);
   }
 
-  private int getNominalWidthX(int gid) {
+  private int GetNominalWidthX(int gid) {
     int fdArrayIndex = this.fdSelect.GetFDIndex(gid);
     if (((fdArrayIndex == unchecked(-1)) || (fdArrayIndex
       >= global::DripSharp.Runtime.JavaCompat.CollectionCount(this.privateDictionaries)))) {
@@ -110,7 +110,7 @@ public class CFFCIDFont : global::DripSharp.PdfCarton.Fonts.Cff.CFFFont {
       : 0);
   }
 
-  private byte[][] getLocalSubrIndex(int gid) {
+  private byte[][] GetLocalSubrIndex(int gid) {
     int fdArrayIndex = this.fdSelect.GetFDIndex(gid);
     if (((fdArrayIndex == unchecked(-1)) || (fdArrayIndex
       >= global::DripSharp.Runtime.JavaCompat.CollectionCount(this.privateDictionaries)))) {
@@ -132,18 +132,18 @@ public class CFFCIDFont : global::DripSharp.PdfCarton.Fonts.Cff.CFFFont {
       if ((bytes == default!)) {
         bytes = base.CharStrings[0];
       }
-      global::System.Collections.Generic.IList<object> type2seq = this.getParser().Parse(bytes,
-        base.GlobalSubrIndex, this.getLocalSubrIndex(gid),
+      global::System.Collections.Generic.IList<object> type2seq = this.GetParser().Parse(bytes,
+        base.GlobalSubrIndex, this.GetLocalSubrIndex(gid),
         global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
         "%04x", cid));
       type2 = new global::DripSharp.PdfCarton.Fonts.Cff.CIDKeyedType2CharString(this.reader,
-        this.GetName(), cid, gid, type2seq, this.getDefaultWidthX(gid), this.getNominalWidthX(gid));
+        this.GetName(), cid, gid, type2seq, this.GetDefaultWidthX(gid), this.GetNominalWidthX(gid));
       global::DripSharp.Runtime.JavaCompat.MapPut(this.charStringCache, cid, type2);
     }
     return type2;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser getParser() {
+  private global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser GetParser() {
     if ((this.charStringParser == default!)) {
       this.charStringParser
         = new global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser(this.GetName());
@@ -152,21 +152,21 @@ public class CFFCIDFont : global::DripSharp.PdfCarton.Fonts.Cff.CFFFont {
   }
 
   public override global::DripSharp.PdfCarton.Drawing.Path2D GetPath(string selector) {
-    int cid = this.selectorToCID(selector);
+    int cid = this.SelectorToCID(selector);
     return this.GetType2CharString(cid).GetPath();
   }
 
   public override float GetWidth(string selector) {
-    int cid = this.selectorToCID(selector);
+    int cid = this.SelectorToCID(selector);
     return this.GetType2CharString(cid).GetWidth();
   }
 
   public override bool HasGlyph(string selector) {
-    int cid = this.selectorToCID(selector);
+    int cid = this.SelectorToCID(selector);
     return (cid != 0);
   }
 
-  private int selectorToCID(string selector) {
+  private int SelectorToCID(string selector) {
     if (!global::DripSharp.Runtime.JavaCompat.StringStartsWith(selector, "\\")) {
       throw new global::System.ArgumentException("Invalid selector");
     }

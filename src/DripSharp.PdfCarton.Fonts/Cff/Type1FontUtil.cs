@@ -41,14 +41,14 @@ public sealed class Type1FontUtil {
   }
 
   public static byte[] EexecEncrypt(byte[] buffer) {
-    return global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.encrypt(buffer, 55665, 4);
+    return global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.Encrypt(buffer, 55665, 4);
   }
 
   public static byte[] CharstringEncrypt(byte[] buffer, int n) {
-    return global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.encrypt(buffer, 4330, n);
+    return global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.Encrypt(buffer, 4330, n);
   }
 
-  private static byte[] encrypt(byte[] plaintextBytes, int r, int n) {
+  private static byte[] Encrypt(byte[] plaintextBytes, int r, int n) {
     byte[] buffer = new byte[unchecked((plaintextBytes.Length + n))];
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(plaintextBytes, 0, buffer, n,
       unchecked((buffer.Length - n)));
@@ -65,14 +65,14 @@ public sealed class Type1FontUtil {
   }
 
   public static byte[] EexecDecrypt(byte[] buffer) {
-    return global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.decrypt(buffer, 55665, 4);
+    return global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.Decrypt(buffer, 55665, 4);
   }
 
   public static byte[] CharstringDecrypt(byte[] buffer, int n) {
-    return global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.decrypt(buffer, 4330, n);
+    return global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.Decrypt(buffer, 4330, n);
   }
 
-  private static byte[] decrypt(byte[] ciphertextBytes, int r, int n) {
+  private static byte[] Decrypt(byte[] ciphertextBytes, int r, int n) {
     byte[] buffer = new byte[ciphertextBytes.Length];
     int c1 = 52845;
     int c2 = 22719;

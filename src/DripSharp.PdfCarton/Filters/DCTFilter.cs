@@ -34,18 +34,18 @@ internal sealed class DCTFilter : global::DripSharp.PdfCarton.Filters.Filter {
           irp.SetSourceSubsampling(options.GetSubsamplingX(), options.GetSubsamplingY(),
             options.GetSubsamplingOffsetX(), options.GetSubsamplingOffsetY());
           irp.SetSourceRegion(options.GetSourceRegion());
-          options.setFilterSubsampled(true);
-          global::DripSharp.PdfCarton.Drawing.Raster raster = this.readImageRaster(reader, irp);
+          options.SetFilterSubsampled(true);
+          global::DripSharp.PdfCarton.Drawing.Raster raster = this.ReadImageRaster(reader, irp);
           if ((raster.NumberOfBands == 4)) {
             int colorTransform;
             try {
               colorTransform
-                = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(this.getAdobeTransform(reader.GetImageMetadata(0)));
+                = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(this.GetAdobeTransform(reader.GetImageMetadata(0)));
             } catch (global::System.Exception e) when (e is global::System.IO.IOException or global::System.OverflowException) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Filters.DCTFilter.LOG,
                 (global::System.Exception)e,
                 global::DripSharp.Runtime.JavaCompat.StringValueOf("Couldn't read us\u00EDng getAdobeTransform() - using getAdobeTransformByBruteForce() as fallback"));
-              colorTransform = this.getAdobeTransformByBruteForce(iis);
+              colorTransform = this.GetAdobeTransformByBruteForce(iis);
             }
             switch (colorTransform) {
               case var __case_101_26_0 when __case_101_26_0 == 0:
@@ -55,14 +55,14 @@ internal sealed class DCTFilter : global::DripSharp.PdfCarton.Filters.Filter {
                   global::DripSharp.Runtime.JavaCompat.StringValueOf("There is no 4 channel YCbCr, using YCCK"));
                 break;
               case var __case_107_26_0 when __case_107_26_0 == 2:
-                raster = this.fromYCCKtoCMYK(raster);
+                raster = this.FromYCCKtoCMYK(raster);
                 break;
               default:
                 throw new global::System.ArgumentException("Unknown colorTransform");
             }
           } else {
             if ((raster.NumberOfBands == 3)) {
-              raster = this.fromBGRtoRGB(raster);
+              raster = this.FromBGRtoRGB(raster);
             }
           }
           global::DripSharp.PdfCarton.Drawing.DataBufferByte dataBuffer
@@ -83,9 +83,9 @@ internal sealed class DCTFilter : global::DripSharp.PdfCarton.Filters.Filter {
     return new global::DripSharp.PdfCarton.Filters.DecodeResult(parameters);
   }
 
-  private global::DripSharp.PdfCarton.Drawing.Raster readImageRaster(global::DripSharp.PdfCarton.Imaging.ImageReader reader,
+  private global::DripSharp.PdfCarton.Drawing.Raster ReadImageRaster(global::DripSharp.PdfCarton.Imaging.ImageReader reader,
     global::DripSharp.PdfCarton.Imaging.ImageReadParam irp) {
-    string numChannels = this.getNumChannels(reader);
+    string numChannels = this.GetNumChannels(reader);
     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetImageIoUseCache(false);
     global::DripSharp.PdfCarton.Drawing.Raster raster;
     if ((global::DripSharp.Runtime.JavaCompat.Equals("3", numChannels) || (numChannels.Length
@@ -116,7 +116,7 @@ internal sealed class DCTFilter : global::DripSharp.PdfCarton.Filters.Filter {
       global::DripSharp.PdfCarton.Filters.DecodeOptions.Default);
   }
 
-  private int? getAdobeTransform(global::DripSharp.PdfCarton.Imaging.ImageMetadata metadata) {
+  private int? GetAdobeTransform(global::DripSharp.PdfCarton.Imaging.ImageMetadata metadata) {
     global::System.Xml.XmlElement tree
       = (global::System.Xml.XmlElement)(metadata.GetAsTree("javax_imageio_jpeg_image_1.0")!);
     global::System.Xml.XmlElement markerSequence
@@ -139,7 +139,7 @@ internal sealed class DCTFilter : global::DripSharp.PdfCarton.Filters.Filter {
     return 0;
   }
 
-  private int getAdobeTransformByBruteForce(global::DripSharp.PdfCarton.Imaging.ImageInputStream iis) {
+  private int GetAdobeTransformByBruteForce(global::DripSharp.PdfCarton.Imaging.ImageInputStream iis) {
     int a = 0;
     iis.Seek((long)(0));
     int by;
@@ -173,7 +173,7 @@ internal sealed class DCTFilter : global::DripSharp.PdfCarton.Filters.Filter {
     return 0;
   }
 
-  private global::DripSharp.PdfCarton.Drawing.Raster fromYCCKtoCMYK(global::DripSharp.PdfCarton.Drawing.Raster raster) {
+  private global::DripSharp.PdfCarton.Drawing.Raster FromYCCKtoCMYK(global::DripSharp.PdfCarton.Drawing.Raster raster) {
     global::DripSharp.PdfCarton.Drawing.Raster writableRaster = raster.CreateCompatibleWritableRaster();
     int[] value = new int[4];
     for (int y = 0, height = raster.Height; (y < height); y++) {
@@ -183,9 +183,9 @@ internal sealed class DCTFilter : global::DripSharp.PdfCarton.Filters.Filter {
         float Cb = value[1];
         float Cr = value[2];
         float K = value[3];
-        int r = this.clamp(((Y + (1.402F * Cr)) - 179.456F));
-        int g = this.clamp((((Y - (0.34414F * Cb)) - (0.71414F * Cr)) + 135.45984F));
-        int b = this.clamp(((Y + (1.772F * Cb)) - 226.816F));
+        int r = this.Clamp(((Y + (1.402F * Cr)) - 179.456F));
+        int g = this.Clamp((((Y - (0.34414F * Cb)) - (0.71414F * Cr)) + 135.45984F));
+        int b = this.Clamp(((Y + (1.772F * Cb)) - 226.816F));
         int cyan = unchecked((255 - r));
         int magenta = unchecked((255 - g));
         int yellow = unchecked((255 - b));
@@ -199,7 +199,7 @@ internal sealed class DCTFilter : global::DripSharp.PdfCarton.Filters.Filter {
     return writableRaster;
   }
 
-  private global::DripSharp.PdfCarton.Drawing.Raster fromBGRtoRGB(global::DripSharp.PdfCarton.Drawing.Raster raster) {
+  private global::DripSharp.PdfCarton.Drawing.Raster FromBGRtoRGB(global::DripSharp.PdfCarton.Drawing.Raster raster) {
     global::DripSharp.PdfCarton.Drawing.Raster writableRaster = raster.CreateCompatibleWritableRaster();
     int width = raster.Width;
     int height = raster.Height;
@@ -217,7 +217,7 @@ internal sealed class DCTFilter : global::DripSharp.PdfCarton.Filters.Filter {
     return writableRaster;
   }
 
-  private string getNumChannels(global::DripSharp.PdfCarton.Imaging.ImageReader reader) {
+  private string GetNumChannels(global::DripSharp.PdfCarton.Imaging.ImageReader reader) {
     try {
       global::DripSharp.PdfCarton.Imaging.ImageMetadata imageMetadata = reader.GetImageMetadata(0);
       if ((imageMetadata == default!)) {
@@ -239,7 +239,7 @@ internal sealed class DCTFilter : global::DripSharp.PdfCarton.Filters.Filter {
     }
   }
 
-  private int clamp(float value) {
+  private int Clamp(float value) {
     return unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(((value < 0) ? 0
       : ((value > 255) ? 255 : value)))));
   }

@@ -16,11 +16,11 @@ public class OpenTypeFont : global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont {
 
   }
 
-  internal override void setVersion(float versionValue) {
+  internal override void SetVersion(float versionValue) {
     this.hasPostScriptTag
       = (global::DripSharp.Runtime.JavaCompat.FloatToIntBits(versionValue)
       == 1184802985);
-    base.setVersion(versionValue);
+    base.SetVersion(versionValue);
   }
 
   public virtual global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable GetCFF() {

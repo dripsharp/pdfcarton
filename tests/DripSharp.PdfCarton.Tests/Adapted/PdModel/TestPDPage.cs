@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestPDPage {
-  internal virtual void testAddingPageAfterCreatingAnnotation() { {
+  internal virtual void TestAddingPageAfterCreatingAnnotation() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_38_25_0 = null!;
@@ -38,7 +38,7 @@ public class TestPDPage {
     }
   }
 
-  internal virtual void testNullThreadBeads() { {
+  internal virtual void TestNullThreadBeads() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_66_25_0 = null!;
@@ -65,7 +65,7 @@ public class TestPDPage {
   [Xunit.Fact]
   public void __Upstream_2741754722_cce5ba33a3fb4bd3() {
     try {
-      this.testAddingPageAfterCreatingAnnotation();
+      this.TestAddingPageAfterCreatingAnnotation();
     } finally {
     }
   }
@@ -73,7 +73,7 @@ public class TestPDPage {
   [Xunit.Fact]
   public void __Upstream_4286385834_fb3042ee298a6d3a() {
     try {
-      this.testNullThreadBeads();
+      this.TestNullThreadBeads();
     } finally {
     }
   }

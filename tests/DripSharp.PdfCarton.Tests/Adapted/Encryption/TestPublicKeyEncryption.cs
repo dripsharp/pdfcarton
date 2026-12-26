@@ -35,7 +35,7 @@ public class TestPublicKeyEncryption {
     return global::DripSharp.Runtime.JavaCompat.AsList<int>(40, 128, 256);
   }
 
-  internal static void init() {
+  internal static void Init() {
     global::DripSharp.Testing.JavaAssertions.Equal(int.MaxValue,
       global::DripSharp.Runtime.JavaCipher.GetMaxAllowedKeyLength(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "AES")), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -43,7 +43,7 @@ public class TestPublicKeyEncryption {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption.TESTRESULTSDIR);
   }
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.permission1 = new global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission();
     this.permission1.SetCanAssembleDocument(false);
     this.permission1.SetCanExtractContent(false);
@@ -63,10 +63,10 @@ public class TestPublicKeyEncryption {
     this.permission2.SetCanPrint(true);
     this.permission2.SetCanPrintFaithful(false);
     this.recipient1
-      = global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption.getRecipient(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      = global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption.GetRecipient(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "test1.der"), this.permission1);
     this.recipient2
-      = global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption.getRecipient(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      = global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption.GetRecipient(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "test2.der"), this.permission2);
     this.password1 = "test1";
     this.password2 = "test2";
@@ -82,23 +82,23 @@ public class TestPublicKeyEncryption {
     this.document.SetVersion(1.7F);
   }
 
-  internal virtual void tearDown() {
+  internal virtual void TearDown() {
     this.document.Dispose();
   }
 
-  internal virtual void testProtectionError(int keyLength) {
+  internal virtual void TestProtectionError(int keyLength) {
     global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy policy
       = new global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy();
     policy.AddRecipient(this.recipient1);
     policy.SetEncryptionKeyLength(keyLength);
     this.document.Protect(policy);
     global::DripSharp.Runtime.JavaFile file
-      = this.save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      = this.Save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "testProtectionError"));
     global::System.IO.IOException ex
       = global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => this.reload(file, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      this.password2), this.getKeyStore(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      => this.Reload(file, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      this.password2), this.GetKeyStore(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       this.keyStore2))), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "No exception when using an incorrect decryption key"));
     string msg = global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex);
@@ -107,17 +107,17 @@ public class TestPublicKeyEncryption {
       global::DripSharp.Runtime.JavaCompat.Concat("not the expected exception: ", msg)));
   }
 
-  internal virtual void testProtection(int keyLength) {
+  internal virtual void TestProtection(int keyLength) {
     global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy policy
       = new global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy();
     policy.AddRecipient(this.recipient1);
     policy.SetEncryptionKeyLength(keyLength);
     this.document.Protect(policy);
     global::DripSharp.Runtime.JavaFile file
-      = this.save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "testProtection")); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument encryptedDoc = this.reload(file,
+      = this.Save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "testProtection")); {
+      global::DripSharp.PdfCarton.PdModel.PDDocument encryptedDoc = this.Reload(file,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", this.password1),
-        this.getKeyStore(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        this.GetKeyStore(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         this.keyStore1)));
       global::System.Exception __dripsharpPrimary_194_25_0 = null!;
       try {
@@ -143,7 +143,7 @@ public class TestPublicKeyEncryption {
     }
   }
 
-  internal virtual void testMultipleRecipients(int keyLength) {
+  internal virtual void TestMultipleRecipients(int keyLength) {
     global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy policy
       = new global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy();
     policy.AddRecipient(this.recipient1);
@@ -151,11 +151,11 @@ public class TestPublicKeyEncryption {
     policy.SetEncryptionKeyLength(keyLength);
     this.document.Protect(policy);
     global::DripSharp.Runtime.JavaFile file
-      = this.save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      = this.Save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "testMultipleRecipients")); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument encryptedDoc1 = this.reload(file,
+      global::DripSharp.PdfCarton.PdModel.PDDocument encryptedDoc1 = this.Reload(file,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", this.password1),
-        this.getKeyStore(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        this.GetKeyStore(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         this.keyStore1)));
       global::System.Exception __dripsharpPrimary_228_25_0 = null!;
       try {
@@ -181,9 +181,9 @@ public class TestPublicKeyEncryption {
           __dripsharpPrimary_228_25_0);
       }
     } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument encryptedDoc2 = this.reload(file,
+      global::DripSharp.PdfCarton.PdModel.PDDocument encryptedDoc2 = this.Reload(file,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", this.password2),
-        this.getKeyStore(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        this.GetKeyStore(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         this.keyStore2)));
       global::System.Exception __dripsharpPrimary_242_25_0 = null!;
       try {
@@ -211,7 +211,7 @@ public class TestPublicKeyEncryption {
     }
   }
 
-  private global::DripSharp.PdfCarton.PdModel.PDDocument reload(global::DripSharp.Runtime.JavaFile file,
+  private global::DripSharp.PdfCarton.PdModel.PDDocument Reload(global::DripSharp.Runtime.JavaFile file,
     string decryptionPassword, global::System.IO.Stream keyStore) {
     global::DripSharp.PdfCarton.PdModel.PDDocument doc2
       = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
@@ -231,7 +231,7 @@ public class TestPublicKeyEncryption {
     return doc2;
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyRecipient getRecipient(string certificate,
+  private static global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyRecipient GetRecipient(string certificate,
     global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permission) { {
       global::System.IO.Stream input
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption),
@@ -255,12 +255,12 @@ public class TestPublicKeyEncryption {
     }
   }
 
-  private global::System.IO.Stream getKeyStore(string name) {
+  private global::System.IO.Stream GetKeyStore(string name) {
     return global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", name));
   }
 
-  private global::DripSharp.Runtime.JavaFile save(string name) {
+  private global::DripSharp.Runtime.JavaFile Save(string name) {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -272,7 +272,7 @@ public class TestPublicKeyEncryption {
     return file;
   }
 
-  internal virtual void testReadPubkeyEncryptedAES128() { {
+  internal virtual void TestReadPubkeyEncryptedAES128() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AESkeylength128.pdf"))),
@@ -299,7 +299,7 @@ public class TestPublicKeyEncryption {
     }
   }
 
-  internal virtual void testReadPubkeyEncryptedAES256() { {
+  internal virtual void TestReadPubkeyEncryptedAES256() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AESkeylength256.pdf"))),
@@ -326,7 +326,7 @@ public class TestPublicKeyEncryption {
     }
   }
 
-  internal virtual void testReadPubkeyEncryptedAES128withMetadataExposed() { {
+  internal virtual void TestReadPubkeyEncryptedAES128withMetadataExposed() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AES128ExposedMeta.pdf"))),
@@ -356,7 +356,7 @@ public class TestPublicKeyEncryption {
     }
   }
 
-  internal virtual void testReadPubkeyEncryptedAES256withMetadataExposed() { {
+  internal virtual void TestReadPubkeyEncryptedAES256withMetadataExposed() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AES256ExposedMeta.pdf"))),
@@ -415,11 +415,11 @@ public class TestPublicKeyEncryption {
   public void __Upstream_3873947612_1d92c973610ae4f0(int keyLength) {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.setUp();
+    this.SetUp();
     try {
-      this.testMultipleRecipients(keyLength);
+      this.TestMultipleRecipients(keyLength);
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
@@ -428,11 +428,11 @@ public class TestPublicKeyEncryption {
   public void __Upstream_4043582731_c225ac39cbf30c9b(int keyLength) {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.setUp();
+    this.SetUp();
     try {
-      this.testProtection(keyLength);
+      this.TestProtection(keyLength);
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
@@ -441,11 +441,11 @@ public class TestPublicKeyEncryption {
   public void __Upstream_4065797053_b63e19420a290445(int keyLength) {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.setUp();
+    this.SetUp();
     try {
-      this.testProtectionError(keyLength);
+      this.TestProtectionError(keyLength);
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
@@ -453,11 +453,11 @@ public class TestPublicKeyEncryption {
   public void __Upstream_3601995490_f0f6d7d426d86ab3() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.setUp();
+    this.SetUp();
     try {
-      this.testReadPubkeyEncryptedAES128();
+      this.TestReadPubkeyEncryptedAES128();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
@@ -465,11 +465,11 @@ public class TestPublicKeyEncryption {
   public void __Upstream_3262868265_fe3b991382e55840() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.setUp();
+    this.SetUp();
     try {
-      this.testReadPubkeyEncryptedAES128withMetadataExposed();
+      this.TestReadPubkeyEncryptedAES128withMetadataExposed();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
@@ -477,11 +477,11 @@ public class TestPublicKeyEncryption {
   public void __Upstream_3601996542_87034bfeb367923c() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.setUp();
+    this.SetUp();
     try {
-      this.testReadPubkeyEncryptedAES256();
+      this.TestReadPubkeyEncryptedAES256();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
@@ -489,18 +489,18 @@ public class TestPublicKeyEncryption {
   public void __Upstream_2676513165_01223b56d2f2e7dd() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.setUp();
+    this.SetUp();
     try {
-      this.testReadPubkeyEncryptedAES256withMetadataExposed();
+      this.TestReadPubkeyEncryptedAES256withMetadataExposed();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    init();
+    Init();
     return true;
   }
 

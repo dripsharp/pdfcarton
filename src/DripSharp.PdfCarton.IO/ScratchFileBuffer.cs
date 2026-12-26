@@ -30,20 +30,20 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
   private int pageCount = 0;
 
   internal ScratchFileBuffer(global::DripSharp.PdfCarton.IO.ScratchFile pageHandler) {
-    pageHandler.checkClosed();
+    pageHandler.CheckClosed();
     this.pageHandler = pageHandler;
-    this.pageSize = this.pageHandler.getPageSize();
-    this.addPage();
+    this.pageSize = this.pageHandler.GetPageSize();
+    this.AddPage();
   }
 
-  private void checkClosed() {
+  private void CheckClosed() {
     if ((this.pageHandler == default!)) {
       throw new global::System.IO.IOException("Buffer already closed");
     }
-    this.pageHandler.checkClosed();
+    this.pageHandler.CheckClosed();
   }
 
-  private void addPage() {
+  private void AddPage() {
     if ((unchecked((this.pageCount + 1)) >= this.pageIndexes.Length)) {
       int newSize = unchecked((this.pageIndexes.Length * 2));
       if ((newSize < this.pageIndexes.Length)) {
@@ -57,7 +57,7 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
         this.pageCount);
       this.pageIndexes = newPageIndexes;
     }
-    int newPageIdx = this.pageHandler.getNewPage();
+    int newPageIdx = this.pageHandler.GetNewPage();
     this.pageIndexes[this.pageCount] = newPageIdx;
     this.currentPagePositionInPageIndexes = this.pageCount;
     this.currentPageOffset = unchecked(((long)(this.pageCount) * this.pageSize));
@@ -70,22 +70,22 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
     return this.size;
   }
 
-  private bool ensureAvailableBytesInPage(bool addNewPageIfNeeded) {
+  private bool EnsureAvailableBytesInPage(bool addNewPageIfNeeded) {
     if ((this.positionInPage >= this.pageSize)) {
       if (this.currentPageContentChanged) {
-        this.pageHandler.writePage(this.pageIndexes[this.currentPagePositionInPageIndexes],
+        this.pageHandler.WritePage(this.pageIndexes[this.currentPagePositionInPageIndexes],
           this.currentPage);
         this.currentPageContentChanged = false;
       }
       if ((unchecked((this.currentPagePositionInPageIndexes + 1)) < this.pageCount)) {
         this.currentPage
-          = this.pageHandler.readPage(this.pageIndexes[++(this.currentPagePositionInPageIndexes)]);
+          = this.pageHandler.ReadPage(this.pageIndexes[++(this.currentPagePositionInPageIndexes)]);
         this.currentPageOffset = unchecked(((long)(this.currentPagePositionInPageIndexes)
           * this.pageSize));
         this.positionInPage = 0;
       } else {
         if (addNewPageIfNeeded) {
-          this.addPage();
+          this.AddPage();
         } else {
           return false;
         }
@@ -95,8 +95,8 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
   }
 
   public virtual void Write(int b) {
-    this.checkClosed();
-    this.ensureAvailableBytesInPage(true);
+    this.CheckClosed();
+    this.EnsureAvailableBytesInPage(true);
     this.currentPage[this.positionInPage++] = unchecked((byte)(unchecked((byte)(b))));
     this.currentPageContentChanged = true;
     if ((unchecked((this.currentPageOffset + this.positionInPage)) > this.size)) {
@@ -109,11 +109,11 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
   }
 
   public virtual void Write(byte[] b, int off, int len) {
-    this.checkClosed();
+    this.CheckClosed();
     int remain = len;
     int bOff = off;
     while ((remain > 0)) {
-      this.ensureAvailableBytesInPage(true);
+      this.EnsureAvailableBytesInPage(true);
       int bytesToWrite = global::System.Math.Min(remain, unchecked((this.pageSize
         - this.positionInPage)));
       global::DripSharp.Runtime.JavaCompat.ArrayCopy(b, bOff, this.currentPage, this.positionInPage,
@@ -129,11 +129,11 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
   }
 
   public void Clear() {
-    this.checkClosed();
-    this.pageHandler.markPagesAsFree(this.pageIndexes, 1, unchecked((this.pageCount - 1)));
+    this.CheckClosed();
+    this.pageHandler.MarkPagesAsFree(this.pageIndexes, 1, unchecked((this.pageCount - 1)));
     this.pageCount = 1;
     if ((this.currentPagePositionInPageIndexes > 0)) {
-      this.currentPage = this.pageHandler.readPage(this.pageIndexes[0]);
+      this.currentPage = this.pageHandler.ReadPage(this.pageIndexes[0]);
       this.currentPagePositionInPageIndexes = 0;
       this.currentPageOffset = 0;
     }
@@ -143,12 +143,12 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
   }
 
   public virtual long GetPosition() {
-    this.checkClosed();
+    this.CheckClosed();
     return unchecked((this.currentPageOffset + this.positionInPage));
   }
 
   public virtual void Seek(long seekToPosition) {
-    this.checkClosed();
+    this.CheckClosed();
     if ((seekToPosition > this.size)) {
       throw new global::System.IO.EndOfStreamException();
     }
@@ -161,7 +161,7 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
       this.positionInPage = (int)(unchecked((seekToPosition - this.currentPageOffset)));
     } else {
       if (this.currentPageContentChanged) {
-        this.pageHandler.writePage(this.pageIndexes[this.currentPagePositionInPageIndexes],
+        this.pageHandler.WritePage(this.pageIndexes[this.currentPagePositionInPageIndexes],
           this.currentPage);
         this.currentPageContentChanged = false;
       }
@@ -171,7 +171,7 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
         == 0) && (seekToPosition == this.size))) {
         newPagePosition--;
       }
-      this.currentPage = this.pageHandler.readPage(this.pageIndexes[newPagePosition]);
+      this.currentPage = this.pageHandler.ReadPage(this.pageIndexes[newPagePosition]);
       this.currentPagePositionInPageIndexes = newPagePosition;
       this.currentPageOffset = unchecked(((long)(this.currentPagePositionInPageIndexes)
         * this.pageSize));
@@ -184,23 +184,23 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
   }
 
   public virtual bool IsEOF() {
-    this.checkClosed();
+    this.CheckClosed();
     return (unchecked((this.currentPageOffset + this.positionInPage)) >= this.size);
   }
 
   public virtual int Read() {
-    this.checkClosed();
+    this.CheckClosed();
     if ((unchecked((this.currentPageOffset + this.positionInPage)) >= this.size)) {
       return unchecked(-1);
     }
-    if (!(this.ensureAvailableBytesInPage(false))) {
+    if (!(this.EnsureAvailableBytesInPage(false))) {
       throw new global::System.IO.IOException("Unexpectedly no bytes available for read in buffer.");
     }
     return (this.currentPage[this.positionInPage++] & 255);
   }
 
   public virtual int Read(byte[] b, int off, int len) {
-    this.checkClosed();
+    this.CheckClosed();
     if ((unchecked((this.currentPageOffset + this.positionInPage)) >= this.size)) {
       return unchecked(-1);
     }
@@ -209,7 +209,7 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
     int totalBytesRead = 0;
     int bOff = off;
     while ((remain > 0)) {
-      if (!(this.ensureAvailableBytesInPage(false))) {
+      if (!(this.EnsureAvailableBytesInPage(false))) {
         throw new global::System.IO.IOException("Unexpectedly no bytes available for read in buffer.");
       }
       int readBytes = global::System.Math.Min(remain, unchecked((this.pageSize
@@ -225,14 +225,14 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
   }
 
   public virtual void Dispose() {
-    this.close(true);
+    this.Close(true);
   }
 
-  internal virtual void close(bool removeBuffer) {
+  internal virtual void Close(bool removeBuffer) {
     if ((this.pageHandler != default!)) {
-      this.pageHandler.markPagesAsFree(this.pageIndexes, 0, this.pageCount);
+      this.pageHandler.MarkPagesAsFree(this.pageIndexes, 0, this.pageCount);
       if (removeBuffer) {
-        this.pageHandler.removeBuffer(this);
+        this.pageHandler.RemoveBuffer(this);
       }
       this.pageHandler = default!;
       this.pageIndexes = default!;

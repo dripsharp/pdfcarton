@@ -15,17 +15,17 @@ public class TestInvalidFiles {
 
   private static global::DripSharp.PdfCarton.Preflight.Integration.InvalidFileTester tester = null!;
 
-  internal static void setup() {
+  internal static void Setup() {
     global::DripSharp.PdfCarton.Preflight.Integration.TestInvalidFiles.tester
       = new global::DripSharp.PdfCarton.Preflight.Integration.InvalidFileTester(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.PdfCarton.Preflight.Integration.TestInvalidFiles.RESULTS_FILE));
   }
 
-  internal static void closeDown() {
+  internal static void CloseDown() {
     global::DripSharp.PdfCarton.Preflight.Integration.TestInvalidFiles.tester.After();
   }
 
-  internal virtual void validate(global::DripSharp.Runtime.JavaFile path, string expectedError) {
+  internal virtual void Validate(global::DripSharp.Runtime.JavaFile path, string expectedError) {
     global::DripSharp.Runtime.JavaFileBridge.Call(global::DripSharp.PdfCarton.Preflight.Integration.TestInvalidFiles.tester,
       "Validate", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string) },
       new object[] { (global::DripSharp.Runtime.JavaFile)path,
@@ -112,12 +112,12 @@ public class TestInvalidFiles {
   [Xunit.Theory]
   [Xunit.MemberData(nameof(__Data_4f8e2d78f7005180))]
   public void __Upstream_0726210838_5070e690d0a93f98(object path, string expectedError) {
-    setup();
+    Setup();
     try {
-      this.validate(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(path),
+      this.Validate(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(path),
         expectedError);
     } finally {
-      closeDown();
+      CloseDown();
     }
   }
 

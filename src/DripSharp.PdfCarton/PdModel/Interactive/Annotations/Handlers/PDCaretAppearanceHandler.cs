@@ -24,17 +24,17 @@ public class PDCaretAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationCaret annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationCaret)(this.getAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationCaret)(this.GetAnnotation()!);
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream
-          = this.getNormalAppearanceAsContentStream();
+          = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_54_40_0 = null!;
         try {
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = this.getColor();
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = this.GetColor();
           contentStream.SetStrokingColor(color);
           contentStream.SetNonStrokingColor(color);
-          this.setOpacity(contentStream, annotation.GetConstantOpacity());
-          global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.getRectangle();
+          this.SetOpacity(contentStream, annotation.GetConstantOpacity());
+          global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.GetRectangle();
           float rectWidth = rect.GetWidth();
           float rectHeight = rect.GetHeight();
           global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox

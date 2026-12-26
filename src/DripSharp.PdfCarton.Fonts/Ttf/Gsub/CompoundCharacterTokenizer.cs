@@ -14,16 +14,16 @@ public class CompoundCharacterTokenizer {
   private readonly global::System.Text.RegularExpressions.Regex regexExpression = null!;
 
   public CompoundCharacterTokenizer(global::System.Collections.Generic.ISet<string> compoundWords) {
-    this.validateCompoundWords(compoundWords);
+    this.ValidateCompoundWords(compoundWords);
     this.regexExpression
-      = global::DripSharp.Runtime.JavaCompat.CompileRegex(this.getRegexFromTokens(compoundWords));
+      = global::DripSharp.Runtime.JavaCompat.CompileRegex(this.GetRegexFromTokens(compoundWords));
   }
 
   public CompoundCharacterTokenizer(global::System.Text.RegularExpressions.Regex pattern) {
     this.regexExpression = pattern;
   }
 
-  private void validateCompoundWords(global::System.Collections.Generic.ISet<string> compoundWords) {
+  private void ValidateCompoundWords(global::System.Collections.Generic.ISet<string> compoundWords) {
     if (((compoundWords == default!)
       || global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(compoundWords))) {
       throw new global::System.ArgumentException("Compound words cannot be null or empty");
@@ -68,7 +68,7 @@ public class CompoundCharacterTokenizer {
     return tokens;
   }
 
-  private string getRegexFromTokens(global::System.Collections.Generic.ISet<string> compoundWords) {
+  private string GetRegexFromTokens(global::System.Collections.Generic.ISet<string> compoundWords) {
     global::DripSharp.Runtime.JavaStringJoiner sj
       = new global::DripSharp.Runtime.JavaStringJoiner(")|(", "(", ")");
     global::DripSharp.Runtime.JavaCompat.ForEach(compoundWords, (value0)

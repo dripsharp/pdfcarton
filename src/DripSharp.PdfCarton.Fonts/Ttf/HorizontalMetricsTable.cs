@@ -23,7 +23,7 @@ public class HorizontalMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
 
   }
 
-  internal override void read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable hHeader = ttf.GetHorizontalHeader();
     if ((hHeader == default!)) {

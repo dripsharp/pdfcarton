@@ -7,11 +7,11 @@ namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 public class JPEGFactoryTest {
   private static readonly global::DripSharp.Runtime.JavaFile TESTRESULTSDIR;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR);
   }
 
-  internal virtual void testCreateFromStream() { {
+  internal virtual void TestCreateFromStream() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_77_25_0 = null!;
@@ -33,11 +33,11 @@ public class JPEGFactoryTest {
               344, 287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
               global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
               global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
-            global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document,
+            global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
               ximage,
               global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
               global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpegrgbstream.pdf"));
-            this.checkJpegStream(global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
+            this.CheckJpegStream(global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
               global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpegrgbstream.pdf"),
               is2);
           } catch (global::System.Exception __dripsharpCaught_79_26_0) {
@@ -61,7 +61,7 @@ public class JPEGFactoryTest {
     }
   }
 
-  internal virtual void testCreateFromStreamCMYK() { {
+  internal virtual void TestCreateFromStreamCMYK() { {
       global::System.IO.Stream is1
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpegcmyk.jpg"));
@@ -81,11 +81,11 @@ public class JPEGFactoryTest {
             287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceCMYK.Instance.GetName()));
-          global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document,
+          global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
             ximage,
             global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpegcmykstream.pdf"));
-          this.checkJpegStream(global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
+          this.CheckJpegStream(global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpegcmykstream.pdf"),
             is2);
         } catch (global::System.Exception __dripsharpCaught_97_26_0) {
@@ -103,7 +103,7 @@ public class JPEGFactoryTest {
     }
   }
 
-  internal virtual void testCreateFromStream256() { {
+  internal virtual void TestCreateFromStream256() { {
       global::System.IO.Stream is1
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpeg256.jpg"));
@@ -123,11 +123,11 @@ public class JPEGFactoryTest {
             287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
-          global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document,
+          global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
             ximage,
             global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpeg256stream.pdf"));
-          this.checkJpegStream(global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
+          this.CheckJpegStream(global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpeg256stream.pdf"), is2);
         } catch (global::System.Exception __dripsharpCaught_116_26_0) {
           __dripsharpPrimary_116_26_0 = __dripsharpCaught_116_26_0;
@@ -144,7 +144,7 @@ public class JPEGFactoryTest {
     }
   }
 
-  internal virtual void testCreateFromImageRGB() { {
+  internal virtual void TestCreateFromImageRGB() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpeg.jpg"));
@@ -164,7 +164,7 @@ public class JPEGFactoryTest {
           287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document,
+        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
           ximage, global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpegrgb.pdf"));
       } catch (global::System.Exception __dripsharpCaught_134_26_0) {
@@ -176,7 +176,7 @@ public class JPEGFactoryTest {
     }
   }
 
-  internal virtual void testCreateFromImage256() { {
+  internal virtual void TestCreateFromImage256() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpeg256.jpg"));
@@ -196,7 +196,7 @@ public class JPEGFactoryTest {
           287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document,
+        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
           ximage, global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpeg256.pdf"));
       } catch (global::System.Exception __dripsharpCaught_153_26_0) {
@@ -208,7 +208,7 @@ public class JPEGFactoryTest {
     }
   }
 
-  internal virtual void testCreateFromImageINT_ARGB() {
+  internal virtual void TestCreateFromImageINT_ARGB() {
     if ((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "java.runtime.name")), "OpenJDK Runtime Environment")
       && ((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -261,7 +261,7 @@ public class JPEGFactoryTest {
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
         global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.GetSoftMask().GetImage()) > global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
           10)), null);
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document,
+        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
           ximage, global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpeg-intargb.pdf"));
       } catch (global::System.Exception __dripsharpCaught_181_26_0) {
@@ -273,7 +273,7 @@ public class JPEGFactoryTest {
     }
   }
 
-  internal virtual void testCreateFromImage4BYTE_ABGR() {
+  internal virtual void TestCreateFromImage4BYTE_ABGR() {
     if ((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "java.runtime.name")), "OpenJDK Runtime Environment")
       && ((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -326,7 +326,7 @@ public class JPEGFactoryTest {
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
         global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.GetSoftMask().GetImage()) > global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
           10)), null);
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document,
+        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
           ximage, global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpeg-4bargb.pdf"));
       } catch (global::System.Exception __dripsharpCaught_228_26_0) {
@@ -338,7 +338,7 @@ public class JPEGFactoryTest {
     }
   }
 
-  internal virtual void testCreateFromImageUSHORT_555_RGB() {
+  internal virtual void TestCreateFromImageUSHORT_555_RGB() {
     if ((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "java.runtime.name")), "OpenJDK Runtime Environment")
       && ((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -385,7 +385,7 @@ public class JPEGFactoryTest {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
         global::DripSharp.Testing.JavaAssertions.Null(ximage.GetSoftMask(), null);
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document,
+        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
           ximage, global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpeg-ushort555rgb.pdf"));
       } catch (global::System.Exception __dripsharpCaught_276_26_0) {
@@ -397,7 +397,7 @@ public class JPEGFactoryTest {
     }
   }
 
-  internal virtual void testPDFBox5137() {
+  internal virtual void TestPDFBox5137() {
     byte[] ba
       = global::DripSharp.Runtime.JavaCompat.ReadAllBytes(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.PathOf(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -411,15 +411,15 @@ public class JPEGFactoryTest {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document, ximage,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-5196-lotus.pdf"));
-    this.checkJpegStream(global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
+    this.CheckJpegStream(global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-5196-lotus.pdf"),
       global::DripSharp.Runtime.JavaCompat.NewMemoryStream(ba));
   }
 
-  private void checkJpegStream(global::DripSharp.Runtime.JavaFile testResultsDir, string filename,
+  private void CheckJpegStream(global::DripSharp.Runtime.JavaFile testResultsDir, string filename,
     global::System.IO.Stream expected) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
@@ -459,7 +459,7 @@ public class JPEGFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateFromImage256();
+      this.TestCreateFromImage256();
     } finally {
     }
   }
@@ -469,7 +469,7 @@ public class JPEGFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateFromImage4BYTE_ABGR();
+      this.TestCreateFromImage4BYTE_ABGR();
     } finally {
     }
   }
@@ -479,7 +479,7 @@ public class JPEGFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateFromImageINT_ARGB();
+      this.TestCreateFromImageINT_ARGB();
     } finally {
     }
   }
@@ -489,7 +489,7 @@ public class JPEGFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateFromImageRGB();
+      this.TestCreateFromImageRGB();
     } finally {
     }
   }
@@ -499,7 +499,7 @@ public class JPEGFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateFromImageUSHORT_555_RGB();
+      this.TestCreateFromImageUSHORT_555_RGB();
     } finally {
     }
   }
@@ -509,7 +509,7 @@ public class JPEGFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateFromStream();
+      this.TestCreateFromStream();
     } finally {
     }
   }
@@ -519,7 +519,7 @@ public class JPEGFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateFromStream256();
+      this.TestCreateFromStream256();
     } finally {
     }
   }
@@ -529,7 +529,7 @@ public class JPEGFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateFromStreamCMYK();
+      this.TestCreateFromStreamCMYK();
     } finally {
     }
   }
@@ -539,7 +539,7 @@ public class JPEGFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFBox5137();
+      this.TestPDFBox5137();
     } finally {
     }
   }
@@ -547,7 +547,7 @@ public class JPEGFactoryTest {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

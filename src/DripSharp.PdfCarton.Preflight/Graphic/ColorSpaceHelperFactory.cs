@@ -43,9 +43,9 @@ public class ColorSpaceHelperFactory {
 
     private ColorSpaceRestriction() {}
 
-    public static ColorSpaceRestriction[] values()
+    public static ColorSpaceRestriction[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<ColorSpaceRestriction>();
-    public static ColorSpaceRestriction valueOf(string name)
+    public static ColorSpaceRestriction ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<ColorSpaceRestriction>(name);
 
     public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

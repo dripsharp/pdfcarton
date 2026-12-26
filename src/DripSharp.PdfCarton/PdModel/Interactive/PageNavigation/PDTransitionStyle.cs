@@ -71,9 +71,9 @@ public sealed class PDTransitionStyle {
 
   private PDTransitionStyle() {}
 
-  public static PDTransitionStyle[] values()
+  public static PDTransitionStyle[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<PDTransitionStyle>();
-  public static PDTransitionStyle valueOf(string name)
+  public static PDTransitionStyle ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<PDTransitionStyle>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

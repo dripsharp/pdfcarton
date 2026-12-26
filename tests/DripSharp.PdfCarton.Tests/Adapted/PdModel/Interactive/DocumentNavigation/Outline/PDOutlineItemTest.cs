@@ -17,7 +17,7 @@ public class PDOutlineItemTest {
   private global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newSibling
     = null!;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.root
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     this.first
@@ -32,7 +32,7 @@ public class PDOutlineItemTest {
     this.newSibling.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
   }
 
-  internal virtual void insertSiblingAfter_OpenChildToOpenParent() {
+  internal virtual void InsertSiblingAfter_OpenChildToOpenParent() {
     this.newSibling.OpenNode();
     this.root.OpenNode();
     global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.GetOpenCount(), null);
@@ -44,7 +44,7 @@ public class PDOutlineItemTest {
     global::DripSharp.Testing.JavaAssertions.Equal(5, this.root.GetOpenCount(), null);
   }
 
-  internal virtual void insertSiblingBefore_OpenChildToOpenParent() {
+  internal virtual void InsertSiblingBefore_OpenChildToOpenParent() {
     this.newSibling.OpenNode();
     this.root.OpenNode();
     global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.GetOpenCount(), null);
@@ -56,7 +56,7 @@ public class PDOutlineItemTest {
     global::DripSharp.Testing.JavaAssertions.Equal(5, this.root.GetOpenCount(), null);
   }
 
-  internal virtual void insertSiblingAfter_OpenChildToClosedParent() {
+  internal virtual void InsertSiblingAfter_OpenChildToClosedParent() {
     this.newSibling.OpenNode();
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.GetOpenCount(), null);
     this.first.InsertSiblingAfter(this.newSibling);
@@ -67,7 +67,7 @@ public class PDOutlineItemTest {
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-5), this.root.GetOpenCount(), null);
   }
 
-  internal virtual void insertSiblingBefore_OpenChildToClosedParent() {
+  internal virtual void InsertSiblingBefore_OpenChildToClosedParent() {
     this.newSibling.OpenNode();
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.GetOpenCount(), null);
     this.second.InsertSiblingBefore(this.newSibling);
@@ -78,7 +78,7 @@ public class PDOutlineItemTest {
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-5), this.root.GetOpenCount(), null);
   }
 
-  internal virtual void insertSiblingAfter_ClosedChildToOpenParent() {
+  internal virtual void InsertSiblingAfter_ClosedChildToOpenParent() {
     this.root.OpenNode();
     global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.GetOpenCount(), null);
     this.first.InsertSiblingAfter(this.newSibling);
@@ -89,7 +89,7 @@ public class PDOutlineItemTest {
     global::DripSharp.Testing.JavaAssertions.Equal(3, this.root.GetOpenCount(), null);
   }
 
-  internal virtual void insertSiblingBefore_ClosedChildToOpenParent() {
+  internal virtual void InsertSiblingBefore_ClosedChildToOpenParent() {
     this.root.OpenNode();
     global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.GetOpenCount(), null);
     this.second.InsertSiblingBefore(this.newSibling);
@@ -100,7 +100,7 @@ public class PDOutlineItemTest {
     global::DripSharp.Testing.JavaAssertions.Equal(3, this.root.GetOpenCount(), null);
   }
 
-  internal virtual void insertSiblingAfter_ClosedChildToClosedParent() {
+  internal virtual void InsertSiblingAfter_ClosedChildToClosedParent() {
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.GetOpenCount(), null);
     this.first.InsertSiblingAfter(this.newSibling);
     global::DripSharp.Testing.JavaAssertions.Equal(this.first.GetNextSibling(), this.newSibling,
@@ -110,7 +110,7 @@ public class PDOutlineItemTest {
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-3), this.root.GetOpenCount(), null);
   }
 
-  internal virtual void insertSiblingBefore_ClosedChildToClosedParent() {
+  internal virtual void InsertSiblingBefore_ClosedChildToClosedParent() {
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.GetOpenCount(), null);
     this.second.InsertSiblingBefore(this.newSibling);
     global::DripSharp.Testing.JavaAssertions.Equal(this.first.GetNextSibling(), this.newSibling,
@@ -120,7 +120,7 @@ public class PDOutlineItemTest {
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-3), this.root.GetOpenCount(), null);
   }
 
-  internal virtual void insertSiblingTop() {
+  internal virtual void InsertSiblingTop() {
     global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetFirstChild(), this.first, null);
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newSibling
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
@@ -130,7 +130,7 @@ public class PDOutlineItemTest {
     global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetFirstChild(), newSibling, null);
   }
 
-  internal virtual void insertSiblingTopNoParent() {
+  internal virtual void InsertSiblingTopNoParent() {
     global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetFirstChild(), this.first, null);
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newSibling
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
@@ -139,7 +139,7 @@ public class PDOutlineItemTest {
       null);
   }
 
-  internal virtual void insertSiblingBottom() {
+  internal virtual void InsertSiblingBottom() {
     global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetLastChild(), this.second, null);
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newSibling
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
@@ -148,7 +148,7 @@ public class PDOutlineItemTest {
     global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetLastChild(), newSibling, null);
   }
 
-  internal virtual void insertSiblingBottomNoParent() {
+  internal virtual void InsertSiblingBottomNoParent() {
     global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetLastChild(), this.second, null);
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newSibling
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
@@ -156,7 +156,7 @@ public class PDOutlineItemTest {
     global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetNextSibling(), newSibling, null);
   }
 
-  internal virtual void cannotInsertSiblingBeforeAList() {
+  internal virtual void CannotInsertSiblingBeforeAList() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem child
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     child.InsertSiblingAfter(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
@@ -165,7 +165,7 @@ public class PDOutlineItemTest {
       => this.root.InsertSiblingBefore(child), null);
   }
 
-  internal virtual void cannotInsertSiblingAfterAList() {
+  internal virtual void CannotInsertSiblingAfterAList() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem child
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     child.InsertSiblingAfter(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
@@ -176,126 +176,126 @@ public class PDOutlineItemTest {
 
   [Xunit.Fact]
   public void __Upstream_2259716681_a348b7c1a6c12663() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.cannotInsertSiblingAfterAList();
+      this.CannotInsertSiblingAfterAList();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0533712634_9003401d8d3b37ca() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.cannotInsertSiblingBeforeAList();
+      this.CannotInsertSiblingBeforeAList();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2892900021_4623ecb9c6608d6d() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.insertSiblingAfter_ClosedChildToClosedParent();
+      this.InsertSiblingAfter_ClosedChildToClosedParent();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3941933267_10febf76233b6048() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.insertSiblingAfter_ClosedChildToOpenParent();
+      this.InsertSiblingAfter_ClosedChildToOpenParent();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0024233495_5aacb0528b05f101() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.insertSiblingAfter_OpenChildToClosedParent();
+      this.InsertSiblingAfter_OpenChildToClosedParent();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3518836917_92b2f68fb733494e() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.insertSiblingAfter_OpenChildToOpenParent();
+      this.InsertSiblingAfter_OpenChildToOpenParent();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2446638986_8e4b340a91539cfc() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.insertSiblingBefore_ClosedChildToClosedParent();
+      this.InsertSiblingBefore_ClosedChildToClosedParent();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2842028776_a8234c4f9c660182() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.insertSiblingBefore_ClosedChildToOpenParent();
+      this.InsertSiblingBefore_ClosedChildToOpenParent();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3219296300_3feb51de1edf43c5() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.insertSiblingBefore_OpenChildToClosedParent();
+      this.InsertSiblingBefore_OpenChildToClosedParent();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3969088522_5fea060c1b3795eb() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.insertSiblingBefore_OpenChildToOpenParent();
+      this.InsertSiblingBefore_OpenChildToOpenParent();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2783475028_be560c283b96f79b() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.insertSiblingBottom();
+      this.InsertSiblingBottom();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1335309119_a992f4ceda7ad85f() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.insertSiblingBottomNoParent();
+      this.InsertSiblingBottomNoParent();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3905674956_b6717cd8c4a463a2() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.insertSiblingTop();
+      this.InsertSiblingTop();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2434114743_eab58af05d7c80e1() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.insertSiblingTopNoParent();
+      this.InsertSiblingTopNoParent();
     } finally {
     }
   }

@@ -37,25 +37,25 @@ internal sealed class ToUnicodeWriter {
   public void WriteTo(global::System.IO.Stream @out) {
     global::System.IO.TextWriter writer = new global::System.IO.StreamWriter(@out,
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    this.writeLine(writer, "/CIDInit /ProcSet findresource begin");
-    this.writeLine(writer, "12 dict begin\n");
-    this.writeLine(writer, "begincmap");
-    this.writeLine(writer, "/CIDSystemInfo");
-    this.writeLine(writer, "<< /Registry (Adobe)");
-    this.writeLine(writer, "/Ordering (UCS)");
-    this.writeLine(writer, "/Supplement 0");
-    this.writeLine(writer, ">> def\n");
-    this.writeLine(writer,
+    this.WriteLine(writer, "/CIDInit /ProcSet findresource begin");
+    this.WriteLine(writer, "12 dict begin\n");
+    this.WriteLine(writer, "begincmap");
+    this.WriteLine(writer, "/CIDSystemInfo");
+    this.WriteLine(writer, "<< /Registry (Adobe)");
+    this.WriteLine(writer, "/Ordering (UCS)");
+    this.WriteLine(writer, "/Supplement 0");
+    this.WriteLine(writer, ">> def\n");
+    this.WriteLine(writer,
       global::DripSharp.Runtime.JavaCompat.Concat("/CMapName /Adobe-Identity-UCS", " def"));
-    this.writeLine(writer, "/CMapType 2 def\n");
+    this.WriteLine(writer, "/CMapType 2 def\n");
     if ((this.wMode != 0)) {
-      this.writeLine(writer,
+      this.WriteLine(writer,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("/WMode /",
         this.wMode), " def"));
     }
-    this.writeLine(writer, "1 begincodespacerange");
-    this.writeLine(writer, "<0000> <FFFF>");
-    this.writeLine(writer, "endcodespacerange\n");
+    this.WriteLine(writer, "1 begincodespacerange");
+    this.WriteLine(writer, "<0000> <FFFF>");
+    this.WriteLine(writer, "endcodespacerange\n");
     global::System.Collections.Generic.IList<int> srcFrom
       = new global::System.Collections.Generic.List<int>();
     global::System.Collections.Generic.IList<int> srcTo
@@ -65,7 +65,7 @@ internal sealed class ToUnicodeWriter {
     global::DripSharp.Runtime.JavaMapEntry<int, string> prev = default!;
     foreach (global::DripSharp.Runtime.JavaMapEntry<int,
       string> next in global::DripSharp.Runtime.JavaCompat.MapEntrySet(this.cidToUnicode)) {
-      if (global::DripSharp.PdfCarton.PdModel.Font.ToUnicodeWriter.allowCIDToUnicodeRange(prev!,
+      if (global::DripSharp.PdfCarton.PdModel.Font.ToUnicodeWriter.AllowCIDToUnicodeRange(prev!,
         next)) {
         global::DripSharp.Runtime.JavaCompat.ListSet(srcTo,
           unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(srcTo) - 1)), next.Key);
@@ -103,32 +103,32 @@ internal sealed class ToUnicodeWriter {
           index)));
         writer.Write(">\n");
       }
-      this.writeLine(writer, "endbfrange\n");
+      this.WriteLine(writer, "endbfrange\n");
     }
-    this.writeLine(writer, "endcmap");
-    this.writeLine(writer, "CMapName currentdict /CMap defineresource pop");
-    this.writeLine(writer, "end");
-    this.writeLine(writer, "end");
+    this.WriteLine(writer, "endcmap");
+    this.WriteLine(writer, "CMapName currentdict /CMap defineresource pop");
+    this.WriteLine(writer, "end");
+    this.WriteLine(writer, "end");
     writer.Flush();
   }
 
-  private void writeLine(global::System.IO.TextWriter writer, string text) {
+  private void WriteLine(global::System.IO.TextWriter writer, string text) {
     writer.Write(text);
     global::DripSharp.Runtime.JavaCompat.WriterWriteCharCode(writer, (int)('\n'));
   }
 
-  internal static bool allowCIDToUnicodeRange(global::DripSharp.Runtime.JavaMapEntry<int,
+  internal static bool AllowCIDToUnicodeRange(global::DripSharp.Runtime.JavaMapEntry<int,
     string> prev, global::DripSharp.Runtime.JavaMapEntry<int, string> next) {
     if (((prev == default!) || (next == default!))) {
       return false;
     }
-    return (global::DripSharp.PdfCarton.PdModel.Font.ToUnicodeWriter.allowCodeRange((int)(prev.Key),
+    return (global::DripSharp.PdfCarton.PdModel.Font.ToUnicodeWriter.AllowCodeRange((int)(prev.Key),
       (int)(next.Key))
-      && global::DripSharp.PdfCarton.PdModel.Font.ToUnicodeWriter.allowDestinationRange(prev.Value,
+      && global::DripSharp.PdfCarton.PdModel.Font.ToUnicodeWriter.AllowDestinationRange(prev.Value,
       next.Value));
   }
 
-  internal static bool allowCodeRange(int prev, int next) {
+  internal static bool AllowCodeRange(int prev, int next) {
     if ((unchecked((prev + 1)) != next)) {
       return false;
     }
@@ -139,13 +139,13 @@ internal sealed class ToUnicodeWriter {
     return ((prevH == nextH) && (prevL < nextL));
   }
 
-  internal static bool allowDestinationRange(string prev, string next) {
+  internal static bool AllowDestinationRange(string prev, string next) {
     if (((prev.Length == 0) || (next.Length == 0))) {
       return false;
     }
     int prevCode = global::DripSharp.Runtime.JavaCompat.CodePointAt(prev, 0);
     int nextCode = global::DripSharp.Runtime.JavaCompat.CodePointAt(next, 0);
-    return (global::DripSharp.PdfCarton.PdModel.Font.ToUnicodeWriter.allowCodeRange(prevCode,
+    return (global::DripSharp.PdfCarton.PdModel.Font.ToUnicodeWriter.AllowCodeRange(prevCode,
       nextCode) && (global::DripSharp.Runtime.JavaCompat.StringCodePointCount(prev, 0, prev.Length)
       == 1));
   }

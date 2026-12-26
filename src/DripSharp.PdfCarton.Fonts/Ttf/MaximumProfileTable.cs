@@ -163,7 +163,7 @@ public class MaximumProfileTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTabl
     this.version = versionValue;
   }
 
-  internal override void read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     this.version = data.Read32Fixed();
     this.numGlyphs = data.ReadUnsignedShort();

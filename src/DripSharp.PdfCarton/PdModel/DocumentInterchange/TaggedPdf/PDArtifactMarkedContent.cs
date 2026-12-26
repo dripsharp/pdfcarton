@@ -27,26 +27,26 @@ public class PDArtifactMarkedContent
   }
 
   public virtual bool IsTopAttached() {
-    return this.isAttached("Top");
+    return this.IsAttached("Top");
   }
 
   public virtual bool IsBottomAttached() {
-    return this.isAttached("Bottom");
+    return this.IsAttached("Bottom");
   }
 
   public virtual bool IsLeftAttached() {
-    return this.isAttached("Left");
+    return this.IsAttached("Left");
   }
 
   public virtual bool IsRightAttached() {
-    return this.isAttached("Right");
+    return this.IsAttached("Right");
   }
 
   public virtual string GetSubtype() {
     return this.GetProperties().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype);
   }
 
-  private bool isAttached(string edge) {
+  private bool IsAttached(string edge) {
     global::DripSharp.PdfCarton.Cos.COSArray a
       = this.GetProperties().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Attached);
     if ((a != default!)) {

@@ -5,13 +5,13 @@
 namespace DripSharp.PdfCarton.Preflight.Metadata;
 
 public class TestMetadataFiles {
-  internal virtual void validate() {
+  internal virtual void Validate() {
     string testfileDirectory = "src/test/resources/org/apache/pdfbox/preflight/metadata/";
     global::DripSharp.Runtime.JavaFile validFile
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.Runtime.JavaCompat.Concat(testfileDirectory,
       "PDFAMetaDataValidationTestTrailingNul.pdf")));
-    global::DripSharp.Testing.JavaAssertions.True(this.checkPDF(validFile),
+    global::DripSharp.Testing.JavaAssertions.True(this.CheckPDF(validFile),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Metadata test file ",
       validFile), " has to be valid ")));
@@ -19,7 +19,7 @@ public class TestMetadataFiles {
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.Runtime.JavaCompat.Concat(testfileDirectory,
       "PDFAMetaDataValidationTestTrailingSpaces.pdf")));
-    global::DripSharp.Testing.JavaAssertions.False(this.checkPDF(invalidFile1),
+    global::DripSharp.Testing.JavaAssertions.False(this.CheckPDF(invalidFile1),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Metadata test file ",
       invalidFile1), " has to be invalid ")));
@@ -27,7 +27,7 @@ public class TestMetadataFiles {
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.Runtime.JavaCompat.Concat(testfileDirectory,
       "PDFAMetaDataValidationTestTrailingControlChar.pdf")));
-    global::DripSharp.Testing.JavaAssertions.False(this.checkPDF(invalidFile2),
+    global::DripSharp.Testing.JavaAssertions.False(this.CheckPDF(invalidFile2),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Metadata test file ",
       invalidFile2), " has to be invalid ")));
@@ -35,7 +35,7 @@ public class TestMetadataFiles {
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.Runtime.JavaCompat.Concat(testfileDirectory,
       "PDFAMetaDataValidationTestMiddleNul.pdf")));
-    global::DripSharp.Testing.JavaAssertions.False(this.checkPDF(invalidFile3),
+    global::DripSharp.Testing.JavaAssertions.False(this.CheckPDF(invalidFile3),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Metadata test file ",
       invalidFile3), " has to be invalid ")));
@@ -43,13 +43,13 @@ public class TestMetadataFiles {
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.Runtime.JavaCompat.Concat(testfileDirectory,
       "PDFAMetaDataValidationTestMiddleControlChar.pdf")));
-    global::DripSharp.Testing.JavaAssertions.False(this.checkPDF(invalidFile4),
+    global::DripSharp.Testing.JavaAssertions.False(this.CheckPDF(invalidFile4),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Metadata test file ",
       invalidFile4), " has to be invalid ")));
   }
 
-  private bool checkPDF(global::DripSharp.Runtime.JavaFile pdf) {
+  private bool CheckPDF(global::DripSharp.Runtime.JavaFile pdf) {
     bool testResult = false;
     if (global::System.IO.File.Exists(pdf.FullName)) {
       global::DripSharp.PdfCarton.Preflight.ValidationResult result = default!;
@@ -73,7 +73,7 @@ public class TestMetadataFiles {
   [Xunit.Fact]
   public void __Upstream_0726210838_3966aa54e178caab() {
     try {
-      this.validate();
+      this.Validate();
     } finally {
     }
   }

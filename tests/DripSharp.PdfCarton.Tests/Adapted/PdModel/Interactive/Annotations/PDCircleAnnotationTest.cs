@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 
 public class PDCircleAnnotationTest {
-  internal virtual void createDefaultCircleAnnotation() {
+  internal virtual void CreateDefaultCircleAnnotation() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationCircle();
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Annot,
@@ -18,7 +18,7 @@ public class PDCircleAnnotationTest {
   [Xunit.Fact]
   public void __Upstream_0827200484_506479fc8b523d9e() {
     try {
-      this.createDefaultCircleAnnotation();
+      this.CreateDefaultCircleAnnotation();
     } finally {
     }
   }

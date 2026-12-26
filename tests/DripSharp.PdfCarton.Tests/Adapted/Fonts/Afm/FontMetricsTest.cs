@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Afm;
 
 public class FontMetricsTest {
-  internal virtual void testFontMetricsNames() {
+  internal virtual void TestFontMetricsNames() {
     global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics
       = new global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics();
     fontMetrics.SetFontName(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -34,7 +34,7 @@ public class FontMetricsTest {
       => global::DripSharp.Runtime.JavaCompat.Add(comments, "comment"), null);
   }
 
-  internal virtual void testFontMetricsSimpleValues() {
+  internal virtual void TestFontMetricsSimpleValues() {
     global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics
       = new global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics();
     fontMetrics.SetAFMVersion(4.3F);
@@ -85,7 +85,7 @@ public class FontMetricsTest {
     global::DripSharp.Testing.JavaAssertions.True(fontMetrics.GetIsFixedPitch(), null);
   }
 
-  internal virtual void testFontMetricsComplexValues() {
+  internal virtual void TestFontMetricsComplexValues() {
     global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics
       = new global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics();
     fontMetrics.SetFontBBox(new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox((float)(10),
@@ -110,7 +110,7 @@ public class FontMetricsTest {
       (float)(0));
   }
 
-  internal virtual void testMetricSets() {
+  internal virtual void TestMetricSets() {
     global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics
       = new global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics();
     fontMetrics.SetMetricSets(1);
@@ -121,7 +121,7 @@ public class FontMetricsTest {
       => fontMetrics.SetMetricSets(3), null);
   }
 
-  internal virtual void testCharMetrics() {
+  internal virtual void TestCharMetrics() {
     global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics
       = new global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics();
     global::DripSharp.Testing.JavaAssertions.Equal(0,
@@ -137,7 +137,7 @@ public class FontMetricsTest {
       => global::DripSharp.Runtime.JavaCompat.Add(charMetrics, charMetric), null);
   }
 
-  internal virtual void testComposites() {
+  internal virtual void TestComposites() {
     global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics
       = new global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics();
     global::DripSharp.Testing.JavaAssertions.Equal(0,
@@ -154,7 +154,7 @@ public class FontMetricsTest {
       => global::DripSharp.Runtime.JavaCompat.Add(composites, composite), null);
   }
 
-  internal virtual void testKernData() {
+  internal virtual void TestKernData() {
     global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics
       = new global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics();
     global::DripSharp.Testing.JavaAssertions.Equal(0,
@@ -202,7 +202,7 @@ public class FontMetricsTest {
       => global::DripSharp.Runtime.JavaCompat.Add(trackKerns, trackKern), null);
   }
 
-  internal virtual void testCharMetricDimensions() {
+  internal virtual void TestCharMetricDimensions() {
     global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics
       = new global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics();
     global::DripSharp.Testing.JavaAssertions.Equal((float)(0),
@@ -256,7 +256,7 @@ public class FontMetricsTest {
   [Xunit.Fact]
   public void __Upstream_3561069765_1bfbda74ba98f3e7() {
     try {
-      this.testCharMetricDimensions();
+      this.TestCharMetricDimensions();
     } finally {
     }
   }
@@ -264,7 +264,7 @@ public class FontMetricsTest {
   [Xunit.Fact]
   public void __Upstream_0928885915_13ac2f8fcce28f88() {
     try {
-      this.testCharMetrics();
+      this.TestCharMetrics();
     } finally {
     }
   }
@@ -272,7 +272,7 @@ public class FontMetricsTest {
   [Xunit.Fact]
   public void __Upstream_0990769406_0d05b82250443ad7() {
     try {
-      this.testComposites();
+      this.TestComposites();
     } finally {
     }
   }
@@ -280,7 +280,7 @@ public class FontMetricsTest {
   [Xunit.Fact]
   public void __Upstream_0178127760_ce555ae51da17a4e() {
     try {
-      this.testFontMetricsComplexValues();
+      this.TestFontMetricsComplexValues();
     } finally {
     }
   }
@@ -288,7 +288,7 @@ public class FontMetricsTest {
   [Xunit.Fact]
   public void __Upstream_3628379878_732f01d4d2f2e286() {
     try {
-      this.testFontMetricsNames();
+      this.TestFontMetricsNames();
     } finally {
     }
   }
@@ -296,7 +296,7 @@ public class FontMetricsTest {
   [Xunit.Fact]
   public void __Upstream_1083189270_1652522fd5de55ab() {
     try {
-      this.testFontMetricsSimpleValues();
+      this.TestFontMetricsSimpleValues();
     } finally {
     }
   }
@@ -304,7 +304,7 @@ public class FontMetricsTest {
   [Xunit.Fact]
   public void __Upstream_3174960274_20cb2d14231b918d() {
     try {
-      this.testKernData();
+      this.TestKernData();
     } finally {
     }
   }
@@ -312,7 +312,7 @@ public class FontMetricsTest {
   [Xunit.Fact]
   public void __Upstream_0822867027_811752a1741f29fd() {
     try {
-      this.testMetricSets();
+      this.TestMetricSets();
     } finally {
     }
   }

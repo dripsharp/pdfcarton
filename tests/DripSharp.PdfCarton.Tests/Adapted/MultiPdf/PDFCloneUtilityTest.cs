@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.MultiPdf;
 
 public class PDFCloneUtilityTest {
-  internal virtual void testClonePDFWithCosArrayStream() { {
+  internal virtual void TestClonePDFWithCosArrayStream() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument srcDoc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_57_25_0 = null!;
@@ -25,7 +25,7 @@ public class PDFCloneUtilityTest {
             true).Dispose();
           global::DripSharp.PdfCarton.MultiPdf.PDFCloneUtility cloner
             = new global::DripSharp.PdfCarton.MultiPdf.PDFCloneUtility(dstDoc);
-          global::DripSharp.Testing.JavaAssertions.Equal(dstDoc, cloner.getDestination(), null);
+          global::DripSharp.Testing.JavaAssertions.Equal(dstDoc, cloner.GetDestination(), null);
           global::DripSharp.PdfCarton.Cos.COSDictionary clonedPageDictionary
             = cloner.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSDictionary>(pdPage.GetCOSObject());
           global::DripSharp.PdfCarton.PdModel.PDPage clonedPage
@@ -48,7 +48,7 @@ public class PDFCloneUtilityTest {
     }
   }
 
-  internal virtual void testClonePDFWithCosArrayStream2() {
+  internal virtual void TestClonePDFWithCosArrayStream2() {
     string TESTDIR = "target/test-output/clone/";
     string CLONESRC = "clone-src.pdf";
     string CLONEDST = "clone-dst.pdf";
@@ -202,7 +202,7 @@ public class PDFCloneUtilityTest {
     }
   }
 
-  internal virtual void testDirectIndirect() { {
+  internal virtual void TestDirectIndirect() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc1
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_150_25_0 = null!;
@@ -243,7 +243,7 @@ public class PDFCloneUtilityTest {
   [Xunit.Fact]
   public void __Upstream_2475150079_4c619884d9c6175a() {
     try {
-      this.testClonePDFWithCosArrayStream();
+      this.TestClonePDFWithCosArrayStream();
     } finally {
     }
   }
@@ -251,7 +251,7 @@ public class PDFCloneUtilityTest {
   [Xunit.Fact]
   public void __Upstream_3715208467_568a90fefd3031e2() {
     try {
-      this.testClonePDFWithCosArrayStream2();
+      this.TestClonePDFWithCosArrayStream2();
     } finally {
     }
   }
@@ -259,7 +259,7 @@ public class PDFCloneUtilityTest {
   [Xunit.Fact]
   public void __Upstream_0557656457_0d8f7c102aa8232e() {
     try {
-      this.testDirectIndirect();
+      this.TestDirectIndirect();
     } finally {
     }
   }

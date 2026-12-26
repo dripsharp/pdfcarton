@@ -19,11 +19,11 @@ public class TestDerivedType {
 
   protected internal global::System.Reflection.ConstructorInfo Constructor = default!;
 
-  internal virtual void before() {
+  internal virtual void Before() {
     this.Xmp = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
   }
 
-  private static global::System.Collections.Generic.IEnumerable<object[]> initializeParameters() {
+  private static global::System.Collections.Generic.IEnumerable<object[]> InitializeParameters() {
     return global::DripSharp.Runtime.JavaCompat.StreamOf(new object[] { typeof(global::DripSharp.PdfCarton.Xmp.Types.AgentNameType),
       "AgentName" }, new object[] { typeof(global::DripSharp.PdfCarton.Xmp.Types.ChoiceType),
       "Choice" }, new object[] { typeof(global::DripSharp.PdfCarton.Xmp.Types.GUIDType), "GUID" },
@@ -44,7 +44,7 @@ public class TestDerivedType {
       initargs);
   }
 
-  internal virtual void test1(global::System.Type clz, string type) {
+  internal virtual void Test1(global::System.Type clz, string type) {
     this.Constructor = global::DripSharp.Runtime.JavaCompat.ClassGetDeclaredConstructor(clz,
       typeof(global::DripSharp.PdfCarton.Xmp.XMPMetadata), typeof(string), typeof(string),
       typeof(string), typeof(object));
@@ -61,7 +61,7 @@ public class TestDerivedType {
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_a6844f8ada0a8b25() {
-    foreach (var value in initializeParameters()) {
+    foreach (var value in InitializeParameters()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::System.Type>(row[0]),
@@ -72,9 +72,9 @@ public class TestDerivedType {
   [Xunit.Theory]
   [Xunit.MemberData(nameof(__Data_a6844f8ada0a8b25))]
   public void __Upstream_2257735135_beb035c8195efe61(global::System.Type clz, string type) {
-    this.before();
+    this.Before();
     try {
-      this.test1(clz, type);
+      this.Test1(clz, type);
     } finally {
     }
   }

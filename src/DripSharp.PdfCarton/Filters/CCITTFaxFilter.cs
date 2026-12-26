@@ -103,17 +103,17 @@ internal sealed class CCITTFaxFilter : global::DripSharp.PdfCarton.Filters.Filte
     }
     s = new global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream(encoded, cols, type,
       tiffOptions, encodedByteAlign);
-    this.readFromDecoderStream(s, decompressed);
+    this.ReadFromDecoderStream(s, decompressed);
     bool blackIsOne = decodeParms.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.BlackIs1,
       false);
     if (!blackIsOne) {
-      this.invertBitmap(decompressed);
+      this.InvertBitmap(decompressed);
     }
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(decoded, decompressed);
     return new global::DripSharp.PdfCarton.Filters.DecodeResult(parameters);
   }
 
-  internal void readFromDecoderStream(global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream decoderStream,
+  internal void ReadFromDecoderStream(global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream decoderStream,
     byte[] result) {
     int pos = 0;
     int read;
@@ -126,7 +126,7 @@ internal sealed class CCITTFaxFilter : global::DripSharp.PdfCarton.Filters.Filte
     }
   }
 
-  private void invertBitmap(byte[] bufferData) {
+  private void InvertBitmap(byte[] bufferData) {
     for (int i = 0, c = bufferData.Length; (i < c); i++) {
       bufferData[i] = unchecked((byte)(unchecked((byte)((~bufferData[i] & 255)))));
     }

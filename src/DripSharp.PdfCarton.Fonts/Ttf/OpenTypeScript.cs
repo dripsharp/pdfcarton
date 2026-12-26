@@ -137,7 +137,7 @@ public sealed class OpenTypeScript {
             global::System.IO.Stream input = new global::System.IO.BufferedStream(resourceAsStream);
             global::System.Exception __dripsharpPrimary_224_26_0 = null!;
             try {
-              global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.parseScriptsFile(input);
+              global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.ParseScriptsFile(input);
             } catch (global::System.Exception __dripsharpCaught_224_26_0) {
               __dripsharpPrimary_224_26_0 = __dripsharpCaught_224_26_0;
               throw;
@@ -170,7 +170,7 @@ public sealed class OpenTypeScript {
 
   private OpenTypeScript() {}
 
-  private static void parseScriptsFile(global::System.IO.Stream inputStream) {
+  private static void ParseScriptsFile(global::System.IO.Stream inputStream) {
     global::System.Collections.Generic.IDictionary<int[], string> unicodeRanges
       = new global::DripSharp.Runtime.JavaTreeMap<int[],
       string>(global::System.Collections.Generic.Comparer<int[]>.Create((o1, o2)
@@ -249,8 +249,8 @@ public sealed class OpenTypeScript {
     }
   }
 
-  private static string getUnicodeScript(int codePoint) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.ensureValidCodePoint(codePoint);
+  private static string GetUnicodeScript(int codePoint) {
+    global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.EnsureValidCodePoint(codePoint);
     int type = global::DripSharp.Runtime.JavaCompat.CharacterType(codePoint);
     if ((type == (int)(0))) {
       return global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.Unknown;
@@ -265,14 +265,14 @@ public sealed class OpenTypeScript {
   }
 
   public static string[] GetScriptTags(int codePoint) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.ensureValidCodePoint(codePoint);
+    global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.EnsureValidCodePoint(codePoint);
     string unicode
-      = global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.getUnicodeScript(codePoint);
+      = global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.GetUnicodeScript(codePoint);
     return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.UNICODE_SCRIPT_TO_OPENTYPE_TAG_MAP,
       unicode);
   }
 
-  private static void ensureValidCodePoint(int codePoint) {
+  private static void EnsureValidCodePoint(int codePoint) {
     if (((codePoint < 0) || (codePoint > 0x10ffff))) {
       throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid codepoint: ",
         codePoint));

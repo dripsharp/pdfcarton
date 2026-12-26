@@ -38,7 +38,7 @@ public class PDFieldTree
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fields
         = form.GetFields();
       foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in fields) {
-        this.enqueueKids(field);
+        this.EnqueueKids(field);
       }
     }
 
@@ -57,7 +57,7 @@ public class PDFieldTree
       throw new global::System.NotSupportedException();
     }
 
-    internal void enqueueKids(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField node) {
+    internal void EnqueueKids(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField node) {
       global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
       this.queue.Add(node);
       this.set.Add(node.GetCOSObject());
@@ -72,7 +72,7 @@ public class PDFieldTree
               node.GetFullyQualifiedName()),
               "' already exists elsewhere, ignored to avoid recursion")));
           } else {
-            this.enqueueKids(kid);
+            this.EnqueueKids(kid);
           }
         }
       }

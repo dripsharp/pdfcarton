@@ -37,13 +37,13 @@ public class KerningSubtable {
 
   internal KerningSubtable() {}
 
-  internal virtual void read(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
+  internal virtual void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     int version) {
     if ((version == 0)) {
-      this.readSubtable0(data);
+      this.ReadSubtable0(data);
     } else {
       if ((version == 1)) {
-        this.readSubtable1(data);
+        this.ReadSubtable1(data);
       } else {
         throw new global::System.InvalidOperationException();
       }
@@ -103,7 +103,7 @@ public class KerningSubtable {
     return this.pairs.GetKerning(l, r);
   }
 
-  private void readSubtable0(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
+  private void ReadSubtable0(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     int version = data.ReadUnsignedShort();
     if ((version != 0)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.LOG,
@@ -119,29 +119,29 @@ public class KerningSubtable {
       return;
     }
     int coverage = data.ReadUnsignedShort();
-    if (global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.isBitsSet(coverage,
+    if (global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.IsBitsSet(coverage,
       global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.COVERAGE_HORIZONTAL,
       global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.COVERAGE_HORIZONTAL_SHIFT)) {
       this.horizontal = true;
     }
-    if (global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.isBitsSet(coverage,
+    if (global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.IsBitsSet(coverage,
       global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.COVERAGE_MINIMUMS,
       global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.COVERAGE_MINIMUMS_SHIFT)) {
       this.minimums = true;
     }
-    if (global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.isBitsSet(coverage,
+    if (global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.IsBitsSet(coverage,
       global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.COVERAGE_CROSS_STREAM,
       global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.COVERAGE_CROSS_STREAM_SHIFT)) {
       this.crossStream = true;
     }
-    int format = global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.getBits(coverage,
+    int format = global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.GetBits(coverage,
       global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.COVERAGE_FORMAT,
       global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.COVERAGE_FORMAT_SHIFT);
     if ((format == 0)) {
-      this.readSubtable0Format0(data);
+      this.ReadSubtable0Format0(data);
     } else {
       if ((format == 2)) {
-        this.readSubtable0Format2(data);
+        this.ReadSubtable0Format2(data);
       } else {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Skipped kerning subtable due to an unsupported kerning subtable version: ",
@@ -150,26 +150,26 @@ public class KerningSubtable {
     }
   }
 
-  private void readSubtable0Format0(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
+  private void ReadSubtable0Format0(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     this.pairs = new global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.PairData0Format0();
     this.pairs.Read(data);
   }
 
-  private void readSubtable0Format2(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
+  private void ReadSubtable0Format2(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf("Kerning subtable format 2 not yet supported."));
   }
 
-  private void readSubtable1(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
+  private void ReadSubtable1(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf("Kerning subtable format 1 not yet supported."));
   }
 
-  private static bool isBitsSet(int bits, int mask, int shift) {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.getBits(bits, mask, shift) != 0);
+  private static bool IsBitsSet(int bits, int mask, int shift) {
+    return (global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.GetBits(bits, mask, shift) != 0);
   }
 
-  private static int getBits(int bits, int mask, int shift) {
+  private static int GetBits(int bits, int mask, int shift) {
     return ((bits & mask) >> unchecked((int)(shift)));
   }
 

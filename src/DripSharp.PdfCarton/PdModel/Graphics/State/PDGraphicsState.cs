@@ -292,11 +292,11 @@ public class PDGraphicsState {
   }
 
   public virtual void IntersectClippingPath(global::DripSharp.PdfCarton.Drawing.Path2D path) {
-    this.intersectClippingPath(global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateDoublePath(path),
+    this.IntersectClippingPath(global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateDoublePath(path),
       true);
   }
 
-  private void intersectClippingPath(global::DripSharp.PdfCarton.Drawing.Path2D path,
+  private void IntersectClippingPath(global::DripSharp.PdfCarton.Drawing.Path2D path,
     bool clonePath) {
     if (!(this.isClippingPathDirty)) {
       this.clippingPaths
@@ -310,7 +310,7 @@ public class PDGraphicsState {
   }
 
   public virtual void IntersectClippingPath(global::DripSharp.PdfCarton.Drawing.Area area) {
-    this.intersectClippingPath(global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateDoublePath(area),
+    this.IntersectClippingPath(global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateDoublePath(area),
       false);
   }
 

@@ -102,7 +102,7 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.ContentStream.P
   // Characters found on this page.
   private long characters;
 
-  private protected void countCharacters(int count) {
+  private protected void CountCharacters(int count) {
     this.characters += count;
     global::DripSharp.PdfCarton.PdfCartonSettings.CheckPageCharacters(this.characters);
   }
@@ -163,7 +163,7 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.ContentStream.P
     float nextX = this.nextTextRenderingMatrix.GetTranslateX();
     float nextY = this.nextTextRenderingMatrix.GetTranslateY();
     float dxDisplay = (nextX - textRenderingMatrix.GetTranslateX());
-    float dyDisplay = (this.getFontHeight(font) * textRenderingMatrix.GetScalingFactorY());
+    float dyDisplay = (this.GetFontHeight(font) * textRenderingMatrix.GetScalingFactorY());
     float glyphSpaceToTextSpaceFactor = (1 / (float)1000.0F);
     if ((font is global::DripSharp.PdfCarton.PdModel.Font.PDType3Font)) {
       glyphSpaceToTextSpaceFactor = font.GetFontMatrix().GetScaleX();
@@ -194,7 +194,7 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.ContentStream.P
         return;
       }
     }
-    this.countCharacters(global::System.Math.Max(1, unicode.Length));
+    this.CountCharacters(global::System.Math.Max(1, unicode.Length));
     global::DripSharp.PdfCarton.Util.Matrix translatedTextRenderingMatrix;
     if ((this.translateMatrix == default!)) {
       translatedTextRenderingMatrix = textRenderingMatrix;
@@ -213,7 +213,7 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.ContentStream.P
       translatedTextRenderingMatrix, nextX, nextY, dxDisplay, unicode, code));
   }
 
-  private float getFontHeight(global::DripSharp.PdfCarton.PdModel.Font.PDFont font) {
+  private float GetFontHeight(global::DripSharp.PdfCarton.PdModel.Font.PDFont font) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dictionary = font.GetCOSObject();
     if (!ReferenceEquals(dictionary, this.lastFont)) {
       float? fontHeight

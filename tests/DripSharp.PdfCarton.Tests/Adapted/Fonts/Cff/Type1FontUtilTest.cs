@@ -9,17 +9,17 @@ public class Type1FontUtilTest {
 
   internal const long LOOPS = 1000;
 
-  internal virtual void testHexEncoding() {
+  internal virtual void TestHexEncoding() {
     long seed = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.DEFAULTSEED;
-    this.tryHexEncoding(seed);
+    this.TryHexEncoding(seed);
     for (int i = 0; (i < global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.LOOPS); ++i) {
-      this.tryHexEncoding(global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+      this.TryHexEncoding(global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
     }
   }
 
-  private void tryHexEncoding(long seed) {
+  private void TryHexEncoding(long seed) {
     byte[] bytes
-      = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.createRandomByteArray(128, seed);
+      = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.CreateRandomByteArray(128, seed);
     string encodedBytes = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.HexEncode(bytes);
     byte[] decodedBytes
       = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.HexDecode(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -29,17 +29,17 @@ public class Type1FontUtilTest {
       global::DripSharp.Runtime.JavaCompat.Concat("Seed: ", seed)));
   }
 
-  internal virtual void testEexecEncryption() {
+  internal virtual void TestEexecEncryption() {
     long seed = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.DEFAULTSEED;
-    this.tryEexecEncryption(seed);
+    this.TryEexecEncryption(seed);
     for (int i = 0; (i < global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.LOOPS); ++i) {
-      this.tryEexecEncryption(global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+      this.TryEexecEncryption(global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
     }
   }
 
-  private void tryEexecEncryption(long seed) {
+  private void TryEexecEncryption(long seed) {
     byte[] bytes
-      = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.createRandomByteArray(128, seed);
+      = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.CreateRandomByteArray(128, seed);
     byte[] encryptedBytes
       = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.EexecEncrypt(bytes);
     byte[] decryptedBytes
@@ -49,17 +49,17 @@ public class Type1FontUtilTest {
       global::DripSharp.Runtime.JavaCompat.Concat("Seed: ", seed)));
   }
 
-  internal virtual void testCharstringEncryption() {
+  internal virtual void TestCharstringEncryption() {
     long seed = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.DEFAULTSEED;
-    this.tryCharstringEncryption(seed);
+    this.TryCharstringEncryption(seed);
     for (int i = 0; (i < global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.LOOPS); ++i) {
-      this.tryCharstringEncryption(global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+      this.TryCharstringEncryption(global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
     }
   }
 
-  private void tryCharstringEncryption(long seed) {
+  private void TryCharstringEncryption(long seed) {
     byte[] bytes
-      = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.createRandomByteArray(128, seed);
+      = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.CreateRandomByteArray(128, seed);
     byte[] encryptedBytes
       = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.CharstringEncrypt(bytes, 4);
     byte[] decryptedBytes
@@ -69,7 +69,7 @@ public class Type1FontUtilTest {
       global::DripSharp.Runtime.JavaCompat.Concat("Seed: ", seed)));
   }
 
-  private static byte[] createRandomByteArray(int arrayLength, long seed) {
+  private static byte[] CreateRandomByteArray(int arrayLength, long seed) {
     byte[] bytes = new byte[arrayLength];
     global::DripSharp.PdfCarton.Tests.JavaRandom ramdom
       = new global::DripSharp.PdfCarton.Tests.JavaRandom(seed);
@@ -82,7 +82,7 @@ public class Type1FontUtilTest {
   [Xunit.Fact]
   public void __Upstream_1956433276_6d46af53181277be() {
     try {
-      this.testCharstringEncryption();
+      this.TestCharstringEncryption();
     } finally {
     }
   }
@@ -90,7 +90,7 @@ public class Type1FontUtilTest {
   [Xunit.Fact]
   public void __Upstream_2372488103_cee4c784bbf28df4() {
     try {
-      this.testEexecEncryption();
+      this.TestEexecEncryption();
     } finally {
     }
   }
@@ -98,7 +98,7 @@ public class Type1FontUtilTest {
   [Xunit.Fact]
   public void __Upstream_0545328540_60fdeb501038b359() {
     try {
-      this.testHexEncoding();
+      this.TestHexEncoding();
     } finally {
     }
   }

@@ -21,7 +21,7 @@ public abstract class FontInfo {
 
   public abstract int GetWeightClass();
 
-  internal int getWeightClassAsPanose() {
+  internal int GetWeightClassAsPanose() {
     int usWeightClass = this.GetWeightClass();
     switch (usWeightClass) {
       case var __case_82_18_0 when __case_82_18_0 == unchecked(-1):
@@ -55,7 +55,7 @@ public abstract class FontInfo {
 
   public abstract int GetCodePageRange2();
 
-  internal long getCodePageRange() {
+  internal long GetCodePageRange() {
     long range1 = (this.GetCodePageRange1() & 4294967295L);
     long range2 = (this.GetCodePageRange2() & 4294967295L);
     return ((range2 << unchecked((int)(32))) | range1);

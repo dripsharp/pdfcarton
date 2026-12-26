@@ -52,7 +52,7 @@ public class GoToRemoteAction : global::DripSharp.PdfCarton.Preflight.Actions.Go
           "Second element of destination array must be a name"));
         return false;
       }
-      this.validateExplicitDestination(ar);
+      this.ValidateExplicitDestination(ar);
     }
     try {
       global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination.Create(dest);
@@ -64,7 +64,7 @@ public class GoToRemoteAction : global::DripSharp.PdfCarton.Preflight.Actions.Go
     return true;
   }
 
-  private bool validateExplicitDestination(global::DripSharp.PdfCarton.Cos.COSArray ar) {
+  private bool ValidateExplicitDestination(global::DripSharp.PdfCarton.Cos.COSArray ar) {
     if (!((ar.Get(0) is global::DripSharp.PdfCarton.Cos.COSNumber))) {
       base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionInvalidType,
         global::DripSharp.Runtime.JavaCompat.Concat("First element in /D array entry of GoToRemoteAction must be a page number, but is ",

@@ -35,19 +35,19 @@ public class GSUBTablePrintUtil {
         featureName__63_21));
       int index = 0;
       foreach (global::System.Collections.Generic.IList<int> glyphsToBeReplaced__69_32 in scriptFeature__67_27.GetAllGlyphIdsForSubstitution()) {
-        string unicodeText = this.getUnicodeString(rawGSubTableData, cmap,
+        string unicodeText = this.GetUnicodeString(rawGSubTableData, cmap,
           glyphsToBeReplaced__69_32);
         global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(++index,
           ".) "),
-          this.getExplainedUnicodeText(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+          this.GetExplainedUnicodeText(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           unicodeText))), " : "),
           scriptFeature__67_27.GetReplacementForGlyphs(glyphsToBeReplaced__69_32))));
       }
     }
   }
 
-  private string getUnicodeChar(global::System.Collections.Generic.IDictionary<int,
+  private string GetUnicodeChar(global::System.Collections.Generic.IDictionary<int,
     global::System.Collections.Generic.IList<int>> rawGSubTableData,
     global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmap, int? glyphId) {
     global::System.Collections.Generic.IList<int> keyChars
@@ -63,7 +63,7 @@ public class GSUBTablePrintUtil {
         throw new global::System.InvalidOperationException(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           message));
       } else {
-        return this.getUnicodeString(rawGSubTableData, cmap, constituentGlyphs);
+        return this.GetUnicodeString(rawGSubTableData, cmap, constituentGlyphs);
       }
     } else {
       global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
@@ -74,19 +74,19 @@ public class GSUBTablePrintUtil {
     }
   }
 
-  private string getUnicodeString(global::System.Collections.Generic.IDictionary<int,
+  private string GetUnicodeString(global::System.Collections.Generic.IDictionary<int,
     global::System.Collections.Generic.IList<int>> rawGSubTableData,
     global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmap,
     global::System.Collections.Generic.IList<int> glyphIDs) {
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
     foreach (int glyphId in glyphIDs) {
       sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-        this.getUnicodeChar(rawGSubTableData, cmap, (int?)(glyphId))));
+        this.GetUnicodeChar(rawGSubTableData, cmap, (int?)(glyphId))));
     }
     return sb.ToString();
   }
 
-  private string getExplainedUnicodeText(string unicodeText) {
+  private string GetExplainedUnicodeText(string unicodeText) {
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
     foreach (char unicode__128_19 in unicodeText.ToCharArray()) {
       sb.Append(unicode__128_19).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",

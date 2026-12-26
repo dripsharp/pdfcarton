@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class RandomAccessReadBufferDataStreamTest {
-  internal virtual void testEOF() {
+  internal virtual void TestEOF() {
     byte[] byteArray = new byte[10];
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessReadBuffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(byteArray); {
@@ -28,7 +28,7 @@ public class RandomAccessReadBufferDataStreamTest {
     }
   }
 
-  internal virtual void testEOFUnsignedShort() {
+  internal virtual void TestEOFUnsignedShort() {
     byte[] byteArray = new byte[3];
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessReadBuffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(byteArray); {
@@ -48,7 +48,7 @@ public class RandomAccessReadBufferDataStreamTest {
     }
   }
 
-  internal virtual void testEOFUnsignedInt() {
+  internal virtual void TestEOFUnsignedInt() {
     byte[] byteArray = new byte[5];
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessReadBuffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(byteArray); {
@@ -68,7 +68,7 @@ public class RandomAccessReadBufferDataStreamTest {
     }
   }
 
-  internal virtual void testEOFUnsignedByte() {
+  internal virtual void TestEOFUnsignedByte() {
     byte[] byteArray = new byte[2];
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessReadBuffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(byteArray); {
@@ -89,7 +89,7 @@ public class RandomAccessReadBufferDataStreamTest {
     }
   }
 
-  internal virtual void testDoubleClose() {
+  internal virtual void TestDoubleClose() {
     global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "src/test/resources/ttf/LiberationSans-Regular.ttf"));
@@ -99,7 +99,7 @@ public class RandomAccessReadBufferDataStreamTest {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(randomAccessReadDataStream.Dispose, null);
   }
 
-  internal virtual void ensureReadFinishes() {
+  internal virtual void EnsureReadFinishes() {
     global::DripSharp.Runtime.JavaPath path
       = global::DripSharp.Runtime.JavaCompat.createTempFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "apache-pdfbox"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", ".dat")); {
@@ -146,7 +146,7 @@ public class RandomAccessReadBufferDataStreamTest {
     global::DripSharp.Runtime.JavaCompat.DeleteIfExists(path);
   }
 
-  internal virtual void testReadBuffer() {
+  internal virtual void TestReadBuffer() {
     global::DripSharp.Runtime.JavaPath path
       = global::DripSharp.Runtime.JavaCompat.createTempFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "apache-pdfbox"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", ".dat")); {
@@ -275,7 +275,7 @@ public class RandomAccessReadBufferDataStreamTest {
   [Xunit.Fact]
   public void __Upstream_1446185877_199165a55921b3e2() {
     try {
-      this.ensureReadFinishes();
+      this.EnsureReadFinishes();
     } finally {
     }
   }
@@ -283,7 +283,7 @@ public class RandomAccessReadBufferDataStreamTest {
   [Xunit.Fact]
   public void __Upstream_4139147445_f40005b9d69344d3() {
     try {
-      this.testDoubleClose();
+      this.TestDoubleClose();
     } finally {
     }
   }
@@ -291,7 +291,7 @@ public class RandomAccessReadBufferDataStreamTest {
   [Xunit.Fact]
   public void __Upstream_0725001994_11c58d0a82f1ba4e() {
     try {
-      this.testEOF();
+      this.TestEOF();
     } finally {
     }
   }
@@ -299,7 +299,7 @@ public class RandomAccessReadBufferDataStreamTest {
   [Xunit.Fact]
   public void __Upstream_0576943559_cdcadb0649e61e9e() {
     try {
-      this.testEOFUnsignedByte();
+      this.TestEOFUnsignedByte();
     } finally {
     }
   }
@@ -307,7 +307,7 @@ public class RandomAccessReadBufferDataStreamTest {
   [Xunit.Fact]
   public void __Upstream_2928111440_536128569874f648() {
     try {
-      this.testEOFUnsignedInt();
+      this.TestEOFUnsignedInt();
     } finally {
     }
   }
@@ -315,7 +315,7 @@ public class RandomAccessReadBufferDataStreamTest {
   [Xunit.Fact]
   public void __Upstream_0720570269_534cbb6baace8b2a() {
     try {
-      this.testEOFUnsignedShort();
+      this.TestEOFUnsignedShort();
     } finally {
     }
   }
@@ -323,7 +323,7 @@ public class RandomAccessReadBufferDataStreamTest {
   [Xunit.Fact]
   public void __Upstream_0447144872_061b5a01bc5c4e1c() {
     try {
-      this.testReadBuffer();
+      this.TestReadBuffer();
     } finally {
     }
   }

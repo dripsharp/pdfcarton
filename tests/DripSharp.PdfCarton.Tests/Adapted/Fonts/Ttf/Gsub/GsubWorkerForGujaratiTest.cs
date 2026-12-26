@@ -11,7 +11,7 @@ public class GsubWorkerForGujaratiTest {
 
   private global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker gsubWorkerForGujarati = null!;
 
-  internal virtual void init() { {
+  internal virtual void Init() { {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujaratiTest.LOHIT_GUJARATI_TTF)));
@@ -30,106 +30,106 @@ public class GsubWorkerForGujaratiTest {
     }
   }
 
-  internal virtual void testApplyTransforms_akhn() {
+  internal virtual void TestApplyTransforms_akhn() {
     global::System.Collections.Generic.IList<int> glyphsAfterGsub
       = global::DripSharp.Runtime.JavaCompat.AsList<int>(330, 331, 304, 251);
     global::System.Collections.Generic.IList<int> result
-      = this.gsubWorkerForGujarati.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      = this.gsubWorkerForGujarati.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "\u0A95\u0ACD\u0AB7\u0A9C\u0ACD\u0A9E\u0AA4\u0ACD\u0AA4\u0AB6\u0ACD\u0AB0")));
     global::DripSharp.Testing.JavaAssertions.Equal(glyphsAfterGsub, result, null);
   }
 
-  internal virtual void testApplyTransforms_rphf() {
+  internal virtual void TestApplyTransforms_rphf() {
     global::System.Collections.Generic.IList<int> glyphsAfterGsub
       = global::DripSharp.Runtime.JavaCompat.AsList<int>(98, 335);
     global::System.Collections.Generic.IList<int> result
-      = this.gsubWorkerForGujarati.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      = this.gsubWorkerForGujarati.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "\u0AB0\u0ACD\u0AB8")));
     global::DripSharp.Testing.JavaAssertions.Equal(glyphsAfterGsub, result, null);
   }
 
-  internal virtual void testApplyTransforms_rkrf() {
+  internal virtual void TestApplyTransforms_rkrf() {
     global::System.Collections.Generic.IList<int> glyphsAfterGsub
       = global::DripSharp.Runtime.JavaCompat.AsList<int>(242, 228, 250);
     global::System.Collections.Generic.IList<int> result
-      = this.gsubWorkerForGujarati.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      = this.gsubWorkerForGujarati.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "\u0AAA\u0ACD\u0AB0\u0A95\u0ACD\u0AB0\u0AB5\u0ACD\u0AB0")));
     global::DripSharp.Testing.JavaAssertions.Equal(glyphsAfterGsub, result, null);
   }
 
-  internal virtual void testApplyTransforms_blwf() {
+  internal virtual void TestApplyTransforms_blwf() {
     global::System.Collections.Generic.IList<int> glyphsAfterGsub
       = global::DripSharp.Runtime.JavaCompat.AsList<int>(76, 332);
     global::System.Collections.Generic.IList<int> result
-      = this.gsubWorkerForGujarati.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      = this.gsubWorkerForGujarati.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "\u0A9F\u0ACD\u0AB0")));
     global::DripSharp.Testing.JavaAssertions.Equal(glyphsAfterGsub, result, null);
   }
 
-  internal virtual void testApplyTransforms_half() {
+  internal virtual void TestApplyTransforms_half() {
     global::System.Collections.Generic.IList<int> glyphsAfterGsub
       = global::DripSharp.Runtime.JavaCompat.AsList<int>(205, 195, 206);
     global::System.Collections.Generic.IList<int> result
-      = this.gsubWorkerForGujarati.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      = this.gsubWorkerForGujarati.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "\u0AA4\u0ACD\u0A9A\u0ACD\u0AA5\u0ACD")));
     global::DripSharp.Testing.JavaAssertions.Equal(glyphsAfterGsub, result, null);
   }
 
-  internal virtual void testApplyTransforms_vatu() {
+  internal virtual void TestApplyTransforms_vatu() {
     global::System.Collections.Generic.IList<int> glyphsAfterGsub
       = global::DripSharp.Runtime.JavaCompat.AsList<int>(237, 245, 233);
     global::System.Collections.Generic.IList<int> result
-      = this.gsubWorkerForGujarati.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      = this.gsubWorkerForGujarati.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "\u0AA4\u0ACD\u0AB0\u0AAD\u0ACD\u0AB0\u0A9C\u0ACD\u0AB0")));
     global::DripSharp.Testing.JavaAssertions.Equal(glyphsAfterGsub, result, null);
   }
 
-  internal virtual void testApplyTransforms_cjct() {
+  internal virtual void TestApplyTransforms_cjct() {
     global::System.Collections.Generic.IList<int> glyphsAfterGsub
       = global::DripSharp.Runtime.JavaCompat.AsList<int>(309, 312, 305);
     global::System.Collections.Generic.IList<int> result
-      = this.gsubWorkerForGujarati.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      = this.gsubWorkerForGujarati.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "\u0AA6\u0ACD\u0AA7\u0AA6\u0ACD\u0AA8\u0AA6\u0ACD\u0AAF")));
     global::DripSharp.Testing.JavaAssertions.Equal(glyphsAfterGsub, result, null);
   }
 
-  internal virtual void testApplyTransforms_pres() {
+  internal virtual void TestApplyTransforms_pres() {
     global::System.Collections.Generic.IList<int> glyphsAfterGsub
       = global::DripSharp.Runtime.JavaCompat.AsList<int>(284, 294, 314, 315);
     global::System.Collections.Generic.IList<int> result
-      = this.gsubWorkerForGujarati.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      = this.gsubWorkerForGujarati.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "\u0A97\u0ACD\u0AA8\u0A9F\u0ACD\u0A9F\u0AAA\u0ACD\u0AA4\u0AB2\u0ACD\u0AB2")));
     global::DripSharp.Testing.JavaAssertions.Equal(glyphsAfterGsub, result, null);
   }
 
-  internal virtual void testApplyTransforms_abvs() {
+  internal virtual void TestApplyTransforms_abvs() {
     global::System.Collections.Generic.IList<int> glyphsAfterGsub
       = global::DripSharp.Runtime.JavaCompat.AsList<int>(92, 255, 92, 258, 91, 102, 336);
     global::System.Collections.Generic.IList<int> result
-      = this.gsubWorkerForGujarati.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      = this.gsubWorkerForGujarati.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "\u0AB0\u0AC7\u0A82\u0AB0\u0AC8\u0A82\u0AB0\u0ACD\u0AAF\u0ABE\u0A82")));
     global::DripSharp.Testing.JavaAssertions.Equal(glyphsAfterGsub, result, null);
   }
 
-  internal virtual void testApplyTransforms_blws() {
+  internal virtual void TestApplyTransforms_blws() {
     global::System.Collections.Generic.IList<int> glyphsAfterGsub
       = global::DripSharp.Runtime.JavaCompat.AsList<int>(278, 76, 333, 337, 276);
     global::System.Collections.Generic.IList<int> result
-      = this.gsubWorkerForGujarati.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      = this.gsubWorkerForGujarati.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "\u0AB9\u0AC3\u0A9F\u0ACD\u0AB0\u0AC1\u0AA3\u0AC1\u0AB0\u0AC1")));
     global::DripSharp.Testing.JavaAssertions.Equal(glyphsAfterGsub, result, null);
   }
 
-  internal virtual void testApplyTransforms_psts() {
+  internal virtual void TestApplyTransforms_psts() {
     global::System.Collections.Generic.IList<int> glyphsAfterGsub
       = global::DripSharp.Runtime.JavaCompat.AsList<int>(280, 273, 92, 261);
     global::System.Collections.Generic.IList<int> result
-      = this.gsubWorkerForGujarati.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      = this.gsubWorkerForGujarati.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "\u0A9C\u0AC0\u0A88\u0A82\u0AB0\u0AC0\u0A82")));
     global::DripSharp.Testing.JavaAssertions.Equal(glyphsAfterGsub, result, null);
   }
 
-  private global::System.Collections.Generic.IList<int> getGlyphIds(string word) {
+  private global::System.Collections.Generic.IList<int> GetGlyphIds(string word) {
     global::System.Collections.Generic.IList<int> originalGlyphIds
       = new global::System.Collections.Generic.List<int>();
     foreach (char unicodeChar in word.ToCharArray()) {
@@ -142,99 +142,99 @@ public class GsubWorkerForGujaratiTest {
 
   [Xunit.Fact]
   public void __Upstream_1544843194_64cf09de49397b6c() {
-    this.init();
+    this.Init();
     try {
-      this.testApplyTransforms_abvs();
+      this.TestApplyTransforms_abvs();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1544851404_970628c2c5698357() {
-    this.init();
+    this.Init();
     try {
-      this.testApplyTransforms_akhn();
+      this.TestApplyTransforms_akhn();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1544882613_3e2101edf90d38e4() {
-    this.init();
+    this.Init();
     try {
-      this.testApplyTransforms_blwf();
+      this.TestApplyTransforms_blwf();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1544882626_1718259dcbf97583() {
-    this.init();
+    this.Init();
     try {
-      this.testApplyTransforms_blws();
+      this.TestApplyTransforms_blws();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1544909876_333ff5132449025d() {
-    this.init();
+    this.Init();
     try {
-      this.testApplyTransforms_cjct();
+      this.TestApplyTransforms_cjct();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1545050447_3d1a72aded422797() {
-    this.init();
+    this.Init();
     try {
-      this.testApplyTransforms_half();
+      this.TestApplyTransforms_half();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1545304908_b64494f99af68a89() {
-    this.init();
+    this.Init();
     try {
-      this.testApplyTransforms_pres();
+      this.TestApplyTransforms_pres();
     } finally {
     }
   }
 
   [Xunit.Fact(Skip = "Upstream @Disabled/@Ignore has no reason.")]
   public void __Upstream_1545306334_50f98026bc6ca84e() {
-    this.init();
+    this.Init();
     try {
-      this.testApplyTransforms_psts();
+      this.TestApplyTransforms_psts();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1545358153_837c10fbf00bf1b0() {
-    this.init();
+    this.Init();
     try {
-      this.testApplyTransforms_rkrf();
+      this.TestApplyTransforms_rkrf();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1545362648_7191efd2b013d7c1() {
-    this.init();
+    this.Init();
     try {
-      this.testApplyTransforms_rphf();
+      this.TestApplyTransforms_rphf();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1545467784_8c7009994332b318() {
-    this.init();
+    this.Init();
     try {
-      this.testApplyTransforms_vatu();
+      this.TestApplyTransforms_vatu();
     } finally {
     }
   }

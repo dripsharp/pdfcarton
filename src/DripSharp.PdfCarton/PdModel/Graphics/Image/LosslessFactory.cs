@@ -15,14 +15,14 @@ public sealed class LosslessFactory {
 
   public static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject CreateFromImage(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.Drawing.Bitmap image) {
-    if (global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.isGrayImage(image)) {
-      return global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.createFromGrayImage(image,
+    if (global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.IsGrayImage(image)) {
+      return global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromGrayImage(image,
         document);
     }
     if (global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.USE_PREDICTOR_ENCODER) {
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject pdImageXObject
         = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder(document,
-        image).encode();
+        image).Encode();
       if ((pdImageXObject != default!)) {
         if ((((pdImageXObject.GetColorSpace()
           == global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance)
@@ -31,7 +31,7 @@ public sealed class LosslessFactory {
           * global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image))) <= unchecked((50
           * 50))))) {
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject pdImageXObjectClassic
-            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.createFromRGBImage(image,
+            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromRGBImage(image,
             document);
           if ((pdImageXObjectClassic.GetCOSObject().GetLength() < pdImageXObject.GetCOSObject().GetLength())) {
             pdImageXObject.GetCOSObject().Dispose();
@@ -43,11 +43,11 @@ public sealed class LosslessFactory {
         return pdImageXObject;
       }
     }
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.createFromRGBImage(image,
+    return global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromRGBImage(image,
       document);
   }
 
-  private static bool isGrayImage(global::DripSharp.PdfCarton.Drawing.Bitmap image) {
+  private static bool IsGrayImage(global::DripSharp.PdfCarton.Drawing.Bitmap image) {
     if ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(image)
       != global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE)) {
       return false;
@@ -65,7 +65,7 @@ public sealed class LosslessFactory {
     return false;
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject createFromGrayImage(global::DripSharp.PdfCarton.Drawing.Bitmap image,
+  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject CreateFromGrayImage(global::DripSharp.PdfCarton.Drawing.Bitmap image,
     global::DripSharp.PdfCarton.PdModel.PDDocument document) {
     int height = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image);
     int width = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image);
@@ -97,14 +97,14 @@ public sealed class LosslessFactory {
         global::DripSharp.Runtime.JavaCompat.CloseResource(mcios, __dripsharpPrimary_144_43_0);
       }
     }
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.prepareImageXObject(document,
+    return global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PrepareImageXObject(document,
       baos.ToArray(),
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image), bpc,
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance);
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject createFromRGBImage(global::DripSharp.PdfCarton.Drawing.Bitmap image,
+  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject CreateFromRGBImage(global::DripSharp.PdfCarton.Drawing.Bitmap image,
     global::DripSharp.PdfCarton.PdModel.PDDocument document) {
     int height = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image);
     int width = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image);
@@ -157,12 +157,12 @@ public sealed class LosslessFactory {
       }
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject pdImage
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.prepareImageXObject(document,
+      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PrepareImageXObject(document,
       imageData, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image), bpc, deviceColorSpace);
     if ((transparency != global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE)) {
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject pdMask
-        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.prepareImageXObject(document,
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PrepareImageXObject(document,
         alphaImageData, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image), apbc,
         global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance);
@@ -171,7 +171,7 @@ public sealed class LosslessFactory {
     return pdImage;
   }
 
-  internal static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject prepareImageXObject(global::DripSharp.PdfCarton.PdModel.PDDocument document,
+  internal static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject PrepareImageXObject(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     byte[] byteArray, int width, int height, int bitsPerComponent,
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace initColorSpace) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
@@ -272,7 +272,7 @@ public sealed class LosslessFactory {
       this.tmpResultValues = new byte[this.bytesPerPixel];
     }
 
-    internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject encode() {
+    internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject Encode() {
       global::DripSharp.PdfCarton.Drawing.Raster imageRaster
         = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(this.image);
       int elementsInRowPerPixel;
@@ -360,20 +360,20 @@ public sealed class LosslessFactory {
         for (int indexInTransferRow = 0; (indexInTransferRow < elementsInTransferRow);
           indexInTransferRow += elementsInRowPerPixel, alphaPtr += this.bytesPerComponent) {
           if ((transferRowByte != default!)) {
-            this.copyImageBytes(transferRowByte, indexInTransferRow, this.xValues,
+            this.CopyImageBytes(transferRowByte, indexInTransferRow, this.xValues,
               this.alphaImageData, alphaPtr);
-            this.copyImageBytes(prevRowByte, indexInTransferRow, this.bValues, (byte[])default!,
+            this.CopyImageBytes(prevRowByte, indexInTransferRow, this.bValues, (byte[])default!,
               0);
           } else {
             if ((transferRowInt != default!)) {
-              this.copyIntToBytes(transferRowInt, indexInTransferRow, this.xValues,
+              this.CopyIntToBytes(transferRowInt, indexInTransferRow, this.xValues,
                 this.alphaImageData, alphaPtr);
-              this.copyIntToBytes(prevRowInt, indexInTransferRow, this.bValues, (byte[])default!,
+              this.CopyIntToBytes(prevRowInt, indexInTransferRow, this.bValues, (byte[])default!,
                 0);
             } else {
-              global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.copyShortsToBytes(transferRowShort,
+              global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.CopyShortsToBytes(transferRowShort,
                 indexInTransferRow, this.xValues, this.alphaImageData, alphaPtr);
-              global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.copyShortsToBytes(prevRowShort,
+              global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.CopyShortsToBytes(prevRowShort,
                 indexInTransferRow, this.bValues, (byte[])default!, 0);
             }
           }
@@ -385,16 +385,16 @@ public sealed class LosslessFactory {
             int c = (this.cValues[bytePtr] & 255);
             this.dataRawRowNone[writerPtr] = unchecked((byte)(unchecked((byte)(x))));
             this.dataRawRowSub[writerPtr]
-              = unchecked((byte)(global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.pngFilterSub(x,
+              = unchecked((byte)(global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.PngFilterSub(x,
               a)));
             this.dataRawRowUp[writerPtr]
-              = unchecked((byte)(global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.pngFilterUp(x,
+              = unchecked((byte)(global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.PngFilterUp(x,
               b)));
             this.dataRawRowAverage[writerPtr]
-              = unchecked((byte)(global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.pngFilterAverage(x,
+              = unchecked((byte)(global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.PngFilterAverage(x,
               a, b)));
             this.dataRawRowPaeth[writerPtr]
-              = unchecked((byte)(global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.pngFilterPaeth(x,
+              = unchecked((byte)(global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.PngFilterPaeth(x,
               a, b, c)));
             writerPtr++;
           }
@@ -403,7 +403,7 @@ public sealed class LosslessFactory {
           global::DripSharp.Runtime.JavaCompat.ArrayCopy(this.bValues, 0, this.cValues, 0,
             this.bytesPerPixel);
         }
-        byte[] rowToWrite = this.chooseDataRowToWrite();
+        byte[] rowToWrite = this.ChooseDataRowToWrite();
         zip.Write(rowToWrite, 0, rowToWrite.Length);
         object temp = prevRow;
         prevRow = transferRow;
@@ -411,10 +411,10 @@ public sealed class LosslessFactory {
       }
       zip.Dispose();
       deflater.End();
-      return this.preparePredictorPDImage(stream, unchecked((this.bytesPerComponent * 8)));
+      return this.PreparePredictorPDImage(stream, unchecked((this.bytesPerComponent * 8)));
     }
 
-    internal void copyIntToBytes(int[] transferRow, int indexInTranferRow, byte[] targetValues,
+    internal void CopyIntToBytes(int[] transferRow, int indexInTranferRow, byte[] targetValues,
       byte[] alphaImageData, int alphaPtr) {
       int val = transferRow[indexInTranferRow];
       byte b0 = unchecked((byte)(unchecked((byte)((val & 255)))));
@@ -449,7 +449,7 @@ public sealed class LosslessFactory {
       }
     }
 
-    internal void copyImageBytes(byte[] transferRow, int indexInTranferRow, byte[] targetValues,
+    internal void CopyImageBytes(byte[] transferRow, int indexInTranferRow, byte[] targetValues,
       byte[] alphaImageData, int alphaPtr) {
       global::DripSharp.Runtime.JavaCompat.ArrayCopy(transferRow, indexInTranferRow, targetValues,
         0, targetValues.Length);
@@ -459,7 +459,7 @@ public sealed class LosslessFactory {
       }
     }
 
-    internal static void copyShortsToBytes(short[] transferRow, int indexInTranferRow,
+    internal static void CopyShortsToBytes(short[] transferRow, int indexInTranferRow,
       byte[] targetValues, byte[] alphaImageData, int alphaPtr) {
       int itr = indexInTranferRow;
       for (int i = 0; (i < unchecked((targetValues.Length - 1))); i += 2) {
@@ -477,7 +477,7 @@ public sealed class LosslessFactory {
       }
     }
 
-    internal global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject preparePredictorPDImage(global::DripSharp.Runtime.JavaByteArrayOutputStream stream,
+    internal global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject PreparePredictorPDImage(global::DripSharp.Runtime.JavaByteArrayOutputStream stream,
       int bitsPerComponent) {
       int h = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(this.image);
       int w = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(this.image);
@@ -541,7 +541,7 @@ public sealed class LosslessFactory {
       if ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(this.image)
         != global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE)) {
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject pdMask
-          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.prepareImageXObject(this.document,
+          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PrepareImageXObject(this.document,
           this.alphaImageData,
           global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(this.image),
           global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(this.image), unchecked((8
@@ -552,18 +552,18 @@ public sealed class LosslessFactory {
       return imageXObject;
     }
 
-    internal byte[] chooseDataRowToWrite() {
+    internal byte[] ChooseDataRowToWrite() {
       byte[] rowToWrite = this.dataRawRowNone;
       long estCompressSum
-        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.estCompressSum(this.dataRawRowNone);
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.EstCompressSum(this.dataRawRowNone);
       long estCompressSumSub
-        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.estCompressSum(this.dataRawRowSub);
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.EstCompressSum(this.dataRawRowSub);
       long estCompressSumUp
-        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.estCompressSum(this.dataRawRowUp);
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.EstCompressSum(this.dataRawRowUp);
       long estCompressSumAvg
-        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.estCompressSum(this.dataRawRowAverage);
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.EstCompressSum(this.dataRawRowAverage);
       long estCompressSumPaeth
-        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.estCompressSum(this.dataRawRowPaeth);
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.EstCompressSum(this.dataRawRowPaeth);
       if ((estCompressSum > estCompressSumSub)) {
         rowToWrite = this.dataRawRowSub;
         estCompressSum = estCompressSumSub;
@@ -582,21 +582,21 @@ public sealed class LosslessFactory {
       return rowToWrite;
     }
 
-    internal static byte pngFilterSub(int x, int a) {
+    internal static byte PngFilterSub(int x, int a) {
       return unchecked((byte)(unchecked((byte)(unchecked(((x & 255) - (a & 255)))))));
     }
 
-    internal static byte pngFilterUp(int x, int b) {
-      return global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.pngFilterSub(x,
+    internal static byte PngFilterUp(int x, int b) {
+      return global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder.PngFilterSub(x,
         b);
     }
 
-    internal static byte pngFilterAverage(int x, int a, int b) {
+    internal static byte PngFilterAverage(int x, int a, int b) {
       return unchecked((byte)(unchecked((byte)(unchecked((x
         - global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((b + a)), 2)))))));
     }
 
-    internal static byte pngFilterPaeth(int x, int a, int b, int c) {
+    internal static byte PngFilterPaeth(int x, int a, int b, int c) {
       int p = unchecked((unchecked((a + b)) - c));
       int pa = global::System.Math.Abs(unchecked((p - a)));
       int pb = global::System.Math.Abs(unchecked((p - b)));
@@ -615,7 +615,7 @@ public sealed class LosslessFactory {
       return unchecked((byte)(unchecked((byte)(r))));
     }
 
-    internal static long estCompressSum(byte[] dataRawRowSub) {
+    internal static long EstCompressSum(byte[] dataRawRowSub) {
       long sum = 0;
       foreach (byte aDataRawRowSub in dataRawRowSub) {
         sum += global::System.Math.Abs((int)((sbyte)(aDataRawRowSub)));

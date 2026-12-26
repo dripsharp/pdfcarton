@@ -7,11 +7,11 @@ namespace DripSharp.PdfCarton.PdModel.Font;
 public class PDFontTest {
   private static readonly global::DripSharp.Runtime.JavaFile OUT_DIR;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Font.PDFontTest.OUT_DIR);
   }
 
-  internal virtual void testPDFBox988() { {
+  internal virtual void TestPDFBox988() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -31,7 +31,7 @@ public class PDFontTest {
     }
   }
 
-  internal virtual void testPDFBOX5486() { {
+  internal virtual void TestPDFBOX5486() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_101_25_0 = null!;
@@ -54,7 +54,7 @@ public class PDFontTest {
     }
   }
 
-  internal virtual void testPDFBox3747() {
+  internal virtual void TestPDFBox3747() {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "c:/windows/fonts"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -121,7 +121,7 @@ public class PDFontTest {
     }
   }
 
-  internal virtual void testPDFBox3826() {
+  internal virtual void TestPDFBox3826() {
     global::System.Uri url
       = global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.Font.PDFont),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -132,7 +132,7 @@ public class PDFontTest {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(fontFile));
       global::System.Exception __dripsharpPrimary_163_27_0 = null!;
       try {
-        this.testPDFBox3826checkFonts(this.testPDFBox3826createDoc(ttf1), fontFile);
+        this.TestPDFBox3826checkFonts(this.TestPDFBox3826createDoc(ttf1), fontFile);
       } catch (global::System.Exception __dripsharpCaught_163_27_0) {
         __dripsharpPrimary_163_27_0 = __dripsharpCaught_163_27_0;
         throw;
@@ -144,7 +144,7 @@ public class PDFontTest {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(fontFile));
       global::System.Exception __dripsharpPrimary_168_27_0 = null!;
       try {
-        this.testPDFBox3826checkFonts(this.testPDFBox3826createDoc(ttf2), fontFile);
+        this.TestPDFBox3826checkFonts(this.TestPDFBox3826createDoc(ttf2), fontFile);
       } catch (global::System.Exception __dripsharpCaught_168_27_0) {
         __dripsharpPrimary_168_27_0 = __dripsharpCaught_168_27_0;
         throw;
@@ -154,7 +154,7 @@ public class PDFontTest {
     }
   }
 
-  internal virtual void testPDFBOX4115() {
+  internal virtual void TestPDFBOX4115() {
     global::DripSharp.Runtime.JavaFile fontFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "target/fonts"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -243,7 +243,7 @@ public class PDFontTest {
     }
   }
 
-  internal virtual void testPDFox4318() {
+  internal virtual void TestPDFox4318() {
     global::DripSharp.PdfCarton.PdModel.Font.PDType1Font helveticaBold
       = new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaBold);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
@@ -257,7 +257,7 @@ public class PDFontTest {
       "should have thrown IllegalArgumentException"));
   }
 
-  internal virtual void testFullEmbeddingTTC() {
+  internal virtual void TestFullEmbeddingTTC() {
     global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontFileFinder fff
       = new global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontFileFinder();
     global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection ttc = default!;
@@ -298,7 +298,7 @@ public class PDFontTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  internal virtual void testPDFox5048() { {
+  internal virtual void TestPDFox5048() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         "https://issues.apache.org/jira/secure/attachment/13017227/stringwidth.pdf")))));
@@ -322,7 +322,7 @@ public class PDFontTest {
     }
   }
 
-  private void testPDFBox3826checkFonts(byte[] byteArray,
+  private void TestPDFBox3826checkFonts(byte[] byteArray,
     global::DripSharp.Runtime.JavaFile fontFile) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(byteArray);
@@ -367,7 +367,7 @@ public class PDFontTest {
     }
   }
 
-  private byte[] testPDFBox3826createDoc(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf) {
+  private byte[] TestPDFBox3826createDoc(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
@@ -422,7 +422,7 @@ public class PDFontTest {
     return baos.ToArray();
   }
 
-  internal virtual void testDeleteFont() {
+  internal virtual void TestDeleteFont() {
     global::DripSharp.Runtime.JavaFile tempFontFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontTest.OUT_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "LiberationSans-Regular.ttf"));
@@ -510,7 +510,7 @@ public class PDFontTest {
     global::DripSharp.Runtime.JavaCompat.DeleteIfExists(global::DripSharp.Runtime.JavaCompat.FileToPath(tempPdfFile));
   }
 
-  internal virtual void testSoftHyphen() {
+  internal virtual void TestSoftHyphen() {
     string text = "- \u00AD";
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
@@ -583,7 +583,7 @@ public class PDFontTest {
     }
   }
 
-  internal virtual void testPDFBox5484() {
+  internal virtual void TestPDFBox5484() {
     global::DripSharp.Runtime.JavaFile fontFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "target/fonts"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -679,7 +679,7 @@ public class PDFontTest {
     }
   }
 
-  internal virtual void testSymbol() {
+  internal virtual void TestSymbol() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc__511_25
@@ -737,7 +737,7 @@ public class PDFontTest {
     }
   }
 
-  internal virtual void testPDFBox6172() { {
+  internal virtual void TestPDFBox6172() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_542_25_0 = null!;
@@ -788,7 +788,7 @@ public class PDFontTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testDeleteFont();
+      this.TestDeleteFont();
     } finally {
     }
   }
@@ -798,7 +798,7 @@ public class PDFontTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testFullEmbeddingTTC();
+      this.TestFullEmbeddingTTC();
     } finally {
     }
   }
@@ -808,7 +808,7 @@ public class PDFontTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFBOX4115();
+      this.TestPDFBOX4115();
     } finally {
     }
   }
@@ -818,7 +818,7 @@ public class PDFontTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFBOX5486();
+      this.TestPDFBOX5486();
     } finally {
     }
   }
@@ -828,7 +828,7 @@ public class PDFontTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFBox3747();
+      this.TestPDFBox3747();
     } finally {
     }
   }
@@ -838,7 +838,7 @@ public class PDFontTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFBox3826();
+      this.TestPDFBox3826();
     } finally {
     }
   }
@@ -848,7 +848,7 @@ public class PDFontTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFBox5484();
+      this.TestPDFBox5484();
     } finally {
     }
   }
@@ -858,7 +858,7 @@ public class PDFontTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFBox6172();
+      this.TestPDFBox6172();
     } finally {
     }
   }
@@ -868,7 +868,7 @@ public class PDFontTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFBox988();
+      this.TestPDFBox988();
     } finally {
     }
   }
@@ -878,7 +878,7 @@ public class PDFontTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFox4318();
+      this.TestPDFox4318();
     } finally {
     }
   }
@@ -888,7 +888,7 @@ public class PDFontTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFox5048();
+      this.TestPDFox5048();
     } finally {
     }
   }
@@ -898,7 +898,7 @@ public class PDFontTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSoftHyphen();
+      this.TestSoftHyphen();
     } finally {
     }
   }
@@ -908,7 +908,7 @@ public class PDFontTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSymbol();
+      this.TestSymbol();
     } finally {
     }
   }
@@ -916,7 +916,7 @@ public class PDFontTest {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

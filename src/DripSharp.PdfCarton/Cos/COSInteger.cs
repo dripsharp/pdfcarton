@@ -40,7 +40,7 @@ public sealed class COSInteger : global::DripSharp.PdfCarton.Cos.COSNumber {
     return new global::DripSharp.PdfCarton.Cos.COSInteger(val, true);
   }
 
-  private static global::DripSharp.PdfCarton.Cos.COSInteger getInvalid(bool maxValue) {
+  private static global::DripSharp.PdfCarton.Cos.COSInteger GetInvalid(bool maxValue) {
     return (maxValue ? new global::DripSharp.PdfCarton.Cos.COSInteger(long.MaxValue, false)
       : new global::DripSharp.PdfCarton.Cos.COSInteger(long.MinValue, false));
   }
@@ -103,7 +103,7 @@ public sealed class COSInteger : global::DripSharp.PdfCarton.Cos.COSNumber {
     One = global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(1));
     Two = global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(2));
     Three = global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(3));
-    OUT_OF_RANGE_MAX = global::DripSharp.PdfCarton.Cos.COSInteger.getInvalid(true);
-    OUT_OF_RANGE_MIN = global::DripSharp.PdfCarton.Cos.COSInteger.getInvalid(false);
+    OUT_OF_RANGE_MAX = global::DripSharp.PdfCarton.Cos.COSInteger.GetInvalid(true);
+    OUT_OF_RANGE_MIN = global::DripSharp.PdfCarton.Cos.COSInteger.GetInvalid(false);
   }
 }

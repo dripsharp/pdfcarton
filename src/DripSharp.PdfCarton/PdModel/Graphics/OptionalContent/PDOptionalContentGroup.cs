@@ -45,16 +45,16 @@ public class PDOptionalContentGroup
       if ((state == default!)) {
         return default!;
       }
-      return global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup.RenderState.valueOf(state.GetName().ToUpper());
+      return global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup.RenderState.ValueOf(state.GetName().ToUpper());
     }
 
     public global::DripSharp.PdfCarton.Cos.COSName GetName() {
       return this.name;
     }
 
-    public static RenderState[] values()
+    public static RenderState[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<RenderState>();
-    public static RenderState valueOf(string name)
+    public static RenderState ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<RenderState>(name);
 
     public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Common;
 
 public class PDStreamTest {
-  internal virtual void testCreateInputStreamNullFilters() { {
+  internal virtual void TestCreateInputStreamNullFilters() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_43_25_0 = null!;
@@ -44,7 +44,7 @@ public class PDStreamTest {
     }
   }
 
-  internal virtual void testCreateInputStreamEmptyFilters() { {
+  internal virtual void TestCreateInputStreamEmptyFilters() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_67_25_0 = null!;
@@ -83,7 +83,7 @@ public class PDStreamTest {
     }
   }
 
-  internal virtual void testCreateInputStreamNullStopFilters() { {
+  internal virtual void TestCreateInputStreamNullStopFilters() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_91_25_0 = null!;
@@ -120,7 +120,7 @@ public class PDStreamTest {
   [Xunit.Fact]
   public void __Upstream_1289279210_1b46c23f1c073fc1() {
     try {
-      this.testCreateInputStreamEmptyFilters();
+      this.TestCreateInputStreamEmptyFilters();
     } finally {
     }
   }
@@ -128,7 +128,7 @@ public class PDStreamTest {
   [Xunit.Fact]
   public void __Upstream_0877342712_c7479e3a009221c7() {
     try {
-      this.testCreateInputStreamNullFilters();
+      this.TestCreateInputStreamNullFilters();
     } finally {
     }
   }
@@ -136,7 +136,7 @@ public class PDStreamTest {
   [Xunit.Fact]
   public void __Upstream_1869009686_fc3ff4c5c4a0add7() {
     try {
-      this.testCreateInputStreamNullStopFilters();
+      this.TestCreateInputStreamNullStopFilters();
     } finally {
     }
   }

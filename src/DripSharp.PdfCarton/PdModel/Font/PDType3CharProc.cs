@@ -108,7 +108,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     object token = parser.ParseNextToken();
     while ((token != default!)) {
       if ((token is global::DripSharp.PdfCarton.ContentStream.Operators.Operator)) {
-        return this.parseWidth((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(token!),
+        return this.ParseWidth((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(token!),
           arguments);
       } else {
         global::DripSharp.Runtime.JavaCompat.Add(arguments,
@@ -119,7 +119,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     throw new global::System.IO.IOException("Unexpected end of stream");
   }
 
-  private float parseWidth(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
+  private float ParseWidth(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
     if ((global::DripSharp.Runtime.JavaCompat.Equals(@operator.GetName(), "d0")
       || global::DripSharp.Runtime.JavaCompat.Equals(@operator.GetName(), "d1"))) {

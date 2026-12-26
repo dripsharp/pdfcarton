@@ -88,20 +88,20 @@ internal class RadialShadingContext
       - deviceBounds.Top), (double)(2))));
     this.factor
       = unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::System.Math.Ceiling((double)(dist)))));
-    this.colorTable = this.calcColorTable();
+    this.colorTable = this.CalcColorTable();
   }
 
-  private int[] calcColorTable() {
+  private int[] CalcColorTable() {
     int[] map = new int[unchecked((this.factor + 1))];
     if (((this.factor == 0) || (global::DripSharp.Runtime.JavaCompat.CompareFloat(this.d1d0,
       (float)(0)) == 0))) {
       float[] values__148_21 = this.radialShadingType.EvalFunction(this.domain[0]);
-      map[0] = this.convertToRGB(values__148_21);
+      map[0] = this.ConvertToRGB(values__148_21);
     } else {
       for (int i = 0; (i <= this.factor); i++) {
         float t = (this.domain[0] + ((float)((this.d1d0 * i)) / this.factor));
         float[] values__156_25 = this.radialShadingType.EvalFunction(t);
-        map[i] = this.convertToRGB(values__156_25);
+        map[i] = this.ConvertToRGB(values__156_25);
       }
     }
     return map;
@@ -127,9 +127,9 @@ internal class RadialShadingContext
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TransformPoints(this.rat, values, 0, values,
           0, 1);
         useBackground = false;
-        float[] inputValues = this.calculateInputValues((double)(values[0]), (double)(values[1]));
+        float[] inputValues = this.CalculateInputValues((double)(values[0]), (double)(values[1]));
         if ((float.IsNaN(inputValues[0]) && float.IsNaN(inputValues[1]))) {
-          if ((this.getBackground() == default!)) {
+          if ((this.GetBackground() == default!)) {
             continue;
           }
           useBackground = true;
@@ -153,7 +153,7 @@ internal class RadialShadingContext
                   if (this.extend[1]) {
                     inputValue = inputValues[1];
                   } else {
-                    if ((this.getBackground() != default!)) {
+                    if ((this.GetBackground() != default!)) {
                       useBackground = true;
                     } else {
                       continue;
@@ -167,7 +167,7 @@ internal class RadialShadingContext
             if ((this.extend[1] && (this.coords[5] > 0))) {
               inputValue = 1;
             } else {
-              if ((this.getBackground() == default!)) {
+              if ((this.GetBackground() == default!)) {
                 continue;
               }
               useBackground = true;
@@ -177,7 +177,7 @@ internal class RadialShadingContext
               if ((this.extend[0] && (this.coords[2] > 0))) {
                 inputValue = 0;
               } else {
-                if ((this.getBackground() == default!)) {
+                if ((this.GetBackground() == default!)) {
                   continue;
                 }
                 useBackground = true;
@@ -187,7 +187,7 @@ internal class RadialShadingContext
         }
         int value;
         if (useBackground) {
-          value = this.getRgbBackground();
+          value = this.GetRgbBackground();
         } else {
           int key = unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue((inputValue
             * this.factor))));
@@ -206,7 +206,7 @@ internal class RadialShadingContext
     return raster;
   }
 
-  private float[] calculateInputValues(double x, double y) {
+  private float[] CalculateInputValues(double x, double y) {
     double p = (((-((x - this.coords[0])) * this.x1x0) - ((y - this.coords[1]) * this.y1y0))
       - (this.coords[2] * this.r1r0));
     double q = ((global::System.Math.Pow((x - this.coords[0]), (double)(2))

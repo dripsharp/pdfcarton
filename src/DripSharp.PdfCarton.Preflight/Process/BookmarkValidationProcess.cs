@@ -18,20 +18,20 @@ public class BookmarkValidationProcess
         = catalog.GetDocumentOutline();
       if ((outlineHierarchy != default!)) {
         global::DripSharp.PdfCarton.Cos.COSDictionary dict = outlineHierarchy.GetCOSObject();
-        if (!(this.checkIndirectObjects(ctx, dict))) {
+        if (!(this.CheckIndirectObjects(ctx, dict))) {
           return;
         }
         global::DripSharp.PdfCarton.Cos.COSObject firstObj
-          = this.toCOSObject(dict.GetItem(global::DripSharp.PdfCarton.Cos.COSName.First));
+          = this.ToCOSObject(dict.GetItem(global::DripSharp.PdfCarton.Cos.COSName.First));
         global::DripSharp.PdfCarton.Cos.COSObject lastObj
-          = this.toCOSObject(dict.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Last));
-        if ((!(this.isCountEntryPresent(dict)) && ((outlineHierarchy.GetFirstChild() != default!)
+          = this.ToCOSObject(dict.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Last));
+        if ((!(this.IsCountEntryPresent(dict)) && ((outlineHierarchy.GetFirstChild() != default!)
           || (outlineHierarchy.GetLastChild() != default!)))) {
           this.AddValidationError(ctx,
             new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
             "Outline Hierarchy doesn't have Count entry"));
         } else {
-          if ((this.isCountEntryPositive(dict) && ((outlineHierarchy.GetFirstChild() == default!)
+          if ((this.IsCountEntryPositive(dict) && ((outlineHierarchy.GetFirstChild() == default!)
             || (outlineHierarchy.GetLastChild() == default!)))) {
             this.AddValidationError(ctx,
               new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
@@ -47,11 +47,11 @@ public class BookmarkValidationProcess
     }
   }
 
-  private bool isCountEntryPresent(global::DripSharp.PdfCarton.Cos.COSDictionary outline) {
+  private bool IsCountEntryPresent(global::DripSharp.PdfCarton.Cos.COSDictionary outline) {
     return (outline.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Count) != default!);
   }
 
-  private bool isCountEntryPositive(global::DripSharp.PdfCarton.Cos.COSDictionary outline) {
+  private bool IsCountEntryPositive(global::DripSharp.PdfCarton.Cos.COSDictionary outline) {
     global::DripSharp.PdfCarton.Cos.COSBase countBase
       = outline.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Count);
     return ((countBase is global::DripSharp.PdfCarton.Cos.COSInteger)
@@ -85,7 +85,7 @@ public class BookmarkValidationProcess
         result = false;
       }
       currentObj
-        = this.toCOSObject(currentItem.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Next));
+        = this.ToCOSObject(currentItem.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Next));
       if (global::DripSharp.Runtime.JavaCompat.CollectionContains(levelObjects, currentObj)) {
         this.AddValidationError(ctx,
           new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
@@ -112,7 +112,7 @@ public class BookmarkValidationProcess
         }
       } else {
         global::DripSharp.PdfCarton.Cos.COSObject prevObject
-          = this.toCOSObject(currentItem.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Prev));
+          = this.ToCOSObject(currentItem.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Prev));
         if (!global::DripSharp.Runtime.JavaCompat.Equals(realPrevObject, prevObject)) {
           this.AddValidationError(ctx,
             new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
@@ -134,7 +134,7 @@ public class BookmarkValidationProcess
       = dictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Dest);
     global::DripSharp.PdfCarton.Cos.COSBase action
       = dictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.A);
-    if (!(this.checkIndirectObjects(ctx, dictionary))) {
+    if (!(this.CheckIndirectObjects(ctx, dictionary))) {
       return false;
     }
     if (((action != default!) && (dest != default!))) {
@@ -156,16 +156,16 @@ public class BookmarkValidationProcess
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem fChild
       = inputItem.GetFirstChild();
     if ((fChild != default!)) {
-      if (!(this.isCountEntryPresent(inputItem.GetCOSObject()))) {
+      if (!(this.IsCountEntryPresent(inputItem.GetCOSObject()))) {
         this.AddValidationError(ctx,
           new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
           "Outline item doesn't have Count entry but has at least one descendant"));
         isValid = false;
       } else {
         global::DripSharp.PdfCarton.Cos.COSObject firstObj
-          = this.toCOSObject(dictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.First));
+          = this.ToCOSObject(dictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.First));
         global::DripSharp.PdfCarton.Cos.COSObject lastObj
-          = this.toCOSObject(dictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Last));
+          = this.ToCOSObject(dictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Last));
         if ((((firstObj == default!) && (lastObj != default!)) || ((firstObj != default!)
           && (lastObj == default!)))) {
           this.AddValidationError(ctx,
@@ -179,28 +179,28 @@ public class BookmarkValidationProcess
     return isValid;
   }
 
-  private bool checkIndirectObjects(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
+  private bool CheckIndirectObjects(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
     global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
-    if (!(this.checkIndirectObject(ctx, dictionary,
+    if (!(this.CheckIndirectObject(ctx, dictionary,
       global::DripSharp.PdfCarton.Cos.COSName.Parent))) {
       return false;
     }
-    if (!(this.checkIndirectObject(ctx, dictionary,
+    if (!(this.CheckIndirectObject(ctx, dictionary,
       global::DripSharp.PdfCarton.Cos.COSName.Prev))) {
       return false;
     }
-    if (!(this.checkIndirectObject(ctx, dictionary,
+    if (!(this.CheckIndirectObject(ctx, dictionary,
       global::DripSharp.PdfCarton.Cos.COSName.Next))) {
       return false;
     }
-    if (!(this.checkIndirectObject(ctx, dictionary,
+    if (!(this.CheckIndirectObject(ctx, dictionary,
       global::DripSharp.PdfCarton.Cos.COSName.First))) {
       return false;
     }
-    return this.checkIndirectObject(ctx, dictionary, global::DripSharp.PdfCarton.Cos.COSName.Last);
+    return this.CheckIndirectObject(ctx, dictionary, global::DripSharp.PdfCarton.Cos.COSName.Last);
   }
 
-  private bool checkIndirectObject(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
+  private bool CheckIndirectObject(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
     global::DripSharp.PdfCarton.Cos.COSDictionary dictionary,
     global::DripSharp.PdfCarton.Cos.COSName name) {
     global::DripSharp.PdfCarton.Cos.COSBase item = dictionary.GetItem(name);
@@ -215,7 +215,7 @@ public class BookmarkValidationProcess
     return false;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSObject toCOSObject(global::DripSharp.PdfCarton.Cos.COSBase @base) {
+  private global::DripSharp.PdfCarton.Cos.COSObject ToCOSObject(global::DripSharp.PdfCarton.Cos.COSBase @base) {
     if (((@base == default!) || (@base is global::DripSharp.PdfCarton.Cos.COSNull))) {
       return default!;
     }

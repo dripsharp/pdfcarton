@@ -26,13 +26,13 @@ internal abstract class TriangleBasedShadingContext
   protected internal void CreatePixelTable(global::SkiaSharp.SKRectI deviceBounds) {
     this.xOffset = unchecked(-(deviceBounds.Left));
     this.yOffset = unchecked(-(deviceBounds.Top));
-    this.pixelTableArray = this.calcPixelTableArray(deviceBounds);
+    this.pixelTableArray = this.CalcPixelTableArray(deviceBounds);
   }
 
   protected internal abstract global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Drawing.PixelPoint,
-    int> calcPixelTable(global::SkiaSharp.SKRectI deviceBounds);
+    int> CalcPixelTable(global::SkiaSharp.SKRectI deviceBounds);
 
-  protected internal abstract int[][] calcPixelTableArray(global::SkiaSharp.SKRectI deviceBounds);
+  protected internal abstract int[][] CalcPixelTableArray(global::SkiaSharp.SKRectI deviceBounds);
 
   protected internal virtual void CalcPixelTable(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> triangleList,
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Drawing.PixelPoint, int> map,
@@ -44,7 +44,7 @@ internal abstract class TriangleBasedShadingContext
       global::DripSharp.PdfCarton.PageBudget.Check();
       int degree = tri.GetDeg();
       if ((degree == 2)) {
-        this.addLinePoints(tri.GetLine(), array);
+        this.AddLinePoints(tri.GetLine(), array);
       } else {
         int[] boundary = tri.GetBoundary();
         boundary[0] = global::System.Math.Max(boundary[0], deviceBounds.Left);
@@ -56,20 +56,20 @@ internal abstract class TriangleBasedShadingContext
         for (int x = boundary[0]; (x <= boundary[1]); x++) {
           global::DripSharp.PdfCarton.PageBudget.Check();
           for (int y = boundary[2]; (y <= boundary[3]); y++) {
-            if (tri.contains(x, y)) {
-              this.addValueToArray(x, y, this.evalFunctionAndConvertToRGB(tri.calcColor(x, y)), array);
+            if (tri.Contains(x, y)) {
+              this.AddValueToArray(x, y, this.EvalFunctionAndConvertToRGB(tri.CalcColor(x, y)), array);
             }
           }
         }
-        this.addLinePoints(tri.getEdge(0, 1), array);
-        this.addLinePoints(tri.getEdge(1, 2), array);
-        this.addLinePoints(tri.getEdge(2, 0), array);
+        this.AddLinePoints(tri.GetEdge(0, 1), array);
+        this.AddLinePoints(tri.GetEdge(1, 2), array);
+        this.AddLinePoints(tri.GetEdge(2, 0), array);
       }
     }
     return array;
   }
 
-  private void addLinePoints(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Line line,
+  private void AddLinePoints(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Line line,
     int[][] array) {
     int count = 0;
     foreach ((int x, int y) in line.Points) {
@@ -77,14 +77,14 @@ internal abstract class TriangleBasedShadingContext
       if (((++count & 0xFFFF) == 0)) {
         global::DripSharp.PdfCarton.PageBudget.Check();
       }
-      if (!(this.isInArray(x, y, array))) {
+      if (!(this.IsInArray(x, y, array))) {
         continue;
       }
-      this.addValueToArray(x, y, this.evalFunctionAndConvertToRGB(line.calcColor(x, y)), array);
+      this.AddValueToArray(x, y, this.EvalFunctionAndConvertToRGB(line.CalcColor(x, y)), array);
     }
   }
 
-  private void addValueToArray(int x, int y, int value, int[][] array) {
+  private void AddValueToArray(int x, int y, int value, int[][] array) {
     int xIndex = unchecked((x + this.xOffset));
     int yIndex = unchecked((y + this.yOffset));
     if (((((xIndex < 0) || (yIndex < 0)) || (xIndex >= array.Length)) || (yIndex
@@ -94,14 +94,14 @@ internal abstract class TriangleBasedShadingContext
     array[xIndex][yIndex] = value;
   }
 
-  private bool isInArray(int x, int y, int[][] array) {
+  private bool IsInArray(int x, int y, int[][] array) {
     int xIndex = unchecked((x + this.xOffset));
     int yIndex = unchecked((y + this.yOffset));
     return ((((xIndex >= 0) && (yIndex >= 0)) && (xIndex < array.Length))
       && (yIndex < array[0].Length));
   }
 
-  private int getValueFromArray(int x, int y) {
+  private int GetValueFromArray(int x, int y) {
     int xIndex = unchecked((x + this.xOffset));
     int yIndex = unchecked((y + this.yOffset));
     if (((((xIndex < 0) || (yIndex < 0)) || (xIndex >= this.pixelTableArray.Length)) || (yIndex
@@ -111,23 +111,23 @@ internal abstract class TriangleBasedShadingContext
     return this.pixelTableArray[xIndex][yIndex];
   }
 
-  private int evalFunctionAndConvertToRGB(float[] values) {
-    if ((this.getShading().GetFunction() != default!)) {
-      values = this.getShading().EvalFunction(values);
+  private int EvalFunctionAndConvertToRGB(float[] values) {
+    if ((this.GetShading().GetFunction() != default!)) {
+      values = this.GetShading().EvalFunction(values);
     }
-    return this.convertToRGB(values);
+    return this.ConvertToRGB(values);
   }
 
-  protected internal abstract bool isDataEmpty();
+  protected internal abstract bool IsDataEmpty();
 
   public override global::DripSharp.PdfCarton.Drawing.Raster GetRaster(int x, int y, int w, int h) {
     global::DripSharp.PdfCarton.Drawing.Raster raster
       = this.GetColorModel().CreateCompatibleWritableRaster(w, h);
     int[] data = new int[unchecked((unchecked((w * h)) * 4))];
-    if ((!(this.isDataEmpty()) || (this.getBackground() != default!))) {
+    if ((!(this.IsDataEmpty()) || (this.GetBackground() != default!))) {
       for (int row = 0; (row < h); row++) {
         for (int col = 0; (col < w); col++) {
-          int value = this.getValueFromArray(unchecked((x + col)), unchecked((y + row)));
+          int value = this.GetValueFromArray(unchecked((x + col)), unchecked((y + row)));
           if ((value >= 0)) {
             int index = unchecked((unchecked((unchecked((row * w)) + col)) * 4));
             data[index] = (value & 255);

@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class DataInputTest {
-  internal virtual void testReadBytes() {
+  internal virtual void TestReadBytes() {
     byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
       unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
       unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
@@ -27,7 +27,7 @@ public class DataInputTest {
       => dataInput.ReadBytes(5), null);
   }
 
-  internal virtual void testReadByte() {
+  internal virtual void TestReadByte() {
     byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
       unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
       unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
@@ -48,7 +48,7 @@ public class DataInputTest {
       => { dataInput.ReadByte(); }, null);
   }
 
-  internal virtual void testReadUnsignedByte() {
+  internal virtual void TestReadUnsignedByte() {
     byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
       unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
       unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
@@ -66,7 +66,7 @@ public class DataInputTest {
       => { dataInput.ReadUnsignedByte(); }, null);
   }
 
-  internal virtual void testBasics() {
+  internal virtual void TestBasics() {
     byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
       unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
       unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
@@ -82,7 +82,7 @@ public class DataInputTest {
       => dataInput.SetPosition(length), null);
   }
 
-  internal virtual void testPeek() {
+  internal virtual void TestPeek() {
     byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
       unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
       unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
@@ -98,7 +98,7 @@ public class DataInputTest {
       => dataInput.PeekUnsignedByte(length), null);
   }
 
-  internal virtual void testReadShort() {
+  internal virtual void TestReadShort() {
     byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)(15)),
       unchecked((byte)0xAA), unchecked((byte)(0)), unchecked((byte)0xFE),
       unchecked((byte)0xFF) };
@@ -114,7 +114,7 @@ public class DataInputTest {
       => { dataInput.ReadShort(); }, null);
   }
 
-  internal virtual void testReadUnsignedShort() {
+  internal virtual void TestReadUnsignedShort() {
     byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)(15)),
       unchecked((byte)0xAA), unchecked((byte)(0)), unchecked((byte)0xFE),
       unchecked((byte)0xFF) };
@@ -135,7 +135,7 @@ public class DataInputTest {
       => { dataInput2.ReadUnsignedShort(); }, null);
   }
 
-  internal virtual void testReadInt() {
+  internal virtual void TestReadInt() {
     byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)(15)),
       unchecked((byte)0xAA), unchecked((byte)(0)), unchecked((byte)0xFE),
       unchecked((byte)0xFF), unchecked((byte)(48)), unchecked((byte)(80)) };
@@ -158,7 +158,7 @@ public class DataInputTest {
   [Xunit.Fact]
   public void __Upstream_3371019575_4ac489cb4016ae90() {
     try {
-      this.testBasics();
+      this.TestBasics();
     } finally {
     }
   }
@@ -166,7 +166,7 @@ public class DataInputTest {
   [Xunit.Fact]
   public void __Upstream_1000575245_deafd2cf3f00259d() {
     try {
-      this.testPeek();
+      this.TestPeek();
     } finally {
     }
   }
@@ -174,7 +174,7 @@ public class DataInputTest {
   [Xunit.Fact]
   public void __Upstream_1993763440_b284a05d57050441() {
     try {
-      this.testReadByte();
+      this.TestReadByte();
     } finally {
     }
   }
@@ -182,7 +182,7 @@ public class DataInputTest {
   [Xunit.Fact]
   public void __Upstream_1677124611_db2a71e3f2adb3e2() {
     try {
-      this.testReadBytes();
+      this.TestReadBytes();
     } finally {
     }
   }
@@ -190,7 +190,7 @@ public class DataInputTest {
   [Xunit.Fact]
   public void __Upstream_2835267975_9c7a3841b9c99cba() {
     try {
-      this.testReadInt();
+      this.TestReadInt();
     } finally {
     }
   }
@@ -198,7 +198,7 @@ public class DataInputTest {
   [Xunit.Fact]
   public void __Upstream_1692313620_4513c53f93e07f59() {
     try {
-      this.testReadShort();
+      this.TestReadShort();
     } finally {
     }
   }
@@ -206,7 +206,7 @@ public class DataInputTest {
   [Xunit.Fact]
   public void __Upstream_0912382725_91bf7268fb7053af() {
     try {
-      this.testReadUnsignedByte();
+      this.TestReadUnsignedByte();
     } finally {
     }
   }
@@ -214,7 +214,7 @@ public class DataInputTest {
   [Xunit.Fact]
   public void __Upstream_2529249823_a4150b68dbb2bcf0() {
     try {
-      this.testReadUnsignedShort();
+      this.TestReadUnsignedShort();
     } finally {
     }
   }

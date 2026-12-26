@@ -13,20 +13,20 @@ public class PDFMergerUtilityTest {
 
   private const int DPI = 96;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR)));
   }
 
-  internal virtual void testPDFMergerUtility() {
-    this.checkMergeIdentical(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+  internal virtual void TestPDFMergerUtility() {
+    this.CheckMergeIdentical(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBox.GlobalResourceMergeTest.Doc01.decoded.pdf"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBox.GlobalResourceMergeTest.Doc02.decoded.pdf"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "GlobalResourceMergeTestResult1.pdf"),
       global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache());
-    this.checkMergeIdentical(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.CheckMergeIdentical(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBox.GlobalResourceMergeTest.Doc01.decoded.pdf"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBox.GlobalResourceMergeTest.Doc02.decoded.pdf"),
@@ -35,15 +35,15 @@ public class PDFMergerUtilityTest {
       global::DripSharp.PdfCarton.IO.IOUtils.CreateTempFileOnlyStreamCache());
   }
 
-  internal virtual void testPDFMergerUtility2() {
-    this.checkMergeIdentical(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+  internal virtual void TestPDFMergerUtility2() {
+    this.CheckMergeIdentical(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBox.GlobalResourceMergeTest.Doc01.pdf"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBox.GlobalResourceMergeTest.Doc02.pdf"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "GlobalResourceMergeTestResult3.pdf"),
       global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache());
-    this.checkMergeIdentical(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.CheckMergeIdentical(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBox.GlobalResourceMergeTest.Doc01.pdf"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBox.GlobalResourceMergeTest.Doc02.pdf"),
@@ -52,18 +52,18 @@ public class PDFMergerUtilityTest {
       global::DripSharp.PdfCarton.IO.IOUtils.CreateTempFileOnlyStreamCache());
   }
 
-  internal virtual void testJpegCcitt() {
-    this.checkMergeIdentical(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+  internal virtual void TestJpegCcitt() {
+    this.CheckMergeIdentical(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "jpegrgb.pdf"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "multitiff.pdf"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "JpegMultiMergeTestResult.pdf"),
       global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache());
-    this.checkMergeIdentical(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.CheckMergeIdentical(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "jpegrgb.pdf"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "multitiff.pdf"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "JpegMultiMergeTestResult.pdf"),
       global::DripSharp.PdfCarton.IO.IOUtils.CreateTempFileOnlyStreamCache());
   }
 
-  internal virtual void testPDFMergerOpenAction() { {
+  internal virtual void TestPDFMergerOpenAction() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc1
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_179_25_0 = null!;
@@ -151,7 +151,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testStructureTreeMerge() {
+  internal virtual void TestStructureTreeMerge() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.PdfCarton.PdModel.PDDocument src
@@ -162,7 +162,7 @@ public class PDFMergerUtilityTest {
         "PDFBOX-3999-GeneralForbearance.pdf")) });
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter elementCounter
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter(this);
-    elementCounter.walk(src.GetDocumentCatalog().GetStructureTreeRoot().GetK());
+    elementCounter.Walk(src.GetDocumentCatalog().GetStructureTreeRoot().GetK());
     int singleCnt = elementCounter.cnt;
     int singleSetSize = elementCounter.set.Count;
     global::DripSharp.Testing.JavaAssertions.Equal(134, singleCnt, null);
@@ -191,16 +191,16 @@ public class PDFMergerUtilityTest {
         "PDFBOX-3999-GeneralForbearance-merged.pdf")) });
     elementCounter
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter(this);
-    elementCounter.walk(doc.GetDocumentCatalog().GetStructureTreeRoot().GetK());
+    elementCounter.Walk(doc.GetDocumentCatalog().GetStructureTreeRoot().GetK());
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((singleCnt * 2)), elementCounter.cnt,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((singleSetSize * 2)),
       elementCounter.set.Count, null);
-    this.checkForPageOrphans(doc);
+    this.CheckForPageOrphans(doc);
     doc.Dispose();
   }
 
-  internal virtual void testStructureTreeMerge2() {
+  internal virtual void TestStructureTreeMerge2() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.PdfCarton.PdModel.PDDocument doc
@@ -218,7 +218,7 @@ public class PDFMergerUtilityTest {
         "PDFBOX-3999-GeneralForbearance-flattened.pdf")) });
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter elementCounter
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter(this);
-    elementCounter.walk(doc.GetDocumentCatalog().GetStructureTreeRoot().GetK());
+    elementCounter.Walk(doc.GetDocumentCatalog().GetStructureTreeRoot().GetK());
     int singleCnt = elementCounter.cnt;
     int singleSetSize = elementCounter.set.Count;
     global::DripSharp.Testing.JavaAssertions.Equal(134, singleCnt, null);
@@ -254,10 +254,10 @@ public class PDFMergerUtilityTest {
         global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         "PDFBOX-3999-GeneralForbearance-flattened-merged.pdf")) });
-    this.checkForPageOrphans(doc);
+    this.CheckForPageOrphans(doc);
     elementCounter
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter(this);
-    elementCounter.walk(doc.GetDocumentCatalog().GetStructureTreeRoot().GetK());
+    elementCounter.Walk(doc.GetDocumentCatalog().GetStructureTreeRoot().GetK());
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((singleCnt * 2)), elementCounter.cnt,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((singleSetSize * 2)),
@@ -265,7 +265,7 @@ public class PDFMergerUtilityTest {
     doc.Dispose();
   }
 
-  internal virtual void testStructureTreeMerge3() {
+  internal virtual void TestStructureTreeMerge3() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.PdfCarton.PdModel.PDDocument src
@@ -275,7 +275,7 @@ public class PDFMergerUtilityTest {
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4408.pdf")) });
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter elementCounter
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter(this);
-    elementCounter.walk(src.GetDocumentCatalog().GetStructureTreeRoot().GetK());
+    elementCounter.Walk(src.GetDocumentCatalog().GetStructureTreeRoot().GetK());
     int singleCnt = elementCounter.cnt;
     int singleSetSize = elementCounter.set.Count;
     global::DripSharp.Testing.JavaAssertions.Equal(25, singleCnt, null);
@@ -301,20 +301,20 @@ public class PDFMergerUtilityTest {
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4408-merged.pdf")) });
     elementCounter
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter(this);
-    elementCounter.walk(dst.GetDocumentCatalog().GetStructureTreeRoot().GetK());
+    elementCounter.Walk(dst.GetDocumentCatalog().GetStructureTreeRoot().GetK());
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((singleCnt * 2)), elementCounter.cnt,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((singleSetSize * 2)),
       elementCounter.set.Count, null);
-    this.checkWithNumberTree(dst);
-    this.checkForPageOrphans(dst);
+    this.CheckWithNumberTree(dst);
+    this.CheckForPageOrphans(dst);
     dst.Dispose();
-    this.checkStructTreeRootCount(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.CheckStructTreeRootCount(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4408-merged.pdf")));
   }
 
-  internal virtual void testStructureTreeMerge4() {
+  internal virtual void TestStructureTreeMerge4() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.PdfCarton.PdModel.PDDocument src
@@ -325,7 +325,7 @@ public class PDFMergerUtilityTest {
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4417-001031.pdf")) });
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter elementCounter
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter(this);
-    elementCounter.walk(src.GetDocumentCatalog().GetStructureTreeRoot().GetK());
+    elementCounter.Walk(src.GetDocumentCatalog().GetStructureTreeRoot().GetK());
     int singleCnt = elementCounter.cnt;
     int singleSetSize = elementCounter.set.Count;
     global::DripSharp.Testing.JavaAssertions.Equal(104, singleCnt, null);
@@ -354,21 +354,21 @@ public class PDFMergerUtilityTest {
         "PDFBOX-4417-001031-merged.pdf")) });
     elementCounter
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter(this);
-    elementCounter.walk(dst.GetDocumentCatalog().GetStructureTreeRoot().GetK());
+    elementCounter.Walk(dst.GetDocumentCatalog().GetStructureTreeRoot().GetK());
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((singleCnt * 2)), elementCounter.cnt,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((singleSetSize * 2)),
       elementCounter.set.Count, null);
-    this.checkWithNumberTree(dst);
-    this.checkForPageOrphans(dst);
+    this.CheckWithNumberTree(dst);
+    this.CheckForPageOrphans(dst);
     dst.Dispose();
-    this.checkStructTreeRootCount(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.CheckStructTreeRootCount(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBOX-4417-001031-merged.pdf")));
   }
 
-  internal virtual void testStructureTreeMerge5() {
+  internal virtual void TestStructureTreeMerge5() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.PdfCarton.PdModel.PDDocument src
@@ -379,7 +379,7 @@ public class PDFMergerUtilityTest {
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4417-054080.pdf")) });
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter elementCounter
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter(this);
-    elementCounter.walk(src.GetDocumentCatalog().GetStructureTreeRoot().GetK());
+    elementCounter.Walk(src.GetDocumentCatalog().GetStructureTreeRoot().GetK());
     int singleCnt = elementCounter.cnt;
     int singleSetSize = elementCounter.set.Count;
     global::DripSharp.PdfCarton.PdModel.PDDocument dst
@@ -404,23 +404,23 @@ public class PDFMergerUtilityTest {
         global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         "PDFBOX-4417-054080-merged.pdf")) });
-    this.checkWithNumberTree(dst);
-    this.checkForPageOrphans(dst);
+    this.CheckWithNumberTree(dst);
+    this.CheckForPageOrphans(dst);
     elementCounter
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter(this);
-    elementCounter.walk(dst.GetDocumentCatalog().GetStructureTreeRoot().GetK());
+    elementCounter.Walk(dst.GetDocumentCatalog().GetStructureTreeRoot().GetK());
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((singleCnt * 2)), elementCounter.cnt,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((singleSetSize * 2)),
       elementCounter.set.Count, null);
     dst.Dispose();
-    this.checkStructTreeRootCount(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.CheckStructTreeRootCount(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBOX-4417-054080-merged.pdf")));
   }
 
-  internal virtual void testStructureTreeMerge6() {
+  internal virtual void TestStructureTreeMerge6() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.PdfCarton.PdModel.PDDocument src
@@ -434,7 +434,7 @@ public class PDFMergerUtilityTest {
       = structureTreeRoot.GetParentTree();
     global::System.Collections.Generic.IDictionary<int,
       global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> numberTreeAsMap
-      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(parentTree);
+      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(parentTree);
     global::DripSharp.Testing.JavaAssertions.Equal(381,
       global::DripSharp.Runtime.JavaCompat.MapCount(numberTreeAsMap), null);
     global::DripSharp.Testing.JavaAssertions.Equal(743,
@@ -453,7 +453,7 @@ public class PDFMergerUtilityTest {
     structureTreeRoot = dst.GetDocumentCatalog().GetStructureTreeRoot();
     parentTree = structureTreeRoot.GetParentTree();
     numberTreeAsMap
-      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(parentTree);
+      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(parentTree);
     global::DripSharp.Testing.JavaAssertions.Equal(7,
       global::DripSharp.Runtime.JavaCompat.MapCount(numberTreeAsMap), null);
     global::DripSharp.Testing.JavaAssertions.Equal(328,
@@ -478,12 +478,12 @@ public class PDFMergerUtilityTest {
       new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4418-merged.pdf")) });
-    this.checkWithNumberTree(dst);
-    this.checkForPageOrphans(dst);
+    this.CheckWithNumberTree(dst);
+    this.CheckForPageOrphans(dst);
     structureTreeRoot = dst.GetDocumentCatalog().GetStructureTreeRoot();
     parentTree = structureTreeRoot.GetParentTree();
     numberTreeAsMap
-      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(parentTree);
+      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(parentTree);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((381 + 7)),
       global::DripSharp.Runtime.JavaCompat.MapCount(numberTreeAsMap), null);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((408 + 743)),
@@ -495,12 +495,12 @@ public class PDFMergerUtilityTest {
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((408 + 743)),
       structureTreeRoot.GetParentTreeNextKey(), null);
     dst.Dispose();
-    this.checkStructTreeRootCount(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.CheckStructTreeRootCount(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4418-merged.pdf")));
   }
 
-  internal virtual void testStructureTreeMerge7() {
+  internal virtual void TestStructureTreeMerge7() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.PdfCarton.PdModel.PDDocument src
@@ -514,7 +514,7 @@ public class PDFMergerUtilityTest {
       = structureTreeRoot.GetParentTree();
     global::System.Collections.Generic.IDictionary<int,
       global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> numberTreeAsMap
-      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(parentTree);
+      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(parentTree);
     global::DripSharp.Testing.JavaAssertions.Equal(33,
       global::DripSharp.Runtime.JavaCompat.MapCount(numberTreeAsMap), null);
     global::DripSharp.Testing.JavaAssertions.Equal(64,
@@ -541,12 +541,12 @@ public class PDFMergerUtilityTest {
       new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4423-merged.pdf")) });
-    this.checkWithNumberTree(dst);
-    this.checkForPageOrphans(dst);
+    this.CheckWithNumberTree(dst);
+    this.CheckForPageOrphans(dst);
     structureTreeRoot = dst.GetDocumentCatalog().GetStructureTreeRoot();
     parentTree = structureTreeRoot.GetParentTree();
     numberTreeAsMap
-      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(parentTree);
+      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(parentTree);
     global::DripSharp.Testing.JavaAssertions.Equal(33,
       global::DripSharp.Runtime.JavaCompat.MapCount(numberTreeAsMap), null);
     global::DripSharp.Testing.JavaAssertions.Equal(64,
@@ -558,12 +558,12 @@ public class PDFMergerUtilityTest {
     global::DripSharp.Testing.JavaAssertions.Equal(64, structureTreeRoot.GetParentTreeNextKey(),
       null);
     dst.Dispose();
-    this.checkStructTreeRootCount(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.CheckStructTreeRootCount(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4423-merged.pdf")));
   }
 
-  internal virtual void testMissingParentTreeNextKey() {
+  internal virtual void TestMissingParentTreeNextKey() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.PdfCarton.PdModel.PDDocument src
@@ -598,7 +598,7 @@ public class PDFMergerUtilityTest {
     dst.Dispose();
   }
 
-  internal virtual void testStructureTreeMergeIDTree() {
+  internal virtual void TestStructureTreeMergeIDTree() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.PdfCarton.PdModel.PDDocument src
@@ -617,12 +617,12 @@ public class PDFMergerUtilityTest {
       = src.GetDocumentCatalog().GetStructureTreeRoot().GetIDTree();
     global::System.Collections.Generic.IDictionary<string,
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement> srcIDTreeMap
-      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getIDTreeAsMap(srcIDTree);
+      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetIDTreeAsMap(srcIDTree);
     global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement> dstIDTree
       = dst.GetDocumentCatalog().GetStructureTreeRoot().GetIDTree();
     global::System.Collections.Generic.IDictionary<string,
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement> dstIDTreeMap
-      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getIDTreeAsMap(dstIDTree);
+      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetIDTreeAsMap(dstIDTree);
     int expectedTotal = unchecked((global::DripSharp.Runtime.JavaCompat.MapCount(srcIDTreeMap)
       + global::DripSharp.Runtime.JavaCompat.MapCount(dstIDTreeMap)));
     global::DripSharp.Testing.JavaAssertions.Equal(192, expectedTotal, null);
@@ -649,20 +649,20 @@ public class PDFMergerUtilityTest {
         global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         "PDFBOX-4416-IDTree-merged.pdf")) });
-    this.checkWithNumberTree(dst);
-    this.checkForPageOrphans(dst);
+    this.CheckWithNumberTree(dst);
+    this.CheckForPageOrphans(dst);
     dstIDTree = dst.GetDocumentCatalog().GetStructureTreeRoot().GetIDTree();
-    dstIDTreeMap = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getIDTreeAsMap(dstIDTree);
+    dstIDTreeMap = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetIDTreeAsMap(dstIDTree);
     global::DripSharp.Testing.JavaAssertions.Equal(expectedTotal,
       global::DripSharp.Runtime.JavaCompat.MapCount(dstIDTreeMap), null);
     dst.Dispose();
-    this.checkStructTreeRootCount(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.CheckStructTreeRootCount(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBOX-4416-IDTree-merged.pdf")));
   }
 
-  internal virtual void testMergeBogusStructParents1() {
+  internal virtual void TestMergeBogusStructParents1() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility(); {
       global::DripSharp.PdfCarton.PdModel.PDDocument src
@@ -684,8 +684,8 @@ public class PDFMergerUtilityTest {
           global::DripSharp.Runtime.JavaCompat.ListGet(dst.GetPage(0).GetAnnotations(),
             0).SetStructParent(9998);
           pdfMergerUtility.AppendDocument(dst, src);
-          this.checkWithNumberTree(dst);
-          this.checkForPageOrphans(dst);
+          this.CheckWithNumberTree(dst);
+          this.CheckForPageOrphans(dst);
         } catch (global::System.Exception __dripsharpCaught_590_25_0) {
           __dripsharpPrimary_590_25_0 = __dripsharpCaught_590_25_0;
           throw;
@@ -701,7 +701,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testMergeBogusStructParents2() {
+  internal virtual void TestMergeBogusStructParents2() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility(); {
       global::DripSharp.PdfCarton.PdModel.PDDocument src
@@ -723,8 +723,8 @@ public class PDFMergerUtilityTest {
           global::DripSharp.Runtime.JavaCompat.ListGet(src.GetPage(0).GetAnnotations(),
             0).SetStructParent(9998);
           pdfMergerUtility.AppendDocument(dst, src);
-          this.checkWithNumberTree(dst);
-          this.checkForPageOrphans(dst);
+          this.CheckWithNumberTree(dst);
+          this.CheckForPageOrphans(dst);
         } catch (global::System.Exception __dripsharpCaught_612_25_0) {
           __dripsharpPrimary_612_25_0 = __dripsharpCaught_612_25_0;
           throw;
@@ -740,7 +740,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testParentTree() { {
+  internal virtual void TestParentTree() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -756,7 +756,7 @@ public class PDFMergerUtilityTest {
         parentTree.GetValue((int?)(0));
         global::System.Collections.Generic.IDictionary<int,
           global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> numberTreeAsMap
-          = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(parentTree);
+          = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(parentTree);
         global::DripSharp.Testing.JavaAssertions.Equal(31,
           global::DripSharp.Runtime.JavaCompat.MapCount(numberTreeAsMap), null);
         global::DripSharp.Testing.JavaAssertions.Equal(31,
@@ -776,7 +776,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  private void checkStructTreeRootCount(global::DripSharp.Runtime.JavaFile file) { {
+  private void CheckStructTreeRootCount(global::DripSharp.Runtime.JavaFile file) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument pdf
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -799,7 +799,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void checkWithNumberTree(global::DripSharp.PdfCarton.PdModel.PDDocument document) {
+  internal virtual void CheckWithNumberTree(global::DripSharp.PdfCarton.PdModel.PDDocument document) {
     global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog documentCatalog
       = document.GetDocumentCatalog();
     global::DripSharp.Testing.JavaAssertions.NotEqual(unchecked(-1),
@@ -808,7 +808,7 @@ public class PDFMergerUtilityTest {
       = documentCatalog.GetStructureTreeRoot().GetParentTree();
     global::System.Collections.Generic.IDictionary<int,
       global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> numberTreeAsMap
-      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(parentTree);
+      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(parentTree);
     global::System.Collections.Generic.ISet<int> keySet
       = global::DripSharp.Runtime.JavaCompat.MapKeySet(numberTreeAsMap);
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
@@ -908,7 +908,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testFileDeletion() {
+  internal virtual void TestFileDeletion() {
     global::DripSharp.Runtime.JavaFile outFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR),
@@ -921,8 +921,8 @@ public class PDFMergerUtilityTest {
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4383-src2.pdf"));
-    this.createSimpleFile(inFile1);
-    this.createSimpleFile(inFile2); {
+    this.CreateSimpleFile(inFile1);
+    this.CreateSimpleFile(inFile2); {
       global::System.IO.Stream @out = global::DripSharp.Runtime.JavaCompat.OpenFileOutput(outFile);
       global::System.Exception __dripsharpPrimary_785_27_0 = null!;
       try {
@@ -980,7 +980,7 @@ public class PDFMergerUtilityTest {
     global::DripSharp.Runtime.JavaCompat.DeleteIfExists(global::DripSharp.Runtime.JavaCompat.FileToPath(outFile));
   }
 
-  internal virtual void testPDFBox5198_2() {
+  internal virtual void TestPDFBox5198_2() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.Runtime.JavaFileBridge.Call(pdfMergerUtility, "AddSource",
@@ -997,12 +997,12 @@ public class PDFMergerUtilityTest {
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR,
       "PDFA3A-merged2.pdf")));
     pdfMergerUtility.MergeDocuments(global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache());
-    this.checkParts(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.CheckParts(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR,
       "PDFA3A-merged2.pdf"))));
   }
 
-  internal virtual void testPDFBox5198_3() {
+  internal virtual void TestPDFBox5198_3() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.Runtime.JavaFileBridge.Call(pdfMergerUtility, "AddSource",
@@ -1024,12 +1024,12 @@ public class PDFMergerUtilityTest {
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR,
       "PDFA3A-merged3.pdf")));
     pdfMergerUtility.MergeDocuments(global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache());
-    this.checkParts(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.CheckParts(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.TARGETTESTDIR,
       "PDFA3A-merged3.pdf"))));
   }
 
-  private void checkParts(global::DripSharp.Runtime.JavaFile file) { {
+  private void CheckParts(global::DripSharp.Runtime.JavaFile file) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -1064,25 +1064,25 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  private void checkForPageOrphans(global::DripSharp.PdfCarton.PdModel.PDDocument doc) {
+  private void CheckForPageOrphans(global::DripSharp.PdfCarton.PdModel.PDDocument doc) {
     global::DripSharp.PdfCarton.PdModel.PDPageTree pageTree = doc.GetPages();
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot structureTreeRoot
       = doc.GetDocumentCatalog().GetStructureTreeRoot();
-    this.checkElement(pageTree, structureTreeRoot.GetParentTree().GetCOSObject(),
+    this.CheckElement(pageTree, structureTreeRoot.GetParentTree().GetCOSObject(),
       structureTreeRoot.GetCOSObject());
     global::DripSharp.Testing.JavaAssertions.NotNull(structureTreeRoot.GetK(), null);
-    this.checkElement(pageTree, structureTreeRoot.GetK(), structureTreeRoot.GetCOSObject());
-    this.checkForIDTreeOrphans(pageTree, structureTreeRoot);
-    this.checkParentTreeAgainstK(structureTreeRoot);
+    this.CheckElement(pageTree, structureTreeRoot.GetK(), structureTreeRoot.GetCOSObject());
+    this.CheckForIDTreeOrphans(pageTree, structureTreeRoot);
+    this.CheckParentTreeAgainstK(structureTreeRoot);
   }
 
-  private void checkParentTreeAgainstK(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot structureTreeRoot) {
+  private void CheckParentTreeAgainstK(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot structureTreeRoot) {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter elementCounter
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.ElementCounter(this);
-    elementCounter.walk(structureTreeRoot.GetK());
+    elementCounter.Walk(structureTreeRoot.GetK());
     global::System.Collections.Generic.IDictionary<int,
       global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> numberTreeAsMap
-      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(structureTreeRoot.GetParentTree());
+      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(structureTreeRoot.GetParentTree());
     foreach (global::DripSharp.Runtime.JavaMapEntry<int,
       global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> entry in global::DripSharp.Runtime.JavaCompat.MapEntrySet(numberTreeAsMap)) {
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDParentTreeValue val
@@ -1104,7 +1104,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  private void checkForIDTreeOrphans(global::DripSharp.PdfCarton.PdModel.PDPageTree pageTree,
+  private void CheckForIDTreeOrphans(global::DripSharp.PdfCarton.PdModel.PDPageTree pageTree,
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot structureTreeRoot) {
     global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement> idTree
       = structureTreeRoot.GetIDTree();
@@ -1113,20 +1113,20 @@ public class PDFMergerUtilityTest {
     }
     global::System.Collections.Generic.IDictionary<string,
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement> map
-      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getIDTreeAsMap(idTree);
+      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetIDTreeAsMap(idTree);
     foreach (global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement element in map.Values) {
       if ((element.GetPage() != default!)) {
-        this.checkForPage(pageTree, element);
+        this.CheckForPage(pageTree, element);
       }
       if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(element.GetKids())) {
-        this.checkElement(pageTree,
+        this.CheckElement(pageTree,
           element.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.K),
           element.GetCOSObject());
       }
     }
   }
 
-  private void createSimpleFile(global::DripSharp.Runtime.JavaFile file) { {
+  private void CreateSimpleFile(global::DripSharp.Runtime.JavaFile file) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_933_25_0 = null!;
@@ -1150,7 +1150,7 @@ public class PDFMergerUtilityTest {
     internal readonly global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSBase> set
       = new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSBase>();
 
-    internal virtual void walk(global::DripSharp.PdfCarton.Cos.COSBase @base) {
+    internal virtual void Walk(global::DripSharp.PdfCarton.Cos.COSBase @base) {
       if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
         foreach (global::DripSharp.PdfCarton.Cos.COSBase __foreachValue_base2__949_30 in (global::DripSharp.PdfCarton.Cos.COSArray)(@base!)) {
           global::DripSharp.PdfCarton.Cos.COSBase base2__949_30 = __foreachValue_base2__949_30; {
@@ -1158,7 +1158,7 @@ public class PDFMergerUtilityTest {
               base2__949_30
                 = ((global::DripSharp.PdfCarton.Cos.COSObject)(base2__949_30!)).GetObject();
             }
-            this.walk(base2__949_30);
+            this.Walk(base2__949_30);
           }
         }
       } else {
@@ -1187,7 +1187,7 @@ public class PDFMergerUtilityTest {
             }
           }
           if (kdict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.K)) {
-            this.walk(kdict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.K));
+            this.Walk(kdict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.K));
           }
         }
       }
@@ -1196,7 +1196,7 @@ public class PDFMergerUtilityTest {
     private static readonly bool __UpstreamBeforeAll;
 
     private static bool __RunUpstreamBeforeAll() {
-      setUp();
+      SetUp();
       return true;
     }
 
@@ -1211,7 +1211,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  private void checkElement(global::DripSharp.PdfCarton.PdModel.PDPageTree pageTree,
+  private void CheckElement(global::DripSharp.PdfCarton.PdModel.PDPageTree pageTree,
     global::DripSharp.PdfCarton.Cos.COSBase @base,
     global::DripSharp.PdfCarton.Cos.COSDictionary parentDict) {
     if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
@@ -1220,7 +1220,7 @@ public class PDFMergerUtilityTest {
           if ((base2 is global::DripSharp.PdfCarton.Cos.COSObject)) {
             base2 = ((global::DripSharp.PdfCarton.Cos.COSObject)(base2!)).GetObject();
           }
-          this.checkElement(pageTree, base2, parentDict);
+          this.CheckElement(pageTree, base2, parentDict);
         }
       }
     } else {
@@ -1230,10 +1230,10 @@ public class PDFMergerUtilityTest {
         if (kdict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Pg)) {
           global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement structureElement
             = new global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement(kdict);
-          this.checkForPage(pageTree, structureElement);
+          this.CheckForPage(pageTree, structureElement);
         }
         if (kdict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.K)) {
-          this.checkElement(pageTree,
+          this.CheckElement(pageTree,
             kdict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.K), kdict);
           global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureNode node
             = global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureNode.Create(kdict);
@@ -1247,11 +1247,11 @@ public class PDFMergerUtilityTest {
           return;
         }
         if (kdict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Kids)) {
-          this.checkElement(pageTree,
+          this.CheckElement(pageTree,
             kdict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Kids), kdict);
         } else {
           if (kdict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Nums)) {
-            this.checkElement(pageTree,
+            this.CheckElement(pageTree,
               kdict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Nums), kdict);
           }
         }
@@ -1324,7 +1324,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  private void checkMergeIdentical(string filename1, string filename2, string mergeFilename,
+  private void CheckMergeIdentical(string filename1, string filename2, string mergeFilename,
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCache) {
     int src1PageCount;
     global::DripSharp.PdfCarton.Drawing.Bitmap[] src1ImageTab; {
@@ -1412,14 +1412,14 @@ public class PDFMergerUtilityTest {
           global::DripSharp.PdfCarton.Drawing.Bitmap bim__1162_31
             = mergePdfRenderer.RenderImageWithDPI(page__1160_22,
             (float)(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.DPI));
-          this.checkImagesIdentical(bim__1162_31, src1ImageTab[page__1160_22]);
+          this.CheckImagesIdentical(bim__1162_31, src1ImageTab[page__1160_22]);
         }
         for (int page__1165_22 = 0; (page__1165_22 < src2PageCount); ++page__1165_22) {
           int mergePage = unchecked((page__1165_22 + src1PageCount));
           global::DripSharp.PdfCarton.Drawing.Bitmap bim__1168_31
             = mergePdfRenderer.RenderImageWithDPI(mergePage,
             (float)(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtilityTest.DPI));
-          this.checkImagesIdentical(bim__1168_31, src2ImageTab[page__1165_22]);
+          this.CheckImagesIdentical(bim__1168_31, src2ImageTab[page__1165_22]);
         }
       } catch (global::System.Exception __dripsharpCaught_1154_25_0) {
         __dripsharpPrimary_1154_25_0 = __dripsharpCaught_1154_25_0;
@@ -1430,7 +1430,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  private void checkImagesIdentical(global::DripSharp.PdfCarton.Drawing.Bitmap bim1,
+  private void CheckImagesIdentical(global::DripSharp.PdfCarton.Drawing.Bitmap bim1,
     global::DripSharp.PdfCarton.Drawing.Bitmap bim2) {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim1),
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim2), null);
@@ -1446,7 +1446,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  private void checkForPage(global::DripSharp.PdfCarton.PdModel.PDPageTree pageTree,
+  private void CheckForPage(global::DripSharp.PdfCarton.PdModel.PDPageTree pageTree,
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement structureElement) {
     global::DripSharp.PdfCarton.PdModel.PDPage page = structureElement.GetPage();
     if ((page != default!)) {
@@ -1456,7 +1456,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testSplitWithStructureTree() { {
+  internal virtual void TestSplitWithStructureTree() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -1479,14 +1479,14 @@ public class PDFMergerUtilityTest {
           global::System.Exception __dripsharpPrimary_1209_29_0 = null!;
           try {
             global::DripSharp.Testing.JavaAssertions.Equal(2, dstDoc.GetNumberOfPages(), null);
-            this.checkForPageOrphans(dstDoc);
+            this.CheckForPageOrphans(dstDoc);
             global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot structureTreeRoot
               = dstDoc.GetDocumentCatalog().GetStructureTreeRoot();
             global::DripSharp.Testing.JavaAssertions.Equal(126,
-              global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getIDTreeAsMap(structureTreeRoot.GetIDTree())),
+              global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetIDTreeAsMap(structureTreeRoot.GetIDTree())),
               null);
             global::DripSharp.Testing.JavaAssertions.Equal(2,
-              global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(structureTreeRoot.GetParentTree())),
+              global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(structureTreeRoot.GetParentTree())),
               null);
             global::DripSharp.Testing.JavaAssertions.Equal(6,
               global::DripSharp.Runtime.JavaCompat.MapCount(structureTreeRoot.GetRoleMap()), null);
@@ -1507,7 +1507,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testSplitWithStructureTreeAndDestinations() { {
+  internal virtual void TestSplitWithStructureTreeAndDestinations() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -1530,11 +1530,11 @@ public class PDFMergerUtilityTest {
           global::System.Exception __dripsharpPrimary_1234_29_0 = null!;
           try {
             global::DripSharp.Testing.JavaAssertions.Equal(2, dstDoc.GetNumberOfPages(), null);
-            this.checkForPageOrphans(dstDoc);
+            this.CheckForPageOrphans(dstDoc);
             global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot structureTreeRoot
               = dstDoc.GetDocumentCatalog().GetStructureTreeRoot();
             global::DripSharp.Testing.JavaAssertions.Equal(7,
-              global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(structureTreeRoot.GetParentTree())),
+              global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(structureTreeRoot.GetParentTree())),
               null);
             global::DripSharp.Testing.JavaAssertions.Equal(4,
               global::DripSharp.Runtime.JavaCompat.MapCount(structureTreeRoot.GetRoleMap()), null);
@@ -1592,7 +1592,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testSplitWithStructureTreeAndDestinationsAndRemovedAnnotations() { {
+  internal virtual void TestSplitWithStructureTreeAndDestinationsAndRemovedAnnotations() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -1618,7 +1618,7 @@ public class PDFMergerUtilityTest {
           global::System.Exception __dripsharpPrimary_1293_29_0 = null!;
           try {
             global::DripSharp.Testing.JavaAssertions.Equal(2, dstDoc.GetNumberOfPages(), null);
-            this.checkForPageOrphans(dstDoc);
+            this.CheckForPageOrphans(dstDoc);
           } catch (global::System.Exception __dripsharpCaught_1293_29_0) {
             __dripsharpPrimary_1293_29_0 = __dripsharpCaught_1293_29_0;
             throw;
@@ -1636,7 +1636,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testSinglePageSplit() { {
+  internal virtual void TestSinglePageSplit() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -1655,7 +1655,7 @@ public class PDFMergerUtilityTest {
         foreach (global::DripSharp.PdfCarton.PdModel.PDDocument dstDoc__1316_29 in splitResult) {
           global::DripSharp.Testing.JavaAssertions.Equal(1, dstDoc__1316_29.GetNumberOfPages(),
             null);
-          this.checkForPageOrphans(dstDoc__1316_29);
+          this.CheckForPageOrphans(dstDoc__1316_29);
           foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation ann in dstDoc__1316_29.GetPage(0).GetAnnotations()) {
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink link
               = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)(ann!);
@@ -1670,7 +1670,7 @@ public class PDFMergerUtilityTest {
           = global::DripSharp.Runtime.JavaCompat.ListGet(splitResult,
           0).GetDocumentCatalog().GetStructureTreeRoot();
         global::DripSharp.Testing.JavaAssertions.Equal(6,
-          global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(structureTreeRoot1.GetParentTree())),
+          global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(structureTreeRoot1.GetParentTree())),
           null);
         global::DripSharp.Testing.JavaAssertions.Equal(3,
           global::DripSharp.Runtime.JavaCompat.MapCount(structureTreeRoot1.GetRoleMap()), null);
@@ -1678,7 +1678,7 @@ public class PDFMergerUtilityTest {
           = global::DripSharp.Runtime.JavaCompat.ListGet(splitResult,
           1).GetDocumentCatalog().GetStructureTreeRoot();
         global::DripSharp.Testing.JavaAssertions.Equal(6,
-          global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(structureTreeRoot2.GetParentTree())),
+          global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(structureTreeRoot2.GetParentTree())),
           null);
         global::DripSharp.Testing.JavaAssertions.Equal(3,
           global::DripSharp.Runtime.JavaCompat.MapCount(structureTreeRoot2.GetRoleMap()), null);
@@ -1686,7 +1686,7 @@ public class PDFMergerUtilityTest {
           = global::DripSharp.Runtime.JavaCompat.ListGet(splitResult,
           2).GetDocumentCatalog().GetStructureTreeRoot();
         global::DripSharp.Testing.JavaAssertions.Equal(6,
-          global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(structureTreeRoot3.GetParentTree())),
+          global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(structureTreeRoot3.GetParentTree())),
           null);
         global::DripSharp.Testing.JavaAssertions.Equal(4,
           global::DripSharp.Runtime.JavaCompat.MapCount(structureTreeRoot3.GetRoleMap()), null);
@@ -1694,7 +1694,7 @@ public class PDFMergerUtilityTest {
           = global::DripSharp.Runtime.JavaCompat.ListGet(splitResult,
           3).GetDocumentCatalog().GetStructureTreeRoot();
         global::DripSharp.Testing.JavaAssertions.Equal(5,
-          global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(structureTreeRoot4.GetParentTree())),
+          global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(structureTreeRoot4.GetParentTree())),
           null);
         global::DripSharp.Testing.JavaAssertions.Equal(4,
           global::DripSharp.Runtime.JavaCompat.MapCount(structureTreeRoot4.GetRoleMap()), null);
@@ -1702,7 +1702,7 @@ public class PDFMergerUtilityTest {
           = global::DripSharp.Runtime.JavaCompat.ListGet(splitResult,
           4).GetDocumentCatalog().GetStructureTreeRoot();
         global::DripSharp.Testing.JavaAssertions.Equal(1,
-          global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(structureTreeRoot5.GetParentTree())),
+          global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(structureTreeRoot5.GetParentTree())),
           null);
         global::DripSharp.Testing.JavaAssertions.Equal(6,
           global::DripSharp.Runtime.JavaCompat.MapCount(structureTreeRoot5.GetRoleMap()), null);
@@ -1710,7 +1710,7 @@ public class PDFMergerUtilityTest {
           = global::DripSharp.Runtime.JavaCompat.ListGet(splitResult,
           5).GetDocumentCatalog().GetStructureTreeRoot();
         global::DripSharp.Testing.JavaAssertions.Equal(1,
-          global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(structureTreeRoot6.GetParentTree())),
+          global::DripSharp.Runtime.JavaCompat.MapCount(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(structureTreeRoot6.GetParentTree())),
           null);
         global::DripSharp.Testing.JavaAssertions.Equal(7,
           global::DripSharp.Runtime.JavaCompat.MapCount(structureTreeRoot6.GetRoleMap()), null);
@@ -1726,7 +1726,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testSplitWithPopupAnnotations() { {
+  internal virtual void TestSplitWithPopupAnnotations() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -1752,7 +1752,7 @@ public class PDFMergerUtilityTest {
             = global::DripSharp.Runtime.JavaCompat.ListGet(splitResult, 0);
           global::System.Exception __dripsharpPrimary_1367_29_0 = null!;
           try {
-            this.checkForPageOrphans(dstDoc);
+            this.CheckForPageOrphans(dstDoc);
             global::DripSharp.Testing.JavaAssertions.Equal(1, dstDoc.GetNumberOfPages(), null);
             annotations = dstDoc.GetPage(0).GetAnnotations();
             global::DripSharp.Testing.JavaAssertions.Equal(5,
@@ -1801,7 +1801,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testSplitWithBrokenDestination() { {
+  internal virtual void TestSplitWithBrokenDestination() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -1824,7 +1824,7 @@ public class PDFMergerUtilityTest {
             = global::DripSharp.Runtime.JavaCompat.ListGet(splitResult, 0);
           global::System.Exception __dripsharpPrimary_1401_29_0 = null!;
           try {
-            this.checkForPageOrphans(dstDoc);
+            this.CheckForPageOrphans(dstDoc);
             global::DripSharp.Testing.JavaAssertions.Equal(1, dstDoc.GetNumberOfPages(), null);
             annotations = dstDoc.GetPage(0).GetAnnotations();
             global::DripSharp.Testing.JavaAssertions.Equal(1,
@@ -1858,7 +1858,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testSplitWithNamedDestinations() { {
+  internal virtual void TestSplitWithNamedDestinations() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -1880,7 +1880,7 @@ public class PDFMergerUtilityTest {
             = global::DripSharp.Runtime.JavaCompat.ListGet(splitResult, 0);
           global::System.Exception __dripsharpPrimary_1428_29_0 = null!;
           try {
-            this.checkForPageOrphans(dstDoc);
+            this.CheckForPageOrphans(dstDoc);
             global::DripSharp.Testing.JavaAssertions.Equal(6, dstDoc.GetNumberOfPages(), null);
             annotations = dstDoc.GetPage(0).GetAnnotations();
             global::DripSharp.Testing.JavaAssertions.Equal(5,
@@ -1956,7 +1956,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testSplitWithPgEntryAtTheTop() { {
+  internal virtual void TestSplitWithPgEntryAtTheTop() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -1973,8 +1973,8 @@ public class PDFMergerUtilityTest {
           global::DripSharp.Runtime.JavaCompat.CollectionCount(splitResult), null);
         foreach (global::DripSharp.PdfCarton.PdModel.PDDocument dstDoc in splitResult) {
           global::DripSharp.Testing.JavaAssertions.Equal(1, dstDoc.GetNumberOfPages(), null);
-          this.checkWithNumberTree(dstDoc);
-          this.checkForPageOrphans(dstDoc);
+          this.CheckWithNumberTree(dstDoc);
+          this.CheckForPageOrphans(dstDoc);
         }
         global::DripSharp.Runtime.JavaCompat.ForEach(splitResult,
           global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly);
@@ -1987,7 +1987,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testSplitWithOrphanPopupAnnotation() { {
+  internal virtual void TestSplitWithOrphanPopupAnnotation() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -2040,7 +2040,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testOutlinesSelfParent() {
+  internal virtual void TestOutlinesSelfParent() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.Runtime.JavaFileBridge.Call(pdfMergerUtility, "AddSource",
@@ -2077,7 +2077,7 @@ public class PDFMergerUtilityTest {
     }
   }
 
-  internal virtual void testPDFBox515() {
+  internal virtual void TestPDFBox515() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility pdfMergerUtility
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.Runtime.JavaFileBridge.Call(pdfMergerUtility, "AddSource",
@@ -2128,7 +2128,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testFileDeletion();
+      this.TestFileDeletion();
     } finally {
     }
   }
@@ -2138,7 +2138,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testJpegCcitt();
+      this.TestJpegCcitt();
     } finally {
     }
   }
@@ -2148,7 +2148,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testMergeBogusStructParents1();
+      this.TestMergeBogusStructParents1();
     } finally {
     }
   }
@@ -2158,7 +2158,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testMergeBogusStructParents2();
+      this.TestMergeBogusStructParents2();
     } finally {
     }
   }
@@ -2168,7 +2168,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testMissingParentTreeNextKey();
+      this.TestMissingParentTreeNextKey();
     } finally {
     }
   }
@@ -2178,7 +2178,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testOutlinesSelfParent();
+      this.TestOutlinesSelfParent();
     } finally {
     }
   }
@@ -2188,7 +2188,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFBox515();
+      this.TestPDFBox515();
     } finally {
     }
   }
@@ -2198,7 +2198,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFBox5198_2();
+      this.TestPDFBox5198_2();
     } finally {
     }
   }
@@ -2208,7 +2208,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFBox5198_3();
+      this.TestPDFBox5198_3();
     } finally {
     }
   }
@@ -2218,7 +2218,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFMergerOpenAction();
+      this.TestPDFMergerOpenAction();
     } finally {
     }
   }
@@ -2228,7 +2228,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFMergerUtility();
+      this.TestPDFMergerUtility();
     } finally {
     }
   }
@@ -2238,7 +2238,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFMergerUtility2();
+      this.TestPDFMergerUtility2();
     } finally {
     }
   }
@@ -2248,7 +2248,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testParentTree();
+      this.TestParentTree();
     } finally {
     }
   }
@@ -2258,7 +2258,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSinglePageSplit();
+      this.TestSinglePageSplit();
     } finally {
     }
   }
@@ -2268,7 +2268,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSplitWithBrokenDestination();
+      this.TestSplitWithBrokenDestination();
     } finally {
     }
   }
@@ -2278,7 +2278,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSplitWithNamedDestinations();
+      this.TestSplitWithNamedDestinations();
     } finally {
     }
   }
@@ -2288,7 +2288,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSplitWithOrphanPopupAnnotation();
+      this.TestSplitWithOrphanPopupAnnotation();
     } finally {
     }
   }
@@ -2298,7 +2298,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSplitWithPgEntryAtTheTop();
+      this.TestSplitWithPgEntryAtTheTop();
     } finally {
     }
   }
@@ -2308,7 +2308,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSplitWithPopupAnnotations();
+      this.TestSplitWithPopupAnnotations();
     } finally {
     }
   }
@@ -2318,7 +2318,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSplitWithStructureTree();
+      this.TestSplitWithStructureTree();
     } finally {
     }
   }
@@ -2328,7 +2328,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSplitWithStructureTreeAndDestinations();
+      this.TestSplitWithStructureTreeAndDestinations();
     } finally {
     }
   }
@@ -2338,7 +2338,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSplitWithStructureTreeAndDestinationsAndRemovedAnnotations();
+      this.TestSplitWithStructureTreeAndDestinationsAndRemovedAnnotations();
     } finally {
     }
   }
@@ -2348,7 +2348,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testStructureTreeMerge();
+      this.TestStructureTreeMerge();
     } finally {
     }
   }
@@ -2358,7 +2358,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testStructureTreeMerge2();
+      this.TestStructureTreeMerge2();
     } finally {
     }
   }
@@ -2368,7 +2368,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testStructureTreeMerge3();
+      this.TestStructureTreeMerge3();
     } finally {
     }
   }
@@ -2378,7 +2378,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testStructureTreeMerge4();
+      this.TestStructureTreeMerge4();
     } finally {
     }
   }
@@ -2388,7 +2388,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testStructureTreeMerge5();
+      this.TestStructureTreeMerge5();
     } finally {
     }
   }
@@ -2398,7 +2398,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testStructureTreeMerge6();
+      this.TestStructureTreeMerge6();
     } finally {
     }
   }
@@ -2408,7 +2408,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testStructureTreeMerge7();
+      this.TestStructureTreeMerge7();
     } finally {
     }
   }
@@ -2418,7 +2418,7 @@ public class PDFMergerUtilityTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testStructureTreeMergeIDTree();
+      this.TestStructureTreeMergeIDTree();
     } finally {
     }
   }
@@ -2426,7 +2426,7 @@ public class PDFMergerUtilityTest {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

@@ -38,7 +38,7 @@ public class ICCProfileWrapper {
     return (global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_GRAY == this.colorSpace.Type);
   }
 
-  private static global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper searchFirstICCProfile(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
+  private static global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper SearchFirstICCProfile(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
     global::DripSharp.PdfCarton.Preflight.PreflightDocument document = context.GetDocument();
     global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = document.GetDocumentCatalog();
     global::DripSharp.PdfCarton.Cos.COSArray outputIntents
@@ -84,7 +84,7 @@ public class ICCProfileWrapper {
       = context.GetIccProfileWrapper();
     if (((profileWrapper == default!) && !(context.IsIccProfileAlreadySearched()))) {
       profileWrapper
-        = global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper.searchFirstICCProfile(context);
+        = global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper.SearchFirstICCProfile(context);
       context.SetIccProfileAlreadySearched(true);
     }
     return profileWrapper;

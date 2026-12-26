@@ -7,11 +7,11 @@ namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 public class LosslessFactoryTest {
   private static readonly global::DripSharp.Runtime.JavaFile TESTRESULTSDIR;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR);
   }
 
-  internal virtual void testCreateLosslessFromImageRGB() {
+  internal virtual void TestCreateLosslessFromImageRGB() {
     global::DripSharp.PdfCarton.PdModel.PDDocument document
       = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     global::DripSharp.PdfCarton.Drawing.Bitmap image
@@ -99,7 +99,7 @@ public class LosslessFactoryTest {
     document.Dispose();
   }
 
-  internal virtual void testCreateLosslessFromImageINT_ARGB() {
+  internal virtual void TestCreateLosslessFromImageINT_ARGB() {
     global::DripSharp.PdfCarton.PdModel.PDDocument document
       = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     global::DripSharp.PdfCarton.Drawing.Bitmap image
@@ -135,7 +135,7 @@ public class LosslessFactoryTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(argbImage,
       ximage.GetImage());
-    this.checkIdentRGB(argbImage, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
+    this.CheckIdentRGB(argbImage, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
     global::DripSharp.Testing.JavaAssertions.NotNull(ximage.GetSoftMask(), null);
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.GetSoftMask(),
       8, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(argbImage),
@@ -145,22 +145,22 @@ public class LosslessFactoryTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
     global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.GetSoftMask().GetImage()) > global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
       10)), null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document, ximage,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "intargb.pdf"));
   }
 
-  internal virtual void testCreateLosslessFromImageBITMASK_INT_ARGB() {
-    this.doBitmaskTransparencyTest(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB,
+  internal virtual void TestCreateLosslessFromImageBITMASK_INT_ARGB() {
+    this.DoBitmaskTransparencyTest(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "bitmaskintargb.pdf"));
   }
 
-  internal virtual void testCreateLosslessFromImageBITMASK4BYTE_ABGR() {
-    this.doBitmaskTransparencyTest(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_4BYTE_ABGR,
+  internal virtual void TestCreateLosslessFromImageBITMASK4BYTE_ABGR() {
+    this.DoBitmaskTransparencyTest(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_4BYTE_ABGR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "bitmask4babgr.pdf"));
   }
 
-  internal virtual void testCreateLosslessFromImage4BYTE_ABGR() {
+  internal virtual void TestCreateLosslessFromImage4BYTE_ABGR() {
     global::DripSharp.PdfCarton.PdModel.PDDocument document
       = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     global::DripSharp.PdfCarton.Drawing.Bitmap image
@@ -199,7 +199,7 @@ public class LosslessFactoryTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(argbImage,
       ximage.GetImage());
-    this.checkIdentRGB(argbImage, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
+    this.CheckIdentRGB(argbImage, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
     global::DripSharp.Testing.JavaAssertions.NotNull(ximage.GetSoftMask(), null);
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.GetSoftMask(),
       8, w, h, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
@@ -207,12 +207,12 @@ public class LosslessFactoryTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
     global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.GetSoftMask().GetImage()) > global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
       10)), null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document, ximage,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "4babgr.pdf"));
   }
 
-  internal virtual void testCreateLosslessFromImageUSHORT_555_RGB() {
+  internal virtual void TestCreateLosslessFromImageUSHORT_555_RGB() {
     global::DripSharp.PdfCarton.PdModel.PDDocument document
       = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     global::DripSharp.PdfCarton.Drawing.Bitmap image
@@ -246,14 +246,14 @@ public class LosslessFactoryTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(rgbImage,
       ximage.GetImage());
-    this.checkIdentRGB(rgbImage, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
+    this.CheckIdentRGB(rgbImage, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
     global::DripSharp.Testing.JavaAssertions.Null(ximage.GetSoftMask(), null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document, ximage,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ushort555rgb.pdf"));
   }
 
-  internal virtual void testCreateLosslessFromTransparentGIF() {
+  internal virtual void TestCreateLosslessFromTransparentGIF() {
     global::DripSharp.PdfCarton.PdModel.PDDocument document
       = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     global::DripSharp.PdfCarton.Drawing.Bitmap image
@@ -273,7 +273,7 @@ public class LosslessFactoryTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(image,
       ximage.GetImage());
-    this.checkIdentRGB(image, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
+    this.CheckIdentRGB(image, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
     global::DripSharp.Testing.JavaAssertions.NotNull(ximage.GetSoftMask(), null);
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.GetSoftMask(),
       1, w, h, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
@@ -282,12 +282,12 @@ public class LosslessFactoryTest {
     global::DripSharp.Testing.JavaAssertions.Equal(2,
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.GetSoftMask().GetImage()),
       null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document, ximage,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "gif.pdf"));
   }
 
-  internal virtual void testCreateLosslessFromTransparent1BitGIF() {
+  internal virtual void TestCreateLosslessFromTransparent1BitGIF() {
     global::DripSharp.PdfCarton.PdModel.PDDocument document
       = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     global::DripSharp.PdfCarton.Drawing.Bitmap image
@@ -309,7 +309,7 @@ public class LosslessFactoryTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(image,
       ximage.GetImage());
-    this.checkIdentRGB(image, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
+    this.CheckIdentRGB(image, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
     global::DripSharp.Testing.JavaAssertions.NotNull(ximage.GetSoftMask(), null);
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.GetSoftMask(),
       1, w, h, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
@@ -318,12 +318,12 @@ public class LosslessFactoryTest {
     global::DripSharp.Testing.JavaAssertions.Equal(2,
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.GetSoftMask().GetImage()),
       null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document, ximage,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "gif-1bit-transparent.pdf"));
   }
 
-  internal virtual void testCreateLosslessFromGovdocs032163() {
+  internal virtual void TestCreateLosslessFromGovdocs032163() {
     global::DripSharp.PdfCarton.PdModel.PDDocument document
       = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     global::DripSharp.PdfCarton.Drawing.Bitmap image
@@ -341,12 +341,12 @@ public class LosslessFactoryTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(image,
       ximage.GetImage());
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document, ximage,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4184-032163.pdf"));
   }
 
-  private void checkIdentRGB(global::DripSharp.PdfCarton.Drawing.Bitmap expectedImage,
+  private void CheckIdentRGB(global::DripSharp.PdfCarton.Drawing.Bitmap expectedImage,
     global::DripSharp.PdfCarton.Drawing.Bitmap actualImage) {
     string errMsg = "";
     int w = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(expectedImage);
@@ -373,7 +373,7 @@ public class LosslessFactoryTest {
     }
   }
 
-  internal static void checkIdentRaw(global::DripSharp.PdfCarton.Drawing.Bitmap expectedImage,
+  internal static void CheckIdentRaw(global::DripSharp.PdfCarton.Drawing.Bitmap expectedImage,
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject actualImage) {
     global::DripSharp.PdfCarton.Drawing.Raster expectedRaster
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(expectedImage);
@@ -416,7 +416,7 @@ public class LosslessFactoryTest {
     }
   }
 
-  private void doBitmaskTransparencyTest(int imageType, string pdfFilename) {
+  private void DoBitmaskTransparencyTest(int imageType, string pdfFilename) {
     global::DripSharp.Runtime.JavaFile pdfFile; {
       global::DripSharp.PdfCarton.PdModel.PDDocument document__452_25
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
@@ -481,7 +481,7 @@ public class LosslessFactoryTest {
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(argbImage,
           ximage.GetImage());
-        this.checkIdentRGB(argbImage, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!,
+        this.CheckIdentRGB(argbImage, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!,
           1));
         global::DripSharp.Testing.JavaAssertions.NotNull(ximage.GetSoftMask(), null);
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.GetSoftMask(),
@@ -573,7 +573,7 @@ public class LosslessFactoryTest {
     }
   }
 
-  internal virtual void testCreateLosslessFromImageCMYK() {
+  internal virtual void TestCreateLosslessFromImageCMYK() {
     global::DripSharp.PdfCarton.PdModel.PDDocument document
       = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     global::DripSharp.PdfCarton.Drawing.Bitmap image
@@ -608,12 +608,12 @@ public class LosslessFactoryTest {
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(imageCMYK),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ICCBased"));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document, ximage,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "cmyk.pdf"));
   }
 
-  internal virtual void testCreateLosslessFrom16Bit() {
+  internal virtual void TestCreateLosslessFrom16Bit() {
     global::DripSharp.PdfCarton.PdModel.PDDocument document
       = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     global::DripSharp.PdfCarton.Drawing.Bitmap image
@@ -648,12 +648,12 @@ public class LosslessFactoryTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(image,
       ximage.GetImage());
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document, ximage,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "misc-16bit.pdf"));
   }
 
-  internal virtual void testCreateLosslessFromImageINT_BGR() { {
+  internal virtual void TestCreateLosslessFromImageINT_BGR() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_603_25_0 = null!;
@@ -688,7 +688,7 @@ public class LosslessFactoryTest {
     }
   }
 
-  internal virtual void testCreateLosslessFromImageINT_RGB() { {
+  internal virtual void TestCreateLosslessFromImageINT_RGB() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_620_25_0 = null!;
@@ -723,7 +723,7 @@ public class LosslessFactoryTest {
     }
   }
 
-  internal virtual void testCreateLosslessFromImageBYTE_3BGR() { {
+  internal virtual void TestCreateLosslessFromImageBYTE_3BGR() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_637_25_0 = null!;
@@ -758,7 +758,7 @@ public class LosslessFactoryTest {
     }
   }
 
-  internal virtual void testCreateLosslessFrom16BitPNG() {
+  internal virtual void TestCreateLosslessFrom16BitPNG() {
     global::DripSharp.PdfCarton.PdModel.PDDocument document
       = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     global::DripSharp.PdfCarton.Drawing.Bitmap image
@@ -786,8 +786,8 @@ public class LosslessFactoryTest {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(image,
       ximage.GetImage());
-    this.checkIdentRGB(image, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.checkIdentRaw(image,
+    this.CheckIdentRGB(image, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
+    global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.CheckIdentRaw(image,
       ximage);
     global::DripSharp.Testing.JavaAssertions.NotNull(ximage.GetSoftMask(), null);
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.GetSoftMask(),
@@ -797,7 +797,7 @@ public class LosslessFactoryTest {
     global::DripSharp.Testing.JavaAssertions.Equal(35,
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.GetSoftMask().GetImage()),
       null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.doWritePDF(document, ximage,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png16bit.pdf"));
   }
@@ -807,7 +807,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFrom16Bit();
+      this.TestCreateLosslessFrom16Bit();
     } finally {
     }
   }
@@ -817,7 +817,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFrom16BitPNG();
+      this.TestCreateLosslessFrom16BitPNG();
     } finally {
     }
   }
@@ -827,7 +827,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFromGovdocs032163();
+      this.TestCreateLosslessFromGovdocs032163();
     } finally {
     }
   }
@@ -837,7 +837,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFromImage4BYTE_ABGR();
+      this.TestCreateLosslessFromImage4BYTE_ABGR();
     } finally {
     }
   }
@@ -847,7 +847,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFromImageBITMASK4BYTE_ABGR();
+      this.TestCreateLosslessFromImageBITMASK4BYTE_ABGR();
     } finally {
     }
   }
@@ -857,7 +857,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFromImageBITMASK_INT_ARGB();
+      this.TestCreateLosslessFromImageBITMASK_INT_ARGB();
     } finally {
     }
   }
@@ -867,7 +867,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFromImageBYTE_3BGR();
+      this.TestCreateLosslessFromImageBYTE_3BGR();
     } finally {
     }
   }
@@ -877,7 +877,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFromImageCMYK();
+      this.TestCreateLosslessFromImageCMYK();
     } finally {
     }
   }
@@ -887,7 +887,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFromImageINT_ARGB();
+      this.TestCreateLosslessFromImageINT_ARGB();
     } finally {
     }
   }
@@ -897,7 +897,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFromImageINT_BGR();
+      this.TestCreateLosslessFromImageINT_BGR();
     } finally {
     }
   }
@@ -907,7 +907,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFromImageINT_RGB();
+      this.TestCreateLosslessFromImageINT_RGB();
     } finally {
     }
   }
@@ -917,7 +917,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFromImageRGB();
+      this.TestCreateLosslessFromImageRGB();
     } finally {
     }
   }
@@ -927,7 +927,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFromImageUSHORT_555_RGB();
+      this.TestCreateLosslessFromImageUSHORT_555_RGB();
     } finally {
     }
   }
@@ -937,7 +937,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFromTransparent1BitGIF();
+      this.TestCreateLosslessFromTransparent1BitGIF();
     } finally {
     }
   }
@@ -947,7 +947,7 @@ public class LosslessFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateLosslessFromTransparentGIF();
+      this.TestCreateLosslessFromTransparentGIF();
     } finally {
     }
   }
@@ -955,7 +955,7 @@ public class LosslessFactoryTest {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

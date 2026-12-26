@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
 public class DefaultGsubWorkerTest {
-  internal virtual void applyTransforms() {
+  internal virtual void ApplyTransforms() {
     global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.DefaultGsubWorker sut
       = new global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.DefaultGsubWorker();
     global::System.Collections.Generic.IList<int> originalGlyphIds
@@ -22,7 +22,7 @@ public class DefaultGsubWorkerTest {
     = "Transformation result is actually a read-only version of the argument")]
   public void __Upstream_1701408917_cc14e459678c3426() {
     try {
-      this.applyTransforms();
+      this.ApplyTransforms();
     } finally {
     }
   }

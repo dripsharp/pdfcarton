@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
 
 public class PDTransitionDirectionTest {
-  internal virtual void getCOSBase() {
+  internal virtual void GetCOSBase() {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.None,
       global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.None.GetCOSBase(),
       null);
@@ -29,7 +29,7 @@ public class PDTransitionDirectionTest {
   [Xunit.Fact]
   public void __Upstream_3193313474_b41f74a7533f81cc() {
     try {
-      this.getCOSBase();
+      this.GetCOSBase();
     } finally {
     }
   }

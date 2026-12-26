@@ -13,24 +13,24 @@ public class DeserializationTest {
 
   private static global::System.TimeZoneInfo defaultTZ = null!;
 
-  internal static void initAll() {
+  internal static void InitAll() {
     global::DripSharp.PdfCarton.Xmp.Parser.DeserializationTest.defaultTZ
       = global::System.TimeZoneInfo.Local;
     global::DripSharp.PdfCarton.Tests.Support.SetDefaultTimeZone(global::DripSharp.Runtime.JavaCompat.GetTimeZone(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "UTC")));
   }
 
-  internal virtual void init() {
+  internal virtual void Init() {
     this.baos = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     this.serializer = new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer();
     this.xdb = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
   }
 
-  internal static void finishAll() {
+  internal static void FinishAll() {
     global::DripSharp.PdfCarton.Tests.Support.SetDefaultTimeZone(global::DripSharp.PdfCarton.Xmp.Parser.DeserializationTest.defaultTZ);
   }
 
-  internal virtual void testStructuredRecursive() { {
+  internal virtual void TestStructuredRecursive() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -38,7 +38,7 @@ public class DeserializationTest {
       global::System.Exception __dripsharpPrimary_110_26_0 = null!;
       try {
         global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata = this.xdb.Parse(@is);
-        this.checkTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+        this.CheckTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "62495942572014793625872774972947435765670563107818217447706375288846297812281"),
           global::DripSharp.Runtime.JavaCompat.CollectionCount(metadata.GetAllSchemas()));
       } catch (global::System.Exception __dripsharpCaught_110_26_0) {
@@ -50,7 +50,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testEmptyLi() { {
+  internal virtual void TestEmptyLi() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -58,7 +58,7 @@ public class DeserializationTest {
       global::System.Exception __dripsharpPrimary_120_26_0 = null!;
       try {
         global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata = this.xdb.Parse(@is);
-        this.checkTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+        this.CheckTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "95754993383010030299848397520773287413798669761891751126809013411187892693280"),
           global::DripSharp.Runtime.JavaCompat.CollectionCount(metadata.GetAllSchemas()));
       } catch (global::System.Exception __dripsharpCaught_120_26_0) {
@@ -70,7 +70,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testEmptyLi2() { {
+  internal virtual void TestEmptyLi2() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "/validxmp/emptyli.xml"));
@@ -79,7 +79,7 @@ public class DeserializationTest {
         global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata = this.xdb.Parse(@is);
         global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc = metadata.GetDublinCoreSchema();
         dc.GetCreatorsProperty();
-        this.checkTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+        this.CheckTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "39450703080437563739186076111811684356424147071014681699119272065568305393521"),
           global::DripSharp.Runtime.JavaCompat.CollectionCount(metadata.GetAllSchemas()));
       } catch (global::System.Exception __dripsharpCaught_130_26_0) {
@@ -91,7 +91,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testGetTitle() { {
+  internal virtual void TestGetTitle() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "/validxmp/emptyli.xml"));
@@ -110,7 +110,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testAltBagSeq() { {
+  internal virtual void TestAltBagSeq() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -118,7 +118,7 @@ public class DeserializationTest {
       global::System.Exception __dripsharpPrimary_154_26_0 = null!;
       try {
         global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata = this.xdb.Parse(@is);
-        this.checkTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+        this.CheckTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "89123270336154452745819041017446278583816329940574853160909598044560152910018"),
           global::DripSharp.Runtime.JavaCompat.CollectionCount(metadata.GetAllSchemas()));
       } catch (global::System.Exception __dripsharpCaught_154_26_0) {
@@ -130,7 +130,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testIsartorStyleWithThumbs() { {
+  internal virtual void TestIsartorStyleWithThumbs() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -181,7 +181,7 @@ public class DeserializationTest {
         global::DripSharp.Testing.JavaAssertions.Equal("[mailto=TextType:john@acme.com]",
           global::DripSharp.Runtime.JavaCompat.StringValueOf(dst.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "mailto"))), null);
-        this.checkTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+        this.CheckTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "64755266855514150823517184659364700851455308334441170957883187622624192802093"),
           global::DripSharp.Runtime.JavaCompat.CollectionCount(metadata.GetAllSchemas()));
       } catch (global::System.Exception __dripsharpCaught_165_26_0) {
@@ -193,7 +193,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testWithNoXPacketStart() { {
+  internal virtual void TestWithNoXPacketStart() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "/invalidxmp/noxpacket.xml"));
@@ -213,7 +213,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testWithNoXPacketEnd() { {
+  internal virtual void TestWithNoXPacketEnd() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -234,7 +234,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testWithNoRDFElement() { {
+  internal virtual void TestWithNoRDFElement() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "/invalidxmp/noroot.xml"));
@@ -254,7 +254,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testWithTwoRDFElement() { {
+  internal virtual void TestWithTwoRDFElement() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "/invalidxmp/tworoot.xml"));
@@ -274,7 +274,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testWithInvalidRDFElementPrefix() { {
+  internal virtual void TestWithInvalidRDFElementPrefix() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -295,7 +295,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testWithRDFRootAsText() { {
+  internal virtual void TestWithRDFRootAsText() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -316,7 +316,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testUndefinedSchema() { {
+  internal virtual void TestUndefinedSchema() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -337,7 +337,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testUndefinedPropertyWithDefinedSchema() { {
+  internal virtual void TestUndefinedPropertyWithDefinedSchema() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -358,7 +358,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testUndefinedStructuredWithDefinedSchema() { {
+  internal virtual void TestUndefinedStructuredWithDefinedSchema() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -379,7 +379,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testRdfAboutFound() { {
+  internal virtual void TestRdfAboutFound() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "/validxmp/emptyli.xml"));
@@ -400,7 +400,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testWithAttributesAsProperties() { {
+  internal virtual void TestWithAttributesAsProperties() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -424,7 +424,7 @@ public class DeserializationTest {
           = metadata.GetXMPMediaManagementSchema();
         global::DripSharp.Testing.JavaAssertions.Equal("e7127190-445c-11ea-0000-b3bc74086807",
           xmpMediaManagementSchema.GetDocumentID(), null);
-        this.checkTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+        this.CheckTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "27499224985683016678197540524065114038595582230834506941950503218519476041225"),
           global::DripSharp.Runtime.JavaCompat.CollectionCount(metadata.GetAllSchemas()));
       } catch (global::System.Exception __dripsharpCaught_319_26_0) {
@@ -436,7 +436,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testSpaceTextValues() { {
+  internal virtual void TestSpaceTextValues() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -448,7 +448,7 @@ public class DeserializationTest {
           metadata.GetAdobePDFSchema().GetProducer(), null);
         global::DripSharp.Testing.JavaAssertions.Equal("Canon ",
           metadata.GetXMPBasicSchema().GetCreatorTool(), null);
-        this.checkTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+        this.CheckTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "9220923061800113567693538810355030344095407871190202111473587642358933618073"),
           global::DripSharp.Runtime.JavaCompat.CollectionCount(metadata.GetAllSchemas()));
       } catch (global::System.Exception __dripsharpCaught_348_26_0) {
@@ -460,7 +460,7 @@ public class DeserializationTest {
     }
   }
 
-  internal virtual void testMetadataParsing() {
+  internal virtual void TestMetadataParsing() {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
       = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
@@ -474,12 +474,12 @@ public class DeserializationTest {
       = metadata.CreateAndAddAdobePDFSchema();
     pdf.SetProducer(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "Producer"));
     pdf.SetPDFVersion(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "1.4"));
-    this.checkTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+    this.CheckTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "24727341753942351260821151680330022244742411666459385225917195999704816908515"),
       global::DripSharp.Runtime.JavaCompat.CollectionCount(metadata.GetAllSchemas()));
   }
 
-  internal virtual void testEmptyDate() {
+  internal virtual void TestEmptyDate() {
     string xmpmeta
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n",
       "<x:xmpmeta x:xmptk=\"Adobe XMP Core 4.2.1-c041 52.342996, 2008/05/07-20:48:00\" xmlns:x=\"adobe:ns:meta/\">\n"),
@@ -490,12 +490,12 @@ public class DeserializationTest {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
       = this.xdb.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(xmpmeta,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
-    this.checkTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+    this.CheckTransform(metadata, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "19030153876683461724958694183980892665426846590791273142114566290124997390122"),
       global::DripSharp.Runtime.JavaCompat.CollectionCount(metadata.GetAllSchemas()));
   }
 
-  private void checkTransform(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata, string expected,
+  private void CheckTransform(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata, string expected,
     int expectedSchemaCount) {
     this.serializer.Serialize(metadata, this.baos, true);
     string replaced
@@ -519,221 +519,221 @@ public class DeserializationTest {
 
   [Xunit.Fact]
   public void __Upstream_0391220686_85738244369b0d60() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testAltBagSeq();
+      this.TestAltBagSeq();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1396726313_34775d4296b81f84() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testEmptyDate();
+      this.TestEmptyDate();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0131062456_2116680b3fc6d339() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testEmptyLi();
+      this.TestEmptyLi();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_4062936186_43889499750f0c9c() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testEmptyLi2();
+      this.TestEmptyLi2();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0533053268_516a05da9c258dbb() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testGetTitle();
+      this.TestGetTitle();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1544648010_c4979e67d3a41b34() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testIsartorStyleWithThumbs();
+      this.TestIsartorStyleWithThumbs();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1254804879_b125a867b1c8ee9b() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testMetadataParsing();
+      this.TestMetadataParsing();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1187360791_4dc5ac052056bafc() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testRdfAboutFound();
+      this.TestRdfAboutFound();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2771104611_65e40d58b9b93676() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testSpaceTextValues();
+      this.TestSpaceTextValues();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0035599343_1f5de7178aa59d76() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testStructuredRecursive();
+      this.TestStructuredRecursive();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0176021841_da632544d7d1b984() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testUndefinedPropertyWithDefinedSchema();
+      this.TestUndefinedPropertyWithDefinedSchema();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1011336223_006d2de3d982bc39() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testUndefinedSchema();
+      this.TestUndefinedSchema();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3882679509_c755f88737a5e4d0() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testUndefinedStructuredWithDefinedSchema();
+      this.TestUndefinedStructuredWithDefinedSchema();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2133419156_f72c9a25b085e4d7() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testWithAttributesAsProperties();
+      this.TestWithAttributesAsProperties();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2975879449_87c220d051c626f0() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testWithInvalidRDFElementPrefix();
+      this.TestWithInvalidRDFElementPrefix();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0637891873_bd47e500a16bea2f() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testWithNoRDFElement();
+      this.TestWithNoRDFElement();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_4177255124_b2d10b5f16f4b4a8() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testWithNoXPacketEnd();
+      this.TestWithNoXPacketEnd();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2855828507_d317b9920c08667c() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testWithNoXPacketStart();
+      this.TestWithNoXPacketStart();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2669775357_3822937c7eac82bd() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testWithRDFRootAsText();
+      this.TestWithRDFRootAsText();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3841911228_beee51e2ddf723e8() {
-    initAll();
-    this.init();
+    InitAll();
+    this.Init();
     try {
-      this.testWithTwoRDFElement();
+      this.TestWithTwoRDFElement();
     } finally {
-      finishAll();
+      FinishAll();
     }
   }
 }

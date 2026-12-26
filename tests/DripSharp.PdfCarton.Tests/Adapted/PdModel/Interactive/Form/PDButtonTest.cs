@@ -19,7 +19,7 @@ public class PDButtonTest {
 
   private global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acrobatAcroForm = null!;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.document = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     this.acroForm
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(this.document);
@@ -32,7 +32,7 @@ public class PDButtonTest {
     this.acrobatAcroForm = this.acrobatDocument.GetDocumentCatalog().GetAcroForm();
   }
 
-  internal virtual void createCheckBox() {
+  internal virtual void CreateCheckBox() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButton buttonField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox(this.acroForm);
     global::DripSharp.Testing.JavaAssertions.Equal(buttonField.GetFieldType(),
@@ -42,7 +42,7 @@ public class PDButtonTest {
     global::DripSharp.Testing.JavaAssertions.False(buttonField.IsRadioButton(), null);
   }
 
-  internal virtual void createPushButton() {
+  internal virtual void CreatePushButton() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButton buttonField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDPushButton(this.acroForm);
     global::DripSharp.Testing.JavaAssertions.Equal(buttonField.GetFieldType(),
@@ -52,7 +52,7 @@ public class PDButtonTest {
     global::DripSharp.Testing.JavaAssertions.False(buttonField.IsRadioButton(), null);
   }
 
-  internal virtual void createRadioButton() {
+  internal virtual void CreateRadioButton() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButton buttonField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton(this.acroForm);
     global::DripSharp.Testing.JavaAssertions.Equal(buttonField.GetFieldType(),
@@ -62,7 +62,7 @@ public class PDButtonTest {
     global::DripSharp.Testing.JavaAssertions.False(buttonField.IsPushButton(), null);
   }
 
-  internal virtual void testRadioButtonWithOptions() {
+  internal virtual void TestRadioButtonWithOptions() {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButtonTest.TARGET_PDF_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-3656.pdf")); {
@@ -91,7 +91,7 @@ public class PDButtonTest {
     }
   }
 
-  internal virtual void testOptionsAndNamesNotNumbers() {
+  internal virtual void TestOptionsAndNamesNotNumbers() {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButtonTest.TARGET_PDF_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-3682.pdf")); {
@@ -132,7 +132,7 @@ public class PDButtonTest {
     }
   }
 
-  internal virtual void retrieveAcrobatCheckBoxProperties() {
+  internal virtual void RetrieveAcrobatCheckBoxProperties() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox checkbox
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Checkbox"))!);
@@ -143,7 +143,7 @@ public class PDButtonTest {
       "Yes"), null);
   }
 
-  internal virtual void testAcrobatCheckBoxProperties() {
+  internal virtual void TestAcrobatCheckBoxProperties() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox checkbox
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Checkbox"))!);
@@ -177,7 +177,7 @@ public class PDButtonTest {
       checkbox.GetDefaultValue(), null);
   }
 
-  internal virtual void setValueForAbstractedAcrobatCheckBox() {
+  internal virtual void SetValueForAbstractedAcrobatCheckBox() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField checkbox
       = this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Checkbox"));
@@ -202,7 +202,7 @@ public class PDButtonTest {
       null);
   }
 
-  internal virtual void testAcrobatCheckBoxGroupProperties() {
+  internal virtual void TestAcrobatCheckBoxGroupProperties() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox checkbox
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "CheckboxGroup"))!);
@@ -251,7 +251,7 @@ public class PDButtonTest {
       3).GetAppearanceState().GetName(), null);
   }
 
-  internal virtual void setValueForAbstractedCheckBoxGroup() {
+  internal virtual void SetValueForAbstractedCheckBoxGroup() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField checkbox
       = this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "CheckboxGroup"));
@@ -285,7 +285,7 @@ public class PDButtonTest {
       3).GetAppearanceState().GetName(), null);
   }
 
-  internal virtual void setCheckboxInvalidValue() {
+  internal virtual void SetCheckboxInvalidValue() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox checkbox
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Checkbox"))!);
@@ -294,7 +294,7 @@ public class PDButtonTest {
       "InvalidValue")), null);
   }
 
-  internal virtual void setCheckboxGroupInvalidValue() {
+  internal virtual void SetCheckboxGroupInvalidValue() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox checkbox
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "CheckboxGroup"))!);
@@ -303,7 +303,7 @@ public class PDButtonTest {
       "InvalidValue")), null);
   }
 
-  internal virtual void setAbstractedCheckboxInvalidValue() {
+  internal virtual void SetAbstractedCheckboxInvalidValue() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField checkbox
       = this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Checkbox"));
@@ -312,7 +312,7 @@ public class PDButtonTest {
       "InvalidValue")), null);
   }
 
-  internal virtual void setAbstractedCheckboxGroupInvalidValue() {
+  internal virtual void SetAbstractedCheckboxGroupInvalidValue() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField checkbox
       = this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "CheckboxGroup"));
@@ -321,7 +321,7 @@ public class PDButtonTest {
       "InvalidValue")), null);
   }
 
-  internal virtual void retrieveAcrobatRadioButtonProperties() {
+  internal virtual void RetrieveAcrobatRadioButtonProperties() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton radioButton
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "RadioButtonGroup"))!);
@@ -333,7 +333,7 @@ public class PDButtonTest {
       "RadioButton02"), null);
   }
 
-  internal virtual void testAcrobatRadioButtonProperties() {
+  internal virtual void TestAcrobatRadioButtonProperties() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton radioButton
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "RadioButtonGroup"))!);
@@ -357,7 +357,7 @@ public class PDButtonTest {
       1).GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
   }
 
-  internal virtual void setValueForAbstractedAcrobatRadioButton() {
+  internal virtual void SetValueForAbstractedAcrobatRadioButton() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField radioButton
       = this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "RadioButtonGroup"));
@@ -383,7 +383,7 @@ public class PDButtonTest {
       1).GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
   }
 
-  internal virtual void setRadioButtonInvalidValue() {
+  internal virtual void SetRadioButtonInvalidValue() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton radioButton
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "RadioButtonGroup"))!);
@@ -392,7 +392,7 @@ public class PDButtonTest {
       "InvalidValue")), null);
   }
 
-  internal virtual void setAbstractedRadioButtonInvalidValue() {
+  internal virtual void SetAbstractedRadioButtonInvalidValue() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField radioButton
       = this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "RadioButtonGroup"));
@@ -401,198 +401,198 @@ public class PDButtonTest {
       "InvalidValue")), null);
   }
 
-  internal virtual void tearDown() {
+  internal virtual void TearDown() {
     this.document.Dispose();
     this.acrobatDocument.Dispose();
   }
 
   [Xunit.Fact]
   public void __Upstream_0311946431_b79ea66118c40d50() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.createCheckBox();
+      this.CreateCheckBox();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0791542024_882cb50224ab0b7c() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.createPushButton();
+      this.CreatePushButton();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2012991601_34879c8bb7b91423() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.createRadioButton();
+      this.CreateRadioButton();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2361560272_e621f351730f5c48() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.retrieveAcrobatCheckBoxProperties();
+      this.RetrieveAcrobatCheckBoxProperties();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0990375494_c296c75986f27baa() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.retrieveAcrobatRadioButtonProperties();
+      this.RetrieveAcrobatRadioButtonProperties();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1892448083_f5b9b22bfa92ee16() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.setAbstractedCheckboxGroupInvalidValue();
+      this.SetAbstractedCheckboxGroupInvalidValue();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3644140544_168085f279d044aa() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.setAbstractedCheckboxInvalidValue();
+      this.SetAbstractedCheckboxInvalidValue();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3894277028_2e325ef7ed988b5e() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.setAbstractedRadioButtonInvalidValue();
+      this.SetAbstractedRadioButtonInvalidValue();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0732204564_cd6a336ba4111149() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.setCheckboxGroupInvalidValue();
+      this.SetCheckboxGroupInvalidValue();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0459808927_77aeba2c4af6a2e3() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.setCheckboxInvalidValue();
+      this.SetCheckboxInvalidValue();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2413741733_58a4d75051ea645b() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.setRadioButtonInvalidValue();
+      this.SetRadioButtonInvalidValue();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3819271710_f6ff69790d3f5c13() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.setValueForAbstractedAcrobatCheckBox();
+      this.SetValueForAbstractedAcrobatCheckBox();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0776001202_16c7011da0bea60d() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.setValueForAbstractedAcrobatRadioButton();
+      this.SetValueForAbstractedAcrobatRadioButton();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0496373857_1851cb42fa29da2b() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.setValueForAbstractedCheckBoxGroup();
+      this.SetValueForAbstractedCheckBoxGroup();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2201620843_cd1864d6a90aa781() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testAcrobatCheckBoxGroupProperties();
+      this.TestAcrobatCheckBoxGroupProperties();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0931132730_86fb88a3577f878d() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testAcrobatCheckBoxProperties();
+      this.TestAcrobatCheckBoxProperties();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1788982684_a5d1f6719c6e6ca8() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testAcrobatRadioButtonProperties();
+      this.TestAcrobatRadioButtonProperties();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3715236180_2df667dc966fcdca() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testOptionsAndNamesNotNumbers();
+      this.TestOptionsAndNamesNotNumbers();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0846473437_14f6db280a844e00() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testRadioButtonWithOptions();
+      this.TestRadioButtonWithOptions();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 

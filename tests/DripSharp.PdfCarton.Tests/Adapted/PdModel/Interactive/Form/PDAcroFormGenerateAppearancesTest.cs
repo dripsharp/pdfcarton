@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
 public class PDAcroFormGenerateAppearancesTest {
-  internal virtual void testGetAcroForm(string sourceUrl) { {
+  internal virtual void TestGetAcroForm(string sourceUrl) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         sourceUrl)))));
@@ -31,7 +31,7 @@ public class PDAcroFormGenerateAppearancesTest {
   [Xunit.InlineData("https://issues.apache.org/jira/secure/attachment/13016992/PDFBOX-3891-5.pdf")]
   public void __Upstream_1856799943_0d27a08698189767(string sourceUrl) {
     try {
-      this.testGetAcroForm(sourceUrl);
+      this.TestGetAcroForm(sourceUrl);
     } finally {
     }
   }

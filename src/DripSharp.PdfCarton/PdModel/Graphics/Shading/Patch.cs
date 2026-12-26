@@ -94,7 +94,7 @@ public abstract class Patch {
         global::DripSharp.PdfCarton.Drawing.Point2D p2 = patchCC[i][j].coordinate;
         global::DripSharp.PdfCarton.Drawing.Point2D p3 = patchCC[i][unchecked((j - 1))].coordinate;
         bool ll = true;
-        if ((this.overlaps(p0, p1) || this.overlaps(p0, p3))) {
+        if ((this.Overlaps(p0, p1) || this.Overlaps(p0, p3))) {
           ll = false;
         } else {
           global::DripSharp.PdfCarton.Drawing.Point2D[] llCorner
@@ -106,7 +106,7 @@ public abstract class Patch {
             llColor);
           global::DripSharp.Runtime.JavaCompat.Add(list, tmpll);
         }
-        if ((ll && (this.overlaps(p2, p1) || this.overlaps(p2, p3)))) {} else {
+        if ((ll && (this.Overlaps(p2, p1) || this.Overlaps(p2, p3)))) {} else {
           global::DripSharp.PdfCarton.Drawing.Point2D[] urCorner
             = new global::DripSharp.PdfCarton.Drawing.Point2D[] { p3, p1, p2 };
           float[][] urColor = new float[][] { patchCC[i][unchecked((j - 1))].color,
@@ -121,7 +121,7 @@ public abstract class Patch {
     return list;
   }
 
-  private bool overlaps(global::DripSharp.PdfCarton.Drawing.Point2D p0,
+  private bool Overlaps(global::DripSharp.PdfCarton.Drawing.Point2D p0,
     global::DripSharp.PdfCarton.Drawing.Point2D p1) {
     return ((global::System.Math.Abs((p0.X - p1.X)) < 0.001D) && (global::System.Math.Abs((p0.Y
       - p1.Y)) < 0.001D));

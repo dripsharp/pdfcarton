@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.IO;
 
 public class RandomAccessReadViewTest {
-  internal virtual void testPositionSkip() {
+  internal virtual void TestPositionSkip() {
     byte[] values = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -48,7 +48,7 @@ public class RandomAccessReadViewTest {
     }
   }
 
-  internal virtual void testPositionRead() {
+  internal virtual void TestPositionRead() {
     byte[] values = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -84,7 +84,7 @@ public class RandomAccessReadViewTest {
     }
   }
 
-  internal virtual void testSeekEOF() {
+  internal virtual void TestSeekEOF() {
     byte[] values = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -128,7 +128,7 @@ public class RandomAccessReadViewTest {
       "checkClosed should have thrown an IOException"));
   }
 
-  internal virtual void testPositionReadBytes() {
+  internal virtual void TestPositionReadBytes() {
     byte[] values = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -177,7 +177,7 @@ public class RandomAccessReadViewTest {
     }
   }
 
-  internal virtual void testPositionPeek() {
+  internal virtual void TestPositionPeek() {
     byte[] values = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -220,7 +220,7 @@ public class RandomAccessReadViewTest {
     }
   }
 
-  internal virtual void testPositionUnreadBytes() {
+  internal virtual void TestPositionUnreadBytes() {
     byte[] values = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -279,7 +279,7 @@ public class RandomAccessReadViewTest {
     }
   }
 
-  internal virtual void testCreateView() {
+  internal virtual void TestCreateView() {
     byte[] values = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -321,7 +321,7 @@ public class RandomAccessReadViewTest {
   [Xunit.Fact]
   public void __Upstream_2802746355_3e86a66c343c2423() {
     try {
-      this.testCreateView();
+      this.TestCreateView();
     } finally {
     }
   }
@@ -329,7 +329,7 @@ public class RandomAccessReadViewTest {
   [Xunit.Fact]
   public void __Upstream_3212513238_da7978eb92f5914b() {
     try {
-      this.testPositionPeek();
+      this.TestPositionPeek();
     } finally {
     }
   }
@@ -337,7 +337,7 @@ public class RandomAccessReadViewTest {
   [Xunit.Fact]
   public void __Upstream_3212572689_85fecde9cabfc554() {
     try {
-      this.testPositionRead();
+      this.TestPositionRead();
     } finally {
     }
   }
@@ -345,7 +345,7 @@ public class RandomAccessReadViewTest {
   [Xunit.Fact]
   public void __Upstream_0136067802_c02fb02f7ae521b2() {
     try {
-      this.testPositionReadBytes();
+      this.TestPositionReadBytes();
     } finally {
     }
   }
@@ -353,7 +353,7 @@ public class RandomAccessReadViewTest {
   [Xunit.Fact]
   public void __Upstream_3212608506_5597e7de1e8d0378() {
     try {
-      this.testPositionSkip();
+      this.TestPositionSkip();
     } finally {
     }
   }
@@ -361,7 +361,7 @@ public class RandomAccessReadViewTest {
   [Xunit.Fact]
   public void __Upstream_1224508193_430e9802858a9b33() {
     try {
-      this.testPositionUnreadBytes();
+      this.TestPositionUnreadBytes();
     } finally {
     }
   }
@@ -369,7 +369,7 @@ public class RandomAccessReadViewTest {
   [Xunit.Fact]
   public void __Upstream_3726669426_0acccf37aac05166() {
     try {
-      this.testSeekEOF();
+      this.TestSeekEOF();
     } finally {
     }
   }

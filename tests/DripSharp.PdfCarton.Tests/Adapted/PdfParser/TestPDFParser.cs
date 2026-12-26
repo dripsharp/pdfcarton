@@ -7,7 +7,7 @@ namespace DripSharp.PdfCarton.PdfParser;
 public class TestPDFParser {
   private static readonly global::DripSharp.Runtime.JavaFile TARGETPDFDIR;
 
-  internal virtual void testPDFParserMissingCatalog() {
+  internal virtual void TestPDFParserMissingCatalog() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
       => global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -16,7 +16,7 @@ public class TestPDFParser {
         "MissingCatalog.pdf"))) }).Dispose(), null);
   }
 
-  internal virtual void testPDFBox3208() { {
+  internal virtual void TestPDFBox3208() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -49,7 +49,7 @@ public class TestPDFParser {
     }
   }
 
-  internal virtual void testPDFBox3940() { {
+  internal virtual void TestPDFBox3940() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -78,7 +78,7 @@ public class TestPDFParser {
     }
   }
 
-  internal virtual void testPDFBox3783() {
+  internal virtual void TestPDFBox3783() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
         global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -88,7 +88,7 @@ public class TestPDFParser {
       }, null);
   }
 
-  internal virtual void testPDFBox3785() { {
+  internal virtual void TestPDFBox3785() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -106,7 +106,7 @@ public class TestPDFParser {
     }
   }
 
-  internal virtual void testPDFBox3947() {
+  internal virtual void TestPDFBox3947() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
         global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -116,7 +116,7 @@ public class TestPDFParser {
       }, null);
   }
 
-  internal virtual void testPDFBox3948() {
+  internal virtual void TestPDFBox3948() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
         global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -126,7 +126,7 @@ public class TestPDFParser {
       }, null);
   }
 
-  internal virtual void testPDFBox3949() {
+  internal virtual void TestPDFBox3949() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
         global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -136,7 +136,7 @@ public class TestPDFParser {
       }, null);
   }
 
-  internal virtual void testPDFBox3950() { {
+  internal virtual void TestPDFBox3950() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -169,7 +169,7 @@ public class TestPDFParser {
     }
   }
 
-  internal virtual void testPDFBox3951() { {
+  internal virtual void TestPDFBox3951() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -188,7 +188,7 @@ public class TestPDFParser {
     }
   }
 
-  internal virtual void testPDFBox3964() { {
+  internal virtual void TestPDFBox3964() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -207,7 +207,7 @@ public class TestPDFParser {
     }
   }
 
-  internal virtual void testPDFBox3977() { {
+  internal virtual void TestPDFBox3977() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -236,7 +236,7 @@ public class TestPDFParser {
     }
   }
 
-  internal virtual void testParseGenko() {
+  internal virtual void TestParseGenko() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
         global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -246,7 +246,7 @@ public class TestPDFParser {
       }, null);
   }
 
-  internal virtual void testPDFBox4338() {
+  internal virtual void TestPDFBox4338() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
         global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -256,7 +256,7 @@ public class TestPDFParser {
       }, null);
   }
 
-  internal virtual void testPDFBox4339() {
+  internal virtual void TestPDFBox4339() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
         global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -266,7 +266,7 @@ public class TestPDFParser {
       }, null);
   }
 
-  internal virtual void testPDFBox4153() { {
+  internal virtual void TestPDFBox4153() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -289,7 +289,7 @@ public class TestPDFParser {
     }
   }
 
-  internal virtual void testPDFBox4490() { {
+  internal virtual void TestPDFBox4490() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -307,7 +307,7 @@ public class TestPDFParser {
     }
   }
 
-  internal virtual void testPDFBox5025() { {
+  internal virtual void TestPDFBox5025() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -334,7 +334,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724545490_e7a8224e1ef92887() {
     try {
-      this.testPDFBox3208();
+      this.TestPDFBox3208();
     } finally {
     }
   }
@@ -342,7 +342,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724550538_abc3d235e54442e8() {
     try {
-      this.testPDFBox3783();
+      this.TestPDFBox3783();
     } finally {
     }
   }
@@ -350,7 +350,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724550540_6ed3936fc46a2fad() {
     try {
-      this.testPDFBox3785();
+      this.TestPDFBox3785();
     } finally {
     }
   }
@@ -358,7 +358,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724552333_5782a9b77a740831() {
     try {
-      this.testPDFBox3940();
+      this.TestPDFBox3940();
     } finally {
     }
   }
@@ -366,7 +366,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724552340_42a48091e28c3eed() {
     try {
-      this.testPDFBox3947();
+      this.TestPDFBox3947();
     } finally {
     }
   }
@@ -374,7 +374,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724552341_ed63ece21d51c94a() {
     try {
-      this.testPDFBox3948();
+      this.TestPDFBox3948();
     } finally {
     }
   }
@@ -382,7 +382,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724552342_cc7799c1f838a52f() {
     try {
-      this.testPDFBox3949();
+      this.TestPDFBox3949();
     } finally {
     }
   }
@@ -390,7 +390,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724552364_cbc743cdda9cae87() {
     try {
-      this.testPDFBox3950();
+      this.TestPDFBox3950();
     } finally {
     }
   }
@@ -398,7 +398,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724552365_893614b3bc1bbb45() {
     try {
-      this.testPDFBox3951();
+      this.TestPDFBox3951();
     } finally {
     }
   }
@@ -406,7 +406,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724552399_d30ade97b01375c5() {
     try {
-      this.testPDFBox3964();
+      this.TestPDFBox3964();
     } finally {
     }
   }
@@ -414,7 +414,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724552433_1e6dffdc6477d1d0() {
     try {
-      this.testPDFBox3977();
+      this.TestPDFBox3977();
     } finally {
     }
   }
@@ -422,7 +422,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724574470_ce758dec5ba6bf5b() {
     try {
-      this.testPDFBox4153();
+      this.TestPDFBox4153();
     } finally {
     }
   }
@@ -430,7 +430,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724576335_d5a09a7673608475() {
     try {
-      this.testPDFBox4338();
+      this.TestPDFBox4338();
     } finally {
     }
   }
@@ -438,7 +438,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724576336_39bedf5db25e8994() {
     try {
-      this.testPDFBox4339();
+      this.TestPDFBox4339();
     } finally {
     }
   }
@@ -446,7 +446,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724577474_fb370fef5e49a9ab() {
     try {
-      this.testPDFBox4490();
+      this.TestPDFBox4490();
     } finally {
     }
   }
@@ -454,7 +454,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_1724603209_3a1f1e81c28e9146() {
     try {
-      this.testPDFBox5025();
+      this.TestPDFBox5025();
     } finally {
     }
   }
@@ -462,7 +462,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_2362941682_14c4eb6760824ea4() {
     try {
-      this.testPDFParserMissingCatalog();
+      this.TestPDFParserMissingCatalog();
     } finally {
     }
   }
@@ -470,7 +470,7 @@ public class TestPDFParser {
   [Xunit.Fact]
   public void __Upstream_0430229491_e3f03815fd055c44() {
     try {
-      this.testParseGenko();
+      this.TestParseGenko();
     } finally {
     }
   }

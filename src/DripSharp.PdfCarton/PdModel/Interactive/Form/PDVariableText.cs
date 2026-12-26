@@ -39,7 +39,7 @@ public abstract class PDVariableText
     return defaultAppearance.GetString();
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDDefaultAppearanceString getDefaultAppearanceString() {
+  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDDefaultAppearanceString GetDefaultAppearanceString() {
     global::DripSharp.PdfCarton.Cos.COSBase @base
       = this.GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName.Da);
     global::DripSharp.PdfCarton.Cos.COSString da = default!;

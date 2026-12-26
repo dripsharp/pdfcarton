@@ -26,7 +26,7 @@ public abstract class CFFFont : global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     return this.fontName;
   }
 
-  internal virtual void setName(string name) {
+  internal virtual void SetName(string name) {
     this.fontName = name;
   }
 
@@ -60,7 +60,7 @@ public abstract class CFFFont : global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     return this.charset;
   }
 
-  internal virtual void setCharset(global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset charset) {
+  internal virtual void SetCharset(global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset charset) {
     this.charset = charset;
   }
 
@@ -68,7 +68,7 @@ public abstract class CFFFont : global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     return global::DripSharp.Runtime.JavaCompat.AsList<byte[]>(this.CharStrings);
   }
 
-  internal void setData(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ByteSource source) {
+  internal void SetData(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ByteSource source) {
     this.source = source;
   }
 
@@ -80,7 +80,7 @@ public abstract class CFFFont : global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     return this.CharStrings.Length;
   }
 
-  internal virtual void setGlobalSubrIndex(byte[][] globalSubrIndexValue) {
+  internal virtual void SetGlobalSubrIndex(byte[][] globalSubrIndexValue) {
     this.GlobalSubrIndex = globalSubrIndexValue;
   }
 

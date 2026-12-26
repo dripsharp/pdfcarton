@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class CharStringCommandTest {
-  internal virtual void testKey() {
+  internal virtual void TestKey() {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.ValueOfKey(1),
       global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hstem, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.ValueOfKey(12),
@@ -18,7 +18,7 @@ public class CharStringCommandTest {
       global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hsbw, null);
   }
 
-  internal virtual void testCharStringCommand() {
+  internal virtual void TestCharStringCommand() {
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand charStringCommand1
       = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.GetInstance(1);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.Hstem,
@@ -42,7 +42,7 @@ public class CharStringCommandTest {
     global::DripSharp.Testing.JavaAssertions.Equal("AND|", charStringCommand12_3.ToString(), null);
   }
 
-  internal virtual void testUnknownCharStringCommand() {
+  internal virtual void TestUnknownCharStringCommand() {
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand charStringCommandUnknown
       = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.GetInstance(99);
     global::DripSharp.Testing.JavaAssertions.Equal("unknown command|",
@@ -52,7 +52,7 @@ public class CharStringCommandTest {
   [Xunit.Fact]
   public void __Upstream_3694902226_c978f53db34a75af() {
     try {
-      this.testCharStringCommand();
+      this.TestCharStringCommand();
     } finally {
     }
   }
@@ -60,7 +60,7 @@ public class CharStringCommandTest {
   [Xunit.Fact]
   public void __Upstream_0725008493_c5dff1c37c4f0119() {
     try {
-      this.testKey();
+      this.TestKey();
     } finally {
     }
   }
@@ -68,7 +68,7 @@ public class CharStringCommandTest {
   [Xunit.Fact]
   public void __Upstream_1982205388_6b55f81aa3fd295d() {
     try {
-      this.testUnknownCharStringCommand();
+      this.TestUnknownCharStringCommand();
     } finally {
     }
   }

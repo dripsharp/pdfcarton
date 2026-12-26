@@ -53,7 +53,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDFontLike {
         baseFont));
     }
     this.fontDescriptor
-      = global::DripSharp.PdfCarton.PdModel.Font.PDType1FontEmbedder.buildFontDescriptor(this.afmStandard14);
+      = global::DripSharp.PdfCarton.PdModel.Font.PDType1FontEmbedder.BuildFontDescriptor(this.afmStandard14);
     this.codeToWidthMap = new global::System.Collections.Concurrent.ConcurrentDictionary<int,
       float>();
   }
@@ -63,24 +63,24 @@ global::DripSharp.PdfCarton.PdModel.Font.PDFontLike {
     this.codeToWidthMap = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, float>();
     this.afmStandard14
       = global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GetAFM(this.GetName());
-    this.fontDescriptor = this.loadFontDescriptor();
-    this.toUnicodeCMap = this.loadUnicodeCmap();
+    this.fontDescriptor = this.LoadFontDescriptor();
+    this.toUnicodeCMap = this.LoadUnicodeCmap();
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor loadFontDescriptor() {
+  private global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor LoadFontDescriptor() {
     global::DripSharp.PdfCarton.Cos.COSDictionary fd
       = this.Dict.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.FontDesc);
     if ((fd != default!)) {
       return new global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor(fd);
     } else {
       if ((this.afmStandard14 != default!)) {
-        return global::DripSharp.PdfCarton.PdModel.Font.PDType1FontEmbedder.buildFontDescriptor(this.afmStandard14);
+        return global::DripSharp.PdfCarton.PdModel.Font.PDType1FontEmbedder.BuildFontDescriptor(this.afmStandard14);
       }
     }
     return default!;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cmap.CMap loadUnicodeCmap() {
+  private global::DripSharp.PdfCarton.Fonts.Cmap.CMap LoadUnicodeCmap() {
     global::DripSharp.PdfCarton.Cos.COSBase toUnicode
       = this.Dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.ToUnicode);
     if ((toUnicode == default!)) {

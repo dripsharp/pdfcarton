@@ -15,7 +15,7 @@ public class HandleDifferentDALevelsTest {
 
   private global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm = null!;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.document
       = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -47,11 +47,11 @@ public class HandleDifferentDALevelsTest {
       new object[] { (global::DripSharp.Runtime.JavaFile)file });
   }
 
-  internal virtual void checkSingleAnnotation() {
+  internal virtual void CheckSingleAnnotation() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField field
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "SingleAnnotation"))!);
-    string fieldFontSetting = this.getFontSettingFromDA(field);
+    string fieldFontSetting = this.GetFontSettingFromDA(field);
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget> widgets
       = field.GetWidgets();
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in widgets) {
@@ -63,11 +63,11 @@ public class HandleDifferentDALevelsTest {
     }
   }
 
-  internal virtual void checkSameLayout() {
+  internal virtual void CheckSameLayout() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField field
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "MultipeAnnotations-SameLayout"))!);
-    string fieldFontSetting = this.getFontSettingFromDA(field);
+    string fieldFontSetting = this.GetFontSettingFromDA(field);
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget> widgets
       = field.GetWidgets();
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in widgets) {
@@ -82,15 +82,15 @@ public class HandleDifferentDALevelsTest {
     }
   }
 
-  internal virtual void checkDifferentLayout() {
+  internal virtual void CheckDifferentLayout() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField field
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "MultipleAnnotations-DifferentLayout"))!);
-    string fieldFontSetting = this.getFontSettingFromDA(field);
+    string fieldFontSetting = this.GetFontSettingFromDA(field);
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget> widgets
       = field.GetWidgets();
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in widgets) {
-      string widgetFontSetting = this.getFontSettingFromDA(widget);
+      string widgetFontSetting = this.GetFontSettingFromDA(widget);
       string fontSetting = ((widgetFontSetting == default!) ? fieldFontSetting : widgetFontSetting);
       string contentAsString
         = global::DripSharp.Runtime.JavaCompat.NewString(widget.GetNormalAppearanceStream().GetContentStream().ToByteArray(),
@@ -103,18 +103,18 @@ public class HandleDifferentDALevelsTest {
     }
   }
 
-  internal virtual void tearDown() {
+  internal virtual void TearDown() {
     this.document.Dispose();
   }
 
-  private string getFontSettingFromDA(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField field) {
+  private string GetFontSettingFromDA(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField field) {
     string defaultAppearance = field.GetDefaultAppearance();
     return global::DripSharp.Runtime.JavaCompat.StringSubstring(defaultAppearance, 0,
       unchecked((defaultAppearance.LastIndexOf(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Tf"), global::System.StringComparison.Ordinal) + 2)));
   }
 
-  private string getFontSettingFromDA(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget) {
+  private string GetFontSettingFromDA(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget) {
     string defaultAppearance
       = widget.GetCOSObject().GetString(global::DripSharp.PdfCarton.Cos.COSName.Da);
     if ((defaultAppearance != default!)) {
@@ -127,31 +127,31 @@ public class HandleDifferentDALevelsTest {
 
   [Xunit.Fact]
   public void __Upstream_1803782811_879fd73280d4c2bd() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.checkDifferentLayout();
+      this.CheckDifferentLayout();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1403148888_2e223ba502487316() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.checkSameLayout();
+      this.CheckSameLayout();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1898228415_710e807c3f870e0c() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.checkSingleAnnotation();
+      this.CheckSingleAnnotation();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 

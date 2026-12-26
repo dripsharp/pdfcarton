@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Afm;
 
 public class LigatureTest {
-  internal virtual void testLigature() {
+  internal virtual void TestLigature() {
     global::DripSharp.PdfCarton.Fonts.Afm.Ligature ligature
       = new global::DripSharp.PdfCarton.Fonts.Afm.Ligature(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "successor"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "ligature"));
@@ -16,7 +16,7 @@ public class LigatureTest {
   [Xunit.Fact]
   public void __Upstream_3847340733_d0b397b2be09c63b() {
     try {
-      this.testLigature();
+      this.TestLigature();
     } finally {
     }
   }

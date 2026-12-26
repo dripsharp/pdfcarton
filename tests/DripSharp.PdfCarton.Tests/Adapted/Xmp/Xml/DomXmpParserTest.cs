@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Xmp.Xml;
 
 public class DomXmpParserTest {
-  internal virtual void testPDFBox5649() { {
+  internal virtual void TestPDFBox5649() { {
       global::System.IO.Stream fis
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -25,7 +25,7 @@ public class DomXmpParserTest {
     }
   }
 
-  internal virtual void testPDFBox5835() { {
+  internal virtual void TestPDFBox5835() { {
       global::System.IO.Stream fis
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -48,7 +48,7 @@ public class DomXmpParserTest {
     }
   }
 
-  internal virtual void testPDFBox5976() {
+  internal virtual void TestPDFBox5976() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n"), "<rdf:RDF\n"),
@@ -69,7 +69,7 @@ public class DomXmpParserTest {
       null);
   }
 
-  internal virtual void testPDFBox6106() {
+  internal virtual void TestPDFBox6106() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xpacket begin='' id='W5M0MpCehiHzreSzNTczkc9d' bytes='647'?>\n",
       "<rdf:RDF xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#'\n"),
@@ -96,7 +96,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  internal virtual void testPDFBox5288() {
+  internal virtual void TestPDFBox5288() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"Public XMP Toolkit Core 4.0  \">\n"),
@@ -128,7 +128,7 @@ public class DomXmpParserTest {
       firstHistoryEntry.GetParameters(), null);
   }
 
-  internal virtual void testPageTextSchema() {
+  internal virtual void TestPageTextSchema() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n"),
@@ -179,7 +179,7 @@ public class DomXmpParserTest {
       derivedFromProperty.GetDocumentID(), null);
   }
 
-  internal virtual void testPageTextSchema2() {
+  internal virtual void TestPageTextSchema2() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n"),
@@ -209,7 +209,7 @@ public class DomXmpParserTest {
       global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.NPages))), null);
   }
 
-  internal virtual void testPageTextSchema3() {
+  internal virtual void TestPageTextSchema3() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n"),
@@ -238,7 +238,7 @@ public class DomXmpParserTest {
       global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.NPages))), null);
   }
 
-  internal virtual void testPDFBox3882() { {
+  internal virtual void TestPDFBox3882() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -287,7 +287,7 @@ public class DomXmpParserTest {
     }
   }
 
-  internal virtual void testPDFBox3882_2() {
+  internal virtual void TestPDFBox3882_2() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n",
       "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\"\n"),
@@ -426,7 +426,7 @@ public class DomXmpParserTest {
       2)!)).GetStringValue(), null);
   }
 
-  internal virtual void testPDFBox5292() {
+  internal virtual void TestPDFBox5292() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xpacket begin=\"\u00EF\u00BB\u00BF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n",
       "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"Adobe XMP Core 5.6-c015 84.159810, 2016/09/10-02:41:30        \">\n"),
@@ -505,7 +505,7 @@ public class DomXmpParserTest {
     global::DripSharp.Testing.JavaAssertions.Equal("Example", dataValue, null);
   }
 
-  internal virtual void testLenientBagSeqMixup() {
+  internal virtual void TestLenientBagSeqMixup() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xpacket begin='\uFEFF' id='W5M0MpCehiHzreSzNTczkc9d'?>\n",
       "<?adobe-xap-filters esc=\"CRLF\"?>\n"), "<x:xmpmeta xmlns:x='adobe:ns:meta/'>\n"),
@@ -541,7 +541,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ListGet(subjects, 1), null);
   }
 
-  internal virtual void testBadAttr() {
+  internal virtual void TestBadAttr() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n"),
@@ -585,7 +585,7 @@ public class DomXmpParserTest {
       "Z"))), null);
   }
 
-  internal virtual void testBadType() {
+  internal virtual void TestBadType() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin='' id='W5M0MpCehiHzreSzNTczkc9d'?>\n"),
@@ -617,7 +617,7 @@ public class DomXmpParserTest {
       null);
   }
 
-  internal virtual void testBadType2() {
+  internal virtual void TestBadType2() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n"),
@@ -645,7 +645,7 @@ public class DomXmpParserTest {
       "Bad")), null);
   }
 
-  internal virtual void testBadLocalName() {
+  internal virtual void TestBadLocalName() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin='\uFEFF' id='W5M0MpCehiHzreSzNTczkc9d'?><?adobe-xap-filters esc=\"CR\"?>\n"),
@@ -670,7 +670,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.CollectionCount(xmp2.GetAllSchemas()), null);
   }
 
-  internal virtual void testBadXPacketEnd1() {
+  internal virtual void TestBadXPacketEnd1() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\" ?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\">\n"),
@@ -688,7 +688,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  internal virtual void testBadXPacketEnd2() {
+  internal virtual void TestBadXPacketEnd2() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\" ?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\">\n"),
@@ -706,7 +706,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  internal virtual void testNoRdfChildren() {
+  internal virtual void TestNoRdfChildren() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\" ?>"),
@@ -721,7 +721,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  internal virtual void testTextInsteadOfArray() {
+  internal virtual void TestTextInsteadOfArray() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n"),
@@ -740,7 +740,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  internal virtual void testPropertyNotDefined() {
+  internal virtual void TestPropertyNotDefined() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin='\uFEFF' id='W5M0MpCehiHzreSzNTczkc9d'?>\n"),
@@ -766,7 +766,7 @@ public class DomXmpParserTest {
       global::DripSharp.PdfCarton.Xmp.Types.FlashType.Fired))), null);
   }
 
-  internal virtual void testBadAttr2() {
+  internal virtual void TestBadAttr2() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin='\uFEFF' id='W5M0MpCehiHzreSzNTczkc9d'?>\n"),
@@ -800,7 +800,7 @@ public class DomXmpParserTest {
       global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.Flash))), null);
   }
 
-  internal virtual void testBadAttr3() {
+  internal virtual void TestBadAttr3() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin='' id='W5M0MpCehiHzreSzNTczkc9d' bytes='1064'?><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n"),
@@ -844,7 +844,7 @@ public class DomXmpParserTest {
       global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Creator))), null);
   }
 
-  internal virtual void testBadAttr4() {
+  internal virtual void TestBadAttr4() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin='' id='W5M0MpCehiHzreSzNTczkc9d' bytes='1206'?><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" >\n"),
@@ -889,7 +889,7 @@ public class DomXmpParserTest {
       global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Creator)), null);
   }
 
-  internal virtual void testBadAttr5() {
+  internal virtual void TestBadAttr5() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin='' id='W5M0MpCehiHzreSzNTczkc9d' bytes='987'?><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:iX=\"http://ns.adobe.com/iX/1.0/\">\n"),
@@ -933,7 +933,7 @@ public class DomXmpParserTest {
     global::DripSharp.Testing.JavaAssertions.Equal("COVER", dublinCoreSchema3.GetCoverage(), null);
   }
 
-  internal virtual void testBadSchema() {
+  internal virtual void TestBadSchema() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin='\uFEFF' id='W5M0MpCehiHzreSzNTczkc9d'?><?adobe-xap-filters esc=\"CRLF\"?>\n"),
@@ -955,7 +955,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  internal virtual void testPDFBOX6126() {
+  internal virtual void TestPDFBOX6126() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n"),
@@ -1026,7 +1026,7 @@ public class DomXmpParserTest {
       "part")), null);
   }
 
-  internal virtual void testNonStandardURIinRDF() {
+  internal virtual void TestNonStandardURIinRDF() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"Adobe XMP Core 4.2.1-c041 52.342996, 2008/05/07-20:48:00        \">\n"),
@@ -1082,7 +1082,7 @@ public class DomXmpParserTest {
       "XPressPrivate"))), null);
   }
 
-  internal virtual void testBadProp() {
+  internal virtual void TestBadProp() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin='' id='W5M0MpCehiHzreSzNTczkc9d' bytes='1506'?><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:iX=\"http://ns.adobe.com/iX/1.0/\">\n"),
@@ -1127,7 +1127,7 @@ public class DomXmpParserTest {
     global::DripSharp.Testing.JavaAssertions.Equal("Cover", dublinCoreSchema3.GetCoverage(), null);
   }
 
-  internal virtual void testBadProp2() {
+  internal virtual void TestBadProp2() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"3.1-701\">\n"),
@@ -1165,7 +1165,7 @@ public class DomXmpParserTest {
       "documentName"))), null);
   }
 
-  internal virtual void testParseFailure() {
+  internal virtual void TestParseFailure() {
     string s = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>";
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser1
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
@@ -1177,7 +1177,7 @@ public class DomXmpParserTest {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "Failed to parse: ")), null);
   }
 
-  internal virtual void testNoXPacket() {
+  internal virtual void TestNoXPacket() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?packet begin=\"\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"3.1-701\">\n"),
@@ -1192,7 +1192,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  internal virtual void testDoubleEnd() {
+  internal virtual void TestDoubleEnd() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xpacket begin='' id='W5M0MpCehiHzreSzNTczkc9d'?> \n",
       "<?xpacket begin='' id='W5M0MpCehiHzreSzNTczkc9d'?> \n"),
@@ -1210,7 +1210,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  internal virtual void testBadInner() {
+  internal virtual void TestBadInner() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"Adobe XMP Core 5.2-c001 63.139439, 2010/09/27-13:37:26        \">\n"),
@@ -1246,7 +1246,7 @@ public class DomXmpParserTest {
       derivedFromProperty.GetDocumentID(), null);
   }
 
-  internal virtual void testBadRdfNameSpace() {
+  internal virtual void TestBadRdfNameSpace() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"XXX\">\n"),
@@ -1262,7 +1262,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  internal virtual void testTypeInLiResourceElement() {
+  internal virtual void TestTypeInLiResourceElement() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\">\n"),
@@ -1291,7 +1291,7 @@ public class DomXmpParserTest {
       firstHistoryEntry.GetParameters(), null);
   }
 
-  internal virtual void testLenientPdfaExtension() {
+  internal virtual void TestLenientPdfaExtension() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n",
       "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\"\n"),
@@ -1370,7 +1370,7 @@ public class DomXmpParserTest {
       xmpMediaManagementSchema.GetDocumentID(), null);
   }
 
-  internal virtual void testNoProcessingInstruction() {
+  internal virtual void TestNoProcessingInstruction() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"Adobe XMP Core 4.1-c037 46.282696, Mon Apr 02 2007 18:36:42        \">\n",
       " <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n"),
@@ -1482,7 +1482,7 @@ public class DomXmpParserTest {
       xmpBasicSchema3.GetCreatorTool(), null);
   }
 
-  internal virtual void testNoSchema() {
+  internal virtual void TestNoSchema() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"Adobe XMP Core 5.6-c016 91.163616, 2018/10/29-16:58:49        \">\n"),
@@ -1502,7 +1502,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  internal virtual void testNoInstantiation() {
+  internal virtual void TestNoInstantiation() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin='\uFEFF' id='W5M0MpCehiHzreSzNTczkc9d'?><?adobe-xap-filters esc=\"CRLF\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"XMP toolkit 2.9.1-13, framework 1.6\">\n"),
@@ -1520,7 +1520,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  internal virtual void testNoInstantiation2() {
+  internal virtual void TestNoInstantiation2() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin='\uFEFF' id='W5M0MpCehiHzreSzNTczkc9d'?><?adobe-xap-filters esc=\"CRLF\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"XMP toolkit 2.9.1-13, framework 1.6\">\n"),
@@ -1538,7 +1538,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  internal virtual void testPDFBox6131() { {
+  internal virtual void TestPDFBox6131() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -1563,7 +1563,7 @@ public class DomXmpParserTest {
     }
   }
 
-  internal virtual void testWrongType() {
+  internal virtual void TestWrongType() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"Adobe XMP Core 4.0-c316 44.253921, Sun Oct 01 2006 17:14:39\">\n"),
@@ -1595,7 +1595,7 @@ public class DomXmpParserTest {
       "headline"))), null);
   }
 
-  internal virtual void testPDFBox6131_2() { {
+  internal virtual void TestPDFBox6131_2() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -1616,7 +1616,7 @@ public class DomXmpParserTest {
     }
   }
 
-  internal virtual void testPDFBox6133() { {
+  internal virtual void TestPDFBox6133() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -1729,7 +1729,7 @@ public class DomXmpParserTest {
     }
   }
 
-  internal virtual void testPropertyNotDefined2() {
+  internal virtual void TestPropertyNotDefined2() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin='\uFEFF' id='W5M0MpCehiHzreSzNTczkc9d'?>\n"),
@@ -1759,7 +1759,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.StringValueOf(ap.GetElementsAsString()), null);
   }
 
-  internal virtual void testPDFBox6136() {
+  internal virtual void TestPDFBox6136() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n",
       "<?xpacket begin='' id='W5M0MpCehiHzreSzNTczkc9d' bytes='6865'?><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:iX=\"http://ns.adobe.com/iX/1.0/\">\n"),
@@ -1855,7 +1855,7 @@ public class DomXmpParserTest {
       null);
   }
 
-  internal virtual void testNamespaceInRoot() {
+  internal virtual void TestNamespaceInRoot() {
     string s
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"no\"?>\n",
       "<?xpacket begin='' id='W5M0MpCehiHzreSzNTczkc9d'?>"),
@@ -1897,7 +1897,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1407363748_effbf2c2daab8e79() {
     try {
-      this.testBadAttr();
+      this.TestBadAttr();
     } finally {
     }
   }
@@ -1905,7 +1905,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_0678603278_4f191040110fd677() {
     try {
-      this.testBadAttr2();
+      this.TestBadAttr2();
     } finally {
     }
   }
@@ -1913,7 +1913,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_0678603279_bde752acf7e3d3ec() {
     try {
-      this.testBadAttr3();
+      this.TestBadAttr3();
     } finally {
     }
   }
@@ -1921,7 +1921,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_0678603280_bc2976dc666ea104() {
     try {
-      this.testBadAttr4();
+      this.TestBadAttr4();
     } finally {
     }
   }
@@ -1929,7 +1929,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_0678603281_02397b2922c64a96() {
     try {
-      this.testBadAttr5();
+      this.TestBadAttr5();
     } finally {
     }
   }
@@ -1937,7 +1937,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_0685806595_82e2288414734ea0() {
     try {
-      this.testBadInner();
+      this.TestBadInner();
     } finally {
     }
   }
@@ -1945,7 +1945,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_3060254659_ec92ac3cb1b4c4c7() {
     try {
-      this.testBadLocalName();
+      this.TestBadLocalName();
     } finally {
     }
   }
@@ -1953,7 +1953,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1407808534_0ac80d0b850c6e82() {
     try {
-      this.testBadProp();
+      this.TestBadProp();
     } finally {
     }
   }
@@ -1961,7 +1961,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_0692391644_c7137abc6b187b15() {
     try {
-      this.testBadProp2();
+      this.TestBadProp2();
     } finally {
     }
   }
@@ -1969,7 +1969,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1371897050_56388ad7759ebacd() {
     try {
-      this.testBadRdfNameSpace();
+      this.TestBadRdfNameSpace();
     } finally {
     }
   }
@@ -1977,7 +1977,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_0061121940_85603909432536d8() {
     try {
-      this.testBadSchema();
+      this.TestBadSchema();
     } finally {
     }
   }
@@ -1985,7 +1985,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1407934445_fb82c90c52f06caa() {
     try {
-      this.testBadType();
+      this.TestBadType();
     } finally {
     }
   }
@@ -1993,7 +1993,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_0696294885_2850d9e4ea32dced() {
     try {
-      this.testBadType2();
+      this.TestBadType2();
     } finally {
     }
   }
@@ -2001,7 +2001,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_3153397219_e30fa794cb637960() {
     try {
-      this.testBadXPacketEnd1();
+      this.TestBadXPacketEnd1();
     } finally {
     }
   }
@@ -2009,7 +2009,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_3153397220_2fb099a27d20666b() {
     try {
-      this.testBadXPacketEnd2();
+      this.TestBadXPacketEnd2();
     } finally {
     }
   }
@@ -2017,7 +2017,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_2011010776_f0dc4ae93e54a6c5() {
     try {
-      this.testDoubleEnd();
+      this.TestDoubleEnd();
     } finally {
     }
   }
@@ -2025,7 +2025,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_2744168763_19b5eaefd2dc38f7() {
     try {
-      this.testLenientBagSeqMixup();
+      this.TestLenientBagSeqMixup();
     } finally {
     }
   }
@@ -2033,7 +2033,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1104426187_610a1497160b7fdc() {
     try {
-      this.testLenientPdfaExtension();
+      this.TestLenientPdfaExtension();
     } finally {
     }
   }
@@ -2041,7 +2041,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_3161060848_407f30a898a4c676() {
     try {
-      this.testNamespaceInRoot();
+      this.TestNamespaceInRoot();
     } finally {
     }
   }
@@ -2049,7 +2049,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1755336218_a685ed76029c2193() {
     try {
-      this.testNoInstantiation();
+      this.TestNoInstantiation();
     } finally {
     }
   }
@@ -2057,7 +2057,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_2875815256_b6200a324384412c() {
     try {
-      this.testNoInstantiation2();
+      this.TestNoInstantiation2();
     } finally {
     }
   }
@@ -2065,7 +2065,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_0794750792_8322b702657a2f90() {
     try {
-      this.testNoProcessingInstruction();
+      this.TestNoProcessingInstruction();
     } finally {
     }
   }
@@ -2073,7 +2073,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1535268512_418f18025fc3c8b9() {
     try {
-      this.testNoRdfChildren();
+      this.TestNoRdfChildren();
     } finally {
     }
   }
@@ -2081,7 +2081,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_3496939892_152dd3b2fa345ce5() {
     try {
-      this.testNoSchema();
+      this.TestNoSchema();
     } finally {
     }
   }
@@ -2089,7 +2089,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_0623025581_1c5115b2524ea129() {
     try {
-      this.testNoXPacket();
+      this.TestNoXPacket();
     } finally {
     }
   }
@@ -2097,7 +2097,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1510511611_d2cb2cca300061f3() {
     try {
-      this.testNonStandardURIinRDF();
+      this.TestNonStandardURIinRDF();
     } finally {
     }
   }
@@ -2105,7 +2105,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_0778948458_191414e415e88350() {
     try {
-      this.testPDFBOX6126();
+      this.TestPDFBOX6126();
     } finally {
     }
   }
@@ -2113,7 +2113,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1724551498_273ffb4b38c955c5() {
     try {
-      this.testPDFBox3882();
+      this.TestPDFBox3882();
     } finally {
     }
   }
@@ -2121,7 +2121,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_3731583613_e58b6dc4eba5797b() {
     try {
-      this.testPDFBox3882_2();
+      this.TestPDFBox3882_2();
     } finally {
     }
   }
@@ -2129,7 +2129,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1724605320_b7f06d667200fb28() {
     try {
-      this.testPDFBox5288();
+      this.TestPDFBox5288();
     } finally {
     }
   }
@@ -2137,7 +2137,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1724605345_88c8289ea7f70685() {
     try {
-      this.testPDFBox5292();
+      this.TestPDFBox5292();
     } finally {
     }
   }
@@ -2145,7 +2145,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1724609041_cfc7ee8fc3d05729() {
     try {
-      this.testPDFBox5649();
+      this.TestPDFBox5649();
     } finally {
     }
   }
@@ -2153,7 +2153,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1724610928_9b3851e833657677() {
     try {
-      this.testPDFBox5835();
+      this.TestPDFBox5835();
     } finally {
     }
   }
@@ -2161,7 +2161,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1724612014_7f75ba9f48e9df33() {
     try {
-      this.testPDFBox5976();
+      this.TestPDFBox5976();
     } finally {
     }
   }
@@ -2169,7 +2169,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1724633900_d1f25d4a0b490b32() {
     try {
-      this.testPDFBox6106();
+      this.TestPDFBox6106();
     } finally {
     }
   }
@@ -2177,7 +2177,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1724633988_38e1ffcab9ee6432() {
     try {
-      this.testPDFBox6131();
+      this.TestPDFBox6131();
     } finally {
     }
   }
@@ -2185,7 +2185,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_3810856503_e48efb86acea118e() {
     try {
-      this.testPDFBox6131_2();
+      this.TestPDFBox6131_2();
     } finally {
     }
   }
@@ -2193,7 +2193,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1724633990_a43fc9c881a739aa() {
     try {
-      this.testPDFBox6133();
+      this.TestPDFBox6133();
     } finally {
     }
   }
@@ -2201,7 +2201,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1724633993_3044ab40f272f85a() {
     try {
-      this.testPDFBox6136();
+      this.TestPDFBox6136();
     } finally {
     }
   }
@@ -2209,7 +2209,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_0553210447_8efc3a4b7943fda6() {
     try {
-      this.testPageTextSchema();
+      this.TestPageTextSchema();
     } finally {
     }
   }
@@ -2217,7 +2217,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_4264622019_ae36be84375ced0b() {
     try {
-      this.testPageTextSchema2();
+      this.TestPageTextSchema2();
     } finally {
     }
   }
@@ -2225,7 +2225,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_4264622020_0fa931d2365beaf8() {
     try {
-      this.testPageTextSchema3();
+      this.TestPageTextSchema3();
     } finally {
     }
   }
@@ -2233,7 +2233,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_0127081737_e08a2de131321887() {
     try {
-      this.testParseFailure();
+      this.TestParseFailure();
     } finally {
     }
   }
@@ -2241,7 +2241,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_3693607837_4ee46c22e2293e7b() {
     try {
-      this.testPropertyNotDefined();
+      this.TestPropertyNotDefined();
     } finally {
     }
   }
@@ -2249,7 +2249,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_2832693301_f79ed75524b0832b() {
     try {
-      this.testPropertyNotDefined2();
+      this.TestPropertyNotDefined2();
     } finally {
     }
   }
@@ -2257,7 +2257,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_1799542751_41c0ea364ad4cad0() {
     try {
-      this.testTextInsteadOfArray();
+      this.TestTextInsteadOfArray();
     } finally {
     }
   }
@@ -2265,7 +2265,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_3019293344_2d502d28931a9edf() {
     try {
-      this.testTypeInLiResourceElement();
+      this.TestTypeInLiResourceElement();
     } finally {
     }
   }
@@ -2273,7 +2273,7 @@ public class DomXmpParserTest {
   [Xunit.Fact]
   public void __Upstream_2270999061_4aefc74ebcbddbc6() {
     try {
-      this.testWrongType();
+      this.TestWrongType();
     } finally {
     }
   }

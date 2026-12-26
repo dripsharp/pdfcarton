@@ -22,7 +22,7 @@ internal class TilingPaintFactory {
     this.drawer = drawer;
   }
 
-  internal virtual global::DripSharp.PdfCarton.Drawing.IPaint create(global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern pattern,
+  internal virtual global::DripSharp.PdfCarton.Drawing.IPaint Create(global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern pattern,
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace,
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color,
     global::SkiaSharp.SKMatrix xform) {

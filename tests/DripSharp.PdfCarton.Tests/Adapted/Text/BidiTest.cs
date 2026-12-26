@@ -19,7 +19,7 @@ public class BidiTest {
 
   private global::DripSharp.PdfCarton.Text.PDFTextStripper stripper = null!;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     global::DripSharp.Runtime.JavaCompat.CreateDirectories(global::DripSharp.Runtime.JavaCompat.FileToPath(global::DripSharp.PdfCarton.Text.BidiTest.OUT_DIR));
     this.document
       = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
@@ -32,27 +32,27 @@ public class BidiTest {
       "\n"));
   }
 
-  internal virtual void testSorted() {
+  internal virtual void TestSorted() {
     global::DripSharp.Runtime.JavaFile testFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Text.BidiTest.IN_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Text.BidiTest.NAME_OF_PDF));
-    this.doTestFile(testFile, global::DripSharp.PdfCarton.Text.BidiTest.OUT_DIR, false, true);
+    this.DoTestFile(testFile, global::DripSharp.PdfCarton.Text.BidiTest.OUT_DIR, false, true);
   }
 
-  internal virtual void testNotSorted() {
+  internal virtual void TestNotSorted() {
     global::DripSharp.Runtime.JavaFile testFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Text.BidiTest.IN_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Text.BidiTest.NAME_OF_PDF));
-    this.doTestFile(testFile, global::DripSharp.PdfCarton.Text.BidiTest.OUT_DIR, false, false);
+    this.DoTestFile(testFile, global::DripSharp.PdfCarton.Text.BidiTest.OUT_DIR, false, false);
   }
 
-  internal virtual void tearDown() {
+  internal virtual void TearDown() {
     this.document.Dispose();
   }
 
-  private void doTestFile(global::DripSharp.Runtime.JavaFile inFile,
+  private void DoTestFile(global::DripSharp.Runtime.JavaFile inFile,
     global::DripSharp.Runtime.JavaFile outDir, bool bLogResult, bool bSort) {
     if (bSort) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Text.BidiTest.LOG,
@@ -139,7 +139,7 @@ public class BidiTest {
               && (global::DripSharp.Runtime.JavaCompat.StringTrim(actualLine).Length == 0))) {
               actualLine = actualReader.ReadLine();
             }
-            if (!(this.stringsEqual(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+            if (!(this.StringsEqual(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
               expectedLine), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
               actualLine)))) {
               global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
@@ -165,7 +165,7 @@ public class BidiTest {
     }
   }
 
-  private bool stringsEqual(string expected, string actual) {
+  private bool StringsEqual(string expected, string actual) {
     bool equals = true;
     if (((expected == default!) && (actual == default!))) {
       return true;
@@ -186,8 +186,8 @@ public class BidiTest {
               " actual:"), actualIndex), "-"), (int)(actualArray[actualIndex]))));
             break;
           }
-          expectedIndex = this.skipWhitespace(expectedArray, expectedIndex);
-          actualIndex = this.skipWhitespace(actualArray, actualIndex);
+          expectedIndex = this.SkipWhitespace(expectedArray, expectedIndex);
+          actualIndex = this.SkipWhitespace(actualArray, actualIndex);
           expectedIndex++;
           actualIndex++;
         }
@@ -215,7 +215,7 @@ public class BidiTest {
     return equals;
   }
 
-  private int skipWhitespace(char[] array, int index) {
+  private int SkipWhitespace(char[] array, int index) {
     if ((((int)(array[index]) == (int)' ') || ((int)(array[index]) > 256))) {
       while (((index < array.Length) && (((int)(array[index]) == (int)' ')
         || ((int)(array[index]) > 256)))) {
@@ -228,21 +228,21 @@ public class BidiTest {
 
   [Xunit.Fact]
   public void __Upstream_4097564414_9fd6dec80f016149() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testNotSorted();
+      this.TestNotSorted();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3870625263_2da028b332e062ae() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testSorted();
+      this.TestSorted();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 

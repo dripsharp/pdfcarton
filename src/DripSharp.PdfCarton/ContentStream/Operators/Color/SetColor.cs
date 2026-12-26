@@ -26,20 +26,20 @@ public abstract class SetColor
       }
       if (!(this.CheckArrayTypesClass(arguments,
         typeof(global::DripSharp.PdfCarton.Cos.COSNumber)))) {
-        this.setColor(new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(new float[0],
+        this.ApplyColor(new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(new float[0],
           (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace)default!));
         return;
       }
     }
     global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();
     array.AddAll(arguments);
-    this.setColor(new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(array,
+    this.ApplyColor(new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(array,
       colorSpace));
   }
 
   protected internal abstract global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetColor();
 
-  protected internal abstract void setColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color);
+  protected internal abstract void ApplyColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color);
 
   protected internal abstract global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetColorSpace();
 

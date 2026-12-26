@@ -7,11 +7,11 @@ namespace DripSharp.PdfCarton.PdModel;
 public class TestPDDocument {
   private static readonly global::DripSharp.Runtime.JavaFile TESTRESULTSDIR;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.TestPDDocument.TESTRESULTSDIR);
   }
 
-  internal virtual void testSaveLoadStream() {
+  internal virtual void TestSaveLoadStream() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos; {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
@@ -51,7 +51,7 @@ public class TestPDDocument {
     }
   }
 
-  internal virtual void testSaveLoadFile() {
+  internal virtual void TestSaveLoadFile() {
     global::DripSharp.Runtime.JavaFile targetFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.TestPDDocument.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "pddocument-saveloadfile.pdf"));
@@ -100,7 +100,7 @@ public class TestPDDocument {
     }
   }
 
-  internal virtual void testVersions() { {
+  internal virtual void TestVersions() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document__124_25
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_124_25_0 = null!;
@@ -191,7 +191,7 @@ public class TestPDDocument {
       0, 8, global::System.Text.Encoding.UTF8), null);
   }
 
-  internal virtual void testDeleteBadFile() {
+  internal virtual void TestDeleteBadFile() {
     global::DripSharp.Runtime.JavaFile f
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.TestPDDocument.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "testDeleteBadFile.pdf")); {
@@ -220,7 +220,7 @@ public class TestPDDocument {
       "delete bad file failed after failed load"));
   }
 
-  internal virtual void testDeleteGoodFile() {
+  internal virtual void TestDeleteGoodFile() {
     global::DripSharp.Runtime.JavaFile f
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.TestPDDocument.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "testDeleteGoodFile.pdf")); {
@@ -248,7 +248,7 @@ public class TestPDDocument {
       "delete good file failed after successful load() and close()"));
   }
 
-  internal virtual void testSaveArabicLocale() {
+  internal virtual void TestSaveArabicLocale() {
     global::System.Globalization.CultureInfo defaultLocale
       = global::System.Globalization.CultureInfo.CurrentCulture;
     global::System.Globalization.CultureInfo arabicLocale
@@ -281,7 +281,7 @@ public class TestPDDocument {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testDeleteBadFile();
+      this.TestDeleteBadFile();
     } finally {
     }
   }
@@ -291,7 +291,7 @@ public class TestPDDocument {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testDeleteGoodFile();
+      this.TestDeleteGoodFile();
     } finally {
     }
   }
@@ -301,7 +301,7 @@ public class TestPDDocument {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSaveArabicLocale();
+      this.TestSaveArabicLocale();
     } finally {
     }
   }
@@ -311,7 +311,7 @@ public class TestPDDocument {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSaveLoadFile();
+      this.TestSaveLoadFile();
     } finally {
     }
   }
@@ -321,7 +321,7 @@ public class TestPDDocument {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSaveLoadStream();
+      this.TestSaveLoadStream();
     } finally {
     }
   }
@@ -331,7 +331,7 @@ public class TestPDDocument {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testVersions();
+      this.TestVersions();
     } finally {
     }
   }
@@ -339,7 +339,7 @@ public class TestPDDocument {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

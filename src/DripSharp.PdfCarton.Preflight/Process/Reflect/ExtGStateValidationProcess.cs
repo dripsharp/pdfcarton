@@ -46,10 +46,10 @@ public class ExtGStateValidationProcess
   protected internal virtual void ValidateTransparencyRules(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSDictionary> listOfExtGState) {
     foreach (global::DripSharp.PdfCarton.Cos.COSDictionary egs in listOfExtGState) {
-      this.checkSoftMask(context, egs);
-      this.checkUpperCA(context, egs);
-      this.checkLowerCA(context, egs);
-      this.checkBlendMode(context, egs);
+      this.CheckSoftMask(context, egs);
+      this.CheckUpperCA(context, egs);
+      this.CheckLowerCA(context, egs);
+      this.CheckBlendMode(context, egs);
       this.CheckTRKey(context, egs);
       this.CheckTR2Key(context, egs);
     }
@@ -58,11 +58,11 @@ public class ExtGStateValidationProcess
   protected internal virtual void ValidateFonts(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSDictionary> listOfExtGState) {
     foreach (global::DripSharp.PdfCarton.Cos.COSDictionary egs in listOfExtGState) {
-      this.checkFont(context, egs);
+      this.CheckFont(context, egs);
     }
   }
 
-  private void checkFont(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
+  private void CheckFont(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.Cos.COSDictionary egs) {
     global::DripSharp.PdfCarton.Cos.COSBase @base
       = egs.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Font);
@@ -110,7 +110,7 @@ public class ExtGStateValidationProcess
     }
   }
 
-  private void checkSoftMask(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
+  private void CheckSoftMask(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.Cos.COSDictionary egs) {
     if ((egs.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Smask)
       && !(global::DripSharp.PdfCarton.Cos.COSName.None.Equals(egs.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Smask))))) {
@@ -119,7 +119,7 @@ public class ExtGStateValidationProcess
     }
   }
 
-  private void checkBlendMode(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
+  private void CheckBlendMode(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.Cos.COSDictionary egs) {
     global::DripSharp.PdfCarton.Cos.COSName bmVal
       = egs.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Bm);
@@ -130,7 +130,7 @@ public class ExtGStateValidationProcess
     }
   }
 
-  private void checkUpperCA(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
+  private void CheckUpperCA(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.Cos.COSDictionary egs) {
     global::DripSharp.PdfCarton.Cos.COSBase uCA
       = egs.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ca);
@@ -151,7 +151,7 @@ public class ExtGStateValidationProcess
     }
   }
 
-  private void checkLowerCA(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
+  private void CheckLowerCA(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.Cos.COSDictionary egs) {
     global::DripSharp.PdfCarton.Cos.COSBase lCA
       = egs.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.CaNs);

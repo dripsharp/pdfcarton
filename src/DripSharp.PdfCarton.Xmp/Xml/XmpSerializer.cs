@@ -38,7 +38,7 @@ public class XmpSerializer {
     foreach (global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema in metadata.GetAllSchemas()) {
       this.rdf.AppendChild(this.SerializeSchema(doc, schema));
     }
-    this.save(doc, os, "UTF-8");
+    this.Save(doc, os, "UTF-8");
   }
 
   protected internal virtual global::System.Xml.XmlElement SerializeSchema(global::System.Xml.XmlDocument doc,
@@ -53,7 +53,7 @@ public class XmpSerializer {
       "http://www.w3.org/2000/xmlns/",
       global::DripSharp.Runtime.JavaCompat.Concat("xmlns:", schema.GetPrefix()),
       schema.GetNamespace());
-    this.fillElementWithAttributes(selem, schema);
+    this.FillElementWithAttributes(selem, schema);
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> fields
       = schema.GetAllProperties();
     this.SerializeFields(doc, selem, fields, schema.GetPrefix(), (string)default!, true);
@@ -112,7 +112,7 @@ public class XmpSerializer {
             = doc.CreateElement(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(array.GetPrefix(),
             ":"), array.GetPropertyName()));
           parent.AppendChild(asimple);
-          this.fillElementWithAttributes(asimple, array);
+          this.FillElementWithAttributes(asimple, array);
           global::System.Xml.XmlElement econtainer
             = doc.CreateElement(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.Xmp.XmpConstants.DefaultRdfPrefix,
             ":"), array.GetArrayType()));
@@ -148,10 +148,10 @@ public class XmpSerializer {
     }
   }
 
-  private void fillElementWithAttributes(global::System.Xml.XmlElement target,
+  private void FillElementWithAttributes(global::System.Xml.XmlElement target,
     global::DripSharp.PdfCarton.Xmp.Types.AbstractComplexProperty property) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.Attribute> toSerialize
-      = this.normalizeAttributes(property);
+      = this.NormalizeAttributes(property);
     global::DripSharp.Runtime.JavaCompat.ForEach(toSerialize, (attribute) => {
         if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Xmp.XmpConstants.RdfNamespace,
         attribute.GetNamespace())) {
@@ -167,7 +167,7 @@ public class XmpSerializer {
       ":"), value), key));
   }
 
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.Attribute> normalizeAttributes(global::DripSharp.PdfCarton.Xmp.Types.AbstractComplexProperty property) {
+  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.Attribute> NormalizeAttributes(global::DripSharp.PdfCarton.Xmp.Types.AbstractComplexProperty property) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.Attribute> attributes
       = property.GetAllAttributes();
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.Attribute> toSerialize
@@ -219,7 +219,7 @@ public class XmpSerializer {
     return rdfElement;
   }
 
-  private void save(global::System.Xml.XmlNode doc, global::System.IO.Stream outStream,
+  private void Save(global::System.Xml.XmlNode doc, global::System.IO.Stream outStream,
     string encoding) {
     global::System.Xml.XmlWriterSettings transformer
       = global::DripSharp.Runtime.JavaCompat.XmlWriterSettingsClone(this.transformerFactory);

@@ -13,7 +13,7 @@ public class PDSquareAnnotationTest {
 
   private const string NAME_OF_PDF = "PDSquareAnnotationTest.pdf";
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle
       = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle();
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.SetLowerLeftX(91.5958F);
@@ -22,7 +22,7 @@ public class PDSquareAnnotationTest {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.SetUpperRightY(757.078F);
   }
 
-  internal virtual void createDefaultSquareAnnotation() {
+  internal virtual void CreateDefaultSquareAnnotation() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquare();
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Annot,
@@ -32,7 +32,7 @@ public class PDSquareAnnotationTest {
       null);
   }
 
-  internal virtual void createWithAppearance() {
+  internal virtual void CreateWithAppearance() {
     int borderWidth = 1; {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
@@ -67,7 +67,7 @@ public class PDSquareAnnotationTest {
     }
   }
 
-  internal virtual void validateAppearance() {
+  internal virtual void ValidateAppearance() {
     int borderWidth = 1;
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.IN_DIR,
@@ -180,7 +180,7 @@ public class PDSquareAnnotationTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.createDefaultSquareAnnotation();
+      this.CreateDefaultSquareAnnotation();
     } finally {
     }
   }
@@ -190,7 +190,7 @@ public class PDSquareAnnotationTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.createWithAppearance();
+      this.CreateWithAppearance();
     } finally {
     }
   }
@@ -200,7 +200,7 @@ public class PDSquareAnnotationTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.validateAppearance();
+      this.ValidateAppearance();
     } finally {
     }
   }
@@ -208,7 +208,7 @@ public class PDSquareAnnotationTest {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

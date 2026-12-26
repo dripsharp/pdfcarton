@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestPDDocumentCatalog {
-  internal virtual void retrievePageLabels() { {
+  internal virtual void RetrievePageLabels() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDDocumentCatalog),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "test_pagelabels.pdf"))));
@@ -35,7 +35,7 @@ public class TestPDDocumentCatalog {
     }
   }
 
-  internal virtual void retrievePageLabelsOnMalformedPdf() { {
+  internal virtual void RetrievePageLabelsOnMalformedPdf() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDDocumentCatalog),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "badpagelabels.pdf"))));
@@ -53,7 +53,7 @@ public class TestPDDocumentCatalog {
     }
   }
 
-  internal virtual void retrieveNumberOfPages() { {
+  internal virtual void RetrieveNumberOfPages() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDDocumentCatalog),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "test.unc.pdf"))));
@@ -69,7 +69,7 @@ public class TestPDDocumentCatalog {
     }
   }
 
-  internal virtual void handleOutputIntents() { {
+  internal virtual void HandleOutputIntents() { {
       global::System.IO.Stream colorProfile
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDDocumentCatalog),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "sRGB.icc"));
@@ -120,7 +120,7 @@ public class TestPDDocumentCatalog {
     }
   }
 
-  internal virtual void handleBooleanInOpenAction() { {
+  internal virtual void HandleBooleanInOpenAction() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_163_25_0 = null!;
@@ -138,7 +138,7 @@ public class TestPDDocumentCatalog {
     }
   }
 
-  internal virtual void testNullThreads() { {
+  internal virtual void TestNullThreads() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_174_25_0 = null!;
@@ -165,7 +165,7 @@ public class TestPDDocumentCatalog {
   [Xunit.Fact]
   public void __Upstream_1380617509_4c480be3457e13fb() {
     try {
-      this.handleBooleanInOpenAction();
+      this.HandleBooleanInOpenAction();
     } finally {
     }
   }
@@ -173,7 +173,7 @@ public class TestPDDocumentCatalog {
   [Xunit.Fact]
   public void __Upstream_1999055822_61992621ec4e5658() {
     try {
-      this.handleOutputIntents();
+      this.HandleOutputIntents();
     } finally {
     }
   }
@@ -181,7 +181,7 @@ public class TestPDDocumentCatalog {
   [Xunit.Fact]
   public void __Upstream_3045939656_8d2558d8a05080fc() {
     try {
-      this.retrieveNumberOfPages();
+      this.RetrieveNumberOfPages();
     } finally {
     }
   }
@@ -189,7 +189,7 @@ public class TestPDDocumentCatalog {
   [Xunit.Fact]
   public void __Upstream_3558099146_bca7ccaa8ef588cd() {
     try {
-      this.retrievePageLabels();
+      this.RetrievePageLabels();
     } finally {
     }
   }
@@ -197,7 +197,7 @@ public class TestPDDocumentCatalog {
   [Xunit.Fact]
   public void __Upstream_0605263392_1e70b283f321a8a7() {
     try {
-      this.retrievePageLabelsOnMalformedPdf();
+      this.RetrievePageLabelsOnMalformedPdf();
     } finally {
     }
   }
@@ -205,7 +205,7 @@ public class TestPDDocumentCatalog {
   [Xunit.Fact]
   public void __Upstream_1809695792_4282be6e8af24a2e() {
     try {
-      this.testNullThreads();
+      this.TestNullThreads();
     } finally {
     }
   }

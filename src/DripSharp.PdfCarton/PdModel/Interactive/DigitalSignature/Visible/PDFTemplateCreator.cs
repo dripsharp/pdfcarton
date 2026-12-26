@@ -84,7 +84,7 @@ public class PDFTemplateCreator {
         this.pdfBuilder.CreateVisualSignature(template);
         this.pdfBuilder.CreateWidgetDictionary(pdSignatureField, holderFormResources);
         global::System.IO.Stream @in
-          = this.getVisualSignatureAsStream(pdfStructure.GetVisualSignature());
+          = this.GetVisualSignatureAsStream(pdfStructure.GetVisualSignature());
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDFTemplateCreator.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("stream returning started, size= ",
           global::DripSharp.Runtime.JavaCompat.InputStreamAvailable(@in))));
@@ -98,7 +98,7 @@ public class PDFTemplateCreator {
     }
   }
 
-  private global::System.IO.Stream getVisualSignatureAsStream(global::DripSharp.PdfCarton.Cos.COSDocument visualSignature) { {
+  private global::System.IO.Stream GetVisualSignatureAsStream(global::DripSharp.PdfCarton.Cos.COSDocument visualSignature) { {
       global::DripSharp.Runtime.JavaByteArrayOutputStream baos
         = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
       global::System.Exception __dripsharpPrimary_159_36_0 = null!;

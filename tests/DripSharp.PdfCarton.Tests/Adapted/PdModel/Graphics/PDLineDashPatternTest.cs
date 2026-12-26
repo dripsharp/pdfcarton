@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Graphics;
 
 public class PDLineDashPatternTest {
-  internal virtual void testGetCOSObject() {
+  internal virtual void TestGetCOSObject() {
     global::DripSharp.PdfCarton.Cos.COSArray ar = new global::DripSharp.PdfCarton.Cos.COSArray();
     ar.Add(global::DripSharp.PdfCarton.Cos.COSInteger.One);
     ar.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Two);
@@ -29,7 +29,7 @@ public class PDLineDashPatternTest {
   [Xunit.Fact]
   public void __Upstream_3571534498_b133dca356eec558() {
     try {
-      this.testGetCOSObject();
+      this.TestGetCOSObject();
     } finally {
     }
   }

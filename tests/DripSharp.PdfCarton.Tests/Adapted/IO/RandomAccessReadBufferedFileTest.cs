@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.IO;
 
 public class RandomAccessReadBufferedFileTest {
-  internal virtual void testPositionSkip() { {
+  internal virtual void TestPositionSkip() { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessSource
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
@@ -27,7 +27,7 @@ public class RandomAccessReadBufferedFileTest {
     }
   }
 
-  internal virtual void testPositionRead() {
+  internal virtual void TestPositionRead() {
     global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessSource
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
@@ -43,7 +43,7 @@ public class RandomAccessReadBufferedFileTest {
     global::DripSharp.Testing.JavaAssertions.True(randomAccessSource.IsClosed(), null);
   }
 
-  internal virtual void testSeekEOF() {
+  internal virtual void TestSeekEOF() {
     global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessSource
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
@@ -66,7 +66,7 @@ public class RandomAccessReadBufferedFileTest {
       "checkClosed should have thrown an IOException"));
   }
 
-  internal virtual void testPositionReadBytes() { {
+  internal virtual void TestPositionReadBytes() { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessSource
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
@@ -97,7 +97,7 @@ public class RandomAccessReadBufferedFileTest {
     }
   }
 
-  internal virtual void testPositionPeek() { {
+  internal virtual void TestPositionPeek() { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessSource
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
@@ -122,7 +122,7 @@ public class RandomAccessReadBufferedFileTest {
     }
   }
 
-  internal virtual void testPathConstructor() { {
+  internal virtual void TestPathConstructor() { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessSource
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.PathOfUri(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
@@ -140,7 +140,7 @@ public class RandomAccessReadBufferedFileTest {
     }
   }
 
-  internal virtual void testPositionUnreadBytes() { {
+  internal virtual void TestPositionUnreadBytes() { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessSource
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
@@ -178,7 +178,7 @@ public class RandomAccessReadBufferedFileTest {
     }
   }
 
-  internal virtual void testEmptyBuffer() { {
+  internal virtual void TestEmptyBuffer() { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessSource
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
@@ -214,7 +214,7 @@ public class RandomAccessReadBufferedFileTest {
     }
   }
 
-  internal virtual void testView() { {
+  internal virtual void TestView() { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessSource
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
@@ -245,7 +245,7 @@ public class RandomAccessReadBufferedFileTest {
     }
   }
 
-  internal virtual void testReadFully1() { {
+  internal virtual void TestReadFully1() { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessSource
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
@@ -267,7 +267,7 @@ public class RandomAccessReadBufferedFileTest {
     }
   }
 
-  internal virtual void testReadFully2() { {
+  internal virtual void TestReadFully2() { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessSource
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
@@ -290,7 +290,7 @@ public class RandomAccessReadBufferedFileTest {
     }
   }
 
-  internal virtual void testReadFully3() { {
+  internal virtual void TestReadFully3() { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessSource
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
@@ -312,7 +312,7 @@ public class RandomAccessReadBufferedFileTest {
     }
   }
 
-  internal virtual void testReadFullyEOF() { {
+  internal virtual void TestReadFullyEOF() { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessSource
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
@@ -334,7 +334,7 @@ public class RandomAccessReadBufferedFileTest {
     }
   }
 
-  internal virtual void testReadFullyExact() {
+  internal virtual void TestReadFullyExact() {
     global::DripSharp.Runtime.JavaPath path
       = global::DripSharp.Runtime.JavaCompat.PathOfUri(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))); {
@@ -357,7 +357,7 @@ public class RandomAccessReadBufferedFileTest {
     }
   }
 
-  internal virtual void testReadFullyAcrossBuffers() {
+  internal virtual void TestReadFullyAcrossBuffers() {
     int bufferLen;
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
@@ -419,7 +419,7 @@ public class RandomAccessReadBufferedFileTest {
     }
   }
 
-  internal virtual void testReadFullyNothing() { {
+  internal virtual void TestReadFullyNothing() { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessSource
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
@@ -444,7 +444,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_2184989691_dc80d0d37eeb26b8() {
     try {
-      this.testEmptyBuffer();
+      this.TestEmptyBuffer();
     } finally {
     }
   }
@@ -452,7 +452,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_2466971555_2cdf385de3857dc4() {
     try {
-      this.testPathConstructor();
+      this.TestPathConstructor();
     } finally {
     }
   }
@@ -460,7 +460,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_3212513238_1ee3d69456b85971() {
     try {
-      this.testPositionPeek();
+      this.TestPositionPeek();
     } finally {
     }
   }
@@ -468,7 +468,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_3212572689_036bbfa4cf772af4() {
     try {
-      this.testPositionRead();
+      this.TestPositionRead();
     } finally {
     }
   }
@@ -476,7 +476,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_0136067802_d2af8f1a7a2de915() {
     try {
-      this.testPositionReadBytes();
+      this.TestPositionReadBytes();
     } finally {
     }
   }
@@ -484,7 +484,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_3212608506_fa3f2acb9a88bf2c() {
     try {
-      this.testPositionSkip();
+      this.TestPositionSkip();
     } finally {
     }
   }
@@ -492,7 +492,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_1224508193_e5c7c28e6ff21d12() {
     try {
-      this.testPositionUnreadBytes();
+      this.TestPositionUnreadBytes();
     } finally {
     }
   }
@@ -500,7 +500,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_0561846543_ceb2166345b6a593() {
     try {
-      this.testReadFully1();
+      this.TestReadFully1();
     } finally {
     }
   }
@@ -508,7 +508,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_0561846544_6462108114595e22() {
     try {
-      this.testReadFully2();
+      this.TestReadFully2();
     } finally {
     }
   }
@@ -516,7 +516,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_0561846545_c6e8a356682b9ffa() {
     try {
-      this.testReadFully3();
+      this.TestReadFully3();
     } finally {
     }
   }
@@ -524,7 +524,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_1687457394_d0f180f363360704() {
     try {
-      this.testReadFullyAcrossBuffers();
+      this.TestReadFullyAcrossBuffers();
     } finally {
     }
   }
@@ -532,7 +532,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_3063637562_407e7f92e1a9f557() {
     try {
-      this.testReadFullyEOF();
+      this.TestReadFullyEOF();
     } finally {
     }
   }
@@ -540,7 +540,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_2104349885_3206184f672cdc90() {
     try {
-      this.testReadFullyExact();
+      this.TestReadFullyExact();
     } finally {
     }
   }
@@ -548,7 +548,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_2803235339_9a19f0e3d13d6a8f() {
     try {
-      this.testReadFullyNothing();
+      this.TestReadFullyNothing();
     } finally {
     }
   }
@@ -556,7 +556,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_3726669426_8b5bdff1706ed673() {
     try {
-      this.testSeekEOF();
+      this.TestSeekEOF();
     } finally {
     }
   }
@@ -564,7 +564,7 @@ public class RandomAccessReadBufferedFileTest {
   [Xunit.Fact]
   public void __Upstream_1000757847_24f2d2943ff74dc4() {
     try {
-      this.testView();
+      this.TestView();
     } finally {
     }
   }

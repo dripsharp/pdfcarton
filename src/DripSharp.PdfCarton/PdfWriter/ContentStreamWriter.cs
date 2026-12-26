@@ -20,16 +20,16 @@ public class ContentStreamWriter {
   }
 
   public virtual void WriteToken(global::DripSharp.PdfCarton.Cos.COSBase @base) {
-    this.writeObject(@base);
+    this.WriteObject(@base);
   }
 
   public virtual void WriteToken(global::DripSharp.PdfCarton.ContentStream.Operators.Operator op) {
-    this.writeObject(op);
+    this.WriteObject(op);
   }
 
   public virtual void WriteTokens(params object[] tokens) {
     foreach (object token in tokens) {
-      this.writeObject(token);
+      this.WriteObject(token);
     }
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,
       global::DripSharp.Runtime.JavaCompat.StringGetBytes("\n",
@@ -38,17 +38,17 @@ public class ContentStreamWriter {
 
   public virtual void WriteTokens(global::System.Collections.Generic.IEnumerable<object> tokens) {
     foreach (object token in tokens) {
-      this.writeObject(token);
+      this.WriteObject(token);
     }
   }
 
-  private void writeObject(object o) {
+  private void WriteObject(object o) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((o is global::DripSharp.PdfCarton.Cos.COSBase)) {
-      this.writeObject((global::DripSharp.PdfCarton.Cos.COSBase)(o!));
+      this.WriteObject((global::DripSharp.PdfCarton.Cos.COSBase)(o!));
     } else {
       if ((o is global::DripSharp.PdfCarton.ContentStream.Operators.Operator)) {
-        this.writeObject((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(o!));
+        this.WriteObject((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(o!));
       } else {
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error:Unknown type in content stream:",
           o));
@@ -56,7 +56,7 @@ public class ContentStreamWriter {
     }
   }
 
-  private void writeObject(global::DripSharp.PdfCarton.ContentStream.Operators.Operator op) {
+  private void WriteObject(global::DripSharp.PdfCarton.ContentStream.Operators.Operator op) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (global::DripSharp.Runtime.JavaCompat.Equals(op.GetName(),
       global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImage)) {
@@ -71,7 +71,7 @@ public class ContentStreamWriter {
         key.WritePDF(this.output);
         global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,
           global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriter.Space);
-        this.writeObject(value);
+        this.WriteObject(value);
         global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,
           global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriter.Eol);
       }
@@ -97,7 +97,7 @@ public class ContentStreamWriter {
     }
   }
 
-  private void writeObject(global::DripSharp.PdfCarton.Cos.COSBase o) {
+  private void WriteObject(global::DripSharp.PdfCarton.Cos.COSBase o) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((o is global::DripSharp.PdfCarton.Cos.COSString)) {
       global::DripSharp.PdfCarton.PdfWriter.COSWriter.WriteString((global::DripSharp.PdfCarton.Cos.COSString)(o!),
@@ -131,7 +131,7 @@ public class ContentStreamWriter {
                 global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,
                   global::DripSharp.PdfCarton.PdfWriter.COSWriter.ArrayOpen);
                 for (int i = 0; (i < array.Size()); i++) {
-                  this.writeObject(array.Get(i));
+                  this.WriteObject(array.Get(i));
                 }
                 global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,
                   global::DripSharp.PdfCarton.PdfWriter.COSWriter.ArrayClose);
@@ -146,8 +146,8 @@ public class ContentStreamWriter {
                   foreach (global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Cos.COSName,
                     global::DripSharp.PdfCarton.Cos.COSBase> entry in obj.EntrySet()) {
                     if ((entry.Value != default!)) {
-                      this.writeObject(entry.Key);
-                      this.writeObject(entry.Value);
+                      this.WriteObject(entry.Key);
+                      this.WriteObject(entry.Value);
                     }
                   }
                   global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,

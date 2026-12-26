@@ -8,7 +8,7 @@ public class AdobePDFErrorsTest {
   private readonly global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
     = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
 
-  internal virtual void testPDFAIdentification() {
+  internal virtual void TestPDFAIdentification() {
     global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema schem
       = this.metadata.CreateAndAddAdobePDFSchema();
     string keywords = "keywords ihih";
@@ -44,7 +44,7 @@ public class AdobePDFErrorsTest {
     global::DripSharp.Testing.JavaAssertions.Equal(producer, schem.GetProducer(), null);
   }
 
-  internal virtual void testBadPDFAConformanceId() {
+  internal virtual void TestBadPDFAConformanceId() {
     global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema pdfaid
       = this.metadata.CreateAndAddPDFAIdentificationSchema();
     string conformance = "kiohiohiohiohio";
@@ -55,7 +55,7 @@ public class AdobePDFErrorsTest {
       }, null);
   }
 
-  internal virtual void testBadVersionIdValueType() {
+  internal virtual void TestBadVersionIdValueType() {
     global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema pdfaid
       = this.metadata.CreateAndAddPDFAIdentificationSchema();
     pdfaid.SetPartValueWithString(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -69,7 +69,7 @@ public class AdobePDFErrorsTest {
   [Xunit.Fact]
   public void __Upstream_1655032942_0ff3716437ef79e2() {
     try {
-      this.testBadPDFAConformanceId();
+      this.TestBadPDFAConformanceId();
     } finally {
     }
   }
@@ -77,7 +77,7 @@ public class AdobePDFErrorsTest {
   [Xunit.Fact]
   public void __Upstream_2869871851_e2dd474b852253d4() {
     try {
-      this.testBadVersionIdValueType();
+      this.TestBadVersionIdValueType();
     } finally {
     }
   }
@@ -85,7 +85,7 @@ public class AdobePDFErrorsTest {
   [Xunit.Fact]
   public void __Upstream_3790297615_0513ce43d736d0bb() {
     try {
-      this.testPDFAIdentification();
+      this.TestPDFAIdentification();
     } finally {
     }
   }

@@ -26,9 +26,9 @@ public sealed class FontFormat {
 
   private FontFormat() {}
 
-  public static FontFormat[] values()
+  public static FontFormat[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<FontFormat>();
-  public static FontFormat valueOf(string name)
+  public static FontFormat ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<FontFormat>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

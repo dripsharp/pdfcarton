@@ -11,7 +11,7 @@ public class GsubWorkerForDfltTest {
 
   private static global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker gsubWorkerForDflt = null!;
 
-  internal static void init() { {
+  internal static void Init() { {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.JOSEFIN_SANS_TTF)));
@@ -31,12 +31,12 @@ public class GsubWorkerForDfltTest {
     }
   }
 
-  internal virtual void testCorrectWorkerType() {
+  internal virtual void TestCorrectWorkerType() {
     global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDflt>(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.gsubWorkerForDflt,
       null);
   }
 
-  internal static global::System.Collections.Generic.IEnumerable<object[]> provideTransformTestCases() {
+  internal static global::System.Collections.Generic.IEnumerable<object[]> ProvideTransformTestCases() {
     return global::DripSharp.Runtime.JavaCompat.StreamOf(new object[] { "code",
         global::DripSharp.Runtime.JavaCompat.AsList<int>(229, 293, 235, 237),
       "no ligature sequences" }, new object[] { "fi",
@@ -46,17 +46,17 @@ public class GsubWorkerForDfltTest {
         global::DripSharp.Runtime.JavaCompat.AsList<int>(257, 408), "ffl -> f + fl-ligature" });
   }
 
-  internal virtual void testApplyTransforms(string input,
+  internal virtual void TestApplyTransforms(string input,
     global::System.Collections.Generic.IList<int> expectedGlyphs, string description) {
     global::System.Collections.Generic.IList<int> result
-      = global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.gsubWorkerForDflt.ApplyTransforms(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      = global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.gsubWorkerForDflt.ApplyTransforms(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       input)));
     global::DripSharp.Testing.JavaAssertions.Equal(expectedGlyphs, result, null);
   }
 
-  internal virtual void testApplyTransforms_immutableResult() {
+  internal virtual void TestApplyTransforms_immutableResult() {
     global::System.Collections.Generic.IList<int> result
-      = global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.gsubWorkerForDflt.ApplyTransforms(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      = global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.gsubWorkerForDflt.ApplyTransforms(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "abc")));
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
       => global::DripSharp.Runtime.JavaCompat.Add(result, 999), null);
@@ -64,7 +64,7 @@ public class GsubWorkerForDfltTest {
       => global::DripSharp.Runtime.JavaCompat.ListRemove(result, 0), null);
   }
 
-  private static global::System.Collections.Generic.IList<int> getGlyphIds(string word) {
+  private static global::System.Collections.Generic.IList<int> GetGlyphIds(string word) {
     global::System.Collections.Generic.IList<int> originalGlyphIds
       = new global::System.Collections.Generic.List<int>();
     foreach (char unicodeChar in word.ToCharArray()) {
@@ -77,7 +77,7 @@ public class GsubWorkerForDfltTest {
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_17172efc8d986a19() {
-    foreach (var value in provideTransformTestCases()) {
+    foreach (var value in ProvideTransformTestCases()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[0]),
@@ -93,7 +93,7 @@ public class GsubWorkerForDfltTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testApplyTransforms(input, expectedGlyphs, description);
+      this.TestApplyTransforms(input, expectedGlyphs, description);
     } finally {
     }
   }
@@ -103,7 +103,7 @@ public class GsubWorkerForDfltTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testApplyTransforms_immutableResult();
+      this.TestApplyTransforms_immutableResult();
     } finally {
     }
   }
@@ -113,7 +113,7 @@ public class GsubWorkerForDfltTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCorrectWorkerType();
+      this.TestCorrectWorkerType();
     } finally {
     }
   }
@@ -121,7 +121,7 @@ public class GsubWorkerForDfltTest {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    init();
+    Init();
     return true;
   }
 

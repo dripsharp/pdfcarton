@@ -18,14 +18,14 @@ internal class CubicBezierCurve {
   internal CubicBezierCurve(global::DripSharp.PdfCarton.Drawing.Point2D[] ctrlPnts, int l) {
     this.controlPoints = global::DripSharp.Runtime.JavaCompat.Clone(ctrlPnts);
     this.level = l;
-    this.curve = this.getPoints(this.level);
+    this.curve = this.GetPoints(this.level);
   }
 
-  internal virtual int getLevel() {
+  internal virtual int GetLevel() {
     return this.level;
   }
 
-  private global::DripSharp.PdfCarton.Drawing.Point2D[] getPoints(int l) {
+  private global::DripSharp.PdfCarton.Drawing.Point2D[] GetPoints(int l) {
     if ((l < 0)) {
       l = 0;
     }
@@ -46,7 +46,7 @@ internal class CubicBezierCurve {
     return res;
   }
 
-  internal virtual global::DripSharp.PdfCarton.Drawing.Point2D[] getCubicBezierCurve() {
+  internal virtual global::DripSharp.PdfCarton.Drawing.Point2D[] GetCubicBezierCurve() {
     return this.curve;
   }
 

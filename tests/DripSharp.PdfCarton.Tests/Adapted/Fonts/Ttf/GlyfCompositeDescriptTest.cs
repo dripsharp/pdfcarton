@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class GlyfCompositeDescriptTest {
-  internal virtual void getComponentsView() {
+  internal virtual void GetComponentsView() {
     global::DripSharp.PdfCarton.Fonts.Ttf.OTFParser otfParser
       = new global::DripSharp.PdfCarton.Fonts.Ttf.OTFParser();
     string fontPath = "src/test/resources/ttf/LiberationSans-Regular.ttf";
@@ -42,7 +42,7 @@ public class GlyfCompositeDescriptTest {
     = "getComponents() method returns read-only list of all glyph components")]
   public void __Upstream_3243344849_82d315ac85c9595f() {
     try {
-      this.getComponentsView();
+      this.GetComponentsView();
     } finally {
     }
   }

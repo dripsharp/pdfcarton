@@ -17,7 +17,7 @@ public class AlignmentTest {
 
   private global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm = null!;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.document
       = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -28,7 +28,7 @@ public class AlignmentTest {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AlignmentTest.OUT_DIR);
   }
 
-  internal virtual void fillFields() {
+  internal virtual void FillFields() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field
       = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "AlignLeft"));
@@ -123,17 +123,17 @@ public class AlignmentTest {
     }
   }
 
-  internal virtual void tearDown() {
+  internal virtual void TearDown() {
     this.document.Dispose();
   }
 
   [Xunit.Fact]
   public void __Upstream_1189016092_caee2ab732c82e30() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.fillFields();
+      this.FillFields();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 

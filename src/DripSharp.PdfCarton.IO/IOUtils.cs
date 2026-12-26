@@ -140,24 +140,24 @@ public sealed class IOUtils {
       global::DripSharp.Runtime.JavaPath p
         = global::DripSharp.Runtime.JavaCompat.createTempDirectory("pdfbox-");
       tempPath = p;
-      global::DripSharp.PdfCarton.IO.IOUtils.applyOwnerOnlyPermissions(tempPath, true);
+      global::DripSharp.PdfCarton.IO.IOUtils.ApplyOwnerOnlyPermissions(tempPath, true);
     }
-    global::DripSharp.PdfCarton.IO.IOUtils.registerForDeletion(tempPath);
+    global::DripSharp.PdfCarton.IO.IOUtils.RegisterForDeletion(tempPath);
     return tempPath;
   }
 
-  private static void registerForDeletion(global::DripSharp.Runtime.JavaPath path) {
+  private static void RegisterForDeletion(global::DripSharp.Runtime.JavaPath path) {
     global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.IO.IOUtils.TEMP_DIRS_TO_DELETE,
       path);
     if ((global::DripSharp.PdfCarton.IO.IOUtils.SHUTDOWN_HOOK_REGISTERED).CompareAndSet(false,
       true)) {
       global::DripSharp.Runtime.JavaRuntime.getRuntime().addShutdownHook(new global::DripSharp.Runtime.JavaThread(()
         => global::DripSharp.Runtime.JavaCompat.ForEach(global::DripSharp.PdfCarton.IO.IOUtils.TEMP_DIRS_TO_DELETE,
-        global::DripSharp.PdfCarton.IO.IOUtils.deletePathRecursively)));
+        global::DripSharp.PdfCarton.IO.IOUtils.DeletePathRecursively)));
     }
   }
 
-  private static void deletePathRecursively(global::DripSharp.Runtime.JavaPath path) {
+  private static void DeletePathRecursively(global::DripSharp.Runtime.JavaPath path) {
     try { {
         global::DripSharp.Runtime.JavaStream<global::DripSharp.Runtime.JavaPath> entries
           = global::DripSharp.Runtime.JavaCompat.walk(path);
@@ -189,11 +189,11 @@ public sealed class IOUtils {
     global::DripSharp.Runtime.JavaPath tempFile = ((dir == default!)
       ? global::DripSharp.Runtime.JavaCompat.createTempFile(prefix, suffix)
       : global::DripSharp.Runtime.JavaCompat.createTempFile(dir, prefix, suffix));
-    global::DripSharp.PdfCarton.IO.IOUtils.applyOwnerOnlyPermissions(tempFile, false);
+    global::DripSharp.PdfCarton.IO.IOUtils.ApplyOwnerOnlyPermissions(tempFile, false);
     return tempFile;
   }
 
-  private static void applyOwnerOnlyPermissions(global::DripSharp.Runtime.JavaPath path,
+  private static void ApplyOwnerOnlyPermissions(global::DripSharp.Runtime.JavaPath path,
     bool isDirectory) {
     if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.Runtime.JavaFileSystems.GetDefault().SupportedFileAttributeViews(),
       "posix")) {

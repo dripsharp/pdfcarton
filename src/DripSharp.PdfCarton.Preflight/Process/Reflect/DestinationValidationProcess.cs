@@ -43,7 +43,7 @@ public class DestinationValidationProcess
           "Second element of destination array must be a name"));
         return;
       }
-      this.validateExplicitDestination(ctx, ar);
+      this.ValidateExplicitDestination(ctx, ar);
     }
     try {
       global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination.Create(dest);
@@ -53,7 +53,7 @@ public class DestinationValidationProcess
     }
   }
 
-  internal virtual void validateExplicitDestination(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
+  internal virtual void ValidateExplicitDestination(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
     global::DripSharp.PdfCarton.Cos.COSArray ar) {
     global::DripSharp.PdfCarton.Cos.COSBase cosObject = ar.GetObject(0);
     if ((cosObject is global::DripSharp.PdfCarton.Cos.COSDictionary)) {

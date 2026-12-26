@@ -51,12 +51,12 @@ public sealed class PDICCBased
     base.Array = iccArray;
     this.stream
       = new global::DripSharp.PdfCarton.PdModel.Common.PDStream((global::DripSharp.PdfCarton.Cos.COSStream)(iccArray.GetObject(1)!));
-    this.loadICCProfile();
+    this.LoadICCProfile();
   }
 
   public static global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased Create(global::DripSharp.PdfCarton.Cos.COSArray iccArray,
     global::DripSharp.PdfCarton.PdModel.PDResources resources) {
-    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.checkArray(iccArray);
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.CheckArray(iccArray);
     global::DripSharp.PdfCarton.Cos.COSBase @base = iccArray.Get(1);
     if (((@base is global::DripSharp.PdfCarton.Cos.COSObject) && (resources != default!))) {
       global::DripSharp.PdfCarton.PdModel.ResourceCache resourceCache
@@ -79,7 +79,7 @@ public sealed class PDICCBased
     return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased(iccArray);
   }
 
-  private static void checkArray(global::DripSharp.PdfCarton.Cos.COSArray iccArray) {
+  private static void CheckArray(global::DripSharp.PdfCarton.Cos.COSArray iccArray) {
     if ((iccArray.Size() < 2)) {
       throw new global::System.IO.IOException("ICCBased colorspace array must have two elements");
     }
@@ -96,10 +96,10 @@ public sealed class PDICCBased
     return this.stream;
   }
 
-  private void loadICCProfile() {
+  private void LoadICCProfile() {
     if (this.useOnlyAlternateColorSpace) {
       try {
-        this.fallbackToAlternateColorSpace((global::System.Exception)default!);
+        this.FallbackToAlternateColorSpace((global::System.Exception)default!);
         return;
       } catch (global::System.IO.IOException e) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.LOG,
@@ -114,14 +114,14 @@ public sealed class PDICCBased
           global::DripSharp.PdfCarton.Drawing.IccProfile profile;
           lock (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.LOG) {
             profile = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(input);
-            if (this.is_sRGB(profile)) {
+            if (this.Is_sRGB(profile)) {
               this.isRGB = true;
               this.awtColorSpace
                 = (global::DripSharp.PdfCarton.Drawing.IccColorSpace)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB)!);
               this.iccProfile = this.awtColorSpace.Profile;
             } else {
               profile
-                = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.ensureDisplayProfile(profile);
+                = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.EnsureDisplayProfile(profile);
               this.awtColorSpace = new global::DripSharp.PdfCarton.Drawing.IccColorSpace(profile);
               this.iccProfile = profile;
             }
@@ -146,11 +146,11 @@ public sealed class PDICCBased
         }
       }
     } catch (global::System.Exception e) when (e is global::System.ArgumentException or global::System.InvalidOperationException or global::System.IndexOutOfRangeException or global::System.IO.IOException) {
-      this.fallbackToAlternateColorSpace(e);
+      this.FallbackToAlternateColorSpace(e);
     }
   }
 
-  private void fallbackToAlternateColorSpace(global::System.Exception e) {
+  private void FallbackToAlternateColorSpace(global::System.Exception e) {
     this.awtColorSpace = default!;
     this.alternateColorSpace = this.GetAlternateColorSpace();
     if (global::DripSharp.Runtime.JavaCompat.Equals(this.alternateColorSpace,
@@ -165,7 +165,7 @@ public sealed class PDICCBased
     this.initialColor = this.alternateColorSpace.GetInitialColor();
   }
 
-  private bool is_sRGB(global::DripSharp.PdfCarton.Drawing.IccProfile profile) {
+  private bool Is_sRGB(global::DripSharp.PdfCarton.Drawing.IccProfile profile) {
     byte[] bytes
       = global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(profile.GetData(global::DripSharp.PdfCarton.Drawing.IccProfile.icSigHead),
       global::DripSharp.PdfCarton.Drawing.IccProfile.icHdrModel,
@@ -176,14 +176,14 @@ public sealed class PDICCBased
     return global::DripSharp.Runtime.JavaCompat.Equals(deviceModel, "sRGB");
   }
 
-  private static global::DripSharp.PdfCarton.Drawing.IccProfile ensureDisplayProfile(global::DripSharp.PdfCarton.Drawing.IccProfile profile) {
+  private static global::DripSharp.PdfCarton.Drawing.IccProfile EnsureDisplayProfile(global::DripSharp.PdfCarton.Drawing.IccProfile profile) {
     if ((profile.GetProfileClass() != global::DripSharp.PdfCarton.Drawing.IccProfile.CLASS_DISPLAY)) {
       byte[] profileData = profile.GetData();
       if (((int)(profileData[global::DripSharp.PdfCarton.Drawing.IccProfile.icHdrRenderingIntent])
         == global::DripSharp.PdfCarton.Drawing.IccProfile.icPerceptual)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf("ICC profile is Perceptual, ignoring, treating as Display class"));
-        global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.intToBigEndian(global::DripSharp.PdfCarton.Drawing.IccProfile.icSigDisplayClass,
+        global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.IntToBigEndian(global::DripSharp.PdfCarton.Drawing.IccProfile.icSigDisplayClass,
           profileData, global::DripSharp.PdfCarton.Drawing.IccProfile.icHdrDeviceClass);
         return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(profileData);
       }
@@ -191,7 +191,7 @@ public sealed class PDICCBased
     return profile;
   }
 
-  private static void intToBigEndian(int value, byte[] array, int index) {
+  private static void IntToBigEndian(int value, byte[] array, int index) {
     array[index] = unchecked((byte)(unchecked((byte)((value >> unchecked((int)(24)))))));
     array[unchecked((index + 1))]
       = unchecked((byte)(unchecked((byte)((value >> unchecked((int)(16)))))));
@@ -205,13 +205,13 @@ public sealed class PDICCBased
       return value;
     }
     if ((this.awtColorSpace != default!)) {
-      return this.awtColorSpace.ToRgb(this.clampColors(this.awtColorSpace, value));
+      return this.awtColorSpace.ToRgb(this.ClampColors(this.awtColorSpace, value));
     } else {
       return this.alternateColorSpace.ToRGB(value);
     }
   }
 
-  private float[] clampColors(global::DripSharp.PdfCarton.Drawing.IccColorSpace cs, float[] value) {
+  private float[] ClampColors(global::DripSharp.PdfCarton.Drawing.IccColorSpace cs, float[] value) {
     float[] result = new float[value.Length];
     for (int i = 0; (i < value.Length); ++i) {
       float minValue = cs.GetMinValue(i);

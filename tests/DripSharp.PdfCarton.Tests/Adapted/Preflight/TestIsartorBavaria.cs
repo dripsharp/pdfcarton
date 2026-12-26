@@ -98,7 +98,7 @@ public class TestIsartorBavaria {
     return data;
   }
 
-  internal static void beforeClass() {
+  internal static void BeforeClass() {
     string irp
       = global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       "isartor.results.path"));
@@ -123,13 +123,13 @@ public class TestIsartorBavaria {
     }
   }
 
-  internal static void afterClass() {
+  internal static void AfterClass() {
     if ((global::DripSharp.PdfCarton.Preflight.TestIsartorBavaria.isartorResultFile != default!)) {
       global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly(global::DripSharp.PdfCarton.Preflight.TestIsartorBavaria.isartorResultFile);
     }
   }
 
-  internal virtual void validate(global::DripSharp.Runtime.JavaFile file,
+  internal virtual void Validate(global::DripSharp.Runtime.JavaFile file,
     global::System.Collections.Generic.ISet<string> expectedErrorSet) {
     global::DripSharp.PdfCarton.Preflight.ValidationResult result
       = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Preflight.ValidationResult>(typeof(global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser),
@@ -232,12 +232,12 @@ public class TestIsartorBavaria {
   [Xunit.MemberData(nameof(__Data_9c788505e29ff02f))]
   public void __Upstream_0726210838_e963237d370e4404(object file,
     global::System.Collections.Generic.ISet<string> expectedErrorSet) {
-    beforeClass();
+    BeforeClass();
     try {
-      this.validate(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file),
+      this.Validate(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file),
         expectedErrorSet);
     } finally {
-      afterClass();
+      AfterClass();
     }
   }
 }

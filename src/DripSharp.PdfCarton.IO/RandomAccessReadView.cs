@@ -34,12 +34,12 @@ public class RandomAccessReadView : global::DripSharp.PdfCarton.IO.RandomAccessR
   }
 
   public virtual long GetPosition() {
-    this.checkClosed();
+    this.CheckClosed();
     return this.currentPosition;
   }
 
   public virtual void Seek(long newOffset) {
-    this.checkClosed();
+    this.CheckClosed();
     if ((newOffset < 0)) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid position ",
         newOffset));
@@ -53,7 +53,7 @@ public class RandomAccessReadView : global::DripSharp.PdfCarton.IO.RandomAccessR
     if (this.IsEOF()) {
       return unchecked(-1);
     }
-    this.restorePosition();
+    this.RestorePosition();
     int readValue = this.randomAccessRead.Read();
     if ((readValue > unchecked(-1))) {
       this.currentPosition++;
@@ -65,7 +65,7 @@ public class RandomAccessReadView : global::DripSharp.PdfCarton.IO.RandomAccessR
     if (this.IsEOF()) {
       return unchecked(-1);
     }
-    this.restorePosition();
+    this.RestorePosition();
     int readBytes = this.randomAccessRead.Read(b, off, global::System.Math.Min(len,
       ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this)).Available()));
     this.currentPosition += readBytes;
@@ -73,7 +73,7 @@ public class RandomAccessReadView : global::DripSharp.PdfCarton.IO.RandomAccessR
   }
 
   public virtual long Length() {
-    this.checkClosed();
+    this.CheckClosed();
     return this.streamLength;
   }
 
@@ -89,22 +89,22 @@ public class RandomAccessReadView : global::DripSharp.PdfCarton.IO.RandomAccessR
   }
 
   public virtual void Rewind(int bytes) {
-    this.checkClosed();
-    this.restorePosition();
+    this.CheckClosed();
+    this.RestorePosition();
     ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.randomAccessRead)).Rewind(bytes);
     this.currentPosition -= bytes;
   }
 
   public virtual bool IsEOF() {
-    this.checkClosed();
+    this.CheckClosed();
     return (this.currentPosition >= this.streamLength);
   }
 
-  private void restorePosition() {
+  private void RestorePosition() {
     this.randomAccessRead.Seek(unchecked((this.startPosition + this.currentPosition)));
   }
 
-  private void checkClosed() {
+  private void CheckClosed() {
     if (this.IsClosed()) {
       throw new global::System.IO.IOException("RandomAccessReadView already closed");
     }

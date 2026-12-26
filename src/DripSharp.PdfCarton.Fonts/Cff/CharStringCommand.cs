@@ -39,7 +39,7 @@ public class CharStringCommand {
   private static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand COMMAND_UNKNOWN;
 
   private static global::System.Collections.Generic.IDictionary<int,
-    global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand> createMap() {
+    global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand> CreateMap() {
     global::System.Collections.Generic.IDictionary<int,
       global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand> charStringCommandMap
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
@@ -250,7 +250,7 @@ public class CharStringCommand {
     int b1) {
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand command
       = global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CHAR_STRING_COMMANDS,
-      global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.getKeyHashValue(b0, b1));
+      global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.GetKeyHashValue(b0, b1));
     return ((command != default!) ? command
       : global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.COMMAND_UNKNOWN);
   }
@@ -267,7 +267,7 @@ public class CharStringCommand {
     return global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.COMMAND_UNKNOWN;
   }
 
-  private static int getKeyHashValue(int b0, int b1) {
+  private static int GetKeyHashValue(int b0, int b1) {
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord type1Key
       = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.ValueOfKey(b0, b1);
     if ((type1Key != default!)) {
@@ -460,7 +460,7 @@ public class CharStringCommand {
       global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord>();
 
     static Type1KeyWord() { {
-        foreach (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord e in global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.values()) {
+        foreach (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord e in global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.Values()) {
           global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.BY_KEY,
             e.key, e);
         }
@@ -483,9 +483,9 @@ public class CharStringCommand {
         key);
     }
 
-    public static Type1KeyWord[] values()
+    public static Type1KeyWord[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<Type1KeyWord>();
-    public static Type1KeyWord valueOf(string name)
+    public static Type1KeyWord ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Type1KeyWord>(name);
 
     public override string ToString()
@@ -750,7 +750,7 @@ public class CharStringCommand {
       global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord>();
 
     static Type2KeyWord() { {
-        foreach (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord e in global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.values()) {
+        foreach (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord e in global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Values()) {
           global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.BY_KEY,
             e.key, e);
         }
@@ -773,9 +773,9 @@ public class CharStringCommand {
         key);
     }
 
-    public static Type2KeyWord[] values()
+    public static Type2KeyWord[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<Type2KeyWord>();
-    public static Type2KeyWord valueOf(string name)
+    public static Type2KeyWord ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Type2KeyWord>(name);
 
     public override string ToString()
@@ -1094,7 +1094,7 @@ public class CharStringCommand {
       global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key>();
 
     static Key() { {
-        foreach (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key e in global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.values()) {
+        foreach (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key e in global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Values()) {
           global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.BY_KEY,
             e.hashValue, e);
         }
@@ -1112,13 +1112,13 @@ public class CharStringCommand {
         unchecked(((b0 << unchecked((int)(4))) + b1)));
     }
 
-    internal int getHashValue() {
+    internal int GetHashValue() {
       return this.hashValue;
     }
 
-    public static Key[] values()
+    public static Key[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<Key>();
-    public static Key valueOf(string name)
+    public static Key ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Key>(name);
 
     public override string ToString()
@@ -1126,7 +1126,7 @@ public class CharStringCommand {
   }
 
   static CharStringCommand() {
-    CHAR_STRING_COMMANDS = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.createMap();
+    CHAR_STRING_COMMANDS = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CreateMap();
     CommandClosepath
       = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.GetInstance(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Closepath.hashValue);
     CommandRlineto

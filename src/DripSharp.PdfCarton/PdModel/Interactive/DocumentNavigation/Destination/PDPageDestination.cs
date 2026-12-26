@@ -55,14 +55,14 @@ public abstract class PDPageDestination
         retval = ((global::DripSharp.PdfCarton.Cos.COSNumber)(page!)).IntValue();
       } else {
         if ((page is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-          return this.indexOfPageTree((global::DripSharp.PdfCarton.Cos.COSDictionary)(page!));
+          return this.IndexOfPageTree((global::DripSharp.PdfCarton.Cos.COSDictionary)(page!));
         }
       }
     }
     return retval;
   }
 
-  private int indexOfPageTree(global::DripSharp.PdfCarton.Cos.COSDictionary pageDict) {
+  private int IndexOfPageTree(global::DripSharp.PdfCarton.Cos.COSDictionary pageDict) {
     global::DripSharp.PdfCarton.Cos.COSDictionary parent = pageDict;
     while (true) {
       global::DripSharp.PdfCarton.Cos.COSDictionary prevParent

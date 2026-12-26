@@ -16,7 +16,7 @@ public class TrueTypeCollection : global::System.IDisposable {
   private readonly long[] fontOffsets = null!;
 
   internal TrueTypeCollection(global::DripSharp.Runtime.JavaFile file)
-  : this(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.createBufferedDataStream(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(file),
+  : this(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.CreateBufferedDataStream(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(file),
     true)) {
 
   }
@@ -25,7 +25,7 @@ public class TrueTypeCollection : global::System.IDisposable {
   : this(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file)) {}
 
   public TrueTypeCollection(global::System.IO.Stream stream)
-  : this(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.createBufferedDataStream(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(stream),
+  : this(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.CreateBufferedDataStream(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(stream),
     false)) {
 
   }
@@ -53,7 +53,7 @@ public class TrueTypeCollection : global::System.IDisposable {
     }
   }
 
-  private static global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream createBufferedDataStream(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
+  private static global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream CreateBufferedDataStream(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     bool closeAfterReading) {
     try {
       return new global::DripSharp.PdfCarton.Fonts.Ttf.RandomAccessReadDataStream(randomAccessRead);
@@ -66,7 +66,7 @@ public class TrueTypeCollection : global::System.IDisposable {
 
   public virtual void ProcessAllFonts(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.TrueTypeFontProcessor trueTypeFontProcessor) {
     for (int i = 0; (i < this.numFonts); i++) {
-      global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font = this.getFontAtIndex(i);
+      global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font = this.GetFontAtIndex(i);
       trueTypeFontProcessor.Process(font);
     }
   }
@@ -94,9 +94,9 @@ public class TrueTypeCollection : global::System.IDisposable {
           try {
             for (int i = 0; (i < ttc.numFonts); i++) {
               global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser parser
-                = ttc.createFontParserAtIndexAndSeek(i);
+                = ttc.CreateFontParserAtIndexAndSeek(i);
               global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders headers
-                = parser.parseTableHeaders(new global::DripSharp.PdfCarton.Fonts.Ttf.TTCDataStream(ttc.stream));
+                = parser.ParseTableHeaders(new global::DripSharp.PdfCarton.Fonts.Ttf.TTCDataStream(ttc.stream));
               trueTypeFontProcessor.Process(headers);
             }
           } catch (global::System.Exception __dripsharpCaught_141_36_0) {
@@ -123,13 +123,13 @@ public class TrueTypeCollection : global::System.IDisposable {
     }
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont getFontAtIndex(int idx) {
+  private global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont GetFontAtIndex(int idx) {
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser parser
-      = this.createFontParserAtIndexAndSeek(idx);
-    return parser.parse(new global::DripSharp.PdfCarton.Fonts.Ttf.TTCDataStream(this.stream));
+      = this.CreateFontParserAtIndexAndSeek(idx);
+    return parser.Parse(new global::DripSharp.PdfCarton.Fonts.Ttf.TTCDataStream(this.stream));
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser createFontParserAtIndexAndSeek(int idx) {
+  private global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser CreateFontParserAtIndexAndSeek(int idx) {
     this.stream.Seek(this.fontOffsets[idx]);
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser parser;
     if (global::DripSharp.Runtime.JavaCompat.Equals(this.stream.ReadTag(),
@@ -144,7 +144,7 @@ public class TrueTypeCollection : global::System.IDisposable {
 
   public virtual global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont GetFontByName(string name) {
     for (int i = 0; (i < this.numFonts); i++) {
-      global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font = this.getFontAtIndex(i);
+      global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font = this.GetFontAtIndex(i);
       if (global::DripSharp.Runtime.JavaCompat.Equals(font.GetName(), name)) {
         return font;
       }

@@ -25,7 +25,7 @@ public class TTFParser {
     global::DripSharp.PdfCarton.Fonts.Ttf.RandomAccessReadDataStream dataStream
       = new global::DripSharp.PdfCarton.Fonts.Ttf.RandomAccessReadDataStream(randomAccessRead);
     try {
-      return this.parse(dataStream);
+      return this.Parse(dataStream);
     } catch (global::System.IO.IOException) {
       dataStream.Dispose();
       throw;
@@ -39,7 +39,7 @@ public class TTFParser {
     global::DripSharp.PdfCarton.Fonts.Ttf.RandomAccessReadDataStream dataStream
       = new global::DripSharp.PdfCarton.Fonts.Ttf.RandomAccessReadDataStream(inputStream);
     try {
-      return this.parse(dataStream);
+      return this.Parse(dataStream);
     } catch (global::System.IO.IOException) {
       dataStream.Dispose();
       throw;
@@ -53,7 +53,7 @@ public class TTFParser {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.RandomAccessReadUnbufferedDataStream(randomAccessRead);
       global::System.Exception __dripsharpPrimary_116_28_0 = null!;
       try {
-        return this.parseTableHeaders(dataStream);
+        return this.ParseTableHeaders(dataStream);
       } catch (global::System.Exception __dripsharpCaught_116_28_0) {
         __dripsharpPrimary_116_28_0 = __dripsharpCaught_116_28_0;
         throw;
@@ -64,15 +64,15 @@ public class TTFParser {
     }
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont createFontWithTables(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream raf) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font = this.newFont(raf);
-    font.setVersion(raf.Read32Fixed());
+  private global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont CreateFontWithTables(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream raf) {
+    global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font = this.NewFont(raf);
+    font.SetVersion(raf.Read32Fixed());
     int numberOfTables = raf.ReadUnsignedShort();
     int searchRange = raf.ReadUnsignedShort();
     int entrySelector = raf.ReadUnsignedShort();
     int rangeShift = raf.ReadUnsignedShort();
     for (int i = 0; (i < numberOfTables); i++) {
-      global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table = this.readTableDirectory(raf);
+      global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table = this.ReadTableDirectory(raf);
       if ((table != default!)) {
         if ((unchecked((table.GetOffset() + table.GetLength())) > font.GetOriginalDataSize())) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser.LOG,
@@ -80,27 +80,27 @@ public class TTFParser {
             table.GetTag()), "' which goes past the file size; offset: "), table.GetOffset()),
             ", size: "), table.GetLength()), ", font size: "), font.GetOriginalDataSize())));
         } else {
-          font.addTable(table);
+          font.AddTable(table);
         }
       }
     }
     return font;
   }
 
-  internal virtual global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont parse(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream raf) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font = this.createFontWithTables(raf);
-    this.parseTables(font);
+  internal virtual global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont Parse(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream raf) {
+    global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font = this.CreateFontWithTables(raf);
+    this.ParseTables(font);
     return font;
   }
 
-  internal virtual global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont newFont(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream raf) {
+  internal virtual global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont NewFont(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream raf) {
     return new global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont(raf);
   }
 
-  private void parseTables(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font) {
+  private void ParseTables(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font) {
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table in font.GetTables()) {
       if (!(table.GetInitialized())) {
-        font.readTable(table);
+        font.ReadTable(table);
       }
     }
     bool hasCFF = global::DripSharp.Runtime.JavaCompat.MapContainsKey(font.Tables,
@@ -147,21 +147,21 @@ public class TTFParser {
     }
   }
 
-  internal virtual global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders parseTableHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream raf) {
+  internal virtual global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders ParseTableHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream raf) {
     global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders outHeaders
       = new global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders(); {
-      global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font = this.createFontWithTables(raf);
+      global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font = this.CreateFontWithTables(raf);
       global::System.Exception __dripsharpPrimary_263_27_0 = null!;
       try {
-        font.readTableHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable.Tag, outHeaders);
-        font.readTableHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable.Tag, outHeaders);
-        outHeaders.setOs2Windows(font.GetOS2Windows());
+        font.ReadTableHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable.Tag, outHeaders);
+        font.ReadTableHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable.Tag, outHeaders);
+        outHeaders.SetOs2Windows(font.GetOS2Windows());
         bool isOTFAndPostScript = false;
         if (((font is global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont)
           && ((global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont)(font!)).IsPostScript())) {
           if (((global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont)(font!)).IsSupportedOTF()) {
             isOTFAndPostScript = true;
-            font.readTableHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable.Tag, outHeaders);
+            font.ReadTableHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable.Tag, outHeaders);
           } else {
             outHeaders.SetError("OpenType fonts using CFF2 outlines are not supported");
             return outHeaders;
@@ -178,12 +178,12 @@ public class TTFParser {
               "gcid");
             if (((gcid != default!) && (gcid.GetLength()
               >= global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders.BYTES_GCID))) {
-              outHeaders.setNonOtfGcid142(font.GetTableNBytes(gcid,
+              outHeaders.SetNonOtfGcid142(font.GetTableNBytes(gcid,
                 global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders.BYTES_GCID));
             }
           }
         }
-        outHeaders.setIsOTFAndPostScript(isOTFAndPostScript);
+        outHeaders.SetIsOTFAndPostScript(isOTFAndPostScript);
         string[] mandatoryTables
           = new string[] { global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable.Tag,
           global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable.Tag,
@@ -220,7 +220,7 @@ public class TTFParser {
     return false;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable readTableDirectory(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream raf) {
+  private global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable ReadTableDirectory(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream raf) {
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table;
     string tag = raf.ReadString(4);
     switch (tag) {
@@ -292,10 +292,10 @@ public class TTFParser {
         table = this.ReadTable(tag);
         break;
     }
-    table.setTag(tag);
-    table.setCheckSum(raf.ReadUnsignedInt());
-    table.setOffset(raf.ReadUnsignedInt());
-    table.setLength(raf.ReadUnsignedInt());
+    table.SetTag(tag);
+    table.SetCheckSum(raf.ReadUnsignedInt());
+    table.SetOffset(raf.ReadUnsignedInt());
+    table.SetLength(raf.ReadUnsignedInt());
     if (((table.GetLength() == 0)
       && !global::DripSharp.Runtime.JavaCompat.Equals(tag,
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable.Tag))) {

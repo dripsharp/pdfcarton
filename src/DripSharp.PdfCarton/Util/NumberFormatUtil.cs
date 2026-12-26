@@ -63,18 +63,18 @@ public class NumberFormatUtil {
       fractionPart
         -= global::DripSharp.PdfCarton.Util.NumberFormatUtil.POWER_OF_TENS[maxFractionDigits];
     }
-    offset = global::DripSharp.PdfCarton.Util.NumberFormatUtil.formatPositiveNumber(integerPart,
-      global::DripSharp.PdfCarton.Util.NumberFormatUtil.getExponent(integerPart), false,
+    offset = global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatPositiveNumber(integerPart,
+      global::DripSharp.PdfCarton.Util.NumberFormatUtil.GetExponent(integerPart), false,
       asciiBuffer, offset);
     if (((fractionPart > 0) && (maxFractionDigits > 0))) {
       asciiBuffer[offset++] = unchecked((byte)('.'));
-      offset = global::DripSharp.PdfCarton.Util.NumberFormatUtil.formatPositiveNumber(fractionPart,
+      offset = global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatPositiveNumber(fractionPart,
         unchecked((maxFractionDigits - 1)), true, asciiBuffer, offset);
     }
     return offset;
   }
 
-  private static int formatPositiveNumber(long number, int exp, bool omitTrailingZeros,
+  private static int FormatPositiveNumber(long number, int exp, bool omitTrailingZeros,
     byte[] asciiBuffer, int startOffset) {
     int offset = startOffset;
     long remaining = number;
@@ -100,7 +100,7 @@ public class NumberFormatUtil {
     return offset;
   }
 
-  private static int getExponent(long number) {
+  private static int GetExponent(long number) {
     for (int exp = 0;
       (exp < unchecked((global::DripSharp.PdfCarton.Util.NumberFormatUtil.POWER_OF_TENS.Length
       - 1))); exp++) {

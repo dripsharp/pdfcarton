@@ -23,18 +23,18 @@ public class FDFAnnotationCaret : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnn
   public FDFAnnotationCaret(global::System.Xml.XmlElement element) : base(element) {
     base.Annot.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationCaret.Subtype);
-    this.initFringe(element);
+    this.InitFringe(element);
     string symbol = element.GetAttribute("symbol");
     if (((symbol != default!) && !((symbol.Length == 0)))) {
       this.SetSymbol(symbol);
     }
   }
 
-  private void initFringe(global::System.Xml.XmlElement element) {
+  private void InitFringe(global::System.Xml.XmlElement element) {
     string fringe = element.GetAttribute("fringe");
     if (((fringe != default!) && !((fringe.Length == 0)))) {
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect
-        = this.createRectangleFromAttributes(fringe,
+        = this.CreateRectangleFromAttributes(fringe,
         "Error: wrong amount of numbers in attribute 'fringe'");
       this.SetFringe(rect);
     }

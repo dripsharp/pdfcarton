@@ -30,14 +30,14 @@ public class FDFAnnotationCircle : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAn
         1, 7), 16);
       this.SetInteriorColor(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ColorFromRgb(colorValue));
     }
-    this.initFringe(element);
+    this.InitFringe(element);
   }
 
-  private void initFringe(global::System.Xml.XmlElement element) {
+  private void InitFringe(global::System.Xml.XmlElement element) {
     string fringe = element.GetAttribute("fringe");
     if (((fringe != default!) && !((fringe.Length == 0)))) {
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect
-        = this.createRectangleFromAttributes(fringe,
+        = this.CreateRectangleFromAttributes(fringe,
         "Error: wrong amount of numbers in attribute 'fringe'");
       this.SetFringe(rect);
     }
@@ -55,7 +55,7 @@ public class FDFAnnotationCircle : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAn
   }
 
   public virtual global::DripSharp.PdfCarton.Drawing.RgbColor GetInteriorColor() {
-    return this.getColor(global::DripSharp.PdfCarton.Cos.COSName.Ic);
+    return this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Ic);
   }
 
   public void SetFringe(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle fringe) {

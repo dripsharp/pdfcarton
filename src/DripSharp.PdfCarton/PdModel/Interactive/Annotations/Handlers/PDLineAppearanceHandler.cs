@@ -26,7 +26,7 @@ public class PDLineAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine)(this.getAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine)(this.GetAnnotation()!);
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.GetRectangle();
     if ((rect == default!)) {
       return;
@@ -36,7 +36,7 @@ public class PDLineAppearanceHandler
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder ab
-      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.getAnnotationBorder(annotation,
+      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.GetAnnotationBorder(annotation,
       annotation.GetBorderStyle());
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.GetColor();
     if (((color == default!) || (color.GetComponents().Length == 0))) {
@@ -72,10 +72,10 @@ public class PDLineAppearanceHandler
     annotation.SetRectangle(rect);
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs
-          = this.getNormalAppearanceAsContentStream();
+          = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_115_40_0 = null!;
         try {
-          this.setOpacity(cs, annotation.GetConstantOpacity());
+          this.SetOpacity(cs, annotation.GetConstantOpacity());
           bool hasStroke = cs.SetStrokingColorOnDemand(color);
           if ((ab.dashArray != default!)) {
             cs.SetLineDashPattern(ab.dashArray, (float)(0));
@@ -180,12 +180,12 @@ public class PDLineAppearanceHandler
               startPointEndingStyle)) {
               cs.Transform(global::DripSharp.PdfCarton.Util.Matrix.GetRotateInstance(angle, x1,
                 y1));
-              this.drawStyle(startPointEndingStyle, cs, (float)(0), y__141_19, lineEndingSize,
+              this.DrawStyle(startPointEndingStyle, cs, (float)(0), y__141_19, lineEndingSize,
                 hasStroke, hasBackground, false);
             } else {
               float xx1 = (x1 - (float)((y__141_19 * global::System.Math.Sin(angle))));
               float yy1 = (y1 + (float)((y__141_19 * global::System.Math.Cos(angle))));
-              this.drawStyle(startPointEndingStyle, cs, xx1, yy1, lineEndingSize, hasStroke,
+              this.DrawStyle(startPointEndingStyle, cs, xx1, yy1, lineEndingSize, hasStroke,
                 hasBackground, false);
             }
             cs.RestoreGraphicsState();
@@ -196,12 +196,12 @@ public class PDLineAppearanceHandler
               endPointEndingStyle)) {
               cs.Transform(global::DripSharp.PdfCarton.Util.Matrix.GetRotateInstance(angle, x2,
                 y2));
-              this.drawStyle(endPointEndingStyle, cs, (float)(0), y__141_19, lineEndingSize,
+              this.DrawStyle(endPointEndingStyle, cs, (float)(0), y__141_19, lineEndingSize,
                 hasStroke, hasBackground, true);
             } else {
               float xx2 = (x2 - (float)((y__141_19 * global::System.Math.Sin(angle))));
               float yy2 = (y2 + (float)((y__141_19 * global::System.Math.Cos(angle))));
-              this.drawStyle(endPointEndingStyle, cs, xx2, yy2, lineEndingSize, hasStroke,
+              this.DrawStyle(endPointEndingStyle, cs, xx2, yy2, lineEndingSize, hasStroke,
                 hasBackground, true);
             }
           }

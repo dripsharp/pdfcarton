@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestPDPageContentStream {
-  internal virtual void testSetCmykColors() { {
+  internal virtual void TestSetCmykColors() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_47_25_0 = null!;
@@ -111,7 +111,7 @@ public class TestPDPageContentStream {
     }
   }
 
-  internal virtual void testSetRGBandGColors() { {
+  internal virtual void TestSetRGBandGColors() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_121_25_0 = null!;
@@ -217,7 +217,7 @@ public class TestPDPageContentStream {
     }
   }
 
-  internal virtual void testMissingContentStream() {
+  internal virtual void TestMissingContentStream() {
     global::DripSharp.PdfCarton.PdModel.PDPage page
       = new global::DripSharp.PdfCarton.PdModel.PDPage();
     global::DripSharp.PdfCarton.PdfParser.PDFStreamParser parser
@@ -227,7 +227,7 @@ public class TestPDPageContentStream {
       global::DripSharp.Runtime.JavaCompat.CollectionCount(tokens), null);
   }
 
-  internal virtual void testCloseContract() { {
+  internal virtual void TestCloseContract() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_208_25_0 = null!;
@@ -249,7 +249,7 @@ public class TestPDPageContentStream {
     }
   }
 
-  internal virtual void testGeneralGraphicStateOperatorTextMode() { {
+  internal virtual void TestGeneralGraphicStateOperatorTextMode() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_226_25_0 = null!;
@@ -329,7 +329,7 @@ public class TestPDPageContentStream {
   [Xunit.Fact]
   public void __Upstream_0436749240_592a10af687a5424() {
     try {
-      this.testCloseContract();
+      this.TestCloseContract();
     } finally {
     }
   }
@@ -337,7 +337,7 @@ public class TestPDPageContentStream {
   [Xunit.Fact]
   public void __Upstream_3510148339_985ff1633e8eb4bf() {
     try {
-      this.testGeneralGraphicStateOperatorTextMode();
+      this.TestGeneralGraphicStateOperatorTextMode();
     } finally {
     }
   }
@@ -345,7 +345,7 @@ public class TestPDPageContentStream {
   [Xunit.Fact]
   public void __Upstream_3348271429_ebc07c9591edc58e() {
     try {
-      this.testMissingContentStream();
+      this.TestMissingContentStream();
     } finally {
     }
   }
@@ -353,7 +353,7 @@ public class TestPDPageContentStream {
   [Xunit.Fact]
   public void __Upstream_1433408540_4083b71cbc2d825f() {
     try {
-      this.testSetCmykColors();
+      this.TestSetCmykColors();
     } finally {
     }
   }
@@ -361,7 +361,7 @@ public class TestPDPageContentStream {
   [Xunit.Fact]
   public void __Upstream_1263292125_559491d984d9f0ef() {
     try {
-      this.testSetRGBandGColors();
+      this.TestSetRGBandGColors();
     } finally {
     }
   }

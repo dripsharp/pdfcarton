@@ -163,7 +163,7 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
 
   public virtual int Read(byte[] b, int offset, int length) {
     this.CheckClosed();
-    int bytesRead = this.readRemainingBytes(b, offset, length);
+    int bytesRead = this.ReadRemainingBytes(b, offset, length);
     if ((bytesRead == unchecked(-1))) {
       if ((((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this)).Available() > 0)) {
         bytesRead = 0;
@@ -174,15 +174,15 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
     while (((bytesRead < length)
       && (((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this)).Available() > 0))) {
       if ((this.CurrentBufferPointer == this.ChunkSize)) {
-        this.nextBuffer();
+        this.NextBuffer();
       }
-      bytesRead += this.readRemainingBytes(b, unchecked((offset + bytesRead)), unchecked((length
+      bytesRead += this.ReadRemainingBytes(b, unchecked((offset + bytesRead)), unchecked((length
         - bytesRead)));
     }
     return bytesRead;
   }
 
-  private int readRemainingBytes(byte[] b, int offset, int length) {
+  private int ReadRemainingBytes(byte[] b, int offset, int length) {
     if ((this.Pointer >= this.Size)) {
       return unchecked(-1);
     }
@@ -214,7 +214,7 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
 
   protected internal virtual void ExpandBuffer() {
     if ((this.bufferListMaxIndex > this.bufferListIndex)) {
-      this.nextBuffer();
+      this.NextBuffer();
     } else {
       this.CurrentBuffer = global::DripSharp.Runtime.JavaByteBuffer.allocate(this.ChunkSize);
       global::DripSharp.Runtime.JavaCompat.Add(this.bufferList, this.CurrentBuffer);
@@ -224,7 +224,7 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
     }
   }
 
-  private void nextBuffer() {
+  private void NextBuffer() {
     if ((this.bufferListIndex == this.bufferListMaxIndex)) {
       throw new global::System.IO.IOException("No more chunks available, end of buffer reached");
     }

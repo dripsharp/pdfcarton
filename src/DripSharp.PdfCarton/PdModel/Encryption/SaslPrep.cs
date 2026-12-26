@@ -11,11 +11,11 @@ namespace DripSharp.PdfCarton.PdModel.Encryption;
 internal class SaslPrep {
   private SaslPrep() {}
 
-  internal static string saslPrepQuery(string str) {
+  internal static string SaslPrepQuery(string str) {
     return global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.saslPrep(str, true);
   }
 
-  internal static string saslPrepStored(string str) {
+  internal static string SaslPrepStored(string str) {
     return global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.saslPrep(str, false);
   }
 
@@ -23,14 +23,14 @@ internal class SaslPrep {
     char[] chars = str.ToCharArray();
     for (int i__77_18 = 0; (i__77_18 < str.Length); i__77_18++) {
       char ch__79_18 = str[i__77_18];
-      if (global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.nonAsciiSpace(ch__79_18)) {
+      if (global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.NonAsciiSpace(ch__79_18)) {
         chars[i__77_18] = ' ';
       }
     }
     int length = 0;
     for (int i__87_18 = 0; (i__87_18 < str.Length); i__87_18++) {
       char ch__89_18 = chars[i__87_18];
-      if (!(global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.mappedToNothing(ch__89_18))) {
+      if (!(global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.MappedToNothing(ch__89_18))) {
         chars[length++] = ch__89_18;
       }
     }
@@ -43,7 +43,7 @@ internal class SaslPrep {
     int i__102_13 = 0;
     while ((i__102_13 < normalized.Length)) {
       int codepoint = global::DripSharp.Runtime.JavaCompat.CodePointAt(normalized, i__102_13);
-      if (global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.prohibited(codepoint)) {
+      if (global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.Prohibited(codepoint)) {
         throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Prohibited character '",
           global::DripSharp.Runtime.JavaCompat.CharacterName(codepoint)), "' at position "),
           i__102_13));
@@ -70,24 +70,24 @@ internal class SaslPrep {
     return normalized;
   }
 
-  internal static bool prohibited(int codepoint) {
-    return (((((((((global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.nonAsciiSpace(unchecked((char)(unchecked((char)(codepoint)))))
-      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.asciiControl(unchecked((char)(unchecked((char)(codepoint))))))
-      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.nonAsciiControl(codepoint))
-      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.privateUse(codepoint))
-      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.nonCharacterCodePoint(codepoint))
-      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.surrogateCodePoint(codepoint))
-      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.inappropriateForPlainText(codepoint))
-      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.inappropriateForCanonical(codepoint))
-      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.changeDisplayProperties(codepoint))
-      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.tagging(codepoint));
+  internal static bool Prohibited(int codepoint) {
+    return (((((((((global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.NonAsciiSpace(unchecked((char)(unchecked((char)(codepoint)))))
+      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.AsciiControl(unchecked((char)(unchecked((char)(codepoint))))))
+      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.NonAsciiControl(codepoint))
+      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.PrivateUse(codepoint))
+      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.NonCharacterCodePoint(codepoint))
+      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.SurrogateCodePoint(codepoint))
+      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.InappropriateForPlainText(codepoint))
+      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.InappropriateForCanonical(codepoint))
+      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.ChangeDisplayProperties(codepoint))
+      || global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.Tagging(codepoint));
   }
 
-  private static bool tagging(int codepoint) {
+  private static bool Tagging(int codepoint) {
     return ((codepoint == 917505) || ((917536 <= codepoint) && (codepoint <= 917631)));
   }
 
-  private static bool changeDisplayProperties(int codepoint) {
+  private static bool ChangeDisplayProperties(int codepoint) {
     return (((((((((((((((codepoint == 832) || (codepoint == 833)) || (codepoint == 8206))
       || (codepoint == 8207)) || (codepoint == 8234)) || (codepoint == 8235)) || (codepoint
       == 8236)) || (codepoint == 8237)) || (codepoint == 8238)) || (codepoint == 8298))
@@ -95,20 +95,20 @@ internal class SaslPrep {
       == 8302)) || (codepoint == 8303));
   }
 
-  private static bool inappropriateForCanonical(int codepoint) {
+  private static bool InappropriateForCanonical(int codepoint) {
     return ((12272 <= codepoint) && (codepoint <= 12283));
   }
 
-  private static bool inappropriateForPlainText(int codepoint) {
+  private static bool InappropriateForPlainText(int codepoint) {
     return (((((codepoint == 65529) || (codepoint == 65530)) || (codepoint == 65531)) || (codepoint
       == 65532)) || (codepoint == 65533));
   }
 
-  private static bool surrogateCodePoint(int codepoint) {
+  private static bool SurrogateCodePoint(int codepoint) {
     return ((55296 <= codepoint) && (codepoint <= 57343));
   }
 
-  private static bool nonCharacterCodePoint(int codepoint) {
+  private static bool NonCharacterCodePoint(int codepoint) {
     return (((((((((((((((((((64976 <= codepoint) && (codepoint <= 65007)) || ((65534 <= codepoint)
       && (codepoint <= 65535))) || ((131070 <= codepoint) && (codepoint <= 131071))) || ((196606
       <= codepoint) && (codepoint <= 196607))) || ((262142 <= codepoint) && (codepoint <= 262143)))
@@ -122,12 +122,12 @@ internal class SaslPrep {
       <= codepoint) && (codepoint <= 1114111)));
   }
 
-  private static bool privateUse(int codepoint) {
+  private static bool PrivateUse(int codepoint) {
     return ((((57344 <= codepoint) && (codepoint <= 63743)) || ((983040 <= codepoint) && (codepoint
       <= 1048573))) || ((1048576 <= codepoint) && (codepoint <= 1114109)));
   }
 
-  private static bool nonAsciiControl(int codepoint) {
+  private static bool NonAsciiControl(int codepoint) {
     return (((((((((((((((((128 <= codepoint) && (codepoint <= 159)) || (codepoint == 1757))
       || (codepoint == 1807)) || (codepoint == 6158)) || (codepoint == 8204)) || (codepoint
       == 8205)) || (codepoint == 8232)) || (codepoint == 8233)) || (codepoint == 8288))
@@ -136,18 +136,18 @@ internal class SaslPrep {
       && (codepoint <= 65532))) || ((119155 <= codepoint) && (codepoint <= 119162)));
   }
 
-  private static bool asciiControl(char ch) {
+  private static bool AsciiControl(char ch) {
     return ((((int)'\u0000' <= (int)ch) && ((int)ch <= (int)'\u001F')) || ((int)ch
       == (int)'\u007F'));
   }
 
-  private static bool nonAsciiSpace(char ch) {
+  private static bool NonAsciiSpace(char ch) {
     return (((((((int)ch == (int)'\u00A0') || ((int)ch == (int)'\u1680'))
       || (((int)'\u2000' <= (int)ch) && ((int)ch <= (int)'\u200B'))) || ((int)ch == (int)'\u202F'))
       || ((int)ch == (int)'\u205F')) || ((int)ch == (int)'\u3000'));
   }
 
-  private static bool mappedToNothing(char ch) {
+  private static bool MappedToNothing(char ch) {
     return (((((((((((((int)ch == (int)'\u00AD') || ((int)ch == (int)'\u034F')) || ((int)ch
       == (int)'\u1806')) || ((int)ch == (int)'\u180B')) || ((int)ch == (int)'\u180C')) || ((int)ch
       == (int)'\u180D')) || ((int)ch == (int)'\u200B')) || ((int)ch == (int)'\u200C')) || ((int)ch

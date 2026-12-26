@@ -94,7 +94,7 @@ public class LayerUtility {
 
   public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject ImportPageAsForm(global::DripSharp.PdfCarton.PdModel.PDDocument sourceDoc,
     global::DripSharp.PdfCarton.PdModel.PDPage page) {
-    this.importOcProperties(sourceDoc);
+    this.ImportOcProperties(sourceDoc);
     global::DripSharp.PdfCarton.PdModel.Common.PDStream newStream
       = new global::DripSharp.PdfCarton.PdModel.Common.PDStream(this.targetDoc, page.GetContents(),
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
@@ -103,9 +103,9 @@ public class LayerUtility {
     global::DripSharp.PdfCarton.PdModel.PDResources pageRes = page.GetResources();
     global::DripSharp.PdfCarton.PdModel.PDResources formRes
       = new global::DripSharp.PdfCarton.PdModel.PDResources();
-    this.cloner.cloneMerge(pageRes, formRes);
+    this.cloner.CloneMerge(pageRes, formRes);
     form.SetResources(formRes);
-    this.transferDict(page.GetCOSObject(), form.GetCOSObject(),
+    this.TransferDict(page.GetCOSObject(), form.GetCOSObject(),
       global::DripSharp.PdfCarton.MultiPdf.LayerUtility.PAGE_TO_FORM_FILTER);
     global::DripSharp.PdfCarton.Util.Matrix matrix = form.GetMatrix();
     global::SkiaSharp.SKMatrix at = matrix.CreateAffineTransform();
@@ -206,7 +206,7 @@ public class LayerUtility {
     return layer;
   }
 
-  private void transferDict(global::DripSharp.PdfCarton.Cos.COSDictionary orgDict,
+  private void TransferDict(global::DripSharp.PdfCarton.Cos.COSDictionary orgDict,
     global::DripSharp.PdfCarton.Cos.COSDictionary targetDict,
     global::System.Collections.Generic.ISet<string> filter) {
     foreach (global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Cos.COSName,
@@ -219,7 +219,7 @@ public class LayerUtility {
     }
   }
 
-  private void importOcProperties(global::DripSharp.PdfCarton.PdModel.PDDocument srcDoc) {
+  private void ImportOcProperties(global::DripSharp.PdfCarton.PdModel.PDDocument srcDoc) {
     global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog srcCatalog = srcDoc.GetDocumentCatalog();
     global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties srcOCProperties
       = srcCatalog.GetOCProperties();
@@ -233,7 +233,7 @@ public class LayerUtility {
     if ((dstOCProperties == default!)) {
       dstCatalog.SetOCProperties(new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties(this.cloner.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSDictionary>(srcOCProperties.GetCOSObject())));
     } else {
-      this.cloner.cloneMerge(srcOCProperties, dstOCProperties);
+      this.cloner.CloneMerge(srcOCProperties, dstOCProperties);
     }
   }
 

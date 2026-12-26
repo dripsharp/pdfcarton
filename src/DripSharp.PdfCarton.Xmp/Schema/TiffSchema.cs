@@ -96,7 +96,7 @@ public class TiffSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.ProperNameType GetArtistProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ProperNameType>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Artist,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ProperNameType>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Artist,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ProperNameType));
   }
 
@@ -111,7 +111,7 @@ public class TiffSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetImageDescriptionProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.ImageDescription,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.ImageDescription,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
   }
 
@@ -134,7 +134,7 @@ public class TiffSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetCopyrightProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Copyright,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Copyright,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
   }
 

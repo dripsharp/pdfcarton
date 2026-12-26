@@ -27,7 +27,7 @@ public abstract class PDSimpleFont : global::DripSharp.PdfCarton.PdModel.Font.PD
   : base(baseFont) {
     this.noUnicode = new global::System.Collections.Generic.HashSet<int>();
 
-    this.assignGlyphList(baseFont);
+    this.AssignGlyphList(baseFont);
   }
 
   internal PDSimpleFont(global::DripSharp.PdfCarton.Cos.COSDictionary fontDictionary)
@@ -82,7 +82,7 @@ public abstract class PDSimpleFont : global::DripSharp.PdfCarton.PdModel.Font.PD
     }
     global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName standard14Name
       = global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GetMappedFontName(this.GetName());
-    this.assignGlyphList(standard14Name);
+    this.AssignGlyphList(standard14Name);
   }
 
   protected internal abstract global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding ReadEncodingFromFont();
@@ -281,7 +281,7 @@ public abstract class PDSimpleFont : global::DripSharp.PdfCarton.PdModel.Font.PD
     return false;
   }
 
-  private void assignGlyphList(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName fontName) {
+  private void AssignGlyphList(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName fontName) {
     if ((global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.ZapfDingbats
       == fontName)) {
       this.GlyphList

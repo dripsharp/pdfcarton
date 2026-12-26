@@ -13,11 +13,11 @@ public class CombAlignmentTest {
 
   private const string TEST_VALUE = "1234567";
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.OUT_DIR);
   }
 
-  internal virtual void testCombFields() { {
+  internal virtual void TestCombFields() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -73,7 +73,7 @@ public class CombAlignmentTest {
     }
   }
 
-  internal virtual void testPDFBOX5784() {
+  internal virtual void TestPDFBOX5784() {
     string NAME_OF_PDF = "PDFBOX-5784.pdf"; {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
@@ -120,18 +120,18 @@ public class CombAlignmentTest {
 
   [Xunit.Fact]
   public void __Upstream_0267462476_dc347637ac2d4c68() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testCombFields();
+      this.TestCombFields();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0778924617_ba5ae70f268a70c9() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testPDFBOX5784();
+      this.TestPDFBOX5784();
     } finally {
     }
   }

@@ -51,8 +51,8 @@ public abstract class PDTerminalField
     return fieldType;
   }
 
-  public override void importFDF(global::DripSharp.PdfCarton.PdModel.Fdf.FDFField fdfField) {
-    base.importFDF(fdfField);
+  public override void ImportFDF(global::DripSharp.PdfCarton.PdModel.Fdf.FDFField fdfField) {
+    base.ImportFDF(fdfField);
     int? f = fdfField.GetWidgetFieldFlags();
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in this.GetWidgets()) {
       if ((f != default!)) {
@@ -77,7 +77,7 @@ public abstract class PDTerminalField
     }
   }
 
-  internal override global::DripSharp.PdfCarton.PdModel.Fdf.FDFField exportFDF() {
+  internal override global::DripSharp.PdfCarton.PdModel.Fdf.FDFField ExportFDF() {
     global::DripSharp.PdfCarton.PdModel.Fdf.FDFField fdfField
       = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFField();
     fdfField.SetPartialFieldName(this.GetPartialName());
@@ -117,10 +117,10 @@ public abstract class PDTerminalField
   }
 
   protected internal void ApplyChange() {
-    this.constructAppearances();
+    this.ConstructAppearances();
   }
 
-  internal abstract void constructAppearances();
+  internal abstract void ConstructAppearances();
 
   static PDTerminalField() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField).TypeHandle);

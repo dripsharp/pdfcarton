@@ -221,7 +221,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseParser 
         int lastByte = base.Source.Read();
         int currentByte = base.Source.Read();
         while ((!(((((lastByte == (int)'E') && (currentByte == (int)'I'))
-          && this.hasNextSpaceOrReturn()) && this.hasNoFollowingBinData())) && !(this.IsEOF()))) {
+          && this.HasNextSpaceOrReturn()) && this.HasNoFollowingBinData())) && !(this.IsEOF()))) {
           global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(imageData__300_39, lastByte);
           lastByte = currentByte;
           currentByte = base.Source.Read();
@@ -234,7 +234,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseParser 
         base.Source.Read();
         return global::DripSharp.PdfCarton.Cos.COSNull.Null;
       default:
-        this.readOperator();
+        this.ReadOperator();
         global::DripSharp.PdfCarton.ContentStream.Operators.Operator known
           = global::DripSharp.PdfCarton.ContentStream.Operators.Operator.FindKnown(base.TokenBuffer);
         if ((known != null)) {
@@ -250,7 +250,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseParser 
     return default!;
   }
 
-  private bool hasNoFollowingBinData() {
+  private bool HasNoFollowingBinData() {
     int readBytes = base.Source.Read(this.binCharTestArr, 0,
       global::DripSharp.PdfCarton.PdfParser.PDFStreamParser.MAX_BIN_CHAR_TEST_LENGTH);
     bool noBinData = true;
@@ -312,7 +312,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseParser 
   }
 
   // Leaves the operator in TokenBuffer.
-  private void readOperator() {
+  private void ReadOperator() {
     this.SkipSpaces();
     global::System.Text.StringBuilder buffer = base.TokenBuffer.Clear();
     int nextChar = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek();
@@ -330,12 +330,12 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseParser 
     }
   }
 
-  private bool isSpaceOrReturn(int c) {
+  private bool IsSpaceOrReturn(int c) {
     return (((c == 10) || (c == 13)) || (c == 32));
   }
 
-  private bool hasNextSpaceOrReturn() {
-    return this.isSpaceOrReturn(((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek());
+  private bool HasNextSpaceOrReturn() {
+    return this.IsSpaceOrReturn(((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek());
   }
 
   public virtual void Dispose() {

@@ -37,22 +37,22 @@ public class GsubWorkerForGujarati : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.
     global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData gsubData) {
     this.cmapLookup = cmapLookup;
     this.gsubData = gsubData;
-    this.beforeHalfGlyphIds = this.getBeforeHalfGlyphIds();
-    this.rephGlyphIds = this.getRephGlyphIds();
-    this.beforeRephGlyphIds = this.getBeforeRephGlyphIds();
+    this.beforeHalfGlyphIds = this.GetBeforeHalfGlyphIds();
+    this.rephGlyphIds = this.GetRephGlyphIds();
+    this.beforeRephGlyphIds = this.GetBeforeRephGlyphIds();
   }
 
   public virtual global::System.Collections.Generic.IList<int> ApplyTransforms(global::System.Collections.Generic.IList<int> originalGlyphIds) {
     global::System.Collections.Generic.IList<int> intermediateGlyphsFromGsub
-      = this.adjustRephPosition(originalGlyphIds);
-    intermediateGlyphsFromGsub = this.repositionGlyphs(intermediateGlyphsFromGsub);
+      = this.AdjustRephPosition(originalGlyphIds);
+    intermediateGlyphsFromGsub = this.RepositionGlyphs(intermediateGlyphsFromGsub);
     foreach (string feature in global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujarati.FEATURES_IN_ORDER) {
       if (!(this.gsubData.IsFeatureSupported(feature))) {
         if ((global::DripSharp.Runtime.JavaCompat.Equals(feature,
           global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujarati.RKRF_FEATURE)
           && this.gsubData.IsFeatureSupported(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujarati.VATU_FEATURE))) {
           intermediateGlyphsFromGsub
-            = this.applyRKRFFeature(this.gsubData.GetFeature(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujarati.VATU_FEATURE),
+            = this.ApplyRKRFFeature(this.gsubData.GetFeature(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujarati.VATU_FEATURE),
             intermediateGlyphsFromGsub);
         }
         if (global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujarati.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
@@ -69,12 +69,12 @@ public class GsubWorkerForGujarati : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.
       }
       global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature scriptFeature
         = this.gsubData.GetFeature(feature);
-      intermediateGlyphsFromGsub = this.applyGsubFeature(scriptFeature, intermediateGlyphsFromGsub);
+      intermediateGlyphsFromGsub = this.ApplyGsubFeature(scriptFeature, intermediateGlyphsFromGsub);
     }
     return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(intermediateGlyphsFromGsub);
   }
 
-  private global::System.Collections.Generic.IList<int> applyRKRFFeature(global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature rkrfGlyphsForSubstitution,
+  private global::System.Collections.Generic.IList<int> ApplyRKRFFeature(global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature rkrfGlyphsForSubstitution,
     global::System.Collections.Generic.IList<int> originalGlyphIds) {
     global::System.Collections.Generic.ISet<global::System.Collections.Generic.IList<int>> rkrfGlyphIds
       = rkrfGlyphsForSubstitution.GetAllGlyphIdsForSubstitution();
@@ -124,7 +124,7 @@ public class GsubWorkerForGujarati : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.
     return rkrfList;
   }
 
-  private global::System.Collections.Generic.IList<int> repositionGlyphs(global::System.Collections.Generic.IList<int> originalGlyphIds) {
+  private global::System.Collections.Generic.IList<int> RepositionGlyphs(global::System.Collections.Generic.IList<int> originalGlyphIds) {
     global::System.Collections.Generic.IList<int> repositionedGlyphIds
       = new global::System.Collections.Generic.List<int>(originalGlyphIds);
     int listSize
@@ -162,7 +162,7 @@ public class GsubWorkerForGujarati : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.
     return repositionedGlyphIds;
   }
 
-  private global::System.Collections.Generic.IList<int> adjustRephPosition(global::System.Collections.Generic.IList<int> originalGlyphIds) {
+  private global::System.Collections.Generic.IList<int> AdjustRephPosition(global::System.Collections.Generic.IList<int> originalGlyphIds) {
     global::System.Collections.Generic.IList<int> rephAdjustedList
       = new global::System.Collections.Generic.List<int>(originalGlyphIds);
     for (int index = 0;
@@ -207,7 +207,7 @@ public class GsubWorkerForGujarati : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.
     return rephAdjustedList;
   }
 
-  private global::System.Collections.Generic.IList<int> applyGsubFeature(global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature scriptFeature,
+  private global::System.Collections.Generic.IList<int> ApplyGsubFeature(global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature scriptFeature,
     global::System.Collections.Generic.IList<int> originalGlyphs) {
     global::System.Collections.Generic.ISet<global::System.Collections.Generic.IList<int>> allGlyphIdsForSubstitution
       = scriptFeature.GetAllGlyphIdsForSubstitution();
@@ -242,35 +242,35 @@ public class GsubWorkerForGujarati : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.
     return gsubProcessedGlyphs;
   }
 
-  private global::System.Collections.Generic.IList<int> getBeforeHalfGlyphIds() {
+  private global::System.Collections.Generic.IList<int> GetBeforeHalfGlyphIds() {
     global::System.Collections.Generic.IList<int> glyphIds
       = new global::System.Collections.Generic.List<int>();
     global::DripSharp.Runtime.JavaCompat.Add(glyphIds,
-      global::DripSharp.Runtime.JavaCompat.Unbox(this.getGlyphId(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujarati.BEFORE_HALF_CHAR)));
+      global::DripSharp.Runtime.JavaCompat.Unbox(this.GetGlyphId(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujarati.BEFORE_HALF_CHAR)));
     return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(glyphIds);
   }
 
-  private global::System.Collections.Generic.IList<int> getRephGlyphIds() {
+  private global::System.Collections.Generic.IList<int> GetRephGlyphIds() {
     global::System.Collections.Generic.IList<int> result
       = new global::System.Collections.Generic.List<int>(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujarati.REPH_CHARS.Length);
     foreach (char character in global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujarati.REPH_CHARS) {
       global::DripSharp.Runtime.JavaCompat.Add(result,
-        global::DripSharp.Runtime.JavaCompat.Unbox(this.getGlyphId(character)));
+        global::DripSharp.Runtime.JavaCompat.Unbox(this.GetGlyphId(character)));
     }
     return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(result);
   }
 
-  private global::System.Collections.Generic.IList<int> getBeforeRephGlyphIds() {
+  private global::System.Collections.Generic.IList<int> GetBeforeRephGlyphIds() {
     global::System.Collections.Generic.IList<int> glyphIds
       = new global::System.Collections.Generic.List<int>(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujarati.BEFORE_REPH_CHARS.Length);
     foreach (char character in global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujarati.BEFORE_REPH_CHARS) {
       global::DripSharp.Runtime.JavaCompat.Add(glyphIds,
-        global::DripSharp.Runtime.JavaCompat.Unbox(this.getGlyphId(character)));
+        global::DripSharp.Runtime.JavaCompat.Unbox(this.GetGlyphId(character)));
     }
     return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(glyphIds);
   }
 
-  private int? getGlyphId(char character) {
+  private int? GetGlyphId(char character) {
     return this.cmapLookup.GetGlyphId((int)(character));
   }
 

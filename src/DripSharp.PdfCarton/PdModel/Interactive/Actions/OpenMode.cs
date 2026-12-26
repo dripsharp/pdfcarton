@@ -26,8 +26,8 @@ public sealed class OpenMode {
 
   private OpenMode() {}
 
-  public static OpenMode[] values() => global::DripSharp.Runtime.JavaCompat.EnumValues<OpenMode>();
-  public static OpenMode valueOf(string name)
+  public static OpenMode[] Values() => global::DripSharp.Runtime.JavaCompat.EnumValues<OpenMode>();
+  public static OpenMode ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<OpenMode>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

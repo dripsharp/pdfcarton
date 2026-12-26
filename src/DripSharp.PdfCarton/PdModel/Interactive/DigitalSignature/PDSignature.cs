@@ -139,7 +139,7 @@ public class PDSignature : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
     int[] byteRange = this.GetByteRange();
     int begin = unchecked((unchecked((byteRange[0] + byteRange[1])) + 1));
     int len = unchecked((byteRange[2] - begin));
-    return this.getConvertedContents(new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.COSFilterInputStream(pdfFile,
+    return this.GetConvertedContents(new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.COSFilterInputStream(pdfFile,
       new int[] { begin, len }));
   }
 
@@ -147,11 +147,11 @@ public class PDSignature : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
     int[] byteRange = this.GetByteRange();
     int begin = unchecked((unchecked((byteRange[0] + byteRange[1])) + 1));
     int len = unchecked((unchecked((byteRange[2] - begin)) - 1));
-    return this.getConvertedContents(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(pdfFile,
+    return this.GetConvertedContents(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(pdfFile,
       begin, len));
   }
 
-  private byte[] getConvertedContents(global::System.IO.Stream @is) {
+  private byte[] GetConvertedContents(global::System.IO.Stream @is) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(1024);
     byte[] buffer = new byte[1024];

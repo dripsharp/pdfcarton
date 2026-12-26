@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
 public class PDFAIdentificationOthersTest {
-  internal virtual void testPDFAIdentification() {
+  internal virtual void TestPDFAIdentification() {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
       = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
     global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema pdfaid
@@ -45,7 +45,7 @@ public class PDFAIdentificationOthersTest {
       pdfaid.GetConformanceProperty().GetStringValue(), null);
   }
 
-  internal virtual void testBadPDFAConformanceId() {
+  internal virtual void TestBadPDFAConformanceId() {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
       = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
     global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema pdfaid
@@ -56,7 +56,7 @@ public class PDFAIdentificationOthersTest {
       conformance)), null);
   }
 
-  internal virtual void testBadVersionIdValueType() {
+  internal virtual void TestBadVersionIdValueType() {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
       = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
     global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema pdfaid
@@ -71,7 +71,7 @@ public class PDFAIdentificationOthersTest {
   [Xunit.Fact]
   public void __Upstream_1655032942_590950f3ca9e271e() {
     try {
-      this.testBadPDFAConformanceId();
+      this.TestBadPDFAConformanceId();
     } finally {
     }
   }
@@ -79,7 +79,7 @@ public class PDFAIdentificationOthersTest {
   [Xunit.Fact]
   public void __Upstream_2869871851_403dd2ee07b7e42d() {
     try {
-      this.testBadVersionIdValueType();
+      this.TestBadVersionIdValueType();
     } finally {
     }
   }
@@ -87,7 +87,7 @@ public class PDFAIdentificationOthersTest {
   [Xunit.Fact]
   public void __Upstream_3790297615_5c2050b2df64bdef() {
     try {
-      this.testPDFAIdentification();
+      this.TestPDFAIdentification();
     } finally {
     }
   }

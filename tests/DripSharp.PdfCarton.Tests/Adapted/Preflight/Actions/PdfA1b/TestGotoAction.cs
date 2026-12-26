@@ -6,7 +6,7 @@ namespace DripSharp.PdfCarton.Preflight.Actions.PdfA1b;
 
 public class TestGotoAction
 : global::DripSharp.PdfCarton.Preflight.Actions.PdfA1b.AbstractTestAction {
-  internal virtual void testGoto_OK() {
+  internal virtual void TestGoto_OK() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo gotoAction
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo();
     gotoAction.SetDestination(new Anonymous_38_35());
@@ -23,7 +23,7 @@ public class TestGotoAction
     }
   }
 
-  internal virtual void testGoto_KO_invalidContent() {
+  internal virtual void TestGoto_KO_invalidContent() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo gotoAction
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo();
     gotoAction.SetDestination(new Anonymous_54_35());
@@ -40,7 +40,7 @@ public class TestGotoAction
     }
   }
 
-  internal virtual void testGoto_KO_missingD() {
+  internal virtual void TestGoto_KO_missingD() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo gotoAction
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo();
     this.Valid(gotoAction, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -50,7 +50,7 @@ public class TestGotoAction
   [Xunit.Fact]
   public void __Upstream_3865789971_a1ac4a9aeaca6d3b() {
     try {
-      this.testGoto_KO_invalidContent();
+      this.TestGoto_KO_invalidContent();
     } finally {
     }
   }
@@ -58,7 +58,7 @@ public class TestGotoAction
   [Xunit.Fact]
   public void __Upstream_1459825647_322921a798af3d53() {
     try {
-      this.testGoto_KO_missingD();
+      this.TestGoto_KO_missingD();
     } finally {
     }
   }
@@ -66,7 +66,7 @@ public class TestGotoAction
   [Xunit.Fact]
   public void __Upstream_1966848326_21b833d372276278() {
     try {
-      this.testGoto_OK();
+      this.TestGoto_OK();
     } finally {
     }
   }

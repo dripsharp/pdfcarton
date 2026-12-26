@@ -37,11 +37,11 @@ public sealed class DecodeResult {
     return this.colorSpace;
   }
 
-  internal void setColorSpace(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDJPXColorSpace colorSpace) {
+  internal void SetColorSpace(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDJPXColorSpace colorSpace) {
     this.colorSpace = colorSpace;
   }
 
-  internal void setJPXSMask(global::DripSharp.PdfCarton.Drawing.Bitmap smask) {
+  internal void SetJPXSMask(global::DripSharp.PdfCarton.Drawing.Bitmap smask) {
     this.smask = smask;
   }
 

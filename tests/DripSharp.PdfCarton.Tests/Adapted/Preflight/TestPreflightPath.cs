@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Preflight;
 
 public class TestPreflightPath {
-  internal virtual void test() {
+  internal virtual void Test() {
     global::DripSharp.PdfCarton.Preflight.PreflightPath path
       = new global::DripSharp.PdfCarton.Preflight.PreflightPath();
     global::DripSharp.Testing.JavaAssertions.True(path.IsEmpty(), null);
@@ -42,7 +42,7 @@ public class TestPreflightPath {
     global::DripSharp.Testing.JavaAssertions.Equal(0, path.Size(), null);
   }
 
-  internal virtual void testPush() {
+  internal virtual void TestPush() {
     global::DripSharp.PdfCarton.Preflight.PreflightPath path
       = new global::DripSharp.PdfCarton.Preflight.PreflightPath();
     global::DripSharp.Testing.JavaAssertions.True(path.PushObject("a"), null);
@@ -52,7 +52,7 @@ public class TestPreflightPath {
   [Xunit.Fact]
   public void __Upstream_2151040146_8a4e305a684fda03() {
     try {
-      this.test();
+      this.Test();
     } finally {
     }
   }
@@ -60,7 +60,7 @@ public class TestPreflightPath {
   [Xunit.Fact]
   public void __Upstream_1000591052_b08ee89527b925d8() {
     try {
-      this.testPush();
+      this.TestPush();
     } finally {
     }
   }

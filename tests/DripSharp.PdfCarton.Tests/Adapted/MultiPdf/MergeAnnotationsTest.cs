@@ -9,11 +9,11 @@ public class MergeAnnotationsTest {
 
   private static readonly global::DripSharp.Runtime.JavaFile TARGET_PDF_DIR;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.MultiPdf.MergeAnnotationsTest.OUT_DIR);
   }
 
-  internal virtual void testLinkAnnotations() {
+  internal virtual void TestLinkAnnotations() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility merger
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.Runtime.JavaFile file1
@@ -65,7 +65,7 @@ public class MergeAnnotationsTest {
           global::DripSharp.Runtime.JavaCompat.CollectionCount(targetAnnotations01),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be 3 source annotations at the third page"));
-        global::DripSharp.Testing.JavaAssertions.True(this.testAnnotationsMatch(sourceAnnotations01,
+        global::DripSharp.Testing.JavaAssertions.True(this.TestAnnotationsMatch(sourceAnnotations01,
           targetAnnotations01), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "The annotations shall match to each other"));
         global::DripSharp.Testing.JavaAssertions.Equal(3,
@@ -76,7 +76,7 @@ public class MergeAnnotationsTest {
           global::DripSharp.Runtime.JavaCompat.CollectionCount(targetAnnotations02),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be 3 source annotations at the third page"));
-        global::DripSharp.Testing.JavaAssertions.True(this.testAnnotationsMatch(sourceAnnotations02,
+        global::DripSharp.Testing.JavaAssertions.True(this.TestAnnotationsMatch(sourceAnnotations02,
           targetAnnotations02), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "The annotations shall match to each other"));
       } catch (global::System.Exception __dripsharpCaught_69_25_0) {
@@ -88,7 +88,7 @@ public class MergeAnnotationsTest {
     }
   }
 
-  private bool testAnnotationsMatch(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> sourceAnnots,
+  private bool TestAnnotationsMatch(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> sourceAnnots,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> targetAnnots) {
     global::System.Collections.Generic.IDictionary<string,
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> targetAnnotsByName
@@ -118,7 +118,7 @@ public class MergeAnnotationsTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testLinkAnnotations();
+      this.TestLinkAnnotations();
     } finally {
     }
   }
@@ -126,7 +126,7 @@ public class MergeAnnotationsTest {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

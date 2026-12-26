@@ -18,7 +18,7 @@ public class MultilineFieldsTest {
 
   private global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm = null!;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.document
       = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -29,7 +29,7 @@ public class MultilineFieldsTest {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.OUT_DIR);
   }
 
-  internal virtual void fillFields() {
+  internal virtual void FillFields() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField field
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "AlignLeft"))!);
@@ -112,7 +112,7 @@ public class MultilineFieldsTest {
     }
   }
 
-  internal virtual void testMultilineAuto() {
+  internal virtual void TestMultilineAuto() {
     global::DripSharp.PdfCarton.PdModel.PDDocument document
       = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -124,21 +124,21 @@ public class MultilineFieldsTest {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField fieldMultiline
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Multiline"))!);
-    float fontSizeMultiline = this.getFontSizeFromAppearanceStream(fieldMultiline);
+    float fontSizeMultiline = this.GetFontSizeFromAppearanceStream(fieldMultiline);
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField fieldSingleline
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Singleline"))!);
-    float fontSizeSingleline = this.getFontSizeFromAppearanceStream(fieldSingleline);
+    float fontSizeSingleline = this.GetFontSizeFromAppearanceStream(fieldSingleline);
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField fieldMultilineAutoscale
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "MultilineAutoscale"))!);
     float fontSizeMultilineAutoscale
-      = this.getFontSizeFromAppearanceStream(fieldMultilineAutoscale);
+      = this.GetFontSizeFromAppearanceStream(fieldMultilineAutoscale);
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField fieldSinglelineAutoscale
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "SinglelineAutoscale"))!);
     float fontSizeSinglelineAutoscale
-      = this.getFontSizeFromAppearanceStream(fieldSinglelineAutoscale);
+      = this.GetFontSizeFromAppearanceStream(fieldSinglelineAutoscale);
     fieldMultiline.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Multiline - Fixed"));
     fieldSingleline.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -148,16 +148,16 @@ public class MultilineFieldsTest {
     fieldSinglelineAutoscale.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Singleline - auto"));
     global::DripSharp.Testing.JavaAssertions.Equal(fontSizeMultiline,
-      this.getFontSizeFromAppearanceStream(fieldMultiline), null, 0.001F);
+      this.GetFontSizeFromAppearanceStream(fieldMultiline), null, 0.001F);
     global::DripSharp.Testing.JavaAssertions.Equal(fontSizeSingleline,
-      this.getFontSizeFromAppearanceStream(fieldSingleline), null, 0.001F);
+      this.GetFontSizeFromAppearanceStream(fieldSingleline), null, 0.001F);
     global::DripSharp.Testing.JavaAssertions.Equal(fontSizeMultilineAutoscale,
-      this.getFontSizeFromAppearanceStream(fieldMultilineAutoscale), null, 0.001F);
+      this.GetFontSizeFromAppearanceStream(fieldMultilineAutoscale), null, 0.001F);
     global::DripSharp.Testing.JavaAssertions.Equal(fontSizeSinglelineAutoscale,
-      this.getFontSizeFromAppearanceStream(fieldSinglelineAutoscale), null, 0.025F);
+      this.GetFontSizeFromAppearanceStream(fieldSinglelineAutoscale), null, 0.025F);
   }
 
-  internal virtual void testMultilineBreak() {
+  internal virtual void TestMultilineBreak() {
     string TEST_PDF = "PDFBOX-3835-input-acrobat-wrap.pdf"; {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
@@ -173,11 +173,11 @@ public class MultilineFieldsTest {
           "filled"))!);
         string fieldValue = fieldInput.GetValue();
         global::System.Collections.Generic.IList<string> acrobatLines
-          = this.getTextLinesFromAppearanceStream(fieldInput);
+          = this.GetTextLinesFromAppearanceStream(fieldInput);
         fieldInput.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           fieldValue));
         global::System.Collections.Generic.IList<string> pdfboxLines
-          = this.getTextLinesFromAppearanceStream(fieldInput);
+          = this.GetTextLinesFromAppearanceStream(fieldInput);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.CollectionCount(acrobatLines),
           global::DripSharp.Runtime.JavaCompat.CollectionCount(pdfboxLines),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -198,7 +198,7 @@ public class MultilineFieldsTest {
     }
   }
 
-  private float getFontSizeFromAppearanceStream(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field) {
+  private float GetFontSizeFromAppearanceStream(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
       = global::DripSharp.Runtime.JavaCompat.ListGet(field.GetWidgets(), 0);
     global::DripSharp.PdfCarton.PdfParser.PDFStreamParser parser
@@ -218,7 +218,7 @@ public class MultilineFieldsTest {
     return 0;
   }
 
-  private global::System.Collections.Generic.IList<string> getTextLinesFromAppearanceStream(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field) {
+  private global::System.Collections.Generic.IList<string> GetTextLinesFromAppearanceStream(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
       = global::DripSharp.Runtime.JavaCompat.ListGet(field.GetWidgets(), 0);
     global::DripSharp.PdfCarton.PdfParser.PDFStreamParser parser
@@ -236,37 +236,37 @@ public class MultilineFieldsTest {
     return lines;
   }
 
-  internal virtual void tearDown() {
+  internal virtual void TearDown() {
     this.document.Dispose();
   }
 
   [Xunit.Fact]
   public void __Upstream_1189016092_c226c0b6e22b355c() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.fillFields();
+      this.FillFields();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2614353034_50a82652b6bca0de() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testMultilineAuto();
+      this.TestMultilineAuto();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3736352132_ff250e543819341b() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testMultilineBreak();
+      this.TestMultilineBreak();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 

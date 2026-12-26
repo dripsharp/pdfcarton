@@ -8,7 +8,7 @@ public class TestFields {
   private const string PATH_OF_PDF
     = "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form/AcroFormsBasicFields.pdf";
 
-  internal virtual void testFlags() { {
+  internal virtual void TestFlags() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_55_25_0 = null!;
@@ -47,7 +47,7 @@ public class TestFields {
     }
   }
 
-  internal virtual void testAcroFormsBasicFields() { {
+  internal virtual void TestAcroFormsBasicFields() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -117,7 +117,7 @@ public class TestFields {
     }
   }
 
-  internal virtual void testWidgetMissingRect() { {
+  internal virtual void TestWidgetMissingRect() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -151,7 +151,7 @@ public class TestFields {
   [Xunit.Fact]
   public void __Upstream_1274583177_6da02cb439b855f7() {
     try {
-      this.testAcroFormsBasicFields();
+      this.TestAcroFormsBasicFields();
     } finally {
     }
   }
@@ -159,7 +159,7 @@ public class TestFields {
   [Xunit.Fact]
   public void __Upstream_0944030997_4316b1edd312dc0f() {
     try {
-      this.testFlags();
+      this.TestFlags();
     } finally {
     }
   }
@@ -167,7 +167,7 @@ public class TestFields {
   [Xunit.Fact]
   public void __Upstream_1078040852_9ab18f502d3073be() {
     try {
-      this.testWidgetMissingRect();
+      this.TestWidgetMissingRect();
     } finally {
     }
   }

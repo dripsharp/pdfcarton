@@ -79,7 +79,7 @@ public class NonSeekableRandomAccessReadInputStream
     }
     if (((this.CurrentBufferPointer
       >= this.bufferBytes[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT])
-      && !(this.fetch()))) {
+      && !(this.Fetch()))) {
       this.__field_isEOF = true;
       return unchecked(-1);
     }
@@ -116,7 +116,7 @@ public class NonSeekableRandomAccessReadInputStream
         this.Position += bytes2Copy;
         numberOfBytesRead += bytes2Copy;
       } else {
-        if (!(this.fetch())) {
+        if (!(this.Fetch())) {
           this.__field_isEOF = true;
           break;
         }
@@ -138,7 +138,7 @@ public class NonSeekableRandomAccessReadInputStream
     }
   }
 
-  private void switchBuffers(int firstBuffer, int secondBuffer) {
+  private void SwitchBuffers(int firstBuffer, int secondBuffer) {
     byte[] tmpBuffer = this.buffers[firstBuffer];
     this.buffers[firstBuffer] = this.buffers[secondBuffer];
     this.buffers[secondBuffer] = tmpBuffer;
@@ -156,13 +156,13 @@ public class NonSeekableRandomAccessReadInputStream
       + global::DripSharp.Runtime.JavaCompat.InputStreamAvailable(this.@is)));
   }
 
-  private bool fetch() {
+  private bool Fetch() {
     this.CheckClosed();
     this.CurrentBufferPointer = 0;
     if ((this.bufferBytes[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.NEXT] > unchecked(-1))) {
-      this.switchBuffers(global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT,
+      this.SwitchBuffers(global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT,
         global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.LAST);
-      this.switchBuffers(global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT,
+      this.SwitchBuffers(global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT,
         global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.NEXT);
       this.bufferBytes[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.NEXT]
         = unchecked(-1);
@@ -188,7 +188,7 @@ public class NonSeekableRandomAccessReadInputStream
         this.bufferBytes[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.LAST]
           = global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.BUFFER_SIZE;
       } else {
-        this.switchBuffers(global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT,
+        this.SwitchBuffers(global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT,
           global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.LAST);
       }
       this.bufferBytes[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT]
@@ -228,9 +228,9 @@ public class NonSeekableRandomAccessReadInputStream
         && (unchecked((bytes - this.CurrentBufferPointer))
         <= this.bufferBytes[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.LAST]))) {
         int remainingBytesToRewind = unchecked((bytes - this.CurrentBufferPointer));
-        this.switchBuffers(global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT,
+        this.SwitchBuffers(global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT,
           global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.NEXT);
-        this.switchBuffers(global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT,
+        this.SwitchBuffers(global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT,
           global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.LAST);
         this.bufferBytes[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.LAST]
           = unchecked(-1);

@@ -53,7 +53,7 @@ public class COSWriterCompressionPool {
       global::DripSharp.Runtime.JavaCompat.Add(cosBaseList, info);
     }
     while (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(cosBaseList)) {
-      cosBaseList = this.addStructure(cosBaseList);
+      cosBaseList = this.AddStructure(cosBaseList);
     }
     this.allDirectObjects.Clear();
     this.queued.Clear();
@@ -61,7 +61,7 @@ public class COSWriterCompressionPool {
     global::DripSharp.Runtime.JavaCompat.SortList(this.topLevelObjects);
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSBase addObjectToPool(global::DripSharp.PdfCarton.Cos.COSObjectKey key,
+  private global::DripSharp.PdfCarton.Cos.COSBase AddObjectToPool(global::DripSharp.PdfCarton.Cos.COSObjectKey key,
     global::DripSharp.PdfCarton.Cos.COSBase @base) {
     global::DripSharp.PdfCarton.Cos.COSBase current
       = ((@base is global::DripSharp.PdfCarton.Cos.COSObject)
@@ -104,49 +104,49 @@ public class COSWriterCompressionPool {
     return current;
   }
 
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> addStructure(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> cosBaseList) {
+  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> AddStructure(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> cosBaseList) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> cosBaseListNext
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSBase>();
     this.queued.Clear();
     foreach (global::DripSharp.PdfCarton.Cos.COSBase cosBase in cosBaseList) {
-      this.addStructure(cosBase, cosBaseListNext);
+      this.AddStructure(cosBase, cosBaseListNext);
     }
     cosBaseList.Clear();
     return cosBaseListNext;
   }
 
   // Adds the elements of current still to be visited to next.
-  private void addStructure(global::DripSharp.PdfCarton.Cos.COSBase current,
+  private void AddStructure(global::DripSharp.PdfCarton.Cos.COSBase current,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> next) {
     global::DripSharp.PdfCarton.Cos.COSBase @base = current;
     if ((!(current.IsDirect()) && ((current is global::DripSharp.PdfCarton.Cos.COSDictionary)
       || (current is global::DripSharp.PdfCarton.Cos.COSArray)))) {
-      @base = this.addObjectToPool(@base.GetKey(), current);
+      @base = this.AddObjectToPool(@base.GetKey(), current);
     } else {
       if ((current is global::DripSharp.PdfCarton.Cos.COSObject)) {
         @base = ((global::DripSharp.PdfCarton.Cos.COSObject)(current!)).GetObject();
         if ((@base != default!)) {
-          @base = this.addObjectToPool(current.GetKey(), current);
+          @base = this.AddObjectToPool(current.GetKey(), current);
         }
       }
     }
     if (@base is global::DripSharp.PdfCarton.Cos.COSArray array) {
       for (int i = 0; i < array.Size(); i++) {
         global::DripSharp.PdfCarton.Cos.COSBase element = array.Get(i);
-        if ((this.filterElement(element) && this.queued.Add(element))) {
+        if ((this.FilterElement(element) && this.queued.Add(element))) {
           next.Add(element);
         }
       }
     } else if (@base is global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
       foreach (global::DripSharp.PdfCarton.Cos.COSBase element in dictionary.GetValues()) {
-        if ((this.filterElement(element) && this.queued.Add(element))) {
+        if ((this.FilterElement(element) && this.queued.Add(element))) {
           next.Add(element);
         }
       }
     }
   }
 
-  private bool filterElement(global::DripSharp.PdfCarton.Cos.COSBase element) {
+  private bool FilterElement(global::DripSharp.PdfCarton.Cos.COSBase element) {
     if ((element is global::DripSharp.PdfCarton.Cos.COSObject)) {
       global::DripSharp.PdfCarton.Cos.COSObject cosObject
         = (global::DripSharp.PdfCarton.Cos.COSObject)(element!);

@@ -26,10 +26,10 @@ internal sealed class PDTrueTypeFontEmbedder
     base.FontDescriptor.SetSymbolic(false);
     base.FontDescriptor.SetNonSymbolic(true);
     dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.FontDesc, base.FontDescriptor);
-    this.setWidths(dict, glyphList);
+    this.SetWidths(dict, glyphList);
   }
 
-  private void setWidths(global::DripSharp.PdfCarton.Cos.COSDictionary font,
+  private void SetWidths(global::DripSharp.PdfCarton.Cos.COSDictionary font,
     global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList glyphList) {
     float scaling = ((float)1000.0F / base.Ttf.GetHeader().GetUnitsPerEm());
     global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable hmtx

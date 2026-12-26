@@ -21,11 +21,11 @@ internal sealed class ASCIIHexFilter : global::DripSharp.PdfCarton.Filters.Filte
     int secondByte;
     while (((firstByte = global::DripSharp.Runtime.JavaCompat.InputStreamRead(encoded))
       != unchecked(-1))) {
-      while (global::DripSharp.PdfCarton.Filters.ASCIIHexFilter.isWhitespace(firstByte)) {
+      while (global::DripSharp.PdfCarton.Filters.ASCIIHexFilter.IsWhitespace(firstByte)) {
         firstByte = global::DripSharp.Runtime.JavaCompat.InputStreamRead(encoded);
       }
       if (((firstByte == unchecked(-1))
-        || global::DripSharp.PdfCarton.Filters.ASCIIHexFilter.isEOD(firstByte))) {
+        || global::DripSharp.PdfCarton.Filters.ASCIIHexFilter.IsEOD(firstByte))) {
         break;
       }
       if ((global::DripSharp.PdfCarton.Filters.ASCIIHexFilter.REVERSE_HEX[firstByte]
@@ -38,7 +38,7 @@ internal sealed class ASCIIHexFilter : global::DripSharp.PdfCarton.Filters.Filte
         * 16));
       secondByte = global::DripSharp.Runtime.JavaCompat.InputStreamRead(encoded);
       if (((secondByte == unchecked(-1))
-        || global::DripSharp.PdfCarton.Filters.ASCIIHexFilter.isEOD(secondByte))) {
+        || global::DripSharp.PdfCarton.Filters.ASCIIHexFilter.IsEOD(secondByte))) {
         global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(decoded, value);
         break;
       }
@@ -55,7 +55,7 @@ internal sealed class ASCIIHexFilter : global::DripSharp.PdfCarton.Filters.Filte
     return new global::DripSharp.PdfCarton.Filters.DecodeResult(parameters);
   }
 
-  private static bool isWhitespace(int c) {
+  private static bool IsWhitespace(int c) {
     switch (c) {
       case var __case_118_14_0 when __case_118_14_0 == 0:
       case var __case_119_14_0 when __case_119_14_0 == 9:
@@ -69,7 +69,7 @@ internal sealed class ASCIIHexFilter : global::DripSharp.PdfCarton.Filters.Filte
     }
   }
 
-  private static bool isEOD(int c) {
+  private static bool IsEOD(int c) {
     return (c == (int)'>');
   }
 

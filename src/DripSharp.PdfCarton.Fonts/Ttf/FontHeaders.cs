@@ -81,28 +81,28 @@ public sealed class FontHeaders {
     this.error = exception;
   }
 
-  internal void setName(string name) {
+  internal void SetName(string name) {
     this.name = name;
   }
 
-  internal void setHeaderMacStyle(int? headerMacStyle) {
+  internal void SetHeaderMacStyle(int? headerMacStyle) {
     this.headerMacStyle = headerMacStyle;
   }
 
-  internal void setOs2Windows(global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable os2Windows) {
+  internal void SetOs2Windows(global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable os2Windows) {
     this.os2Windows = os2Windows;
   }
 
-  internal void setFontFamily(string fontFamily, string fontSubFamily) {
+  internal void SetFontFamily(string fontFamily, string fontSubFamily) {
     this.fontFamily = fontFamily;
     this.fontSubFamily = fontSubFamily;
   }
 
-  internal void setNonOtfGcid142(byte[] nonOtfGcid142) {
+  internal void SetNonOtfGcid142(byte[] nonOtfGcid142) {
     this.nonOtfGcid142 = nonOtfGcid142;
   }
 
-  internal void setIsOTFAndPostScript(bool isOTFAndPostScript) {
+  internal void SetIsOTFAndPostScript(bool isOTFAndPostScript) {
     this.isOTFAndPostScript = isOTFAndPostScript;
   }
 

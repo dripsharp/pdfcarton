@@ -21,9 +21,9 @@ public sealed class PDTransitionMotion {
 
   private PDTransitionMotion() {}
 
-  public static PDTransitionMotion[] values()
+  public static PDTransitionMotion[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<PDTransitionMotion>();
-  public static PDTransitionMotion valueOf(string name)
+  public static PDTransitionMotion ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<PDTransitionMotion>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

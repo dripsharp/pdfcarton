@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
 public class TestExifXmp {
-  internal virtual void testNonStrict() { {
+  internal virtual void TestNonStrict() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "/validxmp/exif.xmp"));
@@ -31,7 +31,7 @@ public class TestExifXmp {
     }
   }
 
-  internal virtual void testGenerate() {
+  internal virtual void TestGenerate() {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
       = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
     global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tmapping = metadata.GetTypeMapping();
@@ -56,7 +56,7 @@ public class TestExifXmp {
   [Xunit.Fact]
   public void __Upstream_0377228327_b911c7410e1853e7() {
     try {
-      this.testGenerate();
+      this.TestGenerate();
     } finally {
     }
   }
@@ -64,7 +64,7 @@ public class TestExifXmp {
   [Xunit.Fact]
   public void __Upstream_3072116612_a34f3c8ef4a4fcac() {
     try {
-      this.testNonStrict();
+      this.TestNonStrict();
     } finally {
     }
   }

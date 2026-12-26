@@ -21,11 +21,11 @@ public sealed class OTFParser : global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser 
     return (global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont)(base.Parse(randomAccessRead)!);
   }
 
-  internal override global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont parse(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream raf) {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont)(base.parse(raf)!);
+  internal override global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont Parse(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream raf) {
+    return (global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont)(base.Parse(raf)!);
   }
 
-  internal override global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont newFont(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream raf) {
+  internal override global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont NewFont(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream raf) {
     return new global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont(raf);
   }
 

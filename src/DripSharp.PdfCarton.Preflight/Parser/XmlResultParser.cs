@@ -15,7 +15,7 @@ public class XmlResultParser {
   }
 
   internal global::System.Xml.XmlElement __JavaFile_Validate(global::DripSharp.Runtime.JavaFile file) {
-    return this.validate(file, file.Name);
+    return this.Validate(file, file.Name);
   }
 
   [global::DripSharp.Runtime.JavaFileBoundary]
@@ -27,20 +27,20 @@ public class XmlResultParser {
 
   internal global::System.Xml.XmlElement __JavaFile_Validate(global::System.Xml.XmlDocument rdocument,
     global::DripSharp.Runtime.JavaFile file) {
-    return this.validate(rdocument, file, file.Name);
+    return this.Validate(rdocument, file, file.Name);
   }
 
-  private global::System.Xml.XmlElement validate(global::DripSharp.Runtime.JavaFile file,
+  private global::System.Xml.XmlElement Validate(global::DripSharp.Runtime.JavaFile file,
     string name) {
     try {
       global::System.Xml.XmlDocument rdocument = new global::System.Xml.XmlDocument();
-      return this.validate(rdocument, file, name);
+      return this.Validate(rdocument, file, name);
     } catch (global::System.Xml.XmlException e) {
       throw new global::System.IO.IOException("Failed to init document builder", e);
     }
   }
 
-  private global::System.Xml.XmlElement validate(global::System.Xml.XmlDocument rdocument,
+  private global::System.Xml.XmlElement Validate(global::System.Xml.XmlDocument rdocument,
     global::DripSharp.Runtime.JavaFile file, string name) {
     string pdfType = global::DripSharp.PdfCarton.Preflight.Format.PdfA1b.GetFname();
     global::DripSharp.PdfCarton.Preflight.ValidationResult result;
@@ -52,7 +52,7 @@ public class XmlResultParser {
         new object[] { (global::DripSharp.Runtime.JavaFile)file });
     } catch (global::System.Exception e) when (e is not global::System.TypeInitializationException) {
       long after__96_18 = global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-      return this.generateFailureResponse(rdocument, name, unchecked((after__96_18 - before)),
+      return this.GenerateFailureResponse(rdocument, name, unchecked((after__96_18 - before)),
         pdfType, e);
     }
     long after__100_14 = global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -81,7 +81,7 @@ public class XmlResultParser {
     preflight.AppendChild(valid);
     global::System.Xml.XmlElement errors = rdocument.CreateElement("errors");
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError,
-      int> cleaned = this.cleanErrorList(result.GetErrorsList());
+      int> cleaned = this.CleanErrorList(result.GetErrorsList());
     preflight.AppendChild(errors);
     int totalCount = 0;
     foreach (global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError,
@@ -110,7 +110,7 @@ public class XmlResultParser {
   }
 
   private global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError,
-    int> cleanErrorList(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> errors) {
+    int> CleanErrorList(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> errors) {
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError,
       int> cleaned
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError,
@@ -122,7 +122,7 @@ public class XmlResultParser {
     return cleaned;
   }
 
-  private global::System.Xml.XmlElement generateFailureResponse(global::System.Xml.XmlDocument rdocument,
+  private global::System.Xml.XmlElement GenerateFailureResponse(global::System.Xml.XmlDocument rdocument,
     string name, long duration, string pdfType, global::System.Exception e) {
     global::System.Xml.XmlElement preflight = this.GenerateResponseSkeleton(rdocument, name,
       duration);

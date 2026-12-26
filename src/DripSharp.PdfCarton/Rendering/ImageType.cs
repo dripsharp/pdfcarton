@@ -34,14 +34,14 @@ public abstract class ImageType {
   public static readonly global::DripSharp.PdfCarton.Rendering.ImageType Bgr
     = new Anonymous_67__177();
 
-  internal abstract int toBufferedImageType();
+  internal abstract int ToBufferedImageType();
 
   private ImageType() {}
 
   private sealed class Anonymous_27__867 : global::DripSharp.PdfCarton.Rendering.ImageType {
     public Anonymous_27__867() {}
 
-    internal override int toBufferedImageType() {
+    internal override int ToBufferedImageType() {
       return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_BINARY;
     }
   }
@@ -49,7 +49,7 @@ public abstract class ImageType {
   private sealed class Anonymous_37__695 : global::DripSharp.PdfCarton.Rendering.ImageType {
     public Anonymous_37__695() {}
 
-    internal override int toBufferedImageType() {
+    internal override int ToBufferedImageType() {
       return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY;
     }
   }
@@ -57,7 +57,7 @@ public abstract class ImageType {
   private sealed class Anonymous_47__524 : global::DripSharp.PdfCarton.Rendering.ImageType {
     public Anonymous_47__524() {}
 
-    internal override int toBufferedImageType() {
+    internal override int ToBufferedImageType() {
       return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB;
     }
   }
@@ -65,7 +65,7 @@ public abstract class ImageType {
   private sealed class Anonymous_57__347 : global::DripSharp.PdfCarton.Rendering.ImageType {
     public Anonymous_57__347() {}
 
-    internal override int toBufferedImageType() {
+    internal override int ToBufferedImageType() {
       return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB;
     }
   }
@@ -73,14 +73,14 @@ public abstract class ImageType {
   private sealed class Anonymous_67__177 : global::DripSharp.PdfCarton.Rendering.ImageType {
     public Anonymous_67__177() {}
 
-    internal override int toBufferedImageType() {
+    internal override int ToBufferedImageType() {
       return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR;
     }
   }
 
-  public static ImageType[] values()
+  public static ImageType[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<ImageType>();
-  public static ImageType valueOf(string name)
+  public static ImageType ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<ImageType>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

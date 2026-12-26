@@ -7,7 +7,7 @@ namespace DripSharp.PdfCarton.Fonts.Afm;
 public class AFMParserTest {
   public const string HelveticaAfm = "src/test/resources/afm/Helvetica.afm";
 
-  internal virtual void testStartFontMetrics() {
+  internal virtual void TestStartFontMetrics() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => new global::DripSharp.PdfCarton.Fonts.Afm.AFMParser(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(global::DripSharp.Runtime.JavaCompat.StringGetBytes("huhu",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII))).Parse(),
@@ -16,7 +16,7 @@ public class AFMParserTest {
       global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.StartFontMetrics)));
   }
 
-  internal virtual void testEndFontMetrics() { {
+  internal virtual void TestEndFontMetrics() { {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         "src/test/resources/afm/NoEndFontMetrics.afm"));
@@ -40,7 +40,7 @@ public class AFMParserTest {
     }
   }
 
-  internal virtual void testMalformedFloat() { {
+  internal virtual void TestMalformedFloat() { {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         "src/test/resources/afm/MalformedFloat.afm"));
@@ -65,7 +65,7 @@ public class AFMParserTest {
     }
   }
 
-  internal virtual void testMalformedInteger() { {
+  internal virtual void TestMalformedInteger() { {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         "src/test/resources/afm/MalformedInteger.afm"));
@@ -90,7 +90,7 @@ public class AFMParserTest {
     }
   }
 
-  internal virtual void testHelveticaFontMetrics() { {
+  internal virtual void TestHelveticaFontMetrics() { {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParserTest.HelveticaAfm));
@@ -98,7 +98,7 @@ public class AFMParserTest {
       try {
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParser parser
           = new global::DripSharp.PdfCarton.Fonts.Afm.AFMParser(@is);
-        this.checkHelveticaFontMetrics(parser.Parse());
+        this.CheckHelveticaFontMetrics(parser.Parse());
       } catch (global::System.Exception __dripsharpCaught_96_26_0) {
         __dripsharpPrimary_96_26_0 = __dripsharpCaught_96_26_0;
         throw;
@@ -108,7 +108,7 @@ public class AFMParserTest {
     }
   }
 
-  internal virtual void testHelveticaCharMetrics() { {
+  internal virtual void TestHelveticaCharMetrics() { {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParserTest.HelveticaAfm));
@@ -117,7 +117,7 @@ public class AFMParserTest {
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParser parser
           = new global::DripSharp.PdfCarton.Fonts.Afm.AFMParser(@is);
         global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics = parser.Parse();
-        this.checkHelveticaCharMetrics(fontMetrics.GetCharMetrics());
+        this.CheckHelveticaCharMetrics(fontMetrics.GetCharMetrics());
       } catch (global::System.Exception __dripsharpCaught_106_26_0) {
         __dripsharpPrimary_106_26_0 = __dripsharpCaught_106_26_0;
         throw;
@@ -127,7 +127,7 @@ public class AFMParserTest {
     }
   }
 
-  internal virtual void testHelveticaKernPairs() { {
+  internal virtual void TestHelveticaKernPairs() { {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParserTest.HelveticaAfm));
@@ -140,10 +140,10 @@ public class AFMParserTest {
           = fontMetrics.GetKernPairs();
         global::DripSharp.Testing.JavaAssertions.Equal(2705,
           global::DripSharp.Runtime.JavaCompat.CollectionCount(kernPairs), null);
-        this.checkKernPair(kernPairs, global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+        this.CheckKernPair(kernPairs, global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           "A"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Ucircumflex"),
           (float)(unchecked(-50)), (float)(0));
-        this.checkKernPair(kernPairs, global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+        this.CheckKernPair(kernPairs, global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           "W"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "agrave"),
           (float)(unchecked(-40)), (float)(0));
         global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.GetKernPairs0()),
@@ -161,7 +161,7 @@ public class AFMParserTest {
     }
   }
 
-  internal virtual void testHelveticaFontMetricsReducedDataset() { {
+  internal virtual void TestHelveticaFontMetricsReducedDataset() { {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParserTest.HelveticaAfm));
@@ -169,7 +169,7 @@ public class AFMParserTest {
       try {
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParser parser
           = new global::DripSharp.PdfCarton.Fonts.Afm.AFMParser(@is);
-        this.checkHelveticaFontMetrics(parser.Parse(true));
+        this.CheckHelveticaFontMetrics(parser.Parse(true));
       } catch (global::System.Exception __dripsharpCaught_143_26_0) {
         __dripsharpPrimary_143_26_0 = __dripsharpCaught_143_26_0;
         throw;
@@ -179,7 +179,7 @@ public class AFMParserTest {
     }
   }
 
-  internal virtual void testHelveticaCharMetricsReducedDataset() { {
+  internal virtual void TestHelveticaCharMetricsReducedDataset() { {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParserTest.HelveticaAfm));
@@ -188,7 +188,7 @@ public class AFMParserTest {
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParser parser
           = new global::DripSharp.PdfCarton.Fonts.Afm.AFMParser(@is);
         global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics = parser.Parse(true);
-        this.checkHelveticaCharMetrics(fontMetrics.GetCharMetrics());
+        this.CheckHelveticaCharMetrics(fontMetrics.GetCharMetrics());
       } catch (global::System.Exception __dripsharpCaught_153_26_0) {
         __dripsharpPrimary_153_26_0 = __dripsharpCaught_153_26_0;
         throw;
@@ -198,7 +198,7 @@ public class AFMParserTest {
     }
   }
 
-  internal virtual void testHelveticaKernPairsReducedDataset() { {
+  internal virtual void TestHelveticaKernPairsReducedDataset() { {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParserTest.HelveticaAfm));
@@ -224,7 +224,7 @@ public class AFMParserTest {
     }
   }
 
-  private void checkHelveticaCharMetrics(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.CharMetric> charMetrics) {
+  private void CheckHelveticaCharMetrics(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.CharMetric> charMetrics) {
     global::DripSharp.Testing.JavaAssertions.Equal(315,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(charMetrics), null);
     global::DripSharp.Runtime.JavaOptional<global::DripSharp.PdfCarton.Fonts.Afm.CharMetric> space
@@ -234,7 +234,7 @@ public class AFMParserTest {
     global::DripSharp.PdfCarton.Fonts.Afm.CharMetric spaceCharMetric = space.Get();
     global::DripSharp.Testing.JavaAssertions.Equal(278.0F, spaceCharMetric.GetWx(), null, 0.0F);
     global::DripSharp.Testing.JavaAssertions.Equal(32, spaceCharMetric.GetCharacterCode(), null);
-    this.checkBBox(spaceCharMetric.GetBoundingBox(), (float)(0), (float)(0), (float)(0),
+    this.CheckBBox(spaceCharMetric.GetBoundingBox(), (float)(0), (float)(0), (float)(0),
       (float)(0));
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(spaceCharMetric.GetLigatures()),
       null);
@@ -249,7 +249,7 @@ public class AFMParserTest {
     global::DripSharp.PdfCarton.Fonts.Afm.CharMetric ringCharMetric = ring.Get();
     global::DripSharp.Testing.JavaAssertions.Equal(333.0F, ringCharMetric.GetWx(), null, 0.0F);
     global::DripSharp.Testing.JavaAssertions.Equal(202, ringCharMetric.GetCharacterCode(), null);
-    this.checkBBox(ringCharMetric.GetBoundingBox(), (float)(75), (float)(572), (float)(259),
+    this.CheckBBox(ringCharMetric.GetBoundingBox(), (float)(75), (float)(572), (float)(259),
       (float)(756));
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(ringCharMetric.GetLigatures()),
       null);
@@ -259,13 +259,13 @@ public class AFMParserTest {
     global::DripSharp.Testing.JavaAssertions.Null(ringCharMetric.GetVv(), null);
   }
 
-  private void checkHelveticaFontMetrics(global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics) {
+  private void CheckHelveticaFontMetrics(global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics) {
     global::DripSharp.Testing.JavaAssertions.Equal(4.1F, fontMetrics.GetAFMVersion(), null, 0.0F);
     global::DripSharp.Testing.JavaAssertions.Equal("Helvetica", fontMetrics.GetFontName(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Helvetica", fontMetrics.GetFullName(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Helvetica", fontMetrics.GetFamilyName(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Medium", fontMetrics.GetWeight(), null);
-    this.checkBBox(fontMetrics.GetFontBBox(), -166.0F, -225.0F, 1000.0F, 931.0F);
+    this.CheckBBox(fontMetrics.GetFontBBox(), -166.0F, -225.0F, 1000.0F, 931.0F);
     global::DripSharp.Testing.JavaAssertions.Equal("002.000", fontMetrics.GetFontVersion(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Copyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated.  All Rights Reserved.Helvetica is a trademark of Linotype-Hell AG and/or its subsidiaries.",
       fontMetrics.GetNotice(), null);
@@ -303,7 +303,7 @@ public class AFMParserTest {
     global::DripSharp.Testing.JavaAssertions.False(fontMetrics.GetIsFixedPitch(), null);
   }
 
-  private void checkBBox(global::DripSharp.PdfCarton.Fonts.Util.BoundingBox bBox, float lowerX,
+  private void CheckBBox(global::DripSharp.PdfCarton.Fonts.Util.BoundingBox bBox, float lowerX,
     float lowerY, float upperX, float upperY) {
     global::DripSharp.Testing.JavaAssertions.NotNull(bBox, null);
     global::DripSharp.Testing.JavaAssertions.Equal(lowerX, bBox.GetLowerLeftX(), null, 0.0F);
@@ -312,7 +312,7 @@ public class AFMParserTest {
     global::DripSharp.Testing.JavaAssertions.Equal(upperY, bBox.GetUpperRightY(), null, 0.0F);
   }
 
-  private void checkKernPair(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> kernPairs,
+  private void CheckKernPair(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> kernPairs,
     string firstKernChar, string secondKernChar, float x, float y) {
     global::DripSharp.Runtime.JavaOptional<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> kernPair
       = global::DripSharp.Runtime.JavaCompat.FindFirstOptional(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(kernPairs),
@@ -327,7 +327,7 @@ public class AFMParserTest {
   [Xunit.Fact]
   public void __Upstream_3582781131_410e1d71d70953fe() {
     try {
-      this.testEndFontMetrics();
+      this.TestEndFontMetrics();
     } finally {
     }
   }
@@ -335,7 +335,7 @@ public class AFMParserTest {
   [Xunit.Fact]
   public void __Upstream_1111395054_e6fc38871c1dd1ff() {
     try {
-      this.testHelveticaCharMetrics();
+      this.TestHelveticaCharMetrics();
     } finally {
     }
   }
@@ -343,7 +343,7 @@ public class AFMParserTest {
   [Xunit.Fact]
   public void __Upstream_0339911016_3364426f2a7bcfe4() {
     try {
-      this.testHelveticaCharMetricsReducedDataset();
+      this.TestHelveticaCharMetricsReducedDataset();
     } finally {
     }
   }
@@ -351,7 +351,7 @@ public class AFMParserTest {
   [Xunit.Fact]
   public void __Upstream_0103462869_eecefff6015dd2e9() {
     try {
-      this.testHelveticaFontMetrics();
+      this.TestHelveticaFontMetrics();
     } finally {
     }
   }
@@ -359,7 +359,7 @@ public class AFMParserTest {
   [Xunit.Fact]
   public void __Upstream_1450094095_747e34df4e0b1773() {
     try {
-      this.testHelveticaFontMetricsReducedDataset();
+      this.TestHelveticaFontMetricsReducedDataset();
     } finally {
     }
   }
@@ -367,7 +367,7 @@ public class AFMParserTest {
   [Xunit.Fact]
   public void __Upstream_2470891524_5bbfc4c6155e682a() {
     try {
-      this.testHelveticaKernPairs();
+      this.TestHelveticaKernPairs();
     } finally {
     }
   }
@@ -375,7 +375,7 @@ public class AFMParserTest {
   [Xunit.Fact]
   public void __Upstream_3553183742_b2f2bc6edae127cd() {
     try {
-      this.testHelveticaKernPairsReducedDataset();
+      this.TestHelveticaKernPairsReducedDataset();
     } finally {
     }
   }
@@ -383,7 +383,7 @@ public class AFMParserTest {
   [Xunit.Fact]
   public void __Upstream_0221691027_1282cbb067aa1abd() {
     try {
-      this.testMalformedFloat();
+      this.TestMalformedFloat();
     } finally {
     }
   }
@@ -391,7 +391,7 @@ public class AFMParserTest {
   [Xunit.Fact]
   public void __Upstream_1021209013_334e299826bfdc2f() {
     try {
-      this.testMalformedInteger();
+      this.TestMalformedInteger();
     } finally {
     }
   }
@@ -399,7 +399,7 @@ public class AFMParserTest {
   [Xunit.Fact]
   public void __Upstream_2611575908_28367511b84df86f() {
     try {
-      this.testStartFontMetrics();
+      this.TestStartFontMetrics();
     } finally {
     }
   }

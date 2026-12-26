@@ -83,7 +83,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   public const string Urgency = "Urgency";
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.URIType GetAncestorIDProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.URIType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Ancestorid,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.URIType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Ancestorid,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.URIType));
   }
 
@@ -104,7 +104,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetAuthorsPositionProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.AuthorsPosition,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.AuthorsPosition,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -125,7 +125,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetCaptionWriterProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.CaptionWriter,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.CaptionWriter,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -146,7 +146,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetCategoryProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Category,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Category,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -167,7 +167,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetCityProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.City,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.City,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -188,7 +188,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.IntegerType GetColorModeProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.IntegerType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.ColorMode,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.IntegerType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.ColorMode,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.IntegerType));
   }
 
@@ -209,7 +209,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetCountryProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Country,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Country,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -230,7 +230,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetCreditProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Credit,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Credit,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -251,7 +251,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.DateType GetDateCreatedProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.DateType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.DateCreated,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.DateType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.DateCreated,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType));
   }
 
@@ -277,7 +277,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetDocumentAncestorsProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.DocumentAncestors,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.DocumentAncestors,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
   }
 
@@ -286,7 +286,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetHeadlineProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Headline,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Headline,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -307,7 +307,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetHistoryProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.History,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.History,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -328,7 +328,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetICCProfileProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.IccProfile,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.IccProfile,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -349,7 +349,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetInstructionsProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Instructions,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Instructions,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -370,7 +370,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetSourceProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Source,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Source,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -391,7 +391,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetStateProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.State,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.State,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -412,7 +412,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetSupplementalCategoriesProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.SupplementalCategories,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.SupplementalCategories,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -468,7 +468,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetTransmissionReferenceProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.TransmissionReference,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.TransmissionReference,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -489,7 +489,7 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.IntegerType GetUrgencyProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.IntegerType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Urgency,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.IntegerType>(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema.Urgency,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.IntegerType));
   }
 

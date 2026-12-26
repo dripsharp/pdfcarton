@@ -24,7 +24,7 @@ public class CMapParser {
   }
 
   public virtual global::DripSharp.PdfCarton.Fonts.Cmap.CMap ParsePredefined(string name) { {
-      global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead = this.getExternalCMap(name);
+      global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead = this.GetExternalCMap(name);
       global::System.Exception __dripsharpPrimary_71_31_0 = null!;
       try {
         this.strictMode = false;
@@ -44,7 +44,7 @@ public class CMapParser {
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap result
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMap();
     object previousToken = default!;
-    object token = this.parseNextToken(randomAccessRead);
+    object token = this.ParseNextToken(randomAccessRead);
     while ((token != default!)) {
       if ((token is global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)) {
         global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator op
@@ -54,33 +54,33 @@ public class CMapParser {
         }
         if ((global::DripSharp.Runtime.JavaCompat.Equals(op.op, "usecmap")
           && (previousToken! is global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName))) {
-          this.parseUsecmap((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)(previousToken!),
+          this.ParseUsecmap((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)(previousToken!),
             result);
         } else {
           if ((previousToken! is global::System.IConvertible)) {
             if (global::DripSharp.Runtime.JavaCompat.Equals(op.op,
               "begincodespacerange")) {
-              this.parseBegincodespacerange((global::System.IConvertible)(previousToken!),
+              this.ParseBegincodespacerange((global::System.IConvertible)(previousToken!),
                 randomAccessRead, result);
             } else {
               if (global::DripSharp.Runtime.JavaCompat.Equals(op.op,
                 "beginbfchar")) {
-                this.parseBeginbfchar((global::System.IConvertible)(previousToken!),
+                this.ParseBeginbfchar((global::System.IConvertible)(previousToken!),
                   randomAccessRead, result);
               } else {
                 if (global::DripSharp.Runtime.JavaCompat.Equals(op.op,
                   "beginbfrange")) {
-                  this.parseBeginbfrange((global::System.IConvertible)(previousToken!),
+                  this.ParseBeginbfrange((global::System.IConvertible)(previousToken!),
                     randomAccessRead, result);
                 } else {
                   if (global::DripSharp.Runtime.JavaCompat.Equals(op.op,
                     "begincidchar")) {
-                    this.parseBegincidchar((global::System.IConvertible)(previousToken!),
+                    this.ParseBegincidchar((global::System.IConvertible)(previousToken!),
                       randomAccessRead, result);
                   } else {
                     if ((global::DripSharp.Runtime.JavaCompat.Equals(op.op,
                       "begincidrange") && (previousToken! is int))) {
-                      this.parseBegincidrange((int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)previousToken)),
+                      this.ParseBegincidrange((int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)previousToken)),
                         randomAccessRead, result);
                     }
                   }
@@ -91,24 +91,24 @@ public class CMapParser {
         }
       } else {
         if ((token is global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)) {
-          this.parseLiteralName((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)(token!),
+          this.ParseLiteralName((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)(token!),
             randomAccessRead, result);
         }
       }
       previousToken = token;
-      token = this.parseNextToken(randomAccessRead);
+      token = this.ParseNextToken(randomAccessRead);
     }
     return result;
   }
 
-  private void parseUsecmap(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName useCmapName,
+  private void ParseUsecmap(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName useCmapName,
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap result) { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead
-        = this.getExternalCMap(useCmapName.name);
+        = this.GetExternalCMap(useCmapName.name);
       global::System.Exception __dripsharpPrimary_142_31_0 = null!;
       try {
         global::DripSharp.PdfCarton.Fonts.Cmap.CMap useCMap = this.Parse(randomAccessRead);
-        result.useCmap(useCMap);
+        result.UseCmap(useCMap);
       } catch (global::System.Exception __dripsharpCaught_142_31_0) {
         __dripsharpPrimary_142_31_0 = __dripsharpCaught_142_31_0;
         throw;
@@ -119,26 +119,26 @@ public class CMapParser {
     }
   }
 
-  private void parseLiteralName(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName literal,
+  private void ParseLiteralName(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName literal,
     global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap result) {
     switch (literal.name) {
       case var __case_154_18_0 when global::System.Object.Equals(__case_154_18_0, "WMode"): {
-          object next__156_24 = this.parseNextToken(randomAccessRead);
+          object next__156_24 = this.ParseNextToken(randomAccessRead);
           if ((next__156_24 is int)) {
             result.SetWMode((int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)next__156_24)));
           }
           break;
         }
       case var __case_163_18_0 when global::System.Object.Equals(__case_163_18_0, "CMapName"): {
-          object next__165_24 = this.parseNextToken(randomAccessRead);
+          object next__165_24 = this.ParseNextToken(randomAccessRead);
           if ((next__165_24 is global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)) {
             result.SetName(((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)(next__165_24!)).name);
           }
           break;
         }
       case var __case_172_18_0 when global::System.Object.Equals(__case_172_18_0, "CMapVersion"): {
-          object next__174_24 = this.parseNextToken(randomAccessRead);
+          object next__174_24 = this.ParseNextToken(randomAccessRead);
           if ((next__174_24 is global::System.IConvertible)) {
             result.SetVersion(global::DripSharp.Runtime.JavaCompat.StringValueOf(next__174_24));
           } else {
@@ -149,28 +149,28 @@ public class CMapParser {
           break;
         }
       case var __case_185_18_0 when global::System.Object.Equals(__case_185_18_0, "CMapType"): {
-          object next__187_24 = this.parseNextToken(randomAccessRead);
+          object next__187_24 = this.ParseNextToken(randomAccessRead);
           if ((next__187_24 is int)) {
             result.SetType((int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)next__187_24)));
           }
           break;
         }
       case var __case_194_18_0 when global::System.Object.Equals(__case_194_18_0, "Registry"): {
-          object next__196_24 = this.parseNextToken(randomAccessRead);
+          object next__196_24 = this.ParseNextToken(randomAccessRead);
           if ((next__196_24 is string)) {
             result.SetRegistry((string)(next__196_24!));
           }
           break;
         }
       case var __case_203_18_0 when global::System.Object.Equals(__case_203_18_0, "Ordering"): {
-          object next__205_24 = this.parseNextToken(randomAccessRead);
+          object next__205_24 = this.ParseNextToken(randomAccessRead);
           if ((next__205_24 is string)) {
             result.SetOrdering((string)(next__205_24!));
           }
           break;
         }
       case var __case_212_18_0 when global::System.Object.Equals(__case_212_18_0, "Supplement"): {
-          object next__214_24 = this.parseNextToken(randomAccessRead);
+          object next__214_24 = this.ParseNextToken(randomAccessRead);
           if ((next__214_24 is int)) {
             result.SetSupplement((int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)next__214_24)));
           }
@@ -181,7 +181,7 @@ public class CMapParser {
     }
   }
 
-  private void checkExpectedOperator(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator @operator,
+  private void CheckExpectedOperator(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator @operator,
     string expectedOperatorName, string rangeName) {
     if (!global::DripSharp.Runtime.JavaCompat.Equals(@operator.op,
       expectedOperatorName)) {
@@ -190,14 +190,14 @@ public class CMapParser {
     }
   }
 
-  private void parseBegincodespacerange(global::System.IConvertible cosCount,
+  private void ParseBegincodespacerange(global::System.IConvertible cosCount,
     global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap result) {
     for (int j = 0;
       (j < global::DripSharp.Runtime.JavaCompat.NumberIntValue(cosCount)); j++) {
-      object nextToken = this.parseNextToken(randomAccessRead);
+      object nextToken = this.ParseNextToken(randomAccessRead);
       if ((nextToken is global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)) {
-        this.checkExpectedOperator((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)(nextToken!),
+        this.CheckExpectedOperator((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)(nextToken!),
           "endcodespacerange", "codespacerange");
         break;
       }
@@ -205,9 +205,9 @@ public class CMapParser {
         throw new global::System.IO.IOException("start range missing");
       }
       byte[] startRange = (byte[])(nextToken!);
-      byte[] endRange = this.parseByteArray(randomAccessRead);
+      byte[] endRange = this.ParseByteArray(randomAccessRead);
       try {
-        result.addCodespaceRange(new global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange(startRange,
+        result.AddCodespaceRange(new global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange(startRange,
           endRange));
       } catch (global::System.ArgumentException ex) {
         throw new global::System.IO.IOException(null, ex);
@@ -215,14 +215,14 @@ public class CMapParser {
     }
   }
 
-  private void parseBeginbfchar(global::System.IConvertible cosCount,
+  private void ParseBeginbfchar(global::System.IConvertible cosCount,
     global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap result) {
     for (int j = 0;
       (j < global::DripSharp.Runtime.JavaCompat.NumberIntValue(cosCount)); j++) {
-      object nextToken = this.parseNextToken(randomAccessRead);
+      object nextToken = this.ParseNextToken(randomAccessRead);
       if ((nextToken is global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)) {
-        this.checkExpectedOperator((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)(nextToken!),
+        this.CheckExpectedOperator((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)(nextToken!),
           "endbfchar", "bfchar");
         break;
       }
@@ -230,15 +230,15 @@ public class CMapParser {
         throw new global::System.IO.IOException("input code missing");
       }
       byte[] inputCode = (byte[])(nextToken!);
-      nextToken = this.parseNextToken(randomAccessRead);
+      nextToken = this.ParseNextToken(randomAccessRead);
       if ((nextToken is byte[])) {
         byte[] bytes = (byte[])(nextToken!);
         string value
-          = global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.createStringFromBytes(bytes);
-        result.addCharMapping(inputCode, value);
+          = global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.CreateStringFromBytes(bytes);
+        result.AddCharMapping(inputCode, value);
       } else {
         if ((nextToken is global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)) {
-          result.addCharMapping(inputCode,
+          result.AddCharMapping(inputCode,
             ((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)(nextToken!)).name);
         } else {
           throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Error parsing CMap beginbfchar, expected{COSString ",
@@ -248,13 +248,13 @@ public class CMapParser {
     }
   }
 
-  private void parseBegincidrange(int numberOfLines,
+  private void ParseBegincidrange(int numberOfLines,
     global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap result) {
     for (int n = 0; (n < numberOfLines); n++) {
-      object nextToken = this.parseNextToken(randomAccessRead);
+      object nextToken = this.ParseNextToken(randomAccessRead);
       if ((nextToken is global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)) {
-        this.checkExpectedOperator((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)(nextToken!),
+        this.CheckExpectedOperator((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)(nextToken!),
           "endcidrange", "cidrange");
         break;
       }
@@ -262,14 +262,14 @@ public class CMapParser {
         throw new global::System.IO.IOException("start code missing");
       }
       byte[] startCode = (byte[])(nextToken!);
-      byte[] endCode = this.parseByteArray(randomAccessRead);
+      byte[] endCode = this.ParseByteArray(randomAccessRead);
       int mappedCode
-        = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(this.parseInteger(randomAccessRead));
+        = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(this.ParseInteger(randomAccessRead));
       if ((startCode.Length == endCode.Length)) {
         if (global::DripSharp.Runtime.JavaCompat.ArrayEquals(startCode, endCode)) {
-          result.addCIDMapping(startCode, mappedCode);
+          result.AddCIDMapping(startCode, mappedCode);
         } else {
-          result.addCIDRange(startCode, endCode, mappedCode);
+          result.AddCIDRange(startCode, endCode, mappedCode);
         }
       } else {
         throw new global::System.IO.IOException("Error : ~cidrange values must not have different byte lengths");
@@ -277,14 +277,14 @@ public class CMapParser {
     }
   }
 
-  private void parseBegincidchar(global::System.IConvertible cosCount,
+  private void ParseBegincidchar(global::System.IConvertible cosCount,
     global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap result) {
     for (int j = 0;
       (j < global::DripSharp.Runtime.JavaCompat.NumberIntValue(cosCount)); j++) {
-      object nextToken = this.parseNextToken(randomAccessRead);
+      object nextToken = this.ParseNextToken(randomAccessRead);
       if ((nextToken is global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)) {
-        this.checkExpectedOperator((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)(nextToken!),
+        this.CheckExpectedOperator((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)(nextToken!),
           "endcidchar", "cidchar");
         break;
       }
@@ -293,19 +293,19 @@ public class CMapParser {
       }
       byte[] inputCode = (byte[])(nextToken!);
       int mappedCID
-        = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(this.parseInteger(randomAccessRead));
-      result.addCIDMapping(inputCode, mappedCID);
+        = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(this.ParseInteger(randomAccessRead));
+      result.AddCIDMapping(inputCode, mappedCID);
     }
   }
 
-  private void parseBeginbfrange(global::System.IConvertible cosCount,
+  private void ParseBeginbfrange(global::System.IConvertible cosCount,
     global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap result) {
     for (int j = 0;
       (j < global::DripSharp.Runtime.JavaCompat.NumberIntValue(cosCount)); j++) {
-      object nextToken = this.parseNextToken(randomAccessRead);
+      object nextToken = this.ParseNextToken(randomAccessRead);
       if ((nextToken is global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)) {
-        this.checkExpectedOperator((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)(nextToken!),
+        this.CheckExpectedOperator((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)(nextToken!),
           "endbfrange", "bfrange");
         break;
       }
@@ -313,9 +313,9 @@ public class CMapParser {
         throw new global::System.IO.IOException("start code missing");
       }
       byte[] startCode = (byte[])(nextToken!);
-      nextToken = this.parseNextToken(randomAccessRead);
+      nextToken = this.ParseNextToken(randomAccessRead);
       if ((nextToken is global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)) {
-        this.checkExpectedOperator((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)(nextToken!),
+        this.CheckExpectedOperator((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)(nextToken!),
           "endbfrange", "bfrange");
         break;
       }
@@ -323,19 +323,19 @@ public class CMapParser {
         throw new global::System.IO.IOException("end code missing");
       }
       byte[] endCode = (byte[])(nextToken!);
-      int start = global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(startCode);
-      int end = global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(endCode);
+      int start = global::DripSharp.PdfCarton.Fonts.Cmap.CMap.ToInt(startCode);
+      int end = global::DripSharp.PdfCarton.Fonts.Cmap.CMap.ToInt(endCode);
       if ((end < start)) {
         break;
       }
-      nextToken = this.parseNextToken(randomAccessRead);
+      nextToken = this.ParseNextToken(randomAccessRead);
       if ((nextToken is global::System.Collections.Generic.IList<object>)) {
         global::System.Collections.Generic.IList<byte[]> array
           = global::DripSharp.Runtime.JavaCompat.CastList<byte[]>(nextToken);
         if ((!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(array)
           && (global::DripSharp.Runtime.JavaCompat.CollectionCount(array)
           >= unchecked((end - start))))) {
-          this.addMappingFrombfrange(result, startCode, array);
+          this.AddMappingFrombfrange(result, startCode, array);
         }
       } else {
         if ((nextToken is byte[])) {
@@ -348,10 +348,10 @@ public class CMapParser {
                 startCode[1] = unchecked((byte)(0));
                 tokenBytes[0] = unchecked((byte)(unchecked((byte)(i))));
                 tokenBytes[1] = unchecked((byte)(0));
-                this.addMappingFrombfrange(result, startCode, 256, tokenBytes);
+                this.AddMappingFrombfrange(result, startCode, 256, tokenBytes);
               }
             } else {
-              this.addMappingFrombfrange(result, startCode, unchecked((unchecked((end - start))
+              this.AddMappingFrombfrange(result, startCode, unchecked((unchecked((end - start))
                 + 1)), tokenBytes);
             }
           }
@@ -360,13 +360,13 @@ public class CMapParser {
     }
   }
 
-  private void addMappingFrombfrange(global::DripSharp.PdfCarton.Fonts.Cmap.CMap cmap,
+  private void AddMappingFrombfrange(global::DripSharp.PdfCarton.Fonts.Cmap.CMap cmap,
     byte[] startCode, global::System.Collections.Generic.IList<byte[]> tokenBytesList) {
     foreach (byte[] tokenBytes in tokenBytesList) {
       string value
-        = global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.createStringFromBytes(tokenBytes);
-      cmap.addCharMapping(startCode, value);
-      global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.increment(startCode,
+        = global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.CreateStringFromBytes(tokenBytes);
+      cmap.AddCharMapping(startCode, value);
+      global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Increment(startCode,
         unchecked((startCode.Length - 1)), false);
     }
   }
@@ -376,25 +376,25 @@ public class CMapParser {
 
   private int rangeMappings;
 
-  private void addMappingFrombfrange(global::DripSharp.PdfCarton.Fonts.Cmap.CMap cmap,
+  private void AddMappingFrombfrange(global::DripSharp.PdfCarton.Fonts.Cmap.CMap cmap,
     byte[] startCode, int values, byte[] tokenBytes) {
     for (int i = 0; (i < values); i++) {
       if ((++this.rangeMappings > maxRangeMappings)) {
         throw new global::System.IO.IOException("Too many mappings in bfrange");
       }
       string value
-        = global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.createStringFromBytes(tokenBytes);
-      cmap.addCharMapping(startCode, value);
-      if (!(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.increment(tokenBytes,
+        = global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.CreateStringFromBytes(tokenBytes);
+      cmap.AddCharMapping(startCode, value);
+      if (!(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Increment(tokenBytes,
         unchecked((tokenBytes.Length - 1)), this.strictMode))) {
         break;
       }
-      global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.increment(startCode,
+      global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Increment(startCode,
         unchecked((startCode.Length - 1)), false);
     }
   }
 
-  private global::DripSharp.PdfCarton.IO.RandomAccessRead getExternalCMap(string name) {
+  private global::DripSharp.PdfCarton.IO.RandomAccessRead GetExternalCMap(string name) {
     global::System.IO.Stream @is
       = global::DripSharp.Runtime.JavaCompat.ClassGetResourceAsStream(((object)(this)).GetType(),
       name);
@@ -405,7 +405,7 @@ public class CMapParser {
     return global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(@is);
   }
 
-  private object parseNextToken(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
+  private object ParseNextToken(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     int nextByte = randomAccessRead.Read();
     while (((((nextByte == 9) || (nextByte == 32)) || (nextByte == 13)) || (nextByte == 10))) {
@@ -413,9 +413,9 @@ public class CMapParser {
     }
     switch (nextByte) {
       case var __case_496_14_0 when __case_496_14_0 == '%':
-        return this.readLine(randomAccessRead, nextByte);
+        return this.ReadLine(randomAccessRead, nextByte);
       case var __case_498_14_0 when __case_498_14_0 == '(':
-        return this.readString(randomAccessRead);
+        return this.ReadString(randomAccessRead);
       case var __case_500_14_0 when __case_500_14_0 == '>':
         if ((randomAccessRead.Read() == (int)'>')) {
           return global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.MARK_END_OF_DICTIONARY;
@@ -425,11 +425,11 @@ public class CMapParser {
       case var __case_509_14_0 when __case_509_14_0 == ']':
         return global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.MARK_END_OF_ARRAY;
       case var __case_511_14_0 when __case_511_14_0 == '[':
-        return this.readArray(randomAccessRead);
+        return this.ReadArray(randomAccessRead);
       case var __case_513_14_0 when __case_513_14_0 == '<':
-        return this.readDictionary(randomAccessRead);
+        return this.ReadDictionary(randomAccessRead);
       case var __case_515_14_0 when __case_515_14_0 == '/':
-        return this.readLiteralName(randomAccessRead);
+        return this.ReadLiteralName(randomAccessRead);
       case var __case_517_14_0 when __case_517_14_0 == unchecked(-1): {
           break;
         }
@@ -443,15 +443,15 @@ public class CMapParser {
       case var __case_529_14_0 when __case_529_14_0 == '7':
       case var __case_530_14_0 when __case_530_14_0 == '8':
       case var __case_531_14_0 when __case_531_14_0 == '9':
-        return this.readNumber(randomAccessRead, nextByte);
+        return this.ReadNumber(randomAccessRead, nextByte);
       default:
-        return this.readOperator(randomAccessRead, nextByte);
+        return this.ReadOperator(randomAccessRead, nextByte);
     }
     return default!;
   }
 
-  private int? parseInteger(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
-    object nextToken = this.parseNextToken(randomAccessRead);
+  private int? ParseInteger(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
+    object nextToken = this.ParseNextToken(randomAccessRead);
     if ((nextToken == default!)) {
       throw new global::System.IO.IOException("expected integer value is missing");
     }
@@ -461,8 +461,8 @@ public class CMapParser {
     throw new global::System.IO.IOException("invalid type for next token");
   }
 
-  private byte[] parseByteArray(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
-    object nextToken = this.parseNextToken(randomAccessRead);
+  private byte[] ParseByteArray(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
+    object nextToken = this.ParseNextToken(randomAccessRead);
     if ((nextToken == default!)) {
       throw new global::System.IO.IOException("expected byte[] value is missing");
     }
@@ -472,20 +472,20 @@ public class CMapParser {
     throw new global::System.IO.IOException("invalid type for next token");
   }
 
-  private global::System.Collections.Generic.IList<object> readArray(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
+  private global::System.Collections.Generic.IList<object> ReadArray(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
     global::System.Collections.Generic.IList<object> list
       = new global::System.Collections.Generic.List<object>();
-    object nextToken = this.parseNextToken(randomAccessRead);
+    object nextToken = this.ParseNextToken(randomAccessRead);
     while (((nextToken != default!)
       && !global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.MARK_END_OF_ARRAY,
       nextToken))) {
       global::DripSharp.Runtime.JavaCompat.Add(list, nextToken);
-      nextToken = this.parseNextToken(randomAccessRead);
+      nextToken = this.ParseNextToken(randomAccessRead);
     }
     return list;
   }
 
-  private string readString(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
+  private string ReadString(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
     global::System.Text.StringBuilder buffer = new global::System.Text.StringBuilder();
     int stringByte = randomAccessRead.Read();
     while (((stringByte != unchecked(-1)) && (stringByte != (int)')'))) {
@@ -495,55 +495,55 @@ public class CMapParser {
     return buffer.ToString();
   }
 
-  private string readLine(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
+  private string ReadLine(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     int firstByte) {
     int nextByte = firstByte;
     global::System.Text.StringBuilder buffer = new global::System.Text.StringBuilder();
     buffer.Append(unchecked((char)(unchecked((char)(nextByte)))));
-    this.readUntilEndOfLine(randomAccessRead, buffer);
+    this.ReadUntilEndOfLine(randomAccessRead, buffer);
     return buffer.ToString();
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName readLiteralName(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
+  private global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName ReadLiteralName(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
     global::System.Text.StringBuilder buffer = new global::System.Text.StringBuilder();
     int stringByte = randomAccessRead.Read();
-    while ((!(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.isWhitespaceOrEOF(stringByte))
-      && !(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.isDelimiter(stringByte)))) {
+    while ((!(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.IsWhitespaceOrEOF(stringByte))
+      && !(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.IsDelimiter(stringByte)))) {
       buffer.Append(unchecked((char)(unchecked((char)(stringByte)))));
       stringByte = randomAccessRead.Read();
     }
-    if (global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.isDelimiter(stringByte)) {
+    if (global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.IsDelimiter(stringByte)) {
       ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessRead)).Rewind(1);
     }
     return new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName(buffer.ToString());
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator readOperator(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
+  private global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator ReadOperator(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     int firstByte) {
     int nextByte = firstByte;
     global::System.Text.StringBuilder buffer = new global::System.Text.StringBuilder();
     buffer.Append(unchecked((char)(unchecked((char)(nextByte)))));
     nextByte = randomAccessRead.Read();
-    while (((!(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.isWhitespaceOrEOF(nextByte))
-      && !(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.isDelimiter(nextByte)))
+    while (((!(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.IsWhitespaceOrEOF(nextByte))
+      && !(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.IsDelimiter(nextByte)))
       && !global::DripSharp.Runtime.JavaCompat.IsDigit(nextByte))) {
       buffer.Append(unchecked((char)(unchecked((char)(nextByte)))));
       nextByte = randomAccessRead.Read();
     }
-    if ((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.isDelimiter(nextByte)
+    if ((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.IsDelimiter(nextByte)
       || global::DripSharp.Runtime.JavaCompat.IsDigit(nextByte))) {
       ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessRead)).Rewind(1);
     }
     return new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator(buffer.ToString());
   }
 
-  private global::System.IConvertible readNumber(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
+  private global::System.IConvertible ReadNumber(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     int firstByte) {
     int nextByte = firstByte;
     global::System.Text.StringBuilder buffer = new global::System.Text.StringBuilder();
     buffer.Append(unchecked((char)(unchecked((char)(nextByte)))));
     nextByte = randomAccessRead.Read();
-    while ((!(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.isWhitespaceOrEOF(nextByte))
+    while ((!(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.IsWhitespaceOrEOF(nextByte))
       && (global::DripSharp.Runtime.JavaCompat.IsDigit(unchecked((char)(unchecked((char)(nextByte)))))
       || (nextByte == (int)'.')))) {
       buffer.Append(unchecked((char)(unchecked((char)(nextByte)))));
@@ -566,26 +566,26 @@ public class CMapParser {
     }
   }
 
-  private object readDictionary(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
+  private object ReadDictionary(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
     int theNextByte = randomAccessRead.Read();
     if ((theNextByte == (int)'<')) {
       global::System.Collections.Generic.IDictionary<string, object> result
         = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, object>();
-      object key = this.parseNextToken(randomAccessRead);
+      object key = this.ParseNextToken(randomAccessRead);
       while (((key is global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)
         && !global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.MARK_END_OF_DICTIONARY,
         ((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)(key!)).name))) {
-        object value = this.parseNextToken(randomAccessRead);
+        object value = this.ParseNextToken(randomAccessRead);
         global::DripSharp.Runtime.JavaCompat.MapPut(result,
           ((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)(key!)).name, value);
-        key = this.parseNextToken(randomAccessRead);
+        key = this.ParseNextToken(randomAccessRead);
       }
       return result;
     } else {
       int multiplyer = 16;
       int bufferIndex = unchecked(-1);
       while (((theNextByte != unchecked(-1)) && (theNextByte != (int)'>'))) {
-        if (global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.isWhitespaceOrEOF(theNextByte)) {
+        if (global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.IsWhitespaceOrEOF(theNextByte)) {
           theNextByte = randomAccessRead.Read();
           continue;
         }
@@ -627,7 +627,7 @@ public class CMapParser {
     }
   }
 
-  private void readUntilEndOfLine(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
+  private void ReadUntilEndOfLine(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     global::System.Text.StringBuilder buf) {
     int nextByte = randomAccessRead.Read();
     while ((((nextByte != unchecked(-1)) && (nextByte != 13)) && (nextByte != 10))) {
@@ -636,7 +636,7 @@ public class CMapParser {
     }
   }
 
-  private static bool isWhitespaceOrEOF(int aByte) {
+  private static bool IsWhitespaceOrEOF(int aByte) {
     switch (aByte) {
       case var __case_767_14_0 when __case_767_14_0 == unchecked(-1):
       case var __case_768_14_0 when __case_768_14_0 == 32:
@@ -648,7 +648,7 @@ public class CMapParser {
     }
   }
 
-  private static bool isDelimiter(int aByte) {
+  private static bool IsDelimiter(int aByte) {
     switch (aByte) {
       case var __case_782_18_0 when __case_782_18_0 == '(':
       case var __case_783_18_0 when __case_783_18_0 == ')':
@@ -666,7 +666,7 @@ public class CMapParser {
     }
   }
 
-  private static bool increment(byte[] data, int position, bool useStrictMode) {
+  private static bool Increment(byte[] data, int position, bool useStrictMode) {
     if ((position < 0)) {
       return false;
     }
@@ -675,7 +675,7 @@ public class CMapParser {
         return false;
       }
       data[position] = unchecked((byte)(0));
-      global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.increment(data, unchecked((position - 1)),
+      global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Increment(data, unchecked((position - 1)),
         useStrictMode);
     } else {
       data[position] = unchecked((byte)(unchecked((byte)(unchecked((data[position] + 1))))));
@@ -683,7 +683,7 @@ public class CMapParser {
     return true;
   }
 
-  private static string createStringFromBytes(byte[] bytes) {
+  private static string CreateStringFromBytes(byte[] bytes) {
     if ((bytes.Length <= 2)) {
       return global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetMapping(bytes);
     }

@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdfParser;
 
 public class PDFObjectStreamParserTest {
-  internal virtual void testOffsetParsing() {
+  internal virtual void TestOffsetParsing() {
     global::DripSharp.PdfCarton.Cos.COSStream stream
       = new global::DripSharp.PdfCarton.Cos.COSStream();
     stream.SetItem(global::DripSharp.PdfCarton.Cos.COSName.N,
@@ -38,7 +38,7 @@ public class PDFObjectStreamParserTest {
       objectStreamParser.ParseObject((long)(6)), null);
   }
 
-  internal virtual void testParseAllObjects() {
+  internal virtual void TestParseAllObjects() {
     global::DripSharp.PdfCarton.Cos.COSStream stream
       = new global::DripSharp.PdfCarton.Cos.COSStream();
     stream.SetItem(global::DripSharp.PdfCarton.Cos.COSName.N,
@@ -65,7 +65,7 @@ public class PDFObjectStreamParserTest {
       new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(4), 0)), null);
   }
 
-  internal virtual void testParseAllObjectsIndexed() {
+  internal virtual void TestParseAllObjectsIndexed() {
     global::DripSharp.PdfCarton.Cos.COSStream stream
       = new global::DripSharp.PdfCarton.Cos.COSStream();
     stream.SetItem(global::DripSharp.PdfCarton.Cos.COSName.N,
@@ -114,7 +114,7 @@ public class PDFObjectStreamParserTest {
       new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(4), 0)), null);
   }
 
-  internal virtual void testParseAllObjectsSkipMalformedIndex() {
+  internal virtual void TestParseAllObjectsSkipMalformedIndex() {
     global::DripSharp.PdfCarton.Cos.COSStream stream
       = new global::DripSharp.PdfCarton.Cos.COSStream();
     stream.SetItem(global::DripSharp.PdfCarton.Cos.COSName.N,
@@ -153,7 +153,7 @@ public class PDFObjectStreamParserTest {
       new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(5), 0)), null);
   }
 
-  internal virtual void testParseAllObjectsUseMalformedIndex() {
+  internal virtual void TestParseAllObjectsUseMalformedIndex() {
     global::DripSharp.PdfCarton.Cos.COSStream stream
       = new global::DripSharp.PdfCarton.Cos.COSStream();
     stream.SetItem(global::DripSharp.PdfCarton.Cos.COSName.N,
@@ -184,7 +184,7 @@ public class PDFObjectStreamParserTest {
   [Xunit.Fact]
   public void __Upstream_1105606443_e1718c912fc40614() {
     try {
-      this.testOffsetParsing();
+      this.TestOffsetParsing();
     } finally {
     }
   }
@@ -192,7 +192,7 @@ public class PDFObjectStreamParserTest {
   [Xunit.Fact]
   public void __Upstream_0720694356_e8d39f784cd37cc8() {
     try {
-      this.testParseAllObjects();
+      this.TestParseAllObjects();
     } finally {
     }
   }
@@ -200,7 +200,7 @@ public class PDFObjectStreamParserTest {
   [Xunit.Fact]
   public void __Upstream_3705220605_48ee082b4dc1552f() {
     try {
-      this.testParseAllObjectsIndexed();
+      this.TestParseAllObjectsIndexed();
     } finally {
     }
   }
@@ -208,7 +208,7 @@ public class PDFObjectStreamParserTest {
   [Xunit.Fact]
   public void __Upstream_1198029994_1d142fb99c9594b6() {
     try {
-      this.testParseAllObjectsSkipMalformedIndex();
+      this.TestParseAllObjectsSkipMalformedIndex();
     } finally {
     }
   }
@@ -216,7 +216,7 @@ public class PDFObjectStreamParserTest {
   [Xunit.Fact]
   public void __Upstream_3299670346_2210f9d7d371e2fa() {
     try {
-      this.testParseAllObjectsUseMalformedIndex();
+      this.TestParseAllObjectsUseMalformedIndex();
     } finally {
     }
   }

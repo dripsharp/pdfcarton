@@ -19,7 +19,7 @@ public class IndexToLocationTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTab
 
   internal IndexToLocationTable() {}
 
-  internal override void read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable head = ttf.GetHeader();
     if ((head == default!)) {

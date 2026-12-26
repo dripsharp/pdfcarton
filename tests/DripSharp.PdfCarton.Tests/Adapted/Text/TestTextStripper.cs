@@ -13,14 +13,14 @@ public class TestTextStripper {
 
   private const string ENCODING = "UTF-8";
 
-  internal static void init() {
+  internal static void Init() {
     global::DripSharp.PdfCarton.Text.TestTextStripper.stripper
       = new global::DripSharp.PdfCarton.Text.PDFTextStripper();
     global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetLineSeparator(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "\n"));
   }
 
-  private bool stringsEqual(string expected, string actual) {
+  private bool StringsEqual(string expected, string actual) {
     bool equals = true;
     if (((expected == default!) && (actual == default!))) {
       return true;
@@ -41,8 +41,8 @@ public class TestTextStripper {
               " actual:"), actualIndex), "-"), (int)(actualArray[actualIndex]))));
             break;
           }
-          expectedIndex = this.skipWhitespace(expectedArray, expectedIndex);
-          actualIndex = this.skipWhitespace(actualArray, actualIndex);
+          expectedIndex = this.SkipWhitespace(expectedArray, expectedIndex);
+          actualIndex = this.SkipWhitespace(actualArray, actualIndex);
           expectedIndex++;
           actualIndex++;
         }
@@ -76,7 +76,7 @@ public class TestTextStripper {
     return equals;
   }
 
-  private int skipWhitespace(char[] array, int index) {
+  private int SkipWhitespace(char[] array, int index) {
     if ((((int)(array[index]) == (int)' ') || ((int)(array[index]) > 256))) {
       while (((index < array.Length) && (((int)(array[index]) == (int)' ')
         || ((int)(array[index]) > 256)))) {
@@ -87,7 +87,7 @@ public class TestTextStripper {
     return index;
   }
 
-  private void doTestFile(global::DripSharp.Runtime.JavaFile inFile,
+  private void DoTestFile(global::DripSharp.Runtime.JavaFile inFile,
     global::DripSharp.Runtime.JavaFile outDir, bool bLogResult, bool bSort) {
     if (bSort) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Text.TestTextStripper.log,
@@ -178,7 +178,7 @@ public class TestTextStripper {
             " did not exist")));
           return;
         }
-        this.compareResult(expectedFile, outFile, inFile, bSort, diffFile);
+        this.CompareResult(expectedFile, outFile, inFile, bSort, diffFile);
       } catch (global::System.Exception __dripsharpCaught_250_25_0) {
         __dripsharpPrimary_250_25_0 = __dripsharpCaught_250_25_0;
         throw;
@@ -188,7 +188,7 @@ public class TestTextStripper {
     }
   }
 
-  private void compareResult(global::DripSharp.Runtime.JavaFile expectedFile,
+  private void CompareResult(global::DripSharp.Runtime.JavaFile expectedFile,
     global::DripSharp.Runtime.JavaFile outFile, global::DripSharp.Runtime.JavaFile inFile,
     bool bSort, global::DripSharp.Runtime.JavaFile diffFile) {
     bool localFail = false; {
@@ -215,7 +215,7 @@ public class TestTextStripper {
               && (global::DripSharp.Runtime.JavaCompat.StringTrim(actualLine).Length == 0))) {
               actualLine = actualReader.ReadLine();
             }
-            if (!(this.stringsEqual(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+            if (!(this.StringsEqual(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
               expectedLine), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
               actualLine)))) {
               this.bFail = true;
@@ -249,9 +249,9 @@ public class TestTextStripper {
       global::DripSharp.Runtime.JavaCompat.FileDelete(outFile);
     } else {
       global::System.Collections.Generic.IList<string> original
-        = global::DripSharp.PdfCarton.Text.TestTextStripper.fileToLines(expectedFile);
+        = global::DripSharp.PdfCarton.Text.TestTextStripper.FileToLines(expectedFile);
       global::System.Collections.Generic.IList<string> revised
-        = global::DripSharp.PdfCarton.Text.TestTextStripper.fileToLines(outFile);
+        = global::DripSharp.PdfCarton.Text.TestTextStripper.FileToLines(outFile);
       global::DripSharp.PdfCarton.Tests.JavaPatch<string> patch
         = global::DripSharp.PdfCarton.Tests.JavaDiffUtils.Diff(original, revised); {
         global::System.IO.TextWriter diffPS = new global::System.IO.StreamWriter(diffFile.FullName,
@@ -303,7 +303,7 @@ public class TestTextStripper {
     }
   }
 
-  private static global::System.Collections.Generic.IList<string> fileToLines(global::DripSharp.Runtime.JavaFile file) {
+  private static global::System.Collections.Generic.IList<string> FileToLines(global::DripSharp.Runtime.JavaFile file) {
     global::System.Collections.Generic.IList<string> lines
       = new global::System.Collections.Generic.List<string>();
     string line; {
@@ -326,7 +326,7 @@ public class TestTextStripper {
     return lines;
   }
 
-  private int findOutlineItemDestPageNum(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
+  private int FindOutlineItemDestPageNum(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem oi) {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageDestination pageDest
       = (global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageDestination)(oi.GetDestination()!);
@@ -336,7 +336,7 @@ public class TestTextStripper {
     return pageNum;
   }
 
-  internal virtual void testStripByOutlineItems() {
+  internal virtual void TestStripByOutlineItems() {
     global::DripSharp.PdfCarton.PdModel.PDDocument doc
       = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -357,13 +357,13 @@ public class TestTextStripper {
       = it.Next()!;
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem oi4
       = it.Next()!;
-    global::DripSharp.Testing.JavaAssertions.Equal(0, this.findOutlineItemDestPageNum(doc, oi0),
+    global::DripSharp.Testing.JavaAssertions.Equal(0, this.FindOutlineItemDestPageNum(doc, oi0),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, this.findOutlineItemDestPageNum(doc, oi2),
+    global::DripSharp.Testing.JavaAssertions.Equal(2, this.FindOutlineItemDestPageNum(doc, oi2),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(3, this.findOutlineItemDestPageNum(doc, oi3),
+    global::DripSharp.Testing.JavaAssertions.Equal(3, this.FindOutlineItemDestPageNum(doc, oi3),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(4, this.findOutlineItemDestPageNum(doc, oi4),
+    global::DripSharp.Testing.JavaAssertions.Equal(4, this.FindOutlineItemDestPageNum(doc, oi4),
       null);
     string textFull = global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.GetText(doc);
     global::DripSharp.Testing.JavaAssertions.False((textFull.Length == 0), null);
@@ -428,19 +428,19 @@ public class TestTextStripper {
     global::DripSharp.Testing.JavaAssertions.True((textOiOrphan.Length == 0), null);
   }
 
-  private void doTestDir(global::DripSharp.Runtime.JavaFile inDir,
+  private void DoTestDir(global::DripSharp.Runtime.JavaFile inDir,
     global::DripSharp.Runtime.JavaFile outDir) {
     global::DripSharp.Runtime.JavaFile[] testFiles
       = global::DripSharp.PdfCarton.Tests.Support.ListFiles(inDir, (dir, name)
       => global::DripSharp.Runtime.JavaCompat.StringEndsWith(name,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ".pdf")));
     foreach (global::DripSharp.Runtime.JavaFile testFile in testFiles) {
-      this.doTestFile(testFile, outDir, false, false);
-      this.doTestFile(testFile, outDir, false, true);
+      this.DoTestFile(testFile, outDir, false, false);
+      this.DoTestFile(testFile, outDir, false, true);
     }
   }
 
-  internal virtual void testExtract() {
+  internal virtual void TestExtract() {
     string filename
       = global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "org.apache.pdfbox.util.TextStripper.file"));
@@ -457,15 +457,15 @@ public class TestTextStripper {
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "target/test-output-ext"));
     if (((filename == default!) || (filename.Length == 0))) {
-      this.doTestDir(inDir, outDir);
+      this.DoTestDir(inDir, outDir);
       if (global::System.IO.File.Exists(inDirExt.FullName)) {
-        this.doTestDir(inDirExt, outDirExt);
+        this.DoTestDir(inDirExt, outDirExt);
       }
     } else {
-      this.doTestFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(inDir,
+      this.DoTestFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(inDir,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)), outDir, true,
         false);
-      this.doTestFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(inDir,
+      this.DoTestFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(inDir,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)), outDir, true,
         true);
     }
@@ -474,7 +474,7 @@ public class TestTextStripper {
     }
   }
 
-  internal virtual void testTabula() {
+  internal virtual void TestTabula() {
     global::DripSharp.Runtime.JavaFile pdfFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "src/test/resources/input"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -523,7 +523,7 @@ public class TestTextStripper {
         global::DripSharp.Runtime.JavaCompat.CloseResource(os, __dripsharpPrimary_603_27_0);
       }
     }
-    this.compareResult(expectedOutFile, outFile, pdfFile, false, diffFile);
+    this.CompareResult(expectedOutFile, outFile, pdfFile, false, diffFile);
     global::DripSharp.Testing.JavaAssertions.False(this.bFail, null);
   }
 
@@ -567,7 +567,7 @@ public class TestTextStripper {
     private static readonly bool __UpstreamBeforeAll;
 
     private static bool __RunUpstreamBeforeAll() {
-      init();
+      Init();
       return true;
     }
 
@@ -579,7 +579,7 @@ public class TestTextStripper {
     private readonly global::DripSharp.PdfCarton.Text.TestTextStripper __outer;
   }
 
-  internal virtual void testStartEndPage() {
+  internal virtual void TestStartEndPage() {
     global::DripSharp.Runtime.JavaFile pdfFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "src/test/resources/input"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -612,7 +612,7 @@ public class TestTextStripper {
     }
   }
 
-  internal virtual void testIgnoreContentStreamSpaceGlyphs() { {
+  internal virtual void TestIgnoreContentStreamSpaceGlyphs() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_705_25_0 = null!;
@@ -678,7 +678,7 @@ public class TestTextStripper {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testExtract();
+      this.TestExtract();
     } finally {
     }
   }
@@ -688,7 +688,7 @@ public class TestTextStripper {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testIgnoreContentStreamSpaceGlyphs();
+      this.TestIgnoreContentStreamSpaceGlyphs();
     } finally {
     }
   }
@@ -698,7 +698,7 @@ public class TestTextStripper {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testStartEndPage();
+      this.TestStartEndPage();
     } finally {
     }
   }
@@ -708,7 +708,7 @@ public class TestTextStripper {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testStripByOutlineItems();
+      this.TestStripByOutlineItems();
     } finally {
     }
   }
@@ -718,7 +718,7 @@ public class TestTextStripper {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testTabula();
+      this.TestTabula();
     } finally {
     }
   }
@@ -726,7 +726,7 @@ public class TestTextStripper {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    init();
+    Init();
     return true;
   }
 

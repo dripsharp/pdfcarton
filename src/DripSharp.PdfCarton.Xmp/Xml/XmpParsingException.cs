@@ -77,9 +77,9 @@ public class XmpParsingException : global::System.Exception {
 
     private ErrorType() {}
 
-    public static ErrorType[] values()
+    public static ErrorType[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<ErrorType>();
-    public static ErrorType valueOf(string name)
+    public static ErrorType ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<ErrorType>(name);
 
     public override string ToString()

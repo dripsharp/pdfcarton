@@ -21,11 +21,11 @@ public class AcroFormOrphanWidgetsProcessor
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
       = base.Document.GetDocumentCatalog().GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
     if ((acroForm != default!)) {
-      this.resolveFieldsFromWidgets(acroForm);
+      this.ResolveFieldsFromWidgets(acroForm);
     }
   }
 
-  private void resolveFieldsFromWidgets(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm) {
+  private void ResolveFieldsFromWidgets(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm) {
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf("rebuilding fields from widgets"));
     global::DripSharp.PdfCarton.PdModel.PDResources resources = acroForm.GetDefaultResources();
@@ -42,7 +42,7 @@ public class AcroFormOrphanWidgetsProcessor
       global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField>();
     foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in base.Document.GetPages()) {
       try {
-        this.handleAnnotations(acroForm, resources, fields, page.GetAnnotations(),
+        this.HandleAnnotations(acroForm, resources, fields, page.GetAnnotations(),
           nonTerminalFieldsMap);
       } catch (global::System.IO.IOException ioe) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG,
@@ -53,13 +53,13 @@ public class AcroFormOrphanWidgetsProcessor
     acroForm.SetFields(fields);
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in acroForm.GetFieldTree()) {
       if ((field is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDVariableText)) {
-        this.ensureFontResources(resources,
+        this.EnsureFontResources(resources,
           (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDVariableText)(field!));
       }
     }
   }
 
-  private void handleAnnotations(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm,
+  private void HandleAnnotations(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm,
     global::DripSharp.PdfCarton.PdModel.PDResources acroFormResources,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fields,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations,
@@ -67,12 +67,12 @@ public class AcroFormOrphanWidgetsProcessor
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> nonTerminalFieldsMap) {
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annot in annotations) {
       if ((annot is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget)) {
-        this.addFontFromWidget(acroFormResources, annot);
+        this.AddFontFromWidget(acroFormResources, annot);
         global::DripSharp.PdfCarton.Cos.COSDictionary parent
           = annot.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Parent);
         if ((parent != default!)) {
           global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField resolvedField
-            = this.resolveNonRootField(acroForm, parent, nonTerminalFieldsMap);
+            = this.ResolveNonRootField(acroForm, parent, nonTerminalFieldsMap);
           if ((resolvedField != default!)) {
             global::DripSharp.Runtime.JavaCompat.Add(fields, resolvedField);
           }
@@ -89,7 +89,7 @@ public class AcroFormOrphanWidgetsProcessor
     }
   }
 
-  private void addFontFromWidget(global::DripSharp.PdfCarton.PdModel.PDResources acroFormResources,
+  private void AddFontFromWidget(global::DripSharp.PdfCarton.PdModel.PDResources acroFormResources,
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream normalAppearanceStream
       = annotation.GetNormalAppearanceStream();
@@ -127,7 +127,7 @@ public class AcroFormOrphanWidgetsProcessor
       });
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField resolveNonRootField(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm,
+  private global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField ResolveNonRootField(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm,
     global::DripSharp.PdfCarton.Cos.COSDictionary parent,
     global::System.Collections.Generic.IDictionary<string,
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> nonTerminalFieldsMap) {
@@ -151,7 +151,7 @@ public class AcroFormOrphanWidgetsProcessor
     return default!;
   }
 
-  private void ensureFontResources(global::DripSharp.PdfCarton.PdModel.PDResources defaultResources,
+  private void EnsureFontResources(global::DripSharp.PdfCarton.PdModel.PDResources defaultResources,
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDVariableText field) {
     string daString = field.GetDefaultAppearance();
     if ((global::DripSharp.Runtime.JavaCompat.StringStartsWith(daString, "/")

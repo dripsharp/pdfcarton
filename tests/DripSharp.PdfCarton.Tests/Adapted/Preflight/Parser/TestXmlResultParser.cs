@@ -23,7 +23,7 @@ public class TestXmlResultParser {
     this.Xpath = global::DripSharp.PdfCarton.Tests.JavaTestXPathFactory.Instance.NewXPath();
   }
 
-  internal virtual void testOneError() {
+  internal virtual void TestOneError() {
     global::DripSharp.PdfCarton.Preflight.ValidationResult result
       = new global::DripSharp.PdfCarton.Preflight.ValidationResult(false);
     result.AddError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -41,7 +41,7 @@ public class TestXmlResultParser {
     global::DripSharp.Testing.JavaAssertions.Equal(1, nl.Count, null);
   }
 
-  internal virtual void testTwoError() {
+  internal virtual void TestTwoError() {
     global::DripSharp.PdfCarton.Preflight.ValidationResult result
       = new global::DripSharp.PdfCarton.Preflight.ValidationResult(false);
     result.AddError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -61,7 +61,7 @@ public class TestXmlResultParser {
     global::DripSharp.Testing.JavaAssertions.Equal(2, nl.Count, null);
   }
 
-  internal virtual void testSameErrorTwice() {
+  internal virtual void TestSameErrorTwice() {
     global::DripSharp.PdfCarton.Preflight.ValidationResult result
       = new global::DripSharp.PdfCarton.Preflight.ValidationResult(false);
     result.AddError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -86,7 +86,7 @@ public class TestXmlResultParser {
       code.InnerText, null);
   }
 
-  internal virtual void testSameCodeWithDifferentMessages() {
+  internal virtual void TestSameCodeWithDifferentMessages() {
     global::DripSharp.PdfCarton.Preflight.ValidationResult result
       = new global::DripSharp.PdfCarton.Preflight.ValidationResult(false);
     result.AddError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -112,7 +112,7 @@ public class TestXmlResultParser {
   public void __Upstream_0545208820_85a052d553baad60() {
     this.Before();
     try {
-      this.testOneError();
+      this.TestOneError();
     } finally {
     }
   }
@@ -121,7 +121,7 @@ public class TestXmlResultParser {
   public void __Upstream_0216314714_6b7d89195abeab06() {
     this.Before();
     try {
-      this.testSameCodeWithDifferentMessages();
+      this.TestSameCodeWithDifferentMessages();
     } finally {
     }
   }
@@ -130,7 +130,7 @@ public class TestXmlResultParser {
   public void __Upstream_3896251960_2625dc07c4180c9b() {
     this.Before();
     try {
-      this.testSameErrorTwice();
+      this.TestSameErrorTwice();
     } finally {
     }
   }
@@ -139,7 +139,7 @@ public class TestXmlResultParser {
   public void __Upstream_0353215950_b37bdf9806cf14fc() {
     this.Before();
     try {
-      this.testTwoError();
+      this.TestTwoError();
     } finally {
     }
   }

@@ -81,7 +81,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     }
     if (font.WillBeSubset()) {
       if ((this.Document != default!)) {
-        this.Document.getFontsToSubset().Add(font);
+        this.Document.GetFontsToSubset().Add(font);
       } else {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.PDAbstractContentStream.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Using the subsetted font '",
@@ -157,7 +157,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
           = (global::DripSharp.PdfCarton.PdModel.Font.PDType0Font)(font!);
         global::System.Collections.Generic.ISet<int> glyphIds
           = new global::System.Collections.Generic.HashSet<int>();
-        encodedText = this.encodeForGsub(gsubWorker, glyphIds, type0Font, text);
+        encodedText = this.EncodeForGsub(gsubWorker, glyphIds, type0Font, text);
         if (type0Font.WillBeSubset()) {
           type0Font.AddGlyphsToSubset(glyphIds);
         }
@@ -202,7 +202,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     if (!(this.InTextMode)) {
       throw new global::System.InvalidOperationException("Error: must call beginText() before setTextMatrix");
     }
-    this.writeAffineTransform(matrix.CreateAffineTransform());
+    this.WriteAffineTransform(matrix.CreateAffineTransform());
     this.WriteOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetMatrix);
   }
 
@@ -298,7 +298,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     if (this.InTextMode) {
       throw new global::System.InvalidOperationException("Error: Modifying the current transformation matrix is not allowed within text objects.");
     }
-    this.writeAffineTransform(matrix.CreateAffineTransform());
+    this.WriteAffineTransform(matrix.CreateAffineTransform());
     this.WriteOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.Concat);
   }
 
@@ -383,8 +383,8 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
   }
 
   public virtual void SetStrokingColor(float r, float g, float b) {
-    if (((this.isOutsideOneInterval((double)(r)) || this.isOutsideOneInterval((double)(g)))
-      || this.isOutsideOneInterval((double)(b)))) {
+    if (((this.IsOutsideOneInterval((double)(r)) || this.IsOutsideOneInterval((double)(g)))
+      || this.IsOutsideOneInterval((double)(b)))) {
       throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Parameters must be within 0..1, but are ",
         global::DripSharp.Runtime.JavaCompat.JavaStringFormat("(%.2f,%.2f,%.2f)", r, g, b)));
     }
@@ -396,8 +396,8 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
   }
 
   public virtual void SetStrokingColor(float c, float m, float y, float k) {
-    if ((((this.isOutsideOneInterval((double)(c)) || this.isOutsideOneInterval((double)(m)))
-      || this.isOutsideOneInterval((double)(y))) || this.isOutsideOneInterval((double)(k)))) {
+    if ((((this.IsOutsideOneInterval((double)(c)) || this.IsOutsideOneInterval((double)(m)))
+      || this.IsOutsideOneInterval((double)(y))) || this.IsOutsideOneInterval((double)(k)))) {
       throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Parameters must be within 0..1, but are ",
         global::DripSharp.Runtime.JavaCompat.JavaStringFormat("(%.2f,%.2f,%.2f,%.2f)", c, m, y,
         k)));
@@ -411,7 +411,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
   }
 
   public virtual void SetStrokingColor(float g) {
-    if (this.isOutsideOneInterval((double)(g))) {
+    if (this.IsOutsideOneInterval((double)(g))) {
       throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Parameter must be within 0..1, but is ",
         g));
     }
@@ -456,8 +456,8 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
   }
 
   public virtual void SetNonStrokingColor(float r, float g, float b) {
-    if (((this.isOutsideOneInterval((double)(r)) || this.isOutsideOneInterval((double)(g)))
-      || this.isOutsideOneInterval((double)(b)))) {
+    if (((this.IsOutsideOneInterval((double)(r)) || this.IsOutsideOneInterval((double)(g)))
+      || this.IsOutsideOneInterval((double)(b)))) {
       throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Parameters must be within 0..1, but are ",
         global::DripSharp.Runtime.JavaCompat.JavaStringFormat("(%.2f,%.2f,%.2f)", r, g, b)));
     }
@@ -469,8 +469,8 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
   }
 
   public virtual void SetNonStrokingColor(float c, float m, float y, float k) {
-    if ((((this.isOutsideOneInterval((double)(c)) || this.isOutsideOneInterval((double)(m)))
-      || this.isOutsideOneInterval((double)(y))) || this.isOutsideOneInterval((double)(k)))) {
+    if ((((this.IsOutsideOneInterval((double)(c)) || this.IsOutsideOneInterval((double)(m)))
+      || this.IsOutsideOneInterval((double)(y))) || this.IsOutsideOneInterval((double)(k)))) {
       throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Parameters must be within 0..1, but are ",
         global::DripSharp.Runtime.JavaCompat.JavaStringFormat("(%.2f,%.2f,%.2f,%.2f)", c, m, y,
         k)));
@@ -484,7 +484,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
   }
 
   public virtual void SetNonStrokingColor(float g) {
-    if (this.isOutsideOneInterval((double)(g))) {
+    if (this.IsOutsideOneInterval((double)(g))) {
       throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Parameter must be within 0..1, but is ",
         g));
     }
@@ -791,7 +791,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.OutputStream, data);
   }
 
-  private void writeAffineTransform(global::SkiaSharp.SKMatrix transform) {
+  private void WriteAffineTransform(global::SkiaSharp.SKMatrix transform) {
     double[] values = new double[6];
     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetMatrix(transform, values);
     foreach (double v in values) {
@@ -811,7 +811,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     return ((val < 0) || (val > 255));
   }
 
-  private bool isOutsideOneInterval(double val) {
+  private bool IsOutsideOneInterval(double val) {
     return ((val < 0) || (val > 1));
   }
 
@@ -858,7 +858,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     this.WriteOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetTextRise);
   }
 
-  private byte[] encodeForGsub(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker gsubWorker,
+  private byte[] EncodeForGsub(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker gsubWorker,
     global::System.Collections.Generic.ISet<int> glyphIds,
     global::DripSharp.PdfCarton.PdModel.Font.PDType0Font font, string text) {
     string[] words = global::DripSharp.PdfCarton.Util.StringUtil.TokenizeOnSpace(text);
@@ -871,14 +871,14 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
       if (((word.Length == 1) && global::DripSharp.Runtime.JavaCompat.IsWhitespace(word[0]))) {
         global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, font.Encode(word));
       } else {
-        global::DripSharp.Runtime.JavaCompat.AddAll(glyphIds, this.applyGSUBRules(gsubWorker, @out,
+        global::DripSharp.Runtime.JavaCompat.AddAll(glyphIds, this.ApplyGSUBRules(gsubWorker, @out,
           font, word));
       }
     }
     return @out.ToArray();
   }
 
-  private global::System.Collections.Generic.IList<int> applyGSUBRules(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker gsubWorker,
+  private global::System.Collections.Generic.IList<int> ApplyGSUBRules(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker gsubWorker,
     global::DripSharp.Runtime.JavaByteArrayOutputStream @out,
     global::DripSharp.PdfCarton.PdModel.Font.PDType0Font font, string word) {
     int[] codePointArray

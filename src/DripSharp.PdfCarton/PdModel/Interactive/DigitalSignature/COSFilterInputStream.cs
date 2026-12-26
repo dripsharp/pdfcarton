@@ -18,7 +18,7 @@ public class COSFilterInputStream : global::DripSharp.PdfCarton.IO.FilterInputSt
   public COSFilterInputStream(global::System.IO.Stream @in, int[] byteRange) : base(@in) {
     this.position = 0;
 
-    this.calculateRanges(byteRange);
+    this.CalculateRanges(byteRange);
   }
 
   public COSFilterInputStream(byte[] @in, int[] byteRange)
@@ -27,7 +27,7 @@ public class COSFilterInputStream : global::DripSharp.PdfCarton.IO.FilterInputSt
   }
 
   internal override int Read() {
-    if ((((this.range == unchecked(-1)) || (this.getRemaining() <= 0)) && !(this.nextRange()))) {
+    if ((((this.range == unchecked(-1)) || (this.GetRemaining() <= 0)) && !(this.NextRange()))) {
       return unchecked(-1);
     }
     int result = base.Read();
@@ -40,11 +40,11 @@ public class COSFilterInputStream : global::DripSharp.PdfCarton.IO.FilterInputSt
   }
 
   internal override int ReadBytes(byte[] b, int off, int len) {
-    if ((((this.range == unchecked(-1)) || (this.getRemaining() <= 0)) && !(this.nextRange()))) {
+    if ((((this.range == unchecked(-1)) || (this.GetRemaining() <= 0)) && !(this.NextRange()))) {
       return unchecked(-1);
     }
     int bytesRead = base.ReadBytes(b, off, (int)((int)(global::System.Math.Min((long)(len),
-      this.getRemaining()))));
+      this.GetRemaining()))));
     this.position += bytesRead;
     return bytesRead;
   }
@@ -53,7 +53,7 @@ public class COSFilterInputStream : global::DripSharp.PdfCarton.IO.FilterInputSt
     return global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(this);
   }
 
-  private void calculateRanges(int[] byteRange) {
+  private void CalculateRanges(int[] byteRange) {
     this.ranges = new int[global::DripSharp.Runtime.JavaCompat.IntegralDivide(byteRange.Length,
       2)][];
     for (int i = 0; (i < global::DripSharp.Runtime.JavaCompat.IntegralDivide(byteRange.Length, 2));
@@ -64,11 +64,11 @@ public class COSFilterInputStream : global::DripSharp.PdfCarton.IO.FilterInputSt
     this.range = unchecked(-1);
   }
 
-  private long getRemaining() {
+  private long GetRemaining() {
     return unchecked((this.ranges[this.range][1] - this.position));
   }
 
-  private bool nextRange() {
+  private bool NextRange() {
     if ((unchecked((this.range + 1)) < this.ranges.Length)) {
       this.range++;
       while ((this.position < this.ranges[this.range][0])) {

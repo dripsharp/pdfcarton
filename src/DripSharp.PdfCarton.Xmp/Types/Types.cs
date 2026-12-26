@@ -309,9 +309,9 @@ public sealed class Types {
     return this.clz;
   }
 
-  public static Types[] values()
+  public static Types[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<Types>();
-  public static Types valueOf(string name)
+  public static Types ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Types>(name);
 
   public override string ToString()

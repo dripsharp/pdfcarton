@@ -19,7 +19,7 @@ public class SetNonStrokingColor
     return this.GetContext().GetGraphicsState().GetNonStrokingColor();
   }
 
-  protected internal override void setColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color) {
+  protected internal override void ApplyColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color) {
     this.GetContext().GetGraphicsState().SetNonStrokingColor(color);
   }
 

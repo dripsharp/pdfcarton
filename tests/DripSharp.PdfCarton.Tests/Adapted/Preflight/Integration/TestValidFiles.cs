@@ -60,7 +60,7 @@ public class TestValidFiles {
     return data;
   }
 
-  internal static void beforeClass() {
+  internal static void BeforeClass() {
     string irp
       = global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.PdfCarton.Preflight.Integration.TestValidFiles.RESULTS_FILE));
@@ -76,11 +76,11 @@ public class TestValidFiles {
     }
   }
 
-  internal static void afterClass() {
+  internal static void AfterClass() {
     global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly(global::DripSharp.PdfCarton.Preflight.Integration.TestValidFiles.IsartorResultFile);
   }
 
-  internal virtual void validate(global::DripSharp.Runtime.JavaFile path) {
+  internal virtual void Validate(global::DripSharp.Runtime.JavaFile path) {
     this.Logger = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
     if ((path == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(this.Logger,
@@ -114,11 +114,11 @@ public class TestValidFiles {
   [Xunit.Theory]
   [Xunit.MemberData(nameof(__Data_a1b936598aca9989))]
   public void __Upstream_0726210838_8958b464d557b2cc(object path) {
-    beforeClass();
+    BeforeClass();
     try {
-      this.validate(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(path));
+      this.Validate(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(path));
     } finally {
-      afterClass();
+      AfterClass();
     }
   }
 

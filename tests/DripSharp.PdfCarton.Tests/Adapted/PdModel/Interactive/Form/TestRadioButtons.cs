@@ -7,7 +7,7 @@ namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 public class TestRadioButtons {
   internal static readonly global::DripSharp.Runtime.JavaFile TESTFILE3656;
 
-  internal virtual void testRadioButtonPDModel() { {
+  internal virtual void TestRadioButtonPDModel() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_63_25_0 = null!;
@@ -116,7 +116,7 @@ public class TestRadioButtons {
     }
   }
 
-  internal virtual void testPDFBox3656NotInUnison() { {
+  internal virtual void TestPDFBox3656NotInUnison() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -140,7 +140,7 @@ public class TestRadioButtons {
     }
   }
 
-  internal virtual void testPDFBox3656ByValidExportValue() { {
+  internal virtual void TestPDFBox3656ByValidExportValue() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -171,7 +171,7 @@ public class TestRadioButtons {
     }
   }
 
-  internal virtual void testPDFBox3656ByInvalidExportValue() { {
+  internal virtual void TestPDFBox3656ByInvalidExportValue() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -214,7 +214,7 @@ public class TestRadioButtons {
     }
   }
 
-  internal virtual void testPDFBox3656ByValidIndex() { {
+  internal virtual void TestPDFBox3656ByValidIndex() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -245,7 +245,7 @@ public class TestRadioButtons {
     }
   }
 
-  internal virtual void testPDFBox3656ByInvalidIndex() { {
+  internal virtual void TestPDFBox3656ByInvalidIndex() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -288,7 +288,7 @@ public class TestRadioButtons {
     }
   }
 
-  internal virtual void testPDFBox4617IndexNoneSelected() { {
+  internal virtual void TestPDFBox4617IndexNoneSelected() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -312,7 +312,7 @@ public class TestRadioButtons {
     }
   }
 
-  internal virtual void testPDFBox4617IndexForSetByOption() { {
+  internal virtual void TestPDFBox4617IndexForSetByOption() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -337,7 +337,7 @@ public class TestRadioButtons {
     }
   }
 
-  internal virtual void testPDFBox4617IndexForSetByIndex() { {
+  internal virtual void TestPDFBox4617IndexForSetByIndex() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -365,7 +365,7 @@ public class TestRadioButtons {
     }
   }
 
-  internal virtual void testPDFBox5831NumericValueForOpt() {
+  internal virtual void TestPDFBox5831NumericValueForOpt() {
     string sourceUrl
       = "https://issues.apache.org/jira/secure/attachment/13069137/AU_Erklaerung_final.pdf"; {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
@@ -415,7 +415,7 @@ public class TestRadioButtons {
     }
   }
 
-  internal virtual void testPDFBox6178NonAsciiRadioButtonValue() {
+  internal virtual void TestPDFBox6178NonAsciiRadioButtonValue() {
     global::DripSharp.Runtime.JavaFile pdfFile
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "target/pdfs/PDFBOX-6178.pdf"));
@@ -443,11 +443,11 @@ public class TestRadioButtons {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should not be null after setValue"));
         byte[] vBytes__402_20 = vEntry__398_21.GetBytes();
-        global::DripSharp.Testing.JavaAssertions.False(this.containsSequence(vBytes__402_20,
+        global::DripSharp.Testing.JavaAssertions.False(this.ContainsSequence(vBytes__402_20,
           new byte[] { unchecked((byte)0xC3), unchecked((byte)0xA4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should not contain UTF-8 encoded \u00E4 (0xC3 0xA4)"));
-        global::DripSharp.Testing.JavaAssertions.True(this.containsSequence(vBytes__402_20,
+        global::DripSharp.Testing.JavaAssertions.True(this.ContainsSequence(vBytes__402_20,
           new byte[] { unchecked((byte)0xE4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should contain ISO-8859-1 encoded \u00E4 (0xE4)"));
@@ -458,11 +458,11 @@ public class TestRadioButtons {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AS entry should not be null after setValue"));
         byte[] asBytes__415_20 = asEntry__410_21.GetBytes();
-        global::DripSharp.Testing.JavaAssertions.False(this.containsSequence(asBytes__415_20,
+        global::DripSharp.Testing.JavaAssertions.False(this.ContainsSequence(asBytes__415_20,
           new byte[] { unchecked((byte)0xC3), unchecked((byte)0xA4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AS entry should not contain UTF-8 encoded \u00E4 (0xC3 0xA4)"));
-        global::DripSharp.Testing.JavaAssertions.True(this.containsSequence(asBytes__415_20,
+        global::DripSharp.Testing.JavaAssertions.True(this.ContainsSequence(asBytes__415_20,
           new byte[] { unchecked((byte)0xE4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AS entry should contain ISO-8859-1 encoded \u00E4 (0xE4)"));
@@ -490,11 +490,11 @@ public class TestRadioButtons {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should not be null after reload"));
         byte[] vBytes__435_20 = vEntry__432_21.GetBytes();
-        global::DripSharp.Testing.JavaAssertions.False(this.containsSequence(vBytes__435_20,
+        global::DripSharp.Testing.JavaAssertions.False(this.ContainsSequence(vBytes__435_20,
           new byte[] { unchecked((byte)0xC3), unchecked((byte)0xA4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should still not contain UTF-8 \u00E4 after reload"));
-        global::DripSharp.Testing.JavaAssertions.True(this.containsSequence(vBytes__435_20,
+        global::DripSharp.Testing.JavaAssertions.True(this.ContainsSequence(vBytes__435_20,
           new byte[] { unchecked((byte)0xE4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should still contain ISO-8859-1 \u00E4 after reload"));
@@ -505,11 +505,11 @@ public class TestRadioButtons {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AS entry should not be null after reload"));
         byte[] asBytes__446_20 = asEntry__442_21.GetBytes();
-        global::DripSharp.Testing.JavaAssertions.False(this.containsSequence(asBytes__446_20,
+        global::DripSharp.Testing.JavaAssertions.False(this.ContainsSequence(asBytes__446_20,
           new byte[] { unchecked((byte)0xC3), unchecked((byte)0xA4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AS entry should still not contain UTF-8 \u00E4 after reload"));
-        global::DripSharp.Testing.JavaAssertions.True(this.containsSequence(asBytes__446_20,
+        global::DripSharp.Testing.JavaAssertions.True(this.ContainsSequence(asBytes__446_20,
           new byte[] { unchecked((byte)0xE4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AS entry should still contain ISO-8859-1 \u00E4 after reload"));
@@ -523,7 +523,7 @@ public class TestRadioButtons {
     }
   }
 
-  private bool containsSequence(byte[] haystack, byte[] needle) {
+  private bool ContainsSequence(byte[] haystack, byte[] needle) {
     if ((needle.Length == 0)) {
       return true;
     }
@@ -548,7 +548,7 @@ public class TestRadioButtons {
   [Xunit.Fact]
   public void __Upstream_0493884524_ff5bd98cb58440ad() {
     try {
-      this.testPDFBox3656ByInvalidExportValue();
+      this.TestPDFBox3656ByInvalidExportValue();
     } finally {
     }
   }
@@ -556,7 +556,7 @@ public class TestRadioButtons {
   [Xunit.Fact]
   public void __Upstream_1046816353_a898c4854f2a4da0() {
     try {
-      this.testPDFBox3656ByInvalidIndex();
+      this.TestPDFBox3656ByInvalidIndex();
     } finally {
     }
   }
@@ -564,7 +564,7 @@ public class TestRadioButtons {
   [Xunit.Fact]
   public void __Upstream_0155085511_1c9c1985e24833b7() {
     try {
-      this.testPDFBox3656ByValidExportValue();
+      this.TestPDFBox3656ByValidExportValue();
     } finally {
     }
   }
@@ -572,7 +572,7 @@ public class TestRadioButtons {
   [Xunit.Fact]
   public void __Upstream_3755875580_a4c6b239851da2d8() {
     try {
-      this.testPDFBox3656ByValidIndex();
+      this.TestPDFBox3656ByValidIndex();
     } finally {
     }
   }
@@ -580,7 +580,7 @@ public class TestRadioButtons {
   [Xunit.Fact]
   public void __Upstream_0678697771_31bb2a0be5c0cdac() {
     try {
-      this.testPDFBox3656NotInUnison();
+      this.TestPDFBox3656NotInUnison();
     } finally {
     }
   }
@@ -588,7 +588,7 @@ public class TestRadioButtons {
   [Xunit.Fact]
   public void __Upstream_1456745635_5812cd1d82dbfd9d() {
     try {
-      this.testPDFBox4617IndexForSetByIndex();
+      this.TestPDFBox4617IndexForSetByIndex();
     } finally {
     }
   }
@@ -596,7 +596,7 @@ public class TestRadioButtons {
   [Xunit.Fact]
   public void __Upstream_2383544004_11d481556295ee60() {
     try {
-      this.testPDFBox4617IndexForSetByOption();
+      this.TestPDFBox4617IndexForSetByOption();
     } finally {
     }
   }
@@ -604,7 +604,7 @@ public class TestRadioButtons {
   [Xunit.Fact]
   public void __Upstream_1202868946_82e0027eca3232c7() {
     try {
-      this.testPDFBox4617IndexNoneSelected();
+      this.TestPDFBox4617IndexNoneSelected();
     } finally {
     }
   }
@@ -612,7 +612,7 @@ public class TestRadioButtons {
   [Xunit.Fact]
   public void __Upstream_1361097530_e81376033bb53d2f() {
     try {
-      this.testPDFBox5831NumericValueForOpt();
+      this.TestPDFBox5831NumericValueForOpt();
     } finally {
     }
   }
@@ -620,7 +620,7 @@ public class TestRadioButtons {
   [Xunit.Fact]
   public void __Upstream_4270431791_6b384de466bb11f0() {
     try {
-      this.testPDFBox6178NonAsciiRadioButtonValue();
+      this.TestPDFBox6178NonAsciiRadioButtonValue();
     } finally {
     }
   }
@@ -628,7 +628,7 @@ public class TestRadioButtons {
   [Xunit.Fact]
   public void __Upstream_0835666458_f8f5b910bfda3331() {
     try {
-      this.testRadioButtonPDModel();
+      this.TestRadioButtonPDModel();
     } finally {
     }
   }

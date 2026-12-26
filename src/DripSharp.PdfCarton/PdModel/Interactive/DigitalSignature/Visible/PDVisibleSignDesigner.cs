@@ -35,52 +35,52 @@ public class PDVisibleSignDesigner {
   private int rotation = 0;
 
   public PDVisibleSignDesigner(string filename, global::System.IO.Stream imageStream, int page) {
-    this.readImageStream(imageStream);
-    this.calculatePageSizeFromFile(filename, page);
+    this.ReadImageStream(imageStream);
+    this.CalculatePageSizeFromFile(filename, page);
   }
 
   public PDVisibleSignDesigner(global::DripSharp.PdfCarton.IO.RandomAccessRead documentSource,
     global::System.IO.Stream imageStream, int page) {
-    this.readImageStream(imageStream);
-    this.calculatePageSizeFromRandomAccessRead(documentSource, page);
+    this.ReadImageStream(imageStream);
+    this.CalculatePageSizeFromRandomAccessRead(documentSource, page);
   }
 
   public PDVisibleSignDesigner(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::System.IO.Stream imageStream, int page) {
-    this.readImageStream(imageStream);
-    this.calculatePageSize(document, page);
+    this.ReadImageStream(imageStream);
+    this.CalculatePageSize(document, page);
   }
 
   public PDVisibleSignDesigner(string filename,
     global::DripSharp.PdfCarton.Drawing.Bitmap image, int page) {
-    this.setImage(image);
-    this.calculatePageSizeFromFile(filename, page);
+    this.SetImage(image);
+    this.CalculatePageSizeFromFile(filename, page);
   }
 
   public PDVisibleSignDesigner(global::DripSharp.PdfCarton.IO.RandomAccessRead documentSource,
     global::DripSharp.PdfCarton.Drawing.Bitmap image, int page) {
-    this.setImage(image);
-    this.calculatePageSizeFromRandomAccessRead(documentSource, page);
+    this.SetImage(image);
+    this.CalculatePageSizeFromRandomAccessRead(documentSource, page);
   }
 
   public PDVisibleSignDesigner(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.Drawing.Bitmap image, int page) {
-    this.setImage(image);
-    this.calculatePageSize(document, page);
+    this.SetImage(image);
+    this.CalculatePageSize(document, page);
   }
 
   public PDVisibleSignDesigner(global::System.IO.Stream imageStream) {
-    this.readImageStream(imageStream);
+    this.ReadImageStream(imageStream);
   }
 
-  private void calculatePageSizeFromFile(string filename, int page) { {
+  private void CalculatePageSizeFromFile(string filename, int page) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
         new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(filename) });
       global::System.Exception __dripsharpPrimary_170_25_0 = null!;
       try {
-        this.calculatePageSize(document, page);
+        this.CalculatePageSize(document, page);
       } catch (global::System.Exception __dripsharpCaught_170_25_0) {
         __dripsharpPrimary_170_25_0 = __dripsharpCaught_170_25_0;
         throw;
@@ -90,13 +90,13 @@ public class PDVisibleSignDesigner {
     }
   }
 
-  private void calculatePageSizeFromRandomAccessRead(global::DripSharp.PdfCarton.IO.RandomAccessRead documentSource,
+  private void CalculatePageSizeFromRandomAccessRead(global::DripSharp.PdfCarton.IO.RandomAccessRead documentSource,
     int page) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = global::DripSharp.PdfCarton.Loader.LoadPDF(documentSource);
       global::System.Exception __dripsharpPrimary_180_25_0 = null!;
       try {
-        this.calculatePageSize(document, page);
+        this.CalculatePageSize(document, page);
       } catch (global::System.Exception __dripsharpCaught_180_25_0) {
         __dripsharpPrimary_180_25_0 = __dripsharpCaught_180_25_0;
         throw;
@@ -106,7 +106,7 @@ public class PDVisibleSignDesigner {
     }
   }
 
-  private void calculatePageSize(global::DripSharp.PdfCarton.PdModel.PDDocument document,
+  private void CalculatePageSize(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     int page) {
     if ((page < 1)) {
       throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("First page of pdf is 1, not ",
@@ -114,7 +114,7 @@ public class PDVisibleSignDesigner {
     }
     global::DripSharp.PdfCarton.PdModel.PDPage firstPage = document.GetPage(unchecked((page - 1)));
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle mediaBox = firstPage.GetMediaBox();
-    this.pageHeight(mediaBox.GetHeight());
+    this.PageHeight(mediaBox.GetHeight());
     this.__field_pageWidth = mediaBox.GetWidth();
     this.__field_imageSizeInPercents = 100;
     this.rotation = global::DripSharp.Runtime.JavaCompat.IntegralRemainder(firstPage.GetRotation(),
@@ -180,7 +180,7 @@ public class PDVisibleSignDesigner {
         = new global::System.IO.BufferedStream(global::DripSharp.Runtime.JavaCompat.OpenFileInput(path));
       global::System.Exception __dripsharpPrimary_272_26_0 = null!;
       try {
-        this.readImageStream(@in);
+        this.ReadImageStream(@in);
       } catch (global::System.Exception __dripsharpCaught_272_26_0) {
         __dripsharpPrimary_272_26_0 = __dripsharpCaught_272_26_0;
         throw;
@@ -254,7 +254,7 @@ public class PDVisibleSignDesigner {
     return this.GetPageHeight();
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner pageHeight(float templateHeight) {
+  private global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner PageHeight(float templateHeight) {
     this.__field_pageHeight = templateHeight;
     return this;
   }
@@ -272,12 +272,12 @@ public class PDVisibleSignDesigner {
     return this.image;
   }
 
-  private void readImageStream(global::System.IO.Stream stream) {
+  private void ReadImageStream(global::System.IO.Stream stream) {
     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetImageIoUseCache(false);
-    this.setImage(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(stream));
+    this.SetImage(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(stream));
   }
 
-  private void setImage(global::DripSharp.PdfCarton.Drawing.Bitmap image) {
+  private void SetImage(global::DripSharp.PdfCarton.Drawing.Bitmap image) {
     this.image = image;
     this.imageHeight = (float)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image));
     this.imageWidth = (float)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image));

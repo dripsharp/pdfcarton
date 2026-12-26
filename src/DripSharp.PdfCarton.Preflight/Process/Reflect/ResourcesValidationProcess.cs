@@ -33,7 +33,7 @@ public class ResourcesValidationProcess
     global::DripSharp.PdfCarton.PdModel.PDResources resources) {
     global::System.Collections.Generic.IDictionary<string,
       global::DripSharp.PdfCarton.PdModel.Font.PDFont> mapOfFonts
-      = this.getFonts(resources.GetCOSObject(), context);
+      = this.GetFonts(resources.GetCOSObject(), context);
     foreach (global::DripSharp.Runtime.JavaMapEntry<string,
       global::DripSharp.PdfCarton.PdModel.Font.PDFont> entry in global::DripSharp.Runtime.JavaCompat.MapEntrySet(mapOfFonts)) {
       global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context,
@@ -42,7 +42,7 @@ public class ResourcesValidationProcess
   }
 
   private global::System.Collections.Generic.IDictionary<string,
-    global::DripSharp.PdfCarton.PdModel.Font.PDFont> getFonts(global::DripSharp.PdfCarton.Cos.COSDictionary resources,
+    global::DripSharp.PdfCarton.PdModel.Font.PDFont> GetFonts(global::DripSharp.PdfCarton.Cos.COSDictionary resources,
     global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
     global::System.Collections.Generic.IDictionary<string,
       global::DripSharp.PdfCarton.PdModel.Font.PDFont> fonts

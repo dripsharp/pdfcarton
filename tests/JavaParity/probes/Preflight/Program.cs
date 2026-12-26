@@ -58,8 +58,8 @@ internal static class Program
             Format.PdfA1b.GetFname(),
             Format.PdfA1a.ToString(),
             Format.PdfA1a.GetFname(),
-            Format.values().Length,
-            ReferenceEquals(Format.PdfA1b, Format.valueOf("PDF_A1B")));
+            Format.Values().Length,
+            ReferenceEquals(Format.PdfA1b, Format.ValueOf("PDF_A1B")));
         Observe(
             "error-code",
             "representative-constants",

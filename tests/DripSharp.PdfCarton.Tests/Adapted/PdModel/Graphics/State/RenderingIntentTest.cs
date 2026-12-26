@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Graphics.State;
 
 public class RenderingIntentTest {
-  internal virtual void fromStringInputNotNullOutputNotNull() {
+  internal virtual void FromStringInputNotNullOutputNotNull() {
     string value = "AbsoluteColorimetric";
     global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent retval
       = global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent.FromString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -14,7 +14,7 @@ public class RenderingIntentTest {
       retval, null);
   }
 
-  internal virtual void fromStringInputNotNullOutputNotNull2() {
+  internal virtual void FromStringInputNotNullOutputNotNull2() {
     string value = "RelativeColorimetric";
     global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent retval
       = global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent.FromString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -23,7 +23,7 @@ public class RenderingIntentTest {
       retval, null);
   }
 
-  internal virtual void fromStringInputNotNullOutputNotNull3() {
+  internal virtual void FromStringInputNotNullOutputNotNull3() {
     string value = "Perceptual";
     global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent retval
       = global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent.FromString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -32,7 +32,7 @@ public class RenderingIntentTest {
       retval, null);
   }
 
-  internal virtual void fromStringInputNotNullOutputNotNull4() {
+  internal virtual void FromStringInputNotNullOutputNotNull4() {
     string value = "Saturation";
     global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent retval
       = global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent.FromString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -41,7 +41,7 @@ public class RenderingIntentTest {
       retval, null);
   }
 
-  internal virtual void fromStringInputNotNullOutputNotNull5() {
+  internal virtual void FromStringInputNotNullOutputNotNull5() {
     string value = "";
     global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent retval
       = global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent.FromString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -50,14 +50,14 @@ public class RenderingIntentTest {
       retval, null);
   }
 
-  internal virtual void stringValueOutputNotNull() {
+  internal virtual void StringValueOutputNotNull() {
     global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent objectUnderTest
       = global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent.AbsoluteColorimetric;
     string retval = objectUnderTest.StringValue();
     global::DripSharp.Testing.JavaAssertions.Equal("AbsoluteColorimetric", retval, null);
   }
 
-  internal virtual void testIsFill() {
+  internal virtual void TestIsFill() {
     global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode objectUnderTest
       = global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.Fill;
     bool retval = objectUnderTest.IsFill();
@@ -67,7 +67,7 @@ public class RenderingIntentTest {
   [Xunit.Fact]
   public void __Upstream_1578538158_9287c60369a464ad() {
     try {
-      this.fromStringInputNotNullOutputNotNull();
+      this.FromStringInputNotNullOutputNotNull();
     } finally {
     }
   }
@@ -75,7 +75,7 @@ public class RenderingIntentTest {
   [Xunit.Fact]
   public void __Upstream_1690042692_8b6387d1846108a3() {
     try {
-      this.fromStringInputNotNullOutputNotNull2();
+      this.FromStringInputNotNullOutputNotNull2();
     } finally {
     }
   }
@@ -83,7 +83,7 @@ public class RenderingIntentTest {
   [Xunit.Fact]
   public void __Upstream_1690042693_f7e36bdaa5700ffe() {
     try {
-      this.fromStringInputNotNullOutputNotNull3();
+      this.FromStringInputNotNullOutputNotNull3();
     } finally {
     }
   }
@@ -91,7 +91,7 @@ public class RenderingIntentTest {
   [Xunit.Fact]
   public void __Upstream_1690042694_79d7dfa48cd2866a() {
     try {
-      this.fromStringInputNotNullOutputNotNull4();
+      this.FromStringInputNotNullOutputNotNull4();
     } finally {
     }
   }
@@ -99,7 +99,7 @@ public class RenderingIntentTest {
   [Xunit.Fact]
   public void __Upstream_1690042695_12ba5d49324c4c73() {
     try {
-      this.fromStringInputNotNullOutputNotNull5();
+      this.FromStringInputNotNullOutputNotNull5();
     } finally {
     }
   }
@@ -107,7 +107,7 @@ public class RenderingIntentTest {
   [Xunit.Fact]
   public void __Upstream_3406276281_3a41629263629a8f() {
     try {
-      this.stringValueOutputNotNull();
+      this.StringValueOutputNotNull();
     } finally {
     }
   }
@@ -115,7 +115,7 @@ public class RenderingIntentTest {
   [Xunit.Fact]
   public void __Upstream_3586706687_333dcf9199905de7() {
     try {
-      this.testIsFill();
+      this.TestIsFill();
     } finally {
     }
   }

@@ -49,8 +49,8 @@ public sealed class PDIndexed
     this.baseColorSpace
       = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace.Create(base.Array.Get(1),
       resources);
-    this.readColorTable();
-    this.initRgbColorTable();
+    this.ReadColorTable();
+    this.InitRgbColorTable();
   }
 
   public static global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDIndexed Create(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace @base,
@@ -79,8 +79,8 @@ public sealed class PDIndexed
     global::DripSharp.PdfCarton.Cos.COSString cosLookupData
       = new global::DripSharp.PdfCarton.Cos.COSString(pdIndexed.lookupData, true);
     pdIndexed.Array.Set(3, cosLookupData);
-    pdIndexed.readColorTable();
-    pdIndexed.initRgbColorTable();
+    pdIndexed.ReadColorTable();
+    pdIndexed.InitRgbColorTable();
     return pdIndexed;
   }
 
@@ -101,7 +101,7 @@ public sealed class PDIndexed
     return this.initialColor;
   }
 
-  private void initRgbColorTable() {
+  private void InitRgbColorTable() {
     int numBaseComponents = this.baseColorSpace.GetNumberOfComponents();
     global::DripSharp.PdfCarton.Drawing.Raster baseRaster;
     try {
@@ -197,11 +197,11 @@ public sealed class PDIndexed
     return this.baseColorSpace;
   }
 
-  private int getHival() {
+  private int GetHival() {
     return ((global::DripSharp.PdfCarton.Cos.COSNumber)(base.Array.GetObject(2)!)).IntValue();
   }
 
-  private void readLookupData() {
+  private void ReadLookupData() {
     if ((this.lookupData == default!)) {
       global::DripSharp.PdfCarton.Cos.COSBase lookupTable = base.Array.GetObject(3);
       if ((lookupTable is global::DripSharp.PdfCarton.Cos.COSString)) {
@@ -222,9 +222,9 @@ public sealed class PDIndexed
     }
   }
 
-  private void readColorTable() {
-    this.readLookupData();
-    int maxIndex = global::System.Math.Min(this.getHival(), 255);
+  private void ReadColorTable() {
+    this.ReadLookupData();
+    int maxIndex = global::System.Math.Min(this.GetHival(), 255);
     int numComponents = this.baseColorSpace.GetNumberOfComponents();
     if ((global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.lookupData.Length,
       numComponents) < unchecked((maxIndex + 1)))) {
@@ -254,7 +254,7 @@ public sealed class PDIndexed
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Indexed{base:",
-      this.baseColorSpace), " "), "hival:"), this.getHival()), " "), "lookup:("),
+      this.baseColorSpace), " "), "hival:"), this.GetHival()), " "), "lookup:("),
       this.colorTable.Length), " entries)}");
   }
 

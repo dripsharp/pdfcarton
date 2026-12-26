@@ -56,7 +56,7 @@ public class TestPDNumberTreeNode {
       => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
   }
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.node5
       = new global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode(typeof(global::DripSharp.PdfCarton.PdModel.Common.TestPDNumberTreeNode.PDTest));
     global::System.Collections.Generic.IDictionary<int,
@@ -126,7 +126,7 @@ public class TestPDNumberTreeNode {
     this.node1.SetKids(kids);
   }
 
-  internal virtual void testGetValue() {
+  internal virtual void TestGetValue() {
     global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.PdModel.Common.TestPDNumberTreeNode.PDTest(51),
       this.node5.GetValue((int?)(4)), null);
     global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.PdModel.Common.TestPDNumberTreeNode.PDTest(70),
@@ -137,7 +137,7 @@ public class TestPDNumberTreeNode {
     global::DripSharp.Testing.JavaAssertions.Null(this.node1.GetValue((int?)(0)), null);
   }
 
-  internal virtual void testUpperLimit() {
+  internal virtual void TestUpperLimit() {
     global::DripSharp.Testing.JavaAssertions.Equal(7,
       (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node5.GetUpperLimit()))), null);
     global::DripSharp.Testing.JavaAssertions.Equal(7,
@@ -159,7 +159,7 @@ public class TestPDNumberTreeNode {
     global::DripSharp.Testing.JavaAssertions.Null(this.node1.GetUpperLimit(), null);
   }
 
-  internal virtual void testLowerLimit() {
+  internal virtual void TestLowerLimit() {
     global::DripSharp.Testing.JavaAssertions.Equal(1,
       (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node5.GetLowerLimit()))), null);
     global::DripSharp.Testing.JavaAssertions.Equal(1,
@@ -183,27 +183,27 @@ public class TestPDNumberTreeNode {
 
   [Xunit.Fact]
   public void __Upstream_0534654573_cd50d5c4dc5d4bf7() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testGetValue();
+      this.TestGetValue();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2642606956_a58d9e5bdc4272cf() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testLowerLimit();
+      this.TestLowerLimit();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_4046727787_727a88e050544ed2() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testUpperLimit();
+      this.TestUpperLimit();
     } finally {
     }
   }

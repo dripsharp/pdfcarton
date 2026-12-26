@@ -167,7 +167,7 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
           throw new global::System.IO.IOException(".notdef is not defined");
         }
       }
-      global::System.Collections.Generic.IList<object> sequence = this.getParser().Parse(bytes,
+      global::System.Collections.Generic.IList<object> sequence = this.GetParser().Parse(bytes,
         this.subrs, name);
       type1 = new global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString(this, this.fontName, name,
         sequence);
@@ -177,7 +177,7 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
     return type1;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser getParser() {
+  private global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser GetParser() {
     if ((this.charStringParser == default!)) {
       this.charStringParser
         = new global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser(this.fontName);

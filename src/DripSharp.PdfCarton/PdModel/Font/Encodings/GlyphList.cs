@@ -15,7 +15,7 @@ public sealed class GlyphList {
 
   private static readonly global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList ZAPF_DINGBATS;
 
-  private static global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList load(string filename,
+  private static global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList Load(string filename,
     int numberOfEntries) {
     string path
       = global::DripSharp.Runtime.JavaCompat.Concat("/org/apache/pdfbox/resources/glyphlist/",
@@ -68,7 +68,7 @@ public sealed class GlyphList {
       string>(numberOfEntries);
     this.unicodeToName = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
       string>(numberOfEntries);
-    this.loadList(input);
+    this.LoadList(input);
   }
 
   public GlyphList(global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList glyphList,
@@ -79,10 +79,10 @@ public sealed class GlyphList {
     this.unicodeToName = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
       string>(global::DripSharp.Runtime.JavaCompat.CastDictionary<string,
       string>(glyphList.unicodeToName));
-    this.loadList(input);
+    this.LoadList(input);
   }
 
-  private void loadList(global::System.IO.Stream input) { {
+  private void LoadList(global::System.IO.Stream input) { {
       global::System.IO.TextReader @in = new global::System.IO.StreamReader(input,
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
       global::System.Exception __dripsharpPrimary_123_29_0 = null!;
@@ -199,9 +199,9 @@ public sealed class GlyphList {
 
   static GlyphList() {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(GlyphList));
-    DEFAULT = global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.load("glyphlist.txt",
+    DEFAULT = global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.Load("glyphlist.txt",
       4281);
     ZAPF_DINGBATS
-      = global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.load("zapfdingbats.txt", 201);
+      = global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.Load("zapfdingbats.txt", 201);
   }
 }

@@ -9,13 +9,13 @@ public class PDTextFieldTest {
 
   private global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm = null!;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.document = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     this.acroForm
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(this.document);
   }
 
-  internal virtual void createDefaultTextField() {
+  internal virtual void CreateDefaultTextField() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField textField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm);
     global::DripSharp.Testing.JavaAssertions.Equal(textField.GetFieldType(),
@@ -23,7 +23,7 @@ public class PDTextFieldTest {
     global::DripSharp.Testing.JavaAssertions.Equal("Tx", textField.GetFieldType(), null);
   }
 
-  internal virtual void createWidgetForGet() {
+  internal virtual void CreateWidgetForGet() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField textField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm);
     global::DripSharp.Testing.JavaAssertions.Null(textField.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type),
@@ -43,18 +43,18 @@ public class PDTextFieldTest {
 
   [Xunit.Fact]
   public void __Upstream_1373097896_096aa6c73fe042b7() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.createDefaultTextField();
+      this.CreateDefaultTextField();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0574834765_1dea948058135b7c() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.createWidgetForGet();
+      this.CreateWidgetForGet();
     } finally {
     }
   }

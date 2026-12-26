@@ -15,7 +15,7 @@ internal class AnnotationBorder {
 
   internal float width = 0;
 
-  internal static global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder getAnnotationBorder(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation,
+  internal static global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder GetAnnotationBorder(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation,
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary borderStyle) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder ab
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder();

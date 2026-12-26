@@ -35,12 +35,12 @@ public class TestSubmitAction
     }
   }
 
-  internal virtual void test() {
+  internal virtual void Test() {
     global::DripSharp.PdfCarton.Cos.COSDictionary action = this.CreateSubmitAction();
     this.Valid(action, true);
   }
 
-  internal virtual void testMissngF() {
+  internal virtual void TestMissngF() {
     global::DripSharp.PdfCarton.Cos.COSDictionary action = this.CreateSubmitAction();
     action.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.F);
     this.Valid(action, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -50,7 +50,7 @@ public class TestSubmitAction
   [Xunit.Fact]
   public void __Upstream_2151040146_2799e2fca0138c5e() {
     try {
-      this.test();
+      this.Test();
     } finally {
     }
   }
@@ -58,7 +58,7 @@ public class TestSubmitAction
   [Xunit.Fact]
   public void __Upstream_2824339007_01d7fdc7d780c300() {
     try {
-      this.testMissngF();
+      this.TestMissngF();
     } finally {
     }
   }

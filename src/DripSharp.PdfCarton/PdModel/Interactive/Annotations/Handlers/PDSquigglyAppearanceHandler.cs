@@ -24,7 +24,7 @@ public class PDSquigglyAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquiggly annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquiggly)(this.getAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquiggly)(this.GetAnnotation()!);
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.GetRectangle();
     if ((rect == default!)) {
       return;
@@ -34,7 +34,7 @@ public class PDSquigglyAppearanceHandler
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder ab
-      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.getAnnotationBorder(annotation,
+      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.GetAnnotationBorder(annotation,
       annotation.GetBorderStyle());
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.GetColor();
     if (((color == default!) || (color.GetComponents().Length == 0))) {
@@ -68,10 +68,10 @@ public class PDSquigglyAppearanceHandler
     annotation.SetRectangle(rect);
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs
-          = this.getNormalAppearanceAsContentStream();
+          = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_106_40_0 = null!;
         try {
-          this.setOpacity(cs, annotation.GetConstantOpacity());
+          this.SetOpacity(cs, annotation.GetConstantOpacity());
           cs.SetStrokingColor(color);
           for (int i__117_22 = 0;
             (i__117_22 < global::DripSharp.Runtime.JavaCompat.IntegralDivide(pathsArray.Length, 8));

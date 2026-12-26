@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Graphics.Color;
 
 public class PDDeviceCMYKTest {
-  internal virtual void testCMYK() {
+  internal virtual void TestCMYK() {
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceCMYK.Instance
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceCMYKTest.CustomDeviceCMYK();
   }
@@ -19,7 +19,7 @@ public class PDDeviceCMYKTest {
     }
   }
 
-  internal virtual void testPDFBox5787() {
+  internal virtual void TestPDFBox5787() {
     global::DripSharp.PdfCarton.Drawing.ColorConvertOp colorConvertOp
       = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp();
     string resourceName = "/org/apache/pdfbox/resources/icc/CGATS001Compat-v2-micro.icc";
@@ -58,7 +58,7 @@ public class PDDeviceCMYKTest {
   [Xunit.Fact]
   public void __Upstream_1000164494_7fdd74d09b1673b7() {
     try {
-      this.testCMYK();
+      this.TestCMYK();
     } finally {
     }
   }
@@ -66,7 +66,7 @@ public class PDDeviceCMYKTest {
   [Xunit.Fact]
   public void __Upstream_1724610124_9988fdc18da1742f() {
     try {
-      this.testPDFBox5787();
+      this.TestPDFBox5787();
     } finally {
     }
   }

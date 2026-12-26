@@ -123,19 +123,19 @@ public sealed class PDFontFactory {
           } else {
             if (global::DripSharp.PdfCarton.Cos.COSName.Type0.Equals(subType)) {
               global::DripSharp.PdfCarton.Cos.COSDictionary fontDescriptor
-                = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.getFontDescriptor(dictionary);
+                = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.GetFontDescriptor(dictionary);
               global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FontType fontTypeFromFont
-                = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.getFontTypeFromFont(fontDescriptor,
+                = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.GetFontTypeFromFont(fontDescriptor,
                 subType);
               if ((fontTypeFromFont != default!)) {
                 global::DripSharp.PdfCarton.Cos.COSDictionary descendantFont
-                  = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.getDescendantFont(dictionary);
+                  = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.GetDescendantFont(dictionary);
                 global::DripSharp.PdfCarton.Cos.COSName descFontType = ((descendantFont != default!)
                   ? descendantFont.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Subtype)
                   : (global::DripSharp.PdfCarton.Cos.COSName)(default!));
                 if (((descFontType != default!)
                   && !(fontTypeFromFont.IsCIDSubtype(descFontType)))) {
-                  global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.fixType0Subtype(descendantFont,
+                  global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FixType0Subtype(descendantFont,
                     fontDescriptor, fontTypeFromFont.GetSubtype());
                 }
               }
@@ -160,7 +160,7 @@ public sealed class PDFontFactory {
     }
   }
 
-  private static void fixType0Subtype(global::DripSharp.PdfCarton.Cos.COSDictionary descendantFont,
+  private static void FixType0Subtype(global::DripSharp.PdfCarton.Cos.COSDictionary descendantFont,
     global::DripSharp.PdfCarton.Cos.COSDictionary fontDescriptor,
     global::DripSharp.PdfCarton.Cos.COSName newSubType) {
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.LOG,
@@ -183,29 +183,29 @@ public sealed class PDFontFactory {
     descendantFont.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Subtype, newSubType);
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FontType getFontTypeFromFont(global::DripSharp.PdfCarton.Cos.COSDictionary fontDescriptor,
+  private static global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FontType GetFontTypeFromFont(global::DripSharp.PdfCarton.Cos.COSDictionary fontDescriptor,
     global::DripSharp.PdfCarton.Cos.COSName fontType) {
     byte[] fontHeader
-      = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.getFontHeader(fontDescriptor);
+      = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.GetFontHeader(fontDescriptor);
     if ((fontHeader == default!)) {
       return default!;
     }
     bool isComposite = global::DripSharp.PdfCarton.Cos.COSName.Type0.Equals(fontType);
-    if ((global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.isTrueTypeFile(fontHeader)
-      || global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.isTrueTypeCollectionFile(fontHeader))) {
+    if ((global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.IsTrueTypeFile(fontHeader)
+      || global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.IsTrueTypeCollectionFile(fontHeader))) {
       return (isComposite
         ? new global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FontType(global::DripSharp.PdfCarton.Cos.COSName.Type0,
         global::DripSharp.PdfCarton.Cos.COSName.TrueType.GetName())
         : new global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FontType(global::DripSharp.PdfCarton.Cos.COSName.TrueType));
     }
-    if (global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.isOpenTypeFile(fontHeader)) {
+    if (global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.IsOpenTypeFile(fontHeader)) {
       return (isComposite
         ? new global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FontType(global::DripSharp.PdfCarton.Cos.COSName.Type0,
         global::DripSharp.PdfCarton.Cos.COSName.OpenType.GetName())
         : new global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FontType(global::DripSharp.PdfCarton.Cos.COSName.OpenType));
     }
-    if ((global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.isType1File(fontHeader)
-      || global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.isPfbFile(fontHeader))) {
+    if ((global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.IsType1File(fontHeader)
+      || global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.IsPfbFile(fontHeader))) {
       if (isComposite) {
         return new global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FontType(global::DripSharp.PdfCarton.Cos.COSName.Type0,
           global::DripSharp.PdfCarton.Cos.COSName.Type1.GetName());
@@ -215,7 +215,7 @@ public sealed class PDFontFactory {
         global::DripSharp.PdfCarton.Cos.COSName.Type1.GetName())
         : new global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FontType(global::DripSharp.PdfCarton.Cos.COSName.Type1));
     }
-    if (global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.isCFFFile(fontHeader)) {
+    if (global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.IsCFFFile(fontHeader)) {
       if (isComposite) {
         return new global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FontType(global::DripSharp.PdfCarton.Cos.COSName.Type0,
           global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FONT_TYPE1C);
@@ -229,7 +229,7 @@ public sealed class PDFontFactory {
     return default!;
   }
 
-  private static bool isTrueTypeFile(byte[] header) {
+  private static bool IsTrueTypeFile(byte[] header) {
     return (global::DripSharp.Runtime.JavaCompat.ArrayEquals(global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.TTF_HEADER,
       header)
       || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FONT_TRUE_TYPE,
@@ -237,36 +237,36 @@ public sealed class PDFontFactory {
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII)));
   }
 
-  private static bool isTrueTypeCollectionFile(byte[] header) {
+  private static bool IsTrueTypeCollectionFile(byte[] header) {
     return global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FONT_TTF_COLLECTION,
       global::DripSharp.Runtime.JavaCompat.NewString(header,
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII));
   }
 
-  private static bool isOpenTypeFile(byte[] header) {
+  private static bool IsOpenTypeFile(byte[] header) {
     return global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.FONT_OPEN_TYPE,
       global::DripSharp.Runtime.JavaCompat.NewString(header,
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII));
   }
 
-  private static bool isType1File(byte[] header) {
+  private static bool IsType1File(byte[] header) {
     return (((int)(header[0]) == 37) && ((int)(header[1]) == 33));
   }
 
-  private static bool isPfbFile(byte[] header) {
+  private static bool IsPfbFile(byte[] header) {
     return (((int)((sbyte)(header[0])) == 128) && (((int)(header[1]) == 1) || ((int)(header[1]) == 2)));
   }
 
-  private static bool isCFFFile(byte[] header) {
+  private static bool IsCFFFile(byte[] header) {
     return ((((int)((sbyte)(header[0])) >= 1) && ((int)((sbyte)(header[3])) >= 1)) && ((int)((sbyte)(header[3])) <= 4));
   }
 
-  private static global::DripSharp.PdfCarton.Cos.COSDictionary getFontDescriptor(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
+  private static global::DripSharp.PdfCarton.Cos.COSDictionary GetFontDescriptor(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
     global::DripSharp.PdfCarton.Cos.COSDictionary fontDescriptor
       = dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.FontDesc);
     if ((fontDescriptor == default!)) {
       global::DripSharp.PdfCarton.Cos.COSDictionary descendantFont
-        = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.getDescendantFont(dictionary);
+        = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.GetDescendantFont(dictionary);
       if ((descendantFont != default!)) {
         fontDescriptor
           = descendantFont.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.FontDesc);
@@ -275,7 +275,7 @@ public sealed class PDFontFactory {
     return fontDescriptor;
   }
 
-  private static global::DripSharp.PdfCarton.Cos.COSDictionary getDescendantFont(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
+  private static global::DripSharp.PdfCarton.Cos.COSDictionary GetDescendantFont(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
     global::DripSharp.PdfCarton.Cos.COSArray descendantFonts
       = dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.DescendantFonts);
     if (((descendantFonts != default!) && (descendantFonts.Size() > 0))) {
@@ -287,7 +287,7 @@ public sealed class PDFontFactory {
     return default!;
   }
 
-  private static byte[] getFontHeader(global::DripSharp.PdfCarton.Cos.COSDictionary fontDescriptor) {
+  private static byte[] GetFontHeader(global::DripSharp.PdfCarton.Cos.COSDictionary fontDescriptor) {
     if ((fontDescriptor == default!)) {
       return default!;
     }
@@ -330,7 +330,7 @@ public sealed class PDFontFactory {
     return header!;
   }
 
-  internal static global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont createDescendantFont(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary,
+  internal static global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont CreateDescendantFont(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary,
     global::DripSharp.PdfCarton.PdModel.Font.PDType0Font parent) {
     global::DripSharp.PdfCarton.Cos.COSName type
       = dictionary.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Type,

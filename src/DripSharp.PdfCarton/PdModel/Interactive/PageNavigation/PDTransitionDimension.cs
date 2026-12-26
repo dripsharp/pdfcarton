@@ -21,9 +21,9 @@ public sealed class PDTransitionDimension {
 
   private PDTransitionDimension() {}
 
-  public static PDTransitionDimension[] values()
+  public static PDTransitionDimension[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<PDTransitionDimension>();
-  public static PDTransitionDimension valueOf(string name)
+  public static PDTransitionDimension ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<PDTransitionDimension>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

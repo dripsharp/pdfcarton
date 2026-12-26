@@ -24,7 +24,7 @@ public class PageTreeValidationProcess
       int p = 0;
       foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in context.GetDocument().GetPages()) {
         context.SetCurrentPageNumber((int?)(p));
-        this.validatePage(context, page);
+        this.ValidatePage(context, page);
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(context.GetDocument().GetValidationErrors()) > context.GetConfig().GetMaxErrors())) {
           context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorUnknownError,
             global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Over ",
@@ -40,7 +40,7 @@ public class PageTreeValidationProcess
     }
   }
 
-  private void validatePage(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
+  private void ValidatePage(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context, page,
       global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.PageProcess);

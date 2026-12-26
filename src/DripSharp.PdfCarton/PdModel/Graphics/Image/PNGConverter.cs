@@ -52,29 +52,29 @@ internal sealed class PNGConverter {
   static PNGConverter() {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PNGConverter));
     CRC_TABLE = new int[256]; {
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.makeCrcTable();
+      global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.MakeCrcTable();
     }
   }
 
   private PNGConverter() {}
 
-  internal static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject convertPNGImage(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
+  internal static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ConvertPNGImage(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     byte[] imageData) {
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState state
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.parsePNGChunks(imageData);
-    if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.checkConverterState(state))) {
+      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.ParsePNGChunks(imageData);
+    if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state))) {
       return default!;
     }
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.convertPng(doc, state);
+    return global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.ConvertPng(doc, state);
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject convertPng(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
+  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ConvertPng(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState state) {
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk ihdr = state.IHDR;
     int ihdrStart = ihdr.start;
-    int width = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.readInt(ihdr.bytes,
+    int width = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.ReadInt(ihdr.bytes,
       ihdrStart);
-    int height = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.readInt(ihdr.bytes,
+    int height = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.ReadInt(ihdr.bytes,
       unchecked((ihdrStart + 4)));
     int bitDepth = (ihdr.bytes[unchecked((ihdrStart + 8))] & 255);
     int colorType = (ihdr.bytes[unchecked((ihdrStart + 9))] & 255);
@@ -126,10 +126,10 @@ internal sealed class PNGConverter {
             global::DripSharp.Runtime.JavaCompat.StringValueOf("Can't handle images with transparent colors."));
           return default!;
         }
-        return global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.buildImageObject(doc,
+        return global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.BuildImageObject(doc,
           state);
       case var __case_189_14_0 when __case_189_14_0 == 3:
-        return global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.buildIndexImage(doc,
+        return global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.BuildIndexImage(doc,
           state);
       case var __case_192_14_0 when __case_192_14_0 == 4:
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.LOG,
@@ -147,7 +147,7 @@ internal sealed class PNGConverter {
     }
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject buildIndexImage(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
+  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject BuildIndexImage(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState state) {
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk plte = state.PLTE;
     if ((plte == default!)) {
@@ -167,7 +167,7 @@ internal sealed class PNGConverter {
       return default!;
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.buildImageObject(doc,
+      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.BuildImageObject(doc,
       state);
     if ((image == default!)) {
       return default!;
@@ -180,17 +180,17 @@ internal sealed class PNGConverter {
         unchecked((highVal + 1)))));
       return default!;
     }
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.setupIndexedColorSpace(doc,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.SetupIndexedColorSpace(doc,
       plte, image, highVal);
     if ((state.tRNS != default!)) {
       image.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Smask,
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.buildTransparencyMaskFromIndexedData(doc,
+        global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.BuildTransparencyMaskFromIndexedData(doc,
         image, state));
     }
     return image;
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject buildTransparencyMaskFromIndexedData(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
+  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject BuildTransparencyMaskFromIndexedData(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image,
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState state) {
     global::DripSharp.PdfCarton.Filters.Filter flateDecode
@@ -198,18 +198,18 @@ internal sealed class PNGConverter {
     global::DripSharp.Runtime.JavaByteArrayOutputStream outputStream
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     global::DripSharp.PdfCarton.Cos.COSDictionary decodeParams
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.buildDecodeParams(state,
+      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.BuildDecodeParams(state,
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance);
     global::DripSharp.PdfCarton.Cos.COSDictionary imageDict
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     imageDict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Filter,
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
     imageDict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.DecodeParms, decodeParams);
-    flateDecode.Decode(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.getIDATInputStream(state),
+    flateDecode.Decode(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.GetIDATInputStream(state),
       outputStream, imageDict, 0);
     int length = unchecked((image.GetWidth() * image.GetHeight()));
     byte[] bytes = new byte[length];
-    byte[] transparencyTable = state.tRNS.getData();
+    byte[] transparencyTable = state.tRNS.GetData();
     byte[] decodedIDAT = outputStream.ToArray(); {
       global::DripSharp.PdfCarton.Imaging.ImageInputStream iis
         = new global::DripSharp.PdfCarton.Imaging.ImageInputStream(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(decodedIDAT));
@@ -239,12 +239,12 @@ internal sealed class PNGConverter {
         global::DripSharp.Runtime.JavaCompat.CloseResource(iis, __dripsharpPrimary_271_31_0);
       }
     }
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.prepareImageXObject(doc,
+    return global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PrepareImageXObject(doc,
       bytes, image.GetWidth(), image.GetHeight(), 8,
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance);
   }
 
-  private static void setupIndexedColorSpace(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
+  private static void SetupIndexedColorSpace(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk lookupTable,
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image, int highVal) {
     global::DripSharp.PdfCarton.Cos.COSArray indexedArray
@@ -276,10 +276,10 @@ internal sealed class PNGConverter {
     image.SetColorSpace(indexed);
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject buildImageObject(global::DripSharp.PdfCarton.PdModel.PDDocument document,
+  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject BuildImageObject(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState state) {
     global::System.IO.Stream encodedByteStream
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.getIDATInputStream(state);
+      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.GetIDATInputStream(state);
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace
       = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance;
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject imageXObject
@@ -287,7 +287,7 @@ internal sealed class PNGConverter {
       encodedByteStream, global::DripSharp.PdfCarton.Cos.COSName.FlateDecode, state.width,
       state.height, state.bitsPerComponent, colorSpace);
     global::DripSharp.PdfCarton.Cos.COSDictionary decodeParams
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.buildDecodeParams(state,
+      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.BuildDecodeParams(state,
       colorSpace);
     imageXObject.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.DecodeParms,
       decodeParams);
@@ -300,7 +300,7 @@ internal sealed class PNGConverter {
         return default!;
       }
       float gamma
-        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.readPNGFloat(state.gAMA.bytes,
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.ReadPNGFloat(state.gAMA.bytes,
         state.gAMA.start);
       if ((global::System.Math.Abs((gamma - (1 / (float)2.2F))) > 1.0E-5D)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.LOG,
@@ -318,7 +318,7 @@ internal sealed class PNGConverter {
       }
       int renderIntent = ((sbyte)state.sRGB.bytes[state.sRGB.start]);
       global::DripSharp.PdfCarton.Cos.COSName value
-        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.mapPNGRenderIntent(renderIntent);
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.MapPNGRenderIntent(renderIntent);
       imageXObject.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Intent, value);
     }
     if (((state.cHRM != default!) && !hasICCColorProfile)) {
@@ -334,7 +334,7 @@ internal sealed class PNGConverter {
     }
     if (((state.iCCP != default!) || (state.sRGB != default!))) {
       global::DripSharp.PdfCarton.Cos.COSStream cosStream
-        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.createCOSStreamwithIccProfile(document,
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CreateCOSStreamwithIccProfile(document,
         colorSpace, state);
       if ((cosStream == default!)) {
         return default!;
@@ -351,7 +351,7 @@ internal sealed class PNGConverter {
     return imageXObject;
   }
 
-  private static global::DripSharp.PdfCarton.Cos.COSStream createCOSStreamwithIccProfile(global::DripSharp.PdfCarton.PdModel.PDDocument document,
+  private static global::DripSharp.PdfCarton.Cos.COSStream CreateCOSStreamwithIccProfile(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace,
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState state) {
     int numberOfComponents = colorSpace.GetNumberOfComponents();
@@ -420,7 +420,7 @@ internal sealed class PNGConverter {
     return cosStream;
   }
 
-  private static global::DripSharp.PdfCarton.Cos.COSDictionary buildDecodeParams(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState state,
+  private static global::DripSharp.PdfCarton.Cos.COSDictionary BuildDecodeParams(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState state,
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace) {
     global::DripSharp.PdfCarton.Cos.COSDictionary decodeParms
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
@@ -435,7 +435,7 @@ internal sealed class PNGConverter {
     return decodeParms;
   }
 
-  private static global::System.IO.Stream getIDATInputStream(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState state) {
+  private static global::System.IO.Stream GetIDATInputStream(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState state) {
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.MultipleInputStream inputStream
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.MultipleInputStream();
     foreach (global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk idat in state.IDATs) {
@@ -452,7 +452,7 @@ internal sealed class PNGConverter {
 
     internal global::System.IO.Stream currentStream = null!;
 
-    internal bool ensureStream() {
+    internal bool EnsureStream() {
       if ((this.currentStream == default!)) {
         if ((this.currentStreamIdx
           >= global::DripSharp.Runtime.JavaCompat.CollectionCount(this.inputStreams))) {
@@ -465,7 +465,7 @@ internal sealed class PNGConverter {
     }
 
     internal override int Read() {
-      if (!(this.ensureStream())) {
+      if (!(this.EnsureStream())) {
         return unchecked(-1);
       }
       int ret = global::DripSharp.Runtime.JavaCompat.InputStreamRead(this.currentStream);
@@ -477,14 +477,14 @@ internal sealed class PNGConverter {
     }
 
     internal override int Available() {
-      if (!(this.ensureStream())) {
+      if (!(this.EnsureStream())) {
         return 0;
       }
       return 1;
     }
 
     internal override int ReadBytes(byte[] b, int off, int len) {
-      if (!(this.ensureStream())) {
+      if (!(this.EnsureStream())) {
         return unchecked(-1);
       }
       int ret = global::DripSharp.Runtime.JavaCompat.InputStreamRead(this.currentStream, b, off,
@@ -501,7 +501,7 @@ internal sealed class PNGConverter {
     }
   }
 
-  internal static global::DripSharp.PdfCarton.Cos.COSName mapPNGRenderIntent(int renderIntent) {
+  internal static global::DripSharp.PdfCarton.Cos.COSName MapPNGRenderIntent(int renderIntent) {
     global::DripSharp.PdfCarton.Cos.COSName value;
     switch (renderIntent) {
       case var __case_567_14_0 when __case_567_14_0 == 0:
@@ -523,42 +523,42 @@ internal sealed class PNGConverter {
     return value;
   }
 
-  internal static bool checkConverterState(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState state) {
+  internal static bool CheckConverterState(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState state) {
     if ((state == default!)) {
       return false;
     }
     if (((state.IHDR == default!)
-      || !(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.checkChunkSane(state.IHDR)))) {
+      || !(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(state.IHDR)))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("Invalid IHDR chunk."));
       return false;
     }
-    if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.checkChunkSane(state.PLTE))) {
+    if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(state.PLTE))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("Invalid PLTE chunk."));
       return false;
     }
-    if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.checkChunkSane(state.iCCP))) {
+    if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(state.iCCP))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("Invalid iCCP chunk."));
       return false;
     }
-    if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.checkChunkSane(state.tRNS))) {
+    if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(state.tRNS))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("Invalid tRNS chunk."));
       return false;
     }
-    if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.checkChunkSane(state.sRGB))) {
+    if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(state.sRGB))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("Invalid sRGB chunk."));
       return false;
     }
-    if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.checkChunkSane(state.cHRM))) {
+    if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(state.cHRM))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("Invalid cHRM chunk."));
       return false;
     }
-    if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.checkChunkSane(state.gAMA))) {
+    if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(state.gAMA))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("Invalid gAMA chunk."));
       return false;
@@ -569,7 +569,7 @@ internal sealed class PNGConverter {
       return false;
     }
     foreach (global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk idat in state.IDATs) {
-      if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.checkChunkSane(idat))) {
+      if (!(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(idat))) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf("Invalid IDAT chunk."));
         return false;
@@ -578,7 +578,7 @@ internal sealed class PNGConverter {
     return true;
   }
 
-  internal static bool checkChunkSane(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk chunk) {
+  internal static bool CheckChunkSane(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk chunk) {
     if ((chunk == default!)) {
       return true;
     }
@@ -588,7 +588,7 @@ internal sealed class PNGConverter {
     if ((chunk.start < 4)) {
       return false;
     }
-    int ourCRC = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.crc(chunk.bytes,
+    int ourCRC = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Crc(chunk.bytes,
       unchecked((chunk.start - 4)), unchecked((chunk.length + 4)));
     if ((ourCRC != chunk.crc)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.LOG,
@@ -610,7 +610,7 @@ internal sealed class PNGConverter {
 
     internal int length = default;
 
-    internal byte[] getData() {
+    internal byte[] GetData() {
       return global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.bytes, this.start,
         unchecked((this.start + this.length)));
     }
@@ -641,7 +641,7 @@ internal sealed class PNGConverter {
     internal int bitsPerComponent = default;
   }
 
-  private static int readInt(byte[] data, int offset) {
+  private static int ReadInt(byte[] data, int offset) {
     int b1 = ((data[offset] & 255) << unchecked((int)(24)));
     int b2 = ((data[unchecked((offset + 1))] & 255) << unchecked((int)(16)));
     int b3 = ((data[unchecked((offset + 2))] & 255) << unchecked((int)(8)));
@@ -649,12 +649,12 @@ internal sealed class PNGConverter {
     return (((b1 | b2) | b3) | b4);
   }
 
-  private static float readPNGFloat(byte[] bytes, int offset) {
-    int v = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.readInt(bytes, offset);
+  private static float ReadPNGFloat(byte[] bytes, int offset) {
+    int v = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.ReadInt(bytes, offset);
     return (v / (float)100000.0F);
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState parsePNGChunks(byte[] imageData) {
+  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState ParsePNGChunks(byte[] imageData) {
     if ((imageData.Length < 20)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("ByteArray way to small: ",
@@ -665,7 +665,7 @@ internal sealed class PNGConverter {
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState();
     int ptr = 8;
     int firstChunkType
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.readInt(imageData,
+      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.ReadInt(imageData,
       unchecked((ptr + 4)));
     if ((firstChunkType
       != global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CHUNK_IHDR)) {
@@ -676,9 +676,9 @@ internal sealed class PNGConverter {
     }
     while ((unchecked((ptr + 12)) <= imageData.Length)) {
       int chunkLength
-        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.readInt(imageData, ptr);
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.ReadInt(imageData, ptr);
       int chunkType
-        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.readInt(imageData,
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.ReadInt(imageData,
         unchecked((ptr + 4)));
       ptr += 8;
       if ((unchecked((unchecked((ptr + chunkLength)) + 4)) > imageData.Length)) {
@@ -778,7 +778,7 @@ internal sealed class PNGConverter {
           break;
       }
       ptr += chunkLength;
-      chunk.crc = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.readInt(imageData,
+      chunk.crc = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.ReadInt(imageData,
         ptr);
       ptr += 4;
     }
@@ -787,7 +787,7 @@ internal sealed class PNGConverter {
     return default!;
   }
 
-  private static void makeCrcTable() {
+  private static void MakeCrcTable() {
     int c;
     for (int n = 0; (n < 256); n++) {
       c = n;
@@ -802,7 +802,7 @@ internal sealed class PNGConverter {
     }
   }
 
-  private static int updateCrc(byte[] buf, int offset, int len) {
+  private static int UpdateCrc(byte[] buf, int offset, int len) {
     int c = unchecked(-1);
     int end = unchecked((offset + len));
     for (int n = offset; (n < end); n++) {
@@ -812,8 +812,8 @@ internal sealed class PNGConverter {
     return c;
   }
 
-  internal static int crc(byte[] buf, int offset, int len) {
-    return ~(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.updateCrc(buf, offset,
+  internal static int Crc(byte[] buf, int offset, int len) {
+    return ~(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.UpdateCrc(buf, offset,
       len));
   }
 }

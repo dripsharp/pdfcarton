@@ -53,15 +53,15 @@ public class HeaderTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
 
   }
 
-  internal override void readHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal override void ReadHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders outHeaders) {
     data.Seek(unchecked((data.GetCurrentPosition() + 44)));
     this.macStyle = data.ReadUnsignedShort();
-    outHeaders.setHeaderMacStyle((int?)(this.macStyle));
+    outHeaders.SetHeaderMacStyle((int?)(this.macStyle));
   }
 
-  internal override void read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     this.version = data.Read32Fixed();
     this.fontRevision = data.Read32Fixed();

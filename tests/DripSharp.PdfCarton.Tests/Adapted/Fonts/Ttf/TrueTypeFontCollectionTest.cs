@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class TrueTypeFontCollectionTest {
-  internal virtual void testNumberOfFonts() {
+  internal virtual void TestNumberOfFonts() {
     byte[] payload = new byte[] { unchecked((byte)(116)), unchecked((byte)(116)),
       unchecked((byte)(99)), unchecked((byte)(102)), unchecked((byte)(0)), unchecked((byte)(0)),
       unchecked((byte)(0)), unchecked((byte)(0)), unchecked((byte)(127)),
@@ -19,7 +19,7 @@ public class TrueTypeFontCollectionTest {
   [Xunit.Fact]
   public void __Upstream_2711494514_cda9d86807882708() {
     try {
-      this.testNumberOfFonts();
+      this.TestNumberOfFonts();
     } finally {
     }
   }

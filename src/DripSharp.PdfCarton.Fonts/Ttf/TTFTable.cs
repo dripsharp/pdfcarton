@@ -25,7 +25,7 @@ public class TTFTable {
     return this.checkSum;
   }
 
-  internal virtual void setCheckSum(long checkSumValue) {
+  internal virtual void SetCheckSum(long checkSumValue) {
     this.checkSum = checkSumValue;
   }
 
@@ -33,7 +33,7 @@ public class TTFTable {
     return this.length;
   }
 
-  internal virtual void setLength(long lengthValue) {
+  internal virtual void SetLength(long lengthValue) {
     this.length = lengthValue;
   }
 
@@ -41,7 +41,7 @@ public class TTFTable {
     return this.offset;
   }
 
-  internal virtual void setOffset(long offsetValue) {
+  internal virtual void SetOffset(long offsetValue) {
     this.offset = offsetValue;
   }
 
@@ -49,7 +49,7 @@ public class TTFTable {
     return this.tag;
   }
 
-  internal virtual void setTag(string tagValue) {
+  internal virtual void SetTag(string tagValue) {
     this.tag = tagValue;
   }
 
@@ -57,10 +57,10 @@ public class TTFTable {
     return this.Initialized;
   }
 
-  internal virtual void read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal virtual void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {}
 
-  internal virtual void readHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal virtual void ReadHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders outHeaders) {}
 }

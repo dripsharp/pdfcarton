@@ -361,7 +361,7 @@ internal class GroupGraphics : global::DripSharp.PdfCarton.Drawing.Graphics2D {
     this.alphaG2D.Translate(tx, ty);
   }
 
-  internal virtual void removeBackdrop(global::DripSharp.PdfCarton.Drawing.Bitmap backdrop,
+  internal virtual void RemoveBackdrop(global::DripSharp.PdfCarton.Drawing.Bitmap backdrop,
     int offsetX, int offsetY) {
     int groupWidth = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(this.groupImage);
     int groupHeight = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(this.groupImage);
@@ -416,11 +416,11 @@ internal class GroupGraphics : global::DripSharp.PdfCarton.Drawing.Graphics2D {
           float alphaFactor__661_27 = (((float)alpha0__645_27 / alphagn__634_25)
             - ((float)alpha0__645_27 / (float)255.0F));
           int groupRGB__662_25 = groupData[index];
-          int r__665_25 = this.backdropRemoval(groupRGB__662_25, backdropRGB__644_25, 16,
+          int r__665_25 = this.BackdropRemoval(groupRGB__662_25, backdropRGB__644_25, 16,
             alphaFactor__661_27);
-          int g__666_25 = this.backdropRemoval(groupRGB__662_25, backdropRGB__644_25, 8,
+          int g__666_25 = this.BackdropRemoval(groupRGB__662_25, backdropRGB__644_25, 8,
             alphaFactor__661_27);
-          int b__667_25 = this.backdropRemoval(groupRGB__662_25, backdropRGB__644_25, 0,
+          int b__667_25 = this.BackdropRemoval(groupRGB__662_25, backdropRGB__644_25, 0,
             alphaFactor__661_27);
           groupData[index]
             = ((((alphagn__634_25 << unchecked((int)(24))) | (r__665_25 << unchecked((int)(16)))) | (g__666_25 << unchecked((int)(8)))) | b__667_25);
@@ -455,11 +455,11 @@ internal class GroupGraphics : global::DripSharp.PdfCarton.Drawing.Graphics2D {
             y__679_22);
           float alphaFactor__707_27 = (((float)alpha0__693_27 / alphagn__683_25)
             - ((float)alpha0__693_27 / (float)255.0F));
-          int r__709_25 = this.backdropRemoval(groupRGB__706_25, backdropRGB__692_25, 16,
+          int r__709_25 = this.BackdropRemoval(groupRGB__706_25, backdropRGB__692_25, 16,
             alphaFactor__707_27);
-          int g__710_25 = this.backdropRemoval(groupRGB__706_25, backdropRGB__692_25, 8,
+          int g__710_25 = this.BackdropRemoval(groupRGB__706_25, backdropRGB__692_25, 8,
             alphaFactor__707_27);
-          int b__711_25 = this.backdropRemoval(groupRGB__706_25, backdropRGB__692_25, 0,
+          int b__711_25 = this.BackdropRemoval(groupRGB__706_25, backdropRGB__692_25, 0,
             alphaFactor__707_27);
           global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(this.groupImage, x__681_26,
             y__679_22,
@@ -469,7 +469,7 @@ internal class GroupGraphics : global::DripSharp.PdfCarton.Drawing.Graphics2D {
     }
   }
 
-  private int backdropRemoval(int groupRGB, int backdropRGB, int shift, float alphaFactor) {
+  private int BackdropRemoval(int groupRGB, int backdropRGB, int shift, float alphaFactor) {
     float cn = ((groupRGB >> unchecked((int)(shift))) & 255);
     float c0 = ((backdropRGB >> unchecked((int)(shift))) & 255);
     int c = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((cn + ((cn - c0) * alphaFactor)));

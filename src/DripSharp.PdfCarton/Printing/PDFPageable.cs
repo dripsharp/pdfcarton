@@ -85,9 +85,9 @@ public sealed class PDFPageable : global::DripSharp.PdfCarton.Printing.Book {
   public override global::DripSharp.PdfCarton.Printing.PageFormat GetPageFormat(int pageIndex) {
     global::DripSharp.PdfCarton.PdModel.PDPage page = this.document.GetPage(pageIndex);
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle mediaBox
-      = global::DripSharp.PdfCarton.Printing.PDFPrintable.getRotatedMediaBox(page);
+      = global::DripSharp.PdfCarton.Printing.PDFPrintable.GetRotatedMediaBox(page);
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle cropBox
-      = global::DripSharp.PdfCarton.Printing.PDFPrintable.getRotatedCropBox(page);
+      = global::DripSharp.PdfCarton.Printing.PDFPrintable.GetRotatedCropBox(page);
     global::DripSharp.PdfCarton.Printing.Paper paper = new global::DripSharp.PdfCarton.Printing.Paper();
     bool isLandscape;
     if ((mediaBox.GetWidth() > mediaBox.GetHeight())) {

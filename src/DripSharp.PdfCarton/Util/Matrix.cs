@@ -146,7 +146,7 @@ public sealed class Matrix {
     this.m6 += ((tx * this.m0) + (ty * this.m3));
     this.m7 += ((tx * this.m1) + (ty * this.m4));
     this.m8 += ((tx * this.m2) + (ty * this.m5));
-    this.checkFloatValues();
+    this.CheckFloatValues();
   }
 
   public void Scale(float sx, float sy) {
@@ -156,7 +156,7 @@ public sealed class Matrix {
     this.m3 *= sy;
     this.m4 *= sy;
     this.m5 *= sy;
-    this.checkFloatValues();
+    this.CheckFloatValues();
   }
 
   public void Rotate(double theta) {
@@ -201,21 +201,21 @@ public sealed class Matrix {
     this.m8 = 1;
   }
 
-  private void checkFloatValues() {
-    if (!(global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m0)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m1)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m2)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m3)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m4)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m5)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m6)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m7)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m8))) {
+  private void CheckFloatValues() {
+    if (!(global::DripSharp.PdfCarton.Util.Matrix.IsFinite(this.m0)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(this.m1)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(this.m2)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(this.m3)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(this.m4)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(this.m5)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(this.m6)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(this.m7)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(this.m8))) {
       throw new global::System.ArgumentException("Multiplying two matrices produces illegal values");
     }
   }
 
-  private static bool isFinite(float value) {
+  private static bool IsFinite(float value) {
     return (global::System.Math.Abs(value) <= float.MaxValue);
   }
 
@@ -233,15 +233,15 @@ public sealed class Matrix {
     float c6 = (((a6 * b0) + (a7 * b3)) + (a8 * b6));
     float c7 = (((a6 * b1) + (a7 * b4)) + (a8 * b7));
     float c8 = (((a6 * b2) + (a7 * b5)) + (a8 * b8));
-    if (!(global::DripSharp.PdfCarton.Util.Matrix.isFinite(c0)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c1)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c2)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c3)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c4)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c5)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c6)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c7)
-      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c8))) {
+    if (!(global::DripSharp.PdfCarton.Util.Matrix.IsFinite(c0)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(c1)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(c2)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(c3)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(c4)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(c5)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(c6)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(c7)
+      && global::DripSharp.PdfCarton.Util.Matrix.IsFinite(c8))) {
       throw new global::System.ArgumentException("Multiplying two matrices produces illegal values");
     }
     this.m0 = c0;
@@ -388,7 +388,7 @@ public sealed class Matrix {
   }
 
   public override int GetHashCode() {
-    return global::DripSharp.Runtime.JavaCompat.ArrayHash(this.toArray());
+    return global::DripSharp.Runtime.JavaCompat.ArrayHash(this.ToArray());
   }
 
   public override bool Equals(object obj) {
@@ -407,7 +407,7 @@ public sealed class Matrix {
       && this.m6.Equals(other.m6) && this.m7.Equals(other.m7) && this.m8.Equals(other.m8);
   }
 
-  private float[] toArray() {
+  private float[] ToArray() {
     return new float[] { this.m0, this.m1, this.m2, this.m3, this.m4, this.m5, this.m6, this.m7, this.m8 };
   }
 }

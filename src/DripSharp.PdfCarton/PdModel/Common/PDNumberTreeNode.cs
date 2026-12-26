@@ -67,9 +67,9 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
         = global::DripSharp.Runtime.JavaCompat.ListGet(kids,
         unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(kids) - 1)));
       int? lowerLimit = firstKid.GetLowerLimit();
-      this.setLowerLimit((int?)(lowerLimit));
+      this.SetLowerLimit((int?)(lowerLimit));
       int? upperLimit = lastKid.GetUpperLimit();
-      this.setUpperLimit((int?)(upperLimit));
+      this.SetUpperLimit((int?)(upperLimit));
       this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Kids,
         new global::DripSharp.PdfCarton.Cos.COSArray(global::DripSharp.Runtime.JavaCompat.ToListValues<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode>(kids)));
     } else {
@@ -84,12 +84,12 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
   }
 
   public virtual object GetValue(int? index) {
-    return this.findValue(index,
+    return this.FindValue(index,
       new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSDictionary>());
   }
 
   // Kids can name the same node many times, so each is searched once.
-  private object findValue(int? index,
+  private object FindValue(int? index,
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary> searched) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::System.Collections.Generic.IDictionary<int,
@@ -109,7 +109,7 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
           <= 0)
           && (global::DripSharp.Runtime.JavaCompat.Unbox(childNode.GetUpperLimit()).CompareTo(global::DripSharp.Runtime.JavaCompat.Unbox(index))
           >= 0) && searched.Add(childNode.node))) {
-          retval = childNode.findValue(index, searched);
+          retval = childNode.FindValue(index, searched);
         }
       }
     } else {
@@ -199,8 +199,8 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
         upper = global::DripSharp.Runtime.JavaCompat.ListGet(keys,
           unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(keys) - 1)));
       }
-      this.setUpperLimit((int?)(upper!));
-      this.setLowerLimit((int?)(lower!));
+      this.SetUpperLimit((int?)(upper!));
+      this.SetLowerLimit((int?)(lower!));
       this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Nums, array);
     }
   }
@@ -215,7 +215,7 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
     return retval!;
   }
 
-  private void setUpperLimit(int? upper) {
+  private void SetUpperLimit(int? upper) {
     global::DripSharp.PdfCarton.Cos.COSArray arr
       = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Limits);
     if ((arr == default!)) {
@@ -241,7 +241,7 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
     return retval!;
   }
 
-  private void setLowerLimit(int? lower) {
+  private void SetLowerLimit(int? lower) {
     global::DripSharp.PdfCarton.Cos.COSArray arr
       = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Limits);
     if ((arr == default!)) {

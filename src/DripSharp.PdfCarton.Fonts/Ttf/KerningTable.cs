@@ -19,7 +19,7 @@ public class KerningTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
 
   }
 
-  internal override void read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     int version = data.ReadUnsignedShort();
     if ((version != 0)) {
@@ -42,7 +42,7 @@ public class KerningTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
       for (int i = 0; (i < numSubtables); ++i) {
         global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable subtable
           = new global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable();
-        subtable.read(data, version);
+        subtable.Read(data, version);
         this.subtables[i] = subtable;
       }
     }

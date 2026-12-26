@@ -31,12 +31,12 @@ public class GsubWorkerForAalt : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.Gsub
       global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature scriptFeature
         = this.gsubData.GetFeature(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         feature));
-      intermediateGlyphsFromGsub = this.applyGsubFeature(scriptFeature, intermediateGlyphsFromGsub);
+      intermediateGlyphsFromGsub = this.ApplyGsubFeature(scriptFeature, intermediateGlyphsFromGsub);
     }
     return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(intermediateGlyphsFromGsub);
   }
 
-  private global::System.Collections.Generic.IList<int> applyGsubFeature(global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature scriptFeature,
+  private global::System.Collections.Generic.IList<int> ApplyGsubFeature(global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature scriptFeature,
     global::System.Collections.Generic.IList<int> originalGlyphs) {
     if (global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(scriptFeature.GetAllGlyphIdsForSubstitution())) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForAalt.LOG,

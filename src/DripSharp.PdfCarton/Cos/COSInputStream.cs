@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public sealed class COSInputStream : global::DripSharp.PdfCarton.IO.FilterInputStream {
-  internal static global::DripSharp.PdfCarton.Cos.COSInputStream create(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Filters.Filter> filters,
+  internal static global::DripSharp.PdfCarton.Cos.COSInputStream Create(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Filters.Filter> filters,
     global::DripSharp.PdfCarton.Cos.COSDictionary parameters, global::System.IO.Stream @in,
     global::DripSharp.PdfCarton.Filters.DecodeOptions options, long imageBytes = 0) {
     if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(filters)) {

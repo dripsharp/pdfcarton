@@ -26,9 +26,9 @@ public sealed class RenderDestination {
 
   private RenderDestination() {}
 
-  public static RenderDestination[] values()
+  public static RenderDestination[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<RenderDestination>();
-  public static RenderDestination valueOf(string name)
+  public static RenderDestination ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<RenderDestination>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

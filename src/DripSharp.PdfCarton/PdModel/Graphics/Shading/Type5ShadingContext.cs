@@ -18,7 +18,7 @@ internal class Type5ShadingContext
   : base(shading, cm, xform, matrix) {
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Type5ShadingContext.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf("Type5ShadingContext"));
-    this.setTriangleList(shading.collectTriangles(xform, matrix));
+    this.SetTriangleList(shading.CollectTriangles(xform, matrix));
     this.CreatePixelTable(deviceBounds);
   }
 

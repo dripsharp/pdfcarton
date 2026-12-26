@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Pfb;
 
 public class PfbParserTest {
-  internal virtual void testPfb() {
+  internal virtual void TestPfb() {
     global::DripSharp.PdfCarton.Fonts.Type1.Type1Font font; {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -44,7 +44,7 @@ public class PfbParserTest {
     }
   }
 
-  internal virtual void testPfbPDFBox5713() {
+  internal virtual void TestPfbPDFBox5713() {
     global::DripSharp.PdfCarton.Fonts.Type1.Type1Font font; {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -80,12 +80,12 @@ public class PfbParserTest {
       global::DripSharp.Runtime.JavaCompat.MapCount(font.GetCharStringsDict()), null);
   }
 
-  internal virtual void testEmpty() {
+  internal virtual void TestEmpty() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => global::DripSharp.PdfCarton.Fonts.Type1.Type1Font.CreateWithPFB(new byte[0]), null);
   }
 
-  internal virtual void testNegativeRecordSize() {
+  internal virtual void TestNegativeRecordSize() {
     byte[] crashInput = new byte[] { unchecked((byte)0x80), unchecked((byte)(1)),
       unchecked((byte)(1)), unchecked((byte)(0)), unchecked((byte)(0)), unchecked((byte)0xFF),
       unchecked((byte)0xFF), unchecked((byte)0xFF), unchecked((byte)0xFF),
@@ -99,7 +99,7 @@ public class PfbParserTest {
   [Xunit.Fact]
   public void __Upstream_0943152091_3f578c7f862f2c60() {
     try {
-      this.testEmpty();
+      this.TestEmpty();
     } finally {
     }
   }
@@ -107,7 +107,7 @@ public class PfbParserTest {
   [Xunit.Fact]
   public void __Upstream_1243404857_2dda0afbc33b6741() {
     try {
-      this.testNegativeRecordSize();
+      this.TestNegativeRecordSize();
     } finally {
     }
   }
@@ -115,7 +115,7 @@ public class PfbParserTest {
   [Xunit.Fact]
   public void __Upstream_0725013306_d2be8d82c59e8ac4() {
     try {
-      this.testPfb();
+      this.TestPfb();
     } finally {
     }
   }
@@ -123,7 +123,7 @@ public class PfbParserTest {
   [Xunit.Fact]
   public void __Upstream_3808940567_2f1f03db27154302() {
     try {
-      this.testPfbPDFBox5713();
+      this.TestPfbPDFBox5713();
     } finally {
     }
   }

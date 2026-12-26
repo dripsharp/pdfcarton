@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
 public class BasicJobTicketSchemaTest {
-  internal virtual void testAddTwoJobs() {
+  internal virtual void TestAddTwoJobs() {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
       = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
     global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer serializer
@@ -44,7 +44,7 @@ public class BasicJobTicketSchemaTest {
     global::DripSharp.Testing.JavaAssertions.Equal("zeurl2", jt1.GetUrl(), null);
   }
 
-  internal virtual void testAddWithDefaultPrefix() {
+  internal virtual void TestAddWithDefaultPrefix() {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
       = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
     global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer serializer
@@ -73,7 +73,7 @@ public class BasicJobTicketSchemaTest {
     global::DripSharp.Testing.JavaAssertions.Equal("zeurl2", job.GetUrl(), null);
   }
 
-  internal virtual void testAddWithDefinedPrefix() {
+  internal virtual void TestAddWithDefinedPrefix() {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
       = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
     global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer serializer
@@ -110,7 +110,7 @@ public class BasicJobTicketSchemaTest {
   [Xunit.Fact]
   public void __Upstream_2429646611_c0027c3ae454b3d7() {
     try {
-      this.testAddTwoJobs();
+      this.TestAddTwoJobs();
     } finally {
     }
   }
@@ -118,7 +118,7 @@ public class BasicJobTicketSchemaTest {
   [Xunit.Fact]
   public void __Upstream_3586648606_06dbb9106989f62c() {
     try {
-      this.testAddWithDefaultPrefix();
+      this.TestAddWithDefaultPrefix();
     } finally {
     }
   }
@@ -126,7 +126,7 @@ public class BasicJobTicketSchemaTest {
   [Xunit.Fact]
   public void __Upstream_1151892454_8b84746f6b82acd7() {
     try {
-      this.testAddWithDefinedPrefix();
+      this.TestAddWithDefinedPrefix();
     } finally {
     }
   }

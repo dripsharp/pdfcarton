@@ -96,8 +96,8 @@ public sealed class FileType {
 
   private FileType() {}
 
-  public static FileType[] values() => global::DripSharp.Runtime.JavaCompat.EnumValues<FileType>();
-  public static FileType valueOf(string name)
+  public static FileType[] Values() => global::DripSharp.Runtime.JavaCompat.EnumValues<FileType>();
+  public static FileType ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<FileType>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

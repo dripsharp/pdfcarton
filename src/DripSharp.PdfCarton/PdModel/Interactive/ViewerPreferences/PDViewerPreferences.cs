@@ -32,9 +32,9 @@ public class PDViewerPreferences : global::DripSharp.PdfCarton.PdModel.Common.CO
 
     private NON_FULL_SCREEN_PAGE_MODE() {}
 
-    public static NON_FULL_SCREEN_PAGE_MODE[] values()
+    public static NON_FULL_SCREEN_PAGE_MODE[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<NON_FULL_SCREEN_PAGE_MODE>();
-    public static NON_FULL_SCREEN_PAGE_MODE valueOf(string name)
+    public static NON_FULL_SCREEN_PAGE_MODE ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<NON_FULL_SCREEN_PAGE_MODE>(name);
 
     public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);
@@ -53,9 +53,9 @@ public class PDViewerPreferences : global::DripSharp.PdfCarton.PdModel.Common.CO
 
     private READING_DIRECTION() {}
 
-    public static READING_DIRECTION[] values()
+    public static READING_DIRECTION[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<READING_DIRECTION>();
-    public static READING_DIRECTION valueOf(string name)
+    public static READING_DIRECTION ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<READING_DIRECTION>(name);
 
     public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);
@@ -89,9 +89,9 @@ public class PDViewerPreferences : global::DripSharp.PdfCarton.PdModel.Common.CO
 
     private BOUNDARY() {}
 
-    public static BOUNDARY[] values()
+    public static BOUNDARY[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<BOUNDARY>();
-    public static BOUNDARY valueOf(string name)
+    public static BOUNDARY ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<BOUNDARY>(name);
 
     public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);
@@ -115,8 +115,8 @@ public class PDViewerPreferences : global::DripSharp.PdfCarton.PdModel.Common.CO
 
     private DUPLEX() {}
 
-    public static DUPLEX[] values() => global::DripSharp.Runtime.JavaCompat.EnumValues<DUPLEX>();
-    public static DUPLEX valueOf(string name)
+    public static DUPLEX[] Values() => global::DripSharp.Runtime.JavaCompat.EnumValues<DUPLEX>();
+    public static DUPLEX ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<DUPLEX>(name);
 
     public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);
@@ -135,9 +135,9 @@ public class PDViewerPreferences : global::DripSharp.PdfCarton.PdModel.Common.CO
 
     private PRINT_SCALING() {}
 
-    public static PRINT_SCALING[] values()
+    public static PRINT_SCALING[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<PRINT_SCALING>();
-    public static PRINT_SCALING valueOf(string name)
+    public static PRINT_SCALING ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<PRINT_SCALING>(name);
 
     public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

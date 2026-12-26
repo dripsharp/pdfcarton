@@ -43,7 +43,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
     this.dictionary = form;
   }
 
-  internal global::DripSharp.PdfCarton.PdModel.PDDocument getDocument() {
+  internal global::DripSharp.PdfCarton.PdModel.PDDocument GetDocument() {
     return this.document;
   }
 
@@ -60,7 +60,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField docField
           = this.GetField(fdfField.GetPartialFieldName());
         if ((docField != default!)) {
-          docField.importFDF(fdfField);
+          docField.ImportFDF(fdfField);
         }
       }
     }
@@ -78,7 +78,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> fdfFields
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField>(global::DripSharp.Runtime.JavaCompat.CollectionCount(fields));
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in fields) {
-      global::DripSharp.Runtime.JavaCompat.Add(fdfFields, field.exportFDF());
+      global::DripSharp.Runtime.JavaCompat.Add(fdfFields, field.ExportFDF());
     }
     fdfDict.SetID(this.document.GetDocument().GetDocumentID());
     if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fdfFields)) {
@@ -125,7 +125,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
     global::DripSharp.PdfCarton.PdModel.PDPageTree pages = this.document.GetPages();
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSDictionary,
       global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary>> pagesWidgetsMap
-      = this.buildPagesWidgetsMap(fields, pages);
+      = this.BuildPagesWidgetsMap(fields, pages);
     foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in pages) {
       global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary> widgetsForPageMap
         = global::DripSharp.Runtime.JavaCompat.MapGet(pagesWidgetsMap, page.GetCOSObject());
@@ -138,7 +138,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
           annotation.GetCOSObject()))) {
           global::DripSharp.Runtime.JavaCompat.Add(annotations, annotation);
         } else {
-          if (this.isVisibleAnnotation(annotation)) { {
+          if (this.IsVisibleAnnotation(annotation)) { {
               global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream
                 = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(this.document, page,
                 global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Append, true,
@@ -152,7 +152,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
                   = new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject(appearanceStream.GetCOSObject());
                 contentStream.SaveGraphicsState();
                 global::DripSharp.PdfCarton.Util.Matrix transformationMatrix
-                  = this.resolveTransformationMatrix(annotation, appearanceStream);
+                  = this.ResolveTransformationMatrix(annotation, appearanceStream);
                 contentStream.Transform(transformationMatrix);
                 contentStream.DrawForm(fieldObject);
                 contentStream.RestoreGraphicsState();
@@ -169,14 +169,14 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
       }
       page.SetAnnotations(annotations);
     }
-    this.removeFields(fields);
+    this.RemoveFields(fields);
     this.dictionary.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Xfa);
     if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.document.GetSignatureDictionaries())) {
       this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.SigFlags);
     }
   }
 
-  private bool isVisibleAnnotation(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation) {
+  private bool IsVisibleAnnotation(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation) {
     if ((annotation.IsInvisible() || annotation.IsHidden())) {
       return false;
     }
@@ -192,7 +192,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
   public void RefreshAppearances() {
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in this.GetFieldTree()) {
       if ((field is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTerminalField)) {
-        ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTerminalField)(field!)).constructAppearances();
+        ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTerminalField)(field!)).ConstructAppearances();
       }
     }
   }
@@ -200,7 +200,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
   public void RefreshAppearances(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fields) {
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in fields) {
       if ((field is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTerminalField)) {
-        ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTerminalField)(field!)).constructAppearances();
+        ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTerminalField)(field!)).ConstructAppearances();
       }
     }
   }
@@ -217,7 +217,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
       global::DripSharp.PdfCarton.Cos.COSBase element = cosFields.GetObject(i);
       if ((element is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field
-          = global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField.fromDictionary(this,
+          = global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField.FromDictionary(this,
           (global::DripSharp.PdfCarton.Cos.COSDictionary)(element!),
           (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField)default!);
         if ((field != default!)) {
@@ -388,10 +388,10 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
       new global::DripSharp.PdfCarton.Cos.COSArray(fields));
   }
 
-  private global::DripSharp.PdfCarton.Util.Matrix resolveTransformationMatrix(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation,
+  private global::DripSharp.PdfCarton.Util.Matrix ResolveTransformationMatrix(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation,
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream) {
     global::SkiaSharp.SKRect transformedAppearanceBox
-      = this.getTransformedAppearanceBBox(appearanceStream);
+      = this.GetTransformedAppearanceBBox(appearanceStream);
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle annotationRect
       = annotation.GetRectangle();
     global::DripSharp.PdfCarton.Util.Matrix transformationMatrix
@@ -406,7 +406,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
     return transformationMatrix;
   }
 
-  private global::SkiaSharp.SKRect getTransformedAppearanceBBox(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream) {
+  private global::SkiaSharp.SKRect GetTransformedAppearanceBBox(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream) {
     global::DripSharp.PdfCarton.Util.Matrix appearanceStreamMatrix = appearanceStream.GetMatrix();
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle appearanceStreamBBox
       = appearanceStream.GetBBox();
@@ -416,7 +416,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
   }
 
   private global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSDictionary,
-    global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary>> buildPagesWidgetsMap(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fields,
+    global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary>> BuildPagesWidgetsMap(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fields,
     global::DripSharp.PdfCarton.PdModel.PDPageTree pages) {
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSDictionary,
       global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary>> pagesAnnotationsMap
@@ -429,7 +429,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
       foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in widgets) {
         global::DripSharp.PdfCarton.PdModel.PDPage page__781_24 = widget.GetPage();
         if ((page__781_24 != default!)) {
-          this.fillPagesAnnotationMap(pagesAnnotationsMap, page__781_24, widget);
+          this.FillPagesAnnotationMap(pagesAnnotationsMap, page__781_24, widget);
         } else {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("missing /P entry (page reference) in a widget for field: ",
@@ -444,12 +444,12 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf("There has been a widget with a missing page reference, will check all page annotations"));
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary> widgetDictionarySet
-      = this.createWidgetDictionarySet(fields);
+      = this.CreateWidgetDictionarySet(fields);
     foreach (global::DripSharp.PdfCarton.PdModel.PDPage page__803_21 in pages) {
       foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation in page__803_21.GetAnnotations()) {
         if (global::DripSharp.Runtime.JavaCompat.CollectionContains(widgetDictionarySet,
           annotation.GetCOSObject())) {
-          this.fillPagesAnnotationMap(pagesAnnotationsMap, page__803_21,
+          this.FillPagesAnnotationMap(pagesAnnotationsMap, page__803_21,
             (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget)(annotation!));
         }
       }
@@ -457,7 +457,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
     return pagesAnnotationsMap;
   }
 
-  private global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary> createWidgetDictionarySet(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fields) {
+  private global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary> CreateWidgetDictionarySet(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fields) {
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary> widgetDictionarySet
       = new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSDictionary>();
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in fields) {
@@ -470,7 +470,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
     return widgetDictionarySet;
   }
 
-  private void fillPagesAnnotationMap(global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSDictionary,
+  private void FillPagesAnnotationMap(global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSDictionary,
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary>> pagesAnnotationsMap,
     global::DripSharp.PdfCarton.PdModel.PDPage page,
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget) {
@@ -487,7 +487,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
     }
   }
 
-  private void removeFields(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fields) {
+  private void RemoveFields(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fields) {
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in fields) {
       global::DripSharp.PdfCarton.Cos.COSArray array;
       if ((field.GetParent() == default!)) {

@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdfParser;
 
 public class TestBaseParser {
-  internal virtual void testCheckForEndOfString() {
+  internal virtual void TestCheckForEndOfString() {
     byte[] inputBytes = new byte[] { unchecked((byte)(40)), unchecked((byte)(84)),
       unchecked((byte)(101)), unchecked((byte)(115)), unchecked((byte)(116)),
       unchecked((byte)(41)) };
@@ -66,7 +66,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.GetString(), null);
   }
 
-  internal virtual void testBaseParserStackOverflow() {
+  internal virtual void TestBaseParserStackOverflow() {
     try { {
         global::System.IO.Stream @is
           = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdfParser.TestBaseParser),
@@ -87,7 +87,7 @@ public class TestBaseParser {
     }
   }
 
-  internal virtual void testTable4Example_Name1() {
+  internal virtual void TestTable4Example_Name1() {
     byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name1 ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -98,7 +98,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("Name1", name.GetName(), null);
   }
 
-  internal virtual void testTable4Example_ASomewhatLongerName() {
+  internal virtual void TestTable4Example_ASomewhatLongerName() {
     byte[] inputBytes
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/ASomewhatLongerName ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
@@ -110,7 +110,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("ASomewhatLongerName", name.GetName(), null);
   }
 
-  internal virtual void testTable4Example_WithSpecialCharacters() {
+  internal virtual void TestTable4Example_WithSpecialCharacters() {
     byte[] inputBytes
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/A;Name_With-Various***Characters? ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
@@ -123,7 +123,7 @@ public class TestBaseParser {
       name.GetName(), null);
   }
 
-  internal virtual void testTable4Example_Numeric() {
+  internal virtual void TestTable4Example_Numeric() {
     byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/1.2 ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -134,7 +134,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("1.2", name.GetName(), null);
   }
 
-  internal virtual void testTable4Example_DollarSigns() {
+  internal virtual void TestTable4Example_DollarSigns() {
     byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/$$ ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -145,7 +145,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("$$", name.GetName(), null);
   }
 
-  internal virtual void testTable4Example_AtPattern() {
+  internal virtual void TestTable4Example_AtPattern() {
     byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/@pattern ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -156,7 +156,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("@pattern", name.GetName(), null);
   }
 
-  internal virtual void testTable4Example_DotNotdef() {
+  internal virtual void TestTable4Example_DotNotdef() {
     byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/#2Enotdef ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -167,7 +167,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal(".notdef", name.GetName(), null);
   }
 
-  internal virtual void testTable4Example_HexEncodedSpace() {
+  internal virtual void TestTable4Example_HexEncodedSpace() {
     byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/lime#20Green ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -178,7 +178,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("lime Green", name.GetName(), null);
   }
 
-  internal virtual void testTable4Example_HexEncodedParentheses() {
+  internal virtual void TestTable4Example_HexEncodedParentheses() {
     byte[] inputBytes
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/paired#28#29parentheses ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
@@ -190,7 +190,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("paired()parentheses", name.GetName(), null);
   }
 
-  internal virtual void testTable4Example_HexEncodedNumberSign() {
+  internal virtual void TestTable4Example_HexEncodedNumberSign() {
     byte[] inputBytes
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/The_Key_of_F#23_Minor ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
@@ -202,7 +202,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("The_Key_of_F#_Minor", name.GetName(), null);
   }
 
-  internal virtual void testTable4Example_HexEncodedLetter() {
+  internal virtual void TestTable4Example_HexEncodedLetter() {
     byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/A#42 ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -213,7 +213,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("AB", name.GetName(), null);
   }
 
-  internal virtual void testTable4Example_EmptyName() {
+  internal virtual void TestTable4Example_EmptyName() {
     byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/ ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -224,7 +224,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("", name.GetName(), null);
   }
 
-  internal virtual void testNullCharacterTermination() {
+  internal virtual void TestNullCharacterTermination() {
     byte[] inputBytes = new byte[] { unchecked((byte)('/')), unchecked((byte)('N')),
       unchecked((byte)('a')), unchecked((byte)('m')), unchecked((byte)('e')),
       unchecked((byte)(0)), unchecked((byte)('E')), unchecked((byte)('x')),
@@ -238,7 +238,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("Name", name.GetName(), null);
   }
 
-  internal virtual void testInvalidHexSequence() {
+  internal virtual void TestInvalidHexSequence() {
     byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name#GG ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -249,7 +249,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("Name#GG", name.GetName(), null);
   }
 
-  internal virtual void testHexEscapeLowercase() {
+  internal virtual void TestHexEscapeLowercase() {
     byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name#2fTest ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -260,7 +260,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("Name/Test", name.GetName(), null);
   }
 
-  internal virtual void testHexEscapeUppercase() {
+  internal virtual void TestHexEscapeUppercase() {
     byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name#2FTest ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -271,7 +271,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("Name/Test", name.GetName(), null);
   }
 
-  internal virtual void testNameTerminationByDelimiters() {
+  internal virtual void TestNameTerminationByDelimiters() {
     byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name1>",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -324,7 +324,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("Name8", name.GetName(), null);
   }
 
-  internal virtual void testASCIIRegularCharacters() {
+  internal virtual void TestASCIIRegularCharacters() {
     byte[] inputBytes
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/!\"$'*+-._:;=@~^`|\\",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
@@ -336,7 +336,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal("!\"$'*+-._:;=@~^`|\\", name.GetName(), null);
   }
 
-  internal virtual void testUTF8InNames() {
+  internal virtual void TestUTF8InNames() {
     string nameStr = "Test\u4E2D\u56FD";
     byte[] nameBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes(nameStr,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8);
@@ -348,7 +348,7 @@ public class TestBaseParser {
     global::DripSharp.Testing.JavaAssertions.Equal(nameStr, retrievedStr, null);
   }
 
-  internal virtual void testNameCanonicaliation() {
+  internal virtual void TestNameCanonicaliation() {
     byte[] bytes1 = global::DripSharp.Runtime.JavaCompat.StringGetBytes("TestName",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     byte[] bytes2 = global::DripSharp.Runtime.JavaCompat.StringGetBytes("TestName",
@@ -363,7 +363,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_2950770439_d11dafb18686c48a() {
     try {
-      this.testASCIIRegularCharacters();
+      this.TestASCIIRegularCharacters();
     } finally {
     }
   }
@@ -371,7 +371,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_3287958856_5935615ab1151d2e() {
     try {
-      this.testBaseParserStackOverflow();
+      this.TestBaseParserStackOverflow();
     } finally {
     }
   }
@@ -379,7 +379,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_1882667888_54c723f6e6a644da() {
     try {
-      this.testCheckForEndOfString();
+      this.TestCheckForEndOfString();
     } finally {
     }
   }
@@ -387,7 +387,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_0936692167_e9940ce53d5eb656() {
     try {
-      this.testHexEscapeLowercase();
+      this.TestHexEscapeLowercase();
     } finally {
     }
   }
@@ -395,7 +395,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_1674723048_5835bda32d5b3b66() {
     try {
-      this.testHexEscapeUppercase();
+      this.TestHexEscapeUppercase();
     } finally {
     }
   }
@@ -403,7 +403,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_2620230071_6e685141d44267d5() {
     try {
-      this.testInvalidHexSequence();
+      this.TestInvalidHexSequence();
     } finally {
     }
   }
@@ -411,7 +411,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_0539618851_c3a327e63d19e0df() {
     try {
-      this.testNameCanonicaliation();
+      this.TestNameCanonicaliation();
     } finally {
     }
   }
@@ -419,7 +419,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_1405927722_a8e04503cc8dea16() {
     try {
-      this.testNameTerminationByDelimiters();
+      this.TestNameTerminationByDelimiters();
     } finally {
     }
   }
@@ -427,7 +427,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_1413845748_ff1a26f49d79b6b9() {
     try {
-      this.testNullCharacterTermination();
+      this.TestNullCharacterTermination();
     } finally {
     }
   }
@@ -435,7 +435,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_2260655488_35a81ad478c436bf() {
     try {
-      this.testTable4Example_ASomewhatLongerName();
+      this.TestTable4Example_ASomewhatLongerName();
     } finally {
     }
   }
@@ -443,7 +443,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_1316403376_4a33a46b04494175() {
     try {
-      this.testTable4Example_AtPattern();
+      this.TestTable4Example_AtPattern();
     } finally {
     }
   }
@@ -451,7 +451,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_1100046093_06195ea227b195ef() {
     try {
-      this.testTable4Example_DollarSigns();
+      this.TestTable4Example_DollarSigns();
     } finally {
     }
   }
@@ -459,7 +459,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_1401678798_1dc225ccb6e41a9c() {
     try {
-      this.testTable4Example_DotNotdef();
+      this.TestTable4Example_DotNotdef();
     } finally {
     }
   }
@@ -467,7 +467,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_2244531787_52dbf2b79fa50ff0() {
     try {
-      this.testTable4Example_EmptyName();
+      this.TestTable4Example_EmptyName();
     } finally {
     }
   }
@@ -475,7 +475,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_3884908358_830256a5a6e3d892() {
     try {
-      this.testTable4Example_HexEncodedLetter();
+      this.TestTable4Example_HexEncodedLetter();
     } finally {
     }
   }
@@ -483,7 +483,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_0461024198_63eac4c8da1f755e() {
     try {
-      this.testTable4Example_HexEncodedNumberSign();
+      this.TestTable4Example_HexEncodedNumberSign();
     } finally {
     }
   }
@@ -491,7 +491,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_1703484602_d4e272300da3dec2() {
     try {
-      this.testTable4Example_HexEncodedParentheses();
+      this.TestTable4Example_HexEncodedParentheses();
     } finally {
     }
   }
@@ -499,7 +499,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_3595776486_449e911c5a8eeefa() {
     try {
-      this.testTable4Example_HexEncodedSpace();
+      this.TestTable4Example_HexEncodedSpace();
     } finally {
     }
   }
@@ -507,7 +507,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_2927757657_81418184070cbea2() {
     try {
-      this.testTable4Example_Name1();
+      this.TestTable4Example_Name1();
     } finally {
     }
   }
@@ -515,7 +515,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_0944178336_e7ad434fbce2d2b0() {
     try {
-      this.testTable4Example_Numeric();
+      this.TestTable4Example_Numeric();
     } finally {
     }
   }
@@ -523,7 +523,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_2356712496_6a41750141972ade() {
     try {
-      this.testTable4Example_WithSpecialCharacters();
+      this.TestTable4Example_WithSpecialCharacters();
     } finally {
     }
   }
@@ -531,7 +531,7 @@ public class TestBaseParser {
   [Xunit.Fact]
   public void __Upstream_2803699840_b5fba31cb9aede53() {
     try {
-      this.testUTF8InNames();
+      this.TestUTF8InNames();
     } finally {
     }
   }

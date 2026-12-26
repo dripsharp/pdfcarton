@@ -23,7 +23,7 @@ public class GlyphData {
 
   private global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDescript glyphDescription = default!;
 
-  internal virtual void initData(global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable glyphTable,
+  internal virtual void InitData(global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable glyphTable,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data, int leftSideBearing, int level) {
     this.numberOfContours = data.ReadSignedShort();
     this.xMin = data.ReadSignedShort();
@@ -43,7 +43,7 @@ public class GlyphData {
     }
   }
 
-  internal virtual void initEmptyData() {
+  internal virtual void InitEmptyData() {
     this.glyphDescription = new global::DripSharp.PdfCarton.Fonts.Ttf.GlyfSimpleDescript();
     this.boundingBox = new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox();
   }

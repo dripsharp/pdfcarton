@@ -48,9 +48,9 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
       != 0));
     if (((comp.GetFlags() & global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp.WeHaveInstructions)
       != 0)) {
-      this.readInstructions(bais, bais.ReadUnsignedShort());
+      this.ReadInstructions(bais, bais.ReadUnsignedShort());
     }
-    this.initDescriptions(level);
+    this.InitDescriptions(level);
   }
 
   public override void Resolve() {
@@ -82,7 +82,7 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
   }
 
   public override int GetEndPtOfContours(int i) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c = this.getCompositeCompEndPt(i);
+    global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c = this.GetCompositeCompEndPt(i);
     if ((c != default!)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
@@ -94,7 +94,7 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
   }
 
   public override byte GetFlags(int i) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c = this.getCompositeComp(i);
+    global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c = this.GetCompositeComp(i);
     if ((c != default!)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
@@ -105,7 +105,7 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
   }
 
   public override short GetXCoordinate(int i) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c = this.getCompositeComp(i);
+    global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c = this.GetCompositeComp(i);
     if ((c != default!)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
@@ -120,7 +120,7 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
   }
 
   public override short GetYCoordinate(int i) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c = this.getCompositeComp(i);
+    global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c = this.GetCompositeComp(i);
     if ((c != default!)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
@@ -196,7 +196,7 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
     return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.components);
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp getCompositeComp(int i) {
+  private global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp GetCompositeComp(int i) {
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c in this.components) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
@@ -209,7 +209,7 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
     return default!;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp getCompositeCompEndPt(int i) {
+  private global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp GetCompositeCompEndPt(int i) {
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c in this.components) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
@@ -222,11 +222,11 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
     return default!;
   }
 
-  private void initDescriptions(int level) {
+  private void InitDescriptions(int level) {
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp component in this.components) {
       try {
         int index = component.GetGlyphIndex();
-        global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData glyph = this.glyphTable.getGlyph(index,
+        global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData glyph = this.glyphTable.GetGlyph(index,
           level);
         if ((glyph != default!)) {
           global::DripSharp.Runtime.JavaCompat.MapPut(this.descriptions, index,

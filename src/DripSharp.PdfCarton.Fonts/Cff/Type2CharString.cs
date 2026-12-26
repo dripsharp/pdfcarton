@@ -28,14 +28,14 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
     this.gid = gid;
     this.defWidthX = defaultWidthX;
     this.nominalWidthX = nomWidthX;
-    this.convertType1ToType2(sequence);
+    this.ConvertType1ToType2(sequence);
   }
 
   public virtual int GetGID() {
     return this.gid;
   }
 
-  private void convertType1ToType2(global::System.Collections.Generic.IList<object> sequence) {
+  private void ConvertType1ToType2(global::System.Collections.Generic.IList<object> sequence) {
     this.pathCount = 0;
     global::System.Collections.Generic.IList<object> newSequence
       = new global::System.Collections.Generic.List<object>(global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence));
@@ -73,7 +73,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
     global::DripSharp.Runtime.JavaCompat.ForEach(newSequence, (obj) => {
         if ((obj is global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)) {
           global::System.Collections.Generic.IList<global::System.IConvertible> results
-          = this.convertType2Command(numbers,
+          = this.ConvertType2Command(numbers,
           (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(obj!));
           numbers.Clear();
           global::DripSharp.Runtime.JavaCompat.AddAll(numbers, results);
@@ -84,7 +84,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
       });
   }
 
-  private global::System.Collections.Generic.IList<global::System.IConvertible> convertType2Command(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
+  private global::System.Collections.Generic.IList<global::System.IConvertible> ConvertType2Command(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand command) {
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord type2KeyWord
       = command.GetType2KeyWord();
@@ -99,39 +99,39 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
       case 40:
       case 36:
       case 37:
-        numbers = this.clearStack(numbers,
+        numbers = this.ClearStack(numbers,
           (global::DripSharp.Runtime.JavaCompat.IntegralRemainder(global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers),
           2) != 0));
-        this.expandStemHints(numbers, ((type2KeyWord
+        this.ExpandStemHints(numbers, ((type2KeyWord
           == global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Hstem)
           || (type2KeyWord
           == global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Hstemhm)));
         break;
       case 39:
       case 2:
-        numbers = this.clearStack(numbers,
+        numbers = this.ClearStack(numbers,
           (global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) > 1));
-        this.markPath();
+        this.MarkPath();
         this.AddCommand(numbers, command);
         break;
       case 3:
-        this.addCommandList(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString.split<global::System.IConvertible>(numbers,
+        this.AddCommandList(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString.Split<global::System.IConvertible>(numbers,
           2), command);
         break;
       case 4:
       case 5:
-        this.addAlternatingLine(numbers, (type2KeyWord
+        this.AddAlternatingLine(numbers, (type2KeyWord
           == global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Hlineto));
         break;
       case 6:
-        this.addCommandList(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString.split<global::System.IConvertible>(numbers,
+        this.AddCommandList(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString.Split<global::System.IConvertible>(numbers,
           6), command);
         break;
       case 34:
-        numbers = this.clearStack(numbers,
+        numbers = this.ClearStack(numbers,
           ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) == 5)
           || (global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) == 1)));
-        this.closeCharString2Path();
+        this.CloseCharString2Path();
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) == 4)) {
           global::DripSharp.Runtime.JavaCompat.ListAdd(numbers, 0, 0);
           this.AddCommand(numbers,
@@ -141,14 +141,14 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
         }
         break;
       case 38:
-        numbers = this.clearStack(numbers,
+        numbers = this.ClearStack(numbers,
           (global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) > 2));
-        this.markPath();
+        this.MarkPath();
         this.AddCommand(numbers, command);
         break;
       case 48:
       case 47:
-        this.addAlternatingCurve(numbers, (type2KeyWord
+        this.AddAlternatingCurve(numbers, (type2KeyWord
           == global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Hvcurveto));
         break;
       case 30:
@@ -164,7 +164,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
             -(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
             2), global::System.Globalization.CultureInfo.InvariantCulture)),
             global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 6), 0);
-          this.addCommandList(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__189_30,
+          this.AddCommandList(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__189_30,
             second__191_30),
             global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
         }
@@ -174,7 +174,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
             = global::DripSharp.Runtime.JavaCompat.SubList(numbers, 0, 6);
           global::System.Collections.Generic.IList<global::System.IConvertible> second__199_26
             = global::DripSharp.Runtime.JavaCompat.SubList(numbers, 6, 12);
-          this.addCommandList(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__198_26,
+          this.AddCommandList(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__198_26,
             second__199_26),
             global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
           break;
@@ -192,7 +192,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
             5), 0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 6),
             global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 7),
             global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 8), 0);
-          this.addCommandList(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__206_30,
+          this.AddCommandList(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__206_30,
             second__208_30),
             global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
         }
@@ -220,14 +220,14 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
             : (global::System.IConvertible)(unchecked(-dx))), (dxIsBigger
             ? (global::System.IConvertible)(unchecked(-dy))
             : global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 10)));
-          this.addCommandList(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__222_26,
+          this.AddCommandList(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__222_26,
             second__224_26),
             global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
           break;
         }
       case 41:
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 2)) {
-          this.addCommandList(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString.split<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.SubList(numbers,
+          this.AddCommandList(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString.Split<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.SubList(numbers,
             0,
             unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers)
             - 2))), 6), global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
@@ -239,7 +239,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
         break;
       case 42:
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 6)) {
-          this.addCommandList(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString.split<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.SubList(numbers,
+          this.AddCommandList(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString.Split<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.SubList(numbers,
             0,
             unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers)
             - 6))), 2), global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRlineto);
@@ -251,7 +251,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
         break;
       case 44:
       case 43:
-        this.addCurve(numbers, (type2KeyWord
+        this.AddCurve(numbers, (type2KeyWord
           == global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Hhcurveto));
         break;
       default:
@@ -261,7 +261,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
     return global::System.Array.Empty<global::System.IConvertible>();
   }
 
-  private global::System.Collections.Generic.IList<global::System.IConvertible> clearStack(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
+  private global::System.Collections.Generic.IList<global::System.IConvertible> ClearStack(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
     bool flag) {
     if (this.IsSequenceEmpty()) {
       if (flag) {
@@ -279,17 +279,17 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
     return numbers;
   }
 
-  private void expandStemHints(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
+  private void ExpandStemHints(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
     bool horizontal) {}
 
-  private void markPath() {
+  private void MarkPath() {
     if ((this.pathCount > 0)) {
-      this.closeCharString2Path();
+      this.CloseCharString2Path();
     }
     this.pathCount++;
   }
 
-  private void closeCharString2Path() {
+  private void CloseCharString2Path() {
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand command = ((this.pathCount > 0)
       ? (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)((global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(this.GetLastSequenceEntry()!))
       : (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(default!));
@@ -300,7 +300,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
     }
   }
 
-  private void addAlternatingLine(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
+  private void AddAlternatingLine(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
     bool horizontal) {
     while (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(numbers)) {
       this.AddCommand(global::DripSharp.Runtime.JavaCompat.SubList(numbers, 0, 1),
@@ -312,7 +312,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
     }
   }
 
-  private void addAlternatingCurve(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
+  private void AddAlternatingCurve(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
     bool horizontal) {
     while ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 4)) {
       bool last = (global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers)
@@ -341,7 +341,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
     }
   }
 
-  private void addCurve(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
+  private void AddCurve(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
     bool horizontal) {
     while ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 4)) {
       bool first
@@ -371,13 +371,13 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
     }
   }
 
-  private void addCommandList(global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::System.IConvertible>> numbers,
+  private void AddCommandList(global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::System.IConvertible>> numbers,
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand command) {
     global::DripSharp.Runtime.JavaCompat.ForEach(numbers, (ns)
       => this.AddCommand(ns, command));
   }
 
-  private static global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<E>> split<E>(global::System.Collections.Generic.IList<E> list,
+  private static global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<E>> Split<E>(global::System.Collections.Generic.IList<E> list,
     int size) {
     int listSize
       = global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.Runtime.JavaCompat.CollectionCount(list),

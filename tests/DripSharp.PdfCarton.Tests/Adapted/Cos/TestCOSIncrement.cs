@@ -5,12 +5,12 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public class TestCOSIncrement {
-  internal static void init() {
+  internal static void Init() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "target/test-output")));
   }
 
-  internal virtual void testIncrementallyCreateDocument() {
+  internal virtual void TestIncrementallyCreateDocument() {
     byte[] documentData = new byte[0]; {
       global::DripSharp.Runtime.JavaByteArrayOutputStream documentOutput__77_35
         = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
@@ -47,7 +47,7 @@ public class TestCOSIncrement {
       global::System.Exception __dripsharpPrimary_89_35_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocument document__90_24
-          = this.loadDocument(documentData);
+          = this.LoadDocument(documentData);
         global::System.Exception __dripsharpPrimary_90_24_0 = null!;
         try {
           global::DripSharp.Testing.JavaAssertions.Equal(1, document__90_24.GetNumberOfPages(),
@@ -79,7 +79,7 @@ public class TestCOSIncrement {
       global::System.Exception __dripsharpPrimary_102_35_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocument document__103_24
-          = this.loadDocument(documentData);
+          = this.LoadDocument(documentData);
         global::System.Exception __dripsharpPrimary_103_24_0 = null!;
         try {
           global::DripSharp.Testing.JavaAssertions.Equal(3, document__103_24.GetNumberOfPages(),
@@ -108,7 +108,7 @@ public class TestCOSIncrement {
       global::System.Exception __dripsharpPrimary_114_35_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocument document__115_24
-          = this.loadDocument(documentData);
+          = this.LoadDocument(documentData);
         global::System.Exception __dripsharpPrimary_115_24_0 = null!;
         try {
           global::DripSharp.Testing.JavaAssertions.NotEqual((float)(200),
@@ -182,7 +182,7 @@ public class TestCOSIncrement {
       global::System.Exception __dripsharpPrimary_138_35_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocument document__139_24
-          = this.loadDocument(documentData);
+          = this.LoadDocument(documentData);
         global::System.Exception __dripsharpPrimary_139_24_0 = null!;
         try {
           global::DripSharp.Testing.JavaAssertions.True(document__139_24.GetPage(0).HasContents(),
@@ -245,7 +245,7 @@ public class TestCOSIncrement {
       global::System.Exception __dripsharpPrimary_164_35_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocument document__165_24
-          = this.loadDocument(documentData);
+          = this.LoadDocument(documentData);
         global::System.Exception __dripsharpPrimary_165_24_0 = null!;
         try {
           global::DripSharp.Testing.JavaAssertions.True(document__165_24.GetPage(0).HasContents(),
@@ -305,7 +305,7 @@ public class TestCOSIncrement {
       global::System.Exception __dripsharpPrimary_192_35_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocument document__193_24
-          = this.loadDocument(documentData);
+          = this.LoadDocument(documentData);
         global::System.Exception __dripsharpPrimary_193_24_0 = null!;
         try {
           global::DripSharp.Testing.JavaAssertions.Equal(1,
@@ -330,7 +330,7 @@ public class TestCOSIncrement {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument document__204_24
-        = this.loadDocument(documentData);
+        = this.LoadDocument(documentData);
       global::System.Exception __dripsharpPrimary_204_24_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Equal(2, document__204_24.GetNumberOfPages(),
@@ -371,7 +371,7 @@ public class TestCOSIncrement {
     }
   }
 
-  internal virtual void testConcurrentModification() {
+  internal virtual void TestConcurrentModification() {
     global::System.Uri pdfLocation
       = global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "https://issues.apache.org/jira/secure/attachment/12891316/YTW2VWJQTDAE67PGJT6GS7QSKW3GNUQR.pdf"));
@@ -392,13 +392,13 @@ public class TestCOSIncrement {
     }
   }
 
-  private global::DripSharp.PdfCarton.PdModel.PDDocument loadDocument(byte[] documentData) {
+  private global::DripSharp.PdfCarton.PdModel.PDDocument LoadDocument(byte[] documentData) {
     return global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
       => global::DripSharp.PdfCarton.Loader.LoadPDF(documentData),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Loading the document failed."));
   }
 
-  internal virtual void testSubsetting() {
+  internal virtual void TestSubsetting() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
       global::DripSharp.PdfCarton.PdModel.PDDocument document__267_25
@@ -501,7 +501,7 @@ public class TestCOSIncrement {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testConcurrentModification();
+      this.TestConcurrentModification();
     } finally {
     }
   }
@@ -511,7 +511,7 @@ public class TestCOSIncrement {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testIncrementallyCreateDocument();
+      this.TestIncrementallyCreateDocument();
     } finally {
     }
   }
@@ -521,7 +521,7 @@ public class TestCOSIncrement {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSubsetting();
+      this.TestSubsetting();
     } finally {
     }
   }
@@ -529,7 +529,7 @@ public class TestCOSIncrement {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    init();
+    Init();
     return true;
   }
 

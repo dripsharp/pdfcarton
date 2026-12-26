@@ -109,7 +109,7 @@ public sealed class PDFPrintable : global::DripSharp.PdfCarton.Printing.IPrintab
       }
       global::DripSharp.PdfCarton.PdModel.PDPage page = this.pageTree.Get(pageIndex);
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle cropBox
-        = global::DripSharp.PdfCarton.Printing.PDFPrintable.getRotatedCropBox(page);
+        = global::DripSharp.PdfCarton.Printing.PDFPrintable.GetRotatedCropBox(page);
       double imageableWidth = pageFormat.GetImageableWidth();
       double imageableHeight = pageFormat.GetImageableHeight();
       double scale = 1;
@@ -194,7 +194,7 @@ public sealed class PDFPrintable : global::DripSharp.PdfCarton.Printing.IPrintab
     }
   }
 
-  internal static global::DripSharp.PdfCarton.PdModel.Common.PDRectangle getRotatedCropBox(global::DripSharp.PdfCarton.PdModel.PDPage page) {
+  internal static global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetRotatedCropBox(global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle cropBox = page.GetCropBox();
     int rotationAngle = page.GetRotation();
     if (((rotationAngle == 90) || (rotationAngle == 270))) {
@@ -205,7 +205,7 @@ public sealed class PDFPrintable : global::DripSharp.PdfCarton.Printing.IPrintab
     }
   }
 
-  internal static global::DripSharp.PdfCarton.PdModel.Common.PDRectangle getRotatedMediaBox(global::DripSharp.PdfCarton.PdModel.PDPage page) {
+  internal static global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetRotatedMediaBox(global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle mediaBox = page.GetMediaBox();
     int rotationAngle = page.GetRotation();
     if (((rotationAngle == 90) || (rotationAngle == 270))) {

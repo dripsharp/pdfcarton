@@ -19,19 +19,19 @@ public class TestThreadAction
     return action;
   }
 
-  internal virtual void test() {
+  internal virtual void Test() {
     global::DripSharp.PdfCarton.Cos.COSDictionary action = this.CreateSubmitAction();
     this.Valid(action, true);
   }
 
-  internal virtual void testMissingD() {
+  internal virtual void TestMissingD() {
     global::DripSharp.PdfCarton.Cos.COSDictionary action = this.CreateSubmitAction();
     action.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.D);
     this.Valid(action, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionMisingKey));
   }
 
-  internal virtual void testInvalidD() {
+  internal virtual void TestInvalidD() {
     global::DripSharp.PdfCarton.Cos.COSDictionary action = this.CreateSubmitAction();
     action.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.D, false);
     this.Valid(action, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -41,7 +41,7 @@ public class TestThreadAction
   [Xunit.Fact]
   public void __Upstream_2151040146_2552b6493113b56f() {
     try {
-      this.test();
+      this.Test();
     } finally {
     }
   }
@@ -49,7 +49,7 @@ public class TestThreadAction
   [Xunit.Fact]
   public void __Upstream_3485615071_d5be491943a1c826() {
     try {
-      this.testInvalidD();
+      this.TestInvalidD();
     } finally {
     }
   }
@@ -57,7 +57,7 @@ public class TestThreadAction
   [Xunit.Fact]
   public void __Upstream_1655022160_70e3e7047379f645() {
     try {
-      this.testMissingD();
+      this.TestMissingD();
     } finally {
     }
   }

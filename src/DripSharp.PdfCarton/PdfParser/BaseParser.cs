@@ -33,7 +33,7 @@ public abstract class BaseParser {
   private readonly global::DripSharp.Runtime.JavaByteArrayOutputStream byteBuffer
     = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
 
-  private global::DripSharp.Runtime.JavaByteArrayOutputStream emptyByteBuffer() {
+  private global::DripSharp.Runtime.JavaByteArrayOutputStream EmptyByteBuffer() {
     if ((this.byteBuffer.Capacity > 65536)) {
       this.byteBuffer.SetLength(0);
       this.byteBuffer.Capacity = 0;
@@ -130,7 +130,7 @@ public abstract class BaseParser {
     this.Source = pdfSource;
   }
 
-  private static bool isHexDigit(char ch) {
+  private static bool IsHexDigit(char ch) {
     return ((global::DripSharp.PdfCarton.PdfParser.BaseParser.IsDigit((int)(ch)) || (((int)ch
       >= (int)'a') && ((int)ch <= (int)'f'))) || (((int)ch >= (int)'A') && ((int)ch <= (int)'F')));
   }
@@ -157,7 +157,7 @@ public abstract class BaseParser {
       : new global::DripSharp.PdfCarton.Cos.COSObjectKey(num, gen));
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSBase parseCOSDictionaryValue() {
+  private global::DripSharp.PdfCarton.Cos.COSBase ParseCOSDictionaryValue() {
     long numOffset = this.Source.GetPosition();
     global::DripSharp.PdfCarton.Cos.COSBase value = this.ParseDirObject();
     this.SkipSpaces();
@@ -194,10 +194,10 @@ public abstract class BaseParser {
         genNumber), " at offset "), numOffset)));
       return global::DripSharp.PdfCarton.Cos.COSNull.Null;
     }
-    return this.getObjectFromPool(this.GetObjectKey(objNumber, genNumber));
+    return this.GetObjectFromPool(this.GetObjectKey(objNumber, genNumber));
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSBase getObjectFromPool(global::DripSharp.PdfCarton.Cos.COSObjectKey key) {
+  private global::DripSharp.PdfCarton.Cos.COSBase GetObjectFromPool(global::DripSharp.PdfCarton.Cos.COSObjectKey key) {
     if ((this.Document == default!)) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("object reference ",
         key), " at offset "), this.Source.GetPosition()), " in content stream"));
@@ -225,14 +225,14 @@ public abstract class BaseParser {
           break;
         } else {
           if (((int)c == (int)'/')) {
-            if (!(this.parseCOSDictionaryNameValuePair(obj))) {
+            if (!(this.ParseCOSDictionaryNameValuePair(obj))) {
               return obj;
             }
           } else {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.BaseParser.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Invalid dictionary, found: '",
               c), "' but expected: '/' at offset "), this.Source.GetPosition())));
-            if (this.readUntilEndOfCOSDictionary()) {
+            if (this.ReadUntilEndOfCOSDictionary()) {
               return obj;
             }
           }
@@ -252,7 +252,7 @@ public abstract class BaseParser {
     }
   }
 
-  private bool readUntilEndOfCOSDictionary() {
+  private bool ReadUntilEndOfCOSDictionary() {
     int c = this.Source.Read();
     while ((((c != unchecked(-1)) && (c != (int)'/')) && (c != (int)'>'))) {
       if ((c == global::DripSharp.PdfCarton.PdfParser.BaseParser.E)) {
@@ -285,14 +285,14 @@ public abstract class BaseParser {
     return false;
   }
 
-  private bool parseCOSDictionaryNameValuePair(global::DripSharp.PdfCarton.Cos.COSDictionary obj) {
+  private bool ParseCOSDictionaryNameValuePair(global::DripSharp.PdfCarton.Cos.COSDictionary obj) {
     global::DripSharp.PdfCarton.Cos.COSName key = this.ParseCOSName();
     if (((key == default!) || (key.GetName().Length == 0))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.BaseParser.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Empty COSName at offset ",
         this.Source.GetPosition())));
     }
-    global::DripSharp.PdfCarton.Cos.COSBase value = this.parseCOSDictionaryValue();
+    global::DripSharp.PdfCarton.Cos.COSBase value = this.ParseCOSDictionaryValue();
     this.SkipSpaces();
     if ((value == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.BaseParser.LOG,
@@ -318,27 +318,27 @@ public abstract class BaseParser {
     while (((int)(global::DripSharp.PdfCarton.PdfParser.BaseParser.ASCII_SPACE) == whitespace)) {
       whitespace = this.Source.Read();
     }
-    if (!(this.skipLinebreak(whitespace))) {
+    if (!(this.SkipLinebreak(whitespace))) {
       ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Rewind(1);
     }
   }
 
   protected internal virtual bool SkipLinebreak() {
-    if (!(this.skipLinebreak(this.Source.Read()))) {
+    if (!(this.SkipLinebreak(this.Source.Read()))) {
       ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Rewind(1);
       return false;
     }
     return true;
   }
 
-  private bool skipLinebreak(int linebreak) {
-    if (this.isCR(linebreak)) {
+  private bool SkipLinebreak(int linebreak) {
+    if (this.IsCR(linebreak)) {
       int next = this.Source.Read();
-      if (!(this.isLF(next))) {
+      if (!(this.IsLF(next))) {
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Rewind(1);
       }
     } else {
-      if (!(this.isLF(linebreak))) {
+      if (!(this.IsLF(linebreak))) {
         return false;
       }
     }
@@ -347,7 +347,7 @@ public abstract class BaseParser {
 
   private byte[] threeBytes;
 
-  private int checkForEndOfString(int bracesParameter) {
+  private int CheckForEndOfString(int bracesParameter) {
     if ((bracesParameter == 0)) {
       return 0;
     }
@@ -378,14 +378,14 @@ public abstract class BaseParser {
   protected internal virtual global::DripSharp.PdfCarton.Cos.COSString ParseCOSString() {
     char nextChar = unchecked((char)(unchecked((char)(this.Source.Read()))));
     if (((int)nextChar == (int)'<')) {
-      return this.parseCOSHexString();
+      return this.ParseCOSHexString();
     } else {
       if (((int)nextChar != (int)'(')) {
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("parseCOSString string should start with '(' or '<' and not '",
           nextChar), "' at offset "), this.Source.GetPosition()));
       }
     }
-    global::DripSharp.Runtime.JavaByteArrayOutputStream @out = this.emptyByteBuffer();
+    global::DripSharp.Runtime.JavaByteArrayOutputStream @out = this.EmptyByteBuffer();
     int braces = 1;
     int c = this.Source.Read();
     while (((braces > 0) && (c != unchecked(-1)))) {
@@ -393,7 +393,7 @@ public abstract class BaseParser {
       int nextc = unchecked(-2);
       if (((int)ch == (int)')')) {
         braces--;
-        braces = this.checkForEndOfString(braces);
+        braces = this.CheckForEndOfString(braces);
         if ((braces != 0)) {
           global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, (int)(ch));
         }
@@ -421,7 +421,7 @@ public abstract class BaseParser {
                 global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, (int)('\f'));
                 break;
               case ')':
-                braces = this.checkForEndOfString(braces);
+                braces = this.CheckForEndOfString(braces);
                 if ((braces != 0)) {
                   global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, (int)(next));
                 } else {
@@ -496,11 +496,11 @@ public abstract class BaseParser {
     return global::DripSharp.PdfCarton.Cos.COSString.Owning(@out.ToArray());
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSString parseCOSHexString() {
+  private global::DripSharp.PdfCarton.Cos.COSString ParseCOSHexString() {
     global::System.Text.StringBuilder sBuf = new global::System.Text.StringBuilder();
     while (true) {
       int c = this.Source.Read();
-      if (global::DripSharp.PdfCarton.PdfParser.BaseParser.isHexDigit(unchecked((char)(unchecked((char)(c)))))) {
+      if (global::DripSharp.PdfCarton.PdfParser.BaseParser.IsHexDigit(unchecked((char)(unchecked((char)(c)))))) {
         sBuf.Append(unchecked((char)(unchecked((char)(c)))));
       } else {
         if ((c == (int)'>')) {
@@ -561,7 +561,7 @@ public abstract class BaseParser {
               if (((number.LongValue() >= 0) && (genNumber.IntValue() >= 0))) {
                 global::DripSharp.PdfCarton.Cos.COSObjectKey key
                   = this.GetObjectKey(number.LongValue(), genNumber.IntValue());
-                pbo = this.getObjectFromPool(key);
+                pbo = this.GetObjectFromPool(key);
               } else {
                 global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.BaseParser.LOG,
                   global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Invalid value(s) for an object key ",
@@ -629,15 +629,15 @@ public abstract class BaseParser {
 
   protected internal virtual global::DripSharp.PdfCarton.Cos.COSName ParseCOSName() {
     this.ReadExpectedChar('/');
-    global::DripSharp.Runtime.JavaByteArrayOutputStream buffer = this.emptyByteBuffer();
+    global::DripSharp.Runtime.JavaByteArrayOutputStream buffer = this.EmptyByteBuffer();
     int c = this.Source.Read();
     while (!(this.IsEndOfName(c))) {
       int ch = c;
       if ((ch == (int)'#')) {
         int ch1 = this.Source.Read();
         int ch2 = this.Source.Read();
-        if ((global::DripSharp.PdfCarton.PdfParser.BaseParser.isHexDigit(unchecked((char)(unchecked((char)(ch1)))))
-          && global::DripSharp.PdfCarton.PdfParser.BaseParser.isHexDigit(unchecked((char)(unchecked((char)(ch2))))))) {
+        if ((global::DripSharp.PdfCarton.PdfParser.BaseParser.IsHexDigit(unchecked((char)(unchecked((char)(ch1)))))
+          && global::DripSharp.PdfCarton.PdfParser.BaseParser.IsHexDigit(unchecked((char)(unchecked((char)(ch2))))))) {
           string hex
             = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.CodePointToString(unchecked((char)(unchecked((char)(ch1))))),
             unchecked((char)(ch2)));
@@ -672,7 +672,7 @@ public abstract class BaseParser {
       0, (int)buffer.Length));
   }
 
-  private string decodeBuffer(global::DripSharp.Runtime.JavaByteArrayOutputStream buffer) {
+  private string DecodeBuffer(global::DripSharp.Runtime.JavaByteArrayOutputStream buffer) {
     try {
       return this.utf8Decoder.Decode(global::DripSharp.Runtime.JavaByteBuffer.wrap(buffer.ToArray()));
     } catch (global::System.Text.DecoderFallbackException e) {
@@ -727,7 +727,7 @@ public abstract class BaseParser {
         default:
           if ((((global::DripSharp.Runtime.JavaCompat.IsDigit(c) || ((int)c == (int)'-')) || ((int)c
             == (int)'+')) || ((int)c == (int)'.'))) {
-            return this.parseCOSNumber();
+            return this.ParseCOSNumber();
           }
           long startOffset = this.Source.GetPosition();
           string badString = this.ReadString();
@@ -763,7 +763,7 @@ public abstract class BaseParser {
   // Numbers a content stream has used, so that it can share them. Null for documents.
   private protected global::DripSharp.PdfCarton.Cos.COSFloat[] RecentFloats;
 
-  private global::DripSharp.PdfCarton.Cos.COSNumber parseCOSNumber() {
+  private global::DripSharp.PdfCarton.Cos.COSNumber ParseCOSNumber() {
     global::System.Text.StringBuilder buf = this.TokenBuffer.Clear();
     int ic = this.Source.Read();
     char c = unchecked((char)(unchecked((char)(ic))));
@@ -855,8 +855,8 @@ public abstract class BaseParser {
       }
       buffer.Append(unchecked((char)(unchecked((char)(c)))));
     }
-    if ((this.isCR(c)
-      && this.isLF(((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Peek()))) {
+    if ((this.IsCR(c)
+      && this.IsLF(((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Peek()))) {
       this.Source.Read();
     }
     return buffer.ToString();
@@ -871,14 +871,14 @@ public abstract class BaseParser {
   }
 
   protected internal virtual bool IsEOL(int c) {
-    return (this.isLF(c) || this.isCR(c));
+    return (this.IsLF(c) || this.IsCR(c));
   }
 
-  private bool isLF(int c) {
+  private bool IsLF(int c) {
     return ((int)(global::DripSharp.PdfCarton.PdfParser.BaseParser.AsciiLf) == c);
   }
 
-  private bool isCR(int c) {
+  private bool IsCR(int c) {
     return ((int)(global::DripSharp.PdfCarton.PdfParser.BaseParser.AsciiCr) == c);
   }
 
@@ -948,7 +948,7 @@ public abstract class BaseParser {
   protected internal virtual int ReadInt() {
     this.SkipSpaces();
     int retval = 0;
-    if (this.readDigits(9, out long digits)) {
+    if (this.ReadDigits(9, out long digits)) {
       return (int)digits;
     }
     global::System.Text.StringBuilder intBuffer = this.ReadStringNumber();
@@ -966,7 +966,7 @@ public abstract class BaseParser {
   protected internal virtual long ReadLong() {
     this.SkipSpaces();
     long retval = 0;
-    if (this.readDigits(18, out retval)) {
+    if (this.ReadDigits(18, out retval)) {
       return retval;
     }
     global::System.Text.StringBuilder longBuffer = this.ReadStringNumber();
@@ -982,7 +982,7 @@ public abstract class BaseParser {
   }
 
   // Reads a whole number of up to maxDigits digits. Otherwise false, back where it began.
-  private bool readDigits(int maxDigits, out long value) {
+  private bool ReadDigits(int maxDigits, out long value) {
     value = 0;
     int count = 0;
     int c = this.Source.Read();

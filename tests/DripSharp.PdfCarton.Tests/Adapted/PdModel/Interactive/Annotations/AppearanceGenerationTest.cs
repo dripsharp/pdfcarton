@@ -15,7 +15,7 @@ public class AppearanceGenerationTest {
 
   private const string NAME_OF_PDF = "AnnotationTypes.pdf";
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.document
       = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -25,7 +25,7 @@ public class AppearanceGenerationTest {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.AppearanceGenerationTest.OUT_DIR);
   }
 
-  internal virtual void rectangleFullStrokeNoFill() {
+  internal virtual void RectangleFullStrokeNoFill() {
     global::DripSharp.PdfCarton.PdModel.PDPage page = this.document.GetPage(0);
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation
       = global::DripSharp.Runtime.JavaCompat.ListGet(page.GetAnnotations(), 0);
@@ -80,7 +80,7 @@ public class AppearanceGenerationTest {
       new object[] { (global::DripSharp.Runtime.JavaFile)file });
   }
 
-  internal virtual void renderTest() {
+  internal virtual void RenderTest() {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.AppearanceGenerationTest.OUT_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -103,7 +103,7 @@ public class AppearanceGenerationTest {
     }
   }
 
-  internal virtual void testTinyHorizontalFieldWith0FontSize() { {
+  internal virtual void TestTinyHorizontalFieldWith0FontSize() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_164_25_0 = null!;
@@ -148,37 +148,37 @@ public class AppearanceGenerationTest {
     }
   }
 
-  internal virtual void tearDown() {
+  internal virtual void TearDown() {
     this.document.Dispose();
   }
 
   [Xunit.Fact]
   public void __Upstream_3278492410_a209327a5eab48ee() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.rectangleFullStrokeNoFill();
+      this.RectangleFullStrokeNoFill();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3341565768_e8add650e465fa30() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.renderTest();
+      this.RenderTest();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0131565430_0595f4d4b81c696b() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testTinyHorizontalFieldWith0FontSize();
+      this.TestTinyHorizontalFieldWith0FontSize();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 

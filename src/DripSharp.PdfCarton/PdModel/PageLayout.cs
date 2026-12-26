@@ -40,7 +40,7 @@ public sealed class PageLayout {
     = new global::DripSharp.PdfCarton.PdModel.PageLayout("TwoPageRight");
 
   public static global::DripSharp.PdfCarton.PdModel.PageLayout FromString(string value) {
-    foreach (global::DripSharp.PdfCarton.PdModel.PageLayout instance in global::DripSharp.PdfCarton.PdModel.PageLayout.values()) {
+    foreach (global::DripSharp.PdfCarton.PdModel.PageLayout instance in global::DripSharp.PdfCarton.PdModel.PageLayout.Values()) {
       if (global::DripSharp.Runtime.JavaCompat.Equals(instance.value, value)) {
         return instance;
       }
@@ -58,9 +58,9 @@ public sealed class PageLayout {
     return this.value;
   }
 
-  public static PageLayout[] values()
+  public static PageLayout[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<PageLayout>();
-  public static PageLayout valueOf(string name)
+  public static PageLayout ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<PageLayout>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

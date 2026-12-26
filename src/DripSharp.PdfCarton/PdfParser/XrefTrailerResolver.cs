@@ -41,9 +41,9 @@ public class XrefTrailerResolver {
 
     private XRefType() {}
 
-    public static XRefType[] values()
+    public static XRefType[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<XRefType>();
-    public static XRefType valueOf(string name)
+    public static XRefType ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<XRefType>(name);
 
     public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

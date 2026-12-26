@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Afm;
 
 public class KernPairTest {
-  internal virtual void testKernPair() {
+  internal virtual void TestKernPair() {
     global::DripSharp.PdfCarton.Fonts.Afm.KernPair kernPair
       = new global::DripSharp.PdfCarton.Fonts.Afm.KernPair(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "firstKernCharacter"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -21,7 +21,7 @@ public class KernPairTest {
   [Xunit.Fact]
   public void __Upstream_3175317442_e67827d6ce66be80() {
     try {
-      this.testKernPair();
+      this.TestKernPair();
     } finally {
     }
   }

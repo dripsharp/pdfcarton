@@ -27,7 +27,7 @@ public abstract class COSNumber : global::DripSharp.PdfCarton.Cos.COSBase {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Not a number: ",
         number));
     }
-    if (global::DripSharp.PdfCarton.Cos.COSNumber.isFloat(number)) {
+    if (global::DripSharp.PdfCarton.Cos.COSNumber.IsFloat(number)) {
       return new global::DripSharp.PdfCarton.Cos.COSFloat(number);
     }
     try {
@@ -95,7 +95,7 @@ public abstract class COSNumber : global::DripSharp.PdfCarton.Cos.COSBase {
     return recent;
   }
 
-  private static bool isFloat(string number) {
+  private static bool IsFloat(string number) {
     int length = number.Length;
     for (int i = 0; (i < length); i++) {
       char digit = number[i];

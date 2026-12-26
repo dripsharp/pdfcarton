@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public class COSDictionaryTest {
-  internal virtual void testCOSDictionaryNotEqualsCOSStream() {
+  internal virtual void TestCOSDictionaryNotEqualsCOSStream() {
     global::DripSharp.PdfCarton.Cos.COSDictionary cosDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     global::DripSharp.PdfCarton.Cos.COSStream cosStream
@@ -26,7 +26,7 @@ public class COSDictionaryTest {
   [Xunit.Fact]
   public void __Upstream_0648835328_9b31eadbc037a47b() {
     try {
-      this.testCOSDictionaryNotEqualsCOSStream();
+      this.TestCOSDictionaryNotEqualsCOSStream();
     } finally {
     }
   }

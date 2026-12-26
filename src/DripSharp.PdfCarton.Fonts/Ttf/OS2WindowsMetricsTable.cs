@@ -438,7 +438,7 @@ public class OS2WindowsMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
 
   public const string Tag = "OS/2";
 
-  internal override void read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     this.version = data.ReadUnsignedShort();
     this.averageCharWidth = data.ReadSignedShort();

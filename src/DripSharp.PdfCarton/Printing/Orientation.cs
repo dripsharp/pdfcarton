@@ -31,9 +31,9 @@ public sealed class Orientation {
 
   private Orientation() {}
 
-  public static Orientation[] values()
+  public static Orientation[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<Orientation>();
-  public static Orientation valueOf(string name)
+  public static Orientation ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Orientation>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

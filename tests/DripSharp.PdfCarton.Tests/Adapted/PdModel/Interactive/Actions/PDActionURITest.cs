@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
 public class PDActionURITest {
-  internal virtual void testUTF8URI() {
+  internal virtual void TestUTF8URI() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI actionURI
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI();
     global::DripSharp.Testing.JavaAssertions.Null(actionURI.GetURI(), null);
@@ -15,7 +15,7 @@ public class PDActionURITest {
       actionURI.GetURI(), null);
   }
 
-  internal virtual void testUTF16BEURI() {
+  internal virtual void TestUTF16BEURI() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI actionURI
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI();
     global::DripSharp.PdfCarton.Cos.COSString utf16URI
@@ -28,7 +28,7 @@ public class PDActionURITest {
       actionURI.GetURI(), null);
   }
 
-  internal virtual void testUTF16LEURI() {
+  internal virtual void TestUTF16LEURI() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI actionURI
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI();
     global::DripSharp.PdfCarton.Cos.COSString utf16URI
@@ -38,7 +38,7 @@ public class PDActionURITest {
     global::DripSharp.Testing.JavaAssertions.Equal("http:", actionURI.GetURI(), null);
   }
 
-  internal virtual void testUTF7URI() {
+  internal virtual void TestUTF7URI() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI actionURI
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI();
     actionURI.SetURI(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -50,7 +50,7 @@ public class PDActionURITest {
   [Xunit.Fact]
   public void __Upstream_2298623439_118f23d8c8bc48cd() {
     try {
-      this.testUTF16BEURI();
+      this.TestUTF16BEURI();
     } finally {
     }
   }
@@ -58,7 +58,7 @@ public class PDActionURITest {
   [Xunit.Fact]
   public void __Upstream_2307858649_53e6a2b970358b33() {
     try {
-      this.testUTF16LEURI();
+      this.TestUTF16LEURI();
     } finally {
     }
   }
@@ -66,7 +66,7 @@ public class PDActionURITest {
   [Xunit.Fact]
   public void __Upstream_0689851114_b111e30e25a8ceea() {
     try {
-      this.testUTF7URI();
+      this.TestUTF7URI();
     } finally {
     }
   }
@@ -74,7 +74,7 @@ public class PDActionURITest {
   [Xunit.Fact]
   public void __Upstream_0689880905_b2c8f36bbb46f7e5() {
     try {
-      this.testUTF8URI();
+      this.TestUTF8URI();
     } finally {
     }
   }

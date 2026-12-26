@@ -20,14 +20,14 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.PdfParser.BasePar
 
     this.Document = document;
     try {
-      this.initParserValues(stream);
+      this.InitParserValues(stream);
     } catch (global::System.IO.IOException) {
       this.Dispose();
       throw;
     }
   }
 
-  private void initParserValues(global::DripSharp.PdfCarton.Cos.COSStream stream) {
+  private void InitParserValues(global::DripSharp.PdfCarton.Cos.COSStream stream) {
     global::DripSharp.PdfCarton.Cos.COSArray wArray
       = stream.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.W);
     if ((wArray == default!)) {
@@ -78,15 +78,15 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.PdfParser.BasePar
   public virtual void Parse(global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver resolver) {
     byte[] currLine = new byte[unchecked((unchecked((this.w[0] + this.w[1])) + this.w[2]))];
     while ((!(this.IsEOF()) && this.objectNumbers.HasNext())) {
-      this.readNextValue(currLine);
+      this.ReadNextValue(currLine);
       long objID
         = global::DripSharp.Runtime.JavaCompat.UnboxObject<long>(this.objectNumbers.Next());
-      int type = ((this.w[0] == 0) ? 1 : (int)(this.parseValue(currLine, 0, this.w[0])));
+      int type = ((this.w[0] == 0) ? 1 : (int)(this.ParseValue(currLine, 0, this.w[0])));
       if ((type == 0)) {
         continue;
       }
-      long offset = this.parseValue(currLine, this.w[0], this.w[1]);
-      int thirdValue = (int)(this.parseValue(currLine, unchecked((this.w[0] + this.w[1])),
+      long offset = this.ParseValue(currLine, this.w[0], this.w[1]);
+      int thirdValue = (int)(this.ParseValue(currLine, unchecked((this.w[0] + this.w[1])),
         this.w[2]));
       if ((type == 1)) {
         resolver.SetXRef(new global::DripSharp.PdfCarton.Cos.COSObjectKey(objID, thirdValue),
@@ -99,7 +99,7 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.PdfParser.BasePar
     this.Dispose();
   }
 
-  private void readNextValue(byte[] value) {
+  private void ReadNextValue(byte[] value) {
     int remainingBytes = value.Length;
     int amountRead;
     while (((amountRead = base.Source.Read(value, unchecked((value.Length - remainingBytes)),
@@ -108,7 +108,7 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.PdfParser.BasePar
     }
   }
 
-  private long parseValue(byte[] data, int start, int length) {
+  private long ParseValue(byte[] data, int start, int length) {
     long value = 0;
     for (int i = 0; (i < length); i++) {
       value += (((long)(data[unchecked((i

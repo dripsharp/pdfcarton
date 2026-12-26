@@ -7,11 +7,11 @@ namespace DripSharp.PdfCarton.PdModel.Graphics.OptionalContent;
 public class TestOptionalContentGroups {
   private static readonly global::DripSharp.Runtime.JavaFile testResultsDir;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.TestOptionalContentGroups.testResultsDir);
   }
 
-  internal virtual void testOCGGeneration() { {
+  internal virtual void TestOCGGeneration() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_81_25_0 = null!;
@@ -117,12 +117,12 @@ public class TestOptionalContentGroups {
     }
   }
 
-  internal virtual void testOCGConsumption() {
+  internal virtual void TestOCGConsumption() {
     global::DripSharp.Runtime.JavaFile pdfFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.TestOptionalContentGroups.testResultsDir,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ocg-generation.pdf"));
     if (!global::System.IO.File.Exists(pdfFile.FullName)) {
-      this.testOCGGeneration();
+      this.TestOCGGeneration();
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
@@ -191,7 +191,7 @@ public class TestOptionalContentGroups {
         global::DripSharp.Testing.JavaAssertions.Equal("background", ocg1.GetName(), null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.Concat("PDF 1.5: Optional Content Groups",
           "You should see a green textline, but no red text line."),
-          this.textPositionListToString(global::DripSharp.Runtime.JavaCompat.ListGet(markedContents,
+          this.TextPositionListToString(global::DripSharp.Runtime.JavaCompat.ListGet(markedContents,
           0).GetContents()), null);
         global::DripSharp.Testing.JavaAssertions.Equal("OC",
           global::DripSharp.Runtime.JavaCompat.ListGet(markedContents, 1).GetTag(), null);
@@ -200,7 +200,7 @@ public class TestOptionalContentGroups {
           1).GetProperties())!);
         global::DripSharp.Testing.JavaAssertions.Equal("enabled", ocg2.GetName(), null);
         global::DripSharp.Testing.JavaAssertions.Equal("This is from an enabled layer. If you see this, that's good.",
-          this.textPositionListToString(global::DripSharp.Runtime.JavaCompat.ListGet(markedContents,
+          this.TextPositionListToString(global::DripSharp.Runtime.JavaCompat.ListGet(markedContents,
           1).GetContents()), null);
         global::DripSharp.Testing.JavaAssertions.Equal("OC",
           global::DripSharp.Runtime.JavaCompat.ListGet(markedContents, 2).GetTag(), null);
@@ -209,7 +209,7 @@ public class TestOptionalContentGroups {
           2).GetProperties())!);
         global::DripSharp.Testing.JavaAssertions.Equal("disabled", ocg3.GetName(), null);
         global::DripSharp.Testing.JavaAssertions.Equal("This is from a disabled layer. If you see this, that's NOT good!",
-          this.textPositionListToString(global::DripSharp.Runtime.JavaCompat.ListGet(markedContents,
+          this.TextPositionListToString(global::DripSharp.Runtime.JavaCompat.ListGet(markedContents,
           2).GetContents()), null);
       } catch (global::System.Exception __dripsharpCaught_176_25_0) {
         __dripsharpPrimary_176_25_0 = __dripsharpCaught_176_25_0;
@@ -220,7 +220,7 @@ public class TestOptionalContentGroups {
     }
   }
 
-  private string textPositionListToString(global::System.Collections.Generic.IList<object> contents) {
+  private string TextPositionListToString(global::System.Collections.Generic.IList<object> contents) {
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
     foreach (object o in contents) {
       global::DripSharp.PdfCarton.Text.TextPosition tp
@@ -230,7 +230,7 @@ public class TestOptionalContentGroups {
     return sb.ToString();
   }
 
-  internal virtual void testOCGsWithSameNameCanHaveDifferentVisibility() { {
+  internal virtual void TestOCGsWithSameNameCanHaveDifferentVisibility() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_261_25_0 = null!;
@@ -314,7 +314,7 @@ public class TestOptionalContentGroups {
     }
   }
 
-  internal virtual void testOCGGenerationSameNameCanHaveSameVisibilityOff() {
+  internal virtual void TestOCGGenerationSameNameCanHaveSameVisibilityOff() {
     global::DripSharp.PdfCarton.Drawing.Bitmap expectedImage;
     global::DripSharp.PdfCarton.Drawing.Bitmap actualImage; {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc__339_25
@@ -531,7 +531,7 @@ public class TestOptionalContentGroups {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testOCGConsumption();
+      this.TestOCGConsumption();
     } finally {
     }
   }
@@ -541,7 +541,7 @@ public class TestOptionalContentGroups {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testOCGGeneration();
+      this.TestOCGGeneration();
     } finally {
     }
   }
@@ -551,7 +551,7 @@ public class TestOptionalContentGroups {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testOCGGenerationSameNameCanHaveSameVisibilityOff();
+      this.TestOCGGenerationSameNameCanHaveSameVisibilityOff();
     } finally {
     }
   }
@@ -561,7 +561,7 @@ public class TestOptionalContentGroups {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testOCGsWithSameNameCanHaveDifferentVisibility();
+      this.TestOCGsWithSameNameCanHaveDifferentVisibility();
     } finally {
     }
   }
@@ -569,7 +569,7 @@ public class TestOptionalContentGroups {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

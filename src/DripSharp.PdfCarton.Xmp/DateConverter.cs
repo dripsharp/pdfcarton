@@ -28,7 +28,7 @@ public sealed class DateConverter {
         if (global::DripSharp.Runtime.JavaCompat.StringMatches(date,
           "^\\d{4}-\\d{2}-\\d{2}T.*")) {
           try {
-            return global::DripSharp.PdfCarton.Xmp.DateConverter.fromISO8601(date);
+            return global::DripSharp.PdfCarton.Xmp.DateConverter.FromISO8601(date);
           } catch (global::System.FormatException ex) {
             throw new global::System.IO.IOException(null, ex);
           }
@@ -120,7 +120,7 @@ public sealed class DateConverter {
         if ((zone! == default!)) {
           retval = global::System.DateTimeOffset.Now;
         } else {
-          global::DripSharp.PdfCarton.Xmp.DateConverter.updateZoneId(zone!);
+          global::DripSharp.PdfCarton.Xmp.DateConverter.UpdateZoneId(zone!);
           retval = global::DripSharp.Runtime.JavaCompat.CalendarInstance(zone!);
         }
         retval = global::DripSharp.Runtime.JavaCompat.CalendarClear(retval!);
@@ -134,7 +134,7 @@ public sealed class DateConverter {
     return retval!;
   }
 
-  private static void updateZoneId(global::System.TimeZoneInfo tz) {
+  private static void UpdateZoneId(global::System.TimeZoneInfo tz) {
     int offset = global::DripSharp.Runtime.JavaCompat.TimeZoneRawOffset(tz);
     char pm = '+';
     if ((offset < 0)) {
@@ -219,7 +219,7 @@ public sealed class DateConverter {
     return retval.ToString();
   }
 
-  private static global::System.DateTimeOffset? fromISO8601(string dateString) {
+  private static global::System.DateTimeOffset? FromISO8601(string dateString) {
     try {
       global::System.DateTimeOffset zonedDateTime
         = global::DripSharp.Runtime.JavaCompat.ParseZonedDateTime(dateString,

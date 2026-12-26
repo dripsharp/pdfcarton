@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
 public class PDAcroFormFromAnnotsTest {
-  internal virtual void testFromAnnots4985DefaultMode() {
+  internal virtual void TestFromAnnots4985DefaultMode() {
     string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13013354/POPPLER-806.pdf";
     string acrobatSourceUrl
       = "https://issues.apache.org/jira/secure/attachment/13013384/POPPLER-806-acrobat.pdf";
@@ -60,7 +60,7 @@ public class PDAcroFormFromAnnotsTest {
     }
   }
 
-  internal virtual void testFromAnnots4985CorrectionMode() {
+  internal virtual void TestFromAnnots4985CorrectionMode() {
     string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13013354/POPPLER-806.pdf";
     string acrobatSourceUrl
       = "https://issues.apache.org/jira/secure/attachment/13013384/POPPLER-806-acrobat.pdf";
@@ -115,7 +115,7 @@ public class PDAcroFormFromAnnotsTest {
     }
   }
 
-  internal virtual void testFromAnnots4985WithoutCorrectionMode() {
+  internal virtual void TestFromAnnots4985WithoutCorrectionMode() {
     string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13013354/POPPLER-806.pdf";
     int numCosFormFields; {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
@@ -149,7 +149,7 @@ public class PDAcroFormFromAnnotsTest {
     }
   }
 
-  internal virtual void testFromAnnots3891DontCreateFields() {
+  internal virtual void TestFromAnnots3891DontCreateFields() {
     string sourceUrl = "https://issues.apache.org/jira/secure/attachment/12881055/merge-test.pdf"; {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -180,7 +180,7 @@ public class PDAcroFormFromAnnotsTest {
     }
   }
 
-  internal virtual void testFromAnnots3891CreateFields() {
+  internal virtual void TestFromAnnots3891CreateFields() {
     string sourceUrl = "https://issues.apache.org/jira/secure/attachment/12881055/merge-test.pdf";
     string acrobatSourceUrl
       = "https://issues.apache.org/jira/secure/attachment/13014447/merge-test-na-acrobat.pdf";
@@ -252,7 +252,7 @@ public class PDAcroFormFromAnnotsTest {
     }
   }
 
-  internal virtual void testFromAnnots3891ValidateFont() {
+  internal virtual void TestFromAnnots3891ValidateFont() {
     string sourceUrl = "https://issues.apache.org/jira/secure/attachment/12881055/merge-test.pdf";
     string acrobatSourceUrl
       = "https://issues.apache.org/jira/secure/attachment/13014447/merge-test-na-acrobat.pdf";
@@ -325,7 +325,7 @@ public class PDAcroFormFromAnnotsTest {
     }
   }
 
-  internal virtual void testFromAnnots3891NullField() {
+  internal virtual void TestFromAnnots3891NullField() {
     string sourceUrl
       = "https://issues.apache.org/jira/secure/attachment/13016993/poppler-14433-0.pdf"; {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
@@ -369,7 +369,7 @@ public class PDAcroFormFromAnnotsTest {
   [Xunit.Fact]
   public void __Upstream_3903513051_91654bef70c8a2fd() {
     try {
-      this.testFromAnnots3891CreateFields();
+      this.TestFromAnnots3891CreateFields();
     } finally {
     }
   }
@@ -377,7 +377,7 @@ public class PDAcroFormFromAnnotsTest {
   [Xunit.Fact]
   public void __Upstream_3835335948_084003787f72d6c6() {
     try {
-      this.testFromAnnots3891DontCreateFields();
+      this.TestFromAnnots3891DontCreateFields();
     } finally {
     }
   }
@@ -385,7 +385,7 @@ public class PDAcroFormFromAnnotsTest {
   [Xunit.Fact]
   public void __Upstream_0832639597_d6adbeae9ee818cd() {
     try {
-      this.testFromAnnots3891NullField();
+      this.TestFromAnnots3891NullField();
     } finally {
     }
   }
@@ -393,7 +393,7 @@ public class PDAcroFormFromAnnotsTest {
   [Xunit.Fact]
   public void __Upstream_3831275915_8bf269f44902bfc7() {
     try {
-      this.testFromAnnots3891ValidateFont();
+      this.TestFromAnnots3891ValidateFont();
     } finally {
     }
   }
@@ -401,7 +401,7 @@ public class PDAcroFormFromAnnotsTest {
   [Xunit.Fact]
   public void __Upstream_3271512812_75874f0909751387() {
     try {
-      this.testFromAnnots4985CorrectionMode();
+      this.TestFromAnnots4985CorrectionMode();
     } finally {
     }
   }
@@ -409,7 +409,7 @@ public class PDAcroFormFromAnnotsTest {
   [Xunit.Fact]
   public void __Upstream_1878934169_929f06d2f3273580() {
     try {
-      this.testFromAnnots4985DefaultMode();
+      this.TestFromAnnots4985DefaultMode();
     } finally {
     }
   }
@@ -417,7 +417,7 @@ public class PDAcroFormFromAnnotsTest {
   [Xunit.Fact]
   public void __Upstream_2630249950_c196d5e11a159199() {
     try {
-      this.testFromAnnots4985WithoutCorrectionMode();
+      this.TestFromAnnots4985WithoutCorrectionMode();
     } finally {
     }
   }

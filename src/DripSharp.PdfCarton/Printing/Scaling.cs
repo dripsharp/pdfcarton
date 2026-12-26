@@ -31,8 +31,8 @@ public sealed class Scaling {
 
   private Scaling() {}
 
-  public static Scaling[] values() => global::DripSharp.Runtime.JavaCompat.EnumValues<Scaling>();
-  public static Scaling valueOf(string name)
+  public static Scaling[] Values() => global::DripSharp.Runtime.JavaCompat.EnumValues<Scaling>();
+  public static Scaling ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Scaling>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

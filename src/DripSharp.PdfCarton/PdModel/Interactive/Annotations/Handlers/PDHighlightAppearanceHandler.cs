@@ -24,7 +24,7 @@ public class PDHighlightAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationHighlight annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationHighlight)(this.getAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationHighlight)(this.GetAnnotation()!);
     float[] pathsArray = annotation.GetQuadPoints();
     if ((pathsArray == default!)) {
       return;
@@ -38,7 +38,7 @@ public class PDHighlightAppearanceHandler
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder ab
-      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.getAnnotationBorder(annotation,
+      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.GetAnnotationBorder(annotation,
       annotation.GetBorderStyle());
     float minX = float.MaxValue;
     float minY = float.MaxValue;
@@ -74,7 +74,7 @@ public class PDHighlightAppearanceHandler
     annotation.SetRectangle(rect);
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs
-          = this.getNormalAppearanceAsContentStream();
+          = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_111_40_0 = null!;
         try {
           global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState r0

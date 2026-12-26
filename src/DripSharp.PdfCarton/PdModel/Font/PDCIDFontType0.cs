@@ -87,7 +87,7 @@ public class PDCIDFontType0 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
         this.cidFont = default!;
         this.t1Font = cffFont!;
       }
-      this.cid2gid = this.readCIDToGIDMap();
+      this.cid2gid = this.ReadCIDToGIDMap();
       this.__field_isEmbedded = true;
       this.__field_isDamaged = false;
     } else {
@@ -167,12 +167,12 @@ public class PDCIDFontType0 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
 
   public override global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetBoundingBox() {
     if ((this.fontBBox == default!)) {
-      this.fontBBox = this.generateBoundingBox();
+      this.fontBBox = this.GenerateBoundingBox();
     }
     return this.fontBBox;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Util.BoundingBox generateBoundingBox() {
+  private global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GenerateBoundingBox() {
     if ((this.GetFontDescriptor() != default!)) {
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox
         = this.GetFontDescriptor().GetFontBoundingBox();
@@ -229,12 +229,12 @@ public class PDCIDFontType0 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
     }
   }
 
-  private string getGlyphName(int code) {
+  private string GetGlyphName(int code) {
     string unicodes = base.Parent.ToUnicode(code);
     if ((unicodes == default!)) {
       return ".notdef";
     }
-    return global::DripSharp.PdfCarton.PdModel.Font.UniUtil.getUniNameOfCodePoint(global::DripSharp.Runtime.JavaCompat.CodePointAt(unicodes,
+    return global::DripSharp.PdfCarton.PdModel.Font.UniUtil.GetUniNameOfCodePoint(global::DripSharp.Runtime.JavaCompat.CodePointAt(unicodes,
       0));
   }
 
@@ -251,7 +251,7 @@ public class PDCIDFontType0 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
         && (this.t1Font is global::DripSharp.PdfCarton.Fonts.Cff.CFFType1Font))) {
         return ((global::DripSharp.PdfCarton.Fonts.Cff.CFFType1Font)(this.t1Font!)).GetType2CharString(cid).GetPath();
       } else {
-        return this.t1Font.GetPath(this.getGlyphName(code));
+        return this.t1Font.GetPath(this.GetGlyphName(code));
       }
     }
   }
@@ -271,7 +271,7 @@ public class PDCIDFontType0 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
         return (((global::DripSharp.PdfCarton.Fonts.Cff.CFFType1Font)(this.t1Font!)).GetType2CharString(cid).GetGID()
           != 0);
       } else {
-        return this.t1Font.HasGlyph(this.getGlyphName(code));
+        return this.t1Font.HasGlyph(this.GetGlyphName(code));
       }
     }
   }
@@ -308,7 +308,7 @@ public class PDCIDFontType0 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
         width
           = ((global::DripSharp.PdfCarton.Fonts.Cff.CFFType1Font)(this.t1Font!)).GetType2CharString(cid).GetWidth();
       } else {
-        width = this.t1Font.GetWidth(this.getGlyphName(code));
+        width = this.t1Font.GetWidth(this.GetGlyphName(code));
       }
     }
     global::DripSharp.PdfCarton.Drawing.Point2D p = new global::DripSharp.PdfCarton.Drawing.Point2D(width,
@@ -341,12 +341,12 @@ public class PDCIDFontType0 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
 
   public override float GetAverageFontWidth() {
     if ((this.avgWidth == default!)) {
-      this.avgWidth = this.getAverageCharacterWidth();
+      this.avgWidth = this.GetAverageCharacterWidth();
     }
     return global::DripSharp.Runtime.JavaCompat.UnboxObject<float>(this.avgWidth);
   }
 
-  private float getAverageCharacterWidth() {
+  private float GetAverageCharacterWidth() {
     return 500;
   }
 

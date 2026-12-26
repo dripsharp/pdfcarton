@@ -9,7 +9,7 @@ public class ScratchFileBufferTest {
 
   private const int NUM_ITERATIONS = 3;
 
-  internal virtual void testEOFBugInSeek() { {
+  internal virtual void TestEOFBugInSeek() { {
       global::DripSharp.PdfCarton.IO.ScratchFile scratchFile
         = new global::DripSharp.PdfCarton.IO.ScratchFile(global::DripSharp.PdfCarton.IO.MemoryUsageSetting.SetupMainMemoryOnly());
       global::System.Exception __dripsharpPrimary_49_26_0 = null!;
@@ -40,7 +40,7 @@ public class ScratchFileBufferTest {
     }
   }
 
-  internal virtual void testBufferLength() { {
+  internal virtual void TestBufferLength() { {
       global::DripSharp.PdfCarton.IO.ScratchFile scratchFile
         = new global::DripSharp.PdfCarton.IO.ScratchFile(global::DripSharp.PdfCarton.IO.MemoryUsageSetting.SetupMainMemoryOnly());
       global::System.Exception __dripsharpPrimary_71_26_0 = null!;
@@ -59,7 +59,7 @@ public class ScratchFileBufferTest {
     }
   }
 
-  internal virtual void testBufferSeek() { {
+  internal virtual void TestBufferSeek() { {
       global::DripSharp.PdfCarton.IO.ScratchFile scratchFile
         = new global::DripSharp.PdfCarton.IO.ScratchFile(global::DripSharp.PdfCarton.IO.MemoryUsageSetting.SetupMainMemoryOnly());
       global::System.Exception __dripsharpPrimary_83_26_0 = null!;
@@ -81,7 +81,7 @@ public class ScratchFileBufferTest {
     }
   }
 
-  internal virtual void testBufferEOF() { {
+  internal virtual void TestBufferEOF() { {
       global::DripSharp.PdfCarton.IO.ScratchFile scratchFile
         = new global::DripSharp.PdfCarton.IO.ScratchFile(global::DripSharp.PdfCarton.IO.MemoryUsageSetting.SetupMainMemoryOnly());
       global::System.Exception __dripsharpPrimary_96_26_0 = null!;
@@ -102,7 +102,7 @@ public class ScratchFileBufferTest {
     }
   }
 
-  internal virtual void testAlreadyClose() { {
+  internal virtual void TestAlreadyClose() { {
       global::DripSharp.PdfCarton.IO.ScratchFile scratchFile
         = new global::DripSharp.PdfCarton.IO.ScratchFile(global::DripSharp.PdfCarton.IO.MemoryUsageSetting.SetupMainMemoryOnly());
       global::System.Exception __dripsharpPrimary_111_26_0 = null!;
@@ -123,7 +123,7 @@ public class ScratchFileBufferTest {
     }
   }
 
-  internal virtual void testBuffersClosed() { {
+  internal virtual void TestBuffersClosed() { {
       global::DripSharp.PdfCarton.IO.ScratchFile scratchFile
         = new global::DripSharp.PdfCarton.IO.ScratchFile(global::DripSharp.PdfCarton.IO.MemoryUsageSetting.SetupMainMemoryOnly());
       global::System.Exception __dripsharpPrimary_124_26_0 = null!;
@@ -156,7 +156,7 @@ public class ScratchFileBufferTest {
     }
   }
 
-  internal virtual void testView() { {
+  internal virtual void TestView() { {
       global::DripSharp.PdfCarton.IO.ScratchFile scratchFile
         = new global::DripSharp.PdfCarton.IO.ScratchFile(global::DripSharp.PdfCarton.IO.MemoryUsageSetting.SetupMainMemoryOnly());
       global::System.Exception __dripsharpPrimary_156_26_0 = null!;
@@ -182,7 +182,7 @@ public class ScratchFileBufferTest {
   [Xunit.Fact]
   public void __Upstream_2559771186_9034b2f0f5a45715() {
     try {
-      this.testAlreadyClose();
+      this.TestAlreadyClose();
     } finally {
     }
   }
@@ -190,7 +190,7 @@ public class ScratchFileBufferTest {
   [Xunit.Fact]
   public void __Upstream_2878664746_ed413d68326dafec() {
     try {
-      this.testBufferEOF();
+      this.TestBufferEOF();
     } finally {
     }
   }
@@ -198,7 +198,7 @@ public class ScratchFileBufferTest {
   [Xunit.Fact]
   public void __Upstream_0911464696_711aaab1d5ff743e() {
     try {
-      this.testBufferLength();
+      this.TestBufferLength();
     } finally {
     }
   }
@@ -206,7 +206,7 @@ public class ScratchFileBufferTest {
   [Xunit.Fact]
   public void __Upstream_3339700490_f590266cd25e8fc0() {
     try {
-      this.testBufferSeek();
+      this.TestBufferSeek();
     } finally {
     }
   }
@@ -214,7 +214,7 @@ public class ScratchFileBufferTest {
   [Xunit.Fact]
   public void __Upstream_1763506189_9e5560aae333b2ed() {
     try {
-      this.testBuffersClosed();
+      this.TestBuffersClosed();
     } finally {
     }
   }
@@ -222,7 +222,7 @@ public class ScratchFileBufferTest {
   [Xunit.Fact]
   public void __Upstream_0069909735_2a95cc55f9f745d2() {
     try {
-      this.testEOFBugInSeek();
+      this.TestEOFBugInSeek();
     } finally {
     }
   }
@@ -230,7 +230,7 @@ public class ScratchFileBufferTest {
   [Xunit.Fact]
   public void __Upstream_1000757847_a6daf21eb4ab457b() {
     try {
-      this.testView();
+      this.TestView();
     } finally {
     }
   }

@@ -9,7 +9,7 @@ public class TestPDFToImage {
 
   public TestPDFToImage() {}
 
-  private static global::DripSharp.PdfCarton.Drawing.Bitmap createEmptyDiffImage(int minWidth,
+  private static global::DripSharp.PdfCarton.Drawing.Bitmap CreateEmptyDiffImage(int minWidth,
     int minHeight, int maxWidth, int maxHeight) {
     global::DripSharp.PdfCarton.Drawing.Bitmap bim3
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(maxWidth, maxHeight,
@@ -26,7 +26,7 @@ public class TestPDFToImage {
     return bim3;
   }
 
-  private static global::DripSharp.PdfCarton.Drawing.Bitmap diffImages(global::DripSharp.PdfCarton.Drawing.Bitmap bim1,
+  private static global::DripSharp.PdfCarton.Drawing.Bitmap DiffImages(global::DripSharp.PdfCarton.Drawing.Bitmap bim1,
     global::DripSharp.PdfCarton.Drawing.Bitmap bim2) {
     int minWidth
       = global::System.Math.Min(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim1),
@@ -42,7 +42,7 @@ public class TestPDFToImage {
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim2));
     global::DripSharp.PdfCarton.Drawing.Bitmap bim3 = default!;
     if (((minWidth != maxWidth) || (minHeight != maxHeight))) {
-      bim3 = global::DripSharp.PdfCarton.Rendering.TestPDFToImage.createEmptyDiffImage(minWidth,
+      bim3 = global::DripSharp.PdfCarton.Rendering.TestPDFToImage.CreateEmptyDiffImage(minWidth,
         minHeight, maxWidth, maxHeight);
     }
     for (int x = 0; (x < minWidth); ++x) {
@@ -57,7 +57,7 @@ public class TestPDFToImage {
           - ((rgb2 >> unchecked((int)(16))) & 255)))) > 3)))) {
           if ((bim3! == default!)) {
             bim3
-              = global::DripSharp.PdfCarton.Rendering.TestPDFToImage.createEmptyDiffImage(minWidth,
+              = global::DripSharp.PdfCarton.Rendering.TestPDFToImage.CreateEmptyDiffImage(minWidth,
               minHeight, maxWidth, maxHeight);
           }
           int r = global::System.Math.Abs(unchecked(((rgb1 & 255) - (rgb2 & 255))));
@@ -232,10 +232,10 @@ public class TestPDFToImage {
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("*** TEST FAILURE *** Input missing for file: ",
             inFile.Name)));
         } else {
-          if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.filesAreIdentical(outFile,
+          if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.FilesAreIdentical(outFile,
             inFile))) {
             global::DripSharp.PdfCarton.Drawing.Bitmap bim3
-              = global::DripSharp.PdfCarton.Rendering.TestPDFToImage.diffImages(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(inFile),
+              = global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DiffImages(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(inFile),
               global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(outFile));
             if ((bim3 != default!)) {
               failed = true;
@@ -287,7 +287,7 @@ public class TestPDFToImage {
     return !failed;
   }
 
-  private static bool filesAreIdentical(global::DripSharp.Runtime.JavaFile left,
+  private static bool FilesAreIdentical(global::DripSharp.Runtime.JavaFile left,
     global::DripSharp.Runtime.JavaFile right) {
     if (((((left != default!) && (right != default!))
       && global::System.IO.File.Exists(left.FullName))

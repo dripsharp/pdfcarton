@@ -45,7 +45,7 @@ public sealed class CCITTFactory {
         global::DripSharp.Runtime.JavaCompat.CloseResource(mcios, __dripsharpPrimary_72_43_0);
       }
     }
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.prepareImageXObject(document,
+    return global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.PrepareImageXObject(document,
       bos.ToArray(), width, height,
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance);
   }
@@ -62,7 +62,7 @@ public sealed class CCITTFactory {
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(byteArray);
       global::System.Exception __dripsharpPrimary_131_31_0 = null!;
       try {
-        return global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.createFromRandomAccessImpl(document,
+        return global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.CreateFromRandomAccessImpl(document,
           raf, number);
       } catch (global::System.Exception __dripsharpCaught_131_31_0) {
         __dripsharpPrimary_131_31_0 = __dripsharpCaught_131_31_0;
@@ -73,7 +73,7 @@ public sealed class CCITTFactory {
     }
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject prepareImageXObject(global::DripSharp.PdfCarton.PdModel.PDDocument document,
+  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject PrepareImageXObject(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     byte[] byteArray, int width, int height,
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace initColorSpace) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
@@ -127,7 +127,7 @@ public sealed class CCITTFactory {
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(file);
       global::System.Exception __dripsharpPrimary_193_31_0 = null!;
       try {
-        return global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.createFromRandomAccessImpl(document,
+        return global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.CreateFromRandomAccessImpl(document,
           raf, number);
       } catch (global::System.Exception __dripsharpCaught_193_31_0) {
         __dripsharpPrimary_193_31_0 = __dripsharpCaught_193_31_0;
@@ -138,13 +138,13 @@ public sealed class CCITTFactory {
     }
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject createFromRandomAccessImpl(global::DripSharp.PdfCarton.PdModel.PDDocument document,
+  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject CreateFromRandomAccessImpl(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.IO.RandomAccessRead reader, int number) {
     global::DripSharp.PdfCarton.Cos.COSDictionary decodeParms
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     global::DripSharp.Runtime.JavaByteArrayOutputStream bos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.extractFromTiff(reader, bos,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.ExtractFromTiff(reader, bos,
       decodeParms, number);
     if ((checked((int)bos.Length) == 0)) {
       return default!;
@@ -162,7 +162,7 @@ public sealed class CCITTFactory {
     return pdImage;
   }
 
-  private static void extractFromTiff(global::DripSharp.PdfCarton.IO.RandomAccessRead reader,
+  private static void ExtractFromTiff(global::DripSharp.PdfCarton.IO.RandomAccessRead reader,
     global::System.IO.Stream os, global::DripSharp.PdfCarton.Cos.COSDictionary @params,
     int number) {
     try {
@@ -175,25 +175,25 @@ public sealed class CCITTFactory {
         throw new global::System.IO.IOException("Not a valid tiff file");
       }
       int magicNumber
-        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.readshort(endianess,
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.Readshort(endianess,
         reader);
       if ((magicNumber != 42)) {
         throw new global::System.IO.IOException("Not a valid tiff file");
       }
       long address
-        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.readlong(endianess,
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.Readlong(endianess,
         reader);
       reader.Seek(address);
       for (int i__265_22 = 0; (i__265_22 < number); i__265_22++) {
         int numtags__267_21
-          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.readshort(endianess,
+          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.Readshort(endianess,
           reader);
         if ((numtags__267_21 > 50)) {
           throw new global::System.IO.IOException("Not a valid tiff file");
         }
         reader.Seek(unchecked((unchecked((address + 2)) + unchecked((numtags__267_21 * 12L)))));
         address
-          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.readlong(endianess,
+          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.Readlong(endianess,
           reader);
         if ((address == 0)) {
           return;
@@ -201,7 +201,7 @@ public sealed class CCITTFactory {
         reader.Seek(address);
       }
       int numtags__281_17
-        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.readshort(endianess,
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.Readshort(endianess,
         reader);
       if ((numtags__281_17 > 50)) {
         throw new global::System.IO.IOException("Not a valid tiff file");
@@ -212,13 +212,13 @@ public sealed class CCITTFactory {
       int fillorder = 1;
       for (int i__302_22 = 0; (i__302_22 < numtags__281_17); i__302_22++) {
         int tag
-          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.readshort(endianess,
+          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.Readshort(endianess,
           reader);
         int type
-          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.readshort(endianess,
+          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.Readshort(endianess,
           reader);
         int count
-          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.readlong(endianess,
+          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.Readlong(endianess,
           reader);
         int val;
         switch (type) {
@@ -230,14 +230,14 @@ public sealed class CCITTFactory {
             break;
           case var __case_319_26_0 when __case_319_26_0 == 3:
             val
-              = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.readshort(endianess,
+              = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.Readshort(endianess,
               reader);
             reader.Read();
             reader.Read();
             break;
           default:
             val
-              = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.readlong(endianess,
+              = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.Readlong(endianess,
               reader);
             break;
         }
@@ -346,7 +346,7 @@ public sealed class CCITTFactory {
     }
   }
 
-  private static int readshort(char endianess,
+  private static int Readshort(char endianess,
     global::DripSharp.PdfCarton.IO.RandomAccessRead raf) {
     if (((int)endianess == (int)'I')) {
       return (raf.Read() | (raf.Read() << unchecked((int)(8))));
@@ -354,7 +354,7 @@ public sealed class CCITTFactory {
     return ((raf.Read() << unchecked((int)(8))) | raf.Read());
   }
 
-  private static int readlong(char endianess, global::DripSharp.PdfCarton.IO.RandomAccessRead raf) {
+  private static int Readlong(char endianess, global::DripSharp.PdfCarton.IO.RandomAccessRead raf) {
     if (((int)endianess == (int)'I')) {
       return (((raf.Read() | (raf.Read() << unchecked((int)(8)))) | (raf.Read() << unchecked((int)(16)))) | (raf.Read() << unchecked((int)(24))));
     }

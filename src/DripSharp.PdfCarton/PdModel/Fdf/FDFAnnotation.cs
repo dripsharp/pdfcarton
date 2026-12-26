@@ -100,7 +100,7 @@ public abstract class FDFAnnotation : global::DripSharp.PdfCarton.PdModel.Common
     if ((rect == default!)) {
       throw new global::System.IO.IOException("Error: missing attribute 'rect'");
     }
-    float[] values = this.parseRectangleAttributes(rect,
+    float[] values = this.ParseRectangleAttributes(rect,
       "Error: wrong amount of numbers in attribute 'rect'");
     global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();
     array.SetFloatArray(values);
@@ -133,7 +133,7 @@ public abstract class FDFAnnotation : global::DripSharp.PdfCarton.PdModel.Common
         = (global::System.Xml.XmlNode)(xpath.Evaluate("contents-richtext[1]", element,
         global::DripSharp.Runtime.JavaXPathConstants.NODE)!);
       if ((richContents != default!)) {
-        this.SetRichContents(this.richContentsToString(richContents, true));
+        this.SetRichContents(this.RichContentsToString(richContents, true));
         this.SetContents(global::DripSharp.Runtime.JavaCompat.StringTrim(richContents.InnerText));
       }
     } catch (global::System.Xml.XPath.XPathException e) {
@@ -193,7 +193,7 @@ public abstract class FDFAnnotation : global::DripSharp.PdfCarton.PdModel.Common
     this.SetBorderStyle(borderStyle);
   }
 
-  internal float[] parseRectangleAttributes(string rect, string errorMessage) {
+  internal float[] ParseRectangleAttributes(string rect, string errorMessage) {
     string[] rectValues = global::DripSharp.Runtime.JavaCompat.StringSplit(rect, ",", 0);
     if ((rectValues.Length != 4)) {
       throw new global::System.IO.IOException(errorMessage);
@@ -206,7 +206,7 @@ public abstract class FDFAnnotation : global::DripSharp.PdfCarton.PdModel.Common
     return values;
   }
 
-  internal float[] parseFloats(string[] srcValues) {
+  internal float[] ParseFloats(string[] srcValues) {
     float[] values = new float[srcValues.Length];
     for (int i = 0; (i < srcValues.Length); i++) {
       values[i] = global::DripSharp.Runtime.JavaCompat.ParseFloat(srcValues[i]);
@@ -214,7 +214,7 @@ public abstract class FDFAnnotation : global::DripSharp.PdfCarton.PdModel.Common
     return values;
   }
 
-  internal global::DripSharp.PdfCarton.PdModel.Common.PDRectangle createRectangleFromAttributes(string rect,
+  internal global::DripSharp.PdfCarton.PdModel.Common.PDRectangle CreateRectangleFromAttributes(string rect,
     string errorMessage) {
     string[] rectValues = global::DripSharp.Runtime.JavaCompat.StringSplit(rect, ",", 0);
     if ((rectValues.Length != 4)) {
@@ -355,10 +355,10 @@ public abstract class FDFAnnotation : global::DripSharp.PdfCarton.PdModel.Common
   }
 
   public virtual global::DripSharp.PdfCarton.Drawing.RgbColor GetColor() {
-    return this.getColor(global::DripSharp.PdfCarton.Cos.COSName.C);
+    return this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.C);
   }
 
-  internal global::DripSharp.PdfCarton.Drawing.RgbColor getColor(global::DripSharp.PdfCarton.Cos.COSName colorName) {
+  internal global::DripSharp.PdfCarton.Drawing.RgbColor GetColor(global::DripSharp.PdfCarton.Cos.COSName colorName) {
     global::DripSharp.PdfCarton.Drawing.RgbColor retval = default!;
     global::DripSharp.PdfCarton.Cos.COSArray array = this.Annot.GetCOSArray(colorName);
     if ((array != default!)) {
@@ -607,14 +607,14 @@ public abstract class FDFAnnotation : global::DripSharp.PdfCarton.PdModel.Common
     }
   }
 
-  private string richContentsToString(global::System.Xml.XmlNode node, bool root) {
+  private string RichContentsToString(global::System.Xml.XmlNode node, bool root) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
     global::System.Xml.XmlNodeList nodelist = node.ChildNodes;
     for (int i__1003_18 = 0; (i__1003_18 < nodelist.Count); i__1003_18++) {
       global::System.Xml.XmlNode child = nodelist.Item(i__1003_18);
       if ((child is global::System.Xml.XmlElement)) {
-        sb.Append(this.richContentsToString(child, false));
+        sb.Append(this.RichContentsToString(child, false));
       } else {
         if ((child is global::System.Xml.XmlCDataSection)) {
           sb.Append("<![CDATA[").Append(((global::System.Xml.XmlCDataSection)(child!)).Data).Append("]]>");

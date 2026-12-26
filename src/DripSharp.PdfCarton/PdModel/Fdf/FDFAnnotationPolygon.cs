@@ -25,7 +25,7 @@ public class FDFAnnotationPolygon : global::DripSharp.PdfCarton.PdModel.Fdf.FDFA
   public FDFAnnotationPolygon(global::System.Xml.XmlElement element) : base(element) {
     base.Annot.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationPolygon.Subtype);
-    this.initVertices(element);
+    this.InitVertices(element);
     string color = element.GetAttribute("interior-color");
     if ((((color != default!) && (color.Length == 7)) && ((int)(color[0]) == (int)'#'))) {
       int colorValue
@@ -35,7 +35,7 @@ public class FDFAnnotationPolygon : global::DripSharp.PdfCarton.PdModel.Fdf.FDFA
     }
   }
 
-  private void initVertices(global::System.Xml.XmlElement element) {
+  private void InitVertices(global::System.Xml.XmlElement element) {
     global::DripSharp.Runtime.JavaXPath xpath
       = global::DripSharp.Runtime.JavaXPathFactory.Instance.NewXPath();
     try {
@@ -45,7 +45,7 @@ public class FDFAnnotationPolygon : global::DripSharp.PdfCarton.PdModel.Fdf.FDFA
       }
       string[] verticesValues = global::DripSharp.Runtime.JavaCompat.StringSplit(vertices, "[,;]",
         0);
-      float[] values = this.parseFloats(verticesValues);
+      float[] values = this.ParseFloats(verticesValues);
       this.SetVertices(values);
     } catch (global::System.Xml.XPath.XPathException e) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationPolygon.LOG,
@@ -79,7 +79,7 @@ public class FDFAnnotationPolygon : global::DripSharp.PdfCarton.PdModel.Fdf.FDFA
   }
 
   public virtual global::DripSharp.PdfCarton.Drawing.RgbColor GetInteriorColor() {
-    return this.getColor(global::DripSharp.PdfCarton.Cos.COSName.Ic);
+    return this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Ic);
   }
 
   static FDFAnnotationPolygon() {

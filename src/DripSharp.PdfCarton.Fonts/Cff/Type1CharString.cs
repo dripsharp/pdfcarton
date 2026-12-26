@@ -57,7 +57,7 @@ public class Type1CharString {
   public virtual global::SkiaSharp.SKRect GetBounds() {
     lock (global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG) {
       if ((this.path == default!)) {
-        this.render();
+        this.Render();
       }
     }
     return this.path.Bounds;
@@ -66,7 +66,7 @@ public class Type1CharString {
   public virtual int GetWidth() {
     lock (global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG) {
       if ((this.path == default!)) {
-        this.render();
+        this.Render();
       }
     }
     return this.width;
@@ -75,13 +75,13 @@ public class Type1CharString {
   public virtual global::DripSharp.PdfCarton.Drawing.Path2D GetPath() {
     lock (global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG) {
       if ((this.path == default!)) {
-        this.render();
+        this.Render();
       }
     }
     return this.path;
   }
 
-  private void render() {
+  private void Render() {
     this.path = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
     this.leftSideBearing = new global::DripSharp.PdfCarton.Drawing.Point2D((float)(0),
       (float)(0));
@@ -90,7 +90,7 @@ public class Type1CharString {
       = new global::System.Collections.Generic.List<global::System.IConvertible>();
     global::DripSharp.Runtime.JavaCompat.ForEach(this.type1Sequence, (obj) => {
         if ((obj is global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)) {
-          this.handleType1Command(numbers,
+          this.HandleType1Command(numbers,
           (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(obj!));
         } else {
           global::DripSharp.Runtime.JavaCompat.Add(numbers,
@@ -99,7 +99,7 @@ public class Type1CharString {
       });
   }
 
-  private void handleType1Command(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
+  private void HandleType1Command(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand command) {
     this.commandCount++;
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord type1KeyWord
@@ -121,7 +121,7 @@ public class Type1CharString {
               global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               1), global::System.Globalization.CultureInfo.InvariantCulture)));
           } else {
-            this.rmoveTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
+            this.RmoveTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
               global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1));
           }
         }
@@ -134,7 +134,7 @@ public class Type1CharString {
               global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               0), global::System.Globalization.CultureInfo.InvariantCulture)));
           } else {
-            this.rmoveTo(0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+            this.RmoveTo(0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               0));
           }
         }
@@ -146,30 +146,30 @@ public class Type1CharString {
               new global::DripSharp.PdfCarton.Drawing.Point2D(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               0), global::System.Globalization.CultureInfo.InvariantCulture), 0.0F));
           } else {
-            this.rmoveTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
+            this.RmoveTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
               0);
           }
         }
         break;
       case 3:
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 2)) {
-          this.rlineTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
+          this.RlineTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
             global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1));
         }
         break;
       case 4:
         if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(numbers)) {
-          this.rlineTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0), 0);
+          this.RlineTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0), 0);
         }
         break;
       case 5:
         if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(numbers)) {
-          this.rlineTo(0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0));
+          this.RlineTo(0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0));
         }
         break;
       case 6:
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 6)) {
-          this.rrcurveTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
+          this.RrcurveTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
             global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1),
             global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 2),
             global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 3),
@@ -178,7 +178,7 @@ public class Type1CharString {
         }
         break;
       case 7:
-        this.closeCharString1Path();
+        this.CloseCharString1Path();
         break;
       case 15:
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 3)) {
@@ -206,7 +206,7 @@ public class Type1CharString {
         break;
       case 24:
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 4)) {
-          this.rrcurveTo(0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+          this.RrcurveTo(0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
             0), global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1),
             global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 2),
             global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 3), 0);
@@ -214,7 +214,7 @@ public class Type1CharString {
         break;
       case 25:
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 4)) {
-          this.rrcurveTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
+          this.RrcurveTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
             0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1),
             global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 2), 0,
             global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 3));
@@ -222,7 +222,7 @@ public class Type1CharString {
         break;
       case 14:
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 5)) {
-          this.seac(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
+          this.Seac(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
             global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1),
             global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 2),
             global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 3),
@@ -231,13 +231,13 @@ public class Type1CharString {
         break;
       case 19:
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 2)) {
-          this.setCurrentPoint(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+          this.SetCurrentPoint(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
             0), global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1));
         }
         break;
       case 17:
         if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(numbers)) {
-          this.callOtherSubr(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+          this.CallOtherSubr(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
             0)));
         }
         break;
@@ -283,13 +283,13 @@ public class Type1CharString {
     numbers.Clear();
   }
 
-  private void setCurrentPoint(global::System.IConvertible x, global::System.IConvertible y) {
+  private void SetCurrentPoint(global::System.IConvertible x, global::System.IConvertible y) {
     this.current.SetLocation(global::System.Convert.ToSingle(x,
       global::System.Globalization.CultureInfo.InvariantCulture), global::System.Convert.ToSingle(y,
       global::System.Globalization.CultureInfo.InvariantCulture));
   }
 
-  private void callOtherSubr(int num) {
+  private void CallOtherSubr(int num) {
     if ((num == 0)) {
       this.isFlex = false;
       if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.flexPoints) < 7)) {
@@ -311,14 +311,14 @@ public class Type1CharString {
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 2);
       global::DripSharp.PdfCarton.Drawing.Point2D p3
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 3);
-      this.rrcurveTo(p1.X, p1.Y, p2.X, p2.Y, p3.X, p3.Y);
+      this.RrcurveTo(p1.X, p1.Y, p2.X, p2.Y, p3.X, p3.Y);
       global::DripSharp.PdfCarton.Drawing.Point2D p4
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 4);
       global::DripSharp.PdfCarton.Drawing.Point2D p5
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 5);
       global::DripSharp.PdfCarton.Drawing.Point2D p6
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 6);
-      this.rrcurveTo(p4.X, p4.Y, p5.X, p5.Y, p6.X, p6.Y);
+      this.RrcurveTo(p4.X, p4.Y, p5.X, p5.Y, p6.X, p6.Y);
       (this.flexPoints).Clear();
     } else {
       if ((num == 1)) {
@@ -331,7 +331,7 @@ public class Type1CharString {
     }
   }
 
-  private void rmoveTo(global::System.IConvertible dx, global::System.IConvertible dy) {
+  private void RmoveTo(global::System.IConvertible dx, global::System.IConvertible dy) {
     float x = ((float)(this.current.X) + global::System.Convert.ToSingle(dx,
       global::System.Globalization.CultureInfo.InvariantCulture));
     float y = ((float)(this.current.Y) + global::System.Convert.ToSingle(dy,
@@ -340,7 +340,7 @@ public class Type1CharString {
     this.current.SetLocation(x, y);
   }
 
-  private void rlineTo(global::System.IConvertible dx, global::System.IConvertible dy) {
+  private void RlineTo(global::System.IConvertible dx, global::System.IConvertible dy) {
     float x = ((float)(this.current.X) + global::System.Convert.ToSingle(dx,
       global::System.Globalization.CultureInfo.InvariantCulture));
     float y = ((float)(this.current.Y) + global::System.Convert.ToSingle(dy,
@@ -357,7 +357,7 @@ public class Type1CharString {
     this.current.SetLocation(x, y);
   }
 
-  private void rrcurveTo(global::System.IConvertible dx1, global::System.IConvertible dy1,
+  private void RrcurveTo(global::System.IConvertible dx1, global::System.IConvertible dy1,
     global::System.IConvertible dx2, global::System.IConvertible dy2,
     global::System.IConvertible dx3, global::System.IConvertible dy3) {
     float x1 = ((float)(this.current.X) + global::System.Convert.ToSingle(dx1,
@@ -385,7 +385,7 @@ public class Type1CharString {
     this.current.SetLocation(x3, y3);
   }
 
-  private void closeCharString1Path() {
+  private void CloseCharString1Path() {
     if ((global::DripSharp.PdfCarton.Drawing.PathHelpers.CurrentPoint(this.path)
       == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
@@ -398,7 +398,7 @@ public class Type1CharString {
       this.current.Y);
   }
 
-  private void seac(global::System.IConvertible asb, global::System.IConvertible adx,
+  private void Seac(global::System.IConvertible asb, global::System.IConvertible adx,
     global::System.IConvertible ady, global::System.IConvertible bchar,
     global::System.IConvertible achar) {
     string baseName

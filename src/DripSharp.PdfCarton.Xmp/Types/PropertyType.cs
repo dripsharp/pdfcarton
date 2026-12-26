@@ -26,10 +26,10 @@ internal sealed class PropertyTypeAttribute : global::System.Attribute, Property
   }
 
   public global::DripSharp.PdfCarton.Xmp.Types.Types Type() {
-    return global::DripSharp.PdfCarton.Xmp.Types.Types.valueOf(this.__type);
+    return global::DripSharp.PdfCarton.Xmp.Types.Types.ValueOf(this.__type);
   }
 
   public global::DripSharp.PdfCarton.Xmp.Types.Cardinality Card() {
-    return global::DripSharp.PdfCarton.Xmp.Types.Cardinality.valueOf(this.__card);
+    return global::DripSharp.PdfCarton.Xmp.Types.Cardinality.ValueOf(this.__card);
   }
 }

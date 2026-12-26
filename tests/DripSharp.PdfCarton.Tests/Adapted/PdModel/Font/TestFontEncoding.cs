@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Font;
 
 public class TestFontEncoding {
-  internal virtual void testAdd() {
+  internal virtual void TestAdd() {
     int codeForSpace
       = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.MapGetNullable(global::DripSharp.PdfCarton.PdModel.Font.Encodings.WinAnsiEncoding.Instance.GetNameToCodeMap(),
       "space"));
@@ -16,7 +16,7 @@ public class TestFontEncoding {
     global::DripSharp.Testing.JavaAssertions.Equal(32, codeForSpace, null);
   }
 
-  internal virtual void testOverwrite() {
+  internal virtual void TestOverwrite() {
     global::DripSharp.PdfCarton.Cos.COSDictionary dictEncodingDict
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     dictEncodingDict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type,
@@ -39,7 +39,7 @@ public class TestFontEncoding {
       "a")), null);
   }
 
-  internal virtual void testPDFBox3884() {
+  internal virtual void TestPDFBox3884() {
     global::DripSharp.PdfCarton.PdModel.PDDocument doc
       = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     global::DripSharp.PdfCarton.PdModel.PDPage page
@@ -71,7 +71,7 @@ public class TestFontEncoding {
   [Xunit.Fact]
   public void __Upstream_0724998831_11c3cde8df2b8e54() {
     try {
-      this.testAdd();
+      this.TestAdd();
     } finally {
     }
   }
@@ -79,7 +79,7 @@ public class TestFontEncoding {
   [Xunit.Fact]
   public void __Upstream_2072108825_abae7362d8a260ae() {
     try {
-      this.testOverwrite();
+      this.TestOverwrite();
     } finally {
     }
   }
@@ -87,7 +87,7 @@ public class TestFontEncoding {
   [Xunit.Fact]
   public void __Upstream_1724551500_50a82be69205bea4() {
     try {
-      this.testPDFBox3884();
+      this.TestPDFBox3884();
     } finally {
     }
   }

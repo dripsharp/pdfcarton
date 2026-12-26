@@ -18,7 +18,7 @@ public class TestNamedAction
     return namedAction;
   }
 
-  internal virtual void testFirstPage() {
+  internal virtual void TestFirstPage() {
     global::DripSharp.PdfCarton.Cos.COSDictionary namedAction = this.CreateNamedAction();
     namedAction.SetItem(global::DripSharp.PdfCarton.Cos.COSName.N,
       global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -26,7 +26,7 @@ public class TestNamedAction
     this.Valid(namedAction, true);
   }
 
-  internal virtual void testLastPage() {
+  internal virtual void TestLastPage() {
     global::DripSharp.PdfCarton.Cos.COSDictionary namedAction = this.CreateNamedAction();
     namedAction.SetItem(global::DripSharp.PdfCarton.Cos.COSName.N,
       global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -34,7 +34,7 @@ public class TestNamedAction
     this.Valid(namedAction, true);
   }
 
-  internal virtual void testNextPage() {
+  internal virtual void TestNextPage() {
     global::DripSharp.PdfCarton.Cos.COSDictionary namedAction = this.CreateNamedAction();
     namedAction.SetItem(global::DripSharp.PdfCarton.Cos.COSName.N,
       global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -42,7 +42,7 @@ public class TestNamedAction
     this.Valid(namedAction, true);
   }
 
-  internal virtual void testPrevPage() {
+  internal virtual void TestPrevPage() {
     global::DripSharp.PdfCarton.Cos.COSDictionary namedAction = this.CreateNamedAction();
     namedAction.SetItem(global::DripSharp.PdfCarton.Cos.COSName.N,
       global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -50,13 +50,13 @@ public class TestNamedAction
     this.Valid(namedAction, true);
   }
 
-  internal virtual void testMissingN() {
+  internal virtual void TestMissingN() {
     global::DripSharp.PdfCarton.Cos.COSDictionary namedAction = this.CreateNamedAction();
     this.Valid(namedAction, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionMisingKey));
   }
 
-  internal virtual void testForbiddenN() {
+  internal virtual void TestForbiddenN() {
     global::DripSharp.PdfCarton.Cos.COSDictionary namedAction = this.CreateNamedAction();
     namedAction.SetItem(global::DripSharp.PdfCarton.Cos.COSName.N,
       global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -68,7 +68,7 @@ public class TestNamedAction
   [Xunit.Fact]
   public void __Upstream_2950082797_ee791cf609f2c149() {
     try {
-      this.testFirstPage();
+      this.TestFirstPage();
     } finally {
     }
   }
@@ -76,7 +76,7 @@ public class TestNamedAction
   [Xunit.Fact]
   public void __Upstream_0799405479_1159dbe27409bb3b() {
     try {
-      this.testForbiddenN();
+      this.TestForbiddenN();
     } finally {
     }
   }
@@ -84,7 +84,7 @@ public class TestNamedAction
   [Xunit.Fact]
   public void __Upstream_1402283255_ba8c199db5be8c42() {
     try {
-      this.testLastPage();
+      this.TestLastPage();
     } finally {
     }
   }
@@ -92,7 +92,7 @@ public class TestNamedAction
   [Xunit.Fact]
   public void __Upstream_1655022170_1092f4ae962aee7e() {
     try {
-      this.testMissingN();
+      this.TestMissingN();
     } finally {
     }
   }
@@ -100,7 +100,7 @@ public class TestNamedAction
   [Xunit.Fact]
   public void __Upstream_4286097108_b81128b2f9b1453a() {
     try {
-      this.testNextPage();
+      this.TestNextPage();
     } finally {
     }
   }
@@ -108,7 +108,7 @@ public class TestNamedAction
   [Xunit.Fact]
   public void __Upstream_1587289620_4e6446d654ec33b5() {
     try {
-      this.testPrevPage();
+      this.TestPrevPage();
     } finally {
     }
   }

@@ -43,8 +43,8 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     global::DripSharp.PdfCarton.PdModel.Font.PDType0Font parent) {
     this.Dict = fontDictionary;
     this.Parent = parent;
-    this.readWidths();
-    this.readVerticalDisplacements();
+    this.ReadWidths();
+    this.ReadVerticalDisplacements();
   }
 
   // The highest CID there is.
@@ -53,7 +53,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
   // Ranges can name every CID any number of times. No real font has this many widths.
   private const int maxRangeWidths = 1000000;
 
-  private void readWidths() {
+  private void ReadWidths() {
     global::DripSharp.PdfCarton.Cos.COSArray wArray
       = this.Dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.W);
     int rangeWidths = 0;
@@ -125,7 +125,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     }
   }
 
-  private void readVerticalDisplacements() {
+  private void ReadVerticalDisplacements() {
     global::DripSharp.PdfCarton.Cos.COSArray dw2Array
       = this.Dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Dw2);
     if ((dw2Array != default!)) {
@@ -207,7 +207,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     return this.Parent;
   }
 
-  private float getDefaultWidth() {
+  private float GetDefaultWidth() {
     if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.defaultWidth, (float)(0)) == 0)) {
       global::DripSharp.PdfCarton.Cos.COSBase @base
         = this.Dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Dw);
@@ -220,15 +220,15 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     return this.defaultWidth;
   }
 
-  private global::DripSharp.PdfCarton.Util.Vector getDefaultPositionVector(int cid) {
-    return new global::DripSharp.PdfCarton.Util.Vector(((float)(this.getWidthForCID(cid)) / 2),
+  private global::DripSharp.PdfCarton.Util.Vector GetDefaultPositionVector(int cid) {
+    return new global::DripSharp.PdfCarton.Util.Vector(((float)(this.GetWidthForCID(cid)) / 2),
       this.dw2[0]);
   }
 
-  private float getWidthForCID(int cid) {
+  private float GetWidthForCID(int cid) {
     float? width = global::DripSharp.Runtime.JavaCompat.MapGetNullable(this.widths, cid);
     if ((width == default!)) {
-      width = this.getDefaultWidth();
+      width = this.GetDefaultWidth();
     }
     return global::DripSharp.Runtime.JavaCompat.UnboxObject<float>(width);
   }
@@ -249,7 +249,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
       if ((vdRange != default!)) {
         v = vdRange.GetPositionVector();
       } else {
-        v = this.getDefaultPositionVector(cid);
+        v = this.GetDefaultPositionVector(cid);
       }
     }
     return v;
@@ -273,7 +273,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
   }
 
   public virtual float GetWidth(int code) {
-    return this.getWidthForCID(this.CodeToCID(code));
+    return this.GetWidthForCID(this.CodeToCID(code));
   }
 
   public virtual float GetAverageFontWidth() {
@@ -292,7 +292,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
         this.averageWidth = ((float)totalWidths / characterCount);
       }
       if (((this.averageWidth <= 0) || float.IsNaN(this.averageWidth))) {
-        this.averageWidth = this.getDefaultWidth();
+        this.averageWidth = this.GetDefaultWidth();
       }
     }
     return this.averageWidth;
@@ -314,7 +314,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
 
   public abstract byte[] Encode(int unicode);
 
-  internal int[] readCIDToGIDMap() {
+  internal int[] ReadCIDToGIDMap() {
     int[] cid2gid = default!;
     global::DripSharp.PdfCarton.Cos.COSStream stream
       = this.Dict.GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.CidToGidMap);

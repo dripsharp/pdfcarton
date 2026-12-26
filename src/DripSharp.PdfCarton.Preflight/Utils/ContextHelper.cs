@@ -17,17 +17,17 @@ public sealed class ContextHelper {
       context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorPdfProcessingMissing,
         "Unable to process an element if it is null."));
     } else {
-      global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.callValidation(context, element,
+      global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.CallValidation(context, element,
         processName);
     }
   }
 
-  private static void callValidation(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
+  private static void CallValidation(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     object element, string processName) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Preflight.PreflightPath validationPath
       = context.GetValidationPath();
-    if (global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.hasRecursion(context, element,
+    if (global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.HasRecursion(context, element,
       validationPath)) {
       return;
     }
@@ -53,7 +53,7 @@ public sealed class ContextHelper {
     }
   }
 
-  private static bool hasRecursion(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
+  private static bool HasRecursion(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     object element, global::DripSharp.PdfCarton.Preflight.PreflightPath validationPath) {
     if (((element is global::DripSharp.PdfCarton.PdModel.PDResources)
       || (element is global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject))) {
@@ -77,7 +77,7 @@ public sealed class ContextHelper {
 
   public static void ValidateElement(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     string processName) {
-    global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.callValidation(context,
+    global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.CallValidation(context,
       (object)default!, processName);
   }
 }

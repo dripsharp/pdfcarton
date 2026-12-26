@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Common;
 
 public class TestEmbeddedFiles {
-  internal virtual void testNullEmbeddedFile() {
+  internal virtual void TestNullEmbeddedFile() {
     global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile embeddedFile
       = default!;
     bool ok = false; {
@@ -56,7 +56,7 @@ public class TestEmbeddedFiles {
       "EmbeddedFile was correctly null"));
   }
 
-  internal virtual void testOSSpecificAttachments() {
+  internal virtual void TestOSSpecificAttachments() {
     global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile nonOSFile
       = default!;
     global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile macFile = default!;
@@ -88,19 +88,19 @@ public class TestEmbeddedFiles {
           dosFile = spec.GetEmbeddedFileDos();
           unixFile = spec.GetEmbeddedFileUnix();
         }
-        global::DripSharp.Testing.JavaAssertions.True(this.byteArrayContainsLC(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Testing.JavaAssertions.True(this.ByteArrayContainsLC(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "non os specific"), nonOSFile!.ToByteArray(),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ISO-8859-1")),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "non os specific"));
-        global::DripSharp.Testing.JavaAssertions.True(this.byteArrayContainsLC(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Testing.JavaAssertions.True(this.ByteArrayContainsLC(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "mac embedded"), macFile!.ToByteArray(),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ISO-8859-1")),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "mac"));
-        global::DripSharp.Testing.JavaAssertions.True(this.byteArrayContainsLC(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Testing.JavaAssertions.True(this.ByteArrayContainsLC(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "dos embedded"), dosFile!.ToByteArray(),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ISO-8859-1")),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "dos"));
-        global::DripSharp.Testing.JavaAssertions.True(this.byteArrayContainsLC(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Testing.JavaAssertions.True(this.ByteArrayContainsLC(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "unix embedded"), unixFile!.ToByteArray(),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ISO-8859-1")),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "unix"));
@@ -113,7 +113,7 @@ public class TestEmbeddedFiles {
     }
   }
 
-  private bool byteArrayContainsLC(string target, byte[] bytes, string encoding) {
+  private bool ByteArrayContainsLC(string target, byte[] bytes, string encoding) {
     string s = global::DripSharp.Runtime.JavaCompat.NewString(bytes,
       global::DripSharp.PdfCarton.Tests.Support.EncodingByName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       encoding)));
@@ -123,7 +123,7 @@ public class TestEmbeddedFiles {
   [Xunit.Fact]
   public void __Upstream_2480888575_6bda6ce6ab9c48be() {
     try {
-      this.testNullEmbeddedFile();
+      this.TestNullEmbeddedFile();
     } finally {
     }
   }
@@ -131,7 +131,7 @@ public class TestEmbeddedFiles {
   [Xunit.Fact]
   public void __Upstream_2998267208_cda1ba278f64e219() {
     try {
-      this.testOSSpecificAttachments();
+      this.TestOSSpecificAttachments();
     } finally {
     }
   }

@@ -79,7 +79,7 @@ public class ValidateXImage {
     return colors.Count;
   }
 
-  internal static void doWritePDF(global::DripSharp.PdfCarton.PdModel.PDDocument document,
+  internal static void DoWritePDF(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage,
     global::DripSharp.Runtime.JavaFile testResultsDir, string filename) {
     global::DripSharp.Runtime.JavaFile pdfFile
@@ -104,7 +104,7 @@ public class ValidateXImage {
       }
     }
     global::DripSharp.Testing.JavaAssertions.Equal(1,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.count(document.GetPage(0).GetResources().GetXObjectNames()),
+      global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Count(document.GetPage(0).GetResources().GetXObjectNames()),
       null);
     global::DripSharp.Runtime.JavaFileBridge.Call(document, "Save",
       new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -115,13 +115,13 @@ public class ValidateXImage {
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
       new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile });
     global::DripSharp.Testing.JavaAssertions.Equal(1,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.count(document.GetPage(0).GetResources().GetXObjectNames()),
+      global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Count(document.GetPage(0).GetResources().GetXObjectNames()),
       null);
     new global::DripSharp.PdfCarton.Rendering.PDFRenderer(document).RenderImage(0);
     document.Dispose();
   }
 
-  private static int count(global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> iterable) {
+  private static int Count(global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> iterable) {
     int count = 0;
     foreach (global::DripSharp.PdfCarton.Cos.COSName name in iterable) {
       count++;
@@ -196,11 +196,11 @@ public class ValidateXImage {
             ptrShort++;
           }
           int r8bit
-            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.convert16To8Bit(r);
+            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Convert16To8Bit(r);
           int g8bit
-            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.convert16To8Bit(g);
+            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Convert16To8Bit(g);
           int b8bit
-            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.convert16To8Bit(b);
+            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Convert16To8Bit(b);
           int v = (((r8bit | (g8bit << unchecked((int)(8)))) | (b8bit << unchecked((int)(16)))) |
             -16777216);
           pixelInt[x] = v;
@@ -219,7 +219,7 @@ public class ValidateXImage {
     return op.Filter(image, destination);
   }
 
-  private static int convert16To8Bit(int v) {
+  private static int Convert16To8Bit(int v) {
     float output = (v / (float)65535);
     return global::DripSharp.Runtime.JavaCompat.MathRoundFloat((output * 255));
   }

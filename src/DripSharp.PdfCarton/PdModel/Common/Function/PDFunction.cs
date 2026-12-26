@@ -104,7 +104,7 @@ public abstract class PDFunction : global::DripSharp.PdfCarton.PdModel.Common.CO
 
   public virtual int GetNumberOfInputParameters() {
     if ((this.numberOfInputValues == unchecked(-1))) {
-      global::DripSharp.PdfCarton.Cos.COSArray array = this.getDomainValues();
+      global::DripSharp.PdfCarton.Cos.COSArray array = this.GetDomainValues();
       this.numberOfInputValues = global::DripSharp.Runtime.JavaCompat.IntegralDivide(array.Size(),
         2);
     }
@@ -112,7 +112,7 @@ public abstract class PDFunction : global::DripSharp.PdfCarton.PdModel.Common.CO
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRange GetDomainForInput(int n) {
-    global::DripSharp.PdfCarton.Cos.COSArray domainValues = this.getDomainValues();
+    global::DripSharp.PdfCarton.Cos.COSArray domainValues = this.GetDomainValues();
     return new global::DripSharp.PdfCarton.PdModel.Common.PDRange(domainValues, n);
   }
 
@@ -130,7 +130,7 @@ public abstract class PDFunction : global::DripSharp.PdfCarton.PdModel.Common.CO
     return this.range;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSArray getDomainValues() {
+  private global::DripSharp.PdfCarton.Cos.COSArray GetDomainValues() {
     if ((this.domain == default!)) {
       this.domain = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Domain);
     }

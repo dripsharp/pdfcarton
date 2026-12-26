@@ -29,7 +29,7 @@ public abstract class PDCIEDictionaryBasedColorSpace
     this.Dictionary = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     base.Array.Add(cosName);
     base.Array.Add(this.Dictionary);
-    this.fillWhitepointCache(this.GetWhitepoint());
+    this.FillWhitepointCache(this.GetWhitepoint());
   }
 
   protected internal PDCIEDictionaryBasedColorSpace(global::DripSharp.PdfCarton.Cos.COSArray rgb) {
@@ -39,7 +39,7 @@ public abstract class PDCIEDictionaryBasedColorSpace
 
     base.Array = rgb;
     this.Dictionary = (global::DripSharp.PdfCarton.Cos.COSDictionary)(base.Array.GetObject(1)!);
-    this.fillWhitepointCache(this.GetWhitepoint());
+    this.FillWhitepointCache(this.GetWhitepoint());
   }
 
   protected internal virtual bool IsWhitePoint() {
@@ -48,7 +48,7 @@ public abstract class PDCIEDictionaryBasedColorSpace
       && (global::DripSharp.Runtime.JavaCompat.CompareFloat(this.WpZ, (float)(1)) == 0));
   }
 
-  private void fillWhitepointCache(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus whitepoint) {
+  private void FillWhitepointCache(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus whitepoint) {
     this.WpX = whitepoint.GetX();
     this.WpY = whitepoint.GetY();
     this.WpZ = whitepoint.GetZ();
@@ -97,7 +97,7 @@ public abstract class PDCIEDictionaryBasedColorSpace
       throw new global::System.ArgumentException("Whitepoint may not be null");
     }
     this.Dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.WhitePoint, whitepoint);
-    this.fillWhitepointCache(whitepoint);
+    this.FillWhitepointCache(whitepoint);
   }
 
   public virtual void SetBlackPoint(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus blackpoint) {

@@ -342,7 +342,7 @@ public class PDStructureElement
 
   public virtual string GetStandardStructureType() {
     string type = this.GetStructureType();
-    object mappedValue = global::DripSharp.Runtime.JavaCompat.MapGet(this.getRoleMap(), type);
+    object mappedValue = global::DripSharp.Runtime.JavaCompat.MapGet(this.GetRoleMap(), type);
     if ((mappedValue is string)) {
       type = (string)(mappedValue!);
     }
@@ -402,7 +402,7 @@ public class PDStructureElement
     this.RemoveObjectableKid(objectReference);
   }
 
-  private global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot getStructureTreeRoot() {
+  private global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot GetStructureTreeRoot() {
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureNode parent
       = this.GetParent();
     while ((parent is global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement)) {
@@ -415,9 +415,9 @@ public class PDStructureElement
     return default!;
   }
 
-  private global::System.Collections.Generic.IDictionary<string, object> getRoleMap() {
+  private global::System.Collections.Generic.IDictionary<string, object> GetRoleMap() {
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot root
-      = this.getStructureTreeRoot();
+      = this.GetStructureTreeRoot();
     if ((root != default!)) {
       return root.GetRoleMap();
     }

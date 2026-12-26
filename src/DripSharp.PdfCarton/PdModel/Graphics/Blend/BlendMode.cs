@@ -115,7 +115,7 @@ public class BlendMode {
     global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode> BLEND_MODES;
 
   private static global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSName,
-    global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode> createBlendModeMap() {
+    global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode> CreateBlendModeMap() {
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSName,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode> map
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<global::DripSharp.PdfCarton.Cos.COSName,
@@ -231,15 +231,15 @@ public class BlendMode {
       : global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal);
   }
 
-  private static int get255Value(float val) {
+  private static int Get255Value(float val) {
     return unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::System.Math.Floor(((val
       >= 1.0D) ? 255 : (val * 255.0D))))));
   }
 
-  private static void getSaturationRGB(float[] srcValues, float[] dstValues, float[] result) {
-    int rd = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.get255Value(dstValues[0]);
-    int gd = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.get255Value(dstValues[1]);
-    int bd = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.get255Value(dstValues[2]);
+  private static void GetSaturationRGB(float[] srcValues, float[] dstValues, float[] result) {
+    int rd = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Get255Value(dstValues[0]);
+    int gd = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Get255Value(dstValues[1]);
+    int bd = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Get255Value(dstValues[2]);
     int minb = global::System.Math.Min(rd, global::System.Math.Min(gd, bd));
     int maxb = global::System.Math.Max(rd, global::System.Math.Max(gd, bd));
     if ((minb == maxb)) {
@@ -248,9 +248,9 @@ public class BlendMode {
       result[2] = (gd / (float)255.0F);
       return;
     }
-    int rs = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.get255Value(srcValues[0]);
-    int gs = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.get255Value(srcValues[1]);
-    int bs = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.get255Value(srcValues[2]);
+    int rs = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Get255Value(srcValues[0]);
+    int gs = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Get255Value(srcValues[1]);
+    int bs = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Get255Value(srcValues[2]);
     int mins = global::System.Math.Min(rs, global::System.Math.Min(gs, bs));
     int maxs = global::System.Math.Max(rs, global::System.Math.Max(gs, bs));
     int scale = global::DripSharp.Runtime.JavaCompat.IntegralDivide((unchecked((maxs
@@ -293,13 +293,13 @@ public class BlendMode {
     result[2] = (b / (float)255.0F);
   }
 
-  private static void getLuminosityRGB(float[] srcValues, float[] dstValues, float[] result) {
-    int rd = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.get255Value(dstValues[0]);
-    int gd = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.get255Value(dstValues[1]);
-    int bd = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.get255Value(dstValues[2]);
-    int rs = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.get255Value(srcValues[0]);
-    int gs = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.get255Value(srcValues[1]);
-    int bs = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.get255Value(srcValues[2]);
+  private static void GetLuminosityRGB(float[] srcValues, float[] dstValues, float[] result) {
+    int rd = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Get255Value(dstValues[0]);
+    int gd = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Get255Value(dstValues[1]);
+    int bd = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Get255Value(dstValues[2]);
+    int rs = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Get255Value(srcValues[0]);
+    int gs = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Get255Value(srcValues[1]);
+    int bs = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Get255Value(srcValues[2]);
     int delta = (unchecked((unchecked((unchecked((unchecked((unchecked((rs - rd)) * 77))
       + unchecked((unchecked((gs - gd)) * 151)))) + unchecked((unchecked((bs - bd)) * 28))))
       + 128)) >> unchecked((int)(8)));
@@ -403,20 +403,20 @@ public class BlendMode {
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendFunctionFunctionalAdapter((src,
       dest, result) => {
         float[] temp = new float[3];
-        global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.getSaturationRGB(dest, src,
+        global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetSaturationRGB(dest, src,
         temp);
-        global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.getLuminosityRGB(dest, temp,
+        global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetLuminosityRGB(dest, temp,
         result);
       });
     fSaturation
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendFunctionFunctionalAdapter(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.getSaturationRGB);
+      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendFunctionFunctionalAdapter(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetSaturationRGB);
     fColor
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendFunctionFunctionalAdapter((src,
       dest, result)
-      => global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.getLuminosityRGB(dest, src,
+      => global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetLuminosityRGB(dest, src,
       result));
     fLuminosity
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendFunctionFunctionalAdapter(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.getLuminosityRGB);
+      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendFunctionFunctionalAdapter(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetLuminosityRGB);
     Normal
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Normal,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fNormal,
@@ -482,6 +482,6 @@ public class BlendMode {
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Luminosity,
       (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction)default!,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fLuminosity);
-    BLEND_MODES = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.createBlendModeMap();
+    BLEND_MODES = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.CreateBlendModeMap();
   }
 }

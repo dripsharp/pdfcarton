@@ -34,7 +34,7 @@ public sealed class DateConverter {
       return default!;
     }
     string offset
-      = global::DripSharp.PdfCarton.Util.DateConverter.formatTZoffset((long)(unchecked((global::DripSharp.Runtime.JavaCompat.CalendarGet(cal,
+      = global::DripSharp.PdfCarton.Util.DateConverter.FormatTZoffset((long)(unchecked((global::DripSharp.Runtime.JavaCompat.CalendarGet(cal,
       15) + global::DripSharp.Runtime.JavaCompat.CalendarGet(cal, 16)))), "'");
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("D:",
@@ -43,14 +43,14 @@ public sealed class DateConverter {
 
   public static string ToISO8601(global::System.DateTimeOffset? cal) {
     string offset
-      = global::DripSharp.PdfCarton.Util.DateConverter.formatTZoffset((long)(unchecked((global::DripSharp.Runtime.JavaCompat.CalendarGet(cal,
+      = global::DripSharp.PdfCarton.Util.DateConverter.FormatTZoffset((long)(unchecked((global::DripSharp.Runtime.JavaCompat.CalendarGet(cal,
       15) + global::DripSharp.Runtime.JavaCompat.CalendarGet(cal, 16)))), ":");
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("%1$4tY",
       "-%1$2tm"), "-%1$2td"), "T"), "%1$2tH:%1$2tM:%1$2tS"), "%2$s"), cal, offset);
   }
 
-  private static int restrainTZoffset(long proposedOffset) {
+  private static int RestrainTZoffset(long proposedOffset) {
     if (((proposedOffset <= unchecked((14
       * global::DripSharp.PdfCarton.Util.DateConverter.MILLIS_PER_HOUR))) && (proposedOffset
       >= unchecked((unchecked(-14)
@@ -73,18 +73,18 @@ public sealed class DateConverter {
     return (int)proposedOffset;
   }
 
-  internal static string formatTZoffset(long millis, string sep) {
+  internal static string FormatTZoffset(long millis, string sep) {
     global::DripSharp.Runtime.JavaSimpleDateFormat sdf
       = new global::DripSharp.Runtime.JavaSimpleDateFormat("Z",
       global::System.Globalization.CultureInfo.InvariantCulture);
-    sdf.SetTimeZone(global::DripSharp.Runtime.JavaCompat.NewSimpleTimeZone(global::DripSharp.PdfCarton.Util.DateConverter.restrainTZoffset(millis),
+    sdf.SetTimeZone(global::DripSharp.Runtime.JavaCompat.NewSimpleTimeZone(global::DripSharp.PdfCarton.Util.DateConverter.RestrainTZoffset(millis),
       "unknown"));
     string tz = sdf.Format((global::System.DateTimeOffset?)global::System.DateTimeOffset.Now);
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.StringSubstring(tz,
       0, 3), sep), tz.Substring(3));
   }
 
-  private static int parseTimeField(string text, global::DripSharp.Runtime.JavaParsePosition where,
+  private static int ParseTimeField(string text, global::DripSharp.Runtime.JavaParsePosition where,
     int maxlen, int remedy) {
     if ((text == default!)) {
       return remedy;
@@ -107,7 +107,7 @@ public sealed class DateConverter {
     return retval;
   }
 
-  private static char skipOptionals(string text, global::DripSharp.Runtime.JavaParsePosition where,
+  private static char SkipOptionals(string text, global::DripSharp.Runtime.JavaParsePosition where,
     string optionals) {
     char retval = ' ';
     char currch;
@@ -120,7 +120,7 @@ public sealed class DateConverter {
     return retval;
   }
 
-  private static bool skipString(string text, string victim,
+  private static bool SkipString(string text, string victim,
     global::DripSharp.Runtime.JavaParsePosition where) {
     if (global::DripSharp.Runtime.JavaCompat.StringStartsWith(text, victim, where.GetIndex())) {
       where.SetIndex(unchecked((where.GetIndex() + victim.Length)));
@@ -129,7 +129,7 @@ public sealed class DateConverter {
     return false;
   }
 
-  internal static global::System.DateTimeOffset? newGreg() {
+  internal static global::System.DateTimeOffset? NewGreg() {
     global::System.DateTimeOffset? retCal
       = global::DripSharp.Runtime.JavaCompat.CalendarInstance(global::DripSharp.Runtime.JavaCompat.NewSimpleTimeZone(0,
       "UTC"));
@@ -138,7 +138,7 @@ public sealed class DateConverter {
     return retCal;
   }
 
-  private static void adjustTimeZoneNicely(ref global::System.DateTimeOffset? cal,
+  private static void AdjustTimeZoneNicely(ref global::System.DateTimeOffset? cal,
     global::System.TimeZoneInfo tz) {
     cal = global::DripSharp.Runtime.JavaCompat.CalendarSetTimeZone(cal, tz);
     int offset
@@ -148,7 +148,7 @@ public sealed class DateConverter {
     cal = global::DripSharp.Runtime.JavaCompat.CalendarAdd(cal, 12, unchecked(-offset));
   }
 
-  internal static bool parseTZoffset(string text, ref global::System.DateTimeOffset? cal,
+  internal static bool ParseTZoffset(string text, ref global::System.DateTimeOffset? cal,
     global::DripSharp.Runtime.JavaParsePosition initialWhere) {
     global::DripSharp.Runtime.JavaParsePosition where
       = new global::DripSharp.Runtime.JavaParsePosition(initialWhere.GetIndex());
@@ -156,26 +156,26 @@ public sealed class DateConverter {
       "GMT");
     int tzHours;
     int tzMin;
-    char sign = global::DripSharp.PdfCarton.Util.DateConverter.skipOptionals(text, where, "Z+- ");
+    char sign = global::DripSharp.PdfCarton.Util.DateConverter.SkipOptionals(text, where, "Z+- ");
     bool hadGMT = ((((int)sign == (int)'Z')
-      || global::DripSharp.PdfCarton.Util.DateConverter.skipString(text, "GMT", where))
-      || global::DripSharp.PdfCarton.Util.DateConverter.skipString(text, "UTC", where));
-    sign = (!hadGMT ? sign : global::DripSharp.PdfCarton.Util.DateConverter.skipOptionals(text,
+      || global::DripSharp.PdfCarton.Util.DateConverter.SkipString(text, "GMT", where))
+      || global::DripSharp.PdfCarton.Util.DateConverter.SkipString(text, "UTC", where));
+    sign = (!hadGMT ? sign : global::DripSharp.PdfCarton.Util.DateConverter.SkipOptionals(text,
       where, "+- "));
-    tzHours = global::DripSharp.PdfCarton.Util.DateConverter.parseTimeField(text, where, 2,
+    tzHours = global::DripSharp.PdfCarton.Util.DateConverter.ParseTimeField(text, where, 2,
       unchecked(-999));
-    global::DripSharp.PdfCarton.Util.DateConverter.skipOptionals(text, where, "': ");
-    tzMin = global::DripSharp.PdfCarton.Util.DateConverter.parseTimeField(text, where, 2, 0);
-    global::DripSharp.PdfCarton.Util.DateConverter.skipOptionals(text, where, "' ");
+    global::DripSharp.PdfCarton.Util.DateConverter.SkipOptionals(text, where, "': ");
+    tzMin = global::DripSharp.PdfCarton.Util.DateConverter.ParseTimeField(text, where, 2, 0);
+    global::DripSharp.PdfCarton.Util.DateConverter.SkipOptionals(text, where, "' ");
     if ((tzHours != unchecked(-999))) {
       int hrSign = (((int)sign == (int)'-') ? unchecked(-1) : 1);
       global::DripSharp.Runtime.JavaCompat.TimeZoneSetRawOffset(tz,
-        global::DripSharp.PdfCarton.Util.DateConverter.restrainTZoffset(unchecked((hrSign
+        global::DripSharp.PdfCarton.Util.DateConverter.RestrainTZoffset(unchecked((hrSign
         * unchecked((unchecked((tzHours
         * (long)(global::DripSharp.PdfCarton.Util.DateConverter.MILLIS_PER_HOUR)))
         + unchecked((tzMin
         * (long)(global::DripSharp.PdfCarton.Util.DateConverter.MILLIS_PER_MINUTE)))))))));
-      global::DripSharp.PdfCarton.Util.DateConverter.updateZoneId(tz);
+      global::DripSharp.PdfCarton.Util.DateConverter.UpdateZoneId(tz);
     } else {
       if (!hadGMT) {
         string tzText
@@ -189,12 +189,12 @@ public sealed class DateConverter {
         }
       }
     }
-    global::DripSharp.PdfCarton.Util.DateConverter.adjustTimeZoneNicely(ref cal, tz);
+    global::DripSharp.PdfCarton.Util.DateConverter.AdjustTimeZoneNicely(ref cal, tz);
     initialWhere.SetIndex(where.GetIndex());
     return true;
   }
 
-  private static void updateZoneId(global::System.TimeZoneInfo tz) {
+  private static void UpdateZoneId(global::System.TimeZoneInfo tz) {
     int offset = global::DripSharp.Runtime.JavaCompat.TimeZoneRawOffset(tz);
     char pm = '+';
     if ((offset < 0)) {
@@ -224,30 +224,30 @@ public sealed class DateConverter {
     }
   }
 
-  private static global::System.DateTimeOffset? parseBigEndianDate(string text,
+  private static global::System.DateTimeOffset? ParseBigEndianDate(string text,
     global::DripSharp.Runtime.JavaParsePosition initialWhere) {
     global::DripSharp.Runtime.JavaParsePosition where
       = new global::DripSharp.Runtime.JavaParsePosition(initialWhere.GetIndex());
-    int year = global::DripSharp.PdfCarton.Util.DateConverter.parseTimeField(text, where, 4, 0);
+    int year = global::DripSharp.PdfCarton.Util.DateConverter.ParseTimeField(text, where, 4, 0);
     if ((where.GetIndex() != unchecked((4 + initialWhere.GetIndex())))) {
       return default!;
     }
-    global::DripSharp.PdfCarton.Util.DateConverter.skipOptionals(text, where, "/- ");
-    int month = unchecked((global::DripSharp.PdfCarton.Util.DateConverter.parseTimeField(text,
+    global::DripSharp.PdfCarton.Util.DateConverter.SkipOptionals(text, where, "/- ");
+    int month = unchecked((global::DripSharp.PdfCarton.Util.DateConverter.ParseTimeField(text,
       where, 2, 1) - 1));
-    global::DripSharp.PdfCarton.Util.DateConverter.skipOptionals(text, where, "/- ");
-    int day = global::DripSharp.PdfCarton.Util.DateConverter.parseTimeField(text, where, 2, 1);
-    global::DripSharp.PdfCarton.Util.DateConverter.skipOptionals(text, where, " T");
-    int hour = global::DripSharp.PdfCarton.Util.DateConverter.parseTimeField(text, where, 2, 0);
-    global::DripSharp.PdfCarton.Util.DateConverter.skipOptionals(text, where, ": ");
-    int minute = global::DripSharp.PdfCarton.Util.DateConverter.parseTimeField(text, where, 2, 0);
-    global::DripSharp.PdfCarton.Util.DateConverter.skipOptionals(text, where, ": ");
-    int second = global::DripSharp.PdfCarton.Util.DateConverter.parseTimeField(text, where, 2, 0);
-    char nextC = global::DripSharp.PdfCarton.Util.DateConverter.skipOptionals(text, where, ".");
+    global::DripSharp.PdfCarton.Util.DateConverter.SkipOptionals(text, where, "/- ");
+    int day = global::DripSharp.PdfCarton.Util.DateConverter.ParseTimeField(text, where, 2, 1);
+    global::DripSharp.PdfCarton.Util.DateConverter.SkipOptionals(text, where, " T");
+    int hour = global::DripSharp.PdfCarton.Util.DateConverter.ParseTimeField(text, where, 2, 0);
+    global::DripSharp.PdfCarton.Util.DateConverter.SkipOptionals(text, where, ": ");
+    int minute = global::DripSharp.PdfCarton.Util.DateConverter.ParseTimeField(text, where, 2, 0);
+    global::DripSharp.PdfCarton.Util.DateConverter.SkipOptionals(text, where, ": ");
+    int second = global::DripSharp.PdfCarton.Util.DateConverter.ParseTimeField(text, where, 2, 0);
+    char nextC = global::DripSharp.PdfCarton.Util.DateConverter.SkipOptionals(text, where, ".");
     if (((int)nextC == (int)'.')) {
-      global::DripSharp.PdfCarton.Util.DateConverter.parseTimeField(text, where, 19, 0);
+      global::DripSharp.PdfCarton.Util.DateConverter.ParseTimeField(text, where, 19, 0);
     }
-    global::System.DateTimeOffset? dest = global::DripSharp.PdfCarton.Util.DateConverter.newGreg();
+    global::System.DateTimeOffset? dest = global::DripSharp.PdfCarton.Util.DateConverter.NewGreg();
     try {
       dest = global::DripSharp.Runtime.JavaCompat.CalendarSet(dest, year, month, day, hour, minute,
         second);
@@ -260,11 +260,11 @@ public sealed class DateConverter {
       return default!;
     }
     initialWhere.SetIndex(where.GetIndex());
-    global::DripSharp.PdfCarton.Util.DateConverter.skipOptionals(text, initialWhere, " ");
+    global::DripSharp.PdfCarton.Util.DateConverter.SkipOptionals(text, initialWhere, " ");
     return dest;
   }
 
-  private static global::System.DateTimeOffset? parseSimpleDate(string text, string[] fmts,
+  private static global::System.DateTimeOffset? ParseSimpleDate(string text, string[] fmts,
     global::DripSharp.Runtime.JavaParsePosition initialWhere) {
     foreach (string fmt in fmts) {
       global::DripSharp.Runtime.JavaParsePosition where
@@ -273,18 +273,18 @@ public sealed class DateConverter {
         = new global::DripSharp.Runtime.JavaSimpleDateFormat(fmt,
         global::System.Globalization.CultureInfo.InvariantCulture);
       global::System.DateTimeOffset? retCal
-        = global::DripSharp.PdfCarton.Util.DateConverter.newGreg();
+        = global::DripSharp.PdfCarton.Util.DateConverter.NewGreg();
       sdf.SetCalendar(retCal);
       if ((sdf.Parse(text, where, ref retCal) != default!)) {
         initialWhere.SetIndex(where.GetIndex());
-        global::DripSharp.PdfCarton.Util.DateConverter.skipOptionals(text, initialWhere, " ");
+        global::DripSharp.PdfCarton.Util.DateConverter.SkipOptionals(text, initialWhere, " ");
         return retCal;
       }
     }
     return default!;
   }
 
-  private static global::System.DateTimeOffset? parseDate(string text,
+  private static global::System.DateTimeOffset? ParseDate(string text,
     global::DripSharp.Runtime.JavaParsePosition initialWhere) {
     if ((((text == default!) || (text.Length == 0))
       || global::DripSharp.Runtime.JavaCompat.Equals("D:",
@@ -296,12 +296,12 @@ public sealed class DateConverter {
     int whereLen;
     global::DripSharp.Runtime.JavaParsePosition where
       = new global::DripSharp.Runtime.JavaParsePosition(initialWhere.GetIndex());
-    global::DripSharp.PdfCarton.Util.DateConverter.skipOptionals(text, where, " ");
+    global::DripSharp.PdfCarton.Util.DateConverter.SkipOptionals(text, where, " ");
     int startPosition = where.GetIndex();
     global::System.DateTimeOffset? retCal
-      = global::DripSharp.PdfCarton.Util.DateConverter.parseBigEndianDate(text, where);
+      = global::DripSharp.PdfCarton.Util.DateConverter.ParseBigEndianDate(text, where);
     if (((retCal != default!) && ((where.GetIndex() == text.Length)
-      || global::DripSharp.PdfCarton.Util.DateConverter.parseTZoffset(text, ref retCal, where)))) {
+      || global::DripSharp.PdfCarton.Util.DateConverter.ParseTZoffset(text, ref retCal, where)))) {
       whereLen = where.GetIndex();
       if ((whereLen == text.Length)) {
         initialWhere.SetIndex(whereLen);
@@ -314,9 +314,9 @@ public sealed class DateConverter {
     string[] formats = (global::DripSharp.Runtime.JavaCompat.IsDigit(text[startPosition])
       ? global::DripSharp.PdfCarton.Util.DateConverter.DIGIT_START_FORMATS
       : global::DripSharp.PdfCarton.Util.DateConverter.ALPHA_START_FORMATS);
-    retCal = global::DripSharp.PdfCarton.Util.DateConverter.parseSimpleDate(text, formats, where);
+    retCal = global::DripSharp.PdfCarton.Util.DateConverter.ParseSimpleDate(text, formats, where);
     if (((retCal != default!) && ((where.GetIndex() == text.Length)
-      || global::DripSharp.PdfCarton.Util.DateConverter.parseTZoffset(text, ref retCal, where)))) {
+      || global::DripSharp.PdfCarton.Util.DateConverter.ParseTZoffset(text, ref retCal, where)))) {
       whereLen = where.GetIndex();
       if ((whereLen == text.Length)) {
         initialWhere.SetIndex(whereLen);
@@ -348,10 +348,10 @@ public sealed class DateConverter {
     }
     global::DripSharp.Runtime.JavaParsePosition where
       = new global::DripSharp.Runtime.JavaParsePosition(0);
-    global::DripSharp.PdfCarton.Util.DateConverter.skipOptionals(text, where, " ");
-    global::DripSharp.PdfCarton.Util.DateConverter.skipString(text, "D:", where);
+    global::DripSharp.PdfCarton.Util.DateConverter.SkipOptionals(text, where, " ");
+    global::DripSharp.PdfCarton.Util.DateConverter.SkipString(text, "D:", where);
     global::System.DateTimeOffset? calendar
-      = global::DripSharp.PdfCarton.Util.DateConverter.parseDate(text, where);
+      = global::DripSharp.PdfCarton.Util.DateConverter.ParseDate(text, where);
     if (((calendar == default!) || (where.GetIndex() != text.Length))) {
       return default!;
     }

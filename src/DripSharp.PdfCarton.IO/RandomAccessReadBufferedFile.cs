@@ -69,12 +69,12 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
   }
 
   public virtual long GetPosition() {
-    this.checkClosed();
+    this.CheckClosed();
     return this.fileOffset;
   }
 
   public virtual void Seek(long position) {
-    this.checkClosed();
+    this.CheckClosed();
     if ((position < 0)) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid position ",
         position));
@@ -86,7 +86,7 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.pageCache, newPageOffset);
       if ((newPage == default!)) {
         this.fileChannel.position(newPageOffset);
-        newPage = this.readPage();
+        newPage = this.ReadPage();
         global::DripSharp.Runtime.JavaCompat.MapPut(this.pageCache, newPageOffset, newPage);
       }
       this.curPageOffset = newPageOffset;
@@ -96,7 +96,7 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
     this.offsetWithinPage = (int)(unchecked((this.fileOffset - this.curPageOffset)));
   }
 
-  private global::DripSharp.Runtime.JavaByteBuffer readPage() {
+  private global::DripSharp.Runtime.JavaByteBuffer ReadPage() {
     global::DripSharp.Runtime.JavaByteBuffer page;
     if ((this.lastRemovedCachePage != default!)) {
       page = this.lastRemovedCachePage;
@@ -117,7 +117,7 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
   }
 
   public virtual int Read() {
-    this.checkClosed();
+    this.CheckClosed();
     if ((this.fileOffset >= this.fileLength)) {
       return unchecked(-1);
     }
@@ -130,7 +130,7 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
   }
 
   public virtual int Read(byte[] b, int off, int len) {
-    this.checkClosed();
+    this.CheckClosed();
     if ((this.fileOffset >= this.fileLength)) {
       return unchecked(-1);
     }
@@ -172,7 +172,7 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
     return this.__field_isClosed;
   }
 
-  private void checkClosed() {
+  private void CheckClosed() {
     if (this.__field_isClosed) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),
         "DripSharp.PdfCarton.IO", "org.apache.pdfbox.io"), " already closed"));
@@ -185,7 +185,7 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
 
   public virtual global::DripSharp.PdfCarton.IO.RandomAccessReadView CreateView(long startPosition,
     long streamLength) {
-    this.checkClosed();
+    this.CheckClosed();
     long currentThreadID = global::DripSharp.Runtime.JavaThread.CurrentThread().getId();
     global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile randomAccessReadBufferedFile
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.rafCopies, currentThreadID);

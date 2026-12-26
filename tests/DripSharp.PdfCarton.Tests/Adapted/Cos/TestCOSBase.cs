@@ -7,14 +7,14 @@ namespace DripSharp.PdfCarton.Cos;
 public abstract class TestCOSBase {
   protected internal static global::DripSharp.PdfCarton.Cos.COSBase __field_TestCOSBase = null!;
 
-  internal virtual void testGetCOSObject() {
+  internal virtual void TestGetCOSObject() {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase,
       global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.GetCOSObject(), null);
   }
 
-  internal abstract void testAccept();
+  internal abstract void TestAccept();
 
-  internal virtual void testIsSetDirect() {
+  internal virtual void TestIsSetDirect() {
     global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.SetDirect(true);
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.IsDirect(),
       null);

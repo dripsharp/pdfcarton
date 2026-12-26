@@ -63,11 +63,11 @@ public class FDFAnnotationStamp : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnn
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("Generate and set the appearance dictionary to the stamp annotation"));
       base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ap,
-        this.parseStampAnnotationAppearanceXML(appearanceEl));
+        this.ParseStampAnnotationAppearanceXML(appearanceEl));
     }
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSDictionary parseStampAnnotationAppearanceXML(global::System.Xml.XmlElement appearanceXML) {
+  private global::DripSharp.PdfCarton.Cos.COSDictionary ParseStampAnnotationAppearanceXML(global::System.Xml.XmlElement appearanceXML) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.N,
@@ -97,7 +97,7 @@ public class FDFAnnotationStamp : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnn
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(parentAttrKey,
             " => Process "), child.GetAttribute("KEY")),
             " item in the dictionary after processing the "), childTagName)));
-          dictionary.SetItem(child.GetAttribute("KEY"), this.parseStreamElement(child));
+          dictionary.SetItem(child.GetAttribute("KEY"), this.ParseStreamElement(child));
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(parentAttrKey,
             " => Set "), child.GetAttribute("KEY"))));
@@ -111,7 +111,7 @@ public class FDFAnnotationStamp : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnn
     return dictionary;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSStream parseStreamElement(global::System.Xml.XmlElement streamEl) {
+  private global::DripSharp.PdfCarton.Cos.COSStream ParseStreamElement(global::System.Xml.XmlElement streamEl) {
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Parse ",
       streamEl.GetAttribute("KEY")), " Stream")));
@@ -168,21 +168,21 @@ public class FDFAnnotationStamp : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnn
             break;
           case var __case_232_26_0 when global::System.Object.Equals(__case_232_26_0, "ARRAY"):
             stream.SetItem(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(childAttrKey),
-              this.parseArrayElement(child));
+              this.ParseArrayElement(child));
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(parentAttrKey,
               " => Set "), childAttrKey)));
             break;
           case var __case_236_26_0 when global::System.Object.Equals(__case_236_26_0, "DICT"):
             stream.SetItem(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(childAttrKey),
-              this.parseDictElement(child));
+              this.ParseDictElement(child));
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(parentAttrKey,
               " => Set "), childAttrKey)));
             break;
           case var __case_240_26_0 when global::System.Object.Equals(__case_240_26_0, "STREAM"):
             stream.SetItem(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(childAttrKey),
-              this.parseStreamElement(child));
+              this.ParseStreamElement(child));
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(parentAttrKey,
               " => Set "), childAttrKey)));
@@ -255,7 +255,7 @@ public class FDFAnnotationStamp : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnn
     return stream;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSArray parseArrayElement(global::System.Xml.XmlElement arrayEl) {
+  private global::DripSharp.PdfCarton.Cos.COSArray ParseArrayElement(global::System.Xml.XmlElement arrayEl) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Parse ",
@@ -314,19 +314,19 @@ public class FDFAnnotationStamp : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnn
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(parentAttrKey,
               " value("), i), "): "), childAttrVal)));
-            array.Add(this.parseDictElement(child));
+            array.Add(this.ParseDictElement(child));
             break;
           case var __case_342_26_0 when global::System.Object.Equals(__case_342_26_0, "STREAM"):
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(parentAttrKey,
               " value("), i), "): "), childAttrVal)));
-            array.Add(this.parseStreamElement(child));
+            array.Add(this.ParseStreamElement(child));
             break;
           case var __case_346_26_0 when global::System.Object.Equals(__case_346_26_0, "ARRAY"):
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(parentAttrKey,
               " value("), i), "): "), childAttrVal)));
-            array.Add(this.parseArrayElement(child));
+            array.Add(this.ParseArrayElement(child));
             break;
           default:
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
@@ -339,7 +339,7 @@ public class FDFAnnotationStamp : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnn
     return array;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSDictionary parseDictElement(global::System.Xml.XmlElement dictEl) {
+  private global::DripSharp.PdfCarton.Cos.COSDictionary ParseDictElement(global::System.Xml.XmlElement dictEl) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Parse ",
@@ -367,7 +367,7 @@ public class FDFAnnotationStamp : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnn
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(parentAttrKey,
               " => Handling DICT element with key: "), childAttrKey)));
             dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(childAttrKey),
-              this.parseDictElement(child));
+              this.ParseDictElement(child));
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(parentAttrKey,
               " => Set "), childAttrKey)));
@@ -377,7 +377,7 @@ public class FDFAnnotationStamp : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnn
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(parentAttrKey,
               " => Handling STREAM element with key: "), childAttrKey)));
             dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(childAttrKey),
-              this.parseStreamElement(child));
+              this.ParseStreamElement(child));
             break;
           case var __case_394_26_0 when global::System.Object.Equals(__case_394_26_0, "NAME"):
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
@@ -412,7 +412,7 @@ public class FDFAnnotationStamp : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnn
             break;
           case var __case_411_26_0 when global::System.Object.Equals(__case_411_26_0, "ARRAY"):
             dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(childAttrKey),
-              this.parseArrayElement(child));
+              this.ParseArrayElement(child));
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationStamp.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(parentAttrKey,
               " => Set "), childAttrKey)));

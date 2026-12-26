@@ -77,9 +77,9 @@ internal class Token {
 
     private Kind() {}
 
-    public static Kind[] values()
+    public static Kind[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<Kind>();
-    public static Kind valueOf(string name)
+    public static Kind ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Kind>(name);
 
     public override string ToString()

@@ -34,7 +34,7 @@ public class FDFAnnotationLine : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnno
     string line
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(startCoords,
       ","), endCoords);
-    float[] values = this.parseRectangleAttributes(line, "Error: wrong amount of line coordinates");
+    float[] values = this.ParseRectangleAttributes(line, "Error: wrong amount of line coordinates");
     this.SetLine(values);
     string leaderLine = element.GetAttribute("leaderLength");
     if (((leaderLine != default!) && !((leaderLine.Length == 0)))) {
@@ -150,7 +150,7 @@ public class FDFAnnotationLine : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnno
   }
 
   public virtual global::DripSharp.PdfCarton.Drawing.RgbColor GetInteriorColor() {
-    return this.getColor(global::DripSharp.PdfCarton.Cos.COSName.Ic);
+    return this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Ic);
   }
 
   public void SetCaption(bool cap) {

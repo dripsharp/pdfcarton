@@ -16,7 +16,7 @@ public class MetadataValidationProcess
       global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata;
       global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser builder
         = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser(); {
-        global::System.IO.Stream @is = this.getXpacket(document, ctx);
+        global::System.IO.Stream @is = this.GetXpacket(document, ctx);
         global::System.Exception __dripsharpPrimary_69_30_0 = null!;
         try {
           metadata = builder.Parse(@is);
@@ -38,7 +38,7 @@ public class MetadataValidationProcess
           new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataXpacketDeprecated,
           "encoding attribute is forbidden"));
       }
-      this.checkThumbnails(ctx, metadata);
+      this.CheckThumbnails(ctx, metadata);
       this.AddValidationErrors(ctx,
         new global::DripSharp.PdfCarton.Preflight.Metadata.SynchronizedMetaDataValidation().ValidateMetadataSynchronization(document,
         metadata));
@@ -120,7 +120,7 @@ public class MetadataValidationProcess
     }
   }
 
-  private void checkThumbnails(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
+  private void CheckThumbnails(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
     global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) {
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp = metadata.GetXMPBasicSchema();
     if ((xmp == default!)) {
@@ -138,10 +138,10 @@ public class MetadataValidationProcess
     if ((tbProp == default!)) {
       return;
     }
-    global::DripSharp.Runtime.JavaCompat.ForEach(tbProp, (tb) => this.checkThumbnail(tb, ctx));
+    global::DripSharp.Runtime.JavaCompat.ForEach(tbProp, (tb) => this.CheckThumbnail(tb, ctx));
   }
 
-  private void checkThumbnail(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType tb,
+  private void CheckThumbnail(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType tb,
     global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
     byte[] binImage;
     try {
@@ -152,7 +152,7 @@ public class MetadataValidationProcess
         "xapGImg:image is not correct base64 encoding"));
       return;
     }
-    if (!(this.hasJpegMagicNumber(binImage))) {
+    if (!(this.HasJpegMagicNumber(binImage))) {
       this.AddValidationError(ctx,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataFormat,
         "xapGImg:image decoded base64 content is not in JPEG format"));
@@ -187,7 +187,7 @@ public class MetadataValidationProcess
     }
   }
 
-  private bool hasJpegMagicNumber(byte[] binImage) {
+  private bool HasJpegMagicNumber(byte[] binImage) {
     if ((binImage.Length < 4)) {
       return false;
     }
@@ -196,7 +196,7 @@ public class MetadataValidationProcess
       && ((int)((sbyte)(binImage[unchecked((binImage.Length - 1))])) == 217));
   }
 
-  private global::System.IO.Stream getXpacket(global::DripSharp.PdfCarton.PdModel.PDDocument document,
+  private global::System.IO.Stream GetXpacket(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
     global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = document.GetDocumentCatalog();
     global::DripSharp.PdfCarton.PdModel.Common.PDMetadata metadata = catalog.GetMetadata();

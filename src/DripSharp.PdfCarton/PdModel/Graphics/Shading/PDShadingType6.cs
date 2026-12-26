@@ -23,14 +23,14 @@ public class PDShadingType6
     return new global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Type6ShadingPaint(this, matrix);
   }
 
-  protected internal override global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Patch generatePatch(global::DripSharp.PdfCarton.Drawing.Point2D[] points,
+  protected internal override global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Patch GeneratePatch(global::DripSharp.PdfCarton.Drawing.Point2D[] points,
     float[][] color) {
     return new global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CoonsPatch(points, color);
   }
 
   public override global::SkiaSharp.SKRect GetBounds(global::SkiaSharp.SKMatrix xform,
     global::DripSharp.PdfCarton.Util.Matrix matrix) {
-    return this.getBounds(xform, matrix, 12);
+    return this.GetBounds(xform, matrix, 12);
   }
 
   static PDShadingType6() {

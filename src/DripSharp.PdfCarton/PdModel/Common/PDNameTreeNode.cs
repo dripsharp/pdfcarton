@@ -35,7 +35,7 @@ public abstract class PDNameTreeNode<T>
 
   public virtual void SetParent(global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<T> parentNode) {
     this.parent = parentNode;
-    this.calculateLimits();
+    this.CalculateLimits();
   }
 
   public virtual bool IsRootNode() {
@@ -85,10 +85,10 @@ public abstract class PDNameTreeNode<T>
       this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Limits,
         (global::DripSharp.PdfCarton.Cos.COSBase)default!);
     }
-    this.calculateLimits();
+    this.CalculateLimits();
   }
 
-  private void calculateLimits() {
+  private void CalculateLimits() {
     if (this.IsRootNode()) {
       this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Limits,
         (global::DripSharp.PdfCarton.Cos.COSBase)default!);
@@ -102,9 +102,9 @@ public abstract class PDNameTreeNode<T>
           = global::DripSharp.Runtime.JavaCompat.ListGet(kids,
           unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(kids) - 1)));
         string lowerLimit__184_24 = firstKid.GetLowerLimit();
-        this.setLowerLimit(lowerLimit__184_24);
+        this.SetLowerLimit(lowerLimit__184_24);
         string upperLimit__186_24 = lastKid.GetUpperLimit();
-        this.setUpperLimit(upperLimit__186_24);
+        this.SetUpperLimit(upperLimit__186_24);
       } else {
         try {
           global::System.Collections.Generic.IDictionary<string, T> names = this.GetNames();
@@ -114,9 +114,9 @@ public abstract class PDNameTreeNode<T>
             string[] keys = global::DripSharp.Runtime.JavaCompat.CollectionToArray(strings,
               new string[strings.Count]);
             string lowerLimit__198_32 = keys[0];
-            this.setLowerLimit(lowerLimit__198_32);
+            this.SetLowerLimit(lowerLimit__198_32);
             string upperLimit__200_32 = keys[unchecked((keys.Length - 1))];
-            this.setUpperLimit(upperLimit__200_32);
+            this.SetUpperLimit(upperLimit__200_32);
           } else {
             this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Limits,
               (global::DripSharp.PdfCarton.Cos.COSBase)default!);
@@ -212,7 +212,7 @@ public abstract class PDNameTreeNode<T>
         array.Add(global::DripSharp.Runtime.JavaCompat.MapGet(names, key));
       }
       this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Names, array);
-      this.calculateLimits();
+      this.CalculateLimits();
     }
   }
 
@@ -226,7 +226,7 @@ public abstract class PDNameTreeNode<T>
     return retval!;
   }
 
-  private void setUpperLimit(string upper) {
+  private void SetUpperLimit(string upper) {
     global::DripSharp.PdfCarton.Cos.COSArray arr
       = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Limits);
     if ((arr == default!)) {
@@ -248,7 +248,7 @@ public abstract class PDNameTreeNode<T>
     return retval!;
   }
 
-  private void setLowerLimit(string lower) {
+  private void SetLowerLimit(string lower) {
     global::DripSharp.PdfCarton.Cos.COSArray arr
       = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Limits);
     if ((arr == default!)) {

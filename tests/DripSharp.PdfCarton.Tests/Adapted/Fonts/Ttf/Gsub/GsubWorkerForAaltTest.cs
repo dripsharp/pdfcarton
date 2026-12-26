@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
 public class GsubWorkerForAaltTest {
-  internal virtual void testFoglihtenNo07() {
+  internal virtual void TestFoglihtenNo07() {
     global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmapLookup;
     global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker gsubWorkerForAlt; {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf
@@ -25,11 +25,11 @@ public class GsubWorkerForAaltTest {
     }
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.AsList<int>(1139,
       1562, 1477),
-      gsubWorkerForAlt.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      gsubWorkerForAlt.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Abc"), cmapLookup)), null);
   }
 
-  private global::System.Collections.Generic.IList<int> getGlyphIds(string word,
+  private global::System.Collections.Generic.IList<int> GetGlyphIds(string word,
     global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmapLookup) {
     global::System.Collections.Generic.IList<int> originalGlyphIds
       = new global::System.Collections.Generic.List<int>();
@@ -44,7 +44,7 @@ public class GsubWorkerForAaltTest {
   [Xunit.Fact]
   public void __Upstream_4107968550_cd26e3f76985e407() {
     try {
-      this.testFoglihtenNo07();
+      this.TestFoglihtenNo07();
     } finally {
     }
   }

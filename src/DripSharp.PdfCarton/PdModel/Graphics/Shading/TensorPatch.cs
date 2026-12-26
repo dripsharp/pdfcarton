@@ -11,12 +11,12 @@ namespace DripSharp.PdfCarton.PdModel.Graphics.Shading;
 internal class TensorPatch : global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Patch {
   protected internal TensorPatch(global::DripSharp.PdfCarton.Drawing.Point2D[] tcp, float[][] color)
   : base(color) {
-    base.ControlPoints = this.reshapeControlPoints(tcp);
-    base.Level = this.calcLevel();
-    base.ListOfTriangles = this.getTriangles();
+    base.ControlPoints = this.ReshapeControlPoints(tcp);
+    base.Level = this.CalcLevel();
+    base.ListOfTriangles = this.GetTriangles();
   }
 
-  private global::DripSharp.PdfCarton.Drawing.Point2D[][] reshapeControlPoints(global::DripSharp.PdfCarton.Drawing.Point2D[] tcp) {
+  private global::DripSharp.PdfCarton.Drawing.Point2D[][] ReshapeControlPoints(global::DripSharp.PdfCarton.Drawing.Point2D[] tcp) {
     global::DripSharp.PdfCarton.Drawing.Point2D[][] square
       = global::DripSharp.Runtime.JavaCompat.NewJaggedArray<global::DripSharp.PdfCarton.Drawing.Point2D>(4,
       4);
@@ -34,7 +34,7 @@ internal class TensorPatch : global::DripSharp.PdfCarton.PdModel.Graphics.Shadin
     return square;
   }
 
-  private int[] calcLevel() {
+  private int[] CalcLevel() {
     int[] l = new int[] { 4, 4 };
     global::DripSharp.PdfCarton.Drawing.Point2D[] ctlC1 = new global::DripSharp.PdfCarton.Drawing.Point2D[4];
     global::DripSharp.PdfCarton.Drawing.Point2D[] ctlC2 = new global::DripSharp.PdfCarton.Drawing.Point2D[4];
@@ -43,10 +43,10 @@ internal class TensorPatch : global::DripSharp.PdfCarton.PdModel.Graphics.Shadin
       ctlC2[j] = base.ControlPoints[j][3];
     }
     if ((this.IsEdgeALine(ctlC1) && this.IsEdgeALine(ctlC2))) {
-      if ((((this.isOnSameSideCC(base.ControlPoints[1][1])
-        || this.isOnSameSideCC(base.ControlPoints[1][2]))
-        || this.isOnSameSideCC(base.ControlPoints[2][1]))
-        || this.isOnSameSideCC(base.ControlPoints[2][2]))) {} else {
+      if ((((this.IsOnSameSideCC(base.ControlPoints[1][1])
+        || this.IsOnSameSideCC(base.ControlPoints[1][2]))
+        || this.IsOnSameSideCC(base.ControlPoints[2][1]))
+        || this.IsOnSameSideCC(base.ControlPoints[2][2]))) {} else {
         double lc1 = this.GetLen(ctlC1[0], ctlC1[3]);
         double lc2 = this.GetLen(ctlC2[0], ctlC2[3]);
         if (((lc1 > 800) || (lc2 > 800))) {} else {
@@ -63,10 +63,10 @@ internal class TensorPatch : global::DripSharp.PdfCarton.PdModel.Graphics.Shadin
       }
     }
     if ((this.IsEdgeALine(base.ControlPoints[0]) && this.IsEdgeALine(base.ControlPoints[3]))) {
-      if ((((this.isOnSameSideDD(base.ControlPoints[1][1])
-        || this.isOnSameSideDD(base.ControlPoints[1][2]))
-        || this.isOnSameSideDD(base.ControlPoints[2][1]))
-        || this.isOnSameSideDD(base.ControlPoints[2][2]))) {} else {
+      if ((((this.IsOnSameSideDD(base.ControlPoints[1][1])
+        || this.IsOnSameSideDD(base.ControlPoints[1][2]))
+        || this.IsOnSameSideDD(base.ControlPoints[2][1]))
+        || this.IsOnSameSideDD(base.ControlPoints[2][2]))) {} else {
         double ld1 = this.GetLen(base.ControlPoints[0][0], base.ControlPoints[0][3]);
         double ld2 = this.GetLen(base.ControlPoints[3][0], base.ControlPoints[3][3]);
         if (((ld1 > 800) || (ld2 > 800))) {} else {
@@ -85,21 +85,21 @@ internal class TensorPatch : global::DripSharp.PdfCarton.PdModel.Graphics.Shadin
     return l;
   }
 
-  private bool isOnSameSideCC(global::DripSharp.PdfCarton.Drawing.Point2D p) {
+  private bool IsOnSameSideCC(global::DripSharp.PdfCarton.Drawing.Point2D p) {
     double cc = (this.EdgeEquationValue(p, base.ControlPoints[0][0], base.ControlPoints[3][0])
       * this.EdgeEquationValue(p, base.ControlPoints[0][3], base.ControlPoints[3][3]));
     return (cc > 0);
   }
 
-  private bool isOnSameSideDD(global::DripSharp.PdfCarton.Drawing.Point2D p) {
+  private bool IsOnSameSideDD(global::DripSharp.PdfCarton.Drawing.Point2D p) {
     double dd = (this.EdgeEquationValue(p, base.ControlPoints[0][0], base.ControlPoints[0][3])
       * this.EdgeEquationValue(p, base.ControlPoints[3][0], base.ControlPoints[3][3]));
     return (dd > 0);
   }
 
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> getTriangles() {
+  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> GetTriangles() {
     global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CoordinateColorPair[][] patchCC
-      = this.getPatchCoordinatesColor();
+      = this.GetPatchCoordinatesColor();
     return this.GetShadedTriangles(patchCC);
   }
 
@@ -130,11 +130,11 @@ internal class TensorPatch : global::DripSharp.PdfCarton.PdModel.Graphics.Shadin
     return implicitEdge;
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CoordinateColorPair[][] getPatchCoordinatesColor() {
+  private global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CoordinateColorPair[][] GetPatchCoordinatesColor() {
     int numberOfColorComponents = base.CornerColor[0].Length;
-    double[][] bernsteinPolyU = this.getBernsteinPolynomials(base.Level[0]);
+    double[][] bernsteinPolyU = this.GetBernsteinPolynomials(base.Level[0]);
     int szU = bernsteinPolyU[0].Length;
-    double[][] bernsteinPolyV = this.getBernsteinPolynomials(base.Level[1]);
+    double[][] bernsteinPolyV = this.GetBernsteinPolynomials(base.Level[1]);
     int szV = bernsteinPolyV[0].Length;
     global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CoordinateColorPair[][] patchCC
       = global::DripSharp.Runtime.JavaCompat.NewJaggedArray<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CoordinateColorPair>(szV,
@@ -171,7 +171,7 @@ internal class TensorPatch : global::DripSharp.PdfCarton.PdModel.Graphics.Shadin
     return patchCC;
   }
 
-  private double[][] getBernsteinPolynomials(int lvl) {
+  private double[][] GetBernsteinPolynomials(int lvl) {
     int sz = unchecked(((1 << unchecked((int)(lvl))) + 1));
     double[][] poly = global::DripSharp.Runtime.JavaCompat.NewJaggedArray<double>(4, sz);
     double step = ((double)1.0D / unchecked((sz - 1)));

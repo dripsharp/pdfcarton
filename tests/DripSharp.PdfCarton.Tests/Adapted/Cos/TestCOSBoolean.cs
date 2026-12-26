@@ -9,17 +9,17 @@ public class TestCOSBoolean : global::DripSharp.PdfCarton.Cos.TestCOSBase {
 
   internal readonly global::DripSharp.PdfCarton.Cos.COSBoolean cosBooleanFalse;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase
       = global::DripSharp.PdfCarton.Cos.COSBoolean.True;
   }
 
-  internal virtual void testGetValue() {
+  internal virtual void TestGetValue() {
     global::DripSharp.Testing.JavaAssertions.True(this.cosBooleanTrue.GetValue(), null);
     global::DripSharp.Testing.JavaAssertions.False(this.cosBooleanFalse.GetValue(), null);
   }
 
-  internal virtual void testGetValueAsObject() {
+  internal virtual void TestGetValueAsObject() {
     global::DripSharp.Testing.JavaAssertions.True((this.cosBooleanTrue.GetValueAsObject() is bool),
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(true, this.cosBooleanTrue.GetValueAsObject(),
@@ -30,14 +30,14 @@ public class TestCOSBoolean : global::DripSharp.PdfCarton.Cos.TestCOSBase {
       null);
   }
 
-  internal virtual void testGetBoolean() {
+  internal virtual void TestGetBoolean() {
     global::DripSharp.Testing.JavaAssertions.Equal(this.cosBooleanTrue,
       global::DripSharp.PdfCarton.Cos.COSBoolean.GetBoolean((bool?)(true)), null);
     global::DripSharp.Testing.JavaAssertions.Equal(this.cosBooleanFalse,
       global::DripSharp.PdfCarton.Cos.COSBoolean.GetBoolean((bool?)(false)), null);
   }
 
-  internal virtual void testEquals() {
+  internal virtual void TestEquals() {
     global::DripSharp.PdfCarton.Cos.COSBoolean test1
       = global::DripSharp.PdfCarton.Cos.COSBoolean.True;
     global::DripSharp.PdfCarton.Cos.COSBoolean test2
@@ -62,7 +62,7 @@ public class TestCOSBoolean : global::DripSharp.PdfCarton.Cos.TestCOSBase {
       global::DripSharp.PdfCarton.Cos.COSBoolean.False, null);
   }
 
-  internal override void testAccept() {
+  internal override void TestAccept() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream outStream
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     global::DripSharp.PdfCarton.PdfWriter.COSWriter visitor
@@ -83,7 +83,7 @@ public class TestCOSBoolean : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testAccept();
+      this.TestAccept();
     } finally {
     }
   }
@@ -93,7 +93,7 @@ public class TestCOSBoolean : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testEquals();
+      this.TestEquals();
     } finally {
     }
   }
@@ -103,7 +103,7 @@ public class TestCOSBoolean : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testGetBoolean();
+      this.TestGetBoolean();
     } finally {
     }
   }
@@ -113,7 +113,7 @@ public class TestCOSBoolean : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testGetCOSObject();
+      this.TestGetCOSObject();
     } finally {
     }
   }
@@ -123,7 +123,7 @@ public class TestCOSBoolean : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testGetValue();
+      this.TestGetValue();
     } finally {
     }
   }
@@ -133,7 +133,7 @@ public class TestCOSBoolean : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testGetValueAsObject();
+      this.TestGetValueAsObject();
     } finally {
     }
   }
@@ -143,7 +143,7 @@ public class TestCOSBoolean : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testIsSetDirect();
+      this.TestIsSetDirect();
     } finally {
     }
   }
@@ -151,7 +151,7 @@ public class TestCOSBoolean : global::DripSharp.PdfCarton.Cos.TestCOSBase {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

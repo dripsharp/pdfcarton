@@ -10462,7 +10462,7 @@ public sealed class RenderingBitmapLifetimeTests
                     AssertUnchangedButPageImage(live, bytes, renderer, $"page {page} as {name}");
                 }
         }
-        Assert.True(renderer.getPageImage() is not null,
+        Assert.True(renderer.GetPageImage() is not null,
             "the renderer no longer holds the page image of its last render.");
 
         // Printing rasterizes each page into an image of its own first, at
@@ -10683,10 +10683,10 @@ public sealed class RenderingBitmapLifetimeTests
         using var document = Loader.LoadPDF(Signed(Fixture()));
         var renderer = new PDFRenderer(document);
         var image = renderer.RenderImage(OneMaskedFill, 2, ImageType.Argb);
-            Assert.Same(image, renderer.getPageImage());
+            Assert.Same(image, renderer.GetPageImage());
         var blended = renderer.RenderImage(GroupsAndBlending, 2, ImageType.Rgb);
         {
-            var pageImage = renderer.getPageImage();
+            var pageImage = renderer.GetPageImage();
             Assert.NotSame(blended, pageImage);
             Assert.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB,
                 global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(pageImage));
@@ -10828,7 +10828,7 @@ public sealed class RenderingBitmapLifetimeTests
     // renderer keeps (PDFRenderer.getPageImage, unless already disposed).
     private static (long Live, long Bytes) CountersButPageImage(PDFRenderer renderer)
     {
-        var kept = renderer.getPageImage();
+        var kept = renderer.GetPageImage();
         var held = kept is not null;
         return (CompatPixels.LiveCount - (held ? 1 : 0),
             CompatPixels.OutstandingBytes - (held && kept!.HasPixels ? kept.ByteCount : 0));

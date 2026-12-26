@@ -66,13 +66,13 @@ public sealed class PDLab
 
   public override float[] ToRGB(float[] value) {
     float lstar = ((value[0] + 16.0F) * ((float)1.0F / (float)116.0F));
-    float x = (base.WpX * this.inverse((lstar + (value[1] * ((float)1.0F / (float)500.0F)))));
-    float y = (base.WpY * this.inverse(lstar));
-    float z = (base.WpZ * this.inverse((lstar - (value[2] * ((float)1.0F / (float)200.0F)))));
+    float x = (base.WpX * this.Inverse((lstar + (value[1] * ((float)1.0F / (float)500.0F)))));
+    float y = (base.WpY * this.Inverse(lstar));
+    float z = (base.WpZ * this.Inverse((lstar - (value[2] * ((float)1.0F / (float)200.0F)))));
     return this.ConvXYZtoRGB(x, y, z);
   }
 
-  private float inverse(float x) {
+  private float Inverse(float x) {
     if ((x > ((double)6.0D / (double)29.0D))) {
       return ((x * x) * x);
     } else {
@@ -100,7 +100,7 @@ public sealed class PDLab
     return this.initialColor;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSArray getDefaultRangeArray() {
+  private global::DripSharp.PdfCarton.Cos.COSArray GetDefaultRangeArray() {
     global::DripSharp.PdfCarton.Cos.COSFloat minus100
       = new global::DripSharp.PdfCarton.Cos.COSFloat(-100.0F);
     global::DripSharp.PdfCarton.Cos.COSFloat plus100
@@ -117,7 +117,7 @@ public sealed class PDLab
     global::DripSharp.PdfCarton.Cos.COSArray rangeArray
       = base.Dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Range);
     if ((rangeArray == default!)) {
-      rangeArray = this.getDefaultRangeArray();
+      rangeArray = this.GetDefaultRangeArray();
     }
     return new global::DripSharp.PdfCarton.PdModel.Common.PDRange(rangeArray, 0);
   }
@@ -126,25 +126,25 @@ public sealed class PDLab
     global::DripSharp.PdfCarton.Cos.COSArray rangeArray
       = base.Dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Range);
     if ((rangeArray == default!)) {
-      rangeArray = this.getDefaultRangeArray();
+      rangeArray = this.GetDefaultRangeArray();
     }
     return new global::DripSharp.PdfCarton.PdModel.Common.PDRange(rangeArray, 1);
   }
 
   public void SetARange(global::DripSharp.PdfCarton.PdModel.Common.PDRange range) {
-    this.setComponentRangeArray(range, 0);
+    this.SetComponentRangeArray(range, 0);
   }
 
   public void SetBRange(global::DripSharp.PdfCarton.PdModel.Common.PDRange range) {
-    this.setComponentRangeArray(range, 2);
+    this.SetComponentRangeArray(range, 2);
   }
 
-  private void setComponentRangeArray(global::DripSharp.PdfCarton.PdModel.Common.PDRange range,
+  private void SetComponentRangeArray(global::DripSharp.PdfCarton.PdModel.Common.PDRange range,
     int index) {
     global::DripSharp.PdfCarton.Cos.COSArray rangeArray
       = base.Dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Range);
     if ((rangeArray == default!)) {
-      rangeArray = this.getDefaultRangeArray();
+      rangeArray = this.GetDefaultRangeArray();
     }
     if ((range == default!)) {
       rangeArray.Set(index, new global::DripSharp.PdfCarton.Cos.COSFloat((float)(unchecked(-100))));

@@ -11,7 +11,7 @@ public class PDFieldTest {
 
   private global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField textField = null!;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.document = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     this.acroForm
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(this.document);
@@ -19,11 +19,11 @@ public class PDFieldTest {
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm);
   }
 
-  internal virtual void tearDown() {
+  internal virtual void TearDown() {
     this.document.Dispose();
   }
 
-  internal virtual void testPartialName() {
+  internal virtual void TestPartialName() {
     global::DripSharp.Testing.JavaAssertions.Null(this.textField.GetPartialName(), null);
     string testName = "testField";
     this.textField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -35,14 +35,14 @@ public class PDFieldTest {
     global::DripSharp.Testing.JavaAssertions.Equal(newName, this.textField.GetPartialName(), null);
   }
 
-  internal virtual void testSetPartialNameNull() {
+  internal virtual void TestSetPartialNameNull() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
       => this.textField.SetPartialName((string)default!),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Setting partial name to null should not throw an exception"));
   }
 
-  internal virtual void testPartialNameWithPeriodThrows() {
+  internal virtual void TestPartialNameWithPeriodThrows() {
     string nameWithPeriod = "test.field";
     global::System.ArgumentException exception
       = global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
@@ -52,19 +52,19 @@ public class PDFieldTest {
       "period character"), null);
   }
 
-  internal virtual void testFullyQualifiedName() {
+  internal virtual void TestFullyQualifiedName() {
     this.textField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "childField"));
     string fullyQualifiedName = this.textField.GetFullyQualifiedName();
     global::DripSharp.Testing.JavaAssertions.Equal("childField", fullyQualifiedName, null);
   }
 
-  internal virtual void testFullyQualifiedNameNullPartialName() {
+  internal virtual void TestFullyQualifiedNameNullPartialName() {
     string fullyQualifiedName = this.textField.GetFullyQualifiedName();
     global::DripSharp.Testing.JavaAssertions.Null(fullyQualifiedName, null);
   }
 
-  internal virtual void testFullyQualifiedNameWithParent() {
+  internal virtual void TestFullyQualifiedNameWithParent() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField parentField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField(this.acroForm);
     parentField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -79,7 +79,7 @@ public class PDFieldTest {
       null);
   }
 
-  internal virtual void testAlternateFieldName() {
+  internal virtual void TestAlternateFieldName() {
     global::DripSharp.Testing.JavaAssertions.Null(this.textField.GetAlternateFieldName(), null);
     string alternateName = "Alternate Name For Field";
     this.textField.SetAlternateFieldName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -93,7 +93,7 @@ public class PDFieldTest {
       this.textField.GetAlternateFieldName(), null);
   }
 
-  internal virtual void testMappingName() {
+  internal virtual void TestMappingName() {
     global::DripSharp.Testing.JavaAssertions.Null(this.textField.GetMappingName(), null);
     string mappingName = "mappingName";
     this.textField.SetMappingName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -107,7 +107,7 @@ public class PDFieldTest {
       null);
   }
 
-  internal virtual void testReadOnlyFlag() {
+  internal virtual void TestReadOnlyFlag() {
     global::DripSharp.Testing.JavaAssertions.False(this.textField.IsReadOnly(), null);
     this.textField.SetReadOnly(true);
     global::DripSharp.Testing.JavaAssertions.True(this.textField.IsReadOnly(), null);
@@ -115,7 +115,7 @@ public class PDFieldTest {
     global::DripSharp.Testing.JavaAssertions.False(this.textField.IsReadOnly(), null);
   }
 
-  internal virtual void testRequiredFlag() {
+  internal virtual void TestRequiredFlag() {
     global::DripSharp.Testing.JavaAssertions.False(this.textField.IsRequired(), null);
     this.textField.SetRequired(true);
     global::DripSharp.Testing.JavaAssertions.True(this.textField.IsRequired(), null);
@@ -123,7 +123,7 @@ public class PDFieldTest {
     global::DripSharp.Testing.JavaAssertions.False(this.textField.IsRequired(), null);
   }
 
-  internal virtual void testNoExportFlag() {
+  internal virtual void TestNoExportFlag() {
     global::DripSharp.Testing.JavaAssertions.False(this.textField.IsNoExport(), null);
     this.textField.SetNoExport(true);
     global::DripSharp.Testing.JavaAssertions.True(this.textField.IsNoExport(), null);
@@ -131,7 +131,7 @@ public class PDFieldTest {
     global::DripSharp.Testing.JavaAssertions.False(this.textField.IsNoExport(), null);
   }
 
-  internal virtual void testMultipleFlagsIndependently() {
+  internal virtual void TestMultipleFlagsIndependently() {
     this.textField.SetReadOnly(true);
     this.textField.SetRequired(true);
     this.textField.SetNoExport(false);
@@ -144,7 +144,7 @@ public class PDFieldTest {
     global::DripSharp.Testing.JavaAssertions.False(this.textField.IsNoExport(), null);
   }
 
-  internal virtual void testSetFieldFlagsZeroAndClearing() {
+  internal virtual void TestSetFieldFlagsZeroAndClearing() {
     this.textField.SetReadOnly(true);
     this.textField.SetRequired(true);
     this.textField.SetNoExport(true);
@@ -158,23 +158,23 @@ public class PDFieldTest {
     global::DripSharp.Testing.JavaAssertions.Equal(0, this.textField.GetFieldFlags(), null);
   }
 
-  internal virtual void testGetFieldType() {
+  internal virtual void TestGetFieldType() {
     string fieldType = this.textField.GetFieldType();
     global::DripSharp.Testing.JavaAssertions.NotNull(fieldType, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Tx", fieldType, null);
   }
 
-  internal virtual void testSetValueAndGetValueAsString() {
+  internal virtual void TestSetValueAndGetValueAsString() {
     global::DripSharp.Testing.JavaAssertions.Equal("", this.textField.GetValueAsString(), null);
   }
 
-  internal virtual void testGetWidgets() {
+  internal virtual void TestGetWidgets() {
     global::DripSharp.Testing.JavaAssertions.NotNull(this.textField.GetWidgets(), null);
     global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.textField.GetWidgets())
       >= 0), null);
   }
 
-  internal virtual void testGetActionsNonNull() {
+  internal virtual void TestGetActionsNonNull() {
     global::DripSharp.Testing.JavaAssertions.Null(this.textField.GetActions(), null);
     global::DripSharp.PdfCarton.Cos.COSDictionary aaDict
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
@@ -182,7 +182,7 @@ public class PDFieldTest {
     global::DripSharp.Testing.JavaAssertions.NotNull(this.textField.GetActions(), null);
   }
 
-  internal virtual void testToStringWithValue() {
+  internal virtual void TestToStringWithValue() {
     this.textField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "fieldWithValue"));
     string stringRepresentation = this.textField.ToString();
@@ -193,13 +193,13 @@ public class PDFieldTest {
       "fieldWithValue"), null);
   }
 
-  internal virtual void testGetAcroForm() {
+  internal virtual void TestGetAcroForm() {
     global::DripSharp.Testing.JavaAssertions.NotNull(this.textField.GetAcroForm(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(this.acroForm, this.textField.GetAcroForm(),
       null);
   }
 
-  internal virtual void testGetParent() {
+  internal virtual void TestGetParent() {
     global::DripSharp.Testing.JavaAssertions.Null(this.textField.GetParent(), null);
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField parent
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField(this.acroForm);
@@ -209,13 +209,13 @@ public class PDFieldTest {
     global::DripSharp.Testing.JavaAssertions.Equal(parent, childField.GetParent(), null);
   }
 
-  internal virtual void testGetCOSObject() {
+  internal virtual void TestGetCOSObject() {
     global::DripSharp.Testing.JavaAssertions.NotNull(this.textField.GetCOSObject(), null);
     global::DripSharp.Testing.JavaAssertions.True((this.textField.GetCOSObject() is global::DripSharp.PdfCarton.Cos.COSDictionary),
       null);
   }
 
-  internal virtual void testEquals() {
+  internal virtual void TestEquals() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField field1
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm);
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField field2
@@ -235,7 +235,7 @@ public class PDFieldTest {
     global::DripSharp.Testing.JavaAssertions.NotEqual(field1, "not a field", null);
   }
 
-  internal virtual void testHashCode() {
+  internal virtual void TestHashCode() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField field1
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm);
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField field2
@@ -249,7 +249,7 @@ public class PDFieldTest {
     global::DripSharp.Testing.JavaAssertions.Equal(hashCode1, hashCode2, null);
   }
 
-  internal virtual void testToString() {
+  internal virtual void TestToString() {
     this.textField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "myField"));
     string stringRepresentation = this.textField.ToString();
@@ -260,11 +260,11 @@ public class PDFieldTest {
       "PDTextField"), null);
   }
 
-  internal virtual void testGetActions() {
+  internal virtual void TestGetActions() {
     global::DripSharp.Testing.JavaAssertions.Null(this.textField.GetActions(), null);
   }
 
-  internal virtual void testMultiplePropertiesTogether() {
+  internal virtual void TestMultiplePropertiesTogether() {
     this.textField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "complexField"));
     this.textField.SetAlternateFieldName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -285,251 +285,251 @@ public class PDFieldTest {
 
   [Xunit.Fact]
   public void __Upstream_3708423037_ccaf19cca3e48cf9() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testAlternateFieldName();
+      this.TestAlternateFieldName();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3471735537_cf38b39770e93d56() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testEquals();
+      this.TestEquals();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0718170575_739dd6bd4ab960b7() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testFullyQualifiedName();
+      this.TestFullyQualifiedName();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1605213654_4f1a5980aca17463() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testFullyQualifiedNameNullPartialName();
+      this.TestFullyQualifiedNameNullPartialName();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2788362303_b275d94c12db26b2() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testFullyQualifiedNameWithParent();
+      this.TestFullyQualifiedNameWithParent();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1856799943_c7abed9f8670d0e1() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testGetAcroForm();
+      this.TestGetAcroForm();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1308530425_99a04f865b15335c() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testGetActions();
+      this.TestGetActions();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1951702203_6552e5b04a859862() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testGetActionsNonNull();
+      this.TestGetActionsNonNull();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3571534498_8609c6296a4feefc() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testGetCOSObject();
+      this.TestGetCOSObject();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0139220560_e756644e8e216fc7() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testGetFieldType();
+      this.TestGetFieldType();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3517778734_5dc5b7d722c58b32() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testGetParent();
+      this.TestGetParent();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3810671787_fc025227df573a2c() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testGetWidgets();
+      this.TestGetWidgets();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3009520333_9d8f935e91efe6c9() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testHashCode();
+      this.TestHashCode();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0307045511_e5138a0b2e515592() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testMappingName();
+      this.TestMappingName();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3021295522_9c179a6798327ab4() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testMultipleFlagsIndependently();
+      this.TestMultipleFlagsIndependently();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3302046959_f55447a4a0511a8b() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testMultiplePropertiesTogether();
+      this.TestMultiplePropertiesTogether();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0506939283_b2b555a1767530b9() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testNoExportFlag();
+      this.TestNoExportFlag();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2199929786_ee3225d8a705f558() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testPartialName();
+      this.TestPartialName();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0491545390_86be84a337b68ac4() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testPartialNameWithPeriodThrows();
+      this.TestPartialNameWithPeriodThrows();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3956994720_a6c311d67f5b8b78() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testReadOnlyFlag();
+      this.TestReadOnlyFlag();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1549469021_0eb375e3111ce515() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testRequiredFlag();
+      this.TestRequiredFlag();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_4158908327_25b11a5e935f4677() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testSetFieldFlagsZeroAndClearing();
+      this.TestSetFieldFlagsZeroAndClearing();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0262190356_522ea2819f2d440c() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testSetValueAndGetValueAsString();
+      this.TestSetValueAndGetValueAsString();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1084901662_0c51109f9de73ad4() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testToString();
+      this.TestToString();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0499430605_4d7eef1292b35e5c() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testToStringWithValue();
+      this.TestToStringWithValue();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 }

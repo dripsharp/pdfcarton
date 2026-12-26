@@ -23,18 +23,18 @@ public class PDCircleAppearanceHandler
   }
 
   public override void GenerateNormalAppearance() {
-    float lineWidth = this.getLineWidth();
+    float lineWidth = this.GetLineWidth();
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationCircle annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationCircle)(this.getAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationCircle)(this.GetAnnotation()!);
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream
-          = this.getNormalAppearanceAsContentStream();
+          = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_59_40_0 = null!;
         try {
-          bool hasStroke = contentStream.SetStrokingColorOnDemand(this.getColor());
+          bool hasStroke = contentStream.SetStrokingColorOnDemand(this.GetColor());
           bool hasBackground
             = contentStream.SetNonStrokingColorOnDemand(annotation.GetInteriorColor());
-          this.setOpacity(contentStream, annotation.GetConstantOpacity());
+          this.SetOpacity(contentStream, annotation.GetConstantOpacity());
           contentStream.SetBorderLine(lineWidth, annotation.GetBorderStyle(),
             annotation.GetBorder());
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary borderEffect
@@ -44,17 +44,17 @@ public class PDCircleAppearanceHandler
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary.StyleCloudy))) {
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder cloudyBorder
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder(contentStream,
-              (double)(borderEffect.GetIntensity()), (double)(lineWidth), this.getRectangle());
-            cloudyBorder.createCloudyEllipse(annotation.GetRectDifference());
-            annotation.SetRectangle(cloudyBorder.getRectangle());
-            annotation.SetRectDifference(cloudyBorder.getRectDifference());
+              (double)(borderEffect.GetIntensity()), (double)(lineWidth), this.GetRectangle());
+            cloudyBorder.CreateCloudyEllipse(annotation.GetRectDifference());
+            annotation.SetRectangle(cloudyBorder.GetRectangle());
+            annotation.SetRectDifference(cloudyBorder.GetRectDifference());
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream
               = annotation.GetNormalAppearanceStream();
-            appearanceStream.SetBBox(cloudyBorder.getBBox());
-            appearanceStream.SetMatrix(cloudyBorder.getMatrix());
+            appearanceStream.SetBBox(cloudyBorder.GetBBox());
+            appearanceStream.SetMatrix(cloudyBorder.GetMatrix());
           } else {
             global::DripSharp.PdfCarton.PdModel.Common.PDRectangle borderBox
-              = this.handleBorderBox(annotation, lineWidth);
+              = this.HandleBorderBox(annotation, lineWidth);
             float x0 = borderBox.GetLowerLeftX();
             float y0 = borderBox.GetLowerLeftY();
             float x1 = borderBox.GetUpperRightX();
@@ -90,9 +90,9 @@ public class PDCircleAppearanceHandler
 
   public override void GenerateDownAppearance() {}
 
-  internal virtual float getLineWidth() {
+  internal virtual float GetLineWidth() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup)(this.getAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup)(this.GetAnnotation()!);
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary bs
       = annotation.GetBorderStyle();
     if ((bs != default!)) {

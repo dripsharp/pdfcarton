@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Text;
 
 public class PDFTextStripperByAreaTest {
-  internal virtual void testSomeMethod() {
+  internal virtual void TestSomeMethod() {
     global::DripSharp.Runtime.JavaFile pdfFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "src/test/resources/input"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -63,7 +63,7 @@ public class PDFTextStripperByAreaTest {
   [Xunit.Fact]
   public void __Upstream_4277878055_5b0f17632c6ea298() {
     try {
-      this.testSomeMethod();
+      this.TestSomeMethod();
     } finally {
     }
   }

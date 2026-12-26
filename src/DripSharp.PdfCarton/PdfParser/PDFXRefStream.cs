@@ -30,14 +30,14 @@ public class PDFXRefStream {
       throw new global::System.ArgumentException("size is not set in xrefstream");
     }
     this.stream.SetLong(global::DripSharp.PdfCarton.Cos.COSName.Size, this.size);
-    global::System.Collections.Generic.IList<long> indexEntry = this.getIndexEntry();
+    global::System.Collections.Generic.IList<long> indexEntry = this.GetIndexEntry();
     global::DripSharp.PdfCarton.Cos.COSArray indexAsArray
       = new global::DripSharp.PdfCarton.Cos.COSArray();
     foreach (long i in indexEntry) {
       indexAsArray.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(i)));
     }
     this.stream.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Index, indexAsArray);
-    int[] wEntry = this.getWEntry();
+    int[] wEntry = this.GetWEntry();
     global::DripSharp.PdfCarton.Cos.COSArray wAsArray
       = new global::DripSharp.PdfCarton.Cos.COSArray();
     foreach (int j in wEntry) {
@@ -48,7 +48,7 @@ public class PDFXRefStream {
         = this.stream.CreateOutputStream(global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
       global::System.Exception __dripsharpPrimary_92_27_0 = null!;
       try {
-        this.writeStreamData(outputStream, wEntry);
+        this.WriteStreamData(outputStream, wEntry);
         outputStream.Flush();
       } catch (global::System.Exception __dripsharpCaught_92_27_0) {
         __dripsharpPrimary_92_27_0 = __dripsharpCaught_92_27_0;
@@ -97,7 +97,7 @@ public class PDFXRefStream {
     global::DripSharp.Runtime.JavaCompat.Add(this.streamData, entry);
   }
 
-  private int[] getWEntry() {
+  private int[] GetWEntry() {
     long[] wMax = new long[3];
     foreach (global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry entry in this.streamData) {
       wMax[0] = global::System.Math.Max(wMax[0], entry.GetFirstColumnValue());
@@ -118,7 +118,7 @@ public class PDFXRefStream {
     this.size = streamSize;
   }
 
-  private global::System.Collections.Generic.IList<long> getIndexEntry() {
+  private global::System.Collections.Generic.IList<long> GetIndexEntry() {
     global::System.Collections.Generic.List<long> linkedList
       = new global::System.Collections.Generic.List<long>();
     long? first = default!;
@@ -153,7 +153,7 @@ public class PDFXRefStream {
     return linkedList;
   }
 
-  private void writeNumber(global::System.IO.Stream os, long number, int bytes) {
+  private void WriteNumber(global::System.IO.Stream os, long number, int bytes) {
     byte[] buffer = new byte[bytes];
     for (int i__224_19 = 0; (i__224_19 < bytes); i__224_19++) {
       buffer[i__224_19] = unchecked((byte)(unchecked((byte)((number & 255)))));
@@ -165,17 +165,17 @@ public class PDFXRefStream {
     }
   }
 
-  private void writeStreamData(global::System.IO.Stream os, int[] w) {
+  private void WriteStreamData(global::System.IO.Stream os, int[] w) {
     global::DripSharp.Runtime.JavaCompat.SortList(this.streamData);
     global::DripSharp.PdfCarton.PdfParser.XRef.FreeXReference nullEntry
       = global::DripSharp.PdfCarton.PdfParser.XRef.FreeXReference.NullEntry;
-    this.writeNumber(os, nullEntry.GetFirstColumnValue(), w[0]);
-    this.writeNumber(os, nullEntry.GetSecondColumnValue(), w[1]);
-    this.writeNumber(os, nullEntry.GetThirdColumnValue(), w[2]);
+    this.WriteNumber(os, nullEntry.GetFirstColumnValue(), w[0]);
+    this.WriteNumber(os, nullEntry.GetSecondColumnValue(), w[1]);
+    this.WriteNumber(os, nullEntry.GetThirdColumnValue(), w[2]);
     foreach (global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry entry in this.streamData) {
-      this.writeNumber(os, entry.GetFirstColumnValue(), w[0]);
-      this.writeNumber(os, entry.GetSecondColumnValue(), w[1]);
-      this.writeNumber(os, entry.GetThirdColumnValue(), w[2]);
+      this.WriteNumber(os, entry.GetFirstColumnValue(), w[0]);
+      this.WriteNumber(os, entry.GetSecondColumnValue(), w[1]);
+      this.WriteNumber(os, entry.GetThirdColumnValue(), w[2]);
     }
   }
 }

@@ -25,7 +25,7 @@ public class PDFCloneUtility {
     this.destination = dest;
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.PDDocument getDestination() {
+  internal virtual global::DripSharp.PdfCarton.PdModel.PDDocument GetDestination() {
     return this.destination;
   }
 
@@ -42,19 +42,19 @@ public class PDFCloneUtility {
     if (global::DripSharp.Runtime.JavaCompat.CollectionContains(this.clonedValues, @base)) {
       return @base;
     }
-    retval = this.cloneCOSBaseForNewDocument(@base);
+    retval = this.CloneCOSBaseForNewDocument(@base);
     global::DripSharp.Runtime.JavaCompat.MapPut(this.clonedVersion, @base, retval);
     this.clonedValues.Add(retval);
     return global::DripSharp.Runtime.JavaCompat.CastReference<TCOSBASE>(retval);
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSBase cloneCOSBaseForNewDocument(global::DripSharp.PdfCarton.Cos.COSBase @base) {
+  private global::DripSharp.PdfCarton.Cos.COSBase CloneCOSBaseForNewDocument(global::DripSharp.PdfCarton.Cos.COSBase @base) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((@base is global::DripSharp.PdfCarton.Cos.COSObject)) {
       global::DripSharp.PdfCarton.Cos.COSBase clone
         = this.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSBase>(((global::DripSharp.PdfCarton.Cos.COSObject)(@base!)).GetObject());
       if (((clone is global::DripSharp.PdfCarton.Cos.COSArray clonedArray)
-        && containsArray(clonedArray))) {
+        && ContainsArray(clonedArray))) {
         // It was an object of its own, so others may refer to it as well. Writing it out
         // for each of them could double the size at every level of such arrays.
         clonedArray.SetDirect(false);
@@ -62,18 +62,18 @@ public class PDFCloneUtility {
       return clone;
     }
     if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
-      return this.cloneCOSArray((global::DripSharp.PdfCarton.Cos.COSArray)(@base!));
+      return this.CloneCOSArray((global::DripSharp.PdfCarton.Cos.COSArray)(@base!));
     }
     if ((@base is global::DripSharp.PdfCarton.Cos.COSStream)) {
-      return this.cloneCOSStream((global::DripSharp.PdfCarton.Cos.COSStream)(@base!));
+      return this.CloneCOSStream((global::DripSharp.PdfCarton.Cos.COSStream)(@base!));
     }
     if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-      return this.cloneCOSDictionary((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!));
+      return this.CloneCOSDictionary((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!));
     }
     return @base;
   }
 
-  private static bool containsArray(global::DripSharp.PdfCarton.Cos.COSArray array) {
+  private static bool ContainsArray(global::DripSharp.PdfCarton.Cos.COSArray array) {
     for (int i = 0; (i < array.Size()); i++) {
       if ((array.Get(i) is global::DripSharp.PdfCarton.Cos.COSArray)) {
         return true;
@@ -82,14 +82,14 @@ public class PDFCloneUtility {
     return false;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSArray cloneCOSArray(global::DripSharp.PdfCarton.Cos.COSArray array) {
+  private global::DripSharp.PdfCarton.Cos.COSArray CloneCOSArray(global::DripSharp.PdfCarton.Cos.COSArray array) {
     global::DripSharp.PdfCarton.Cos.COSArray newArray
       = new global::DripSharp.PdfCarton.Cos.COSArray();
     // First, because an array can contain itself further down.
     global::DripSharp.Runtime.JavaCompat.MapPut(this.clonedVersion, array, newArray);
     for (int i = 0; (i < array.Size()); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase value = array.Get(i);
-      if (this.hasSelfReference(array, value)) {
+      if (this.HasSelfReference(array, value)) {
         newArray.Add(newArray);
       } else {
         newArray.Add(this.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSBase>(value));
@@ -98,7 +98,7 @@ public class PDFCloneUtility {
     return newArray;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSStream cloneCOSStream(global::DripSharp.PdfCarton.Cos.COSStream stream) {
+  private global::DripSharp.PdfCarton.Cos.COSStream CloneCOSStream(global::DripSharp.PdfCarton.Cos.COSStream stream) {
     global::DripSharp.PdfCarton.Cos.COSStream newStream
       = this.destination.GetDocument().CreateCOSStream(); {
       global::System.IO.Stream output = newStream.CreateRawOutputStream();
@@ -125,7 +125,7 @@ public class PDFCloneUtility {
     foreach (global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Cos.COSName,
       global::DripSharp.PdfCarton.Cos.COSBase> entry in stream.EntrySet()) {
       global::DripSharp.PdfCarton.Cos.COSBase value = entry.Value;
-      if (this.hasSelfReference(stream, value)) {
+      if (this.HasSelfReference(stream, value)) {
         newStream.SetItem(entry.Key, newStream);
       } else {
         newStream.SetItem(entry.Key,
@@ -135,14 +135,14 @@ public class PDFCloneUtility {
     return newStream;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSDictionary cloneCOSDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
+  private global::DripSharp.PdfCarton.Cos.COSDictionary CloneCOSDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
     global::DripSharp.PdfCarton.Cos.COSDictionary newDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     global::DripSharp.Runtime.JavaCompat.MapPut(this.clonedVersion, dictionary, newDictionary);
     foreach (global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Cos.COSName,
       global::DripSharp.PdfCarton.Cos.COSBase> entry in dictionary.EntrySet()) {
       global::DripSharp.PdfCarton.Cos.COSBase value = entry.Value;
-      if (this.hasSelfReference(dictionary, value)) {
+      if (this.HasSelfReference(dictionary, value)) {
         newDictionary.SetItem(entry.Key, newDictionary);
       } else {
         newDictionary.SetItem(entry.Key,
@@ -152,15 +152,15 @@ public class PDFCloneUtility {
     return newDictionary;
   }
 
-  internal virtual void cloneMerge(global::DripSharp.PdfCarton.PdModel.Common.COSObjectable @base,
+  internal virtual void CloneMerge(global::DripSharp.PdfCarton.PdModel.Common.COSObjectable @base,
     global::DripSharp.PdfCarton.PdModel.Common.COSObjectable target) {
     if (((@base == default!) || (@base == target))) {
       return;
     }
-    this.cloneMergeCOSBase(@base.GetCOSObject(), target.GetCOSObject());
+    this.CloneMergeCOSBase(@base.GetCOSObject(), target.GetCOSObject());
   }
 
-  private void cloneMergeCOSBase(global::DripSharp.PdfCarton.Cos.COSBase source,
+  private void CloneMergeCOSBase(global::DripSharp.PdfCarton.Cos.COSBase source,
     global::DripSharp.PdfCarton.Cos.COSBase target) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Cos.COSBase sourceBase
@@ -190,7 +190,7 @@ public class PDFCloneUtility {
           global::DripSharp.PdfCarton.Cos.COSName key = entry.Key;
           global::DripSharp.PdfCarton.Cos.COSBase value = entry.Value;
           if ((targetDict.GetItem(key) != default!)) {
-            this.cloneMerge(value, targetDict.GetItem(key));
+            this.CloneMerge(value, targetDict.GetItem(key));
           } else {
             targetDict.SetItem(key,
               this.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSBase>(value));
@@ -200,7 +200,7 @@ public class PDFCloneUtility {
     }
   }
 
-  private bool hasSelfReference(global::DripSharp.PdfCarton.Cos.COSBase parent,
+  private bool HasSelfReference(global::DripSharp.PdfCarton.Cos.COSBase parent,
     global::DripSharp.PdfCarton.Cos.COSBase value) {
     if ((value is global::DripSharp.PdfCarton.Cos.COSObject)) {
       global::DripSharp.PdfCarton.Cos.COSBase actual

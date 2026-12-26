@@ -19,21 +19,21 @@ internal abstract class GouraudShadingContext
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle>();
   }
 
-  internal void setTriangleList(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> triangleList) {
+  internal void SetTriangleList(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> triangleList) {
     this.triangleList = triangleList;
   }
 
   protected internal override global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Drawing.PixelPoint,
-    int> calcPixelTable(global::SkiaSharp.SKRectI deviceBounds) {
+    int> CalcPixelTable(global::SkiaSharp.SKRectI deviceBounds) {
     return global::DripSharp.Runtime.JavaCompat.EmptyMap<global::DripSharp.PdfCarton.Drawing.PixelPoint,
       int>();
   }
 
-  protected internal override int[][] calcPixelTableArray(global::SkiaSharp.SKRectI deviceBounds) {
+  protected internal override int[][] CalcPixelTableArray(global::SkiaSharp.SKRectI deviceBounds) {
     int[][] array
       = global::DripSharp.Runtime.JavaCompat.NewJaggedArray<int>(unchecked((deviceBounds.Width
       + 1)), unchecked((deviceBounds.Height + 1)));
-    int initialValue = ((this.getBackground() != default!) ? this.getRgbBackground()
+    int initialValue = ((this.GetBackground() != default!) ? this.GetRgbBackground()
       : unchecked(-1));
     for (int i = 0; (i < unchecked((deviceBounds.Width + 1))); i++) {
       global::DripSharp.Runtime.JavaCompat.Fill(array[i], initialValue);
@@ -47,7 +47,7 @@ internal abstract class GouraudShadingContext
     base.Dispose();
   }
 
-  protected internal override bool isDataEmpty() {
+  protected internal override bool IsDataEmpty() {
     return global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.triangleList);
   }
 

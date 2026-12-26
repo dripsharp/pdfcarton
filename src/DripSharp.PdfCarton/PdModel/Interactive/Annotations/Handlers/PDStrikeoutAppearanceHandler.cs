@@ -24,7 +24,7 @@ public class PDStrikeoutAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationStrikeout annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationStrikeout)(this.getAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationStrikeout)(this.GetAnnotation()!);
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.GetRectangle();
     if ((rect == default!)) {
       return;
@@ -34,7 +34,7 @@ public class PDStrikeoutAppearanceHandler
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder ab
-      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.getAnnotationBorder(annotation,
+      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.GetAnnotationBorder(annotation,
       annotation.GetBorderStyle());
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.GetColor();
     if (((color == default!) || (color.GetComponents().Length == 0))) {
@@ -68,10 +68,10 @@ public class PDStrikeoutAppearanceHandler
     annotation.SetRectangle(rect);
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs
-          = this.getNormalAppearanceAsContentStream();
+          = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_94_40_0 = null!;
         try {
-          this.setOpacity(cs, annotation.GetConstantOpacity());
+          this.SetOpacity(cs, annotation.GetConstantOpacity());
           cs.SetStrokingColor(color);
           if ((ab.dashArray != default!)) {
             cs.SetLineDashPattern(ab.dashArray, (float)(0));

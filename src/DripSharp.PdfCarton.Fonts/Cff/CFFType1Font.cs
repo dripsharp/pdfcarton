@@ -54,7 +54,7 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
 
   public virtual global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString GetType1CharString(string name) {
     int gid = this.NameToGID(name);
-    return this.getType2CharString(gid, name);
+    return this.GetType2CharString(gid, name);
   }
 
   public virtual int NameToGID(string name) {
@@ -64,10 +64,10 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
 
   public override global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString GetType2CharString(int gid) {
     string name = global::DripSharp.Runtime.JavaCompat.Concat("GID+", gid);
-    return this.getType2CharString(gid, name);
+    return this.GetType2CharString(gid, name);
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString getType2CharString(int gid,
+  private global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString GetType2CharString(int gid,
     string name) {
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString type2
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.charStringCache, gid);
@@ -79,16 +79,16 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
       if ((bytes! == default!)) {
         bytes = base.CharStrings[0];
       }
-      global::System.Collections.Generic.IList<object> type2seq = this.getParser().Parse(bytes!,
-        base.GlobalSubrIndex, this.getLocalSubrIndex(), name);
+      global::System.Collections.Generic.IList<object> type2seq = this.GetParser().Parse(bytes!,
+        base.GlobalSubrIndex, this.GetLocalSubrIndex(), name);
       type2 = new global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString(this.reader, this.GetName(),
-        name, gid, type2seq, this.getDefaultWidthX(), this.getNominalWidthX());
+        name, gid, type2seq, this.GetDefaultWidthX(), this.GetNominalWidthX());
       global::DripSharp.Runtime.JavaCompat.MapPut(this.charStringCache, gid, type2);
     }
     return type2;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser getParser() {
+  private global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser GetParser() {
     if ((this.charStringParser == default!)) {
       this.charStringParser
         = new global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser(this.GetName());
@@ -100,7 +100,7 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
     return this.privateDict;
   }
 
-  internal virtual void addToPrivateDict(string name, object value) {
+  internal virtual void AddToPrivateDict(string name, object value) {
     if ((value != default!)) {
       global::DripSharp.Runtime.JavaCompat.MapPut(this.privateDict, name, value);
     }
@@ -110,11 +110,11 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
     return this.encoding;
   }
 
-  internal virtual void setEncoding(global::DripSharp.PdfCarton.Fonts.Cff.CFFEncoding encoding) {
+  internal virtual void SetEncoding(global::DripSharp.PdfCarton.Fonts.Cff.CFFEncoding encoding) {
     this.encoding = encoding;
   }
 
-  private byte[][] getLocalSubrIndex() {
+  private byte[][] GetLocalSubrIndex() {
     if ((this.localSubrIndex == default!)) {
       this.localSubrIndex
         = (byte[][])(global::DripSharp.Runtime.JavaCompat.MapGet(this.privateDict,
@@ -123,7 +123,7 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
     return this.localSubrIndex;
   }
 
-  private object getProperty(string name) {
+  private object GetProperty(string name) {
     object topDictValue = global::DripSharp.Runtime.JavaCompat.MapGet(base.TopDict,
       name);
     if ((topDictValue != default!)) {
@@ -132,20 +132,20 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
     return global::DripSharp.Runtime.JavaCompat.MapGet(this.privateDict, name);
   }
 
-  private int getDefaultWidthX() {
+  private int GetDefaultWidthX() {
     if ((this.defaultWidthX == int.MinValue)) {
       global::System.IConvertible num
-        = (global::System.IConvertible)(this.getProperty("defaultWidthX")!);
+        = (global::System.IConvertible)(this.GetProperty("defaultWidthX")!);
       this.defaultWidthX = ((num != default!)
         ? global::DripSharp.Runtime.JavaCompat.NumberIntValue(num) : 1000);
     }
     return this.defaultWidthX;
   }
 
-  private int getNominalWidthX() {
+  private int GetNominalWidthX() {
     if ((this.nominalWidthX == int.MinValue)) {
       global::System.IConvertible num
-        = (global::System.IConvertible)(this.getProperty("nominalWidthX")!);
+        = (global::System.IConvertible)(this.GetProperty("nominalWidthX")!);
       this.nominalWidthX = ((num != default!)
         ? global::DripSharp.Runtime.JavaCompat.NumberIntValue(num) : 0);
     }

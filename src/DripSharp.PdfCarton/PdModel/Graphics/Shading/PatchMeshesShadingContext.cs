@@ -17,21 +17,21 @@ internal abstract class PatchMeshesShadingContext
     global::DripSharp.PdfCarton.Drawing.ColorModel colorModel, global::SkiaSharp.SKMatrix xform,
     global::DripSharp.PdfCarton.Util.Matrix matrix, global::SkiaSharp.SKRectI deviceBounds,
     int controlPoints) : base(shading, colorModel, xform, matrix) {
-    this.patchList = shading.collectPatches(xform, matrix, controlPoints);
+    this.patchList = shading.CollectPatches(xform, matrix, controlPoints);
     this.CreatePixelTable(deviceBounds);
   }
 
   protected internal override global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Drawing.PixelPoint,
-    int> calcPixelTable(global::SkiaSharp.SKRectI deviceBounds) {
+    int> CalcPixelTable(global::SkiaSharp.SKRectI deviceBounds) {
     return global::DripSharp.Runtime.JavaCompat.EmptyMap<global::DripSharp.PdfCarton.Drawing.PixelPoint,
       int>();
   }
 
-  protected internal override int[][] calcPixelTableArray(global::SkiaSharp.SKRectI deviceBounds) {
+  protected internal override int[][] CalcPixelTableArray(global::SkiaSharp.SKRectI deviceBounds) {
     int[][] array
       = global::DripSharp.Runtime.JavaCompat.NewJaggedArray<int>(unchecked((deviceBounds.Width
       + 1)), unchecked((deviceBounds.Height + 1)));
-    int initialValue = ((this.getBackground() != default!) ? this.getRgbBackground()
+    int initialValue = ((this.GetBackground() != default!) ? this.GetRgbBackground()
       : unchecked(-1));
     for (int i = 0; (i < unchecked((deviceBounds.Width + 1))); i++) {
       global::DripSharp.Runtime.JavaCompat.Fill(array[i], initialValue);
@@ -48,7 +48,7 @@ internal abstract class PatchMeshesShadingContext
     base.Dispose();
   }
 
-  protected internal override bool isDataEmpty() {
+  protected internal override bool IsDataEmpty() {
     return global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.patchList);
   }
 

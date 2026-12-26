@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public class TestCOSArray {
-  internal virtual void testCreate() {
+  internal virtual void TestCreate() {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = new global::DripSharp.PdfCarton.Cos.COSArray();
     global::DripSharp.Testing.JavaAssertions.Equal(0, cosArray.Size(), null);
@@ -25,7 +25,7 @@ public class TestCOSArray {
       cosArray.Get(2), null);
   }
 
-  internal virtual void testConvertString2COSNameAndBack() {
+  internal virtual void TestConvertString2COSNameAndBack() {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = global::DripSharp.PdfCarton.Cos.COSArray.OfCOSNames(global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.Cos.COSName.A.GetName(),
       global::DripSharp.PdfCarton.Cos.COSName.B.GetName(),
@@ -49,7 +49,7 @@ public class TestCOSArray {
       global::DripSharp.Runtime.JavaCompat.ListGet(cosNameStringList, 2), null);
   }
 
-  internal virtual void testConvertString2COSStringAndBack() {
+  internal virtual void TestConvertString2COSStringAndBack() {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = global::DripSharp.PdfCarton.Cos.COSArray.OfCOSStrings(global::DripSharp.Runtime.JavaCompat.AsList<string>("A",
       "B", "C"));
@@ -69,7 +69,7 @@ public class TestCOSArray {
       global::DripSharp.Runtime.JavaCompat.ListGet(cosStringStringList, 2), null);
   }
 
-  internal virtual void testConvertInteger2COSStringAndBack() {
+  internal virtual void TestConvertInteger2COSStringAndBack() {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = global::DripSharp.PdfCarton.Cos.COSArray.OfCOSIntegers(global::DripSharp.Runtime.JavaCompat.AsList<int>(1,
       2, 3));
@@ -112,7 +112,7 @@ public class TestCOSArray {
       2))), null);
   }
 
-  internal virtual void testConvertFloat2COSStringAndBack() {
+  internal virtual void TestConvertFloat2COSStringAndBack() {
     float[] floatArrayStart = new float[] { 1.0F, 0.1F, 0.02F };
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = new global::DripSharp.PdfCarton.Cos.COSArray();
@@ -176,7 +176,7 @@ public class TestCOSArray {
       null, (float)(0));
   }
 
-  internal virtual void testGetSetName() {
+  internal virtual void TestGetSetName() {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = new global::DripSharp.PdfCarton.Cos.COSArray();
     cosArray.GrowToSize(3);
@@ -202,7 +202,7 @@ public class TestCOSArray {
     global::DripSharp.Testing.JavaAssertions.Equal("D", cosArray.GetName(1), null);
   }
 
-  internal virtual void testGetSetInt() {
+  internal virtual void TestGetSetInt() {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = new global::DripSharp.PdfCarton.Cos.COSArray();
     cosArray.GrowToSize(3);
@@ -227,7 +227,7 @@ public class TestCOSArray {
     global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.GetInt(1), null);
   }
 
-  internal virtual void testGetSetString() {
+  internal virtual void TestGetSetString() {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = new global::DripSharp.PdfCarton.Cos.COSArray();
     cosArray.GrowToSize(3);
@@ -257,7 +257,7 @@ public class TestCOSArray {
     global::DripSharp.Testing.JavaAssertions.Equal("Test4", cosArray.GetString(1), null);
   }
 
-  internal virtual void testRemove() {
+  internal virtual void TestRemove() {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = global::DripSharp.PdfCarton.Cos.COSArray.OfCOSIntegers(global::DripSharp.Runtime.JavaCompat.AsList<int>(1,
       2, 3, 4, 5, 6));
@@ -295,7 +295,7 @@ public class TestCOSArray {
     global::DripSharp.Testing.JavaAssertions.Equal(4, cosArray.GetInt(1), null);
   }
 
-  internal virtual void testGrowToSize() {
+  internal virtual void TestGrowToSize() {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = new global::DripSharp.PdfCarton.Cos.COSArray();
     global::DripSharp.Testing.JavaAssertions.Equal(0, cosArray.Size(), null);
@@ -319,7 +319,7 @@ public class TestCOSArray {
       3))), null);
   }
 
-  internal virtual void testToList() {
+  internal virtual void TestToList() {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = global::DripSharp.PdfCarton.Cos.COSArray.OfCOSIntegers(global::DripSharp.Runtime.JavaCompat.AsList<int>(0,
       1, 2, 3, 4, 5));
@@ -336,7 +336,7 @@ public class TestCOSArray {
   [Xunit.Fact]
   public void __Upstream_4043523933_0365d9d4f8a6b064() {
     try {
-      this.testConvertFloat2COSStringAndBack();
+      this.TestConvertFloat2COSStringAndBack();
     } finally {
     }
   }
@@ -344,7 +344,7 @@ public class TestCOSArray {
   [Xunit.Fact]
   public void __Upstream_2606253179_b3f3b0c150846331() {
     try {
-      this.testConvertInteger2COSStringAndBack();
+      this.TestConvertInteger2COSStringAndBack();
     } finally {
     }
   }
@@ -352,7 +352,7 @@ public class TestCOSArray {
   [Xunit.Fact]
   public void __Upstream_0701107372_ff564678852ee014() {
     try {
-      this.testConvertString2COSNameAndBack();
+      this.TestConvertString2COSNameAndBack();
     } finally {
     }
   }
@@ -360,7 +360,7 @@ public class TestCOSArray {
   [Xunit.Fact]
   public void __Upstream_0476762662_a94f76204aab27f5() {
     try {
-      this.testConvertString2COSStringAndBack();
+      this.TestConvertString2COSStringAndBack();
     } finally {
     }
   }
@@ -368,7 +368,7 @@ public class TestCOSArray {
   [Xunit.Fact]
   public void __Upstream_3414924334_97b64b3c95cd8d3b() {
     try {
-      this.testCreate();
+      this.TestCreate();
     } finally {
     }
   }
@@ -376,7 +376,7 @@ public class TestCOSArray {
   [Xunit.Fact]
   public void __Upstream_3607392945_e52927d4734e4487() {
     try {
-      this.testGetSetInt();
+      this.TestGetSetInt();
     } finally {
     }
   }
@@ -384,7 +384,7 @@ public class TestCOSArray {
   [Xunit.Fact]
   public void __Upstream_0160167945_de3bbfe2669de057() {
     try {
-      this.testGetSetName();
+      this.TestGetSetName();
     } finally {
     }
   }
@@ -392,7 +392,7 @@ public class TestCOSArray {
   [Xunit.Fact]
   public void __Upstream_3758388751_90d3c7c65d062a71() {
     try {
-      this.testGetSetString();
+      this.TestGetSetString();
     } finally {
     }
   }
@@ -400,7 +400,7 @@ public class TestCOSArray {
   [Xunit.Fact]
   public void __Upstream_3703151937_2a80b89b1a52b8f5() {
     try {
-      this.testGrowToSize();
+      this.TestGrowToSize();
     } finally {
     }
   }
@@ -408,7 +408,7 @@ public class TestCOSArray {
   [Xunit.Fact]
   public void __Upstream_3832607670_d8efabc17b247e01() {
     try {
-      this.testRemove();
+      this.TestRemove();
     } finally {
     }
   }
@@ -416,7 +416,7 @@ public class TestCOSArray {
   [Xunit.Fact]
   public void __Upstream_3898112235_077c57495e0c53db() {
     try {
-      this.testToList();
+      this.TestToList();
     } finally {
     }
   }

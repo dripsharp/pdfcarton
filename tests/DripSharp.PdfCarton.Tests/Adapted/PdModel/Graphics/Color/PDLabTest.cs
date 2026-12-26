@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Graphics.Color;
 
 public class PDLabTest {
-  internal virtual void testLAB() {
+  internal virtual void TestLAB() {
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDLab pdLab
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDLab();
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
@@ -68,7 +68,7 @@ public class PDLabTest {
   [Xunit.Fact]
   public void __Upstream_0725008283_775af4aa4c8ed679() {
     try {
-      this.testLAB();
+      this.TestLAB();
     } finally {
     }
   }

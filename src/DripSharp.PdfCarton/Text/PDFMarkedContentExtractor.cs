@@ -47,7 +47,7 @@ public class PDFMarkedContentExtractor : global::DripSharp.PdfCarton.Text.Legacy
     this.suppressDuplicateOverlappingText = suppressDuplicateOverlappingText;
   }
 
-  private bool within(float first, float second, float variance) {
+  private bool Within(float first, float second, float variance) {
     return ((second > (first - variance)) && (second < (first + variance)));
   }
 
@@ -102,8 +102,8 @@ public class PDFMarkedContentExtractor : global::DripSharp.PdfCarton.Text.Legacy
         string charCharacter = sameTextCharacter.GetUnicode();
         float charX = sameTextCharacter.GetX();
         float charY = sameTextCharacter.GetY();
-        if ((((charCharacter != default!) && this.within(charX, textX, tolerance))
-          && this.within(charY, textY, tolerance))) {
+        if ((((charCharacter != default!) && this.Within(charX, textX, tolerance))
+          && this.Within(charY, textY, tolerance))) {
           suppressCharacter = true;
           break;
         }

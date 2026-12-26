@@ -19,11 +19,11 @@ public class AcroFormDefaultsProcessor
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
       = base.Document.GetDocumentCatalog().GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
     if ((acroForm != default!)) {
-      this.verifyOrCreateDefaults(acroForm);
+      this.VerifyOrCreateDefaults(acroForm);
     }
   }
 
-  private void verifyOrCreateDefaults(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm) {
+  private void VerifyOrCreateDefaults(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm) {
     string adobeDefaultAppearanceString = "/Helv 0 Tf 0 g ";
     if ((acroForm.GetDefaultAppearance().Length == 0)) {
       acroForm.SetDefaultAppearance(adobeDefaultAppearanceString);

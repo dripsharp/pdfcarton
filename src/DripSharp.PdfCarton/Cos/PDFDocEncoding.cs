@@ -30,59 +30,59 @@ internal sealed class PDFDocEncoding {
         if ((i == 173)) {
           continue;
         }
-        global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(i,
+        global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(i,
           unchecked((char)(unchecked((char)(i)))));
       }
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(24, '\u02D8');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(25, '\u02C7');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(26, '\u02C6');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(27, '\u02D9');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(28, '\u02DD');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(29, '\u02DB');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(30, '\u02DA');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(31, '\u02DC');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(127,
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(24, '\u02D8');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(25, '\u02C7');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(26, '\u02C6');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(27, '\u02D9');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(28, '\u02DD');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(29, '\u02DB');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(30, '\u02DA');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(31, '\u02DC');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(127,
         global::DripSharp.PdfCarton.Cos.PDFDocEncoding.REPLACEMENT_CHARACTER);
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(128, '\u2022');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(129, '\u2020');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(130, '\u2021');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(131, '\u2026');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(132, '\u2014');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(133, '\u2013');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(134, '\u0192');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(135, '\u2044');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(136, '\u2039');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(137, '\u203A');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(138, '\u2212');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(139, '\u2030');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(140, '\u201E');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(141, '\u201C');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(142, '\u201D');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(143, '\u2018');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(144, '\u2019');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(145, '\u201A');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(146, '\u2122');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(147, '\uFB01');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(148, '\uFB02');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(149, '\u0141');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(150, '\u0152');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(151, '\u0160');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(152, '\u0178');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(153, '\u017D');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(154, '\u0131');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(155, '\u0142');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(156, '\u0153');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(157, '\u0161');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(158, '\u017E');
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(159,
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(128, '\u2022');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(129, '\u2020');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(130, '\u2021');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(131, '\u2026');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(132, '\u2014');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(133, '\u2013');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(134, '\u0192');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(135, '\u2044');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(136, '\u2039');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(137, '\u203A');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(138, '\u2212');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(139, '\u2030');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(140, '\u201E');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(141, '\u201C');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(142, '\u201D');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(143, '\u2018');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(144, '\u2019');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(145, '\u201A');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(146, '\u2122');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(147, '\uFB01');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(148, '\uFB02');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(149, '\u0141');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(150, '\u0152');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(151, '\u0160');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(152, '\u0178');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(153, '\u017D');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(154, '\u0131');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(155, '\u0142');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(156, '\u0153');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(157, '\u0161');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(158, '\u017E');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(159,
         global::DripSharp.PdfCarton.Cos.PDFDocEncoding.REPLACEMENT_CHARACTER);
-      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.set(160, '\u20AC');
+      global::DripSharp.PdfCarton.Cos.PDFDocEncoding.Set(160, '\u20AC');
     }
   }
 
   private PDFDocEncoding() {}
 
-  private static void set(int code, char unicode) {
+  private static void Set(int code, char unicode) {
     global::DripSharp.PdfCarton.Cos.PDFDocEncoding.CODE_TO_UNI[code] = unicode;
     global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.Cos.PDFDocEncoding.UNI_TO_CODE,
       unicode, code);

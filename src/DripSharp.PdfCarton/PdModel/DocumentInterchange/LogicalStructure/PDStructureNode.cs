@@ -214,7 +214,7 @@ public abstract class PDStructureNode : global::DripSharp.PdfCarton.PdModel.Comm
       }
     }
     if ((kidDic! != default!)) {
-      return this.createObjectFromDic(kidDic!);
+      return this.CreateObjectFromDic(kidDic!);
     } else {
       if ((kid is global::DripSharp.PdfCarton.Cos.COSInteger)) {
         global::DripSharp.PdfCarton.Cos.COSInteger mcid
@@ -225,7 +225,7 @@ public abstract class PDStructureNode : global::DripSharp.PdfCarton.PdModel.Comm
     return default!;
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Common.COSObjectable createObjectFromDic(global::DripSharp.PdfCarton.Cos.COSDictionary kidDic) {
+  private global::DripSharp.PdfCarton.PdModel.Common.COSObjectable CreateObjectFromDic(global::DripSharp.PdfCarton.Cos.COSDictionary kidDic) {
     string type = kidDic.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Type);
     if ((type == default!)) {
       return new global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement(kidDic);

@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
 public class GlyphArraySplitterRegexImplTest {
-  internal virtual void testSplit_1() {
+  internal virtual void TestSplit_1() {
     global::System.Collections.Generic.ISet<global::System.Collections.Generic.IList<int>> matchers
       = new global::System.Collections.Generic.HashSet<global::System.Collections.Generic.IList<int>>(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<int>>(global::DripSharp.Runtime.JavaCompat.AsList<int>(84,
       93), global::DripSharp.Runtime.JavaCompat.AsList<int>(102, 82),
@@ -22,7 +22,7 @@ public class GlyphArraySplitterRegexImplTest {
       global::DripSharp.Runtime.JavaCompat.AsList<int>(110)), tokens, null);
   }
 
-  internal virtual void testSplit_2() {
+  internal virtual void TestSplit_2() {
     global::System.Collections.Generic.ISet<global::System.Collections.Generic.IList<int>> matchers
       = new global::System.Collections.Generic.HashSet<global::System.Collections.Generic.IList<int>>(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<int>>(global::DripSharp.Runtime.JavaCompat.AsList<int>(67,
       112, 96), global::DripSharp.Runtime.JavaCompat.AsList<int>(74, 112, 76)));
@@ -36,7 +36,7 @@ public class GlyphArraySplitterRegexImplTest {
       112, 96), global::DripSharp.Runtime.JavaCompat.AsList<int>(103, 93, 108, 93)), tokens, null);
   }
 
-  internal virtual void testSplit_3() {
+  internal virtual void TestSplit_3() {
     global::System.Collections.Generic.ISet<global::System.Collections.Generic.IList<int>> matchers
       = new global::System.Collections.Generic.HashSet<global::System.Collections.Generic.IList<int>>(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<int>>(global::DripSharp.Runtime.JavaCompat.AsList<int>(67,
       112, 96), global::DripSharp.Runtime.JavaCompat.AsList<int>(74, 112, 76)));
@@ -51,7 +51,7 @@ public class GlyphArraySplitterRegexImplTest {
       global::DripSharp.Runtime.JavaCompat.AsList<int>(112, 91, 103)), tokens, null);
   }
 
-  internal virtual void testSplit_4() {
+  internal virtual void TestSplit_4() {
     global::System.Collections.Generic.ISet<global::System.Collections.Generic.IList<int>> matchers
       = new global::System.Collections.Generic.HashSet<global::System.Collections.Generic.IList<int>>(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<int>>(global::DripSharp.Runtime.JavaCompat.AsList<int>(67,
       112), global::DripSharp.Runtime.JavaCompat.AsList<int>(76, 112)));
@@ -68,7 +68,7 @@ public class GlyphArraySplitterRegexImplTest {
   [Xunit.Fact]
   public void __Upstream_4048040794_af323b5de5e35eae() {
     try {
-      this.testSplit_1();
+      this.TestSplit_1();
     } finally {
     }
   }
@@ -76,7 +76,7 @@ public class GlyphArraySplitterRegexImplTest {
   [Xunit.Fact]
   public void __Upstream_4048040795_5b1cc80375a3c243() {
     try {
-      this.testSplit_2();
+      this.TestSplit_2();
     } finally {
     }
   }
@@ -84,7 +84,7 @@ public class GlyphArraySplitterRegexImplTest {
   [Xunit.Fact]
   public void __Upstream_4048040796_3c5b69f4324489d9() {
     try {
-      this.testSplit_3();
+      this.TestSplit_3();
     } finally {
     }
   }
@@ -92,7 +92,7 @@ public class GlyphArraySplitterRegexImplTest {
   [Xunit.Fact]
   public void __Upstream_4048040797_5bc3715643d10e6b() {
     try {
-      this.testSplit_4();
+      this.TestSplit_4();
     } finally {
     }
   }

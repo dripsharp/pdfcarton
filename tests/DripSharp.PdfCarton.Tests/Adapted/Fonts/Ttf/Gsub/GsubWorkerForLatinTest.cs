@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
 public class GsubWorkerForLatinTest {
-  internal virtual void testApplyLigaturesCalibri() {
+  internal virtual void TestApplyLigaturesCalibri() {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "c:/windows/fonts/calibri.ttf"));
@@ -31,31 +31,31 @@ public class GsubWorkerForLatinTest {
     }
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.AsList<int>(286,
       299, 286, 272, 415, 448, 286),
-      gsubWorkerForLatin.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      gsubWorkerForLatin.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "effective"), cmapLookup)), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.AsList<int>(258,
       427, 410, 437, 282, 286),
-      gsubWorkerForLatin.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      gsubWorkerForLatin.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "attitude"), cmapLookup)), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.AsList<int>(258,
       312, 367, 349, 258, 410, 286),
-      gsubWorkerForLatin.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      gsubWorkerForLatin.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "affiliate"), cmapLookup)), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.AsList<int>(302,
       367, 373),
-      gsubWorkerForLatin.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      gsubWorkerForLatin.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "film"), cmapLookup)), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.AsList<int>(327,
       381, 258, 410),
-      gsubWorkerForLatin.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      gsubWorkerForLatin.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "float"), cmapLookup)), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.AsList<int>(393,
       367, 258, 414, 381, 396, 373),
-      gsubWorkerForLatin.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      gsubWorkerForLatin.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "platform"), cmapLookup)), null);
   }
 
-  internal virtual void testApplyLigaturesFoglihtenNo07() {
+  internal virtual void TestApplyLigaturesFoglihtenNo07() {
     global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmapLookup;
     global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker gsubWorkerForLatin; {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf
@@ -76,31 +76,31 @@ public class GsubWorkerForLatinTest {
     }
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.AsList<int>(66,
       1590, 645, 70),
-      gsubWorkerForLatin.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      gsubWorkerForLatin.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "affine"), cmapLookup)), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.AsList<int>(538,
       633, 85, 86, 69, 70),
-      gsubWorkerForLatin.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      gsubWorkerForLatin.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "attitude"), cmapLookup)), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.AsList<int>(66,
       1590, 525, 74, 683),
-      gsubWorkerForLatin.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      gsubWorkerForLatin.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "affiliate"), cmapLookup)), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.AsList<int>(542,
       1, 1591, 498),
-      gsubWorkerForLatin.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      gsubWorkerForLatin.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "The film"), cmapLookup)), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.AsList<int>(542,
       1, 45, 703, 85),
-      gsubWorkerForLatin.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      gsubWorkerForLatin.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "The Last"), cmapLookup)), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.AsList<int>(81,
       77, 538, 71, 80, 83, 78),
-      gsubWorkerForLatin.ApplyTransforms(this.getGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      gsubWorkerForLatin.ApplyTransforms(this.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "platform"), cmapLookup)), null);
   }
 
-  private global::System.Collections.Generic.IList<int> getGlyphIds(string word,
+  private global::System.Collections.Generic.IList<int> GetGlyphIds(string word,
     global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmapLookup) {
     global::System.Collections.Generic.IList<int> originalGlyphIds
       = new global::System.Collections.Generic.List<int>();
@@ -115,7 +115,7 @@ public class GsubWorkerForLatinTest {
   [Xunit.Fact]
   public void __Upstream_3193805074_548fe841cdf062f3() {
     try {
-      this.testApplyLigaturesCalibri();
+      this.TestApplyLigaturesCalibri();
     } finally {
     }
   }
@@ -123,7 +123,7 @@ public class GsubWorkerForLatinTest {
   [Xunit.Fact]
   public void __Upstream_0962623436_ebe5899e8edb1712() {
     try {
-      this.testApplyLigaturesFoglihtenNo07();
+      this.TestApplyLigaturesFoglihtenNo07();
     } finally {
     }
   }

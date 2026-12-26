@@ -33,13 +33,13 @@ public sealed class IterativeMergeSort {
     for (int blockSize = 1; (blockSize < arr.Length); blockSize
       = (blockSize << unchecked((int)(1)))) {
       for (int start = 0; (start < arr.Length); start += (blockSize << unchecked((int)(1)))) {
-        global::DripSharp.PdfCarton.Util.IterativeMergeSort.merge(arr, aux, start, unchecked((start
+        global::DripSharp.PdfCarton.Util.IterativeMergeSort.Merge(arr, aux, start, unchecked((start
           + blockSize)), unchecked((start + (blockSize << unchecked((int)(1))))), cmp);
       }
     }
   }
 
-  private static void merge<T>(T[] arr, T[] aux, int from, int mid, int to,
+  private static void Merge<T>(T[] arr, T[] aux, int from, int mid, int to,
     global::System.Collections.Generic.IComparer<T> cmp) {
     if ((mid >= arr.Length)) {
       return;

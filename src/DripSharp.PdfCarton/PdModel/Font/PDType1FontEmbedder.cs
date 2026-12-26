@@ -29,7 +29,7 @@ internal class PDType1FontEmbedder {
       this.fontEncoding = encoding;
     }
     global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fd
-      = global::DripSharp.PdfCarton.PdModel.Font.PDType1FontEmbedder.buildFontDescriptor(this.type1);
+      = global::DripSharp.PdfCarton.PdModel.Font.PDType1FontEmbedder.BuildFontDescriptor(this.type1);
     global::DripSharp.PdfCarton.PdModel.Common.PDStream fontStream
       = new global::DripSharp.PdfCarton.PdModel.Common.PDStream(doc, pfbParser.GetInputStream(),
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
@@ -54,7 +54,7 @@ internal class PDType1FontEmbedder {
     dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Encoding, encoding);
   }
 
-  internal static global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor buildFontDescriptor(global::DripSharp.PdfCarton.Fonts.Type1.Type1Font type1) {
+  internal static global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor BuildFontDescriptor(global::DripSharp.PdfCarton.Fonts.Type1.Type1Font type1) {
     bool isSymbolic
       = (type1.GetEncoding() is global::DripSharp.PdfCarton.Fonts.Encodings.BuiltInEncoding);
     global::DripSharp.PdfCarton.Fonts.Util.BoundingBox bbox = type1.GetFontBBox();
@@ -74,7 +74,7 @@ internal class PDType1FontEmbedder {
     return fd;
   }
 
-  internal static global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor buildFontDescriptor(global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics metrics) {
+  internal static global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor BuildFontDescriptor(global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics metrics) {
     bool isSymbolic = global::DripSharp.Runtime.JavaCompat.Equals(metrics.GetEncodingScheme(),
       "FontSpecific");
     global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fd

@@ -48,17 +48,17 @@ internal class CloudyBorder {
     this.annotRect = rect;
   }
 
-  internal virtual void createCloudyRectangle(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rd) {
-    this.rectWithDiff = this.applyRectDiff(rd, (float)((float)(((double)(this.lineWidth) / 2))));
+  internal virtual void CreateCloudyRectangle(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rd) {
+    this.rectWithDiff = this.ApplyRectDiff(rd, (float)((float)(((double)(this.lineWidth) / 2))));
     double left = this.rectWithDiff.GetLowerLeftX();
     double bottom = this.rectWithDiff.GetLowerLeftY();
     double right = this.rectWithDiff.GetUpperRightX();
     double top = this.rectWithDiff.GetUpperRightY();
-    this.cloudyRectangleImpl(left, bottom, right, top, false);
-    this.finish();
+    this.CloudyRectangleImpl(left, bottom, right, top, false);
+    this.Finish();
   }
 
-  internal virtual void createCloudyPolygon(float[][] path) {
+  internal virtual void CreateCloudyPolygon(float[][] path) {
     int n = path.Length;
     global::DripSharp.PdfCarton.Drawing.Point2D[] polygon = new global::DripSharp.PdfCarton.Drawing.Point2D[n];
     for (int i = 0; (i < n); i++) {
@@ -73,36 +73,36 @@ internal class CloudyBorder {
         }
       }
     }
-    this.cloudyPolygonImpl(polygon, false);
-    this.finish();
+    this.CloudyPolygonImpl(polygon, false);
+    this.Finish();
   }
 
-  internal virtual void createCloudyEllipse(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rd) {
-    this.rectWithDiff = this.applyRectDiff(rd, (float)(0));
+  internal virtual void CreateCloudyEllipse(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rd) {
+    this.rectWithDiff = this.ApplyRectDiff(rd, (float)(0));
     double left = this.rectWithDiff.GetLowerLeftX();
     double bottom = this.rectWithDiff.GetLowerLeftY();
     double right = this.rectWithDiff.GetUpperRightX();
     double top = this.rectWithDiff.GetUpperRightY();
-    this.cloudyEllipseImpl(left, bottom, right, top);
-    this.finish();
+    this.CloudyEllipseImpl(left, bottom, right, top);
+    this.Finish();
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle getBBox() {
-    return this.getRectangle();
+  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetBBox() {
+    return this.GetRectangle();
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle getRectangle() {
+  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetRectangle() {
     return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)((float)(this.bboxMinX)),
       (float)((float)(this.bboxMinY)), (float)((float)((this.bboxMaxX - this.bboxMinX))),
       (float)((float)((this.bboxMaxY - this.bboxMinY))));
   }
 
-  internal virtual global::SkiaSharp.SKMatrix getMatrix() {
+  internal virtual global::SkiaSharp.SKMatrix GetMatrix() {
     return global::DripSharp.PdfCarton.Drawing.PathHelpers.Translation(-(this.bboxMinX),
       -(this.bboxMinY));
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle getRectDifference() {
+  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetRectDifference() {
     if ((this.annotRect == default!)) {
       float d = ((float)(float)(this.lineWidth) / 2);
       return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(d, d,
@@ -118,21 +118,21 @@ internal class CloudyBorder {
       (top - bottom));
   }
 
-  private static double cosine(double dx, double hypot) {
+  private static double Cosine(double dx, double hypot) {
     if ((global::DripSharp.Runtime.JavaCompat.CompareDouble(hypot, 0.0D) == 0)) {
       return 0;
     }
     return ((double)dx / (double)hypot);
   }
 
-  private static double sine(double dy, double hypot) {
+  private static double Sine(double dy, double hypot) {
     if ((global::DripSharp.Runtime.JavaCompat.CompareDouble(hypot, 0.0D) == 0)) {
       return 0;
     }
     return ((double)dy / (double)hypot);
   }
 
-  private void cloudyRectangleImpl(double left, double bottom, double right, double top,
+  private void CloudyRectangleImpl(double left, double bottom, double right, double top,
     bool isEllipse) {
     double w = (right - left);
     double h = (top - bottom);
@@ -166,24 +166,24 @@ internal class CloudyBorder {
           new global::DripSharp.PdfCarton.Drawing.Point2D(left, bottom) };
       }
     }
-    this.cloudyPolygonImpl(polygon, isEllipse);
+    this.CloudyPolygonImpl(polygon, isEllipse);
   }
 
-  private void cloudyPolygonImpl(global::DripSharp.PdfCarton.Drawing.Point2D[] vertices, bool isEllipse) {
-    global::DripSharp.PdfCarton.Drawing.Point2D[] polygon = this.removeZeroLengthSegments(vertices);
-    this.getPositivePolygon(polygon);
+  private void CloudyPolygonImpl(global::DripSharp.PdfCarton.Drawing.Point2D[] vertices, bool isEllipse) {
+    global::DripSharp.PdfCarton.Drawing.Point2D[] polygon = this.RemoveZeroLengthSegments(vertices);
+    this.GetPositivePolygon(polygon);
     int numPoints = polygon.Length;
     if ((numPoints < 2)) {
       return;
     }
     if ((this.intensity <= 0.0D)) {
-      this.moveTo(polygon[0]);
+      this.MoveTo(polygon[0]);
       for (int i__293_22 = 1; (i__293_22 < numPoints); i__293_22++) {
-        this.lineTo(polygon[i__293_22]);
+        this.LineTo(polygon[i__293_22]);
       }
       return;
     }
-    double cloudRadius = (isEllipse ? this.getEllipseCloudRadius() : this.getPolygonCloudRadius());
+    double cloudRadius = (isEllipse ? this.GetEllipseCloudRadius() : this.GetPolygonCloudRadius());
     if ((cloudRadius < 0.5D)) {
       cloudRadius = 0.5D;
     }
@@ -193,7 +193,7 @@ internal class CloudyBorder {
     double advCornerDefault = (k * cloudRadius);
     double[] array = new double[2];
     double anglePrev = 0;
-    int n0 = this.computeParamsPolygon(advIntermDefault, advCornerDefault, k, cloudRadius,
+    int n0 = this.ComputeParamsPolygon(advIntermDefault, advCornerDefault, k, cloudRadius,
       polygon[unchecked((numPoints - 2))].Distance(polygon[0]), array);
     double alphaPrev = ((n0 == 0) ? array[0]
       : global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_34_DEG);
@@ -206,11 +206,11 @@ internal class CloudyBorder {
           = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_34_DEG;
         continue;
       }
-      int n = this.computeParamsPolygon(advIntermDefault, advCornerDefault, k, cloudRadius, length,
+      int n = this.ComputeParamsPolygon(advIntermDefault, advCornerDefault, k, cloudRadius, length,
         array);
       if ((n < 0)) {
         if (!(this.outputStarted)) {
-          this.moveTo(pt);
+          this.MoveTo(pt);
         }
         continue;
       }
@@ -222,29 +222,29 @@ internal class CloudyBorder {
         anglePrev = global::System.Math.Atan2((pt.Y - ptPrev.Y), (pt.X - ptPrev.X));
       }
       double cos
-        = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.cosine((ptNext.X
+        = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.Cosine((ptNext.X
         - pt.X), length);
       double sin
-        = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.sine((ptNext.Y
+        = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.Sine((ptNext.Y
         - pt.Y), length);
       double x = pt.X;
       double y = pt.Y;
-      this.addCornerCurl(anglePrev, angleCur, cloudRadius, pt.X, pt.Y, alpha, alphaPrev,
+      this.AddCornerCurl(anglePrev, angleCur, cloudRadius, pt.X, pt.Y, alpha, alphaPrev,
         !(this.outputStarted));
       double adv = (((2 * k) * cloudRadius) + (2 * dx));
       x += (adv * cos);
       y += (adv * sin);
       int numInterm = n;
       if ((n >= 1)) {
-        this.addFirstIntermediateCurl(angleCur, cloudRadius, alpha, x, y);
+        this.AddFirstIntermediateCurl(angleCur, cloudRadius, alpha, x, y);
         x += (advIntermDefault * cos);
         y += (advIntermDefault * sin);
         numInterm = unchecked((n - 1));
       }
-      global::DripSharp.PdfCarton.Drawing.Point2D[] template = this.getIntermediateCurlTemplate(angleCur,
+      global::DripSharp.PdfCarton.Drawing.Point2D[] template = this.GetIntermediateCurlTemplate(angleCur,
         cloudRadius);
       for (int i__383_22 = 0; (i__383_22 < numInterm); i__383_22++) {
-        this.outputCurlTemplate(template, x, y);
+        this.OutputCurlTemplate(template, x, y);
         x += (advIntermDefault * cos);
         y += (advIntermDefault * sin);
       }
@@ -254,7 +254,7 @@ internal class CloudyBorder {
     }
   }
 
-  private int computeParamsPolygon(double advInterm, double advCorner, double k, double r,
+  private int ComputeParamsPolygon(double advInterm, double advCorner, double k, double r,
     double length, double[] array) {
     if ((global::DripSharp.Runtime.JavaCompat.CompareDouble(length, 0.0D) == 0)) {
       array[0]
@@ -274,7 +274,7 @@ internal class CloudyBorder {
     return n;
   }
 
-  private void addCornerCurl(double anglePrev, double angleCur, double radius, double cx, double cy,
+  private void AddCornerCurl(double anglePrev, double angleCur, double radius, double cx, double cy,
     double alpha, double alphaPrev, bool addMoveTo) {
     double a = ((anglePrev
       + global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_180_DEG)
@@ -282,33 +282,33 @@ internal class CloudyBorder {
     double b = (((anglePrev
       + global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_180_DEG)
       + alphaPrev) - global::DripSharp.Runtime.JavaCompat.ToRadians((double)(22)));
-    this.getArcSegment(a, b, cx, cy, radius, radius,
+    this.GetArcSegment(a, b, cx, cy, radius, radius,
       (global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Drawing.Point2D>)default!,
       addMoveTo);
     a = b;
     b = (angleCur - alpha);
-    this.getArc(a, b, radius, radius, cx, cy,
+    this.GetArc(a, b, radius, radius, cx, cy,
       (global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Drawing.Point2D>)default!,
       false);
   }
 
-  private void addFirstIntermediateCurl(double angleCur, double r, double alpha, double cx,
+  private void AddFirstIntermediateCurl(double angleCur, double r, double alpha, double cx,
     double cy) {
     double a = (angleCur
       + global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_180_DEG);
-    this.getArcSegment((a + alpha), ((a + alpha)
+    this.GetArcSegment((a + alpha), ((a + alpha)
       - global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_30_DEG),
       cx, cy, r, r,
       (global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Drawing.Point2D>)default!,
       false);
-    this.getArcSegment(((a + alpha)
+    this.GetArcSegment(((a + alpha)
       - global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_30_DEG),
       (a
       + global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_90_DEG),
       cx, cy, r, r,
       (global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Drawing.Point2D>)default!,
       false);
-    this.getArcSegment((a
+    this.GetArcSegment((a
       + global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_90_DEG),
       ((a
       + global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_180_DEG)
@@ -318,23 +318,23 @@ internal class CloudyBorder {
       false);
   }
 
-  private global::DripSharp.PdfCarton.Drawing.Point2D[] getIntermediateCurlTemplate(double angleCur,
+  private global::DripSharp.PdfCarton.Drawing.Point2D[] GetIntermediateCurlTemplate(double angleCur,
     double r) {
     global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Drawing.Point2D> points
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Drawing.Point2D>();
     double a = (angleCur
       + global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_180_DEG);
-    this.getArcSegment((a
+    this.GetArcSegment((a
       + global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_34_DEG),
       (a
       + global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_12_DEG),
       (double)(0), (double)(0), r, r, points, false);
-    this.getArcSegment((a
+    this.GetArcSegment((a
       + global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_12_DEG),
       (a
       + global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_90_DEG),
       (double)(0), (double)(0), r, r, points, false);
-    this.getArcSegment((a
+    this.GetArcSegment((a
       + global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_90_DEG),
       ((a
       + global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.ANGLE_180_DEG)
@@ -344,25 +344,25 @@ internal class CloudyBorder {
       new global::DripSharp.PdfCarton.Drawing.Point2D[global::DripSharp.Runtime.JavaCompat.CollectionCount(points)]);
   }
 
-  private void outputCurlTemplate(global::DripSharp.PdfCarton.Drawing.Point2D[] template, double x,
+  private void OutputCurlTemplate(global::DripSharp.PdfCarton.Drawing.Point2D[] template, double x,
     double y) {
     int n = template.Length;
     int i = 0;
     if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(n, 3) == 1)) {
       global::DripSharp.PdfCarton.Drawing.Point2D a__483_28 = template[0];
-      this.moveTo((a__483_28.X + x), (a__483_28.Y + y));
+      this.MoveTo((a__483_28.X + x), (a__483_28.Y + y));
       i++;
     }
     for (; (unchecked((i + 2)) < n); i += 3) {
       global::DripSharp.PdfCarton.Drawing.Point2D a__489_28 = template[i];
       global::DripSharp.PdfCarton.Drawing.Point2D b = template[unchecked((i + 1))];
       global::DripSharp.PdfCarton.Drawing.Point2D c = template[unchecked((i + 2))];
-      this.curveTo((a__489_28.X + x), (a__489_28.Y + y), (b.X + x), (b.Y + y), (c.X + x), (c.Y
+      this.CurveTo((a__489_28.X + x), (a__489_28.Y + y), (b.X + x), (b.Y + y), (c.X + x), (c.Y
         + y));
     }
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Common.PDRectangle applyRectDiff(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rd,
+  private global::DripSharp.PdfCarton.PdModel.Common.PDRectangle ApplyRectDiff(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rd,
     float min) {
     float rectLeft = this.annotRect.GetLowerLeftX();
     float rectBottom = this.annotRect.GetLowerLeftY();
@@ -395,7 +395,7 @@ internal class CloudyBorder {
       (rectRight - rectLeft), (rectTop - rectBottom));
   }
 
-  private void reversePolygon(global::DripSharp.PdfCarton.Drawing.Point2D[] points) {
+  private void ReversePolygon(global::DripSharp.PdfCarton.Drawing.Point2D[] points) {
     int len = points.Length;
     int n = global::DripSharp.Runtime.JavaCompat.IntegralDivide(len, 2);
     for (int i = 0; (i < n); i++) {
@@ -407,13 +407,13 @@ internal class CloudyBorder {
     }
   }
 
-  private void getPositivePolygon(global::DripSharp.PdfCarton.Drawing.Point2D[] points) {
-    if ((this.getPolygonDirection(points) < 0)) {
-      this.reversePolygon(points);
+  private void GetPositivePolygon(global::DripSharp.PdfCarton.Drawing.Point2D[] points) {
+    if ((this.GetPolygonDirection(points) < 0)) {
+      this.ReversePolygon(points);
     }
   }
 
-  private double getPolygonDirection(global::DripSharp.PdfCarton.Drawing.Point2D[] points) {
+  private double GetPolygonDirection(global::DripSharp.PdfCarton.Drawing.Point2D[] points) {
     double a = 0;
     int len = points.Length;
     for (int i = 0; (i < len); i++) {
@@ -423,7 +423,7 @@ internal class CloudyBorder {
     return a;
   }
 
-  private void getArc(double startAng, double endAng, double rx, double ry, double cx, double cy,
+  private void GetArc(double startAng, double endAng, double rx, double ry, double cx, double cy,
     global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Drawing.Point2D> @out,
     bool addMoveTo) {
     double angleIncr = ((double)(global::System.Math.PI) / 2);
@@ -440,21 +440,21 @@ internal class CloudyBorder {
         global::DripSharp.Runtime.JavaCompat.Add(@out,
           new global::DripSharp.PdfCarton.Drawing.Point2D(startx, starty));
       } else {
-        this.moveTo(startx, starty);
+        this.MoveTo(startx, starty);
       }
     }
     while ((angleTodo > angleIncr)) {
-      this.getArcSegment((startAng + angleDone), ((startAng + angleDone) + angleIncr), cx, cy, rx,
+      this.GetArcSegment((startAng + angleDone), ((startAng + angleDone) + angleIncr), cx, cy, rx,
         ry, @out, false);
       angleDone += angleIncr;
       angleTodo -= angleIncr;
     }
     if ((angleTodo > 0)) {
-      this.getArcSegment((startAng + angleDone), (startAng + sweep), cx, cy, rx, ry, @out, false);
+      this.GetArcSegment((startAng + angleDone), (startAng + sweep), cx, cy, rx, ry, @out, false);
     }
   }
 
-  private void getArcSegment(double startAng, double endAng, double cx, double cy, double rx,
+  private void GetArcSegment(double startAng, double endAng, double cx, double cy, double rx,
     double ry, global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Drawing.Point2D> @out,
     bool addMoveTo) {
     double cosA = global::System.Math.Cos(startAng);
@@ -470,7 +470,7 @@ internal class CloudyBorder {
           global::DripSharp.Runtime.JavaCompat.Add(@out,
             new global::DripSharp.PdfCarton.Drawing.Point2D(xs__655_24, ys__656_24));
         } else {
-          this.moveTo(xs__655_24, ys__656_24);
+          this.MoveTo(xs__655_24, ys__656_24);
         }
       }
       return;
@@ -490,7 +490,7 @@ internal class CloudyBorder {
         global::DripSharp.Runtime.JavaCompat.Add(@out,
           new global::DripSharp.PdfCarton.Drawing.Point2D(xs__678_20, ys__679_20));
       } else {
-        this.moveTo(xs__678_20, ys__679_20);
+        this.MoveTo(xs__678_20, ys__679_20);
       }
     }
     if ((@out != default!)) {
@@ -501,11 +501,11 @@ internal class CloudyBorder {
       global::DripSharp.Runtime.JavaCompat.Add(@out, new global::DripSharp.PdfCarton.Drawing.Point2D(p3x,
         p3y));
     } else {
-      this.curveTo(p1x, p1y, p2x, p2y, p3x, p3y);
+      this.CurveTo(p1x, p1y, p2x, p2y, p3x, p3y);
     }
   }
 
-  private static global::DripSharp.PdfCarton.Drawing.Point2D[] flattenEllipse(double left, double bottom,
+  private static global::DripSharp.PdfCarton.Drawing.Point2D[] FlattenEllipse(double left, double bottom,
     double right, double top) {
     global::DripSharp.PdfCarton.Drawing.Ellipse ellipse = new global::DripSharp.PdfCarton.Drawing.Ellipse(left,
       bottom, (right - left), (top - bottom));
@@ -541,10 +541,10 @@ internal class CloudyBorder {
       new global::DripSharp.PdfCarton.Drawing.Point2D[global::DripSharp.Runtime.JavaCompat.CollectionCount(points)]);
   }
 
-  private void cloudyEllipseImpl(double leftOrig, double bottomOrig, double rightOrig,
+  private void CloudyEllipseImpl(double leftOrig, double bottomOrig, double rightOrig,
     double topOrig) {
     if ((this.intensity <= 0.0D)) {
-      this.drawBasicEllipse(leftOrig, bottomOrig, rightOrig, topOrig);
+      this.DrawBasicEllipse(leftOrig, bottomOrig, rightOrig, topOrig);
       return;
     }
     double left = leftOrig;
@@ -553,15 +553,15 @@ internal class CloudyBorder {
     double top = topOrig;
     double width = (right - left);
     double height = (top - bottom);
-    double cloudRadius = this.getEllipseCloudRadius();
+    double cloudRadius = this.GetEllipseCloudRadius();
     double threshold1 = (0.5D * cloudRadius);
     if (((width < threshold1) && (height < threshold1))) {
-      this.drawBasicEllipse(left, bottom, right, top);
+      this.DrawBasicEllipse(left, bottom, right, top);
       return;
     }
     double threshold2 = 5;
     if ((((width < threshold2) && (height > 20)) || ((width > 20) && (height < threshold2)))) {
-      this.cloudyRectangleImpl(left, bottom, right, top, true);
+      this.CloudyRectangleImpl(left, bottom, right, top, true);
       return;
     }
     double radiusAdj
@@ -584,7 +584,7 @@ internal class CloudyBorder {
       bottom = (mid__798_20 - 0.1D);
     }
     global::DripSharp.PdfCarton.Drawing.Point2D[] flatPolygon
-      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.flattenEllipse(left,
+      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.FlattenEllipse(left,
       bottom, right, top);
     int numPoints = flatPolygon.Length;
     if ((numPoints < 2)) {
@@ -601,7 +601,7 @@ internal class CloudyBorder {
       = unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::System.Math.Ceiling((double)(((double)totLen
       / (double)curlAdvance))))));
     if ((n < 2)) {
-      this.drawBasicEllipse(leftOrig, bottomOrig, rightOrig, topOrig);
+      this.DrawBasicEllipse(leftOrig, bottomOrig, rightOrig, topOrig);
       return;
     }
     curlAdvance = ((double)totLen / n);
@@ -611,7 +611,7 @@ internal class CloudyBorder {
       curlAdvance = ((2 * k) * cloudRadius);
     } else {
       if ((cloudRadius < 3.0D)) {
-        this.drawBasicEllipse(leftOrig, bottomOrig, rightOrig, topOrig);
+        this.DrawBasicEllipse(leftOrig, bottomOrig, rightOrig, topOrig);
         return;
       }
     }
@@ -634,10 +634,10 @@ internal class CloudyBorder {
       if (((lengthTodo >= (curlAdvance - comparisonToler)) || (i__855_18 == unchecked((numPoints
         - 2))))) {
         double cos
-          = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.cosine(dx,
+          = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.Cosine(dx,
           length);
         double sin
-          = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.sine(dy,
+          = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder.Sine(dy,
           length);
         double d = (curlAdvance - lengthRemain);
         do {
@@ -670,18 +670,18 @@ internal class CloudyBorder {
       if ((i__909_18 == 0)) {
         global::DripSharp.PdfCarton.Drawing.Point2D ptPrev = centerPoints[unchecked((numPoints - 1))];
         anglePrev = global::System.Math.Atan2((pt.Y - ptPrev.Y), (pt.X - ptPrev.X));
-        alphaPrev = this.computeParamsEllipse(ptPrev, pt, cloudRadius, curlAdvance);
+        alphaPrev = this.ComputeParamsEllipse(ptPrev, pt, cloudRadius, curlAdvance);
       }
       double angleCur = global::System.Math.Atan2((ptNext.Y - pt.Y), (ptNext.X - pt.X));
-      double alpha = this.computeParamsEllipse(pt, ptNext, cloudRadius, curlAdvance);
-      this.addCornerCurl(anglePrev, angleCur, cloudRadius, pt.X, pt.Y, alpha, alphaPrev,
+      double alpha = this.ComputeParamsEllipse(pt, ptNext, cloudRadius, curlAdvance);
+      this.AddCornerCurl(anglePrev, angleCur, cloudRadius, pt.X, pt.Y, alpha, alphaPrev,
         !(this.outputStarted));
       anglePrev = angleCur;
       alphaPrev = alpha;
     }
   }
 
-  private double computeParamsEllipse(global::DripSharp.PdfCarton.Drawing.Point2D pt,
+  private double ComputeParamsEllipse(global::DripSharp.PdfCarton.Drawing.Point2D pt,
     global::DripSharp.PdfCarton.Drawing.Point2D ptNext, double r, double curlAdv) {
     double length = pt.Distance(ptNext);
     if ((global::DripSharp.Runtime.JavaCompat.CompareDouble(length, 0.0D) == 0)) {
@@ -692,7 +692,7 @@ internal class CloudyBorder {
     return (((arg < -1.0D) || (arg > 1.0D)) ? 0.0D : global::System.Math.Acos(arg));
   }
 
-  private global::DripSharp.PdfCarton.Drawing.Point2D[] removeZeroLengthSegments(global::DripSharp.PdfCarton.Drawing.Point2D[] polygon) {
+  private global::DripSharp.PdfCarton.Drawing.Point2D[] RemoveZeroLengthSegments(global::DripSharp.PdfCarton.Drawing.Point2D[] polygon) {
     int np = polygon.Length;
     if ((np <= 2)) {
       return polygon;
@@ -724,17 +724,17 @@ internal class CloudyBorder {
     return polygonNew;
   }
 
-  private void drawBasicEllipse(double left, double bottom, double right, double top) {
+  private void DrawBasicEllipse(double left, double bottom, double right, double top) {
     double rx = ((double)(global::System.Math.Abs((right - left))) / 2);
     double ry = ((double)(global::System.Math.Abs((top - bottom))) / 2);
     double cx = ((double)((left + right)) / 2);
     double cy = ((double)((bottom + top)) / 2);
-    this.getArc((double)(0), (2 * global::System.Math.PI), rx, ry, cx, cy,
+    this.GetArc((double)(0), (2 * global::System.Math.PI), rx, ry, cx, cy,
       (global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Drawing.Point2D>)default!,
       true);
   }
 
-  private void beginOutput(double x, double y) {
+  private void BeginOutput(double x, double y) {
     this.bboxMinX = x;
     this.bboxMinY = y;
     this.bboxMaxX = x;
@@ -743,48 +743,48 @@ internal class CloudyBorder {
     this.output.SetLineJoinStyle(2);
   }
 
-  private void updateBBox(double x, double y) {
+  private void UpdateBBox(double x, double y) {
     this.bboxMinX = global::System.Math.Min(this.bboxMinX, x);
     this.bboxMinY = global::System.Math.Min(this.bboxMinY, y);
     this.bboxMaxX = global::System.Math.Max(this.bboxMaxX, x);
     this.bboxMaxY = global::System.Math.Max(this.bboxMaxY, y);
   }
 
-  private void moveTo(global::DripSharp.PdfCarton.Drawing.Point2D p) {
-    this.moveTo(p.X, p.Y);
+  private void MoveTo(global::DripSharp.PdfCarton.Drawing.Point2D p) {
+    this.MoveTo(p.X, p.Y);
   }
 
-  private void moveTo(double x, double y) {
+  private void MoveTo(double x, double y) {
     if (this.outputStarted) {
-      this.updateBBox(x, y);
+      this.UpdateBBox(x, y);
     } else {
-      this.beginOutput(x, y);
+      this.BeginOutput(x, y);
     }
     this.output.MoveTo((float)((float)x), (float)((float)y));
   }
 
-  private void lineTo(global::DripSharp.PdfCarton.Drawing.Point2D p) {
-    this.lineTo(p.X, p.Y);
+  private void LineTo(global::DripSharp.PdfCarton.Drawing.Point2D p) {
+    this.LineTo(p.X, p.Y);
   }
 
-  private void lineTo(double x, double y) {
+  private void LineTo(double x, double y) {
     if (this.outputStarted) {
-      this.updateBBox(x, y);
+      this.UpdateBBox(x, y);
     } else {
-      this.beginOutput(x, y);
+      this.BeginOutput(x, y);
     }
     this.output.LineTo((float)((float)x), (float)((float)y));
   }
 
-  private void curveTo(double ax, double ay, double bx, double by, double cx, double cy) {
-    this.updateBBox(ax, ay);
-    this.updateBBox(bx, by);
-    this.updateBBox(cx, cy);
+  private void CurveTo(double ax, double ay, double bx, double by, double cx, double cy) {
+    this.UpdateBBox(ax, ay);
+    this.UpdateBBox(bx, by);
+    this.UpdateBBox(cx, cy);
     this.output.CurveTo((float)((float)ax), (float)((float)ay), (float)((float)bx),
       (float)((float)by), (float)((float)cx), (float)((float)cy));
   }
 
-  private void finish() {
+  private void Finish() {
     if (this.outputStarted) {
       this.output.ClosePath();
     }
@@ -797,11 +797,11 @@ internal class CloudyBorder {
     }
   }
 
-  private double getEllipseCloudRadius() {
+  private double GetEllipseCloudRadius() {
     return ((4.75D * this.intensity) + (0.5D * this.lineWidth));
   }
 
-  private double getPolygonCloudRadius() {
+  private double GetPolygonCloudRadius() {
     return ((4 * this.intensity) + (0.5D * this.lineWidth));
   }
 

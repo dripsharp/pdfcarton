@@ -139,7 +139,7 @@ public class COSIncrement
     if ((((this.incrementOrigin != default!) && (updateState != default!))
       && (this.incrementOrigin.GetUpdateState().GetOriginDocumentState()
       != updateState.GetOriginDocumentState()))) {
-      updateState.update();
+      updateState.Update();
     }
   }
 

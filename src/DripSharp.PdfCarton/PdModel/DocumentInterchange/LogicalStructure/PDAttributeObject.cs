@@ -61,7 +61,7 @@ public abstract class PDAttributeObject
   private global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement structureElement
     = null!;
 
-  private global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement getStructureElement() {
+  private global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement GetStructureElement() {
     return this.structureElement;
   }
 
@@ -83,12 +83,12 @@ public abstract class PDAttributeObject
 
   protected internal virtual void PotentiallyNotifyChanged(global::DripSharp.PdfCarton.Cos.COSBase oldBase,
     global::DripSharp.PdfCarton.Cos.COSBase newBase) {
-    if (this.isValueChanged(oldBase, newBase)) {
+    if (this.IsValueChanged(oldBase, newBase)) {
       this.NotifyChanged();
     }
   }
 
-  private bool isValueChanged(global::DripSharp.PdfCarton.Cos.COSBase oldValue,
+  private bool IsValueChanged(global::DripSharp.PdfCarton.Cos.COSBase oldValue,
     global::DripSharp.PdfCarton.Cos.COSBase newValue) {
     if ((oldValue == default!)) {
       return (newValue != default!);
@@ -97,8 +97,8 @@ public abstract class PDAttributeObject
   }
 
   protected internal virtual void NotifyChanged() {
-    if ((this.getStructureElement() != default!)) {
-      this.getStructureElement().AttributeChanged(this);
+    if ((this.GetStructureElement() != default!)) {
+      this.GetStructureElement().AttributeChanged(this);
     }
   }
 

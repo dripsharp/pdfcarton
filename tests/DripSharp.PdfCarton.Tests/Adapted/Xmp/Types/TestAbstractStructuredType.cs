@@ -34,7 +34,7 @@ public class TestAbstractStructuredType {
 
   protected internal readonly global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType St;
 
-  internal virtual void validate() {
+  internal virtual void Validate() {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyNs,
       this.St.GetNamespace(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyPrefix,
@@ -43,18 +43,18 @@ public class TestAbstractStructuredType {
       this.St.GetPrefix(), null);
   }
 
-  internal virtual void testNonExistingProperty() {
+  internal virtual void TestNonExistingProperty() {
     global::DripSharp.Testing.JavaAssertions.Null(this.St.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "NOT_EXISTING")), null);
   }
 
-  internal virtual void testNotValuatedPropertyProperty() {
+  internal virtual void TestNotValuatedPropertyProperty() {
     global::DripSharp.Testing.JavaAssertions.Null(this.St.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.Mytext)),
       null);
   }
 
-  internal virtual void testValuatedTextProperty() {
+  internal virtual void TestValuatedTextProperty() {
     string s = "my value";
     this.St.AddSimpleProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.Mytext), s);
@@ -70,7 +70,7 @@ public class TestAbstractStructuredType {
       null);
   }
 
-  internal virtual void testValuatedDateProperty() {
+  internal virtual void TestValuatedDateProperty() {
     global::System.DateTimeOffset? c = global::System.DateTimeOffset.Now;
     this.St.AddSimpleProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.Mydate), c);
@@ -89,7 +89,7 @@ public class TestAbstractStructuredType {
   [Xunit.Fact]
   public void __Upstream_0125417339_6c2d0ec0ca7c5818() {
     try {
-      this.testNonExistingProperty();
+      this.TestNonExistingProperty();
     } finally {
     }
   }
@@ -97,7 +97,7 @@ public class TestAbstractStructuredType {
   [Xunit.Fact]
   public void __Upstream_0286764145_1779d3c7c070f4af() {
     try {
-      this.testNotValuatedPropertyProperty();
+      this.TestNotValuatedPropertyProperty();
     } finally {
     }
   }
@@ -105,7 +105,7 @@ public class TestAbstractStructuredType {
   [Xunit.Fact]
   public void __Upstream_2297067003_e4ffcd2b74a40329() {
     try {
-      this.testValuatedDateProperty();
+      this.TestValuatedDateProperty();
     } finally {
     }
   }
@@ -113,7 +113,7 @@ public class TestAbstractStructuredType {
   [Xunit.Fact]
   public void __Upstream_3636452474_fd8c6c49503b71e9() {
     try {
-      this.testValuatedTextProperty();
+      this.TestValuatedTextProperty();
     } finally {
     }
   }
@@ -121,7 +121,7 @@ public class TestAbstractStructuredType {
   [Xunit.Fact]
   public void __Upstream_0726210838_5848c22cbd312611() {
     try {
-      this.validate();
+      this.Validate();
     } finally {
     }
   }

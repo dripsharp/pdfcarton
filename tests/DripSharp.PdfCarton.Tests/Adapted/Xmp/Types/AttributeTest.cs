@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Xmp.Types;
 
 public class AttributeTest {
-  internal virtual void testAtt() {
+  internal virtual void TestAtt() {
     string nsUri = "nsUri";
     string localName = "localName";
     string value = "value";
@@ -27,7 +27,7 @@ public class AttributeTest {
     global::DripSharp.Testing.JavaAssertions.Equal(value2, att.GetValue(), null);
   }
 
-  internal virtual void testAttWithoutPrefix() {
+  internal virtual void TestAttWithoutPrefix() {
     string nsUri = "nsUri";
     string localName = "localName";
     string value = "value";
@@ -48,7 +48,7 @@ public class AttributeTest {
   [Xunit.Fact]
   public void __Upstream_0724999343_b1545e70abfaba50() {
     try {
-      this.testAtt();
+      this.TestAtt();
     } finally {
     }
   }
@@ -56,7 +56,7 @@ public class AttributeTest {
   [Xunit.Fact]
   public void __Upstream_0012636427_c04ccbdbc793b4d0() {
     try {
-      this.testAttWithoutPrefix();
+      this.TestAttWithoutPrefix();
     } finally {
     }
   }

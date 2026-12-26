@@ -47,7 +47,7 @@ public class XMPRightsManagementSchema : global::DripSharp.PdfCarton.Xmp.Schema.
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetOwnersProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Owner,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Owner,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
   }
 
@@ -69,7 +69,7 @@ public class XMPRightsManagementSchema : global::DripSharp.PdfCarton.Xmp.Schema.
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.BooleanType GetMarkedProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.BooleanType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Marked,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.BooleanType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Marked,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.BooleanType));
   }
 
@@ -88,7 +88,7 @@ public class XMPRightsManagementSchema : global::DripSharp.PdfCarton.Xmp.Schema.
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetUsageTermsProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Usageterms,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Usageterms,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
   }
 
@@ -106,7 +106,7 @@ public class XMPRightsManagementSchema : global::DripSharp.PdfCarton.Xmp.Schema.
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetWebStatementProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Webstatement,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Webstatement,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
@@ -127,7 +127,7 @@ public class XMPRightsManagementSchema : global::DripSharp.PdfCarton.Xmp.Schema.
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetCertificateProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Certificate,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Certificate,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 

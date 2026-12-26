@@ -7,13 +7,13 @@ namespace DripSharp.PdfCarton.PdModel;
 public class TestPDPageTree {
   private global::DripSharp.PdfCarton.PdModel.PDDocument doc = null!;
 
-  internal virtual void tearDown() {
+  internal virtual void TearDown() {
     if ((this.doc != default!)) {
       this.doc.Dispose();
     }
   }
 
-  internal virtual void indexOfPageFromOutlineDestination() {
+  internal virtual void IndexOfPageFromOutlineDestination() {
     this.doc
       = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDPageTree),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "with_outline.pdf"))));
@@ -27,7 +27,7 @@ public class TestPDPageTree {
     }
   }
 
-  internal virtual void positiveSingleLevel() {
+  internal virtual void PositiveSingleLevel() {
     this.doc
       = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDPageTree),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "with_outline.pdf"))));
@@ -37,7 +37,7 @@ public class TestPDPageTree {
     }
   }
 
-  internal virtual void positiveMultipleLevel() {
+  internal virtual void PositiveMultipleLevel() {
     this.doc
       = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDPageTree),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -48,7 +48,7 @@ public class TestPDPageTree {
     }
   }
 
-  internal virtual void negative() {
+  internal virtual void Negative() {
     this.doc
       = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDPageTree),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "with_outline.pdf"))));
@@ -56,7 +56,7 @@ public class TestPDPageTree {
       this.doc.GetPages().IndexOf(new global::DripSharp.PdfCarton.PdModel.PDPage()), null);
   }
 
-  internal virtual void testInsertBeforeBlankPage() { {
+  internal virtual void TestInsertBeforeBlankPage() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_97_25_0 = null!;
@@ -88,7 +88,7 @@ public class TestPDPageTree {
     }
   }
 
-  internal virtual void testInsertAfterBlankPage() { {
+  internal virtual void TestInsertAfterBlankPage() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_116_25_0 = null!;
@@ -120,7 +120,7 @@ public class TestPDPageTree {
     }
   }
 
-  internal virtual void testNodeLoop() {
+  internal virtual void TestNodeLoop() {
     this.doc
       = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDPageTree),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-6040-nodeloop.pdf"))));
@@ -130,63 +130,63 @@ public class TestPDPageTree {
   [Xunit.Fact]
   public void __Upstream_0741398094_1d48805557be044d() {
     try {
-      this.indexOfPageFromOutlineDestination();
+      this.IndexOfPageFromOutlineDestination();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3068595253_b2ce2c46fa0dee58() {
     try {
-      this.negative();
+      this.Negative();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0380740059_dc9e2175b8531e7c() {
     try {
-      this.positiveMultipleLevel();
+      this.PositiveMultipleLevel();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3337411683_dca72a9c74c04875() {
     try {
-      this.positiveSingleLevel();
+      this.PositiveSingleLevel();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0260301394_c4248996fbf60349() {
     try {
-      this.testInsertAfterBlankPage();
+      this.TestInsertAfterBlankPage();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2065400793_6955cc28279dfeec() {
     try {
-      this.testInsertBeforeBlankPage();
+      this.TestInsertBeforeBlankPage();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3984658040_5ec56271287c11c4() {
     try {
-      this.testNodeLoop();
+      this.TestNodeLoop();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 }

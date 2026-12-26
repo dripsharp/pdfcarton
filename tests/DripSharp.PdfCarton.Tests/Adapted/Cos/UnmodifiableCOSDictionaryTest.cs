@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public class UnmodifiableCOSDictionaryTest {
-  internal virtual void testUnmodifiableCOSDictionary() {
+  internal virtual void TestUnmodifiableCOSDictionary() {
     global::DripSharp.PdfCarton.Cos.COSDictionary unmodifiableCOSDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary().AsUnmodifiableDictionary();
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(unmodifiableCOSDictionary.Clear,
@@ -24,7 +24,7 @@ public class UnmodifiableCOSDictionaryTest {
       null);
   }
 
-  internal virtual void testSetItem() {
+  internal virtual void TestSetItem() {
     global::DripSharp.PdfCarton.Cos.COSDictionary unmodifiableCOSDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary().AsUnmodifiableDictionary();
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
@@ -43,7 +43,7 @@ public class UnmodifiableCOSDictionaryTest {
       "A"), standardEncoding), null);
   }
 
-  internal virtual void testSetBoolean() {
+  internal virtual void TestSetBoolean() {
     global::DripSharp.PdfCarton.Cos.COSDictionary unmodifiableCOSDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary().AsUnmodifiableDictionary();
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
@@ -54,7 +54,7 @@ public class UnmodifiableCOSDictionaryTest {
       "A"), true), null);
   }
 
-  internal virtual void testSetName() {
+  internal virtual void TestSetName() {
     global::DripSharp.PdfCarton.Cos.COSDictionary unmodifiableCOSDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary().AsUnmodifiableDictionary();
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
@@ -65,7 +65,7 @@ public class UnmodifiableCOSDictionaryTest {
       "A"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "A")), null);
   }
 
-  internal virtual void testSetDate() {
+  internal virtual void TestSetDate() {
     global::DripSharp.PdfCarton.Cos.COSDictionary unmodifiableCOSDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary().AsUnmodifiableDictionary();
     global::System.DateTimeOffset? calendar = global::System.DateTimeOffset.Now;
@@ -77,7 +77,7 @@ public class UnmodifiableCOSDictionaryTest {
       "A"), calendar), null);
   }
 
-  internal virtual void testSetEmbeddedDate() {
+  internal virtual void TestSetEmbeddedDate() {
     global::DripSharp.PdfCarton.Cos.COSDictionary unmodifiableCOSDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary().AsUnmodifiableDictionary();
     global::System.DateTimeOffset? calendar = global::System.DateTimeOffset.Now;
@@ -86,7 +86,7 @@ public class UnmodifiableCOSDictionaryTest {
       global::DripSharp.PdfCarton.Cos.COSName.A, calendar), null);
   }
 
-  internal virtual void testSetString() {
+  internal virtual void TestSetString() {
     global::DripSharp.PdfCarton.Cos.COSDictionary unmodifiableCOSDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary().AsUnmodifiableDictionary();
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
@@ -97,7 +97,7 @@ public class UnmodifiableCOSDictionaryTest {
       "A"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "A")), null);
   }
 
-  internal virtual void testSetEmbeddedString() {
+  internal virtual void TestSetEmbeddedString() {
     global::DripSharp.PdfCarton.Cos.COSDictionary unmodifiableCOSDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary().AsUnmodifiableDictionary();
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
@@ -106,7 +106,7 @@ public class UnmodifiableCOSDictionaryTest {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "A")), null);
   }
 
-  internal virtual void testSetInt() {
+  internal virtual void TestSetInt() {
     global::DripSharp.PdfCarton.Cos.COSDictionary unmodifiableCOSDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary().AsUnmodifiableDictionary();
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
@@ -116,7 +116,7 @@ public class UnmodifiableCOSDictionaryTest {
       "A"), 0), null);
   }
 
-  internal virtual void testSetEmbeddedInt() {
+  internal virtual void TestSetEmbeddedInt() {
     global::DripSharp.PdfCarton.Cos.COSDictionary unmodifiableCOSDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary().AsUnmodifiableDictionary();
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
@@ -124,7 +124,7 @@ public class UnmodifiableCOSDictionaryTest {
       global::DripSharp.PdfCarton.Cos.COSName.A, 0), null);
   }
 
-  internal virtual void testSetLong() {
+  internal virtual void TestSetLong() {
     global::DripSharp.PdfCarton.Cos.COSDictionary unmodifiableCOSDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary().AsUnmodifiableDictionary();
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
@@ -135,7 +135,7 @@ public class UnmodifiableCOSDictionaryTest {
       "A"), (long)(0)), null);
   }
 
-  internal virtual void testSetFloat() {
+  internal virtual void TestSetFloat() {
     global::DripSharp.PdfCarton.Cos.COSDictionary unmodifiableCOSDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary().AsUnmodifiableDictionary();
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
@@ -149,7 +149,7 @@ public class UnmodifiableCOSDictionaryTest {
   [Xunit.Fact]
   public void __Upstream_0176883608_e862db543f636ca0() {
     try {
-      this.testSetBoolean();
+      this.TestSetBoolean();
     } finally {
     }
   }
@@ -157,7 +157,7 @@ public class UnmodifiableCOSDictionaryTest {
   [Xunit.Fact]
   public void __Upstream_3739388478_b688b3b08b8eddc2() {
     try {
-      this.testSetDate();
+      this.TestSetDate();
     } finally {
     }
   }
@@ -165,7 +165,7 @@ public class UnmodifiableCOSDictionaryTest {
   [Xunit.Fact]
   public void __Upstream_1852519400_dab27b91e3fa617a() {
     try {
-      this.testSetEmbeddedDate();
+      this.TestSetEmbeddedDate();
     } finally {
     }
   }
@@ -173,7 +173,7 @@ public class UnmodifiableCOSDictionaryTest {
   [Xunit.Fact]
   public void __Upstream_2137973877_cac8b26f93fa8876() {
     try {
-      this.testSetEmbeddedInt();
+      this.TestSetEmbeddedInt();
     } finally {
     }
   }
@@ -181,7 +181,7 @@ public class UnmodifiableCOSDictionaryTest {
   [Xunit.Fact]
   public void __Upstream_2601614795_7216e7e68552457d() {
     try {
-      this.testSetEmbeddedString();
+      this.TestSetEmbeddedString();
     } finally {
     }
   }
@@ -189,7 +189,7 @@ public class UnmodifiableCOSDictionaryTest {
   [Xunit.Fact]
   public void __Upstream_4254063052_ee39f608d799b979() {
     try {
-      this.testSetFloat();
+      this.TestSetFloat();
     } finally {
     }
   }
@@ -197,7 +197,7 @@ public class UnmodifiableCOSDictionaryTest {
   [Xunit.Fact]
   public void __Upstream_3861408607_65fc66c5ada0a3c4() {
     try {
-      this.testSetInt();
+      this.TestSetInt();
     } finally {
     }
   }
@@ -205,7 +205,7 @@ public class UnmodifiableCOSDictionaryTest {
   [Xunit.Fact]
   public void __Upstream_3739555235_cda42010b550955b() {
     try {
-      this.testSetItem();
+      this.TestSetItem();
     } finally {
     }
   }
@@ -213,7 +213,7 @@ public class UnmodifiableCOSDictionaryTest {
   [Xunit.Fact]
   public void __Upstream_3739640076_7365be0117aeb8cc() {
     try {
-      this.testSetLong();
+      this.TestSetLong();
     } finally {
     }
   }
@@ -221,7 +221,7 @@ public class UnmodifiableCOSDictionaryTest {
   [Xunit.Fact]
   public void __Upstream_3739686171_f784745f02296860() {
     try {
-      this.testSetName();
+      this.TestSetName();
     } finally {
     }
   }
@@ -229,7 +229,7 @@ public class UnmodifiableCOSDictionaryTest {
   [Xunit.Fact]
   public void __Upstream_3406599841_1f2a02dcb1231ace() {
     try {
-      this.testSetString();
+      this.TestSetString();
     } finally {
     }
   }
@@ -237,7 +237,7 @@ public class UnmodifiableCOSDictionaryTest {
   [Xunit.Fact]
   public void __Upstream_4197954478_95aac2f4fe04f641() {
     try {
-      this.testUnmodifiableCOSDictionary();
+      this.TestUnmodifiableCOSDictionary();
     } finally {
     }
   }

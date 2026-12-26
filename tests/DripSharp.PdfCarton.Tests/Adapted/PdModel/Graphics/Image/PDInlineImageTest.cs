@@ -7,11 +7,11 @@ namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 public class PDInlineImageTest {
   private static readonly global::DripSharp.Runtime.JavaFile TESTRESULTSDIR;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImageTest.TESTRESULTSDIR);
   }
 
-  internal virtual void testInlineImage() {
+  internal virtual void TestInlineImage() {
     global::DripSharp.PdfCarton.Cos.COSDictionary dict
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Im, true);
@@ -198,37 +198,37 @@ public class PDInlineImageTest {
     }
   }
 
-  internal virtual void testShortCCITT1() {
+  internal virtual void TestShortCCITT1() {
     byte[] ba = new byte[] { unchecked((byte)(8)), unchecked((byte)(16)),
       unchecked((byte)(32)), unchecked((byte)(64)), unchecked((byte)0x81),
       unchecked((byte)(2)), unchecked((byte)(4)), unchecked((byte)(8)), unchecked((byte)(16)),
       unchecked((byte)(0)), unchecked((byte)(64)), unchecked((byte)(4)), unchecked((byte)(0)),
       unchecked((byte)(64)), unchecked((byte)(4)), unchecked((byte)(0)), unchecked((byte)(64)),
       unchecked((byte)(4)) };
-    this.doInlineCcittImage(23, 10, ba);
+    this.DoInlineCcittImage(23, 10, ba);
   }
 
-  internal virtual void testShortCCITT2() {
+  internal virtual void TestShortCCITT2() {
     byte[] ba = new byte[] { unchecked((byte)(8)), unchecked((byte)(16)),
       unchecked((byte)(32)), unchecked((byte)(64)), unchecked((byte)0x81),
       unchecked((byte)(2)), unchecked((byte)(0)), unchecked((byte)(8)), unchecked((byte)(0)),
       unchecked((byte)0x80), unchecked((byte)(8)), unchecked((byte)(8)),
       unchecked((byte)0x80), unchecked((byte)(8)), unchecked((byte)(0)),
       unchecked((byte)0x80) };
-    this.doInlineCcittImage(23, 7, ba);
+    this.DoInlineCcittImage(23, 7, ba);
   }
 
-  internal virtual void testShortCCITT3() {
+  internal virtual void TestShortCCITT3() {
     byte[] ba = new byte[] { unchecked((byte)(103)), unchecked((byte)(44)),
       unchecked((byte)(103)), unchecked((byte)(44)), unchecked((byte)(103)),
       unchecked((byte)(44)), unchecked((byte)(103)), unchecked((byte)(44)),
       unchecked((byte)(0)), unchecked((byte)(16)), unchecked((byte)(1)), unchecked((byte)(0)),
       unchecked((byte)(16)), unchecked((byte)(1)), unchecked((byte)(0)), unchecked((byte)(16)),
       unchecked((byte)(1)), unchecked((byte)(10)) };
-    this.doInlineCcittImage(683, 4, ba);
+    this.DoInlineCcittImage(683, 4, ba);
   }
 
-  private void doInlineCcittImage(int width, int height, byte[] ba) {
+  private void DoInlineCcittImage(int width, int height, byte[] ba) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dict
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.W, width);
@@ -278,7 +278,7 @@ public class PDInlineImageTest {
     }
   }
 
-  internal virtual void testGetDecodeWithInvalidType() {
+  internal virtual void TestGetDecodeWithInvalidType() {
     global::DripSharp.PdfCarton.Cos.COSDictionary dict
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Im, true);
@@ -330,7 +330,7 @@ public class PDInlineImageTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testGetDecodeWithInvalidType();
+      this.TestGetDecodeWithInvalidType();
     } finally {
     }
   }
@@ -340,7 +340,7 @@ public class PDInlineImageTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testInlineImage();
+      this.TestInlineImage();
     } finally {
     }
   }
@@ -350,7 +350,7 @@ public class PDInlineImageTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testShortCCITT1();
+      this.TestShortCCITT1();
     } finally {
     }
   }
@@ -360,7 +360,7 @@ public class PDInlineImageTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testShortCCITT2();
+      this.TestShortCCITT2();
     } finally {
     }
   }
@@ -370,7 +370,7 @@ public class PDInlineImageTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testShortCCITT3();
+      this.TestShortCCITT3();
     } finally {
     }
   }
@@ -378,7 +378,7 @@ public class PDInlineImageTest {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

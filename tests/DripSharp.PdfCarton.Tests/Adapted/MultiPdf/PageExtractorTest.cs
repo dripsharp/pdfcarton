@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.MultiPdf;
 
 public class PageExtractorTest {
-  private void closeDoc(global::DripSharp.PdfCarton.PdModel.PDDocument doc) {
+  private void CloseDoc(global::DripSharp.PdfCarton.PdModel.PDDocument doc) {
     if ((doc != default!)) {
       try {
         doc.Dispose();
@@ -13,7 +13,7 @@ public class PageExtractorTest {
     }
   }
 
-  internal virtual void testExtract() {
+  internal virtual void TestExtract() {
     global::DripSharp.PdfCarton.PdModel.PDDocument sourcePdf = default!;
     global::DripSharp.PdfCarton.PdModel.PDDocument result = default!;
     try {
@@ -27,33 +27,33 @@ public class PageExtractorTest {
       result = instance.Extract();
       global::DripSharp.Testing.JavaAssertions.Equal(sourcePdf!.GetNumberOfPages(),
         result!.GetNumberOfPages(), null);
-      this.closeDoc(result!);
+      this.CloseDoc(result!);
       instance = new global::DripSharp.PdfCarton.MultiPdf.PageExtractor(sourcePdf!, 1, 1);
       result = instance.Extract();
       global::DripSharp.Testing.JavaAssertions.Equal(1, result!.GetNumberOfPages(), null);
-      this.closeDoc(result!);
+      this.CloseDoc(result!);
       instance = new global::DripSharp.PdfCarton.MultiPdf.PageExtractor(sourcePdf!, 1, 5);
       result = instance.Extract();
       global::DripSharp.Testing.JavaAssertions.Equal(5, result!.GetNumberOfPages(), null);
-      this.closeDoc(result!);
+      this.CloseDoc(result!);
       instance = new global::DripSharp.PdfCarton.MultiPdf.PageExtractor(sourcePdf!, 5, 10);
       result = instance.Extract();
       global::DripSharp.Testing.JavaAssertions.Equal(6, result!.GetNumberOfPages(), null);
-      this.closeDoc(result!);
+      this.CloseDoc(result!);
       instance = new global::DripSharp.PdfCarton.MultiPdf.PageExtractor(sourcePdf!, 2, 1);
       result = instance.Extract();
       global::DripSharp.Testing.JavaAssertions.Equal(0, result!.GetNumberOfPages(), null);
-      this.closeDoc(result!);
+      this.CloseDoc(result!);
     } finally {
-      this.closeDoc(sourcePdf!);
-      this.closeDoc(result!);
+      this.CloseDoc(sourcePdf!);
+      this.CloseDoc(result!);
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0449595279_9780e89c503afc55() {
     try {
-      this.testExtract();
+      this.TestExtract();
     } finally {
     }
   }

@@ -23,11 +23,11 @@ public class Type3FontValidator
 
   public override void Validate() {
     this.CheckMandatoryField();
-    this.checkFontBBox();
-    this.checkFontMatrix();
+    this.CheckFontBBox();
+    this.CheckFontMatrix();
     this.CheckEncoding();
-    this.checkResources();
-    this.checkCharProcsAndMetrics();
+    this.CheckResources();
+    this.CheckCharProcsAndMetrics();
     this.CheckToUnicode();
   }
 
@@ -47,7 +47,7 @@ public class Type3FontValidator
     }
   }
 
-  private void checkFontBBox() {
+  private void CheckFontBBox() {
     global::DripSharp.PdfCarton.Cos.COSBase fontBBox
       = this.FontDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.FontBbox);
     if (!((fontBBox is global::DripSharp.PdfCarton.Cos.COSArray))) {
@@ -76,7 +76,7 @@ public class Type3FontValidator
     }
   }
 
-  private void checkFontMatrix() {
+  private void CheckFontMatrix() {
     global::DripSharp.PdfCarton.Cos.COSBase fontMatrix
       = this.FontDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.FontMatrix);
     if (!((fontMatrix is global::DripSharp.PdfCarton.Cos.COSArray))) {
@@ -109,10 +109,10 @@ public class Type3FontValidator
     global::DripSharp.PdfCarton.Cos.COSBase fontEncoding
       = this.FontDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Encoding);
     if ((fontEncoding is global::DripSharp.PdfCarton.Cos.COSName)) {
-      this.checkEncodingAsString(((global::DripSharp.PdfCarton.Cos.COSName)(fontEncoding!)).GetName());
+      this.CheckEncodingAsString(((global::DripSharp.PdfCarton.Cos.COSName)(fontEncoding!)).GetName());
     } else {
       if ((fontEncoding is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-        this.checkEncodingAsDictionary(this.FontDictionary);
+        this.CheckEncodingAsDictionary(this.FontDictionary);
       } else {
         this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType3Damaged,
           global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
@@ -121,7 +121,7 @@ public class Type3FontValidator
     }
   }
 
-  private void checkEncodingAsString(string enc) {
+  private void CheckEncodingAsString(string enc) {
     global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding encodingInstance
       = global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding.GetInstance(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(enc));
     if ((encodingInstance == default!)) {
@@ -131,9 +131,9 @@ public class Type3FontValidator
     }
   }
 
-  private void checkEncodingAsDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary encodingDictionary) {
+  private void CheckEncodingAsDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary encodingDictionary) {
     if (encodingDictionary.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.BaseEncoding)) {
-      this.checkEncodingAsString(encodingDictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.BaseEncoding));
+      this.CheckEncodingAsString(encodingDictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.BaseEncoding));
     }
     global::DripSharp.PdfCarton.Cos.COSBase diff
       = encodingDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Differences);
@@ -157,7 +157,7 @@ public class Type3FontValidator
     }
   }
 
-  private void checkCharProcsAndMetrics() {
+  private void CheckCharProcsAndMetrics() {
     global::System.Collections.Generic.IList<float?> widths
       = global::DripSharp.Runtime.JavaCompat.CastList<float?>(this.GetWidths(this.Font));
     if (((widths == default!) || global::DripSharp.Runtime.JavaCompat.ListIsEmpty(widths))) {
@@ -191,10 +191,10 @@ public class Type3FontValidator
       float width
         = global::DripSharp.Runtime.JavaCompat.UnboxObject<float>(global::DripSharp.Runtime.JavaCompat.ListGet(widths,
         i));
-      global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc charProc = this.getCharProc(code);
+      global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc charProc = this.GetCharProc(code);
       if ((charProc != default!)) {
         try {
-          float fontProgramWidth = this.getWidthFromCharProc(charProc);
+          float fontProgramWidth = this.GetWidthFromCharProc(charProc);
           if ((global::System.Math.Abs((width - fontProgramWidth)) < 0.001F)) {
             this.FontContainer.MarkAsValid(code);
           } else {
@@ -229,7 +229,7 @@ public class Type3FontValidator
     return global::DripSharp.Runtime.JavaCompat.CastList<float?>(global::System.Array.Empty<float>());
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc getCharProc(int code) {
+  private global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc GetCharProc(int code) {
     global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc charProc = this.Font.GetCharProc(code);
     if ((charProc == default!)) {
       global::DripSharp.PdfCarton.Preflight.Font.Util.GlyphException glyphEx
@@ -242,7 +242,7 @@ public class Type3FontValidator
     return charProc;
   }
 
-  private float getWidthFromCharProc(global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc charProc) {
+  private float GetWidthFromCharProc(global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc charProc) {
     global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = base.Context.GetValidationPath();
     global::DripSharp.PdfCarton.Preflight.Font.Util.PreflightType3Stream parser
       = new global::DripSharp.PdfCarton.Preflight.Font.Util.PreflightType3Stream(base.Context,
@@ -252,7 +252,7 @@ public class Type3FontValidator
     return parser.GetWidth();
   }
 
-  private void checkResources() {
+  private void CheckResources() {
     global::DripSharp.PdfCarton.Cos.COSBase resources
       = this.FontDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Resources);
     if ((resources != default!)) {

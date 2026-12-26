@@ -70,7 +70,7 @@ public class SequenceRandomAccessRead : global::DripSharp.PdfCarton.IO.RandomAcc
     this.__field_isClosed = true;
   }
 
-  private global::DripSharp.PdfCarton.IO.RandomAccessRead getCurrentReader() {
+  private global::DripSharp.PdfCarton.IO.RandomAccessRead GetCurrentReader() {
     if ((this.currentRandomAccessRead.IsEOF() && (this.currentIndex < unchecked((this.numberOfReader
       - 1))))) {
       this.currentIndex++;
@@ -82,8 +82,8 @@ public class SequenceRandomAccessRead : global::DripSharp.PdfCarton.IO.RandomAcc
   }
 
   public virtual int Read() {
-    this.checkClosed();
-    global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead = this.getCurrentReader();
+    this.CheckClosed();
+    global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead = this.GetCurrentReader();
     int value = randomAccessRead.Read();
     if ((value > unchecked(-1))) {
       this.currentPosition++;
@@ -92,7 +92,7 @@ public class SequenceRandomAccessRead : global::DripSharp.PdfCarton.IO.RandomAcc
   }
 
   public virtual int Read(byte[] b, int offset, int length) {
-    this.checkClosed();
+    this.CheckClosed();
     if ((length == 0)) {
       return 0;
     }
@@ -102,10 +102,10 @@ public class SequenceRandomAccessRead : global::DripSharp.PdfCarton.IO.RandomAcc
     if ((maxAvailBytes == 0)) {
       return unchecked(-1);
     }
-    global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead = this.getCurrentReader();
+    global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead = this.GetCurrentReader();
     int bytesRead = randomAccessRead.Read(b, offset, maxAvailBytes);
     while (((bytesRead > unchecked(-1)) && (bytesRead < maxAvailBytes))) {
-      randomAccessRead = this.getCurrentReader();
+      randomAccessRead = this.GetCurrentReader();
       bytesRead += randomAccessRead.Read(b, unchecked((offset + bytesRead)),
         unchecked((maxAvailBytes - bytesRead)));
     }
@@ -114,12 +114,12 @@ public class SequenceRandomAccessRead : global::DripSharp.PdfCarton.IO.RandomAcc
   }
 
   public virtual long GetPosition() {
-    this.checkClosed();
+    this.CheckClosed();
     return this.currentPosition;
   }
 
   public virtual void Seek(long position) {
-    this.checkClosed();
+    this.CheckClosed();
     if ((position < 0)) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid position ",
         position));
@@ -144,7 +144,7 @@ public class SequenceRandomAccessRead : global::DripSharp.PdfCarton.IO.RandomAcc
   }
 
   public virtual long Length() {
-    this.checkClosed();
+    this.CheckClosed();
     return this.totalLength;
   }
 
@@ -152,14 +152,14 @@ public class SequenceRandomAccessRead : global::DripSharp.PdfCarton.IO.RandomAcc
     return this.__field_isClosed;
   }
 
-  private void checkClosed() {
+  private void CheckClosed() {
     if (this.__field_isClosed) {
       throw new global::System.IO.IOException("RandomAccessBuffer already closed");
     }
   }
 
   public virtual bool IsEOF() {
-    this.checkClosed();
+    this.CheckClosed();
     return (this.currentPosition >= this.totalLength);
   }
 

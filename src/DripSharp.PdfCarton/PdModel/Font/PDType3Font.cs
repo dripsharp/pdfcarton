@@ -161,13 +161,13 @@ public class PDType3Font : global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont
     if ((this.fontMatrix == default!)) {
       global::DripSharp.PdfCarton.Cos.COSArray matrix
         = base.Dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.FontMatrix);
-      this.fontMatrix = (this.checkFontMatrixValues(matrix)
+      this.fontMatrix = (this.CheckFontMatrixValues(matrix)
         ? global::DripSharp.PdfCarton.Util.Matrix.CreateMatrix(matrix) : base.GetFontMatrix());
     }
     return this.fontMatrix;
   }
 
-  private bool checkFontMatrixValues(global::DripSharp.PdfCarton.Cos.COSArray matrix) {
+  private bool CheckFontMatrixValues(global::DripSharp.PdfCarton.Cos.COSArray matrix) {
     return (((matrix != default!) && (matrix.Size() == 6))
       && global::DripSharp.Runtime.JavaCompat.AllValues(global::DripSharp.Runtime.JavaCompat.Stream(matrix.ToCOSNumberFloatList()),
       (value0) => value0 is not null));
@@ -202,12 +202,12 @@ public class PDType3Font : global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont
 
   public override global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetBoundingBox() {
     if ((this.fontBBox == default!)) {
-      this.fontBBox = this.generateBoundingBox();
+      this.fontBBox = this.GenerateBoundingBox();
     }
     return this.fontBBox;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Util.BoundingBox generateBoundingBox() {
+  private global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GenerateBoundingBox() {
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.GetFontBBox();
     if ((rect == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDType3Font.LOG,

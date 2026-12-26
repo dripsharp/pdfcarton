@@ -13,7 +13,7 @@ internal sealed class JBIG2Filter : global::DripSharp.PdfCarton.Filters.Filter {
 
   private static bool levigoLogged;
 
-  private static void logLevigoDonated() {
+  private static void LogLevigoDonated() {
     if (!(global::DripSharp.PdfCarton.Filters.JBIG2Filter.levigoLogged)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Filters.JBIG2Filter.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("The Levigo JBIG2 plugin has been donated to the Apache Foundation"));
@@ -32,7 +32,7 @@ internal sealed class JBIG2Filter : global::DripSharp.PdfCarton.Filters.Filter {
       "jbig2-imageio is not installed");
     if (global::DripSharp.Runtime.JavaCompat.StringContains(global::DripSharp.Runtime.JavaCompat.ClassName(((object)(reader)).GetType(),
       "DripSharp.PdfCarton", "org.apache.pdfbox"), "levigo")) {
-      global::DripSharp.PdfCarton.Filters.JBIG2Filter.logLevigoDonated();
+      global::DripSharp.PdfCarton.Filters.JBIG2Filter.LogLevigoDonated();
     }
     int bits = parameters.GetInt(global::DripSharp.PdfCarton.Cos.COSName.BitsPerComponent, 1);
     global::DripSharp.PdfCarton.Cos.COSDictionary @params = this.GetDecodeParams(parameters, index);
@@ -40,7 +40,7 @@ internal sealed class JBIG2Filter : global::DripSharp.PdfCarton.Filters.Filter {
     irp.SetSourceSubsampling(options.GetSubsamplingX(), options.GetSubsamplingY(),
       options.GetSubsamplingOffsetX(), options.GetSubsamplingOffsetY());
     irp.SetSourceRegion(options.GetSourceRegion());
-    options.setFilterSubsampled(true);
+    options.SetFilterSubsampled(true);
     global::System.IO.Stream source = encoded;
     if ((@params != default!)) {
       global::DripSharp.PdfCarton.Cos.COSStream globals

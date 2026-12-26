@@ -11,12 +11,12 @@ namespace DripSharp.PdfCarton.PdModel.Graphics.Shading;
 internal class CoonsPatch : global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Patch {
   protected internal CoonsPatch(global::DripSharp.PdfCarton.Drawing.Point2D[] points, float[][] color)
   : base(color) {
-    base.ControlPoints = this.reshapeControlPoints(points);
-    base.Level = this.calcLevel();
-    base.ListOfTriangles = this.getTriangles();
+    base.ControlPoints = this.ReshapeControlPoints(points);
+    base.Level = this.CalcLevel();
+    base.ListOfTriangles = this.GetTriangles();
   }
 
-  private global::DripSharp.PdfCarton.Drawing.Point2D[][] reshapeControlPoints(global::DripSharp.PdfCarton.Drawing.Point2D[] points) {
+  private global::DripSharp.PdfCarton.Drawing.Point2D[][] ReshapeControlPoints(global::DripSharp.PdfCarton.Drawing.Point2D[] points) {
     global::DripSharp.PdfCarton.Drawing.Point2D[][] fourRows
       = global::DripSharp.Runtime.JavaCompat.NewJaggedArray<global::DripSharp.PdfCarton.Drawing.Point2D>(4,
       4);
@@ -31,7 +31,7 @@ internal class CoonsPatch : global::DripSharp.PdfCarton.PdModel.Graphics.Shading
     return fourRows;
   }
 
-  private int[] calcLevel() {
+  private int[] CalcLevel() {
     int[] l = new int[] { 4, 4 };
     if ((this.IsEdgeALine(base.ControlPoints[0]) && this.IsEdgeALine(base.ControlPoints[1]))) {
       double lc1 = this.GetLen(base.ControlPoints[0][0], base.ControlPoints[0][3]);
@@ -66,7 +66,7 @@ internal class CoonsPatch : global::DripSharp.PdfCarton.PdModel.Graphics.Shading
     return l;
   }
 
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> getTriangles() {
+  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> GetTriangles() {
     global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CubicBezierCurve eC1
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CubicBezierCurve(base.ControlPoints[0],
       base.Level[0]);
@@ -80,7 +80,7 @@ internal class CoonsPatch : global::DripSharp.PdfCarton.PdModel.Graphics.Shading
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CubicBezierCurve(base.ControlPoints[3],
       base.Level[1]);
     global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CoordinateColorPair[][] patchCC
-      = this.getPatchCoordinatesColor(eC1, eC2, eD1, eD2);
+      = this.GetPatchCoordinatesColor(eC1, eC2, eD1, eD2);
     return this.GetShadedTriangles(patchCC);
   }
 
@@ -108,14 +108,14 @@ internal class CoonsPatch : global::DripSharp.PdfCarton.PdModel.Graphics.Shading
     return implicitEdge;
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CoordinateColorPair[][] getPatchCoordinatesColor(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CubicBezierCurve c1,
+  private global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CoordinateColorPair[][] GetPatchCoordinatesColor(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CubicBezierCurve c1,
     global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CubicBezierCurve c2,
     global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CubicBezierCurve d1,
     global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CubicBezierCurve d2) {
-    global::DripSharp.PdfCarton.Drawing.Point2D[] curveC1 = c1.getCubicBezierCurve();
-    global::DripSharp.PdfCarton.Drawing.Point2D[] curveC2 = c2.getCubicBezierCurve();
-    global::DripSharp.PdfCarton.Drawing.Point2D[] curveD1 = d1.getCubicBezierCurve();
-    global::DripSharp.PdfCarton.Drawing.Point2D[] curveD2 = d2.getCubicBezierCurve();
+    global::DripSharp.PdfCarton.Drawing.Point2D[] curveC1 = c1.GetCubicBezierCurve();
+    global::DripSharp.PdfCarton.Drawing.Point2D[] curveC2 = c2.GetCubicBezierCurve();
+    global::DripSharp.PdfCarton.Drawing.Point2D[] curveD1 = d1.GetCubicBezierCurve();
+    global::DripSharp.PdfCarton.Drawing.Point2D[] curveD2 = d2.GetCubicBezierCurve();
     int numberOfColorComponents = base.CornerColor[0].Length;
     int szV = curveD1.Length;
     int szU = curveC1.Length;

@@ -40,7 +40,7 @@ public sealed class PageMode {
     = new global::DripSharp.PdfCarton.PdModel.PageMode("UseAttachments");
 
   public static global::DripSharp.PdfCarton.PdModel.PageMode FromString(string value) {
-    foreach (global::DripSharp.PdfCarton.PdModel.PageMode instance in global::DripSharp.PdfCarton.PdModel.PageMode.values()) {
+    foreach (global::DripSharp.PdfCarton.PdModel.PageMode instance in global::DripSharp.PdfCarton.PdModel.PageMode.Values()) {
       if (global::DripSharp.Runtime.JavaCompat.Equals(instance.value, value)) {
         return instance;
       }
@@ -58,8 +58,8 @@ public sealed class PageMode {
     return this.value;
   }
 
-  public static PageMode[] values() => global::DripSharp.Runtime.JavaCompat.EnumValues<PageMode>();
-  public static PageMode valueOf(string name)
+  public static PageMode[] Values() => global::DripSharp.Runtime.JavaCompat.EnumValues<PageMode>();
+  public static PageMode ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<PageMode>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

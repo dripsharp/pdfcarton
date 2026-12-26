@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
 public class TestCheckBox {
-  internal virtual void testCheckboxPDModel() { {
+  internal virtual void TestCheckboxPDModel() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_58_25_0 = null!;
@@ -47,7 +47,7 @@ public class TestCheckBox {
     }
   }
 
-  internal virtual void testCheckBoxNoAppearance() { {
+  internal virtual void TestCheckBoxNoAppearance() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_102_25_0 = null!;
@@ -99,7 +99,7 @@ public class TestCheckBox {
     }
   }
 
-  internal virtual void testPDFBox6207() {
+  internal virtual void TestPDFBox6207() {
     global::DripSharp.Runtime.JavaFile pdfFile
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "target/pdfs/PDFBOX-6207.pdf"));
@@ -133,7 +133,7 @@ public class TestCheckBox {
   [Xunit.Fact]
   public void __Upstream_4258021370_6f1ea82aa9357073() {
     try {
-      this.testCheckBoxNoAppearance();
+      this.TestCheckBoxNoAppearance();
     } finally {
     }
   }
@@ -141,7 +141,7 @@ public class TestCheckBox {
   [Xunit.Fact]
   public void __Upstream_3329182080_90a5ca4c24a5fb2c() {
     try {
-      this.testCheckboxPDModel();
+      this.TestCheckboxPDModel();
     } finally {
     }
   }
@@ -149,7 +149,7 @@ public class TestCheckBox {
   [Xunit.Fact]
   public void __Upstream_1724634862_3f1577c1309cd020() {
     try {
-      this.testPDFBox6207();
+      this.TestPDFBox6207();
     } finally {
     }
   }

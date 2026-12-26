@@ -31,7 +31,7 @@ public class DeviceColorSpaceHelper
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace baseColorSpace
       = indexed.GetBaseColorSpace();
     global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces colorSpaces
-      = global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces.valueOf(baseColorSpace.GetName());
+      = global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces.ValueOf(baseColorSpace.GetName());
     switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(colorSpaces)) {
       case 4:
       case 5:

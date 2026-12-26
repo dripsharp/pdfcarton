@@ -14,7 +14,7 @@ public class SynchronizedMetaDataValidation {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
     string title = dico.GetTitle();
     if ((title != default!)) {
-      title = this.removeTrailingNul(title);
+      title = this.RemoveTrailingNul(title);
       if ((dc != default!)) {
         try {
           if ((dc.GetTitle() != default!)) {
@@ -63,7 +63,7 @@ public class SynchronizedMetaDataValidation {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
     string author = dico.GetAuthor();
     if ((author != default!)) {
-      author = this.removeTrailingNul(author);
+      author = this.RemoveTrailingNul(author);
       if ((dc != default!)) {
         if ((dc.GetCreatorsProperty() != default!)) {
           if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(dc.GetCreators()) != 1)) {
@@ -97,7 +97,7 @@ public class SynchronizedMetaDataValidation {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
     string subject = dico.GetSubject();
     if ((subject != default!)) {
-      subject = this.removeTrailingNul(subject);
+      subject = this.RemoveTrailingNul(subject);
       if ((dc != default!)) {
         if ((dc.GetDescriptionProperty() != default!)) {
           try {
@@ -131,7 +131,7 @@ public class SynchronizedMetaDataValidation {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
     string keyword = dico.GetKeywords();
     if ((keyword != default!)) {
-      keyword = this.removeTrailingNul(keyword);
+      keyword = this.RemoveTrailingNul(keyword);
       if ((pdf != default!)) {
         if ((pdf.GetKeywordsProperty() == default!)) {
           global::DripSharp.Runtime.JavaCompat.Add(ve, this.AbsentXMPPropertyError("Keywords",
@@ -154,7 +154,7 @@ public class SynchronizedMetaDataValidation {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
     string producer = dico.GetProducer();
     if ((producer != default!)) {
-      producer = this.removeTrailingNul(producer);
+      producer = this.RemoveTrailingNul(producer);
       if ((pdf != default!)) {
         if ((pdf.GetProducerProperty() == default!)) {
           global::DripSharp.Runtime.JavaCompat.Add(ve, this.AbsentXMPPropertyError("Producer",
@@ -177,7 +177,7 @@ public class SynchronizedMetaDataValidation {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
     string creatorTool = dico.GetCreator();
     if ((creatorTool != default!)) {
-      creatorTool = this.removeTrailingNul(creatorTool);
+      creatorTool = this.RemoveTrailingNul(creatorTool);
       if ((xmp != default!)) {
         if ((xmp.GetCreatorToolProperty() == default!)) {
           global::DripSharp.Runtime.JavaCompat.Add(ve, this.AbsentXMPPropertyError("CreatorTool",
@@ -201,7 +201,7 @@ public class SynchronizedMetaDataValidation {
     global::System.DateTimeOffset? creationDate = dico.GetCreationDate();
     global::DripSharp.PdfCarton.Cos.COSBase item
       = dico.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.CreationDate);
-    if (((creationDate != default!) && this.isValidPDFDateFormat(item))) {
+    if (((creationDate != default!) && this.IsValidPDFDateFormat(item))) {
       if ((xmp != default!)) {
         global::System.DateTimeOffset? xmpCreationDate = xmp.GetCreateDate();
         if ((xmpCreationDate == default!)) {
@@ -213,8 +213,8 @@ public class SynchronizedMetaDataValidation {
             global::DripSharp.Runtime.JavaCompat.Add(ve,
               this.UnsynchronizedMetaDataError("CreationDate"));
           } else {
-            if ((this.hasTimeZone(xmp.GetCreateDateProperty().GetRawValue())
-              != this.hasTimeZone(dico.GetPropertyStringValue("CreationDate")))) {
+            if ((this.HasTimeZone(xmp.GetCreateDateProperty().GetRawValue())
+              != this.HasTimeZone(dico.GetPropertyStringValue("CreationDate")))) {
               global::DripSharp.Runtime.JavaCompat.Add(ve,
                 this.UnsynchronizedMetaDataError("CreationDate"));
             }
@@ -233,7 +233,7 @@ public class SynchronizedMetaDataValidation {
     global::System.DateTimeOffset? modifyDate = dico.GetModificationDate();
     global::DripSharp.PdfCarton.Cos.COSBase item
       = dico.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.ModDate);
-    if (((modifyDate != default!) && this.isValidPDFDateFormat(item))) {
+    if (((modifyDate != default!) && this.IsValidPDFDateFormat(item))) {
       if ((xmp != default!)) {
         global::System.DateTimeOffset? xmpModifyDate = xmp.GetModifyDate();
         if ((xmpModifyDate == default!)) {
@@ -245,8 +245,8 @@ public class SynchronizedMetaDataValidation {
             global::DripSharp.Runtime.JavaCompat.Add(ve,
               this.UnsynchronizedMetaDataError("ModificationDate"));
           } else {
-            if ((this.hasTimeZone(xmp.GetModifyDateProperty().GetRawValue())
-              != this.hasTimeZone(dico.GetPropertyStringValue("ModDate")))) {
+            if ((this.HasTimeZone(xmp.GetModifyDateProperty().GetRawValue())
+              != this.HasTimeZone(dico.GetPropertyStringValue("ModDate")))) {
               global::DripSharp.Runtime.JavaCompat.Add(ve,
                 this.UnsynchronizedMetaDataError("ModificationDate"));
             }
@@ -333,7 +333,7 @@ public class SynchronizedMetaDataValidation {
       sb.ToString());
   }
 
-  private string removeTrailingNul(string @string) {
+  private string RemoveTrailingNul(string @string) {
     int length = @string.Length;
     while (((length > 0) && ((int)(@string[unchecked((length - 1))]) == 0))) {
       length--;
@@ -341,7 +341,7 @@ public class SynchronizedMetaDataValidation {
     return global::DripSharp.Runtime.JavaCompat.StringSubstring(@string, 0, length);
   }
 
-  private bool hasTimeZone(object date) {
+  private bool HasTimeZone(object date) {
     string datePattern
       = "^D:.*[Z]$|^D:.*[+-].*|^\\d{4}.*T.*Z(\\d{2}:\\d{2}){0,1}$|^\\d{4}.*T.*[+-]\\d{2}.*$";
     if ((date is global::System.DateTimeOffset?)) {
@@ -354,7 +354,7 @@ public class SynchronizedMetaDataValidation {
     return false;
   }
 
-  private bool isValidPDFDateFormat(global::DripSharp.PdfCarton.Cos.COSBase item) {
+  private bool IsValidPDFDateFormat(global::DripSharp.PdfCarton.Cos.COSBase item) {
     if ((item is global::DripSharp.PdfCarton.Cos.COSString)) {
       string date = ((global::DripSharp.PdfCarton.Cos.COSString)(item!)).GetString();
       if (global::DripSharp.Runtime.JavaCompat.StringMatches(date,

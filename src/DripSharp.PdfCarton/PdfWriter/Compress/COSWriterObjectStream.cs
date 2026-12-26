@@ -59,7 +59,7 @@ public class COSWriterObjectStream {
             global::DripSharp.Runtime.JavaCompat.ListGet(this.preparedKeys, i__117_18).GetNumber());
           global::DripSharp.PdfCarton.Cos.COSBase @base
             = global::DripSharp.Runtime.JavaCompat.ListGet(this.preparedObjects, i__117_18);
-          this.writeObject(partialOutput__119_52, @base, true);
+          this.WriteObject(partialOutput__119_52, @base, true);
           global::DripSharp.Runtime.JavaCompat.Add(objectsBuffer, partialOutput__119_52);
         } catch (global::System.Exception __dripsharpCaught_119_52_0) {
           __dripsharpPrimary_119_52_0 = __dripsharpCaught_119_52_0;
@@ -123,7 +123,7 @@ public class COSWriterObjectStream {
     return stream;
   }
 
-  private void writeObject(global::System.IO.Stream output,
+  private void WriteObject(global::System.IO.Stream output,
     global::DripSharp.PdfCarton.Cos.COSBase @object, bool topLevel) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((@object == default!)) {
@@ -135,7 +135,7 @@ public class COSWriterObjectStream {
         global::DripSharp.PdfCarton.Cos.COSObjectKey actualKey
           = ((global::DripSharp.PdfCarton.Cos.COSObject)(@object!)).GetKey();
         if ((actualKey != default!)) {
-          this.writeObjectReference(output, actualKey);
+          this.WriteObjectReference(output, actualKey);
           return;
         }
       }
@@ -144,7 +144,7 @@ public class COSWriterObjectStream {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdfWriter.Compress.COSWriterObjectStream.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Can't dereference indirect object, writing COSNull instead ",
           @object)));
-        this.writeCOSNull(output);
+        this.WriteCOSNull(output);
         return;
       }
       if ((@base is global::DripSharp.PdfCarton.Cos.COSObject)) {
@@ -161,33 +161,33 @@ public class COSWriterObjectStream {
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error: Adding unknown object reference to object stream:",
           @object));
       }
-      this.writeObjectReference(output, key);
+      this.WriteObjectReference(output, key);
       return;
     }
     if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
-      this.writeCOSString(output, (global::DripSharp.PdfCarton.Cos.COSString)(@base!));
+      this.WriteCOSString(output, (global::DripSharp.PdfCarton.Cos.COSString)(@base!));
     } else {
       if ((@base is global::DripSharp.PdfCarton.Cos.COSFloat)) {
-        this.writeCOSFloat(output, (global::DripSharp.PdfCarton.Cos.COSFloat)(@base!));
+        this.WriteCOSFloat(output, (global::DripSharp.PdfCarton.Cos.COSFloat)(@base!));
       } else {
         if ((@base is global::DripSharp.PdfCarton.Cos.COSInteger)) {
-          this.writeCOSInteger(output, (global::DripSharp.PdfCarton.Cos.COSInteger)(@base!));
+          this.WriteCOSInteger(output, (global::DripSharp.PdfCarton.Cos.COSInteger)(@base!));
         } else {
           if ((@base is global::DripSharp.PdfCarton.Cos.COSBoolean)) {
-            this.writeCOSBoolean(output, (global::DripSharp.PdfCarton.Cos.COSBoolean)(@base!));
+            this.WriteCOSBoolean(output, (global::DripSharp.PdfCarton.Cos.COSBoolean)(@base!));
           } else {
             if ((@base is global::DripSharp.PdfCarton.Cos.COSName)) {
-              this.writeCOSName(output, (global::DripSharp.PdfCarton.Cos.COSName)(@base!));
+              this.WriteCOSName(output, (global::DripSharp.PdfCarton.Cos.COSName)(@base!));
             } else {
               if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
-                this.writeCOSArray(output, (global::DripSharp.PdfCarton.Cos.COSArray)(@base!));
+                this.WriteCOSArray(output, (global::DripSharp.PdfCarton.Cos.COSArray)(@base!));
               } else {
                 if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-                  this.writeCOSDictionary(output,
+                  this.WriteCOSDictionary(output,
                     (global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!));
                 } else {
                   if ((@base is global::DripSharp.PdfCarton.Cos.COSNull)) {
-                    this.writeCOSNull(output);
+                    this.WriteCOSNull(output);
                   } else {
                     throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error: Unknown type in object stream:",
                       @object));
@@ -201,50 +201,50 @@ public class COSWriterObjectStream {
     }
   }
 
-  private void writeCOSString(global::System.IO.Stream output,
+  private void WriteCOSString(global::System.IO.Stream output,
     global::DripSharp.PdfCarton.Cos.COSString cosString) {
     global::DripSharp.PdfCarton.PdfWriter.COSWriter.WriteString(cosString, output);
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
       global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
   }
 
-  private void writeCOSFloat(global::System.IO.Stream output,
+  private void WriteCOSFloat(global::System.IO.Stream output,
     global::DripSharp.PdfCarton.Cos.COSFloat cosFloat) {
     cosFloat.WritePDF(output);
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
       global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
   }
 
-  private void writeCOSInteger(global::System.IO.Stream output,
+  private void WriteCOSInteger(global::System.IO.Stream output,
     global::DripSharp.PdfCarton.Cos.COSInteger cosInteger) {
     cosInteger.WritePDF(output);
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
       global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
   }
 
-  private void writeCOSBoolean(global::System.IO.Stream output,
+  private void WriteCOSBoolean(global::System.IO.Stream output,
     global::DripSharp.PdfCarton.Cos.COSBoolean cosBoolean) {
     cosBoolean.WritePDF(output);
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
       global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
   }
 
-  private void writeCOSName(global::System.IO.Stream output,
+  private void WriteCOSName(global::System.IO.Stream output,
     global::DripSharp.PdfCarton.Cos.COSName cosName) {
     cosName.WritePDF(output);
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
       global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
   }
 
-  private void writeCOSArray(global::System.IO.Stream output,
+  private void WriteCOSArray(global::System.IO.Stream output,
     global::DripSharp.PdfCarton.Cos.COSArray cosArray) {
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
       global::DripSharp.PdfCarton.PdfWriter.COSWriter.ArrayOpen);
     foreach (global::DripSharp.PdfCarton.Cos.COSBase value in cosArray) {
       if ((value == default!)) {
-        this.writeCOSNull(output);
+        this.WriteCOSNull(output);
       } else {
-        this.writeObject(output, value, false);
+        this.WriteObject(output, value, false);
       }
     }
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
@@ -253,15 +253,15 @@ public class COSWriterObjectStream {
       global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
   }
 
-  private void writeCOSDictionary(global::System.IO.Stream output,
+  private void WriteCOSDictionary(global::System.IO.Stream output,
     global::DripSharp.PdfCarton.Cos.COSDictionary cosDictionary) {
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
       global::DripSharp.PdfCarton.PdfWriter.COSWriter.DictOpen);
     foreach (global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Cos.COSName,
       global::DripSharp.PdfCarton.Cos.COSBase> entry in cosDictionary.EntrySet()) {
       if ((entry.Value != default!)) {
-        this.writeObject(output, entry.Key, true);
-        this.writeObject(output, entry.Value, false);
+        this.WriteObject(output, entry.Key, true);
+        this.WriteObject(output, entry.Value, false);
       }
     }
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
@@ -270,7 +270,7 @@ public class COSWriterObjectStream {
       global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
   }
 
-  private void writeObjectReference(global::System.IO.Stream output,
+  private void WriteObjectReference(global::System.IO.Stream output,
     global::DripSharp.PdfCarton.Cos.COSObjectKey indirectReference) {
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
       global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(indirectReference.GetNumber()),
@@ -288,7 +288,7 @@ public class COSWriterObjectStream {
       global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
   }
 
-  private void writeCOSNull(global::System.IO.Stream output) {
+  private void WriteCOSNull(global::System.IO.Stream output) {
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
       global::DripSharp.PdfCarton.Cos.COSNull.NullBytes);
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,

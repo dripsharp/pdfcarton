@@ -80,14 +80,14 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     global::DripSharp.PdfCarton.Cos.COSArray documentIDArray,
     global::DripSharp.PdfCarton.PdModel.Encryption.DecryptionMaterial decryptionMaterial);
 
-  private void encryptData(long objectNumber, long genNumber, global::System.IO.Stream data,
+  private void EncryptData(long objectNumber, long genNumber, global::System.IO.Stream data,
     global::System.IO.Stream output, bool decrypt) {
     if ((this.useAES && (this.encryptionKey.Length == 32))) {
-      this.encryptDataAES256(data, output, decrypt);
+      this.EncryptDataAES256(data, output, decrypt);
     } else {
-      byte[] finalKey = this.calcFinalKey(objectNumber, genNumber);
+      byte[] finalKey = this.CalcFinalKey(objectNumber, genNumber);
       if (this.useAES) {
-        this.encryptDataAESother(finalKey, data, output, decrypt);
+        this.EncryptDataAESother(finalKey, data, output, decrypt);
       } else {
         this.EncryptDataRC4(finalKey, data, output);
       }
@@ -95,7 +95,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     output.Flush();
   }
 
-  private byte[] calcFinalKey(long objectNumber, long genNumber) {
+  private byte[] CalcFinalKey(long objectNumber, long genNumber) {
     byte[] newKey = new byte[unchecked((this.encryptionKey.Length + 5))];
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(this.encryptionKey, 0, newKey, 0,
       this.encryptionKey.Length);
@@ -110,7 +110,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     newKey[unchecked((newKey.Length - 1))]
       = unchecked((byte)(unchecked((byte)(((genNumber >> unchecked((int)(8))) & 255)))));
     global::DripSharp.Runtime.JavaMessageDigest md
-      = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.getMD5();
+      = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.GetMD5();
     md.Update(newKey);
     if (this.useAES) {
       md.Update(global::DripSharp.PdfCarton.PdModel.Encryption.SecurityHandler<global::DripSharp.PdfCarton.PdModel.Encryption.ProtectionPolicy>.AES_SALT);
@@ -134,14 +134,14 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     this.rc4.Write(input, output);
   }
 
-  private void encryptDataAESother(byte[] finalKey, global::System.IO.Stream data,
+  private void EncryptDataAESother(byte[] finalKey, global::System.IO.Stream data,
     global::System.IO.Stream output, bool decrypt) {
     byte[] iv = new byte[16];
-    if (!(this.prepareAESInitializationVector(decrypt, iv, data, output))) {
+    if (!(this.PrepareAESInitializationVector(decrypt, iv, data, output))) {
       return;
     }
     try {
-      global::DripSharp.Runtime.JavaCipher decryptCipher = this.createCipher(finalKey, iv, decrypt);
+      global::DripSharp.Runtime.JavaCipher decryptCipher = this.CreateCipher(finalKey, iv, decrypt);
       byte[] buffer = new byte[256];
       int n;
       while (((n = global::DripSharp.Runtime.JavaCompat.InputStreamRead(data, buffer))
@@ -157,15 +157,15 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     }
   }
 
-  private void encryptDataAES256(global::System.IO.Stream data, global::System.IO.Stream output,
+  private void EncryptDataAES256(global::System.IO.Stream data, global::System.IO.Stream output,
     bool decrypt) {
     byte[] iv = new byte[16];
-    if (!(this.prepareAESInitializationVector(decrypt, iv, data, output))) {
+    if (!(this.PrepareAESInitializationVector(decrypt, iv, data, output))) {
       return;
     }
     global::DripSharp.Runtime.JavaCipher cipher;
     try {
-      cipher = this.createCipher(this.encryptionKey, iv, decrypt);
+      cipher = this.CreateCipher(this.encryptionKey, iv, decrypt);
     } catch (global::System.Security.Cryptography.CryptographicException e) {
       throw new global::System.IO.IOException(null, e);
     }
@@ -192,7 +192,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     }
   }
 
-  private global::DripSharp.Runtime.JavaCipher createCipher(byte[] key, byte[] iv, bool decrypt) {
+  private global::DripSharp.Runtime.JavaCipher CreateCipher(byte[] key, byte[] iv, bool decrypt) {
     global::DripSharp.Runtime.JavaCipher cipher
       = global::DripSharp.Runtime.JavaCipher.GetInstance("AES/CBC/PKCS5Padding");
     object keySpec = new global::DripSharp.Runtime.JavaSecretKeySpec(key, "AES");
@@ -203,7 +203,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     return cipher;
   }
 
-  private bool prepareAESInitializationVector(bool decrypt, byte[] iv,
+  private bool PrepareAESInitializationVector(bool decrypt, byte[] iv,
     global::System.IO.Stream data, global::System.IO.Stream output) {
     if (decrypt) {
       int ivSize = (int)(global::DripSharp.PdfCarton.IO.IOUtils.PopulateBuffer(data, iv));
@@ -215,23 +215,23 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
           ivSize), " bytes read instead of "), iv.Length));
       }
     } else {
-      global::System.Security.Cryptography.RandomNumberGenerator rnd = this.getSecureRandom();
+      global::System.Security.Cryptography.RandomNumberGenerator rnd = this.GetSecureRandom();
       rnd.GetBytes(iv);
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, iv);
     }
     return true;
   }
 
-  private global::System.Security.Cryptography.RandomNumberGenerator getSecureRandom() {
+  private global::System.Security.Cryptography.RandomNumberGenerator GetSecureRandom() {
     return this.customSecureRandom ?? DefaultRandom;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSBase decryptStringIfAbsent(global::DripSharp.PdfCarton.Cos.COSString @string,
+  private global::DripSharp.PdfCarton.Cos.COSBase DecryptStringIfAbsent(global::DripSharp.PdfCarton.Cos.COSString @string,
     long objNum, long genNum) {
     if (global::DripSharp.Runtime.JavaCompat.CollectionContains(this.objects, @string)) {
       return @string;
     }
-    global::DripSharp.PdfCarton.Cos.COSBase decryptedString = this.decryptString(@string, objNum,
+    global::DripSharp.PdfCarton.Cos.COSBase decryptedString = this.DecryptString(@string, objNum,
       genNum);
     this.objects.Add(decryptedString);
     return decryptedString;
@@ -240,19 +240,19 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
   public virtual global::DripSharp.PdfCarton.Cos.COSBase Decrypt(global::DripSharp.PdfCarton.Cos.COSBase obj,
     long objNum, long genNum) {
     if ((obj is global::DripSharp.PdfCarton.Cos.COSString)) {
-      return this.decryptStringIfAbsent((global::DripSharp.PdfCarton.Cos.COSString)(obj!), objNum,
+      return this.DecryptStringIfAbsent((global::DripSharp.PdfCarton.Cos.COSString)(obj!), objNum,
         genNum);
     } else {
       if ((obj is global::DripSharp.PdfCarton.Cos.COSStream)) {
-        return this.decryptStreamIfAbsent((global::DripSharp.PdfCarton.Cos.COSStream)(obj!), objNum,
+        return this.DecryptStreamIfAbsent((global::DripSharp.PdfCarton.Cos.COSStream)(obj!), objNum,
           genNum);
       } else {
         if ((obj is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-          return this.decryptDictionary((global::DripSharp.PdfCarton.Cos.COSDictionary)(obj!),
+          return this.DecryptDictionary((global::DripSharp.PdfCarton.Cos.COSDictionary)(obj!),
             objNum, genNum);
         } else {
           if ((obj is global::DripSharp.PdfCarton.Cos.COSArray)) {
-            return this.decryptArray((global::DripSharp.PdfCarton.Cos.COSArray)(obj!), objNum,
+            return this.DecryptArray((global::DripSharp.PdfCarton.Cos.COSArray)(obj!), objNum,
               genNum);
           }
         }
@@ -261,7 +261,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     return obj;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSBase decryptStreamIfAbsent(global::DripSharp.PdfCarton.Cos.COSStream stream,
+  private global::DripSharp.PdfCarton.Cos.COSBase DecryptStreamIfAbsent(global::DripSharp.PdfCarton.Cos.COSStream stream,
     long objNum, long genNum) {
     if (!global::DripSharp.Runtime.JavaCompat.CollectionContains(this.objects, stream)) {
       this.objects.Add(stream);
@@ -314,7 +314,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
         return;
       }
     }
-    this.decryptDictionary(stream, objNum, genNum);
+    this.DecryptDictionary(stream, objNum, genNum);
     try { {
         global::System.IO.Stream encryptedStream = stream.CreateRawInputStream();
         global::System.Exception __dripsharpPrimary_569_26_0 = null!;
@@ -322,7 +322,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
           global::System.IO.Stream output = stream.CreateRawOutputStream();
           global::System.Exception __dripsharpPrimary_570_30_0 = null!;
           try {
-            this.encryptData(objNum, genNum, encryptedStream, output, true);
+            this.EncryptData(objNum, genNum, encryptedStream, output, true);
           } catch (global::System.Exception __dripsharpCaught_570_30_0) {
             __dripsharpPrimary_570_30_0 = __dripsharpCaught_570_30_0;
             throw;
@@ -367,7 +367,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
       global::System.IO.Stream output = stream.CreateRawOutputStream();
       global::System.Exception __dripsharpPrimary_606_27_0 = null!;
       try {
-        this.encryptData(objNum, (long)(genNum), encryptedStream, output, false);
+        this.EncryptData(objNum, (long)(genNum), encryptedStream, output, false);
       } catch (global::System.Exception __dripsharpCaught_606_27_0) {
         __dripsharpPrimary_606_27_0 = __dripsharpCaught_606_27_0;
         throw;
@@ -377,7 +377,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     }
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSBase decryptDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary,
+  private global::DripSharp.PdfCarton.Cos.COSBase DecryptDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary,
     long objNum, long genNum) {
     if ((dictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Cf) != default!)) {
       return dictionary;
@@ -395,19 +395,19 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
       }
       global::DripSharp.PdfCarton.Cos.COSBase value = entry.Value;
       if ((value is global::DripSharp.PdfCarton.Cos.COSString)) {
-        entry.SetValue(this.decryptStringIfAbsent((global::DripSharp.PdfCarton.Cos.COSString)(value!),
+        entry.SetValue(this.DecryptStringIfAbsent((global::DripSharp.PdfCarton.Cos.COSString)(value!),
           objNum, genNum));
       } else {
         if ((value is global::DripSharp.PdfCarton.Cos.COSArray)) {
-          entry.SetValue(this.decryptArray((global::DripSharp.PdfCarton.Cos.COSArray)(value!),
+          entry.SetValue(this.DecryptArray((global::DripSharp.PdfCarton.Cos.COSArray)(value!),
             objNum, genNum));
         } else {
           if ((value is global::DripSharp.PdfCarton.Cos.COSStream)) {
-            entry.SetValue(this.decryptStreamIfAbsent((global::DripSharp.PdfCarton.Cos.COSStream)(value!),
+            entry.SetValue(this.DecryptStreamIfAbsent((global::DripSharp.PdfCarton.Cos.COSStream)(value!),
               objNum, genNum));
           } else {
             if ((value is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-              entry.SetValue(this.decryptDictionary((global::DripSharp.PdfCarton.Cos.COSDictionary)(value!),
+              entry.SetValue(this.DecryptDictionary((global::DripSharp.PdfCarton.Cos.COSDictionary)(value!),
                 objNum, genNum));
             }
           }
@@ -417,7 +417,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     return dictionary;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSBase decryptString(global::DripSharp.PdfCarton.Cos.COSString @string,
+  private global::DripSharp.PdfCarton.Cos.COSBase DecryptString(global::DripSharp.PdfCarton.Cos.COSString @string,
     long objNum, long genNum) {
     if (global::DripSharp.PdfCarton.Cos.COSName.Identity.Equals(this.stringFilterName)) {
       return @string;
@@ -427,7 +427,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     global::DripSharp.Runtime.JavaByteArrayOutputStream outputStream
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     try {
-      this.encryptData(objNum, genNum, data, outputStream, true);
+      this.EncryptData(objNum, genNum, data, outputStream, true);
       @string.SetValue(outputStream.ToArray());
       return @string;
     } catch (global::System.IO.IOException ex) {
@@ -446,11 +446,11 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(@string.GetBytes());
     global::DripSharp.Runtime.JavaByteArrayOutputStream buffer
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    this.encryptData(objNum, (long)(genNum), data, buffer, false);
+    this.EncryptData(objNum, (long)(genNum), data, buffer, false);
     @string.SetValue(buffer.ToArray());
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSBase decryptArray(global::DripSharp.PdfCarton.Cos.COSArray array,
+  private global::DripSharp.PdfCarton.Cos.COSBase DecryptArray(global::DripSharp.PdfCarton.Cos.COSArray array,
     long objNum, long genNum) {
     for (int i = 0; (i < array.Size()); i++) {
       array.Set(i, this.Decrypt(array.Get(i), objNum, genNum));

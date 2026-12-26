@@ -92,7 +92,7 @@ public class PDFDocEncodingTest {
     }
   }
 
-  internal virtual void testDeviations() {
+  internal virtual void TestDeviations() {
     global::DripSharp.Runtime.JavaCompat.ForEach(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
       (deviation) => {
         global::DripSharp.PdfCarton.Cos.COSString cosString
@@ -102,7 +102,7 @@ public class PDFDocEncodingTest {
       });
   }
 
-  internal virtual void testPDFBox3864() {
+  internal virtual void TestPDFBox3864() {
     for (int i = 0; (i < 256); i++) {
       string hex
         = global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -120,7 +120,7 @@ public class PDFDocEncodingTest {
   [Xunit.Fact]
   public void __Upstream_2171874884_e7819a5a296abd68() {
     try {
-      this.testDeviations();
+      this.TestDeviations();
     } finally {
     }
   }
@@ -128,7 +128,7 @@ public class PDFDocEncodingTest {
   [Xunit.Fact]
   public void __Upstream_1724551438_4b0ff6401e41acb5() {
     try {
-      this.testPDFBox3864();
+      this.TestPDFBox3864();
     } finally {
     }
   }

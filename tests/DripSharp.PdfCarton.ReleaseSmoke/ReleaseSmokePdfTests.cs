@@ -192,7 +192,7 @@ internal static class FontCacheRegression
             // fonts, where upstream legitimately does not create a cache.
             var provider = typeof(PDDocument).Assembly.GetType("DripSharp.PdfCarton.PdModel.Font.FileSystemFontProvider", true)!;
             var instance = System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(provider);
-            object selected = provider.GetMethod("getDiskCacheFile", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(instance, null)!;
+            object selected = provider.GetMethod("GetDiskCacheFile", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(instance, null)!;
             if (Path.GetFullPath(selected.ToString()!) != Path.Combine(expected, ".pdfbox.cache"))
                 throw new Exception("Wrong cache directory: " + scenario + ": " + selected);
         }

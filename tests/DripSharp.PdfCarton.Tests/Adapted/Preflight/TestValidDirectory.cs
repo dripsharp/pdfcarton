@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Preflight;
 
 public class TestValidDirectory {
-  internal virtual void validate(global::DripSharp.Runtime.JavaFile target) {
+  internal virtual void Validate(global::DripSharp.Runtime.JavaFile target) {
     if ((target != default!)) {
       (global::DripSharp.Runtime.JavaCompat.@out).WriteLine(target);
       global::DripSharp.PdfCarton.Preflight.ValidationResult result
@@ -80,7 +80,7 @@ public class TestValidDirectory {
   [Xunit.MemberData(nameof(__Data_13c6df9127953619))]
   public void __Upstream_0726210838_504f43fe4d81f900(object target) {
     try {
-      this.validate(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(target));
+      this.Validate(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(target));
     } finally {
     }
   }

@@ -62,7 +62,7 @@ public abstract class FontContainer<T> : IFontContainer where T
   }
 
   public virtual void CheckGlyphWidth(int code) {
-    if (this.isAlreadyProcessed(code)) {
+    if (this.IsAlreadyProcessed(code)) {
       return;
     }
     try {
@@ -78,7 +78,7 @@ public abstract class FontContainer<T> : IFontContainer where T
       }
       float expectedWidth = this.Font.GetWidth(code);
       float foundWidth = this.Font.GetWidthFromFont(code);
-      this.checkWidthsConsistency(code, expectedWidth, foundWidth);
+      this.CheckWidthsConsistency(code, expectedWidth, foundWidth);
     } catch (global::System.IO.IOException e) {
       throw new global::DripSharp.PdfCarton.Preflight.Font.Util.GlyphException(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsGlyph,
         code,
@@ -89,7 +89,7 @@ public abstract class FontContainer<T> : IFontContainer where T
 
   public abstract bool HasGlyph(int code);
 
-  private bool isAlreadyProcessed(int code) {
+  private bool IsAlreadyProcessed(int code) {
     bool already = false;
     global::DripSharp.PdfCarton.Preflight.Font.Util.GlyphDetail detail
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.codeToDetail, code);
@@ -100,7 +100,7 @@ public abstract class FontContainer<T> : IFontContainer where T
     return already;
   }
 
-  private void checkWidthsConsistency(int code, float expectedWidth, float foundWidth) {
+  private void CheckWidthsConsistency(int code, float expectedWidth, float foundWidth) {
     if ((global::System.Math.Abs((foundWidth - expectedWidth)) > 1)) {
       global::DripSharp.PdfCarton.Preflight.Font.Util.GlyphException e
         = new global::DripSharp.PdfCarton.Preflight.Font.Util.GlyphException(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsMetrics,

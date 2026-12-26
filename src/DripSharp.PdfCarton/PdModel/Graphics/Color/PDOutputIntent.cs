@@ -19,7 +19,7 @@ public sealed class PDOutputIntent : global::DripSharp.PdfCarton.PdModel.Common.
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.S,
       global::DripSharp.PdfCarton.Cos.COSName.GtsPdfa1);
     global::DripSharp.PdfCarton.PdModel.Common.PDStream destOutputIntent
-      = this.configureOutputProfile(doc, colorProfile);
+      = this.ConfigureOutputProfile(doc, colorProfile);
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.DestOutputProfile,
       destOutputIntent);
   }
@@ -69,7 +69,7 @@ public sealed class PDOutputIntent : global::DripSharp.PdfCarton.PdModel.Common.
     this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.RegistryName, value);
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Common.PDStream configureOutputProfile(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
+  private global::DripSharp.PdfCarton.PdModel.Common.PDStream ConfigureOutputProfile(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::System.IO.Stream colorProfile) {
     global::DripSharp.PdfCarton.Drawing.IccProfile icc
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(colorProfile);

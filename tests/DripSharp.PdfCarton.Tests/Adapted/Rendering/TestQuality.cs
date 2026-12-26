@@ -7,7 +7,7 @@ namespace DripSharp.PdfCarton.Rendering;
 public class TestQuality {
   private static readonly global::DripSharp.Runtime.JavaFile TARGET_PDF_DIR;
 
-  internal virtual void testPDFBox4831() {
+  internal virtual void TestPDFBox4831() {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Rendering.TestQuality.TARGET_PDF_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4831.pdf")); {
@@ -43,7 +43,7 @@ public class TestQuality {
   [Xunit.Fact]
   public void __Upstream_1724581133_37f42bbbe17799db() {
     try {
-      this.testPDFBox4831();
+      this.TestPDFBox4831();
     } finally {
     }
   }

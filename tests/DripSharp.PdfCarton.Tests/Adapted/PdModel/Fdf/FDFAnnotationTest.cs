@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Fdf;
 
 public class FDFAnnotationTest {
-  internal virtual void loadXFDFAnnotations() {
+  internal virtual void LoadXFDFAnnotations() {
     global::DripSharp.Runtime.JavaFile f
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationTest),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -50,7 +50,7 @@ public class FDFAnnotationTest {
     }
   }
 
-  internal virtual void testAnnotationWidth() {
+  internal virtual void TestAnnotationWidth() {
     string xfdf
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
       "<xfdf xmlns=\"http://ns.adobe.com/xfdf/\" xml:space=\"preserve\">"), "<annots>"),
@@ -94,7 +94,7 @@ public class FDFAnnotationTest {
   [Xunit.Fact]
   public void __Upstream_1912852334_af5c576ef15bfda8() {
     try {
-      this.loadXFDFAnnotations();
+      this.LoadXFDFAnnotations();
     } finally {
     }
   }
@@ -102,7 +102,7 @@ public class FDFAnnotationTest {
   [Xunit.Fact]
   public void __Upstream_3822482661_667f072da25ea682() {
     try {
-      this.testAnnotationWidth();
+      this.TestAnnotationWidth();
     } finally {
     }
   }

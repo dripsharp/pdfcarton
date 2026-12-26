@@ -7,7 +7,7 @@ namespace DripSharp.PdfCarton.IO;
 public class RandomAccessReadWriteBufferTest {
   private const int NUM_ITERATIONS = 3;
 
-  internal virtual void testClose() {
+  internal virtual void TestClose() {
     global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
     randomAccessReadWrite.Write(new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
@@ -17,7 +17,7 @@ public class RandomAccessReadWriteBufferTest {
     global::DripSharp.Testing.JavaAssertions.True(randomAccessReadWrite.IsClosed(), null);
   }
 
-  internal virtual void testClear() { {
+  internal virtual void TestClear() { {
       global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer(4);
       global::System.Exception __dripsharpPrimary_49_27_0 = null!;
@@ -46,7 +46,7 @@ public class RandomAccessReadWriteBufferTest {
     }
   }
 
-  internal virtual void testLengthWriteByte() { {
+  internal virtual void TestLengthWriteByte() { {
       global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
       global::System.Exception __dripsharpPrimary_64_27_0 = null!;
@@ -68,7 +68,7 @@ public class RandomAccessReadWriteBufferTest {
     }
   }
 
-  internal virtual void testLengthWriteBytes() { {
+  internal virtual void TestLengthWriteBytes() { {
       global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
       global::System.Exception __dripsharpPrimary_77_27_0 = null!;
@@ -94,7 +94,7 @@ public class RandomAccessReadWriteBufferTest {
     }
   }
 
-  internal virtual void testPaging() { {
+  internal virtual void TestPaging() { {
       global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer(5);
       global::System.Exception __dripsharpPrimary_90_27_0 = null!;
@@ -120,7 +120,7 @@ public class RandomAccessReadWriteBufferTest {
     }
   }
 
-  internal virtual void testRandomAccessRead() { {
+  internal virtual void TestRandomAccessRead() { {
       global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
       global::System.Exception __dripsharpPrimary_103_27_0 = null!;
@@ -152,7 +152,7 @@ public class RandomAccessReadWriteBufferTest {
     }
   }
 
-  internal virtual void testEOFBugInSeek() { {
+  internal virtual void TestEOFBugInSeek() { {
       global::DripSharp.PdfCarton.IO.RandomAccess randomAccessRwedWrite
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
       global::System.Exception __dripsharpPrimary_127_27_0 = null!;
@@ -185,7 +185,7 @@ public class RandomAccessReadWriteBufferTest {
     }
   }
 
-  internal virtual void testBufferLength() { {
+  internal virtual void TestBufferLength() { {
       global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
       global::System.Exception __dripsharpPrimary_149_27_0 = null!;
@@ -205,7 +205,7 @@ public class RandomAccessReadWriteBufferTest {
     }
   }
 
-  internal virtual void testBufferSeek() { {
+  internal virtual void TestBufferSeek() { {
       global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
       global::System.Exception __dripsharpPrimary_160_27_0 = null!;
@@ -225,7 +225,7 @@ public class RandomAccessReadWriteBufferTest {
     }
   }
 
-  internal virtual void testBufferEOF() { {
+  internal virtual void TestBufferEOF() { {
       global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
       global::System.Exception __dripsharpPrimary_171_27_0 = null!;
@@ -247,7 +247,7 @@ public class RandomAccessReadWriteBufferTest {
     }
   }
 
-  internal virtual void testAlreadyClose() { {
+  internal virtual void TestAlreadyClose() { {
       global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
       global::System.Exception __dripsharpPrimary_185_27_0 = null!;
@@ -271,7 +271,7 @@ public class RandomAccessReadWriteBufferTest {
   [Xunit.Fact]
   public void __Upstream_2559771186_da842f384b1a4d7a() {
     try {
-      this.testAlreadyClose();
+      this.TestAlreadyClose();
     } finally {
     }
   }
@@ -279,7 +279,7 @@ public class RandomAccessReadWriteBufferTest {
   [Xunit.Fact]
   public void __Upstream_2878664746_d480391b2c873558() {
     try {
-      this.testBufferEOF();
+      this.TestBufferEOF();
     } finally {
     }
   }
@@ -287,7 +287,7 @@ public class RandomAccessReadWriteBufferTest {
   [Xunit.Fact]
   public void __Upstream_0911464696_ed55b5e9aa5e0ba9() {
     try {
-      this.testBufferLength();
+      this.TestBufferLength();
     } finally {
     }
   }
@@ -295,7 +295,7 @@ public class RandomAccessReadWriteBufferTest {
   [Xunit.Fact]
   public void __Upstream_3339700490_4cac0c9f45ce9c37() {
     try {
-      this.testBufferSeek();
+      this.TestBufferSeek();
     } finally {
     }
   }
@@ -303,7 +303,7 @@ public class RandomAccessReadWriteBufferTest {
   [Xunit.Fact]
   public void __Upstream_0941264091_f95b617b31b20a0e() {
     try {
-      this.testClear();
+      this.TestClear();
     } finally {
     }
   }
@@ -311,7 +311,7 @@ public class RandomAccessReadWriteBufferTest {
   [Xunit.Fact]
   public void __Upstream_0941274246_8d404e4487336801() {
     try {
-      this.testClose();
+      this.TestClose();
     } finally {
     }
   }
@@ -319,7 +319,7 @@ public class RandomAccessReadWriteBufferTest {
   [Xunit.Fact]
   public void __Upstream_0069909735_5b6dfd1ffea2c74d() {
     try {
-      this.testEOFBugInSeek();
+      this.TestEOFBugInSeek();
     } finally {
     }
   }
@@ -327,7 +327,7 @@ public class RandomAccessReadWriteBufferTest {
   [Xunit.Fact]
   public void __Upstream_3902958159_c2d8d0741964c8ac() {
     try {
-      this.testLengthWriteByte();
+      this.TestLengthWriteByte();
     } finally {
     }
   }
@@ -335,7 +335,7 @@ public class RandomAccessReadWriteBufferTest {
   [Xunit.Fact]
   public void __Upstream_0732618756_6c6270a4d8f0cb06() {
     try {
-      this.testLengthWriteBytes();
+      this.TestLengthWriteBytes();
     } finally {
     }
   }
@@ -343,7 +343,7 @@ public class RandomAccessReadWriteBufferTest {
   [Xunit.Fact]
   public void __Upstream_3771470526_a15fe758e51f2f07() {
     try {
-      this.testPaging();
+      this.TestPaging();
     } finally {
     }
   }
@@ -351,7 +351,7 @@ public class RandomAccessReadWriteBufferTest {
   [Xunit.Fact]
   public void __Upstream_3884728047_1e54b5ba13f58c72() {
     try {
-      this.testRandomAccessRead();
+      this.TestRandomAccessRead();
     } finally {
     }
   }

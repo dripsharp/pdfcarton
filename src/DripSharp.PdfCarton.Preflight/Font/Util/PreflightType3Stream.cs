@@ -54,7 +54,7 @@ public class PreflightType3Stream
     }
     if (global::DripSharp.Runtime.JavaCompat.Equals(operation,
       global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.Type3D0)) {
-      this.checkType3FirstOperator(operands);
+      this.CheckType3FirstOperator(operands);
     } else {
       if (global::DripSharp.Runtime.JavaCompat.Equals(operation,
         global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.Type3D1)) {
@@ -75,7 +75,7 @@ public class PreflightType3Stream
         this.box.SetLowerLeftY(lly.FloatValue());
         this.box.SetUpperRightX(urx.FloatValue());
         this.box.SetUpperRightY(ury.FloatValue());
-        this.checkType3FirstOperator(operands);
+        this.CheckType3FirstOperator(operands);
       }
     }
     this.CheckColorOperators(operation);
@@ -85,7 +85,7 @@ public class PreflightType3Stream
     this.firstOperator = false;
   }
 
-  private void checkType3FirstOperator(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
+  private void CheckType3FirstOperator(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
     if (!(this.firstOperator)) {
       throw new global::System.IO.IOException("Type3 CharProc : First operator must be d0 or d1");
     }

@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.IO;
 
 public class RandomAccessReadBufferTest {
-  internal virtual void testPositionSkip() {
+  internal virtual void TestPositionSkip() {
     byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -32,7 +32,7 @@ public class RandomAccessReadBufferTest {
     }
   }
 
-  internal virtual void testPositionRead() {
+  internal virtual void TestPositionRead() {
     byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -53,7 +53,7 @@ public class RandomAccessReadBufferTest {
     global::DripSharp.Testing.JavaAssertions.True(randomAccessSource.IsClosed(), null);
   }
 
-  internal virtual void testSeekEOF() {
+  internal virtual void TestSeekEOF() {
     byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -81,7 +81,7 @@ public class RandomAccessReadBufferTest {
       "checkClosed should have thrown an IOException"));
   }
 
-  internal virtual void testPositionReadBytes() {
+  internal virtual void TestPositionReadBytes() {
     byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -117,7 +117,7 @@ public class RandomAccessReadBufferTest {
     }
   }
 
-  internal virtual void testPositionPeek() {
+  internal virtual void TestPositionPeek() {
     byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -147,7 +147,7 @@ public class RandomAccessReadBufferTest {
     }
   }
 
-  internal virtual void testPositionUnreadBytes() {
+  internal virtual void TestPositionUnreadBytes() {
     byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -190,7 +190,7 @@ public class RandomAccessReadBufferTest {
     }
   }
 
-  internal virtual void testEmptyBuffer() { {
+  internal virtual void TestEmptyBuffer() { {
       global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessSource
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer((new global::DripSharp.Runtime.JavaByteArrayOutputStream()).ToArray());
       global::System.Exception __dripsharpPrimary_171_37_0 = null!;
@@ -224,7 +224,7 @@ public class RandomAccessReadBufferTest {
     }
   }
 
-  internal virtual void testView() {
+  internal virtual void TestView() {
     byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -260,7 +260,7 @@ public class RandomAccessReadBufferTest {
     }
   }
 
-  internal virtual void testPDFBOX5111() { {
+  internal virtual void TestPDFBOX5111() { {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
         "https://issues.apache.org/jira/secure/attachment/13017227/stringwidth.pdf")));
@@ -288,7 +288,7 @@ public class RandomAccessReadBufferTest {
     }
   }
 
-  internal virtual void testPDFBOX5158() {
+  internal virtual void TestPDFBOX5158() {
     global::DripSharp.Runtime.JavaPath path
       = global::DripSharp.Runtime.JavaCompat.createTempFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
       "len4096"), global::DripSharp.PdfCarton.Tests.Support.TestPath("io", ".pdf")); {
@@ -329,7 +329,7 @@ public class RandomAccessReadBufferTest {
     global::DripSharp.Runtime.JavaCompat.DeleteIfExists(path);
   }
 
-  internal virtual void testPDFBOX5161() { {
+  internal virtual void TestPDFBOX5161() { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead rar
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[4099]));
       global::System.Exception __dripsharpPrimary_250_31_0 = null!;
@@ -348,7 +348,7 @@ public class RandomAccessReadBufferTest {
     }
   }
 
-  internal virtual void testPDFBOX5764() {
+  internal virtual void TestPDFBOX5764() {
     int bufferSize = 4096;
     int limit = 2048;
     global::DripSharp.Runtime.JavaByteBuffer buffer
@@ -373,7 +373,7 @@ public class RandomAccessReadBufferTest {
   [Xunit.Fact]
   public void __Upstream_2184989691_eb35d455a9af82c8() {
     try {
-      this.testEmptyBuffer();
+      this.TestEmptyBuffer();
     } finally {
     }
   }
@@ -381,7 +381,7 @@ public class RandomAccessReadBufferTest {
   [Xunit.Fact]
   public void __Upstream_0778918631_5dc412849264183d() {
     try {
-      this.testPDFBOX5111();
+      this.TestPDFBOX5111();
     } finally {
     }
   }
@@ -389,7 +389,7 @@ public class RandomAccessReadBufferTest {
   [Xunit.Fact]
   public void __Upstream_0778918762_e918f80b0c094a89() {
     try {
-      this.testPDFBOX5158();
+      this.TestPDFBOX5158();
     } finally {
     }
   }
@@ -397,7 +397,7 @@ public class RandomAccessReadBufferTest {
   [Xunit.Fact]
   public void __Upstream_0778918786_3f669e6aa83d427a() {
     try {
-      this.testPDFBOX5161();
+      this.TestPDFBOX5161();
     } finally {
     }
   }
@@ -405,7 +405,7 @@ public class RandomAccessReadBufferTest {
   [Xunit.Fact]
   public void __Upstream_0778924555_9987abeb901799a8() {
     try {
-      this.testPDFBOX5764();
+      this.TestPDFBOX5764();
     } finally {
     }
   }
@@ -413,7 +413,7 @@ public class RandomAccessReadBufferTest {
   [Xunit.Fact]
   public void __Upstream_3212513238_a3fe487edbf3cea0() {
     try {
-      this.testPositionPeek();
+      this.TestPositionPeek();
     } finally {
     }
   }
@@ -421,7 +421,7 @@ public class RandomAccessReadBufferTest {
   [Xunit.Fact]
   public void __Upstream_3212572689_5b8046109835ac2e() {
     try {
-      this.testPositionRead();
+      this.TestPositionRead();
     } finally {
     }
   }
@@ -429,7 +429,7 @@ public class RandomAccessReadBufferTest {
   [Xunit.Fact]
   public void __Upstream_0136067802_14bca0f49b9d235b() {
     try {
-      this.testPositionReadBytes();
+      this.TestPositionReadBytes();
     } finally {
     }
   }
@@ -437,7 +437,7 @@ public class RandomAccessReadBufferTest {
   [Xunit.Fact]
   public void __Upstream_3212608506_cd7745e2063fbaf8() {
     try {
-      this.testPositionSkip();
+      this.TestPositionSkip();
     } finally {
     }
   }
@@ -445,7 +445,7 @@ public class RandomAccessReadBufferTest {
   [Xunit.Fact]
   public void __Upstream_1224508193_e133a5224541192b() {
     try {
-      this.testPositionUnreadBytes();
+      this.TestPositionUnreadBytes();
     } finally {
     }
   }
@@ -453,7 +453,7 @@ public class RandomAccessReadBufferTest {
   [Xunit.Fact]
   public void __Upstream_3726669426_2e19c1329933fb3b() {
     try {
-      this.testSeekEOF();
+      this.TestSeekEOF();
     } finally {
     }
   }
@@ -461,7 +461,7 @@ public class RandomAccessReadBufferTest {
   [Xunit.Fact]
   public void __Upstream_1000757847_2ea0c62c2ee3901e() {
     try {
-      this.testView();
+      this.TestView();
     } finally {
     }
   }

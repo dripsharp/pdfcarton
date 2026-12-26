@@ -32,8 +32,8 @@ public sealed class Parser {
 
     private State() {}
 
-    public static State[] values() => global::DripSharp.Runtime.JavaCompat.EnumValues<State>();
-    public static State valueOf(string name)
+    public static State[] Values() => global::DripSharp.Runtime.JavaCompat.EnumValues<State>();
+    public static State ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<State>(name);
 
     public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);
@@ -46,7 +46,7 @@ public sealed class Parser {
     global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.Tokenizer tokenizer
       = new global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.Tokenizer(input,
       handler);
-    tokenizer.tokenize();
+    tokenizer.Tokenize();
   }
 
   public interface SyntaxHandler {
@@ -106,24 +106,24 @@ public sealed class Parser {
       this.handler = syntaxHandler;
     }
 
-    internal bool hasMore() {
+    internal bool HasMore() {
       return (this.index < this.input.Length);
     }
 
-    internal char currentChar() {
+    internal char CurrentChar() {
       return this.input[this.index];
     }
 
-    internal char nextChar() {
+    internal char NextChar() {
       this.index++;
-      if (!(this.hasMore())) {
+      if (!(this.HasMore())) {
         return global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.Tokenizer.EOT;
       } else {
-        return this.currentChar();
+        return this.CurrentChar();
       }
     }
 
-    internal char peek() {
+    internal char Peek() {
       if ((this.index < unchecked((this.input.Length - 1)))) {
         return this.input[unchecked((this.index + 1))];
       } else {
@@ -131,8 +131,8 @@ public sealed class Parser {
       }
     }
 
-    internal global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.State nextState() {
-      char ch = this.currentChar();
+    internal global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.State NextState() {
+      char ch = this.CurrentChar();
       switch (ch) {
         case var __case_178_18_0 when __case_178_18_0
           == global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.Tokenizer.CR:
@@ -163,48 +163,48 @@ public sealed class Parser {
       return this.state;
     }
 
-    internal void tokenize() {
-      while (this.hasMore()) {
+    internal void Tokenize() {
+      while (this.HasMore()) {
         this.buffer.Length = 0;
-        this.nextState();
+        this.NextState();
         switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(this.state)) {
           case 0:
-            this.scanNewLine();
+            this.ScanNewLine();
             break;
           case 1:
-            this.scanWhitespace();
+            this.ScanWhitespace();
             break;
           case 2:
-            this.scanComment();
+            this.ScanComment();
             break;
           default:
-            this.scanToken();
+            this.ScanToken();
             break;
         }
       }
     }
 
-    internal void scanNewLine() {
+    internal void ScanNewLine() {
       global::DripSharp.Runtime.JavaCompat.Assert(() => (this.state
         == global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.State.Newline));
-      char ch = this.currentChar();
+      char ch = this.CurrentChar();
       this.buffer.Append(ch);
       if ((((int)ch
         == (int)(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.Tokenizer.CR))
-        && ((int)(this.peek())
+        && ((int)(this.Peek())
         == (int)(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.Tokenizer.LF)))) {
-        this.buffer.Append(this.nextChar());
+        this.buffer.Append(this.NextChar());
       }
       this.handler.NewLine(this.buffer.ToString());
-      this.nextChar();
+      this.NextChar();
     }
 
-    internal void scanWhitespace() {
+    internal void ScanWhitespace() {
       global::DripSharp.Runtime.JavaCompat.Assert(() => (this.state
         == global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.State.Whitespace));
-      this.buffer.Append(this.currentChar());
-      while (this.hasMore()) {
-        char ch = this.nextChar();
+      this.buffer.Append(this.CurrentChar());
+      while (this.HasMore()) {
+        char ch = this.NextChar();
         switch (ch) {
           case var __case_244_22_0 when __case_244_22_0
             == global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.Tokenizer.NUL:
@@ -222,12 +222,12 @@ public sealed class Parser {
       this.handler.Whitespace(this.buffer.ToString());
     }
 
-    internal void scanComment() {
+    internal void ScanComment() {
       global::DripSharp.Runtime.JavaCompat.Assert(() => (this.state
         == global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.State.Comment));
-      this.buffer.Append(this.currentChar());
-      while (this.hasMore()) {
-        char ch = this.nextChar();
+      this.buffer.Append(this.CurrentChar());
+      while (this.HasMore()) {
+        char ch = this.NextChar();
         switch (ch) {
           case var __case_266_22_0 when __case_266_22_0
             == global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.Tokenizer.CR:
@@ -245,22 +245,22 @@ public sealed class Parser {
       this.handler.Comment(this.buffer.ToString());
     }
 
-    internal void scanToken() {
+    internal void ScanToken() {
       global::DripSharp.Runtime.JavaCompat.Assert(() => (this.state
         == global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.State.Token));
-      char ch = this.currentChar();
+      char ch = this.CurrentChar();
       this.buffer.Append(ch);
       switch (ch) {
         case var __case_285_18_0 when __case_285_18_0 == '{':
         case var __case_286_18_0 when __case_286_18_0 == '}':
           this.handler.Token(this.buffer.ToString());
-          this.nextChar();
+          this.NextChar();
           return;
         default:
           break;
       }
-      while (this.hasMore()) {
-        ch = this.nextChar();
+      while (this.HasMore()) {
+        ch = this.NextChar();
         switch (ch) {
           case var __case_299_22_0 when __case_299_22_0
             == global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.Tokenizer.NUL:

@@ -5,14 +5,14 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class WGL4NamesTest {
-  internal virtual void testAllNames() {
+  internal virtual void TestAllNames() {
     string[] allNames = global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.GetAllNames();
     global::DripSharp.Testing.JavaAssertions.NotNull(allNames, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.NumberOfMacGlyphs,
       allNames.Length, null);
   }
 
-  internal virtual void testGetGlyphName() {
+  internal virtual void TestGetGlyphName() {
     global::DripSharp.Testing.JavaAssertions.Equal(".notdef",
       global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.GetGlyphName(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal("equal",
@@ -31,7 +31,7 @@ public class WGL4NamesTest {
       null);
   }
 
-  internal virtual void testGlyphIndices() {
+  internal virtual void TestGlyphIndices() {
     global::DripSharp.Testing.JavaAssertions.Equal(0,
       global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.GetGlyphIndex(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       ".notdef")), null);
@@ -57,7 +57,7 @@ public class WGL4NamesTest {
   [Xunit.Fact]
   public void __Upstream_0348864729_91422c65184d9538() {
     try {
-      this.testAllNames();
+      this.TestAllNames();
     } finally {
     }
   }
@@ -65,7 +65,7 @@ public class WGL4NamesTest {
   [Xunit.Fact]
   public void __Upstream_4248410323_81b9d0da63b8a10e() {
     try {
-      this.testGetGlyphName();
+      this.TestGetGlyphName();
     } finally {
     }
   }
@@ -73,7 +73,7 @@ public class WGL4NamesTest {
   [Xunit.Fact]
   public void __Upstream_0093972109_afbd12ee8cb3a69e() {
     try {
-      this.testGlyphIndices();
+      this.TestGlyphIndices();
     } finally {
     }
   }

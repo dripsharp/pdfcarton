@@ -15,7 +15,7 @@ public sealed class JPXFilter : global::DripSharp.PdfCarton.Filters.Filter {
     global::DripSharp.PdfCarton.Filters.DecodeResult result
       = new global::DripSharp.PdfCarton.Filters.DecodeResult(new global::DripSharp.PdfCarton.Cos.COSDictionary());
     result.GetParameters().AddAll(parameters);
-    global::DripSharp.PdfCarton.Drawing.Bitmap image = this.readJPX(encoded, options,
+    global::DripSharp.PdfCarton.Drawing.Bitmap image = this.ReadJPX(encoded, options,
       result);
     global::DripSharp.PdfCarton.Drawing.Raster raster
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
@@ -63,7 +63,7 @@ public sealed class JPXFilter : global::DripSharp.PdfCarton.Filters.Filter {
       global::DripSharp.PdfCarton.Filters.DecodeOptions.Default);
   }
 
-  private global::DripSharp.PdfCarton.Drawing.Bitmap readJPX(global::System.IO.Stream input,
+  private global::DripSharp.PdfCarton.Drawing.Bitmap ReadJPX(global::System.IO.Stream input,
     global::DripSharp.PdfCarton.Filters.DecodeOptions options,
     global::DripSharp.PdfCarton.Filters.DecodeResult result) {
     global::DripSharp.PdfCarton.Imaging.ImageReader reader
@@ -79,7 +79,7 @@ public sealed class JPXFilter : global::DripSharp.PdfCarton.Filters.Filter {
           irp.SetSourceRegion(options.GetSourceRegion());
           irp.SetSourceSubsampling(options.GetSubsamplingX(), options.GetSubsamplingY(),
             options.GetSubsamplingOffsetX(), options.GetSubsamplingOffsetY());
-          options.setFilterSubsampled(true);
+          options.SetFilterSubsampled(true);
           global::DripSharp.PdfCarton.Drawing.Bitmap image;
           try {
             image = reader.Read(0, irp);
@@ -104,7 +104,7 @@ public sealed class JPXFilter : global::DripSharp.PdfCarton.Filters.Filter {
               && (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).NumberOfBands
               == 1))
               && (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image) is global::DripSharp.PdfCarton.Drawing.ColorModel))) {
-              result.setColorSpace(new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDJPXColorSpace(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY)));
+              result.SetColorSpace(new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDJPXColorSpace(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY)));
             } else {
               if (((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(image)
                 == global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT)
@@ -115,7 +115,7 @@ public sealed class JPXFilter : global::DripSharp.PdfCarton.Filters.Filter {
                   global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY);
                 global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetImageData(smask,
                   global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetAlphaRaster(image));
-                result.setJPXSMask(smask);
+                result.SetJPXSMask(smask);
                 global::DripSharp.PdfCarton.Drawing.Bitmap bim
                   = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
                   global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
@@ -125,9 +125,9 @@ public sealed class JPXFilter : global::DripSharp.PdfCarton.Filters.Filter {
                 g2d.DrawImage(image, 0, 0, (object)default!);
                 g2d.Dispose();
                 image = bim;
-                result.setColorSpace(new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDJPXColorSpace(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).ColorSpace));
+                result.SetColorSpace(new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDJPXColorSpace(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).ColorSpace));
               } else {
-                result.setColorSpace(new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDJPXColorSpace(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).ColorSpace));
+                result.SetColorSpace(new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDJPXColorSpace(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).ColorSpace));
               }
             }
           }

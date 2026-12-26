@@ -32,11 +32,11 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
     global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode root
       = new global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode(dict,
       typeof(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange));
-    this.findLabels(root,
+    this.FindLabels(root,
       new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSBase>());
   }
 
-  private void findLabels(global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode node,
+  private void FindLabels(global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode node,
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSBase> visited) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (!visited.Add(node.GetCOSObject())) {
@@ -46,7 +46,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
       = node.GetKids();
     if ((kids != default!)) {
       foreach (global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode kid in kids) {
-        this.findLabels(kid, visited);
+        this.FindLabels(kid, visited);
       }
     } else {
       global::System.Collections.Generic.IDictionary<int,
@@ -95,7 +95,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
     int numberOfPages = this.doc.GetNumberOfPages();
     global::System.Collections.Generic.IDictionary<string, int> labelMap
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, int>();
-    this.computeLabels(new global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.__LabelHandlerFunctionalAdapter((pageIndex,
+    this.ComputeLabels(new global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.__LabelHandlerFunctionalAdapter((pageIndex,
       label) => global::DripSharp.Runtime.JavaCompat.MapPut(labelMap, label, pageIndex)),
       numberOfPages);
     return labelMap;
@@ -104,7 +104,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
   public virtual string[] GetLabelsByPageIndices() {
     int numberOfPages = this.doc.GetNumberOfPages();
     string[] map = new string[numberOfPages];
-    this.computeLabels(new global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.__LabelHandlerFunctionalAdapter((pageIndex,
+    this.ComputeLabels(new global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.__LabelHandlerFunctionalAdapter((pageIndex,
       label) => {
         if ((pageIndex < numberOfPages)) {
           map[pageIndex] = label;
@@ -134,7 +134,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
     }
   }
 
-  private void computeLabels(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelHandler handler,
+  private void ComputeLabels(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelHandler handler,
     int numberOfPages) {
     global::DripSharp.Runtime.JavaIterator<global::DripSharp.Runtime.JavaMapEntry<int,
       global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange>> iterator
@@ -200,7 +200,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
       }
       string style = this.labelInfo.GetStyle();
       if ((style != default!)) {
-        buf.Append(this.getNumber(unchecked((this.labelInfo.GetStart() + this.currentPage)),
+        buf.Append(this.GetNumber(unchecked((this.labelInfo.GetStart() + this.currentPage)),
           style));
       }
       this.currentPage++;
@@ -210,7 +210,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
     // Letters and thousands are repeated, so a label could have any length.
     private const int maxRepeatedNumber = 1000000;
 
-    internal string getNumber(int pageIndex, string style) {
+    internal string GetNumber(int pageIndex, string style) {
       if (((style != default!) && (pageIndex <= maxRepeatedNumber))) {
         switch (style) {
           case var __case_349_26_0 when global::System.Object.Equals(__case_349_26_0,
@@ -218,16 +218,16 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
             return global::DripSharp.Runtime.JavaCompat.StringValueOf(pageIndex);
           case var __case_351_26_0 when global::System.Object.Equals(__case_351_26_0,
               global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.StyleLettersLower):
-            return global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelGenerator.makeLetterLabel(pageIndex);
+            return global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelGenerator.MakeLetterLabel(pageIndex);
           case var __case_353_26_0 when global::System.Object.Equals(__case_353_26_0,
               global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.StyleLettersUpper):
-            return global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelGenerator.makeLetterLabel(pageIndex).ToUpper();
+            return global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelGenerator.MakeLetterLabel(pageIndex).ToUpper();
           case var __case_355_26_0 when global::System.Object.Equals(__case_355_26_0,
               global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.StyleRomanLower):
-            return global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelGenerator.makeRomanLabel(pageIndex);
+            return global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelGenerator.MakeRomanLabel(pageIndex);
           case var __case_357_26_0 when global::System.Object.Equals(__case_357_26_0,
               global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.StyleRomanUpper):
-            return global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelGenerator.makeRomanLabel(pageIndex).ToUpper();
+            return global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelGenerator.MakeRomanLabel(pageIndex).ToUpper();
           default:
             break;
         }
@@ -237,7 +237,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
 
     internal static readonly string[][] ROMANS;
 
-    internal static string makeRomanLabel(int pageIndex) {
+    internal static string MakeRomanLabel(int pageIndex) {
       global::System.Text.StringBuilder buf = new global::System.Text.StringBuilder();
       int power = 0;
       while (((power < 3) && (pageIndex > 0))) {
@@ -255,7 +255,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
       return buf.ToString();
     }
 
-    internal static string makeLetterLabel(int num) {
+    internal static string MakeLetterLabel(int num) {
       global::System.Text.StringBuilder buf = new global::System.Text.StringBuilder();
       int numLetters = unchecked((global::DripSharp.Runtime.JavaCompat.IntegralDivide(num, 26)
         + global::System.Math.Sign(global::DripSharp.Runtime.JavaCompat.IntegralRemainder(num,

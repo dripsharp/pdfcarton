@@ -24,7 +24,7 @@ internal class Type4ShadingContext
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Type4ShadingContext.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("bitsPerFlag: ",
       this.bitsPerFlag)));
-    this.setTriangleList(shading.collectTriangles(xform, matrix));
+    this.SetTriangleList(shading.CollectTriangles(xform, matrix));
     this.CreatePixelTable(deviceBounds);
   }
 

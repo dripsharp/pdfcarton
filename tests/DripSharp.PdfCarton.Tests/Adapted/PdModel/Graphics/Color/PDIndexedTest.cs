@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Graphics.Color;
 
 public class PDIndexedTest {
-  internal virtual void testFactory() {
+  internal virtual void TestFactory() {
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace baseColorspace
       = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance;
     int hival = 5;
@@ -65,7 +65,7 @@ public class PDIndexedTest {
     }
   }
 
-  internal virtual void testFactoryParameterChecks() {
+  internal virtual void TestFactoryParameterChecks() {
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace baseColorspace
       = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance;
     byte[] lookupDataEmpty = new byte[5];
@@ -100,7 +100,7 @@ public class PDIndexedTest {
   [Xunit.Fact]
   public void __Upstream_0663002136_6d62f590f88936c0() {
     try {
-      this.testFactory();
+      this.TestFactory();
     } finally {
     }
   }
@@ -108,7 +108,7 @@ public class PDIndexedTest {
   [Xunit.Fact]
   public void __Upstream_0722903612_c94f64557b823b84() {
     try {
-      this.testFactoryParameterChecks();
+      this.TestFactoryParameterChecks();
     } finally {
     }
   }

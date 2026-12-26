@@ -19,7 +19,7 @@ public class COSArrayListTest {
 
   private static readonly global::DripSharp.Runtime.JavaFile OUT_DIR;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsList
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>();
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationHighlight txtMark
@@ -78,7 +78,7 @@ public class COSArrayListTest {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.OUT_DIR);
   }
 
-  internal virtual void getFromList() {
+  internal virtual void GetFromList() {
     global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> cosArrayList
       = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsList,
       global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray);
@@ -125,7 +125,7 @@ public class COSArrayListTest {
       "Provided COSArray and underlying COSArray shall be equal"));
   }
 
-  internal virtual void removeFromListByIndex() {
+  internal virtual void RemoveFromListByIndex() {
     global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> cosArrayList
       = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsList,
       global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray);
@@ -151,7 +151,7 @@ public class COSArrayListTest {
       "COSObject shall no longer exist in COSArray"));
   }
 
-  internal virtual void removeUniqueFromListByObject() {
+  internal virtual void RemoveUniqueFromListByObject() {
     global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> cosArrayList
       = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsList,
       global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray);
@@ -192,7 +192,7 @@ public class COSArrayListTest {
       "Remove shall not remove any object"));
   }
 
-  internal virtual void removeAllUniqueFromListByObject() {
+  internal virtual void RemoveAllUniqueFromListByObject() {
     global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> cosArrayList
       = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsList,
       global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray);
@@ -215,7 +215,7 @@ public class COSArrayListTest {
       "Remove shall not remove any object"));
   }
 
-  internal virtual void removeMultipleFromListByObject() {
+  internal virtual void RemoveMultipleFromListByObject() {
     global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> cosArrayList
       = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsList,
       global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray);
@@ -241,7 +241,7 @@ public class COSArrayListTest {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "COSArray size shall be 2"));
   }
 
-  internal virtual void removeAllMultipleFromListByObject() {
+  internal virtual void RemoveAllMultipleFromListByObject() {
     global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> cosArrayList
       = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsList,
       global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray);
@@ -264,7 +264,7 @@ public class COSArrayListTest {
       "Remove shall not remove any object"));
   }
 
-  internal virtual void removeFromFilteredListByIndex() {
+  internal virtual void RemoveFromFilteredListByIndex() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.AnnotationFilter annotsFilter
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.__AnnotationFilterFunctionalAdapter((annotation)
       => !((annotation is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)));
@@ -274,7 +274,7 @@ public class COSArrayListTest {
       => cosArrayList.Remove(1), null);
   }
 
-  internal virtual void removeFromFilteredListByObject() {
+  internal virtual void RemoveFromFilteredListByObject() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.AnnotationFilter annotsFilter
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.__AnnotationFilterFunctionalAdapter((annotation)
       => !((annotation is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)));
@@ -287,7 +287,7 @@ public class COSArrayListTest {
       => cosArrayList.Remove(toBeRemoved), null);
   }
 
-  internal virtual void removeSingleDirectObject() { {
+  internal virtual void RemoveSingleDirectObject() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument pdf__312_25
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_312_25_0 = null!;
@@ -359,7 +359,7 @@ public class COSArrayListTest {
     }
   }
 
-  internal virtual void removeSingleIndirectObject() { {
+  internal virtual void RemoveSingleIndirectObject() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument pdf__358_25
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_358_25_0 = null!;
@@ -429,7 +429,7 @@ public class COSArrayListTest {
     }
   }
 
-  internal virtual void retainIndirectObject() { {
+  internal virtual void RetainIndirectObject() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument pdf__401_25
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_401_25_0 = null!;
@@ -502,99 +502,99 @@ public class COSArrayListTest {
 
   [Xunit.Fact]
   public void __Upstream_2980484318_1d329b89f2f5a069() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.getFromList();
+      this.GetFromList();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1337664459_5bb2cab10225ca7e() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.removeAllMultipleFromListByObject();
+      this.RemoveAllMultipleFromListByObject();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3139873484_1084fe17d8a23dc1() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.removeAllUniqueFromListByObject();
+      this.RemoveAllUniqueFromListByObject();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2239071352_8e0dc3dd36efd070() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.removeFromFilteredListByIndex();
+      this.RemoveFromFilteredListByIndex();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0852606041_eafdfd7e15bf26db() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.removeFromFilteredListByObject();
+      this.RemoveFromFilteredListByObject();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3651865871_a9abe432ac6885fd() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.removeFromListByIndex();
+      this.RemoveFromListByIndex();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0796863698_2511815ca75c1f90() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.removeMultipleFromListByObject();
+      this.RemoveMultipleFromListByObject();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0033923220_afb617a86a125aa2() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.removeSingleDirectObject();
+      this.RemoveSingleDirectObject();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3635956537_fe7cc465edc7ba69() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.removeSingleIndirectObject();
+      this.RemoveSingleIndirectObject();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0882330003_aa745c46e9ce9a08() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.removeUniqueFromListByObject();
+      this.RemoveUniqueFromListByObject();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2115724946_62ab30688cf33eb6() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.retainIndirectObject();
+      this.RetainIndirectObject();
     } finally {
     }
   }

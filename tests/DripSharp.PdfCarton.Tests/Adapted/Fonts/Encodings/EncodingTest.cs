@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Encodings;
 
 public class EncodingTest {
-  internal virtual void testStandardEncoding() {
+  internal virtual void TestStandardEncoding() {
     global::DripSharp.PdfCarton.Fonts.Encodings.StandardEncoding standardEncoding
       = global::DripSharp.PdfCarton.Fonts.Encodings.StandardEncoding.Instance;
     global::DripSharp.Testing.JavaAssertions.Equal(".notdef", standardEncoding.GetName(0), null);
@@ -24,7 +24,7 @@ public class EncodingTest {
       "guilsinglleft")), null);
   }
 
-  internal virtual void testMacRomanEncoding() {
+  internal virtual void TestMacRomanEncoding() {
     global::DripSharp.PdfCarton.Fonts.Encodings.MacRomanEncoding macRomanEncoding
       = global::DripSharp.PdfCarton.Fonts.Encodings.MacRomanEncoding.Instance;
     global::DripSharp.Testing.JavaAssertions.Equal(".notdef", macRomanEncoding.GetName(0), null);
@@ -46,7 +46,7 @@ public class EncodingTest {
   [Xunit.Fact]
   public void __Upstream_2185944595_15f4d53b894a627a() {
     try {
-      this.testMacRomanEncoding();
+      this.TestMacRomanEncoding();
     } finally {
     }
   }
@@ -54,7 +54,7 @@ public class EncodingTest {
   [Xunit.Fact]
   public void __Upstream_3899770850_e393255b91d51825() {
     try {
-      this.testStandardEncoding();
+      this.TestStandardEncoding();
     } finally {
     }
   }

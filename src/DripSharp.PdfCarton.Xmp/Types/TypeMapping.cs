@@ -36,12 +36,12 @@ public sealed class TypeMapping {
 
   public TypeMapping(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) {
     this.metadata = metadata;
-    this.initialize();
+    this.Initialize();
   }
 
   private static readonly global::System.Type[] SIMPLEPROPERTYCONSTPARAMS;
 
-  private void initialize() {
+  private void Initialize() {
     this.structuredMappings
       = new global::System.Collections.Generic.Dictionary<global::DripSharp.PdfCarton.Xmp.Types.Types,
       global::DripSharp.PdfCarton.Xmp.Types.PropertiesDescription>();
@@ -51,7 +51,7 @@ public sealed class TypeMapping {
     this.structuredNamespaces2
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.Types>>();
-    foreach (global::DripSharp.PdfCarton.Xmp.Types.Types type in global::DripSharp.PdfCarton.Xmp.Types.Types.values()) {
+    foreach (global::DripSharp.PdfCarton.Xmp.Types.Types type in global::DripSharp.PdfCarton.Xmp.Types.Types.Values()) {
       if (type.IsStructured()) {
         global::System.Type clz
           = global::DripSharp.Runtime.JavaCompat.ClassAsSubclass(type.GetImplementingClass(),
@@ -90,18 +90,18 @@ public sealed class TypeMapping {
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.PropertiesDescription>>();
     this.schemaMap = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
       global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaFactory>();
-    this.addNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema));
-    this.addNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema));
-    this.addNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema));
-    this.addNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema));
-    this.addNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema));
-    this.addNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema));
-    this.addNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema));
-    this.addNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema));
-    this.addNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema));
-    this.addNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema));
-    this.addNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema));
-    this.addNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema));
+    this.AddNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema));
+    this.AddNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema));
+    this.AddNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema));
+    this.AddNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema));
+    this.AddNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema));
+    this.AddNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema));
+    this.AddNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema));
+    this.AddNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema));
+    this.AddNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema));
+    this.AddNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema));
+    this.AddNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema));
+    this.AddNameSpace(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema));
   }
 
   public void AddToDefinedStructuredTypes(string typeName, string ns,
@@ -213,7 +213,7 @@ public sealed class TypeMapping {
       name);
   }
 
-  private void addNameSpace(global::System.Type classSchem) {
+  private void AddNameSpace(global::System.Type classSchem) {
     global::DripSharp.PdfCarton.Xmp.Types.StructuredType st
       = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.StructuredType>(classSchem,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!;

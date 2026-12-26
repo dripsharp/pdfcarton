@@ -24,13 +24,13 @@ public class PDInkAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationInk ink
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationInk)(this.getAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationInk)(this.GetAnnotation()!);
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = ink.GetColor();
     if (((color == default!) || (color.GetComponents().Length == 0))) {
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder ab
-      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.getAnnotationBorder(ink,
+      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.GetAnnotationBorder(ink,
       ink.GetBorderStyle());
     if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(ab.width, (float)(0)) == 0)) {
       return;
@@ -62,10 +62,10 @@ public class PDInkAppearanceHandler
     ink.SetRectangle(rect);
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs
-          = this.getNormalAppearanceAsContentStream();
+          = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_94_40_0 = null!;
         try {
-          this.setOpacity(cs, ink.GetConstantOpacity());
+          this.SetOpacity(cs, ink.GetConstantOpacity());
           cs.SetStrokingColor(color);
           if ((ab.dashArray != default!)) {
             cs.SetLineDashPattern(ab.dashArray, (float)(0));

@@ -10,38 +10,38 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
   private const string ESC_CHAR_STRING_PDF_FORMAT
     = "\\( test#some\\) escaped< \\\\chars>!~1239857 ";
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "test cos string"));
   }
 
-  internal virtual void testSetForceHexLiteralForm() {
+  internal virtual void TestSetForceHexLiteralForm() {
     string inputString = "Test with a text and a few numbers 1, 2 and 3";
     string pdfHex
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<",
-      this.createHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", inputString))),
+      this.CreateHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", inputString))),
       ">");
     global::DripSharp.PdfCarton.Cos.COSString cosStr
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       inputString));
     cosStr.SetForceHexForm(true);
-    this.writePDFTests(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", pdfHex),
+    this.WritePDFTests(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", pdfHex),
       cosStr);
     global::DripSharp.PdfCarton.Cos.COSString escStr
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Cos.TestCOSString.ESC_CHAR_STRING));
-    this.writePDFTests(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.WritePDFTests(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("(",
       global::DripSharp.PdfCarton.Cos.TestCOSString.ESC_CHAR_STRING_PDF_FORMAT), ")")), escStr);
     escStr.SetForceHexForm(true);
-    this.writePDFTests(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.WritePDFTests(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<",
-      this.createHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      this.CreateHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Cos.TestCOSString.ESC_CHAR_STRING))), ">")), escStr);
   }
 
-  private void writePDFTests(string expected, global::DripSharp.PdfCarton.Cos.COSString testSubj) {
+  private void WritePDFTests(string expected, global::DripSharp.PdfCarton.Cos.COSString testSubj) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream outStream
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     global::DripSharp.PdfCarton.PdfWriter.COSWriter.WriteString(testSubj, outStream);
@@ -49,21 +49,21 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
       global::DripSharp.PdfCarton.Tests.Support.OutputText(outStream), null);
   }
 
-  internal virtual void testFromHex() {
+  internal virtual void TestFromHex() {
     string expected = "Quick and simple test";
-    string hexForm = this.createHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    string hexForm = this.CreateHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       expected));
     global::DripSharp.PdfCarton.Cos.COSString test1
       = global::DripSharp.PdfCarton.Cos.COSString.ParseHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       hexForm));
-    this.writePDFTests(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.WritePDFTests(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("(",
       expected), ")")), test1);
     global::DripSharp.PdfCarton.Cos.COSString test2
       = global::DripSharp.PdfCarton.Cos.COSString.ParseHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      this.createHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      this.CreateHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Cos.TestCOSString.ESC_CHAR_STRING))));
-    this.writePDFTests(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.WritePDFTests(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("(",
       global::DripSharp.PdfCarton.Cos.TestCOSString.ESC_CHAR_STRING_PDF_FORMAT), ")")), test2);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
@@ -73,7 +73,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
       "Should have thrown an IOException here"));
   }
 
-  private string createHex(string str) {
+  private string CreateHex(string str) {
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
     foreach (char c in str.ToCharArray()) {
       sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -82,22 +82,22 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     return sb.ToString().ToUpper();
   }
 
-  internal virtual void testGetHex() {
+  internal virtual void TestGetHex() {
     string expected = "Test subject for testing getHex";
     global::DripSharp.PdfCarton.Cos.COSString test1
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       expected));
-    string hexForm = this.createHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    string hexForm = this.CreateHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       expected));
     global::DripSharp.Testing.JavaAssertions.Equal(hexForm, test1.ToHexString(), null);
     global::DripSharp.PdfCarton.Cos.COSString escCS
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Cos.TestCOSString.ESC_CHAR_STRING));
-    global::DripSharp.Testing.JavaAssertions.Equal(this.createHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    global::DripSharp.Testing.JavaAssertions.Equal(this.CreateHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Cos.TestCOSString.ESC_CHAR_STRING)), escCS.ToHexString(), null);
   }
 
-  internal virtual void testGetString() {
+  internal virtual void TestGetString() {
     string testStr = "Test subject for getString()";
     global::DripSharp.PdfCarton.Cos.COSString test1
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -105,7 +105,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     global::DripSharp.Testing.JavaAssertions.Equal(testStr, test1.GetString(), null);
     global::DripSharp.PdfCarton.Cos.COSString hexStr
       = global::DripSharp.PdfCarton.Cos.COSString.ParseHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      this.createHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", testStr))));
+      this.CreateHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", testStr))));
     global::DripSharp.Testing.JavaAssertions.Equal(testStr, hexStr.GetString(), null);
     global::DripSharp.PdfCarton.Cos.COSString escapedString
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -119,7 +119,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     global::DripSharp.Testing.JavaAssertions.Equal(testStr, lineFeedString.GetString(), null);
   }
 
-  internal virtual void testGetBytes() {
+  internal virtual void TestGetBytes() {
     global::DripSharp.PdfCarton.Cos.COSString str
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Cos.TestCOSString.ESC_CHAR_STRING));
@@ -127,23 +127,23 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
       global::System.Text.Encoding.UTF8), str.GetBytes());
   }
 
-  internal virtual void testWritePDF() {
+  internal virtual void TestWritePDF() {
     global::DripSharp.PdfCarton.Cos.COSString testSubj
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Cos.TestCOSString.ESC_CHAR_STRING));
-    this.writePDFTests(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.WritePDFTests(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("(",
       global::DripSharp.PdfCarton.Cos.TestCOSString.ESC_CHAR_STRING_PDF_FORMAT), ")")), testSubj);
     string textString = "This is just an arbitrary piece of text for testing";
     global::DripSharp.PdfCarton.Cos.COSString testSubj2
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       textString));
-    this.writePDFTests(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.WritePDFTests(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("(",
       textString), ")")), testSubj2);
   }
 
-  internal virtual void testUnicode() {
+  internal virtual void TestUnicode() {
     string theString = "\u4E16";
     global::DripSharp.PdfCarton.Cos.COSString @string
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -210,7 +210,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
       "ASCII"))), null);
   }
 
-  internal override void testAccept() {
+  internal override void TestAccept() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream outStream
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     global::DripSharp.PdfCarton.Cos.ICOSVisitor visitor
@@ -226,12 +226,12 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     testSubj.SetForceHexForm(true);
     testSubj.Accept(visitor);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<",
-      this.createHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      this.CreateHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Cos.TestCOSString.ESC_CHAR_STRING))), ">"),
       global::DripSharp.PdfCarton.Tests.Support.OutputText(outStream), null);
   }
 
-  internal virtual void testEquals() {
+  internal virtual void TestEquals() {
     for (int i = 0; (i < 10); i++) {
       global::DripSharp.PdfCarton.Cos.COSString x1
         = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -260,7 +260,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     }
   }
 
-  internal virtual void testHashCode() {
+  internal virtual void TestHashCode() {
     global::DripSharp.PdfCarton.Cos.COSString str1
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Test1"));
@@ -276,7 +276,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     global::DripSharp.Testing.JavaAssertions.NotEqual(str1.GetHashCode(), str3.GetHashCode(), null);
   }
 
-  internal virtual void testCompareFromHexString() {
+  internal virtual void TestCompareFromHexString() {
     global::DripSharp.PdfCarton.Cos.COSString test1
       = global::DripSharp.PdfCarton.Cos.COSString.ParseHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "000000FF000000"));
@@ -294,7 +294,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     global::DripSharp.Testing.JavaAssertions.NotEqual(test1.GetString(), test2.GetString(), null);
   }
 
-  internal virtual void testEmptyStringWithBOM() {
+  internal virtual void TestEmptyStringWithBOM() {
     global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.Cos.COSString.ParseHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "FEFF")).GetString().Length == 0), null);
     global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.Cos.COSString.ParseHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -306,7 +306,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testAccept();
+      this.TestAccept();
     } finally {
     }
   }
@@ -316,7 +316,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCompareFromHexString();
+      this.TestCompareFromHexString();
     } finally {
     }
   }
@@ -326,7 +326,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testEmptyStringWithBOM();
+      this.TestEmptyStringWithBOM();
     } finally {
     }
   }
@@ -336,7 +336,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testEquals();
+      this.TestEquals();
     } finally {
     }
   }
@@ -346,7 +346,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testFromHex();
+      this.TestFromHex();
     } finally {
     }
   }
@@ -356,7 +356,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testGetBytes();
+      this.TestGetBytes();
     } finally {
     }
   }
@@ -366,7 +366,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testGetCOSObject();
+      this.TestGetCOSObject();
     } finally {
     }
   }
@@ -376,7 +376,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testGetHex();
+      this.TestGetHex();
     } finally {
     }
   }
@@ -386,7 +386,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testGetString();
+      this.TestGetString();
     } finally {
     }
   }
@@ -396,7 +396,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testHashCode();
+      this.TestHashCode();
     } finally {
     }
   }
@@ -406,7 +406,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testIsSetDirect();
+      this.TestIsSetDirect();
     } finally {
     }
   }
@@ -416,7 +416,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSetForceHexLiteralForm();
+      this.TestSetForceHexLiteralForm();
     } finally {
     }
   }
@@ -426,7 +426,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testUnicode();
+      this.TestUnicode();
     } finally {
     }
   }
@@ -436,7 +436,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testWritePDF();
+      this.TestWritePDF();
     } finally {
     }
   }
@@ -444,7 +444,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

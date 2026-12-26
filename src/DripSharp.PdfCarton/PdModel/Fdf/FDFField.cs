@@ -61,7 +61,7 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
     object value = this.GetValue();
     if ((value is string)) {
       output.Write("<value>");
-      output.Write(this.escapeXML((string)(value!)));
+      output.Write(this.EscapeXML((string)(value!)));
       output.Write("</value>\n");
     } else {
       if ((value is global::System.Collections.IList)) {
@@ -69,7 +69,7 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
           = global::DripSharp.Runtime.JavaCompat.CastList<string>(value);
         foreach (string item in items) {
           output.Write("<value>");
-          output.Write(this.escapeXML(item));
+          output.Write(this.EscapeXML(item));
           output.Write("</value>\n");
         }
       }
@@ -77,7 +77,7 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
     string rt = this.GetRichText();
     if ((rt != default!)) {
       output.Write("<value-richtext>");
-      output.Write(this.escapeXML(rt));
+      output.Write(this.EscapeXML(rt));
       output.Write("</value-richtext>\n");
     }
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> kids
@@ -436,7 +436,7 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
     this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rv, rv);
   }
 
-  private string escapeXML(string input) {
+  private string EscapeXML(string input) {
     global::System.Text.StringBuilder escapedXML = new global::System.Text.StringBuilder();
     for (int i = 0; (i < input.Length); i++) {
       char c = input[i];

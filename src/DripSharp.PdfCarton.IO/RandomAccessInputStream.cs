@@ -20,7 +20,7 @@ public class RandomAccessInputStream : global::DripSharp.PdfCarton.IO.InputStrea
     this.position = 0;
   }
 
-  internal virtual void restorePosition() {
+  internal virtual void RestorePosition() {
     this.input.Seek(this.position);
   }
 
@@ -31,7 +31,7 @@ public class RandomAccessInputStream : global::DripSharp.PdfCarton.IO.InputStrea
   }
 
   internal override int Read() {
-    this.restorePosition();
+    this.RestorePosition();
     if (this.input.IsEOF()) {
       return unchecked(-1);
     }
@@ -47,7 +47,7 @@ public class RandomAccessInputStream : global::DripSharp.PdfCarton.IO.InputStrea
   }
 
   internal override int ReadBytes(byte[] b, int off, int len) {
-    this.restorePosition();
+    this.RestorePosition();
     if (this.input.IsEOF()) {
       return unchecked(-1);
     }
@@ -66,7 +66,7 @@ public class RandomAccessInputStream : global::DripSharp.PdfCarton.IO.InputStrea
     if ((n <= 0)) {
       return 0;
     }
-    this.restorePosition();
+    this.RestorePosition();
     this.input.Seek(unchecked((this.position + n)));
     this.position += n;
     return n;

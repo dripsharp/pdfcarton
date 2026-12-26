@@ -9,19 +9,19 @@ public class TestFontEmbedding {
 
   private static readonly global::DripSharp.Runtime.JavaFile IN_DIR;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR);
   }
 
-  internal virtual void testCIDFontType2() {
-    this.validateCIDFontType2(false);
+  internal virtual void TestCIDFontType2() {
+    this.ValidateCIDFontType2(false);
   }
 
-  internal virtual void testCIDFontType2Subset() {
-    this.validateCIDFontType2(true);
+  internal virtual void TestCIDFontType2Subset() {
+    this.ValidateCIDFontType2(true);
   }
 
-  internal virtual void testCIDFontType2VerticalSubsetMonospace() {
+  internal virtual void TestCIDFontType2VerticalSubsetMonospace() {
     string text = "\u300CABC\u300D";
     string expectedExtractedtext = "\u300C\nA\nB\nC\n\u300D";
     global::DripSharp.Runtime.JavaFile pdf
@@ -88,14 +88,14 @@ public class TestFontEmbedding {
         global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_116_25_0);
       }
     }
-    string extracted = this.getUnicodeText(pdf);
+    string extracted = this.GetUnicodeText(pdf);
     global::DripSharp.Testing.JavaAssertions.Equal(expectedExtractedtext,
       global::DripSharp.Runtime.JavaCompat.StringTrim(global::DripSharp.Runtime.JavaCompat.StringReplaceAll(extracted,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "\r"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ""))), null);
   }
 
-  internal virtual void testCIDFontType2VerticalSubsetProportional() {
+  internal virtual void TestCIDFontType2VerticalSubsetProportional() {
     string text = "\u300CABC\u300D";
     string expectedExtractedtext = "\u300C\nA\nB\nC\n\u300D";
     global::DripSharp.Runtime.JavaFile pdf
@@ -169,14 +169,14 @@ public class TestFontEmbedding {
         global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_165_25_0);
       }
     }
-    string extracted = this.getUnicodeText(pdf);
+    string extracted = this.GetUnicodeText(pdf);
     global::DripSharp.Testing.JavaAssertions.Equal(expectedExtractedtext,
       global::DripSharp.Runtime.JavaCompat.StringTrim(global::DripSharp.Runtime.JavaCompat.StringReplaceAll(extracted,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "\r"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ""))), null);
   }
 
-  internal virtual void testBengali() {
+  internal virtual void TestBengali() {
     string BANGLA_TEXT_1
       = "\u0986\u09AE\u09BF \u0995\u09CB\u09A8 \u09AA\u09A5\u09C7 \u0995\u09CD\u09B7\u09C0\u09B0\u09C7\u09B0 \u09B2\u0995\u09CD\u09B7\u09CD\u09AE\u09C0 \u09B7\u09A8\u09CD\u09A1 \u09AA\u09C1\u09A4\u09C1\u09B2 \u09B0\u09C1\u09AA\u09CB \u0997\u0999\u09CD\u0997\u09BE \u098B\u09B7\u09BF";
     string BANGLA_TEXT_2
@@ -247,10 +247,10 @@ public class TestFontEmbedding {
         pdf), " failed or is not identical to expected rendering in "),
         global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.IN_DIR), " directory")));
     }
-    string extracted = this.getUnicodeText(pdf);
+    string extracted = this.GetUnicodeText(pdf);
   }
 
-  internal virtual void testDevanagari() {
+  internal virtual void TestDevanagari() {
     string DEVANAGARI_TEXT_0
       = "\u092A\u094D\u0930\u0926\u0947\u0936 \u0917\u094D\u0930\u093E\u092E\u0940\u0923 \u0935\u094D\u092F\u0935\u0938\u093E\u092F\u093F\u0915, \u0932\u0915\u094D\u0937\u094D\u092E\u093F\u092A\u0924\u093F, \u0932\u0915\u094D\u0937\u093F\u0924, \u092E\u0915\u094D\u0916\u093F \u0909\u092A\u0932\u092C\u094D\u0927\u093F, \u092A\u094D\u0930\u0938\u093F\u0926\u094D\u0927\u093F";
     string DEVANAGARI_TEXT_1
@@ -326,10 +326,10 @@ public class TestFontEmbedding {
         pdf), " failed or is not identical to expected rendering in "),
         global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.IN_DIR), " directory")));
     }
-    string extracted = this.getUnicodeText(pdf);
+    string extracted = this.GetUnicodeText(pdf);
   }
 
-  internal virtual void testDevanagari2() {
+  internal virtual void TestDevanagari2() {
     global::DripSharp.Runtime.JavaFile pdf
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Devanagari2.pdf")); {
@@ -400,7 +400,7 @@ public class TestFontEmbedding {
     }
   }
 
-  internal virtual void testGujarati() {
+  internal virtual void TestGujarati() {
     string GUJARATI_TEXT_0
       = "\u0AA6\u0AB0\u0AC7\u0A95 \u0AB5\u0ACD\u0AAF\u0A95\u0ACD\u0AA4\u0ABF\u0AA8\u0AC7 \u0AB6\u0ABF\u0A95\u0ACD\u0AB7\u0AA3\u0AA8\u0ACB \u0A85\u0AA7\u0ABF\u0A95\u0ABE\u0AB0 \u0A9B\u0AC7";
     string GUJARATI_TEXT_1
@@ -476,10 +476,10 @@ public class TestFontEmbedding {
         pdf), " failed or is not identical to expected rendering in "),
         global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.IN_DIR), " directory")));
     }
-    string extracted = this.getUnicodeText(pdf);
+    string extracted = this.GetUnicodeText(pdf);
   }
 
-  internal virtual void testMaxEntries() {
+  internal virtual void TestMaxEntries() {
     global::DripSharp.Runtime.JavaFile file;
     string text;
     text
@@ -542,16 +542,16 @@ public class TestFontEmbedding {
         global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_426_25_0);
       }
     }
-    string extracted = this.getUnicodeText(file);
+    string extracted = this.GetUnicodeText(file);
     global::DripSharp.Testing.JavaAssertions.Equal(text,
       global::DripSharp.Runtime.JavaCompat.StringTrim(extracted), null);
   }
 
-  internal virtual void testToUnicodePrefersUsedCodePoint() {
+  internal virtual void TestToUnicodePrefersUsedCodePoint() {
     int lowCp = unchecked(-1);
     int highCp = unchecked(-1); {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf
-        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.getNotoCjk()));
+        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.GetNotoCjk()));
       global::System.Exception __dripsharpPrimary_464_27_0 = null!;
       try {
         global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmap = ttf.GetUnicodeCmapLookup();
@@ -593,16 +593,16 @@ public class TestFontEmbedding {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "test font has no glyph shared between two printable code points"));
     global::DripSharp.Testing.JavaAssertions.Equal(new string(global::DripSharp.PdfCarton.Tests.Support.ToChars(highCp)),
-      global::DripSharp.Runtime.JavaCompat.StringTrim(this.renderAndExtract(1, highCp)), null);
+      global::DripSharp.Runtime.JavaCompat.StringTrim(this.RenderAndExtract(1, highCp)), null);
     global::DripSharp.Testing.JavaAssertions.Equal(new string(global::DripSharp.PdfCarton.Tests.Support.ToChars(lowCp)),
-      global::DripSharp.Runtime.JavaCompat.StringTrim(this.renderAndExtract(2, lowCp)), null);
+      global::DripSharp.Runtime.JavaCompat.StringTrim(this.RenderAndExtract(2, lowCp)), null);
   }
 
-  internal virtual void testToUnicodeCjkAndRadicalLookAlike() {
+  internal virtual void TestToUnicodeCjkAndRadicalLookAlike() {
     int ideograph = 39135;
     int radical = 11997; {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf
-        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.getNotoCjk()));
+        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.GetNotoCjk()));
       global::System.Exception __dripsharpPrimary_525_27_0 = null!;
       try {
         global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmap = ttf.GetUnicodeCmapLookup();
@@ -622,17 +622,17 @@ public class TestFontEmbedding {
       }
     }
     global::DripSharp.Testing.JavaAssertions.Equal(new string(global::DripSharp.PdfCarton.Tests.Support.ToChars(ideograph)),
-      global::DripSharp.Runtime.JavaCompat.StringTrim(this.renderAndExtract(3, ideograph)), null);
+      global::DripSharp.Runtime.JavaCompat.StringTrim(this.RenderAndExtract(3, ideograph)), null);
     global::DripSharp.Testing.JavaAssertions.Equal(new string(global::DripSharp.PdfCarton.Tests.Support.ToChars(radical)),
-      global::DripSharp.Runtime.JavaCompat.StringTrim(this.renderAndExtract(4, radical)), null);
+      global::DripSharp.Runtime.JavaCompat.StringTrim(this.RenderAndExtract(4, radical)), null);
   }
 
-  private static global::System.IO.Stream getNotoCjk() {
+  private static global::System.IO.Stream GetNotoCjk() {
     return global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "target/fonts/NotoSansCJKkr-VF.ttf"));
   }
 
-  private string renderAndExtract(int num, int codePoint) {
+  private string RenderAndExtract(int num, int codePoint) {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -647,7 +647,7 @@ public class TestFontEmbedding {
         document.AddPage(page);
         global::DripSharp.PdfCarton.PdModel.Font.PDType0Font font
           = global::DripSharp.PdfCarton.PdModel.Font.PDType0Font.Load(document,
-          global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.getNotoCjk()); {
+          global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.GetNotoCjk()); {
           global::DripSharp.PdfCarton.PdModel.PDPageContentStream stream
             = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document, page);
           global::System.Exception __dripsharpPrimary_552_38_0 = null!;
@@ -675,10 +675,10 @@ public class TestFontEmbedding {
         global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_547_25_0);
       }
     }
-    return this.getUnicodeText(file);
+    return this.GetUnicodeText(file);
   }
 
-  private void validateCIDFontType2(bool useSubset) {
+  private void ValidateCIDFontType2(bool useSubset) {
     string text;
     global::DripSharp.Runtime.JavaFile file; {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
@@ -727,12 +727,12 @@ public class TestFontEmbedding {
         global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_569_25_0);
       }
     }
-    string extracted = this.getUnicodeText(file);
+    string extracted = this.GetUnicodeText(file);
     global::DripSharp.Testing.JavaAssertions.Equal(text,
       global::DripSharp.Runtime.JavaCompat.StringTrim(extracted), null);
   }
 
-  private string getUnicodeText(global::DripSharp.Runtime.JavaFile file) { {
+  private string GetUnicodeText(global::DripSharp.Runtime.JavaFile file) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -751,7 +751,7 @@ public class TestFontEmbedding {
     }
   }
 
-  internal virtual void testReuseEmbeddedSubsettedFont() {
+  internal virtual void TestReuseEmbeddedSubsettedFont() {
     string text1 = "The quick brown fox";
     string text2 = "xof nworb kciuq ehT";
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
@@ -870,7 +870,7 @@ public class TestFontEmbedding {
     private static readonly bool __UpstreamBeforeAll;
 
     private static bool __RunUpstreamBeforeAll() {
-      setUp();
+      SetUp();
       return true;
     }
 
@@ -882,7 +882,7 @@ public class TestFontEmbedding {
     private readonly global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding __outer;
   }
 
-  internal virtual void testIsEmbeddingPermittedMultipleVersions() { {
+  internal virtual void TestIsEmbeddingPermittedMultipleVersions() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_686_25_0 = null!;
@@ -905,28 +905,28 @@ public class TestFontEmbedding {
         global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows()).WillReturn(mockOS2);
         bool embeddingIsPermitted;
         global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(0);
-        embeddingIsPermitted = tester.isEmbeddingPermitted(mockTtf);
+        embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.True(embeddingIsPermitted, null);
         global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(2);
-        embeddingIsPermitted = tester.isEmbeddingPermitted(mockTtf);
+        embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.False(embeddingIsPermitted, null);
         global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(4);
-        embeddingIsPermitted = tester.isEmbeddingPermitted(mockTtf);
+        embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.True(embeddingIsPermitted, null);
         global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(6);
-        embeddingIsPermitted = tester.isEmbeddingPermitted(mockTtf);
+        embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.True(embeddingIsPermitted, null);
         global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(8);
-        embeddingIsPermitted = tester.isEmbeddingPermitted(mockTtf);
+        embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.True(embeddingIsPermitted, null);
         global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(10);
-        embeddingIsPermitted = tester.isEmbeddingPermitted(mockTtf);
+        embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.True(embeddingIsPermitted, null);
         global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(12);
-        embeddingIsPermitted = tester.isEmbeddingPermitted(mockTtf);
+        embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.True(embeddingIsPermitted, null);
         global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(14);
-        embeddingIsPermitted = tester.isEmbeddingPermitted(mockTtf);
+        embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.True(embeddingIsPermitted, null);
       } catch (global::System.Exception __dripsharpCaught_686_25_0) {
         __dripsharpPrimary_686_25_0 = __dripsharpCaught_686_25_0;
@@ -937,7 +937,7 @@ public class TestFontEmbedding {
     }
   }
 
-  internal virtual void testSurrogatePairCharacter() {
+  internal virtual void TestSurrogatePairCharacter() {
     string message = "\uD867\uDE3D\uD867\uDE3D";
     global::DripSharp.Runtime.JavaFile pdf
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR,
@@ -1023,7 +1023,7 @@ public class TestFontEmbedding {
     }
   }
 
-  internal virtual void testSurrogatePairCharacterExceptionIsBmpCodePoint() {
+  internal virtual void TestSurrogatePairCharacterExceptionIsBmpCodePoint() {
     string message = "\u3042"; {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
@@ -1068,7 +1068,7 @@ public class TestFontEmbedding {
     }
   }
 
-  internal virtual void testSurrogatePairCharacterExceptionIsValidCodePoint() {
+  internal virtual void TestSurrogatePairCharacterExceptionIsValidCodePoint() {
     string message = "\uD867\uDE3D"; {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
@@ -1113,7 +1113,7 @@ public class TestFontEmbedding {
     }
   }
 
-  internal virtual void testEmbeddedFontWithZeroWidthChars() {
+  internal virtual void TestEmbeddedFontWithZeroWidthChars() {
     string text = "AAA\u200CBBB";
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
@@ -1199,7 +1199,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testBengali();
+      this.TestBengali();
     } finally {
     }
   }
@@ -1209,7 +1209,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCIDFontType2();
+      this.TestCIDFontType2();
     } finally {
     }
   }
@@ -1219,7 +1219,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCIDFontType2Subset();
+      this.TestCIDFontType2Subset();
     } finally {
     }
   }
@@ -1229,7 +1229,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCIDFontType2VerticalSubsetMonospace();
+      this.TestCIDFontType2VerticalSubsetMonospace();
     } finally {
     }
   }
@@ -1239,7 +1239,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCIDFontType2VerticalSubsetProportional();
+      this.TestCIDFontType2VerticalSubsetProportional();
     } finally {
     }
   }
@@ -1249,7 +1249,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testDevanagari();
+      this.TestDevanagari();
     } finally {
     }
   }
@@ -1259,7 +1259,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testDevanagari2();
+      this.TestDevanagari2();
     } finally {
     }
   }
@@ -1269,7 +1269,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testEmbeddedFontWithZeroWidthChars();
+      this.TestEmbeddedFontWithZeroWidthChars();
     } finally {
     }
   }
@@ -1279,7 +1279,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testGujarati();
+      this.TestGujarati();
     } finally {
     }
   }
@@ -1289,7 +1289,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testIsEmbeddingPermittedMultipleVersions();
+      this.TestIsEmbeddingPermittedMultipleVersions();
     } finally {
     }
   }
@@ -1299,7 +1299,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testMaxEntries();
+      this.TestMaxEntries();
     } finally {
     }
   }
@@ -1309,7 +1309,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testReuseEmbeddedSubsettedFont();
+      this.TestReuseEmbeddedSubsettedFont();
     } finally {
     }
   }
@@ -1319,7 +1319,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSurrogatePairCharacter();
+      this.TestSurrogatePairCharacter();
     } finally {
     }
   }
@@ -1329,7 +1329,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSurrogatePairCharacterExceptionIsBmpCodePoint();
+      this.TestSurrogatePairCharacterExceptionIsBmpCodePoint();
     } finally {
     }
   }
@@ -1339,7 +1339,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testSurrogatePairCharacterExceptionIsValidCodePoint();
+      this.TestSurrogatePairCharacterExceptionIsValidCodePoint();
     } finally {
     }
   }
@@ -1349,7 +1349,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testToUnicodeCjkAndRadicalLookAlike();
+      this.TestToUnicodeCjkAndRadicalLookAlike();
     } finally {
     }
   }
@@ -1359,7 +1359,7 @@ public class TestFontEmbedding {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testToUnicodePrefersUsedCodePoint();
+      this.TestToUnicodePrefersUsedCodePoint();
     } finally {
     }
   }
@@ -1367,7 +1367,7 @@ public class TestFontEmbedding {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

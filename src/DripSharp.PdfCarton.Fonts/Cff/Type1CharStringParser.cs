@@ -36,10 +36,10 @@ public class Type1CharStringParser {
     global::System.Collections.Generic.IList<byte[]> subrs, string glyphName) {
     this.currentGlyph = glyphName;
     this.steps = 0;
-    return this.parse(bytes, subrs, new global::System.Collections.Generic.List<object>());
+    return this.Parse(bytes, subrs, new global::System.Collections.Generic.List<object>());
   }
 
-  private global::System.Collections.Generic.IList<object> parse(byte[] bytes,
+  private global::System.Collections.Generic.IList<object> Parse(byte[] bytes,
     global::System.Collections.Generic.IList<byte[]> subrs,
     global::System.Collections.Generic.IList<object> sequence) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
@@ -51,20 +51,20 @@ public class Type1CharStringParser {
       }
       int b0 = input.ReadUnsignedByte();
       if ((b0 == global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.CALLSUBR)) {
-        this.processCallSubr(subrs, sequence);
+        this.ProcessCallSubr(subrs, sequence);
       } else {
         if (((b0 == global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.TWO_BYTE)
           && (input.PeekUnsignedByte(0)
           == global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.CALLOTHERSUBR))) {
-          this.processCallOtherSubr(input, sequence);
+          this.ProcessCallOtherSubr(input, sequence);
         } else {
           if (((b0 >= 0) && (b0 <= 31))) {
             global::DripSharp.Runtime.JavaCompat.Add(sequence,
-              this.readCommand(input, b0));
+              this.ReadCommand(input, b0));
           } else {
             if (((b0 >= 32) && (b0 <= 255))) {
               global::DripSharp.Runtime.JavaCompat.Add(sequence,
-                global::DripSharp.Runtime.JavaCompat.Unbox(this.readNumber(input,
+                global::DripSharp.Runtime.JavaCompat.Unbox(this.ReadNumber(input,
                 b0)));
             } else {
               throw new global::System.ArgumentException();
@@ -76,7 +76,7 @@ public class Type1CharStringParser {
     return sequence;
   }
 
-  private void processCallSubr(global::System.Collections.Generic.IList<byte[]> subrs,
+  private void ProcessCallSubr(global::System.Collections.Generic.IList<byte[]> subrs,
     global::System.Collections.Generic.IList<object> sequence) {
     object obj = global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
       unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
@@ -93,7 +93,7 @@ public class Type1CharStringParser {
       && (operand < global::DripSharp.Runtime.JavaCompat.CollectionCount(subrs)))) {
       byte[] subrBytes = global::DripSharp.Runtime.JavaCompat.ListGet(subrs,
         operand);
-      this.parse(subrBytes, subrs, sequence);
+      this.Parse(subrBytes, subrs, sequence);
       object lastItem = global::DripSharp.Runtime.JavaCompat.ListGet(sequence,
         unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
         - 1)));
@@ -121,7 +121,7 @@ public class Type1CharStringParser {
     }
   }
 
-  private void processCallOtherSubr(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
+  private void ProcessCallOtherSubr(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
     global::System.Collections.Generic.IList<object> sequence) {
     input.ReadByte();
     int othersubrNum
@@ -137,9 +137,9 @@ public class Type1CharStringParser {
     switch (othersubrNum) {
       case var __case_155_14_0 when global::System.Object.Equals(__case_155_14_0, 0):
         global::DripSharp.Runtime.JavaCompat.DequePush(results,
-          global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.removeInteger(sequence)));
+          global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.RemoveInteger(sequence)));
         global::DripSharp.Runtime.JavaCompat.DequePush(results,
-          global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.removeInteger(sequence)));
+          global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.RemoveInteger(sequence)));
         global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
           unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
           - 1)));
@@ -154,12 +154,12 @@ public class Type1CharStringParser {
         break;
       case var __case_168_14_0 when global::System.Object.Equals(__case_168_14_0, 3):
         global::DripSharp.Runtime.JavaCompat.DequePush(results,
-          global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.removeInteger(sequence)));
+          global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.RemoveInteger(sequence)));
         break;
       default:
         for (int i = 0; (i < numArgs); i++) {
           global::DripSharp.Runtime.JavaCompat.DequePush(results,
-            global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.removeInteger(sequence)));
+            global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.RemoveInteger(sequence)));
         }
         break;
     }
@@ -178,7 +178,7 @@ public class Type1CharStringParser {
     }
   }
 
-  private static int? removeInteger(global::System.Collections.Generic.IList<object> sequence) {
+  private static int? RemoveInteger(global::System.Collections.Generic.IList<object> sequence) {
     object item = global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
       unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
       - 1)));
@@ -203,7 +203,7 @@ public class Type1CharStringParser {
       command.GetType1KeyWord()));
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand readCommand(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
+  private global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand ReadCommand(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
     int b0) {
     if ((b0 == 12)) {
       int b1 = input.ReadUnsignedByte();
@@ -212,7 +212,7 @@ public class Type1CharStringParser {
     return global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.GetInstance(b0);
   }
 
-  private int? readNumber(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input, int b0) {
+  private int? ReadNumber(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input, int b0) {
     if (((b0 >= 32) && (b0 <= 246))) {
       return unchecked((b0 - 139));
     } else {

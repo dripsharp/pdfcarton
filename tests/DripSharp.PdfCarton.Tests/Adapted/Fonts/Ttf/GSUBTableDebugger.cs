@@ -7,7 +7,7 @@ namespace DripSharp.PdfCarton.Fonts.Ttf;
 public class GSUBTableDebugger {
   private const string LOHIT_BENGALI_FONT_FILE = "/ttf/Lohit-Bengali.ttf";
 
-  internal virtual void printLohitBengaliTTF() { {
+  internal virtual void PrintLohitBengaliTTF() { {
       global::System.IO.Stream is1
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Fonts.Ttf.GSUBTableDebugger),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -27,7 +27,7 @@ public class GSUBTableDebugger {
           randomAccessReadBufferDataStream.Seek((long)(global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTableTest.DATA_POSITION_FOR_GSUB_TABLE));
           global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable glyphSubstitutionTable
             = new global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable();
-          glyphSubstitutionTable.read((global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont)default!,
+          glyphSubstitutionTable.Read((global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont)default!,
             randomAccessReadBufferDataStream);
           global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont trueTypeFont
             = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(is2));
@@ -53,7 +53,7 @@ public class GSUBTableDebugger {
   [Xunit.Fact]
   public void __Upstream_0496664711_d1a4dc644f408775() {
     try {
-      this.printLohitBengaliTTF();
+      this.PrintLohitBengaliTTF();
     } finally {
     }
   }

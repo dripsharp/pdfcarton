@@ -11,7 +11,7 @@ public class TestRendering {
 
   private const int MAX_NUM_FILES = 20;
 
-  private static global::System.Collections.Generic.ICollection<object[]> data() {
+  private static global::System.Collections.Generic.ICollection<object[]> Data() {
     global::DripSharp.Runtime.JavaFile[] testFiles
       = global::DripSharp.PdfCarton.Tests.Support.ListFiles(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Rendering.TestRendering.INPUT_DIR)), (dir, name)
@@ -23,7 +23,7 @@ public class TestRendering {
       (file) => new object[] { file.Name }));
   }
 
-  private static global::System.Collections.Generic.ICollection<object[]> dataSubset() {
+  private static global::System.Collections.Generic.ICollection<object[]> DataSubset() {
     global::DripSharp.Runtime.JavaFile[] testFiles
       = global::DripSharp.PdfCarton.Tests.Support.ListFiles(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Rendering.TestRendering.INPUT_DIR)), (dir, name)
@@ -36,7 +36,7 @@ public class TestRendering {
       (long)(global::DripSharp.PdfCarton.Rendering.TestRendering.MAX_NUM_FILES)));
   }
 
-  internal virtual void render(string fileName) {
+  internal virtual void Render(string fileName) {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Rendering.TestRendering.INPUT_DIR),
@@ -59,7 +59,7 @@ public class TestRendering {
     }
   }
 
-  internal virtual void renderAndCompare(string fileName) {
+  internal virtual void RenderAndCompare(string fileName) {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Rendering.TestRendering.OUTPUT_DIR)));
     if (!(global::DripSharp.Runtime.JavaFileBridge.Call<bool>(typeof(global::DripSharp.PdfCarton.Rendering.TestPDFToImage),
@@ -77,7 +77,7 @@ public class TestRendering {
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_7d79ca178630efaa() {
-    foreach (var value in dataSubset()) {
+    foreach (var value in DataSubset()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[0]) };
@@ -88,7 +88,7 @@ public class TestRendering {
   [Xunit.MemberData(nameof(__Data_7d79ca178630efaa))]
   public void __Upstream_1212891542_5147fad8ad619184(string fileName) {
     try {
-      this.render(fileName);
+      this.Render(fileName);
     } finally {
     }
   }

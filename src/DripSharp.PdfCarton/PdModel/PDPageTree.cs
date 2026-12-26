@@ -151,11 +151,11 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
       this.__outer = __outer;
       this.allowed = allowed;
 
-      this.enqueueKids(node);
+      this.EnqueueKids(node);
       this.set = default!;
     }
 
-    internal void enqueueKids(global::DripSharp.PdfCarton.Cos.COSDictionary node) {
+    internal void EnqueueKids(global::DripSharp.PdfCarton.Cos.COSDictionary node) {
       global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
       if (this.__outer.IsPageTreeNode(node)) {
         foreach (global::DripSharp.PdfCarton.Cos.COSDictionary kid in this.__outer.GetKids(node)) {
@@ -168,7 +168,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
               this.set.Add(kid);
             }
           }
-          this.enqueueKids(kid);
+          this.EnqueueKids(kid);
         }
       } else {
         if (((node != default!)
@@ -308,7 +308,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
       if (this.IsPageTreeNode(kid)) {
         this.FindPage(context, kid);
       } else {
-        context.visitPage(kid);
+        context.VisitPage(kid);
       }
     }
     return context.found;
@@ -325,7 +325,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
       this.searched = page.GetCOSObject();
     }
 
-    internal void visitPage(global::DripSharp.PdfCarton.Cos.COSDictionary current) {
+    internal void VisitPage(global::DripSharp.PdfCarton.Cos.COSDictionary current) {
       this.index++;
       this.found = (this.searched == current);
     }

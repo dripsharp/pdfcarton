@@ -7,13 +7,13 @@ namespace DripSharp.PdfCarton.MultiPdf;
 public class TestLayerUtility {
   private static readonly global::DripSharp.Runtime.JavaFile TESTRESULTSDIR;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.MultiPdf.TestLayerUtility.TESTRESULTSDIR);
   }
 
-  internal virtual void testLayerImport() {
-    global::DripSharp.Runtime.JavaFile mainPDF = this.createMainPDF();
-    global::DripSharp.Runtime.JavaFile overlay1 = this.createOverlay1();
+  internal virtual void TestLayerImport() {
+    global::DripSharp.Runtime.JavaFile mainPDF = this.CreateMainPDF();
+    global::DripSharp.Runtime.JavaFile overlay1 = this.CreateOverlay1();
     global::DripSharp.Runtime.JavaFile targetFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.TestLayerUtility.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "text-with-form-overlay.pdf")); {
@@ -87,7 +87,7 @@ public class TestLayerUtility {
     }
   }
 
-  private global::DripSharp.Runtime.JavaFile createMainPDF() {
+  private global::DripSharp.Runtime.JavaFile CreateMainPDF() {
     global::DripSharp.Runtime.JavaFile targetFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.TestLayerUtility.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "text-doc.pdf")); {
@@ -156,7 +156,7 @@ public class TestLayerUtility {
     return targetFile;
   }
 
-  private global::DripSharp.Runtime.JavaFile createOverlay1() {
+  private global::DripSharp.Runtime.JavaFile CreateOverlay1() {
     global::DripSharp.Runtime.JavaFile targetFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.TestLayerUtility.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "overlay1.pdf")); {
@@ -221,7 +221,7 @@ public class TestLayerUtility {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testLayerImport();
+      this.TestLayerImport();
     } finally {
     }
   }
@@ -229,7 +229,7 @@ public class TestLayerUtility {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

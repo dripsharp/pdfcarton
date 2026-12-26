@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class TestCMapSubtable {
-  internal virtual void testPDFBox5328() {
+  internal virtual void TestPDFBox5328() {
     global::System.Collections.Generic.IList<int> expectedCharCodes
       = global::DripSharp.Runtime.JavaCompat.AsList<int>(19981, 63847);
     int gid = 8712;
@@ -35,7 +35,7 @@ public class TestCMapSubtable {
     global::DripSharp.Testing.JavaAssertions.Equal(expectedCharCodes, unicodeFullCharCodes, null);
   }
 
-  internal virtual void testVerticalSubstitution() {
+  internal virtual void TestVerticalSubstitution() {
     global::DripSharp.Runtime.JavaFile ipaFont
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "target/fonts/ipag00303"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -60,7 +60,7 @@ public class TestCMapSubtable {
   [Xunit.Fact]
   public void __Upstream_1724606095_17e858cb733c41b8() {
     try {
-      this.testPDFBox5328();
+      this.TestPDFBox5328();
     } finally {
     }
   }
@@ -68,7 +68,7 @@ public class TestCMapSubtable {
   [Xunit.Fact]
   public void __Upstream_3627399493_4e37dff01c469cbe() {
     try {
-      this.testVerticalSubstitution();
+      this.TestVerticalSubstitution();
     } finally {
     }
   }

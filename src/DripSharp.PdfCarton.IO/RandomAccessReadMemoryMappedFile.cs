@@ -68,7 +68,7 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
   }
 
   public virtual void Seek(long position) {
-    this.checkClosed();
+    this.CheckClosed();
     if ((position < 0)) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid position ",
         position));
@@ -77,7 +77,7 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
   }
 
   public virtual long GetPosition() {
-    this.checkClosed();
+    this.CheckClosed();
     return this.mappedByteBuffer.position();
   }
 
@@ -99,11 +99,11 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
   }
 
   public virtual long Length() {
-    this.checkClosed();
+    this.CheckClosed();
     return this.size;
   }
 
-  private void checkClosed() {
+  private void CheckClosed() {
     if (this.IsClosed()) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(((object)(this)).GetType().Name,
         " already closed"));
@@ -115,7 +115,7 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
   }
 
   public virtual bool IsEOF() {
-    this.checkClosed();
+    this.CheckClosed();
     return (this.mappedByteBuffer.position() >= this.size);
   }
 

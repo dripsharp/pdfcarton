@@ -18,7 +18,7 @@ public sealed class StringUtil {
     int start = 0;
     int i = 0;
     while (((i < s.Length) && (s[i] < 128))) {
-      if (isSpace(s[i])) {
+      if (IsSpace(s[i])) {
         parts++;
       }
       i++;
@@ -28,7 +28,7 @@ public sealed class StringUtil {
         return new string[] { s };
       }
       int end = s.Length;
-      while (((end > 0) && isSpace(s[(end - 1)]))) {
+      while (((end > 0) && IsSpace(s[(end - 1)]))) {
         end--;
         parts--;
       }
@@ -38,7 +38,7 @@ public sealed class StringUtil {
       string[] result = new string[parts];
       for (int part = 0; (part < parts); part++) {
         i = start;
-        while (((i < end) && !isSpace(s[i]))) {
+        while (((i < end) && !IsSpace(s[i]))) {
           i++;
         }
         result[part] = s.Substring(start, (i - start));
@@ -50,7 +50,7 @@ public sealed class StringUtil {
       s, 0);
   }
 
-  private static bool isSpace(char c) {
+  private static bool IsSpace(char c) {
     return ((c == ' ') || ((c >= '\t') && (c <= '\r')));
   }
 

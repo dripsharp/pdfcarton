@@ -57,7 +57,7 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.PdModel.Common.Functi
     this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.BitsPerSample, bps);
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSArray getEncodeValues() {
+  private global::DripSharp.PdfCarton.Cos.COSArray GetEncodeValues() {
     if ((this.encode == default!)) {
       this.encode = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Encode);
       if ((this.encode == default!)) {
@@ -74,7 +74,7 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.PdModel.Common.Functi
     return this.encode;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSArray getDecodeValues() {
+  private global::DripSharp.PdfCarton.Cos.COSArray GetDecodeValues() {
     if ((this.decode == default!)) {
       this.decode = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Decode);
       if ((this.decode == default!)) {
@@ -86,7 +86,7 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.PdModel.Common.Functi
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRange GetEncodeForParameter(int paramNum) {
     global::DripSharp.PdfCarton.PdModel.Common.PDRange retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSArray encodeValues = this.getEncodeValues();
+    global::DripSharp.PdfCarton.Cos.COSArray encodeValues = this.GetEncodeValues();
     if (((encodeValues != default!) && (encodeValues.Size() >= unchecked((unchecked((paramNum * 2))
       + 1))))) {
       retval = new global::DripSharp.PdfCarton.PdModel.Common.PDRange(encodeValues, paramNum);
@@ -101,7 +101,7 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.PdModel.Common.Functi
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRange GetDecodeForParameter(int paramNum) {
     global::DripSharp.PdfCarton.PdModel.Common.PDRange retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSArray decodeValues = this.getDecodeValues();
+    global::DripSharp.PdfCarton.Cos.COSArray decodeValues = this.GetDecodeValues();
     if (((decodeValues != default!) && (decodeValues.Size() >= unchecked((unchecked((paramNum * 2))
       + 1))))) {
       retval = new global::DripSharp.PdfCarton.PdModel.Common.PDRange(decodeValues, paramNum);
@@ -136,7 +136,7 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.PdModel.Common.Functi
       this.numberOfInputValues = input.Length;
     }
 
-    internal virtual float[] rinterpolate() {
+    internal virtual float[] Rinterpolate() {
       return this.rinterpol(new int[this.numberOfInputValues], 0);
     }
 
@@ -146,21 +146,21 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.PdModel.Common.Functi
       if ((step == unchecked((this.@in.Length - 1)))) {
         if ((this.inPrev[step] == this.inNext[step])) {
           coord[step] = this.inPrev[step];
-          int tmpSample = this.calcSampleIndex(coord);
+          int tmpSample = this.CalcSampleIndex(coord);
           for (int i__309_30 = 0; (i__309_30 < this.numberOfOutputValues); ++i__309_30) {
-            resultSample[i__309_30] = this.__outer.getSample(tmpSample, i__309_30);
+            resultSample[i__309_30] = this.__outer.GetSample(tmpSample, i__309_30);
           }
           return resultSample;
         }
         coord[step] = this.inPrev[step];
-        int sample1__316_23 = this.calcSampleIndex(coord);
+        int sample1__316_23 = this.CalcSampleIndex(coord);
         coord[step] = this.inNext[step];
-        int sample2__318_23 = this.calcSampleIndex(coord);
+        int sample2__318_23 = this.CalcSampleIndex(coord);
         for (int i__319_26 = 0; (i__319_26 < this.numberOfOutputValues); ++i__319_26) {
           resultSample[i__319_26] = this.__outer.Interpolate(this.@in[step],
             (float)(this.inPrev[step]), (float)(this.inNext[step]),
-            (float)(this.__outer.getSample(sample1__316_23, i__319_26)),
-            (float)(this.__outer.getSample(sample2__318_23, i__319_26)));
+            (float)(this.__outer.GetSample(sample1__316_23, i__319_26)),
+            (float)(this.__outer.GetSample(sample2__318_23, i__319_26)));
         }
         return resultSample;
       } else {
@@ -181,7 +181,7 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.PdModel.Common.Functi
       }
     }
 
-    internal int calcSampleIndex(int[] vector) {
+    internal int CalcSampleIndex(int[] vector) {
       float[] sizeValues = this.__outer.GetSize().ToFloatArray();
       int index = 0;
       int sizeProduct = 1;
@@ -208,9 +208,9 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.PdModel.Common.Functi
   }
 
   // Missing samples are 0. The index throws when it is outside /Size.
-  private int getSample(int index, int output) {
+  private int GetSample(int index, int output) {
     if ((this.samples == default!)) {
-      this.readSamples();
+      this.ReadSamples();
     }
     if (((index < 0) || (index >= this.sampleCount))) {
       throw new global::System.IndexOutOfRangeException("Sample outside the size of the function");
@@ -235,7 +235,7 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.PdModel.Common.Functi
     return result;
   }
 
-  private void readSamples() {
+  private void ReadSamples() {
     int bits = this.GetBitsPerSample();
     if (((bits < 0) || (bits > 64))) {
       throw new global::System.ArgumentException("Bit count must be between 0 and 64.");
@@ -290,7 +290,7 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.PdModel.Common.Functi
     }
     float[] outputValues
       = new global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunctionType0.Rinterpol(input,
-      inputPrev, inputNext, this).rinterpolate();
+      inputPrev, inputNext, this).Rinterpolate();
     for (int i__455_18 = 0; (i__455_18 < numberOfOutputValues); i__455_18++) {
       global::DripSharp.PdfCarton.PdModel.Common.PDRange range = this.GetRangeForOutput(i__455_18);
       global::DripSharp.PdfCarton.PdModel.Common.PDRange decodeValues

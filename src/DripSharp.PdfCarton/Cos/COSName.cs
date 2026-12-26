@@ -1283,10 +1283,10 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
   }
 
   public string GetName() {
-    return (this.name ??= this.decodeName());
+    return (this.name ??= this.DecodeName());
   }
 
-  private string decodeName() {
+  private string DecodeName() {
     string utf8String = global::DripSharp.Runtime.JavaCompat.NewString(this.nameBytes,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8);
     if ((global::DripSharp.Runtime.JavaCompat.StringIndexOf(utf8String, (int)('\uFFFD')) >= 0)) {

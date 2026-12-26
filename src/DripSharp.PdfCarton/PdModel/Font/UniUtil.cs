@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.PdModel.Font;
 internal sealed class UniUtil {
   private UniUtil() {}
 
-  internal static string getUniNameOfCodePoint(int codePoint) {
+  internal static string GetUniNameOfCodePoint(int codePoint) {
     string hex = global::DripSharp.Runtime.JavaCompat.ToStringRadix(codePoint,
       16).ToUpperInvariant();
     switch (hex.Length) {

@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Cmap;
 
 public class TestCMapParser {
-  internal virtual void testLookup() {
+  internal virtual void TestLookup() {
     string resourceDir = "src/test/resources/cmap";
     global::DripSharp.Runtime.JavaFile inDir
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -61,7 +61,7 @@ public class TestCMapParser {
       "CID 300 from cidrange <0300> <0300> 300"));
   }
 
-  internal virtual void testIdentity() {
+  internal virtual void TestIdentity() {
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap cMap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser().ParsePredefined(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Identity-H"));
@@ -76,7 +76,7 @@ public class TestCMapParser {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Indentity-H CID 0xFFFF"));
   }
 
-  internal virtual void testUniJIS_UTF16_H() {
+  internal virtual void TestUniJIS_UTF16_H() {
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap cMap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser().ParsePredefined(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "UniJIS-UTF16-H"));
@@ -109,7 +109,7 @@ public class TestCMapParser {
       "UniJIS-UTF16-H CID 0xd83cdd12 -> 10006"));
   }
 
-  internal virtual void testUniJIS_UCS2_H() {
+  internal virtual void TestUniJIS_UCS2_H() {
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap cMap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser().ParsePredefined(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "UniJIS-UCS2-H"));
@@ -118,7 +118,7 @@ public class TestCMapParser {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "UniJIS-UCS2-H CID 65 -> 34"));
   }
 
-  internal virtual void testAdobe_GB1_UCS2() {
+  internal virtual void TestAdobe_GB1_UCS2() {
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap cMap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser().ParsePredefined(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Adobe-GB1-UCS2"));
@@ -128,7 +128,7 @@ public class TestCMapParser {
       "Adobe-GB1-UCS2 CID 0x11 -> \"0\""));
   }
 
-  internal virtual void testParserWithPoorWhitespace() {
+  internal virtual void TestParserWithPoorWhitespace() {
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap cMap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "src/test/resources/cmap"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -138,7 +138,7 @@ public class TestCMapParser {
       "Failed to parse nasty CMap file"));
   }
 
-  internal virtual void testParserWithMalformedbfrange1() {
+  internal virtual void TestParserWithMalformedbfrange1() {
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap cMap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "src/test/resources/cmap"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -154,7 +154,7 @@ public class TestCMapParser {
     global::DripSharp.Testing.JavaAssertions.Null(cMap.ToUnicode(bytes2), null);
   }
 
-  internal virtual void testParserWithMalformedbfrange2() {
+  internal virtual void TestParserWithMalformedbfrange2() {
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap cMap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "src/test/resources/cmap"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -184,7 +184,7 @@ public class TestCMapParser {
         unchecked((byte)0xF1) }), null);
   }
 
-  internal virtual void testPredefinedMap() {
+  internal virtual void TestPredefinedMap() {
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap cMap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser().ParsePredefined(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Adobe-Korea1-UCS2"));
@@ -205,7 +205,7 @@ public class TestCMapParser {
       "Failed to parse predefined CMap Identity-V"));
   }
 
-  internal virtual void testIdentitybfrange() {
+  internal virtual void TestIdentitybfrange() {
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap cMap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "src/test/resources/cmap"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -234,7 +234,7 @@ public class TestCMapParser {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Indentity 0xFFFF"));
   }
 
-  internal virtual void testBadIncrement() {
+  internal virtual void TestBadIncrement() {
     byte[] cmapData
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("1 beginbfrange\n<> <> <2223>\nendbfrange",
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "US-ASCII"));
@@ -248,7 +248,7 @@ public class TestCMapParser {
   [Xunit.Fact]
   public void __Upstream_2102468280_dc9a4f98d099a94a() {
     try {
-      this.testAdobe_GB1_UCS2();
+      this.TestAdobe_GB1_UCS2();
     } finally {
     }
   }
@@ -256,7 +256,7 @@ public class TestCMapParser {
   [Xunit.Fact]
   public void __Upstream_2925998748_132f6732ac12921e() {
     try {
-      this.testBadIncrement();
+      this.TestBadIncrement();
     } finally {
     }
   }
@@ -264,7 +264,7 @@ public class TestCMapParser {
   [Xunit.Fact]
   public void __Upstream_2726061936_b39a8c81fe583ae8() {
     try {
-      this.testIdentity();
+      this.TestIdentity();
     } finally {
     }
   }
@@ -272,7 +272,7 @@ public class TestCMapParser {
   [Xunit.Fact]
   public void __Upstream_3661271561_3e965c095cdc126f() {
     try {
-      this.testIdentitybfrange();
+      this.TestIdentitybfrange();
     } finally {
     }
   }
@@ -280,7 +280,7 @@ public class TestCMapParser {
   [Xunit.Fact]
   public void __Upstream_3670123692_35fae1bbff65f97b() {
     try {
-      this.testLookup();
+      this.TestLookup();
     } finally {
     }
   }
@@ -288,7 +288,7 @@ public class TestCMapParser {
   [Xunit.Fact]
   public void __Upstream_3898212764_4c8485e867fcd300() {
     try {
-      this.testParserWithMalformedbfrange1();
+      this.TestParserWithMalformedbfrange1();
     } finally {
     }
   }
@@ -296,7 +296,7 @@ public class TestCMapParser {
   [Xunit.Fact]
   public void __Upstream_3898212765_5c5c0c1c7309b589() {
     try {
-      this.testParserWithMalformedbfrange2();
+      this.TestParserWithMalformedbfrange2();
     } finally {
     }
   }
@@ -304,7 +304,7 @@ public class TestCMapParser {
   [Xunit.Fact]
   public void __Upstream_0575034326_19536bf8a6f25d6e() {
     try {
-      this.testParserWithPoorWhitespace();
+      this.TestParserWithPoorWhitespace();
     } finally {
     }
   }
@@ -312,7 +312,7 @@ public class TestCMapParser {
   [Xunit.Fact]
   public void __Upstream_0958829060_49270c23c005d2d6() {
     try {
-      this.testPredefinedMap();
+      this.TestPredefinedMap();
     } finally {
     }
   }
@@ -320,7 +320,7 @@ public class TestCMapParser {
   [Xunit.Fact]
   public void __Upstream_0474692351_c349927f30a83859() {
     try {
-      this.testUniJIS_UCS2_H();
+      this.TestUniJIS_UCS2_H();
     } finally {
     }
   }
@@ -328,7 +328,7 @@ public class TestCMapParser {
   [Xunit.Fact]
   public void __Upstream_2305182380_4d7db9ed002f55c4() {
     try {
-      this.testUniJIS_UTF16_H();
+      this.TestUniJIS_UTF16_H();
     } finally {
     }
   }

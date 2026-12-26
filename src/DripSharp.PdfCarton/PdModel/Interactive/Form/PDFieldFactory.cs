@@ -38,11 +38,11 @@ public sealed class PDFieldFactory {
       }
     }
     string fieldType
-      = global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDFieldFactory.findFieldType(field,
+      = global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDFieldFactory.FindFieldType(field,
       new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSDictionary>());
     if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDFieldFactory.FIELD_TYPE_CHOICE,
       fieldType)) {
-      return global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDFieldFactory.createChoiceSubType(form,
+      return global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDFieldFactory.CreateChoiceSubType(form,
         field, parent);
     } else {
       if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDFieldFactory.FIELD_TYPE_TEXT,
@@ -57,7 +57,7 @@ public sealed class PDFieldFactory {
         } else {
           if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDFieldFactory.FIELD_TYPE_BUTTON,
             fieldType)) {
-            return global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDFieldFactory.createButtonSubType(form,
+            return global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDFieldFactory.CreateButtonSubType(form,
               field, parent);
           } else {
             return default!;
@@ -67,7 +67,7 @@ public sealed class PDFieldFactory {
     }
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField createChoiceSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm form,
+  private static global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField CreateChoiceSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm form,
     global::DripSharp.PdfCarton.Cos.COSDictionary field,
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField parent) {
     int flags = field.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Ff, 0);
@@ -80,7 +80,7 @@ public sealed class PDFieldFactory {
     }
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField createButtonSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm form,
+  private static global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField CreateButtonSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm form,
     global::DripSharp.PdfCarton.Cos.COSDictionary field,
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField parent) {
     int flags = field.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Ff, 0);
@@ -99,7 +99,7 @@ public sealed class PDFieldFactory {
     }
   }
 
-  private static string findFieldType(global::DripSharp.PdfCarton.Cos.COSDictionary dic,
+  private static string FindFieldType(global::DripSharp.PdfCarton.Cos.COSDictionary dic,
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary> seen) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (!(seen.Add(dic))) {
@@ -111,7 +111,7 @@ public sealed class PDFieldFactory {
         = dic.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Parent,
         global::DripSharp.PdfCarton.Cos.COSName.P);
       return ((@base != default!)
-        ? global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDFieldFactory.findFieldType(@base,
+        ? global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDFieldFactory.FindFieldType(@base,
         seen) : (string)(default!));
     }
     seen.Remove(dic);

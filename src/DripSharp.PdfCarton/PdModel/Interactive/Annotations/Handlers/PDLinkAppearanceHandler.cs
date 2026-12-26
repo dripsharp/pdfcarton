@@ -24,15 +24,15 @@ public class PDLinkAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)(this.getAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)(this.GetAnnotation()!);
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.GetRectangle();
     if ((rect == default!)) {
       return;
     }
-    float lineWidth = this.getLineWidth();
+    float lineWidth = this.GetLineWidth();
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream
-          = this.getNormalAppearanceAsContentStream();
+          = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_67_40_0 = null!;
         try {
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.GetColor();
@@ -45,7 +45,7 @@ public class PDLinkAppearanceHandler
           contentStream.SetBorderLine(lineWidth, annotation.GetBorderStyle(),
             annotation.GetBorder());
           global::DripSharp.PdfCarton.PdModel.Common.PDRectangle borderEdge
-            = this.getPaddedRectangle(this.getRectangle(), ((float)lineWidth / 2));
+            = this.GetPaddedRectangle(this.GetRectangle(), ((float)lineWidth / 2));
           float[] pathsArray = annotation.GetQuadPoints();
           if ((pathsArray != default!)) {
             for (int i = 0;
@@ -116,9 +116,9 @@ public class PDLinkAppearanceHandler
 
   public override void GenerateDownAppearance() {}
 
-  internal virtual float getLineWidth() {
+  internal virtual float GetLineWidth() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)(this.getAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)(this.GetAnnotation()!);
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary bs
       = annotation.GetBorderStyle();
     if ((bs != default!)) {

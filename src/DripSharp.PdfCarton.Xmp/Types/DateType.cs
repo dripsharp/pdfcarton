@@ -17,7 +17,7 @@ public class DateType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProp
 
   }
 
-  private void setValueFromCalendar(global::System.DateTimeOffset? value) {
+  private void SetValueFromCalendar(global::System.DateTimeOffset? value) {
     this.dateValue = value;
   }
 
@@ -25,7 +25,7 @@ public class DateType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProp
     return this.dateValue;
   }
 
-  private bool isGoodType(object value) {
+  private bool IsGoodType(object value) {
     if ((value is global::System.DateTimeOffset?)) {
       return true;
     } else {
@@ -42,7 +42,7 @@ public class DateType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProp
   }
 
   public override void SetValue(object value) {
-    if (!(this.isGoodType(value))) {
+    if (!(this.IsGoodType(value))) {
       if ((value == default!)) {
         throw new global::System.ArgumentException("Value null is not allowed for the Date type");
       }
@@ -50,9 +50,9 @@ public class DateType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProp
         ((object)(value)).GetType()), ", value: "), value));
     } else {
       if ((value is string)) {
-        this.setValueFromString((string)(value!));
+        this.SetValueFromString((string)(value!));
       } else {
-        this.setValueFromCalendar((global::System.DateTimeOffset?)(value!));
+        this.SetValueFromCalendar((global::System.DateTimeOffset?)(value!));
       }
     }
   }
@@ -64,9 +64,9 @@ public class DateType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProp
     return global::DripSharp.PdfCarton.Xmp.DateConverter.ToISO8601(this.dateValue);
   }
 
-  private void setValueFromString(string value) {
+  private void SetValueFromString(string value) {
     try {
-      this.setValueFromCalendar(global::DripSharp.PdfCarton.Xmp.DateConverter.ToCalendar(value));
+      this.SetValueFromCalendar(global::DripSharp.PdfCarton.Xmp.DateConverter.ToCalendar(value));
     } catch (global::System.IO.IOException e) {
       throw new global::System.ArgumentException(null, e);
     }

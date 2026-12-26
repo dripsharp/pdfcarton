@@ -37,41 +37,41 @@ public class StubOperator : global::DripSharp.PdfCarton.ContentStream.Operators.
     string opName = @operator.GetName();
     if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.PdfCarton.Preflight.Content.StubOperator.CHECK_NO_OPERANDS,
       opName)) {
-      this.checkNoOperands(arguments);
+      this.CheckNoOperands(arguments);
     } else {
       if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.PdfCarton.Preflight.Content.StubOperator.CHECK_STRING_OPERANDS,
         opName)) {
-        this.checkStringOperands(arguments, 1);
+        this.CheckStringOperands(arguments, 1);
       } else {
         if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.PdfCarton.Preflight.Content.StubOperator.CHECK_TAG_AND_PROPERTY_OPERANDS,
           opName)) {
-          this.checkTagAndPropertyOperands(arguments);
+          this.CheckTagAndPropertyOperands(arguments);
         } else {
           if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.PdfCarton.Preflight.Content.StubOperator.CHECK_NUMBER_OPERANDS_6,
             opName)) {
-            this.checkNumberOperands(arguments, 6);
+            this.CheckNumberOperands(arguments, 6);
           } else {
             if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.PdfCarton.Preflight.Content.StubOperator.CHECK_NUMBER_OPERANDS_4,
               opName)) {
-              this.checkNumberOperands(arguments, 4);
+              this.CheckNumberOperands(arguments, 4);
             } else {
               if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.PdfCarton.Preflight.Content.StubOperator.CHECK_NUMBER_OPERANDS_2,
                 opName)) {
-                this.checkNumberOperands(arguments, 2);
+                this.CheckNumberOperands(arguments, 2);
               } else {
                 if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.PdfCarton.Preflight.Content.StubOperator.CHECK_NUMBER_OPERANDS,
                   opName)) {
-                  this.checkNumberOperands(arguments, 1);
+                  this.CheckNumberOperands(arguments, 1);
                 } else {
                   if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.PdfCarton.Preflight.Content.StubOperator.CHECK_ARRAY_OPERANDS,
                     opName)) {
-                    this.checkArrayOperands(arguments, 1);
+                    this.CheckArrayOperands(arguments, 1);
                   } else {
                     if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextLineAndSpace,
                       opName)) {
-                      this.checkNumberOperands(global::DripSharp.Runtime.JavaCompat.SubList(arguments,
+                      this.CheckNumberOperands(global::DripSharp.Runtime.JavaCompat.SubList(arguments,
                         0, 2), 2);
-                      this.checkStringOperands(global::DripSharp.Runtime.JavaCompat.SubList(arguments,
+                      this.CheckStringOperands(global::DripSharp.Runtime.JavaCompat.SubList(arguments,
                         2, global::DripSharp.Runtime.JavaCompat.CollectionCount(arguments)), 1);
                     }
                   }
@@ -84,105 +84,105 @@ public class StubOperator : global::DripSharp.PdfCarton.ContentStream.Operators.
     }
   }
 
-  private void checkNoOperands(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
+  private void CheckNoOperands(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
     if (((arguments != default!) && !global::DripSharp.Runtime.JavaCompat.ListIsEmpty(arguments))) {
-      throw this.createInvalidArgumentsError();
+      throw this.CreateInvalidArgumentsError();
     }
   }
 
-  private void checkStringOperands(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments,
+  private void CheckStringOperands(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments,
     int length) {
     if ((((arguments == default!) || global::DripSharp.Runtime.JavaCompat.ListIsEmpty(arguments))
       || (global::DripSharp.Runtime.JavaCompat.CollectionCount(arguments) != length))) {
-      throw this.createInvalidArgumentsError();
+      throw this.CreateInvalidArgumentsError();
     }
     for (int i = 0; (i < length); ++i) {
       global::DripSharp.PdfCarton.Cos.COSBase arg
         = global::DripSharp.Runtime.JavaCompat.ListGet(arguments, i);
       if ((!((arg is global::DripSharp.PdfCarton.Cos.COSName))
         && !((arg is global::DripSharp.PdfCarton.Cos.COSString)))) {
-        throw this.createInvalidArgumentsError();
+        throw this.CreateInvalidArgumentsError();
       }
       if (((arg is global::DripSharp.PdfCarton.Cos.COSName)
         && (((global::DripSharp.PdfCarton.Cos.COSName)(arg!)).GetName().Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNameSize))) {
-        throw this.createLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNameTooLong,
+        throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNameTooLong,
           "A Name operand is too long");
       }
       if (((arg is global::DripSharp.PdfCarton.Cos.COSString)
         && (global::DripSharp.Runtime.JavaCompat.StringGetBytes(((global::DripSharp.PdfCarton.Cos.COSString)(arg!)).GetString(),
         global::System.Text.Encoding.UTF8).Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxStringLength))) {
-        throw this.createLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxLiteralTooLong,
+        throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxLiteralTooLong,
           "A String operand is too long");
       }
     }
   }
 
-  private void checkArrayOperands(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments,
+  private void CheckArrayOperands(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments,
     int length) {
     if ((((arguments == default!) || global::DripSharp.Runtime.JavaCompat.ListIsEmpty(arguments))
       || (global::DripSharp.Runtime.JavaCompat.CollectionCount(arguments) != length))) {
-      throw this.createInvalidArgumentsError();
+      throw this.CreateInvalidArgumentsError();
     }
     for (int i = 0; (i < length); ++i) {
       global::DripSharp.PdfCarton.Cos.COSBase arg
         = global::DripSharp.Runtime.JavaCompat.ListGet(arguments, i);
       if (!((arg is global::DripSharp.PdfCarton.Cos.COSArray))) {
-        throw this.createInvalidArgumentsError();
+        throw this.CreateInvalidArgumentsError();
       }
       if ((((global::DripSharp.PdfCarton.Cos.COSArray)(arg!)).Size() > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxArrayElements)) {
-        throw this.createLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxArrayTooLong,
+        throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxArrayTooLong,
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Array has ",
           ((global::DripSharp.PdfCarton.Cos.COSArray)(arg!)).Size()), " elements"));
       }
     }
   }
 
-  private void checkNumberOperands(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments,
+  private void CheckNumberOperands(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments,
     int length) {
     if ((((arguments == default!) || global::DripSharp.Runtime.JavaCompat.ListIsEmpty(arguments))
       || (global::DripSharp.Runtime.JavaCompat.CollectionCount(arguments) != length))) {
-      throw this.createInvalidArgumentsError();
+      throw this.CreateInvalidArgumentsError();
     }
     foreach (global::DripSharp.PdfCarton.Cos.COSBase arg in arguments) {
       if ((!((arg is global::DripSharp.PdfCarton.Cos.COSFloat))
         && !((arg is global::DripSharp.PdfCarton.Cos.COSInteger)))) {
-        throw this.createInvalidArgumentsError();
+        throw this.CreateInvalidArgumentsError();
       }
       if (((arg is global::DripSharp.PdfCarton.Cos.COSInteger)
         && ((((global::DripSharp.PdfCarton.Cos.COSInteger)(arg!)).LongValue() > int.MaxValue)
         || (((global::DripSharp.PdfCarton.Cos.COSInteger)(arg!)).LongValue() < int.MinValue)))) {
-        throw this.createLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNumericRange,
+        throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNumericRange,
           "Invalid integer range in a Number operand");
       }
       if (((arg is global::DripSharp.PdfCarton.Cos.COSFloat)
         && ((((global::DripSharp.PdfCarton.Cos.COSFloat)(arg!)).FloatValue() > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxPositiveFloat)
         || (((global::DripSharp.PdfCarton.Cos.COSFloat)(arg!)).FloatValue() < global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNegativeFloat)))) {
-        throw this.createLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNumericRange,
+        throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNumericRange,
           "Invalid float range in a Number operand");
       }
     }
   }
 
-  private void checkTagAndPropertyOperands(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
+  private void CheckTagAndPropertyOperands(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
     if ((((arguments == default!) || global::DripSharp.Runtime.JavaCompat.ListIsEmpty(arguments))
       || (global::DripSharp.Runtime.JavaCompat.CollectionCount(arguments) != 2))) {
-      throw this.createInvalidArgumentsError();
+      throw this.CreateInvalidArgumentsError();
     }
     global::DripSharp.PdfCarton.Cos.COSBase arg
       = global::DripSharp.Runtime.JavaCompat.ListGet(arguments, 0);
     if ((!((arg is global::DripSharp.PdfCarton.Cos.COSName))
       && !((arg is global::DripSharp.PdfCarton.Cos.COSString)))) {
-      throw this.createInvalidArgumentsError();
+      throw this.CreateInvalidArgumentsError();
     }
     if (((arg is global::DripSharp.PdfCarton.Cos.COSName)
       && (((global::DripSharp.PdfCarton.Cos.COSName)(arg!)).GetName().Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNameSize))) {
-      throw this.createLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNameTooLong,
+      throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNameTooLong,
         "A Name operand is too long");
     }
     if (((arg is global::DripSharp.PdfCarton.Cos.COSString)
       && (global::DripSharp.Runtime.JavaCompat.StringGetBytes(((global::DripSharp.PdfCarton.Cos.COSString)(arg!)).GetString(),
       global::System.Text.Encoding.UTF8).Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxStringLength))) {
-      throw this.createLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxLiteralTooLong,
+      throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxLiteralTooLong,
         "A String operand is too long");
     }
     global::DripSharp.PdfCarton.Cos.COSBase arg2
@@ -190,35 +190,35 @@ public class StubOperator : global::DripSharp.PdfCarton.ContentStream.Operators.
     if (((!((arg2 is global::DripSharp.PdfCarton.Cos.COSName))
       && !((arg2 is global::DripSharp.PdfCarton.Cos.COSString)))
       && !((arg2 is global::DripSharp.PdfCarton.Cos.COSDictionary)))) {
-      throw this.createInvalidArgumentsError();
+      throw this.CreateInvalidArgumentsError();
     }
     if (((arg2 is global::DripSharp.PdfCarton.Cos.COSName)
       && (((global::DripSharp.PdfCarton.Cos.COSName)(arg2!)).GetName().Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNameSize))) {
-      throw this.createLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNameTooLong,
+      throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNameTooLong,
         "A Name operand is too long");
     }
     if (((arg2 is global::DripSharp.PdfCarton.Cos.COSString)
       && (global::DripSharp.Runtime.JavaCompat.StringGetBytes(((global::DripSharp.PdfCarton.Cos.COSString)(arg2!)).GetString(),
       global::System.Text.Encoding.UTF8).Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxStringLength))) {
-      throw this.createLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxLiteralTooLong,
+      throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxLiteralTooLong,
         "A String operand is too long");
     }
     if (((arg2 is global::DripSharp.PdfCarton.Cos.COSDictionary)
       && (((global::DripSharp.PdfCarton.Cos.COSDictionary)(arg2!)).Size() > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxDictEntries))) {
-      throw this.createLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTooManyEntries,
+      throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTooManyEntries,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Dictionary has ",
         ((global::DripSharp.PdfCarton.Cos.COSDictionary)(arg2!)).Size()), " entries"));
     }
   }
 
-  private global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException createInvalidArgumentsError() {
+  private global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException CreateInvalidArgumentsError() {
     global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException ex
       = new global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException("Invalid arguments");
     ex.SetErrorCode(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxContentStreamInvalidArgument);
     return ex;
   }
 
-  private global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException createLimitError(string errorCode,
+  private global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException CreateLimitError(string errorCode,
     string details) {
     global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException ex
       = new global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException(details);

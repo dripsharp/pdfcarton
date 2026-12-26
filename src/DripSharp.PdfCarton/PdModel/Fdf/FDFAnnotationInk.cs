@@ -42,7 +42,7 @@ public class FDFAnnotationInk : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnot
           string gesture = node.FirstChild.Value;
           string[] gestureValues = global::DripSharp.Runtime.JavaCompat.StringSplit(gesture, "[,;]",
             0);
-          float[] values = this.parseFloats(gestureValues);
+          float[] values = this.ParseFloats(gestureValues);
           global::DripSharp.Runtime.JavaCompat.Add(inklist, values);
         }
       }

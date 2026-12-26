@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel;
 
 public class PageModeTest {
-  internal virtual void fromStringInputNotNullOutputNotNull() {
+  internal virtual void FromStringInputNotNullOutputNotNull() {
     string value = "FullScreen";
     global::DripSharp.PdfCarton.PdModel.PageMode retval
       = global::DripSharp.PdfCarton.PdModel.PageMode.FromString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -14,7 +14,7 @@ public class PageModeTest {
       retval, null);
   }
 
-  internal virtual void fromStringInputNotNullOutputNotNull2() {
+  internal virtual void FromStringInputNotNullOutputNotNull2() {
     string value = "UseThumbs";
     global::DripSharp.PdfCarton.PdModel.PageMode retval
       = global::DripSharp.PdfCarton.PdModel.PageMode.FromString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -23,7 +23,7 @@ public class PageModeTest {
       retval, null);
   }
 
-  internal virtual void fromStringInputNotNullOutputNotNull3() {
+  internal virtual void FromStringInputNotNullOutputNotNull3() {
     string value = "UseOC";
     global::DripSharp.PdfCarton.PdModel.PageMode retval
       = global::DripSharp.PdfCarton.PdModel.PageMode.FromString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -32,7 +32,7 @@ public class PageModeTest {
       retval, null);
   }
 
-  internal virtual void fromStringInputNotNullOutputNotNull4() {
+  internal virtual void FromStringInputNotNullOutputNotNull4() {
     string value = "UseNone";
     global::DripSharp.PdfCarton.PdModel.PageMode retval
       = global::DripSharp.PdfCarton.PdModel.PageMode.FromString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -41,7 +41,7 @@ public class PageModeTest {
       retval, null);
   }
 
-  internal virtual void fromStringInputNotNullOutputNotNull5() {
+  internal virtual void FromStringInputNotNullOutputNotNull5() {
     string value = "UseAttachments";
     global::DripSharp.PdfCarton.PdModel.PageMode retval
       = global::DripSharp.PdfCarton.PdModel.PageMode.FromString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -50,7 +50,7 @@ public class PageModeTest {
       retval, null);
   }
 
-  internal virtual void fromStringInputNotNullOutputNotNull6() {
+  internal virtual void FromStringInputNotNullOutputNotNull6() {
     string value = "UseOutlines";
     global::DripSharp.PdfCarton.PdModel.PageMode retval
       = global::DripSharp.PdfCarton.PdModel.PageMode.FromString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -59,19 +59,19 @@ public class PageModeTest {
       retval, null);
   }
 
-  internal virtual void fromStringInputNotNullOutputIllegalArgumentException() {
+  internal virtual void FromStringInputNotNullOutputIllegalArgumentException() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
       => global::DripSharp.PdfCarton.PdModel.PageMode.FromString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "")), null);
   }
 
-  internal virtual void fromStringInputNotNullOutputIllegalArgumentException2() {
+  internal virtual void FromStringInputNotNullOutputIllegalArgumentException2() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
       => global::DripSharp.PdfCarton.PdModel.PageMode.FromString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Dulacb`ecj")), null);
   }
 
-  internal virtual void stringValueOutputNotNull() {
+  internal virtual void StringValueOutputNotNull() {
     global::DripSharp.PdfCarton.PdModel.PageMode objectUnderTest
       = global::DripSharp.PdfCarton.PdModel.PageMode.UseOptionalContent;
     string retval = objectUnderTest.StringValue();
@@ -81,7 +81,7 @@ public class PageModeTest {
   [Xunit.Fact]
   public void __Upstream_3325848072_5118000add226fc5() {
     try {
-      this.fromStringInputNotNullOutputIllegalArgumentException();
+      this.FromStringInputNotNullOutputIllegalArgumentException();
     } finally {
     }
   }
@@ -89,7 +89,7 @@ public class PageModeTest {
   [Xunit.Fact]
   public void __Upstream_0022075178_e62d35e645ef2af8() {
     try {
-      this.fromStringInputNotNullOutputIllegalArgumentException2();
+      this.FromStringInputNotNullOutputIllegalArgumentException2();
     } finally {
     }
   }
@@ -97,7 +97,7 @@ public class PageModeTest {
   [Xunit.Fact]
   public void __Upstream_1578538158_902b116738722e11() {
     try {
-      this.fromStringInputNotNullOutputNotNull();
+      this.FromStringInputNotNullOutputNotNull();
     } finally {
     }
   }
@@ -105,7 +105,7 @@ public class PageModeTest {
   [Xunit.Fact]
   public void __Upstream_1690042692_6d390dbe3b8820a4() {
     try {
-      this.fromStringInputNotNullOutputNotNull2();
+      this.FromStringInputNotNullOutputNotNull2();
     } finally {
     }
   }
@@ -113,7 +113,7 @@ public class PageModeTest {
   [Xunit.Fact]
   public void __Upstream_1690042693_972f35e61ca4fde9() {
     try {
-      this.fromStringInputNotNullOutputNotNull3();
+      this.FromStringInputNotNullOutputNotNull3();
     } finally {
     }
   }
@@ -121,7 +121,7 @@ public class PageModeTest {
   [Xunit.Fact]
   public void __Upstream_1690042694_b3a875f44e2f847a() {
     try {
-      this.fromStringInputNotNullOutputNotNull4();
+      this.FromStringInputNotNullOutputNotNull4();
     } finally {
     }
   }
@@ -129,7 +129,7 @@ public class PageModeTest {
   [Xunit.Fact]
   public void __Upstream_1690042695_cdf44edaafa20436() {
     try {
-      this.fromStringInputNotNullOutputNotNull5();
+      this.FromStringInputNotNullOutputNotNull5();
     } finally {
     }
   }
@@ -137,7 +137,7 @@ public class PageModeTest {
   [Xunit.Fact]
   public void __Upstream_1690042696_272a83030f97bd17() {
     try {
-      this.fromStringInputNotNullOutputNotNull6();
+      this.FromStringInputNotNullOutputNotNull6();
     } finally {
     }
   }
@@ -145,7 +145,7 @@ public class PageModeTest {
   [Xunit.Fact]
   public void __Upstream_3406276281_116da97aa3747cc0() {
     try {
-      this.stringValueOutputNotNull();
+      this.StringValueOutputNotNull();
     } finally {
     }
   }

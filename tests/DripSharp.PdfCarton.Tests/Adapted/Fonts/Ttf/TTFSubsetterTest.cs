@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class TTFSubsetterTest {
-  internal virtual void testEmptySubset() {
+  internal virtual void TestEmptySubset() {
     global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont x
       = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "src/test/resources/ttf/LiberationSans-Regular.ttf")));
@@ -32,7 +32,7 @@ public class TTFSubsetterTest {
     }
   }
 
-  internal virtual void testEmptySubset2() {
+  internal virtual void TestEmptySubset2() {
     global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont x
       = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "src/test/resources/ttf/LiberationSans-Regular.ttf")));
@@ -71,7 +71,7 @@ public class TTFSubsetterTest {
     }
   }
 
-  internal virtual void testNonEmptySubset() {
+  internal virtual void TestNonEmptySubset() {
     global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont full
       = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "src/test/resources/ttf/LiberationSans-Regular.ttf")));
@@ -112,7 +112,7 @@ public class TTFSubsetterTest {
     }
   }
 
-  internal virtual void testPDFBox3319() {
+  internal virtual void TestPDFBox3319() {
     global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Searching for SimHei font..."));
     global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontFileFinder fontFileFinder
@@ -181,7 +181,7 @@ public class TTFSubsetterTest {
     }
   }
 
-  internal virtual void testPDFBox3379() {
+  internal virtual void TestPDFBox3379() {
     global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont full
       = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "target/fonts/DejaVuSansMono.ttf")));
@@ -230,7 +230,7 @@ public class TTFSubsetterTest {
     }
   }
 
-  internal virtual void testPDFBox3757() {
+  internal virtual void TestPDFBox3757() {
     global::DripSharp.Runtime.JavaFile testFile
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "src/test/resources/ttf/LiberationSans-Regular.ttf"));
@@ -285,7 +285,7 @@ public class TTFSubsetterTest {
     }
   }
 
-  internal virtual void testPDFBox5728() { {
+  internal virtual void TestPDFBox5728() { {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         "target/fonts/NotoMono-Regular.ttf")));
@@ -310,7 +310,7 @@ public class TTFSubsetterTest {
     }
   }
 
-  internal virtual void testPDFBox5230() {
+  internal virtual void TestPDFBox5230() {
     global::DripSharp.Runtime.JavaFile testFile
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "src/test/resources/ttf/LiberationSans-Regular.ttf"));
@@ -435,7 +435,7 @@ public class TTFSubsetterTest {
     }
   }
 
-  internal virtual void testPDFBox6015() { {
+  internal virtual void TestPDFBox6015() { {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         "target/fonts/Keyboard.ttf")));
@@ -467,7 +467,7 @@ public class TTFSubsetterTest {
   [Xunit.Fact]
   public void __Upstream_2671578589_0d3e2b5c85e718b4() {
     try {
-      this.testEmptySubset();
+      this.TestEmptySubset();
     } finally {
     }
   }
@@ -475,7 +475,7 @@ public class TTFSubsetterTest {
   [Xunit.Fact]
   public void __Upstream_1214557685_c3dab7de554d9504() {
     try {
-      this.testEmptySubset2();
+      this.TestEmptySubset2();
     } finally {
     }
   }
@@ -483,7 +483,7 @@ public class TTFSubsetterTest {
   [Xunit.Fact]
   public void __Upstream_2780802548_aaf6139fa8460918() {
     try {
-      this.testNonEmptySubset();
+      this.TestNonEmptySubset();
     } finally {
     }
   }
@@ -491,7 +491,7 @@ public class TTFSubsetterTest {
   [Xunit.Fact]
   public void __Upstream_1724546483_d2d6a6cf0f3e874b() {
     try {
-      this.testPDFBox3319();
+      this.TestPDFBox3319();
     } finally {
     }
   }
@@ -499,7 +499,7 @@ public class TTFSubsetterTest {
   [Xunit.Fact]
   public void __Upstream_1724546669_271cd26fce7b7e14() {
     try {
-      this.testPDFBox3379();
+      this.TestPDFBox3379();
     } finally {
     }
   }
@@ -507,7 +507,7 @@ public class TTFSubsetterTest {
   [Xunit.Fact]
   public void __Upstream_1724550449_fd0d6ec97d4eaa3b() {
     try {
-      this.testPDFBox3757();
+      this.TestPDFBox3757();
     } finally {
     }
   }
@@ -515,7 +515,7 @@ public class TTFSubsetterTest {
   [Xunit.Fact]
   public void __Upstream_1724605157_19b7acb6bc97e8cf() {
     try {
-      this.testPDFBox5230();
+      this.TestPDFBox5230();
     } finally {
     }
   }
@@ -523,7 +523,7 @@ public class TTFSubsetterTest {
   [Xunit.Fact]
   public void __Upstream_1724609939_935205c88f2ea8d8() {
     try {
-      this.testPDFBox5728();
+      this.TestPDFBox5728();
     } finally {
     }
   }
@@ -531,7 +531,7 @@ public class TTFSubsetterTest {
   [Xunit.Fact]
   public void __Upstream_1724632969_71d28b6a84950693() {
     try {
-      this.testPDFBox6015();
+      this.TestPDFBox6015();
     } finally {
     }
   }

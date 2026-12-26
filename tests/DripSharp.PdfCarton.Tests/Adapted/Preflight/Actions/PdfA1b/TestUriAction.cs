@@ -14,19 +14,19 @@ public class TestUriAction
     return action;
   }
 
-  internal virtual void test() {
+  internal virtual void Test() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction action = this.CreateAction();
     this.Valid(action, true);
   }
 
-  internal virtual void testMissingURI() {
+  internal virtual void TestMissingURI() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI action
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI();
     this.Valid(action, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionMisingKey));
   }
 
-  internal virtual void testInvalidURI() {
+  internal virtual void TestInvalidURI() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI action
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI();
     action.GetCOSObject().SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Uri, true);
@@ -34,13 +34,13 @@ public class TestUriAction
       global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionInvalidType));
   }
 
-  internal virtual void testNextValid() {
+  internal virtual void TestNextValid() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI action = this.CreateAction();
     action.SetNext(global::DripSharp.Runtime.JavaCompat.AsList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction>(this.CreateAction()));
     this.Valid(action, true);
   }
 
-  internal virtual void testNextInvalid() {
+  internal virtual void TestNextInvalid() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI action = this.CreateAction();
     action.SetNext(global::DripSharp.Runtime.JavaCompat.AsList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction>(new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionJavaScript()));
     this.Valid(action, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -50,7 +50,7 @@ public class TestUriAction
   [Xunit.Fact]
   public void __Upstream_2151040146_0fa358b8cc0deb03() {
     try {
-      this.test();
+      this.Test();
     } finally {
     }
   }
@@ -58,7 +58,7 @@ public class TestUriAction
   [Xunit.Fact]
   public void __Upstream_3896578599_fc5dce34e404a518() {
     try {
-      this.testInvalidURI();
+      this.TestInvalidURI();
     } finally {
     }
   }
@@ -66,7 +66,7 @@ public class TestUriAction
   [Xunit.Fact]
   public void __Upstream_1338415192_9faac8a10809e39e() {
     try {
-      this.testMissingURI();
+      this.TestMissingURI();
     } finally {
     }
   }
@@ -74,7 +74,7 @@ public class TestUriAction
   [Xunit.Fact]
   public void __Upstream_0504662930_03de32c882ef740a() {
     try {
-      this.testNextInvalid();
+      this.TestNextInvalid();
     } finally {
     }
   }
@@ -82,7 +82,7 @@ public class TestUriAction
   [Xunit.Fact]
   public void __Upstream_4025537623_008ae9fe3b1fb6b6() {
     try {
-      this.testNextValid();
+      this.TestNextValid();
     } finally {
     }
   }

@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Cmap;
 
 public class CIDRangeTest {
-  internal virtual void testCIDRangeOneByte() {
+  internal virtual void TestCIDRangeOneByte() {
     global::DripSharp.PdfCarton.Fonts.Cmap.CIDRange cidRange
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CIDRange(0, 20, 65, 1);
     global::DripSharp.Testing.JavaAssertions.Equal(1, cidRange.GetCodeLength(), null);
@@ -26,7 +26,7 @@ public class CIDRangeTest {
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), cidRange.Unmap(100), null);
   }
 
-  internal virtual void testCIDRangeTwoByte() {
+  internal virtual void TestCIDRangeTwoByte() {
     global::DripSharp.PdfCarton.Fonts.Cmap.CIDRange cidRange
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CIDRange(256, 280, 65, 2);
     global::DripSharp.Testing.JavaAssertions.Equal(2, cidRange.GetCodeLength(), null);
@@ -50,7 +50,7 @@ public class CIDRangeTest {
   [Xunit.Fact]
   public void __Upstream_2307912061_5f923c339630e821() {
     try {
-      this.testCIDRangeOneByte();
+      this.TestCIDRangeOneByte();
     } finally {
     }
   }
@@ -58,7 +58,7 @@ public class CIDRangeTest {
   [Xunit.Fact]
   public void __Upstream_2717360739_49347381dae4b763() {
     try {
-      this.testCIDRangeTwoByte();
+      this.TestCIDRangeTwoByte();
     } finally {
     }
   }

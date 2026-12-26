@@ -59,7 +59,7 @@ public class PDDeviceN : global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSp
       this.attributes
         = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceNAttributes((global::DripSharp.PdfCarton.Cos.COSDictionary)(base.Array.GetObject(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceN.DEVICEN_ATTRIBUTES)!));
     }
-    this.initColorConversionCache(resources);
+    this.InitColorConversionCache(resources);
     int n = this.GetNumberOfComponents();
     float[] initial = new float[n];
     global::DripSharp.Runtime.JavaCompat.Fill(initial, (float)(1));
@@ -72,7 +72,7 @@ public class PDDeviceN : global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSp
 
   }
 
-  private void initColorConversionCache(global::DripSharp.PdfCarton.PdModel.PDResources resources) {
+  private void InitColorConversionCache(global::DripSharp.PdfCarton.PdModel.PDResources resources) {
     if ((this.attributes == default!)) {
       return;
     }
@@ -116,13 +116,13 @@ public class PDDeviceN : global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSp
 
   public override global::DripSharp.PdfCarton.Drawing.Bitmap ToRGBImage(global::DripSharp.PdfCarton.Drawing.Raster raster) {
     if ((this.attributes != default!)) {
-      return this.toRGBWithAttributes(raster);
+      return this.ToRGBWithAttributes(raster);
     } else {
-      return this.toRGBWithTintTransform(raster);
+      return this.ToRGBWithTintTransform(raster);
     }
   }
 
-  private global::DripSharp.PdfCarton.Drawing.Bitmap toRGBWithAttributes(global::DripSharp.PdfCarton.Drawing.Raster raster) {
+  private global::DripSharp.PdfCarton.Drawing.Bitmap ToRGBWithAttributes(global::DripSharp.PdfCarton.Drawing.Raster raster) {
     int width = raster.Width;
     int height = raster.Height;
     global::DripSharp.PdfCarton.Drawing.Bitmap rgbImage
@@ -141,7 +141,7 @@ public class PDDeviceN : global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSp
         componentColorSpace = this.processColorSpace;
       } else {
         if ((this.spotColorSpaces[c] == default!)) {
-          return this.toRGBWithTintTransform(raster);
+          return this.ToRGBWithTintTransform(raster);
         } else {
           componentColorSpace = this.spotColorSpaces[c];
         }
@@ -185,7 +185,7 @@ public class PDDeviceN : global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSp
     return rgbImage;
   }
 
-  private global::DripSharp.PdfCarton.Drawing.Bitmap toRGBWithTintTransform(global::DripSharp.PdfCarton.Drawing.Raster raster) {
+  private global::DripSharp.PdfCarton.Drawing.Bitmap ToRGBWithTintTransform(global::DripSharp.PdfCarton.Drawing.Raster raster) {
     global::System.Collections.Generic.IDictionary<string, int[]> map1
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, int[]>();
     string key;
@@ -237,13 +237,13 @@ public class PDDeviceN : global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSp
 
   public override float[] ToRGB(float[] value) {
     if ((this.attributes != default!)) {
-      return this.toRGBWithAttributes(value);
+      return this.ToRGBWithAttributes(value);
     } else {
-      return this.toRGBWithTintTransform(value);
+      return this.ToRGBWithTintTransform(value);
     }
   }
 
-  private float[] toRGBWithAttributes(float[] value) {
+  private float[] ToRGBWithAttributes(float[] value) {
     float[] rgbValue = new float[] { 1, 1, 1 };
     for (int c = 0; (c < this.numColorants); c++) {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace componentColorSpace;
@@ -252,7 +252,7 @@ public class PDDeviceN : global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSp
         componentColorSpace = this.processColorSpace;
       } else {
         if ((this.spotColorSpaces[c] == default!)) {
-          return this.toRGBWithTintTransform(value);
+          return this.ToRGBWithTintTransform(value);
         } else {
           componentColorSpace = this.spotColorSpaces[c];
         }
@@ -272,7 +272,7 @@ public class PDDeviceN : global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSp
     return rgbValue;
   }
 
-  private float[] toRGBWithTintTransform(float[] value) {
+  private float[] ToRGBWithTintTransform(float[] value) {
     float[] altValue = this.tintTransform.Eval(value);
     return this.alternateColorSpace.ToRGB(altValue);
   }

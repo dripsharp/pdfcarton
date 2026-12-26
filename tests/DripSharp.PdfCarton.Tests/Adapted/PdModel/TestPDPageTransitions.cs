@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestPDPageTransitions {
-  internal virtual void readTransitions() { {
+  internal virtual void ReadTransitions() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -31,7 +31,7 @@ public class TestPDPageTransitions {
     }
   }
 
-  internal virtual void saveAndReadTransitions() {
+  internal virtual void SaveAndReadTransitions() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
@@ -80,7 +80,7 @@ public class TestPDPageTransitions {
   [Xunit.Fact]
   public void __Upstream_4074492488_a6edddd81a220e22() {
     try {
-      this.readTransitions();
+      this.ReadTransitions();
     } finally {
     }
   }
@@ -88,7 +88,7 @@ public class TestPDPageTransitions {
   [Xunit.Fact]
   public void __Upstream_2202681294_bb094c1b29fe5af9() {
     try {
-      this.saveAndReadTransitions();
+      this.SaveAndReadTransitions();
     } finally {
     }
   }

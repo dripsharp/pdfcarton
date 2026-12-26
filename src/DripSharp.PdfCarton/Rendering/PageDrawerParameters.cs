@@ -38,7 +38,7 @@ public sealed class PageDrawerParameters {
     return this.page;
   }
 
-  internal global::DripSharp.PdfCarton.Rendering.PDFRenderer getRenderer() {
+  internal global::DripSharp.PdfCarton.Rendering.PDFRenderer GetRenderer() {
     return this.renderer;
   }
 

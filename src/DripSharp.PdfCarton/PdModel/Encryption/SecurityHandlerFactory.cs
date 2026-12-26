@@ -48,7 +48,7 @@ public sealed class SecurityHandlerFactory {
     }
     global::System.Type[] argsClasses = new global::System.Type[] { ((object)(policy)).GetType() };
     object[] args = new object[] { policy };
-    return this.newSecurityHandler(handlerClass, argsClasses, args);
+    return this.NewSecurityHandler(handlerClass, argsClasses, args);
   }
 
   public global::DripSharp.PdfCarton.PdModel.Encryption.ISecurityHandler NewSecurityHandlerForFilter(string name) {
@@ -59,10 +59,10 @@ public sealed class SecurityHandlerFactory {
     }
     global::System.Type[] argsClasses = new global::System.Type[] {  };
     object[] args = new object[] {  };
-    return this.newSecurityHandler(handlerClass, argsClasses, args);
+    return this.NewSecurityHandler(handlerClass, argsClasses, args);
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Encryption.ISecurityHandler newSecurityHandler(global::System.Type handlerClass,
+  private global::DripSharp.PdfCarton.PdModel.Encryption.ISecurityHandler NewSecurityHandler(global::System.Type handlerClass,
     global::System.Type[] argsClasses, object[] args) {
     try {
       global::System.Reflection.ConstructorInfo ctor

@@ -67,7 +67,7 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
         try {
           global::DripSharp.PdfCarton.IO.RandomAccessRead view
             = stream!.GetCOSObject().CreateView();
-          global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser ttfParser = this.getParser(view, true);
+          global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser ttfParser = this.GetParser(view, true);
           ttfFont = ttfParser.Parse(view);
           ttfFont!.Dispose();
         } catch (global::System.IO.IOException e) {
@@ -89,7 +89,7 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
       this.__field_isEmbedded = (ttfFont! != default!);
       this.__field_isDamaged = fontIsDamaged;
       if ((ttfFont! == default!)) {
-        ttfFont = this.findFontOrSubstitute();
+        ttfFont = this.FindFontOrSubstitute();
       }
       this.otf = (((ttfFont! is global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont)
         && ((global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont)(ttfFont!)).IsSupportedOTF())
@@ -98,10 +98,10 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
       this.ttf = ttfFont!;
     }
     this.cmap = this.ttf.GetUnicodeCmapLookup(false);
-    this.cid2gid = this.readCIDToGIDMap();
+    this.cid2gid = this.ReadCIDToGIDMap();
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont findFontOrSubstitute() {
+  private global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont FindFontOrSubstitute() {
     global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttfFont;
     global::DripSharp.PdfCarton.PdModel.Font.CIDFontMapping mapping
       = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance().GetCIDFont(this.GetBaseFont(),
@@ -132,12 +132,12 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
 
   public override global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetBoundingBox() {
     if ((this.fontBBox == default!)) {
-      this.fontBBox = this.generateBoundingBox();
+      this.fontBBox = this.GenerateBoundingBox();
     }
     return this.fontBBox;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Util.BoundingBox generateBoundingBox() {
+  private global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GenerateBoundingBox() {
     if ((this.GetFontDescriptor() != default!)) {
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox
         = this.GetFontDescriptor().GetFontBoundingBox();
@@ -284,7 +284,7 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
 
   public override global::DripSharp.PdfCarton.Drawing.Path2D GetPath(int code) {
     if (((this.otf != default!) && this.otf.IsPostScript())) {
-      global::DripSharp.PdfCarton.Drawing.Path2D path = this.getPathFromOutlines(code);
+      global::DripSharp.PdfCarton.Drawing.Path2D path = this.GetPathFromOutlines(code);
       return ((path == default!) ? global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath()
         : path);
     }
@@ -299,7 +299,7 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
   public override global::DripSharp.PdfCarton.Drawing.Path2D GetNormalizedPath(int code) {
     global::DripSharp.PdfCarton.Drawing.Path2D path = default!;
     if (((this.otf != default!) && this.otf.IsPostScript())) {
-      path = this.getPathFromOutlines(code);
+      path = this.GetPathFromOutlines(code);
     } else {
       int gid = this.CodeToGID(code);
       path = this.GetPath(code);
@@ -320,7 +320,7 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
     return path!;
   }
 
-  private global::DripSharp.PdfCarton.Drawing.Path2D getPathFromOutlines(int code) {
+  private global::DripSharp.PdfCarton.Drawing.Path2D GetPathFromOutlines(int code) {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFFont cffFont = this.otf.GetCFF().GetFont();
     int gid = this.CodeToGID(code);
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString type2CharString
@@ -333,7 +333,7 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
     return (this.CodeToGID(code) != 0);
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser getParser(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
+  private global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser GetParser(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     bool isEmbedded) {
     long startPos = randomAccessRead.GetPosition();
     byte[] tagBytes = new byte[4];

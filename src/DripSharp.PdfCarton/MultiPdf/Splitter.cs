@@ -76,20 +76,20 @@ public class Splitter {
     this.idSet = new global::System.Collections.Generic.HashSet<string>();
     this.roleSet
       = new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSName>();
-    this.processPages();
+    this.ProcessPages();
     for (int i = 0;
       (i < global::DripSharp.Runtime.JavaCompat.CollectionCount(this.destinationDocuments)); ++i) {
       global::DripSharp.PdfCarton.PdModel.PDDocument destinationDocument
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.destinationDocuments, i);
       this.pageDictMap = global::DripSharp.Runtime.JavaCompat.ListGet(this.pageDictMaps, i);
       this.annotDictMap = global::DripSharp.Runtime.JavaCompat.ListGet(this.annotDictMaps, i);
-      this.cloneStructureTree(destinationDocument);
-      this.fixDestinations(destinationDocument);
+      this.CloneStructureTree(destinationDocument);
+      this.FixDestinations(destinationDocument);
     }
     return this.destinationDocuments;
   }
 
-  private void fixDestinations(global::DripSharp.PdfCarton.PdModel.PDDocument destinationDocument) {
+  private void FixDestinations(global::DripSharp.PdfCarton.PdModel.PDDocument destinationDocument) {
     global::DripSharp.PdfCarton.PdModel.PDPageTree pageTree = destinationDocument.GetPages();
     foreach (global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageDestination,
       global::DripSharp.PdfCarton.PdModel.PDPage> entry in global::DripSharp.Runtime.JavaCompat.MapEntrySet(this.destToFixMap)) {
@@ -113,7 +113,7 @@ public class Splitter {
     }
   }
 
-  private void cloneStructureTree(global::DripSharp.PdfCarton.PdModel.PDDocument destinationDocument) {
+  private void CloneStructureTree(global::DripSharp.PdfCarton.PdModel.PDDocument destinationDocument) {
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot srcStructureTreeRoot
       = this.sourceDocument.GetDocumentCatalog().GetStructureTreeRoot();
     if ((srcStructureTreeRoot == default!)) {
@@ -127,14 +127,14 @@ public class Splitter {
     global::DripSharp.PdfCarton.PdModel.PDPageTree dstPageTree = destinationDocument.GetPages();
     global::DripSharp.PdfCarton.Cos.COSBase k1 = srcStructureTreeRoot.GetK();
     global::DripSharp.PdfCarton.Cos.COSBase k2
-      = new global::DripSharp.PdfCarton.MultiPdf.Splitter.KCloner(dstPageTree, this).createClone(k1,
+      = new global::DripSharp.PdfCarton.MultiPdf.Splitter.KCloner(dstPageTree, this).CreateClone(k1,
       dstStructureTreeRoot.GetCOSObject(), (global::DripSharp.PdfCarton.Cos.COSDictionary)default!);
     dstStructureTreeRoot.SetK(k2);
     global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode srcParentTree
       = srcStructureTreeRoot.GetParentTree();
     global::System.Collections.Generic.IDictionary<int,
       global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> srcNumberTreeAsMap
-      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getNumberTreeAsMap(srcParentTree);
+      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetNumberTreeAsMap(srcParentTree);
     global::System.Collections.Generic.IDictionary<int,
       global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> dstNumberTreeAsMap
       = new global::DripSharp.Runtime.JavaLinkedHashMap<int,
@@ -144,22 +144,22 @@ public class Splitter {
       global::DripSharp.PdfCarton.PdModel.PDPage page = dstPageTree.Get(p);
       int sp1 = page.GetStructParents();
       if ((sp1 != unchecked(-1))) {
-        this.cloneTreeElement(srcNumberTreeAsMap, dstNumberTreeAsMap, sp1);
+        this.CloneTreeElement(srcNumberTreeAsMap, dstNumberTreeAsMap, sp1);
       }
       foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation ann in page.GetAnnotations()) {
         int sp2 = ann.GetStructParent();
         if ((sp2 != unchecked(-1))) {
-          this.cloneTreeElement(srcNumberTreeAsMap, dstNumberTreeAsMap, sp2);
+          this.CloneTreeElement(srcNumberTreeAsMap, dstNumberTreeAsMap, sp2);
         }
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream normalAppearanceStream
           = ann.GetNormalAppearanceStream();
         if ((normalAppearanceStream != default!)) {
-          this.processResources(normalAppearanceStream.GetResources(), srcNumberTreeAsMap,
+          this.ProcessResources(normalAppearanceStream.GetResources(), srcNumberTreeAsMap,
             dstNumberTreeAsMap,
             new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSDictionary>());
         }
       }
-      this.processResources(page.GetResources(), srcNumberTreeAsMap, dstNumberTreeAsMap,
+      this.ProcessResources(page.GetResources(), srcNumberTreeAsMap, dstNumberTreeAsMap,
         new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSDictionary>());
     }
     global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode dstNumberTreeNode
@@ -173,12 +173,12 @@ public class Splitter {
         + 1)));
     }
     dstStructureTreeRoot.SetClassMap(srcStructureTreeRoot.GetClassMap());
-    this.cloneRoleMap(srcStructureTreeRoot, dstStructureTreeRoot);
-    this.cloneIDTree(srcStructureTreeRoot, dstStructureTreeRoot);
+    this.CloneRoleMap(srcStructureTreeRoot, dstStructureTreeRoot);
+    this.CloneIDTree(srcStructureTreeRoot, dstStructureTreeRoot);
     destinationDocument.GetDocumentCatalog().SetStructureTreeRoot(dstStructureTreeRoot);
   }
 
-  private void cloneIDTree(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot srcStructTree,
+  private void CloneIDTree(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot srcStructTree,
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot destStructTree) {
     global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement> srcIDTree
       = srcStructTree.GetIDTree();
@@ -187,7 +187,7 @@ public class Splitter {
     }
     global::System.Collections.Generic.IDictionary<string,
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement> srcIDTreeAsMap
-      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.getIDTreeAsMap(srcIDTree);
+      = global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.GetIDTreeAsMap(srcIDTree);
     global::System.Collections.Generic.IDictionary<string,
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement> destNames
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
@@ -209,7 +209,7 @@ public class Splitter {
     destStructTree.SetIDTree(destIDTree);
   }
 
-  private void cloneRoleMap(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot srcStructTree,
+  private void CloneRoleMap(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot srcStructTree,
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot destStructTree) {
     global::DripSharp.PdfCarton.Cos.COSDictionary srcDict
       = srcStructTree.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.RoleMap);
@@ -227,7 +227,7 @@ public class Splitter {
     destStructTree.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.RoleMap, dstDict);
   }
 
-  private void cloneTreeElement(global::System.Collections.Generic.IDictionary<int,
+  private void CloneTreeElement(global::System.Collections.Generic.IDictionary<int,
     global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> srcNumberTreeAsMap,
     global::System.Collections.Generic.IDictionary<int,
     global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> dstNumberTreeAsMap, int sp) {
@@ -276,32 +276,32 @@ public class Splitter {
       this.dstPageTree = dstPageTree;
     }
 
-    internal virtual global::DripSharp.PdfCarton.Cos.COSBase createClone(global::DripSharp.PdfCarton.Cos.COSBase src,
+    internal virtual global::DripSharp.PdfCarton.Cos.COSBase CreateClone(global::DripSharp.PdfCarton.Cos.COSBase src,
       global::DripSharp.PdfCarton.Cos.COSBase dstParent,
       global::DripSharp.PdfCarton.Cos.COSDictionary currentPageDict) {
       global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
       if ((src is global::DripSharp.PdfCarton.Cos.COSArray)) {
-        return this.createArrayClone(src, dstParent, currentPageDict);
+        return this.CreateArrayClone(src, dstParent, currentPageDict);
       } else {
         if ((src is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-          return this.createDictionaryClone(src, dstParent, currentPageDict);
+          return this.CreateDictionaryClone(src, dstParent, currentPageDict);
         } else {
           return src;
         }
       }
     }
 
-    internal global::DripSharp.PdfCarton.Cos.COSBase createArrayClone(global::DripSharp.PdfCarton.Cos.COSBase src,
+    internal global::DripSharp.PdfCarton.Cos.COSBase CreateArrayClone(global::DripSharp.PdfCarton.Cos.COSBase src,
       global::DripSharp.PdfCarton.Cos.COSBase dstParent,
       global::DripSharp.PdfCarton.Cos.COSDictionary currentPageDict) {
       global::DripSharp.PdfCarton.Cos.COSArray dst = new global::DripSharp.PdfCarton.Cos.COSArray();
       foreach (global::DripSharp.PdfCarton.Cos.COSBase base2 in (global::DripSharp.PdfCarton.Cos.COSArray)(src!)) {
         global::DripSharp.PdfCarton.Cos.COSBase rc;
         if ((base2 is global::DripSharp.PdfCarton.Cos.COSObject)) {
-          rc = this.createClone(((global::DripSharp.PdfCarton.Cos.COSObject)(base2!)).GetObject(),
+          rc = this.CreateClone(((global::DripSharp.PdfCarton.Cos.COSObject)(base2!)).GetObject(),
             dstParent, currentPageDict);
         } else {
-          rc = this.createClone(base2, dstParent, currentPageDict);
+          rc = this.CreateClone(base2, dstParent, currentPageDict);
         }
         if ((rc != default!)) {
           dst.Add(rc);
@@ -311,7 +311,7 @@ public class Splitter {
         : (global::DripSharp.PdfCarton.Cos.COSBase)(default!));
     }
 
-    internal global::DripSharp.PdfCarton.Cos.COSBase createDictionaryClone(global::DripSharp.PdfCarton.Cos.COSBase src,
+    internal global::DripSharp.PdfCarton.Cos.COSBase CreateDictionaryClone(global::DripSharp.PdfCarton.Cos.COSBase src,
       global::DripSharp.PdfCarton.Cos.COSBase dstParent,
       global::DripSharp.PdfCarton.Cos.COSDictionary currentPageDict) {
       global::DripSharp.PdfCarton.Cos.COSDictionary srcDict
@@ -339,7 +339,7 @@ public class Splitter {
           }
         } else {
           if (((global::DripSharp.PdfCarton.Cos.COSName.Mcr.Equals(type)
-            || global::DripSharp.PdfCarton.Cos.COSName.Objr.Equals(type)) || this.hasMCIDs(kid))) {
+            || global::DripSharp.PdfCarton.Cos.COSName.Objr.Equals(type)) || this.HasMCIDs(kid))) {
             return default!;
           }
         }
@@ -370,7 +370,7 @@ public class Splitter {
           dstDict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Obj, dstObj);
         } else {
           if ((srcObj != default!)) {
-            this.removePossibleOrphanAnnotation(srcObj, srcDict, currentPageDict, dstDict);
+            this.RemovePossibleOrphanAnnotation(srcObj, srcDict, currentPageDict, dstDict);
           }
         }
         if ((dstDict.Size() == 1)) {
@@ -388,7 +388,7 @@ public class Splitter {
         dstDict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.P, dstParent);
       }
       dstDict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Pg, dstPageDict!);
-      global::DripSharp.PdfCarton.Cos.COSBase cloneKid = this.createClone(kid, dstDict,
+      global::DripSharp.PdfCarton.Cos.COSBase cloneKid = this.CreateClone(kid, dstDict,
         ((dstPageDict! != default!) ? dstPageDict! : currentPageDict));
       if (((cloneKid == default!) && (kid != default!))) {
         return default!;
@@ -410,7 +410,7 @@ public class Splitter {
       return dstDict;
     }
 
-    internal bool hasMCIDs(global::DripSharp.PdfCarton.Cos.COSBase kid) {
+    internal bool HasMCIDs(global::DripSharp.PdfCarton.Cos.COSBase kid) {
       if ((kid is global::DripSharp.PdfCarton.Cos.COSInteger)) {
         return true;
       }
@@ -426,7 +426,7 @@ public class Splitter {
       return false;
     }
 
-    internal void removePossibleOrphanAnnotation(global::DripSharp.PdfCarton.Cos.COSDictionary srcObj,
+    internal void RemovePossibleOrphanAnnotation(global::DripSharp.PdfCarton.Cos.COSDictionary srcObj,
       global::DripSharp.PdfCarton.Cos.COSDictionary srcDict,
       global::DripSharp.PdfCarton.Cos.COSDictionary currentPageDict,
       global::DripSharp.PdfCarton.Cos.COSDictionary dstDict) {
@@ -457,7 +457,7 @@ public class Splitter {
     private readonly global::DripSharp.PdfCarton.MultiPdf.Splitter __outer;
   }
 
-  private void processResources(global::DripSharp.PdfCarton.PdModel.PDResources res,
+  private void ProcessResources(global::DripSharp.PdfCarton.PdModel.PDResources res,
     global::System.Collections.Generic.IDictionary<int,
     global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> srcNumberTreeAsMap,
     global::System.Collections.Generic.IDictionary<int,
@@ -477,7 +477,7 @@ public class Splitter {
       if ((xObject is global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)) {
         sp2
           = ((global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)(xObject!)).GetStructParents();
-        this.processResources(((global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)(xObject!)).GetResources(),
+        this.ProcessResources(((global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)(xObject!)).GetResources(),
           srcNumberTreeAsMap, dstNumberTreeAsMap, visited);
       } else {
         if ((xObject is global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject)) {
@@ -486,7 +486,7 @@ public class Splitter {
         }
       }
       if ((sp2 != unchecked(-1))) {
-        this.cloneTreeElement(srcNumberTreeAsMap, dstNumberTreeAsMap, sp2);
+        this.CloneTreeElement(srcNumberTreeAsMap, dstNumberTreeAsMap, sp2);
       }
     }
   }
@@ -515,7 +515,7 @@ public class Splitter {
     this.endPage = end;
   }
 
-  private void processPages() {
+  private void ProcessPages() {
     foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in this.sourceDocument.GetPages()) {
       if (((unchecked((this.currentPageNumber + 1)) >= this.startPage)
         && (unchecked((this.currentPageNumber + 1)) <= this.endPage))) {
@@ -531,7 +531,7 @@ public class Splitter {
     }
   }
 
-  private void createNewDocumentIfNecessary() {
+  private void CreateNewDocumentIfNecessary() {
     if ((this.SplitAtPage(this.currentPageNumber) || (this.currentDestinationDocument
       == default!))) {
       this.currentDestinationDocument = this.CreateNewDocument();
@@ -600,7 +600,7 @@ public class Splitter {
   }
 
   protected internal virtual void ProcessPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {
-    this.createNewDocumentIfNecessary();
+    this.CreateNewDocumentIfNecessary();
     global::DripSharp.PdfCarton.PdModel.PDPage imported
       = this.GetDestinationDocument().ImportPage(page);
     if (((page.GetResources() != default!)
@@ -614,12 +614,12 @@ public class Splitter {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.MultiPdf.Splitter.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("/B entry (beads) removed by splitter"));
     }
-    this.processAnnotations(imported);
+    this.ProcessAnnotations(imported);
     global::DripSharp.Runtime.JavaCompat.MapPut(this.pageDictMap, page.GetCOSObject(),
       imported.GetCOSObject());
   }
 
-  private void processAnnotations(global::DripSharp.PdfCarton.PdModel.PDPage imported) {
+  private void ProcessAnnotations(global::DripSharp.PdfCarton.PdModel.PDPage imported) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations
       = imported.GetAnnotations();
     if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(annotations)) {

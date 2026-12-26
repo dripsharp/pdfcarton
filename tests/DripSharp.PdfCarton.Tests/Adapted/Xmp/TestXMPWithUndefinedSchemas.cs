@@ -5,12 +5,12 @@
 namespace DripSharp.PdfCarton.Xmp;
 
 public class TestXMPWithUndefinedSchemas {
-  internal static global::System.Collections.Generic.IEnumerable<object[]> initializeParameters() {
+  internal static global::System.Collections.Generic.IEnumerable<object[]> InitializeParameters() {
     return global::DripSharp.Runtime.JavaCompat.Stream<object[]>(global::DripSharp.Runtime.JavaCompat.StreamOf<object[]>(new object[] { "/undefinedxmp/prism.xmp",
         "http://prismstandard.org/namespaces/basic/2.0/", "aggregationType", "journal" }));
   }
 
-  internal virtual void main(string path, string @namespace, string propertyName,
+  internal virtual void Main(string path, string @namespace, string propertyName,
     string propertyValue) {
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser builder
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
@@ -55,7 +55,7 @@ public class TestXMPWithUndefinedSchemas {
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_0027e67377d2e607() {
-    foreach (var value in initializeParameters()) {
+    foreach (var value in InitializeParameters()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[0]),
@@ -70,7 +70,7 @@ public class TestXMPWithUndefinedSchemas {
   public void __Upstream_2150827449_b12f06de62e0acfb(string path, string @namespace,
     string propertyName, string propertyValue) {
     try {
-      this.main(path, @namespace, propertyName, propertyValue);
+      this.Main(path, @namespace, propertyName, propertyValue);
     } finally {
     }
   }

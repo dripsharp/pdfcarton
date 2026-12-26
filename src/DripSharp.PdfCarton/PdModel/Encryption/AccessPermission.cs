@@ -51,11 +51,11 @@ public class AccessPermission {
     this.bytes = permissions;
   }
 
-  private bool isPermissionBitOn(int bit) {
+  private bool IsPermissionBitOn(int bit) {
     return ((this.bytes & (1 << unchecked((int)(unchecked((bit - 1)))))) != 0);
   }
 
-  private bool setPermissionBit(int bit, bool value) {
+  private bool SetPermissionBit(int bit, bool value) {
     int permissions = this.bytes;
     if (value) {
       permissions = (permissions | (1 << unchecked((int)(unchecked((bit - 1))))));
@@ -87,11 +87,11 @@ public class AccessPermission {
   }
 
   public virtual int GetPermissionBytesForPublicKey() {
-    this.setPermissionBit(1, true);
-    this.setPermissionBit(7, false);
-    this.setPermissionBit(8, false);
+    this.SetPermissionBit(1, true);
+    this.SetPermissionBit(7, false);
+    this.SetPermissionBit(8, false);
     for (int i = 13; (i <= 32); i++) {
-      this.setPermissionBit(i, false);
+      this.SetPermissionBit(i, false);
     }
     return this.bytes;
   }
@@ -101,89 +101,89 @@ public class AccessPermission {
   }
 
   public virtual bool CanPrint() {
-    return this.isPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.PRINT_BIT);
+    return this.IsPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.PRINT_BIT);
   }
 
   public virtual void SetCanPrint(bool allowPrinting) {
     if (!(this.readOnly)) {
-      this.setPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.PRINT_BIT,
+      this.SetPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.PRINT_BIT,
         allowPrinting);
     }
   }
 
   public virtual bool CanModify() {
-    return this.isPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.MODIFICATION_BIT);
+    return this.IsPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.MODIFICATION_BIT);
   }
 
   public virtual void SetCanModify(bool allowModifications) {
     if (!(this.readOnly)) {
-      this.setPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.MODIFICATION_BIT,
+      this.SetPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.MODIFICATION_BIT,
         allowModifications);
     }
   }
 
   public virtual bool CanExtractContent() {
-    return this.isPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.EXTRACT_BIT);
+    return this.IsPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.EXTRACT_BIT);
   }
 
   public virtual void SetCanExtractContent(bool allowExtraction) {
     if (!(this.readOnly)) {
-      this.setPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.EXTRACT_BIT,
+      this.SetPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.EXTRACT_BIT,
         allowExtraction);
     }
   }
 
   public virtual bool CanModifyAnnotations() {
-    return this.isPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.MODIFY_ANNOTATIONS_BIT);
+    return this.IsPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.MODIFY_ANNOTATIONS_BIT);
   }
 
   public virtual void SetCanModifyAnnotations(bool allowAnnotationModification) {
     if (!(this.readOnly)) {
-      this.setPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.MODIFY_ANNOTATIONS_BIT,
+      this.SetPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.MODIFY_ANNOTATIONS_BIT,
         allowAnnotationModification);
     }
   }
 
   public virtual bool CanFillInForm() {
-    return this.isPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.FILL_IN_FORM_BIT);
+    return this.IsPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.FILL_IN_FORM_BIT);
   }
 
   public virtual void SetCanFillInForm(bool allowFillingInForm) {
     if (!(this.readOnly)) {
-      this.setPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.FILL_IN_FORM_BIT,
+      this.SetPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.FILL_IN_FORM_BIT,
         allowFillingInForm);
     }
   }
 
   public virtual bool CanExtractForAccessibility() {
-    return this.isPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.EXTRACT_FOR_ACCESSIBILITY_BIT);
+    return this.IsPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.EXTRACT_FOR_ACCESSIBILITY_BIT);
   }
 
   public virtual void SetCanExtractForAccessibility(bool allowExtraction) {
     if (!(this.readOnly)) {
-      this.setPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.EXTRACT_FOR_ACCESSIBILITY_BIT,
+      this.SetPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.EXTRACT_FOR_ACCESSIBILITY_BIT,
         allowExtraction);
     }
   }
 
   public virtual bool CanAssembleDocument() {
-    return this.isPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.ASSEMBLE_DOCUMENT_BIT);
+    return this.IsPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.ASSEMBLE_DOCUMENT_BIT);
   }
 
   public virtual void SetCanAssembleDocument(bool allowAssembly) {
     if (!(this.readOnly)) {
-      this.setPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.ASSEMBLE_DOCUMENT_BIT,
+      this.SetPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.ASSEMBLE_DOCUMENT_BIT,
         allowAssembly);
     }
   }
 
   public virtual bool CanPrintFaithful() {
-    return this.isPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.FAITHFUL_PRINT_BIT);
+    return this.IsPermissionBitOn(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.FAITHFUL_PRINT_BIT);
   }
 
   public virtual void SetCanPrintFaithful(bool canPrintFaithful) {
     if (!(this.readOnly)) {
-      this.setPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.FAITHFUL_PRINT_BIT,
+      this.SetPermissionBit(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.FAITHFUL_PRINT_BIT,
         canPrintFaithful);
     }
   }

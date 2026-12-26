@@ -11,14 +11,14 @@ public class PDDefaultAppearanceStringTest {
 
   private global::DripSharp.PdfCarton.PdModel.Font.PDType1Font helvetica = null!;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.resources = new global::DripSharp.PdfCarton.PdModel.PDResources();
     this.helvetica
       = new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica);
     this.fontResourceName = this.resources.Add(this.helvetica);
   }
 
-  internal virtual void testParseDAString() {
+  internal virtual void TestParseDAString() {
     global::DripSharp.PdfCarton.Cos.COSString sampleString
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("/",
@@ -29,18 +29,18 @@ public class PDDefaultAppearanceStringTest {
     global::DripSharp.Testing.JavaAssertions.Equal((double)(12),
       (double)(defaultAppearanceString.GetFontSize()), null, 0.001D);
     global::DripSharp.Testing.JavaAssertions.Equal(this.helvetica,
-      defaultAppearanceString.getFont(), null);
+      defaultAppearanceString.GetFont(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance,
-      defaultAppearanceString.getFontColor().GetColorSpace(), null);
+      defaultAppearanceString.GetFontColor().GetColorSpace(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.019D,
-      (double)(defaultAppearanceString.getFontColor().GetComponents()[0]), null, 1.0E-4D);
+      (double)(defaultAppearanceString.GetFontColor().GetComponents()[0]), null, 1.0E-4D);
     global::DripSharp.Testing.JavaAssertions.Equal(0.305D,
-      (double)(defaultAppearanceString.getFontColor().GetComponents()[1]), null, 1.0E-4D);
+      (double)(defaultAppearanceString.GetFontColor().GetComponents()[1]), null, 1.0E-4D);
     global::DripSharp.Testing.JavaAssertions.Equal(0.627D,
-      (double)(defaultAppearanceString.getFontColor().GetComponents()[2]), null, 1.0E-4D);
+      (double)(defaultAppearanceString.GetFontColor().GetComponents()[2]), null, 1.0E-4D);
   }
 
-  internal virtual void testFontResourceUnavailable() {
+  internal virtual void TestFontResourceUnavailable() {
     global::DripSharp.PdfCarton.Cos.COSString sampleString
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "/Helvetica 12 Tf 0.019 0.305 0.627 rg"));
@@ -50,7 +50,7 @@ public class PDDefaultAppearanceStringTest {
       }, null);
   }
 
-  internal virtual void testWrongNumberOfColorArguments() {
+  internal virtual void TestWrongNumberOfColorArguments() {
     global::DripSharp.PdfCarton.Cos.COSString sampleString
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "/Helvetica 12 Tf 0.305 0.627 rg"));
@@ -62,27 +62,27 @@ public class PDDefaultAppearanceStringTest {
 
   [Xunit.Fact]
   public void __Upstream_1656175009_8e14b987e6278a50() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testFontResourceUnavailable();
+      this.TestFontResourceUnavailable();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1496015663_f3620e6c1aef4044() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testParseDAString();
+      this.TestParseDAString();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3310358126_5797e154c6302317() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testWrongNumberOfColorArguments();
+      this.TestWrongNumberOfColorArguments();
     } finally {
     }
   }

@@ -94,9 +94,9 @@ public sealed class ColorSpaces {
     return this.label;
   }
 
-  public static ColorSpaces[] values()
+  public static ColorSpaces[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<ColorSpaces>();
-  public static ColorSpaces valueOf(string name)
+  public static ColorSpaces ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<ColorSpaces>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

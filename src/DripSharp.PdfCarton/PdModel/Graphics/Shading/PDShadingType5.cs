@@ -33,7 +33,7 @@ public class PDShadingType5
     return new global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Type5ShadingPaint(this, matrix);
   }
 
-  internal override global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> collectTriangles(global::SkiaSharp.SKMatrix xform,
+  internal override global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> CollectTriangles(global::SkiaSharp.SKMatrix xform,
     global::DripSharp.PdfCarton.Util.Matrix matrix) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.GetCOSObject();
     if (!((dict is global::DripSharp.PdfCarton.Cos.COSStream))) {
@@ -114,10 +114,10 @@ public class PDShadingType5
           unchecked((unchecked((i__146_18 * numPerRow)) + j)));
       }
     }
-    return this.createShadedTriangleList(rowNum, numPerRow, latticeArray);
+    return this.CreateShadedTriangleList(rowNum, numPerRow, latticeArray);
   }
 
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> createShadedTriangleList(int rowNum,
+  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> CreateShadedTriangleList(int rowNum,
     int numPerRow, global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Vertex[][] latticeArray) {
     global::DripSharp.PdfCarton.Drawing.Point2D[] ps = new global::DripSharp.PdfCarton.Drawing.Point2D[3];
     float[][] cs = new float[3][];

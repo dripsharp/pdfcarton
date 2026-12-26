@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Preflight;
 public class Validator_A1b {
   public static void Main(string[] args) {
     if ((args.Length == 0)) {
-      global::DripSharp.PdfCarton.Preflight.Validator_A1b.usage();
+      global::DripSharp.PdfCarton.Preflight.Validator_A1b.Usage();
       global::System.Environment.Exit(1);
     }
     int posFile = 0;
@@ -23,11 +23,11 @@ public class Validator_A1b {
     posFile += (isBatch ? 1 : 0);
     if ((isGroup || isBatch)) {
       global::System.Collections.Generic.IList<global::DripSharp.Runtime.JavaFile> ftp
-        = global::DripSharp.PdfCarton.Preflight.Validator_A1b.listFiles(args[posFile]);
+        = global::DripSharp.PdfCarton.Preflight.Validator_A1b.ListFiles(args[posFile]);
       int status = 0;
       if (!outputXml) {
         foreach (global::DripSharp.Runtime.JavaFile file2 in ftp) {
-          status |= global::DripSharp.PdfCarton.Preflight.Validator_A1b.runSimple(file2);
+          status |= global::DripSharp.PdfCarton.Preflight.Validator_A1b.RunSimple(file2);
         }
         global::System.Environment.Exit(status);
       } else {
@@ -73,7 +73,7 @@ public class Validator_A1b {
       }
     } else {
       if (!outputXml) {
-        global::System.Environment.Exit(global::DripSharp.PdfCarton.Preflight.Validator_A1b.runSimple(global::DripSharp.Runtime.JavaCompat.NewJavaFile(args[posFile])));
+        global::System.Environment.Exit(global::DripSharp.PdfCarton.Preflight.Validator_A1b.RunSimple(global::DripSharp.Runtime.JavaCompat.NewJavaFile(args[posFile])));
       } else {
         global::DripSharp.PdfCarton.Preflight.Parser.XmlResultParser xrp__139_33
           = new global::DripSharp.PdfCarton.Preflight.Parser.XmlResultParser();
@@ -95,7 +95,7 @@ public class Validator_A1b {
     }
   }
 
-  private static void usage() {
+  private static void Usage() {
     string version = global::DripSharp.PdfCarton.Util.Version.GetVersion();
     global::DripSharp.Runtime.JavaCompat.@out.WriteLine("Usage : java org.apache.pdfbox.preflight.Validator_A1b [xml] [<mode>] <file path>");
     (global::DripSharp.Runtime.JavaCompat.@out).WriteLine();
@@ -107,7 +107,7 @@ public class Validator_A1b {
       version));
   }
 
-  private static int runSimple(global::DripSharp.Runtime.JavaFile file) {
+  private static int RunSimple(global::DripSharp.Runtime.JavaFile file) {
     global::DripSharp.PdfCarton.Preflight.ValidationResult result
       = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Preflight.ValidationResult>(typeof(global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser),
       "Validate", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -135,7 +135,7 @@ public class Validator_A1b {
     }
   }
 
-  private static global::System.Collections.Generic.IList<global::DripSharp.Runtime.JavaFile> listFiles(string path) {
+  private static global::System.Collections.Generic.IList<global::DripSharp.Runtime.JavaFile> ListFiles(string path) {
     global::System.Collections.Generic.IList<global::DripSharp.Runtime.JavaFile> files
       = new global::System.Collections.Generic.List<global::DripSharp.Runtime.JavaFile>();
     global::DripSharp.Runtime.JavaFile f = global::DripSharp.Runtime.JavaCompat.NewJavaFile(path);

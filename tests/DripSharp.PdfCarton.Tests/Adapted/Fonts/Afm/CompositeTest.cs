@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Afm;
 
 public class CompositeTest {
-  internal virtual void testComposite() {
+  internal virtual void TestComposite() {
     global::DripSharp.PdfCarton.Fonts.Afm.Composite composite
       = new global::DripSharp.PdfCarton.Fonts.Afm.Composite(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "name"));
@@ -29,7 +29,7 @@ public class CompositeTest {
   [Xunit.Fact]
   public void __Upstream_1417433621_192ad7027e0e8ffc() {
     try {
-      this.testComposite();
+      this.TestComposite();
     } finally {
     }
   }

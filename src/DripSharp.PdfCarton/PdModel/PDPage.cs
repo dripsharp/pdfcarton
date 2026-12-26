@@ -47,44 +47,44 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     if ((this.resourceCache == default!)) {
       return;
     }
-    this.removeResources(this.page.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Resources));
+    this.RemoveResources(this.page.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Resources));
   }
 
-  private void removeResources(global::DripSharp.PdfCarton.Cos.COSDictionary resources) {
+  private void RemoveResources(global::DripSharp.PdfCarton.Cos.COSDictionary resources) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((resources == default!)) {
       return;
     }
-    global::DripSharp.Runtime.JavaCompat.ForEach(this.getIndirectResourceObjects(resources,
+    global::DripSharp.Runtime.JavaCompat.ForEach(this.GetIndirectResourceObjects(resources,
       global::DripSharp.PdfCarton.Cos.COSName.Colorspace), (value0)
       => { this.resourceCache.RemoveColorSpace(value0); });
-    global::DripSharp.Runtime.JavaCompat.ForEach(this.getIndirectResourceObjects(resources,
+    global::DripSharp.Runtime.JavaCompat.ForEach(this.GetIndirectResourceObjects(resources,
       global::DripSharp.PdfCarton.Cos.COSName.ExtGState), (value0)
       => { this.resourceCache.RemoveExtState(value0); });
-    global::DripSharp.Runtime.JavaCompat.ForEach(this.getIndirectResourceObjects(resources,
+    global::DripSharp.Runtime.JavaCompat.ForEach(this.GetIndirectResourceObjects(resources,
       global::DripSharp.PdfCarton.Cos.COSName.Pattern), (value0)
       => { this.resourceCache.RemovePattern(value0); });
-    global::DripSharp.Runtime.JavaCompat.ForEach(this.getIndirectResourceObjects(resources,
+    global::DripSharp.Runtime.JavaCompat.ForEach(this.GetIndirectResourceObjects(resources,
       global::DripSharp.PdfCarton.Cos.COSName.Properties), (value0)
       => { this.resourceCache.RemoveProperties(value0); });
-    global::DripSharp.Runtime.JavaCompat.ForEach(this.getIndirectResourceObjects(resources,
+    global::DripSharp.Runtime.JavaCompat.ForEach(this.GetIndirectResourceObjects(resources,
       global::DripSharp.PdfCarton.Cos.COSName.Shading), (value0)
       => { this.resourceCache.RemoveShading(value0); });
-    global::DripSharp.Runtime.JavaCompat.ForEach(this.getIndirectResourceObjects(resources,
+    global::DripSharp.Runtime.JavaCompat.ForEach(this.GetIndirectResourceObjects(resources,
       global::DripSharp.PdfCarton.Cos.COSName.Font), (value0)
       => { this.resourceCache.RemoveFont(value0); });
-    foreach (global::DripSharp.PdfCarton.Cos.COSObject cosObject in this.getIndirectResourceObjects(resources,
+    foreach (global::DripSharp.PdfCarton.Cos.COSObject cosObject in this.GetIndirectResourceObjects(resources,
       global::DripSharp.PdfCarton.Cos.COSName.Xobject)) {
       global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject removedXObject
         = ((global::DripSharp.PdfCarton.PdModel.ResourceCache)(this.resourceCache)).RemoveXObject(cosObject);
       if ((removedXObject is global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)) {
         global::DripSharp.PdfCarton.Cos.COSStream cosStream = removedXObject.GetCOSObject();
-        this.removeResources(cosStream.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Resources));
+        this.RemoveResources(cosStream.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Resources));
       }
     }
   }
 
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObject> getIndirectResourceObjects(global::DripSharp.PdfCarton.Cos.COSDictionary pageResources,
+  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObject> GetIndirectResourceObjects(global::DripSharp.PdfCarton.Cos.COSDictionary pageResources,
     global::DripSharp.PdfCarton.Cos.COSName kind) {
     global::DripSharp.PdfCarton.Cos.COSDictionary resourcesDictionary
       = pageResources.GetCOSDictionary(kind);
@@ -298,7 +298,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
       = global::DripSharp.PdfCarton.PdModel.PDPageTree.GetInheritableAttribute(this.page,
       global::DripSharp.PdfCarton.Cos.COSName.CropBox);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
-      return this.clipToMediaBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)));
+      return this.ClipToMediaBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)));
     } else {
       return this.GetMediaBox();
     }
@@ -316,7 +316,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     global::DripSharp.PdfCarton.Cos.COSArray bleedBox
       = this.page.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.BleedBox);
     return ((bleedBox != default!)
-      ? this.clipToMediaBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(bleedBox))
+      ? this.ClipToMediaBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(bleedBox))
       : this.GetCropBox());
   }
 
@@ -332,7 +332,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     global::DripSharp.PdfCarton.Cos.COSArray trimBox
       = this.page.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.TrimBox);
     return ((trimBox != default!)
-      ? this.clipToMediaBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(trimBox))
+      ? this.ClipToMediaBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(trimBox))
       : this.GetCropBox());
   }
 
@@ -348,7 +348,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     global::DripSharp.PdfCarton.Cos.COSArray artBox
       = this.page.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.ArtBox);
     return ((artBox != default!)
-      ? this.clipToMediaBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(artBox))
+      ? this.ClipToMediaBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(artBox))
       : this.GetCropBox());
   }
 
@@ -360,7 +360,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     }
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Common.PDRectangle clipToMediaBox(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle box) {
+  private global::DripSharp.PdfCarton.PdModel.Common.PDRectangle ClipToMediaBox(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle box) {
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle mediaBox = this.GetMediaBox();
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle result
       = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle();

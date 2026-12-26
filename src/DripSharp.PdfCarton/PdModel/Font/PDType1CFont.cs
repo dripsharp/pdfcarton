@@ -134,7 +134,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
 
   public virtual bool HasGlyph(int code) {
     string name = this.GetEncoding().GetName(code);
-    name = this.getNameInFont(name);
+    name = this.GetNameInFont(name);
     if (global::DripSharp.Runtime.JavaCompat.Equals("sfthyphen", name)) {
       return this.HasGlyph("hyphen");
     }
@@ -146,7 +146,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
 
   public virtual global::DripSharp.PdfCarton.Drawing.Path2D GetPath(int code) {
     string name = this.GetEncoding().GetName(code);
-    name = this.getNameInFont(name);
+    name = this.GetNameInFont(name);
     if (global::DripSharp.Runtime.JavaCompat.Equals("sfthyphen", name)) {
       return this.GetPath("hyphen");
     }
@@ -161,7 +161,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
 
   public virtual global::DripSharp.PdfCarton.Drawing.Path2D GetNormalizedPath(int code) {
     string name = this.GetEncoding().GetName(code);
-    name = this.getNameInFont(name);
+    name = this.GetNameInFont(name);
     if (global::DripSharp.Runtime.JavaCompat.Equals("nbspace", name)) {
       if (!(this.HasGlyph("space"))) {
         return global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
@@ -189,12 +189,12 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
 
   public override global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetBoundingBox() {
     if ((this.fontBBox == default!)) {
-      this.fontBBox = this.generateBoundingBox();
+      this.fontBBox = this.GenerateBoundingBox();
     }
     return this.fontBBox;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Util.BoundingBox generateBoundingBox() {
+  private global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GenerateBoundingBox() {
     if ((this.GetFontDescriptor() != default!)) {
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox
         = this.GetFontDescriptor().GetFontBoundingBox();
@@ -265,7 +265,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
 
   public override float GetWidthFromFont(int code) {
     string name = this.CodeToName(code);
-    name = this.getNameInFont(name);
+    name = this.GetNameInFont(name);
     float width = this.genericFont.GetWidth(name);
     global::DripSharp.PdfCarton.Drawing.Point2D p = new global::DripSharp.PdfCarton.Drawing.Point2D(width,
       (float)(0));
@@ -302,7 +302,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
       throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.JavaStringFormat("U+%04X ('%s') is not available in font %s encoding: %s",
         unicode, name, this.GetName(), base.Encoding.GetEncodingName()));
     }
-    string nameInFont = this.getNameInFont(name);
+    string nameInFont = this.GetNameInFont(name);
     global::System.Collections.Generic.IDictionary<string, int> inverted
       = base.Encoding.GetNameToCodeMap();
     if ((global::DripSharp.Runtime.JavaCompat.Equals(nameInFont, ".notdef")
@@ -337,7 +337,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
 
   public override float GetAverageFontWidth() {
     if ((this.avgWidth == default!)) {
-      this.avgWidth = this.getAverageCharacterWidth();
+      this.avgWidth = this.GetAverageCharacterWidth();
     }
     return global::DripSharp.Runtime.JavaCompat.UnboxObject<float>(this.avgWidth);
   }
@@ -346,18 +346,18 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     return this.cffFont;
   }
 
-  private float getAverageCharacterWidth() {
+  private float GetAverageCharacterWidth() {
     return 500;
   }
 
-  private string getNameInFont(string name) {
+  private string GetNameInFont(string name) {
     if ((this.IsEmbedded() || this.genericFont.HasGlyph(name))) {
       return name;
     } else {
       string unicodes = this.GetGlyphList().ToUnicode(name);
       if (((unicodes != default!) && (unicodes.Length == 1))) {
         string uniName
-          = global::DripSharp.PdfCarton.PdModel.Font.UniUtil.getUniNameOfCodePoint(global::DripSharp.Runtime.JavaCompat.CodePointAt(unicodes,
+          = global::DripSharp.PdfCarton.PdModel.Font.UniUtil.GetUniNameOfCodePoint(global::DripSharp.Runtime.JavaCompat.CodePointAt(unicodes,
           0));
         if (this.genericFont.HasGlyph(uniName)) {
           return uniName;

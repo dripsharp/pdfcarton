@@ -9,11 +9,11 @@ public class COSDocumentCompressionTest {
 
   private static readonly global::DripSharp.Runtime.JavaFile OUTDIR;
 
-  internal static void init() {
+  internal static void Init() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdfWriter.COSDocumentCompressionTest.OUTDIR);
   }
 
-  internal virtual void testCompressAcroformDoc() {
+  internal virtual void TestCompressAcroformDoc() {
     global::DripSharp.Runtime.JavaFile source
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.COSDocumentCompressionTest.INDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "acroform.pdf"));
@@ -136,7 +136,7 @@ public class COSDocumentCompressionTest {
     }
   }
 
-  internal virtual void testCompressAttachmentsDoc() {
+  internal virtual void TestCompressAttachmentsDoc() {
     global::DripSharp.Runtime.JavaFile source
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.COSDocumentCompressionTest.INDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "attachment.pdf"));
@@ -195,7 +195,7 @@ public class COSDocumentCompressionTest {
     }
   }
 
-  internal virtual void testCompressEncryptedDoc() {
+  internal virtual void TestCompressEncryptedDoc() {
     global::DripSharp.Runtime.JavaFile source
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.COSDocumentCompressionTest.INDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "unencrypted.pdf"));
@@ -242,7 +242,7 @@ public class COSDocumentCompressionTest {
     }
   }
 
-  internal virtual void testAlteredDoc() {
+  internal virtual void TestAlteredDoc() {
     global::DripSharp.Runtime.JavaFile source
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.COSDocumentCompressionTest.INDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "unencrypted.pdf"));
@@ -314,7 +314,7 @@ public class COSDocumentCompressionTest {
     }
   }
 
-  internal virtual void testPDFBox5927() {
+  internal virtual void TestPDFBox5927() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc__234_25
@@ -359,7 +359,7 @@ public class COSDocumentCompressionTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testAlteredDoc();
+      this.TestAlteredDoc();
     } finally {
     }
   }
@@ -369,7 +369,7 @@ public class COSDocumentCompressionTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCompressAcroformDoc();
+      this.TestCompressAcroformDoc();
     } finally {
     }
   }
@@ -379,7 +379,7 @@ public class COSDocumentCompressionTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCompressAttachmentsDoc();
+      this.TestCompressAttachmentsDoc();
     } finally {
     }
   }
@@ -389,7 +389,7 @@ public class COSDocumentCompressionTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCompressEncryptedDoc();
+      this.TestCompressEncryptedDoc();
     } finally {
     }
   }
@@ -399,7 +399,7 @@ public class COSDocumentCompressionTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFBox5927();
+      this.TestPDFBox5927();
     } finally {
     }
   }
@@ -407,7 +407,7 @@ public class COSDocumentCompressionTest {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    init();
+    Init();
     return true;
   }
 

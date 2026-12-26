@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Xmp;
 
 public class DateConverterTest {
-  internal virtual void testDateConversion() {
+  internal virtual void TestDateConversion() {
     global::System.DateTimeOffset? convDate
       = global::DripSharp.PdfCarton.Xmp.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "2015"));
@@ -158,7 +158,7 @@ public class DateConverterTest {
       "")), null);
   }
 
-  internal virtual void testDateFormatting() {
+  internal virtual void TestDateFormatting() {
     global::DripSharp.Runtime.JavaSimpleDateFormat dateFormat
       = new global::DripSharp.Runtime.JavaSimpleDateFormat(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "yyyy-MM-dd'T'HH:mm:ss.SSSZ"), global::System.Globalization.CultureInfo.InvariantCulture);
@@ -193,7 +193,7 @@ public class DateConverterTest {
   [Xunit.Fact]
   public void __Upstream_4210391190_d8514de537a71abf() {
     try {
-      this.testDateConversion();
+      this.TestDateConversion();
     } finally {
     }
   }
@@ -201,7 +201,7 @@ public class DateConverterTest {
   [Xunit.Fact]
   public void __Upstream_2491919077_1603a915d7c171c4() {
     try {
-      this.testDateFormatting();
+      this.TestDateFormatting();
     } finally {
     }
   }

@@ -22,16 +22,16 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filters.Filter {
       index);
     bool earlyChange = (decodeParams.GetInt(global::DripSharp.PdfCarton.Cos.COSName.EarlyChange, 1)
       != 0);
-    global::DripSharp.PdfCarton.Filters.LZWFilter.doLZWDecode(encoded,
-      global::DripSharp.PdfCarton.Filters.Predictor.wrapPredictor(decoded, decodeParams),
+    global::DripSharp.PdfCarton.Filters.LZWFilter.DoLZWDecode(encoded,
+      global::DripSharp.PdfCarton.Filters.Predictor.WrapPredictor(decoded, decodeParams),
       earlyChange);
     return new global::DripSharp.PdfCarton.Filters.DecodeResult(parameters);
   }
 
-  private static void doLZWDecode(global::System.IO.Stream encoded,
+  private static void DoLZWDecode(global::System.IO.Stream encoded,
     global::System.IO.Stream decoded, bool earlyChange) {
     global::System.Collections.Generic.IList<byte[]> codeTable
-      = global::DripSharp.PdfCarton.Filters.LZWFilter.createCodeTable();
+      = global::DripSharp.PdfCarton.Filters.LZWFilter.CreateCodeTable();
     int chunk = 9;
     global::DripSharp.PdfCarton.Imaging.ImageInputStream @in
       = new global::DripSharp.PdfCarton.Imaging.ImageInputStream(encoded);
@@ -42,7 +42,7 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filters.Filter {
         != global::DripSharp.PdfCarton.Filters.LZWFilter.Eod)) {
         if ((nextCommand == global::DripSharp.PdfCarton.Filters.LZWFilter.ClearTable)) {
           chunk = 9;
-          codeTable = global::DripSharp.PdfCarton.Filters.LZWFilter.createCodeTable();
+          codeTable = global::DripSharp.PdfCarton.Filters.LZWFilter.CreateCodeTable();
           prev = default!;
           continue;
         }
@@ -71,7 +71,7 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filters.Filter {
         }
         prev = curr;
         chunk
-          = global::DripSharp.PdfCarton.Filters.LZWFilter.calculateChunk(global::DripSharp.Runtime.JavaCompat.CollectionCount(codeTable),
+          = global::DripSharp.PdfCarton.Filters.LZWFilter.CalculateChunk(global::DripSharp.Runtime.JavaCompat.CollectionCount(codeTable),
           earlyChange);
       }
     } catch (global::System.IO.EndOfStreamException ex) {
@@ -85,7 +85,7 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filters.Filter {
   public override void Encode(global::System.IO.Stream rawData, global::System.IO.Stream encoded,
     global::DripSharp.PdfCarton.Cos.COSDictionary parameters) {
     global::System.Collections.Generic.IList<byte[]> codeTable
-      = global::DripSharp.PdfCarton.Filters.LZWFilter.createCodeTable();
+      = global::DripSharp.PdfCarton.Filters.LZWFilter.CreateCodeTable();
     int chunk = 9;
     byte[] inputPattern = default!; {
       global::DripSharp.PdfCarton.Imaging.ImageOutputStream @out
@@ -106,17 +106,17 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filters.Filter {
               unchecked((inputPattern!.Length + 1)));
             inputPattern![unchecked((inputPattern!.Length - 1))] = unchecked((byte)(by));
             int newFoundCode
-              = global::DripSharp.PdfCarton.Filters.LZWFilter.findPatternCode(codeTable,
+              = global::DripSharp.PdfCarton.Filters.LZWFilter.FindPatternCode(codeTable,
               inputPattern!);
             if ((newFoundCode == unchecked(-1))) {
               chunk
-                = global::DripSharp.PdfCarton.Filters.LZWFilter.calculateChunk(unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(codeTable)
+                = global::DripSharp.PdfCarton.Filters.LZWFilter.CalculateChunk(unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(codeTable)
                 - 1)), true);
               @out.WriteBits((long)(foundCode), chunk);
               global::DripSharp.Runtime.JavaCompat.Add(codeTable, inputPattern!);
               if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(codeTable) == 4096)) {
                 @out.WriteBits(global::DripSharp.PdfCarton.Filters.LZWFilter.ClearTable, chunk);
-                codeTable = global::DripSharp.PdfCarton.Filters.LZWFilter.createCodeTable();
+                codeTable = global::DripSharp.PdfCarton.Filters.LZWFilter.CreateCodeTable();
               }
               inputPattern = new byte[] { by };
               foundCode = (by & 255);
@@ -127,12 +127,12 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filters.Filter {
         }
         if ((foundCode != unchecked(-1))) {
           chunk
-            = global::DripSharp.PdfCarton.Filters.LZWFilter.calculateChunk(unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(codeTable)
+            = global::DripSharp.PdfCarton.Filters.LZWFilter.CalculateChunk(unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(codeTable)
             - 1)), true);
           @out.WriteBits((long)(foundCode), chunk);
         }
         chunk
-          = global::DripSharp.PdfCarton.Filters.LZWFilter.calculateChunk(global::DripSharp.Runtime.JavaCompat.CollectionCount(codeTable),
+          = global::DripSharp.PdfCarton.Filters.LZWFilter.CalculateChunk(global::DripSharp.Runtime.JavaCompat.CollectionCount(codeTable),
           true);
         @out.WriteBits(global::DripSharp.PdfCarton.Filters.LZWFilter.Eod, chunk);
         @out.WriteBits((long)(0), 7);
@@ -146,7 +146,7 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filters.Filter {
     }
   }
 
-  private static int findPatternCode(global::System.Collections.Generic.IList<byte[]> codeTable,
+  private static int FindPatternCode(global::System.Collections.Generic.IList<byte[]> codeTable,
     byte[] pattern) {
     if ((pattern.Length == 1)) {
       return ((sbyte)pattern[0]);
@@ -160,7 +160,7 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filters.Filter {
     return unchecked(-1);
   }
 
-  private static global::System.Collections.Generic.IList<byte[]> createCodeTable() {
+  private static global::System.Collections.Generic.IList<byte[]> CreateCodeTable() {
     global::System.Collections.Generic.IList<byte[]> codeTable
       = new global::System.Collections.Generic.List<byte[]>(4096);
     global::DripSharp.Runtime.JavaCompat.AddAll(codeTable,
@@ -170,7 +170,7 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filters.Filter {
 
   private static readonly global::System.Collections.Generic.IList<byte[]> INITIAL_CODE_TABLE;
 
-  private static global::System.Collections.Generic.IList<byte[]> createInitialCodeTable() {
+  private static global::System.Collections.Generic.IList<byte[]> CreateInitialCodeTable() {
     global::System.Collections.Generic.IList<byte[]> codeTable
       = new global::System.Collections.Generic.List<byte[]>(258);
     for (int i = 0; (i < 256); ++i) {
@@ -182,7 +182,7 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filters.Filter {
     return codeTable;
   }
 
-  private static int calculateChunk(int tabSize, bool earlyChange) {
+  private static int CalculateChunk(int tabSize, bool earlyChange) {
     int i = unchecked((tabSize + (earlyChange ? 1 : 0)));
     if ((i >= 2048)) {
       return 12;
@@ -199,6 +199,6 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filters.Filter {
   static LZWFilter() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Filters.Filter).TypeHandle);
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(LZWFilter));
-    INITIAL_CODE_TABLE = global::DripSharp.PdfCarton.Filters.LZWFilter.createInitialCodeTable();
+    INITIAL_CODE_TABLE = global::DripSharp.PdfCarton.Filters.LZWFilter.CreateInitialCodeTable();
   }
 }

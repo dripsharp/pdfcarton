@@ -20,7 +20,7 @@ public class PDSignatureField
       = global::DripSharp.Runtime.JavaCompat.ListGet(this.GetWidgets(), 0);
     firstWidget.SetLocked(true);
     firstWidget.SetPrinted(true);
-    this.SetPartialName(this.generatePartialName());
+    this.SetPartialName(this.GeneratePartialName());
   }
 
   internal PDSignatureField(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm,
@@ -30,7 +30,7 @@ public class PDSignatureField
 
   }
 
-  private string generatePartialName() {
+  private string GeneratePartialName() {
     string fieldName = "Signature";
     global::System.Collections.Generic.ISet<string> nameSet
       = new global::System.Collections.Generic.HashSet<string>();
@@ -99,7 +99,7 @@ public class PDSignatureField
     }
   }
 
-  internal override void constructAppearances() {
+  internal override void ConstructAppearances() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
       = global::DripSharp.Runtime.JavaCompat.ListGet(this.GetWidgets(), 0);
     if ((widget != default!)) {

@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class CFFEncodingTest {
-  internal virtual void testCFFExpertEncoding() {
+  internal virtual void TestCFFExpertEncoding() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertEncoding cffExpertEncoding
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertEncoding.GetInstance();
     global::DripSharp.Testing.JavaAssertions.Equal(".notdef", cffExpertEncoding.GetName(0), null);
@@ -24,7 +24,7 @@ public class CFFEncodingTest {
       "Ucircumflexsmall")), null);
   }
 
-  internal virtual void testCFFStandardEncoding() {
+  internal virtual void TestCFFStandardEncoding() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFStandardEncoding cffStandardEncoding
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFStandardEncoding.GetInstance();
     global::DripSharp.Testing.JavaAssertions.Equal(".notdef", cffStandardEncoding.GetName(0), null);
@@ -46,7 +46,7 @@ public class CFFEncodingTest {
   [Xunit.Fact]
   public void __Upstream_2514060910_292f735dcc7377cc() {
     try {
-      this.testCFFExpertEncoding();
+      this.TestCFFExpertEncoding();
     } finally {
     }
   }
@@ -54,7 +54,7 @@ public class CFFEncodingTest {
   [Xunit.Fact]
   public void __Upstream_3851977665_c0f51653ea287de9() {
     try {
-      this.testCFFStandardEncoding();
+      this.TestCFFStandardEncoding();
     } finally {
     }
   }

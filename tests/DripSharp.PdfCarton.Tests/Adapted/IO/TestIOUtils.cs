@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.IO;
 
 public class TestIOUtils {
-  internal virtual void testPopulateBuffer() {
+  internal virtual void TestPopulateBuffer() {
     byte[] data = global::DripSharp.Runtime.JavaCompat.StringGetBytes("Hello World!",
       global::System.Text.Encoding.UTF8);
     byte[] buffer = new byte[data.Length];
@@ -27,7 +27,7 @@ public class TestIOUtils {
       global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in), null);
   }
 
-  internal virtual void testPopulateBufferEmpty() {
+  internal virtual void TestPopulateBufferEmpty() {
     byte[] buffer = new byte[10];
     global::System.IO.Stream @in
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[0]);
@@ -35,7 +35,7 @@ public class TestIOUtils {
     global::DripSharp.Testing.JavaAssertions.Equal((long)(0), count, null);
   }
 
-  internal virtual void testToByteArray() {
+  internal virtual void TestToByteArray() {
     byte[] data = global::DripSharp.Runtime.JavaCompat.StringGetBytes("Test Data",
       global::System.Text.Encoding.UTF8);
     byte[] result
@@ -46,13 +46,13 @@ public class TestIOUtils {
       global::System.Text.Encoding.UTF8), null);
   }
 
-  internal virtual void testToByteArrayEmpty() {
+  internal virtual void TestToByteArrayEmpty() {
     byte[] result
       = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[0]));
     global::DripSharp.Testing.JavaAssertions.Equal(0, result.Length, null);
   }
 
-  internal virtual void testToByteArrayLarge() {
+  internal virtual void TestToByteArrayLarge() {
     byte[] data = new byte[10000];
     for (int i = 0; (i < data.Length); i++) {
       data[i]
@@ -64,7 +64,7 @@ public class TestIOUtils {
     global::DripSharp.Testing.JavaAssertions.Equal(data.Length, result.Length, null);
   }
 
-  internal virtual void testCopy() {
+  internal virtual void TestCopy() {
     byte[] data = global::DripSharp.Runtime.JavaCompat.StringGetBytes("Copy Test Content",
       global::System.Text.Encoding.UTF8);
     global::System.IO.Stream input = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(data);
@@ -77,7 +77,7 @@ public class TestIOUtils {
       global::DripSharp.PdfCarton.Tests.Support.OutputText(output), null);
   }
 
-  internal virtual void testCopyEmpty() {
+  internal virtual void TestCopyEmpty() {
     global::System.IO.Stream input
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[0]);
     global::DripSharp.Runtime.JavaByteArrayOutputStream output
@@ -87,7 +87,7 @@ public class TestIOUtils {
     global::DripSharp.Testing.JavaAssertions.Equal(0, checked((int)output.Length), null);
   }
 
-  internal virtual void testCopyLarge() {
+  internal virtual void TestCopyLarge() {
     byte[] data = new byte[50000];
     for (int i = 0; (i < data.Length); i++) {
       data[i]
@@ -102,20 +102,20 @@ public class TestIOUtils {
     global::DripSharp.Testing.JavaAssertions.Equal(data.Length, checked((int)output.Length), null);
   }
 
-  internal virtual void testCloseQuietlyNull() {
+  internal virtual void TestCloseQuietlyNull() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
       => global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly((global::System.IDisposable)default!),
       null);
   }
 
-  internal virtual void testCloseQuietly() {
+  internal virtual void TestCloseQuietly() {
     global::System.IO.MemoryStream stream
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[10]);
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
       => global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly(stream), null);
   }
 
-  internal virtual void testCloseQuietlySuppressesException() {
+  internal virtual void TestCloseQuietlySuppressesException() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
         global::System.IDisposable failingCloseable
         = new global::DripSharp.Runtime.JavaCloseableAdapter(() => {
@@ -126,7 +126,7 @@ public class TestIOUtils {
       }, null);
   }
 
-  internal virtual void testCloseAndLogExceptionSuccess() {
+  internal virtual void TestCloseAndLogExceptionSuccess() {
     global::Microsoft.Extensions.Logging.ILogger logger
       = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
     global::System.IO.MemoryStream stream
@@ -138,7 +138,7 @@ public class TestIOUtils {
     global::DripSharp.Testing.JavaAssertions.Null(result, null);
   }
 
-  internal virtual void testCloseAndLogExceptionCloseThrows() {
+  internal virtual void TestCloseAndLogExceptionCloseThrows() {
     global::Microsoft.Extensions.Logging.ILogger logger
       = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
     global::System.IO.IOException closeException
@@ -155,7 +155,7 @@ public class TestIOUtils {
     global::DripSharp.Testing.JavaAssertions.Equal(closeException, result, null);
   }
 
-  internal virtual void testCloseAndLogExceptionPreservesInitialException() {
+  internal virtual void TestCloseAndLogExceptionPreservesInitialException() {
     global::Microsoft.Extensions.Logging.ILogger logger
       = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
     global::System.IO.IOException initialException
@@ -172,32 +172,32 @@ public class TestIOUtils {
     global::DripSharp.Testing.JavaAssertions.Equal(initialException, result, null);
   }
 
-  internal virtual void testUnmapNull() {
+  internal virtual void TestUnmapNull() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
       => global::DripSharp.PdfCarton.IO.IOUtils.Unmap((global::DripSharp.Runtime.JavaByteBuffer)default!),
       null);
   }
 
-  internal virtual void testUnmapHeapBuffer() {
+  internal virtual void TestUnmapHeapBuffer() {
     global::DripSharp.Runtime.JavaByteBuffer buffer
       = global::DripSharp.Runtime.JavaByteBuffer.allocate(1024);
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
       => global::DripSharp.PdfCarton.IO.IOUtils.Unmap(buffer), null);
   }
 
-  internal virtual void testCreateMemoryOnlyStreamCache() {
+  internal virtual void TestCreateMemoryOnlyStreamCache() {
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction function
       = global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache();
     global::DripSharp.Testing.JavaAssertions.NotNull(function, null);
   }
 
-  internal virtual void testCreateTempFileOnlyStreamCache() {
+  internal virtual void TestCreateTempFileOnlyStreamCache() {
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction function
       = global::DripSharp.PdfCarton.IO.IOUtils.CreateTempFileOnlyStreamCache();
     global::DripSharp.Testing.JavaAssertions.NotNull(function, null);
   }
 
-  internal virtual void testCreateProtectedTempDir() {
+  internal virtual void TestCreateProtectedTempDir() {
     global::DripSharp.Runtime.JavaPath tempDir
       = global::DripSharp.PdfCarton.IO.IOUtils.CreateProtectedTempDir();
     try {
@@ -217,7 +217,7 @@ public class TestIOUtils {
     }
   }
 
-  internal virtual void testCreateProtectedTempDirPermissions() {
+  internal virtual void TestCreateProtectedTempDirPermissions() {
     global::DripSharp.Runtime.JavaPath tempDir
       = global::DripSharp.PdfCarton.IO.IOUtils.CreateProtectedTempDir();
     try {
@@ -251,7 +251,7 @@ public class TestIOUtils {
     }
   }
 
-  internal virtual void testCreateProtectedTempDirMultiple() {
+  internal virtual void TestCreateProtectedTempDirMultiple() {
     global::DripSharp.Runtime.JavaPath tempDir1
       = global::DripSharp.PdfCarton.IO.IOUtils.CreateProtectedTempDir();
     global::DripSharp.Runtime.JavaPath tempDir2
@@ -272,7 +272,7 @@ public class TestIOUtils {
     }
   }
 
-  internal virtual void testCreateProtectedTempFileDefaultDir() {
+  internal virtual void TestCreateProtectedTempFileDefaultDir() {
     global::DripSharp.Runtime.JavaPath tempFile
       = global::DripSharp.PdfCarton.IO.IOUtils.CreateProtectedTempFile((global::DripSharp.Runtime.JavaPath)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "test"),
@@ -297,7 +297,7 @@ public class TestIOUtils {
     }
   }
 
-  internal virtual void testCreateProtectedTempFileSpecifiedDir() {
+  internal virtual void TestCreateProtectedTempFileSpecifiedDir() {
     global::DripSharp.Runtime.JavaPath tempDir
       = global::DripSharp.PdfCarton.IO.IOUtils.CreateProtectedTempDir();
     try {
@@ -334,7 +334,7 @@ public class TestIOUtils {
     }
   }
 
-  internal virtual void testCreateProtectedTempFilePermissions() {
+  internal virtual void TestCreateProtectedTempFilePermissions() {
     global::DripSharp.Runtime.JavaPath tempFile
       = global::DripSharp.PdfCarton.IO.IOUtils.CreateProtectedTempFile((global::DripSharp.Runtime.JavaPath)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "perm"),
@@ -370,7 +370,7 @@ public class TestIOUtils {
     }
   }
 
-  internal virtual void testCreateProtectedTempFileMultiple() {
+  internal virtual void TestCreateProtectedTempFileMultiple() {
     global::DripSharp.Runtime.JavaPath tempFile1
       = global::DripSharp.PdfCarton.IO.IOUtils.CreateProtectedTempFile((global::DripSharp.Runtime.JavaPath)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "test1"),
@@ -395,7 +395,7 @@ public class TestIOUtils {
     }
   }
 
-  internal virtual void testCreateProtectedTempFileNullSuffix() {
+  internal virtual void TestCreateProtectedTempFileNullSuffix() {
     global::DripSharp.Runtime.JavaPath tempFile
       = global::DripSharp.PdfCarton.IO.IOUtils.CreateProtectedTempFile((global::DripSharp.Runtime.JavaPath)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "test"), (string)default!);
@@ -411,7 +411,7 @@ public class TestIOUtils {
     }
   }
 
-  internal virtual void testCreateProtectedTempFileWriteable() {
+  internal virtual void TestCreateProtectedTempFileWriteable() {
     global::DripSharp.Runtime.JavaPath tempFile
       = global::DripSharp.PdfCarton.IO.IOUtils.CreateProtectedTempFile((global::DripSharp.Runtime.JavaPath)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "writable"),
@@ -435,7 +435,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_4003882313_f4391127d310a4a7() {
     try {
-      this.testCloseAndLogExceptionCloseThrows();
+      this.TestCloseAndLogExceptionCloseThrows();
     } finally {
     }
   }
@@ -443,7 +443,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_3352401686_72a83b4d18574cb9() {
     try {
-      this.testCloseAndLogExceptionPreservesInitialException();
+      this.TestCloseAndLogExceptionPreservesInitialException();
     } finally {
     }
   }
@@ -451,7 +451,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_2396721383_c0bc7415dabbe92c() {
     try {
-      this.testCloseAndLogExceptionSuccess();
+      this.TestCloseAndLogExceptionSuccess();
     } finally {
     }
   }
@@ -459,7 +459,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_2491897691_9d8b80106727861c() {
     try {
-      this.testCloseQuietly();
+      this.TestCloseQuietly();
     } finally {
     }
   }
@@ -467,7 +467,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_3358288770_66e64306f3d9e923() {
     try {
-      this.testCloseQuietlyNull();
+      this.TestCloseQuietlyNull();
     } finally {
     }
   }
@@ -475,7 +475,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_3529511441_0a70595b6181f22e() {
     try {
-      this.testCloseQuietlySuppressesException();
+      this.TestCloseQuietlySuppressesException();
     } finally {
     }
   }
@@ -483,7 +483,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_1000197927_e9ea241370edac44() {
     try {
-      this.testCopy();
+      this.TestCopy();
     } finally {
     }
   }
@@ -491,7 +491,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_0003679846_6d95e4398b7f01c5() {
     try {
-      this.testCopyEmpty();
+      this.TestCopyEmpty();
     } finally {
     }
   }
@@ -499,7 +499,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_0009788500_1b5697ce452277b5() {
     try {
-      this.testCopyLarge();
+      this.TestCopyLarge();
     } finally {
     }
   }
@@ -507,7 +507,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_1668045255_cb082bd728295291() {
     try {
-      this.testCreateMemoryOnlyStreamCache();
+      this.TestCreateMemoryOnlyStreamCache();
     } finally {
     }
   }
@@ -515,7 +515,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_1258969305_a87db13149db0bb6() {
     try {
-      this.testCreateProtectedTempDir();
+      this.TestCreateProtectedTempDir();
     } finally {
     }
   }
@@ -523,7 +523,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_0000489993_e8103791d77d7fc5() {
     try {
-      this.testCreateProtectedTempDirMultiple();
+      this.TestCreateProtectedTempDirMultiple();
     } finally {
     }
   }
@@ -531,7 +531,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_2283827691_cbaffac0453caad0() {
     try {
-      this.testCreateProtectedTempDirPermissions();
+      this.TestCreateProtectedTempDirPermissions();
     } finally {
     }
   }
@@ -539,7 +539,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_3560238428_73ed6f0e442f1a44() {
     try {
-      this.testCreateProtectedTempFileDefaultDir();
+      this.TestCreateProtectedTempFileDefaultDir();
     } finally {
     }
   }
@@ -547,7 +547,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_3503752416_9f1bde4e353e4abb() {
     try {
-      this.testCreateProtectedTempFileMultiple();
+      this.TestCreateProtectedTempFileMultiple();
     } finally {
     }
   }
@@ -555,7 +555,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_0519705224_fc6810b393fb7d3a() {
     try {
-      this.testCreateProtectedTempFileNullSuffix();
+      this.TestCreateProtectedTempFileNullSuffix();
     } finally {
     }
   }
@@ -563,7 +563,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_0269378484_94df9d1da6e7a68e() {
     try {
-      this.testCreateProtectedTempFilePermissions();
+      this.TestCreateProtectedTempFilePermissions();
     } finally {
     }
   }
@@ -571,7 +571,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_2067801997_a67139cdd3b36906() {
     try {
-      this.testCreateProtectedTempFileSpecifiedDir();
+      this.TestCreateProtectedTempFileSpecifiedDir();
     } finally {
     }
   }
@@ -579,7 +579,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_1042309353_0f1b91d54543ff14() {
     try {
-      this.testCreateProtectedTempFileWriteable();
+      this.TestCreateProtectedTempFileWriteable();
     } finally {
     }
   }
@@ -587,7 +587,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_1914606328_ad1d10fd7b93b952() {
     try {
-      this.testCreateTempFileOnlyStreamCache();
+      this.TestCreateTempFileOnlyStreamCache();
     } finally {
     }
   }
@@ -595,7 +595,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_2155264764_50616d0e829ed092() {
     try {
-      this.testPopulateBuffer();
+      this.TestPopulateBuffer();
     } finally {
     }
   }
@@ -603,7 +603,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_1890736049_49b4cdd65269cdba() {
     try {
-      this.testPopulateBufferEmpty();
+      this.TestPopulateBufferEmpty();
     } finally {
     }
   }
@@ -611,7 +611,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_3081954820_06b64a0db61ef32a() {
     try {
-      this.testToByteArray();
+      this.TestToByteArray();
     } finally {
     }
   }
@@ -619,7 +619,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_3439317417_e03f60c562d13a25() {
     try {
-      this.testToByteArrayEmpty();
+      this.TestToByteArrayEmpty();
     } finally {
     }
   }
@@ -627,7 +627,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_3445426071_fc9ba39d9930386b() {
     try {
-      this.testToByteArrayLarge();
+      this.TestToByteArrayLarge();
     } finally {
     }
   }
@@ -635,7 +635,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_1550605021_f4824e70a8f0231a() {
     try {
-      this.testUnmapHeapBuffer();
+      this.TestUnmapHeapBuffer();
     } finally {
     }
   }
@@ -643,7 +643,7 @@ public class TestIOUtils {
   [Xunit.Fact]
   public void __Upstream_1070576600_65e8eab50b1f5f74() {
     try {
-      this.testUnmapNull();
+      this.TestUnmapNull();
     } finally {
     }
   }

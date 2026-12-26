@@ -27,74 +27,74 @@ public sealed class Standard14Fonts {
     GENERIC_FONTS
       = new global::System.Collections.Generic.Dictionary<global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName,
       global::DripSharp.PdfCarton.Fonts.FontBoxFont>(); {
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Courier);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.CourierBold);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.CourierBoldOblique);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.CourierOblique);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaBold);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaBoldOblique);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaOblique);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesRoman);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesBold);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesBoldItalic);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesItalic);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Symbol);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.ZapfDingbats);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("CourierCourierNew",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Courier);
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.CourierBold);
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.CourierBoldOblique);
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.CourierOblique);
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica);
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaBold);
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaBoldOblique);
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaOblique);
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesRoman);
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesBold);
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesBoldItalic);
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesItalic);
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Symbol);
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.ZapfDingbats);
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("CourierCourierNew",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Courier);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("CourierNew",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("CourierNew",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Courier);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("CourierNew,Italic",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("CourierNew,Italic",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.CourierOblique);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("CourierNew,Bold",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("CourierNew,Bold",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.CourierBold);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("CourierNew,BoldItalic",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("CourierNew,BoldItalic",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.CourierBoldOblique);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("Arial",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("Arial",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("Arial,Italic",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("Arial,Italic",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaOblique);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("Arial,Bold",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("Arial,Bold",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaBold);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("Arial,BoldItalic",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("Arial,BoldItalic",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaBoldOblique);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("TimesNewRoman",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("TimesNewRoman",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesRoman);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("TimesNewRoman,Italic",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("TimesNewRoman,Italic",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesItalic);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("TimesNewRoman,Bold",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("TimesNewRoman,Bold",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesBold);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("TimesNewRoman,BoldItalic",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("TimesNewRoman,BoldItalic",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesBoldItalic);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("Symbol,Italic",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("Symbol,Italic",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Symbol);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("Symbol,Bold",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("Symbol,Bold",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Symbol);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("Symbol,BoldItalic",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("Symbol,BoldItalic",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Symbol);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("Times",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("Times",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesRoman);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("Times,Italic",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("Times,Italic",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesItalic);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("Times,Bold",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("Times,Bold",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesBold);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("Times,BoldItalic",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("Times,BoldItalic",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesBoldItalic);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("ArialMT",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("ArialMT",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("Arial-ItalicMT",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("Arial-ItalicMT",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaOblique);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("Arial-BoldMT",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("Arial-BoldMT",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaBold);
-      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.mapName("Arial-BoldItalicMT",
+      global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.MapName("Arial-BoldItalicMT",
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaBoldOblique);
     }
   }
 
   private Standard14Fonts() {}
 
-  private static void loadMetrics(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName fontName) {
+  private static void LoadMetrics(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName fontName) {
     string resourceName
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("/org/apache/pdfbox/resources/afm/",
       fontName.GetName()), ".afm");
@@ -122,12 +122,12 @@ public sealed class Standard14Fonts {
     }
   }
 
-  private static void mapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName baseName) {
+  private static void MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName baseName) {
     global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.ALIASES,
       baseName.GetName(), baseName);
   }
 
-  private static void mapName(string alias,
+  private static void MapName(string alias,
     global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName baseName) {
     global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.ALIASES,
       alias, baseName);
@@ -146,7 +146,7 @@ public sealed class Standard14Fonts {
         if ((global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FONTS,
           baseName) == default!)) {
           try {
-            global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.loadMetrics(baseName);
+            global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.LoadMetrics(baseName);
           } catch (global::System.IO.IOException e) {
             throw new global::System.ArgumentException(null, e);
           }
@@ -171,7 +171,7 @@ public sealed class Standard14Fonts {
       fontName);
   }
 
-  private static global::DripSharp.PdfCarton.Fonts.FontBoxFont getMappedFont(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName baseName) {
+  private static global::DripSharp.PdfCarton.Fonts.FontBoxFont GetMappedFont(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName baseName) {
     if (!global::DripSharp.Runtime.JavaCompat.MapContainsKey(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GENERIC_FONTS,
       baseName)) {
       lock (global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GENERIC_FONTS) {
@@ -192,16 +192,16 @@ public sealed class Standard14Fonts {
     string glyphName) {
     if (!global::DripSharp.Runtime.JavaCompat.Equals(glyphName, ".notdef")) {
       global::DripSharp.PdfCarton.Fonts.FontBoxFont mappedFont
-        = global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.getMappedFont(baseName);
+        = global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GetMappedFont(baseName);
       if ((mappedFont != default!)) {
         if (mappedFont.HasGlyph(glyphName)) {
           return mappedFont.GetPath(glyphName);
         }
         string unicodes
-          = global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.getGlyphList(baseName).ToUnicode(glyphName);
+          = global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GetGlyphList(baseName).ToUnicode(glyphName);
         if (((unicodes != default!) && (unicodes.Length == 1))) {
           string uniName__286_28
-            = global::DripSharp.PdfCarton.PdModel.Font.UniUtil.getUniNameOfCodePoint(global::DripSharp.Runtime.JavaCompat.CodePointAt(unicodes,
+            = global::DripSharp.PdfCarton.PdModel.Font.UniUtil.GetUniNameOfCodePoint(global::DripSharp.Runtime.JavaCompat.CodePointAt(unicodes,
             0));
           if (mappedFont.HasGlyph(uniName__286_28)) {
             return mappedFont.GetPath(uniName__286_28);
@@ -213,7 +213,7 @@ public sealed class Standard14Fonts {
             glyphName);
           if ((code != default!)) {
             string uniName__297_32
-              = global::DripSharp.PdfCarton.PdModel.Font.UniUtil.getUniNameOfCodePoint(unchecked((global::DripSharp.Runtime.JavaCompat.Unbox(code)
+              = global::DripSharp.PdfCarton.PdModel.Font.UniUtil.GetUniNameOfCodePoint(unchecked((global::DripSharp.Runtime.JavaCompat.Unbox(code)
               + 61440)));
             if (mappedFont.HasGlyph(uniName__297_32)) {
               return mappedFont.GetPath(uniName__297_32);
@@ -225,7 +225,7 @@ public sealed class Standard14Fonts {
     return global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList getGlyphList(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName baseName) {
+  private static global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList GetGlyphList(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName baseName) {
     return ((global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.ZapfDingbats
       == baseName) ? global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.GetZapfDingbats()
       : global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.GetAdobeGlyphList());
@@ -316,9 +316,9 @@ public sealed class Standard14Fonts {
       return this.name;
     }
 
-    public static FontName[] values()
+    public static FontName[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<FontName>();
-    public static FontName valueOf(string name)
+    public static FontName ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<FontName>(name);
   }
 }

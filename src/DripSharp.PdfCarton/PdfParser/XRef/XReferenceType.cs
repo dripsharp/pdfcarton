@@ -34,9 +34,9 @@ public sealed class XReferenceType {
     return this.numericValue;
   }
 
-  public static XReferenceType[] values()
+  public static XReferenceType[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<XReferenceType>();
-  public static XReferenceType valueOf(string name)
+  public static XReferenceType ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<XReferenceType>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

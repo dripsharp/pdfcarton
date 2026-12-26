@@ -142,16 +142,16 @@ public class PDStream : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
   }
 
   public virtual global::System.Collections.Generic.IList<object> GetDecodeParms() {
-    return this.internalGetDecodeParams(global::DripSharp.PdfCarton.Cos.COSName.DecodeParms,
+    return this.InternalGetDecodeParams(global::DripSharp.PdfCarton.Cos.COSName.DecodeParms,
       global::DripSharp.PdfCarton.Cos.COSName.Dp);
   }
 
   public virtual global::System.Collections.Generic.IList<object> GetFileDecodeParams() {
-    return this.internalGetDecodeParams(global::DripSharp.PdfCarton.Cos.COSName.FDecodeParms,
+    return this.InternalGetDecodeParams(global::DripSharp.PdfCarton.Cos.COSName.FDecodeParms,
       (global::DripSharp.PdfCarton.Cos.COSName)default!);
   }
 
-  private global::System.Collections.Generic.IList<object> internalGetDecodeParams(global::DripSharp.PdfCarton.Cos.COSName name1,
+  private global::System.Collections.Generic.IList<object> InternalGetDecodeParams(global::DripSharp.PdfCarton.Cos.COSName name1,
     global::DripSharp.PdfCarton.Cos.COSName name2) {
     global::DripSharp.PdfCarton.Cos.COSBase dp = this.stream.GetDictionaryObject(name1, name2);
     if ((dp is global::DripSharp.PdfCarton.Cos.COSDictionary)) {

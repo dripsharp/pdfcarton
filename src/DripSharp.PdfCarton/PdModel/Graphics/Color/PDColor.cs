@@ -23,7 +23,7 @@ public sealed class PDColor {
     if (((array.Size() > 0) && (array.Get(unchecked((array.Size()
       - 1))) is global::DripSharp.PdfCarton.Cos.COSName))) {
       this.components = new float[unchecked((array.Size() - 1))];
-      this.initComponents(array);
+      this.InitComponents(array);
       global::DripSharp.PdfCarton.Cos.COSBase @base = array.Get(unchecked((array.Size() - 1)));
       if ((@base is global::DripSharp.PdfCarton.Cos.COSName)) {
         this.patternName = (global::DripSharp.PdfCarton.Cos.COSName)(@base!);
@@ -35,13 +35,13 @@ public sealed class PDColor {
       }
     } else {
       this.components = new float[array.Size()];
-      this.initComponents(array);
+      this.InitComponents(array);
       this.patternName = default!;
     }
     this.colorSpace = colorSpace;
   }
 
-  private void initComponents(global::DripSharp.PdfCarton.Cos.COSArray array) {
+  private void InitComponents(global::DripSharp.PdfCarton.Cos.COSArray array) {
     for (int i = 0; (i < this.components.Length); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase @base = array.Get(i);
       if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {

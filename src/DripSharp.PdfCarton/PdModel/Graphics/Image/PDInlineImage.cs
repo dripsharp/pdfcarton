@@ -73,7 +73,7 @@ public sealed class PDInlineImage : global::DripSharp.PdfCarton.PdModel.Graphics
       = this.parameters.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Cs,
       global::DripSharp.PdfCarton.Cos.COSName.Colorspace);
     if ((cs != default!)) {
-      return this.createColorSpace(cs);
+      return this.CreateColorSpace(cs);
     } else {
       if (this.IsStencil()) {
         return global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance;
@@ -83,7 +83,7 @@ public sealed class PDInlineImage : global::DripSharp.PdfCarton.PdModel.Graphics
     }
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSBase toLongName(global::DripSharp.PdfCarton.Cos.COSBase cs) {
+  private global::DripSharp.PdfCarton.Cos.COSBase ToLongName(global::DripSharp.PdfCarton.Cos.COSBase cs) {
     if (global::DripSharp.PdfCarton.Cos.COSName.Rgb.Equals(cs)) {
       return global::DripSharp.PdfCarton.Cos.COSName.Devicergb;
     }
@@ -96,9 +96,9 @@ public sealed class PDInlineImage : global::DripSharp.PdfCarton.PdModel.Graphics
     return cs;
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace createColorSpace(global::DripSharp.PdfCarton.Cos.COSBase cs) {
+  private global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace CreateColorSpace(global::DripSharp.PdfCarton.Cos.COSBase cs) {
     if ((cs is global::DripSharp.PdfCarton.Cos.COSName)) {
-      return global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace.Create(this.toLongName(cs),
+      return global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace.Create(this.ToLongName(cs),
         this.resources);
     }
     if (((cs is global::DripSharp.PdfCarton.Cos.COSArray)
@@ -112,7 +112,7 @@ public sealed class PDInlineImage : global::DripSharp.PdfCarton.PdModel.Graphics
           = new global::DripSharp.PdfCarton.Cos.COSArray();
         dstArray.AddAll(srcArray);
         dstArray.Set(0, global::DripSharp.PdfCarton.Cos.COSName.Indexed);
-        dstArray.Set(1, this.toLongName(srcArray.Get(1)));
+        dstArray.Set(1, this.ToLongName(srcArray.Get(1)));
         return global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace.Create(dstArray,
           this.resources);
       }

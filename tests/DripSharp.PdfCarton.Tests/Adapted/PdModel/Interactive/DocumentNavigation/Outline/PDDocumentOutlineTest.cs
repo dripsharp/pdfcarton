@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline;
 
 public class PDDocumentOutlineTest {
-  internal virtual void outlinesCountShouldNotBeNegative() {
+  internal virtual void OutlinesCountShouldNotBeNegative() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDDocumentOutline outline
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDDocumentOutline();
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem firstLevelChild
@@ -23,7 +23,7 @@ public class PDDocumentOutlineTest {
       outline.GetOpenCount())));
   }
 
-  internal virtual void outlinesCount() {
+  internal virtual void OutlinesCount() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDDocumentOutline outline
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDDocumentOutline();
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem root
@@ -44,7 +44,7 @@ public class PDDocumentOutlineTest {
   [Xunit.Fact]
   public void __Upstream_0258408222_d079344bdb0e9aea() {
     try {
-      this.outlinesCount();
+      this.OutlinesCount();
     } finally {
     }
   }
@@ -52,7 +52,7 @@ public class PDDocumentOutlineTest {
   [Xunit.Fact]
   public void __Upstream_1084531162_52d2f24cc3f98843() {
     try {
-      this.outlinesCountShouldNotBeNegative();
+      this.OutlinesCountShouldNotBeNegative();
     } finally {
     }
   }

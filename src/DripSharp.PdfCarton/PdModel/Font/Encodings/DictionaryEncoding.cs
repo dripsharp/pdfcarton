@@ -42,7 +42,7 @@ public class DictionaryEncoding : global::DripSharp.PdfCarton.PdModel.Font.Encod
       string>(this.baseEncoding.CodeToName));
     global::DripSharp.Runtime.JavaCompat.MapPutAll(base.Inverted,
       global::DripSharp.Runtime.JavaCompat.CastDictionary<string, int>(this.baseEncoding.Inverted));
-    this.applyDifferences();
+    this.ApplyDifferences();
   }
 
   public DictionaryEncoding(global::DripSharp.PdfCarton.Cos.COSDictionary fontEncoding) {
@@ -67,7 +67,7 @@ public class DictionaryEncoding : global::DripSharp.PdfCarton.PdModel.Font.Encod
     } else {
       this.baseEncoding = default!;
     }
-    this.applyDifferences();
+    this.ApplyDifferences();
   }
 
   public DictionaryEncoding(global::DripSharp.PdfCarton.Cos.COSDictionary fontEncoding,
@@ -101,10 +101,10 @@ public class DictionaryEncoding : global::DripSharp.PdfCarton.PdModel.Font.Encod
       string>(this.baseEncoding.CodeToName));
     global::DripSharp.Runtime.JavaCompat.MapPutAll(base.Inverted,
       global::DripSharp.Runtime.JavaCompat.CastDictionary<string, int>(this.baseEncoding.Inverted));
-    this.applyDifferences();
+    this.ApplyDifferences();
   }
 
-  private void applyDifferences() {
+  private void ApplyDifferences() {
     global::DripSharp.PdfCarton.Cos.COSArray diffArray
       = this.encoding.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Differences);
     if ((diffArray == default!)) {

@@ -26,20 +26,20 @@ public sealed class PdfaExtensionHelper {
       global::System.Xml.XmlAttribute attr
         = (global::System.Xml.XmlAttribute)(global::DripSharp.Runtime.JavaCompat.XmlAttributeItem(nnm,
         i)!);
-      global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.checkNamespaceDeclaration(attr,
+      global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.CheckNamespaceDeclaration(attr,
         typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema));
-      global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.checkNamespaceDeclaration(attr,
+      global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.CheckNamespaceDeclaration(attr,
         typeof(global::DripSharp.PdfCarton.Xmp.Types.PDFAFieldType));
-      global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.checkNamespaceDeclaration(attr,
+      global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.CheckNamespaceDeclaration(attr,
         typeof(global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType));
-      global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.checkNamespaceDeclaration(attr,
+      global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.CheckNamespaceDeclaration(attr,
         typeof(global::DripSharp.PdfCarton.Xmp.Types.PDFASchemaType));
-      global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.checkNamespaceDeclaration(attr,
+      global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.CheckNamespaceDeclaration(attr,
         typeof(global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType));
     }
   }
 
-  private static void checkNamespaceDeclaration(global::System.Xml.XmlAttribute attr,
+  private static void CheckNamespaceDeclaration(global::System.Xml.XmlAttribute attr,
     global::System.Type clz) {
     if ((global::DripSharp.Runtime.JavaCompat.XmlNodePrefix(attr) == default!)) {
       return;
@@ -92,7 +92,7 @@ public sealed class PdfaExtensionHelper {
         global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty sp = pes.GetSchemasProperty();
         foreach (global::DripSharp.PdfCarton.Xmp.Types.AbstractField af in sp.GetAllProperties()) {
           if ((af is global::DripSharp.PdfCarton.Xmp.Types.PDFASchemaType)) {
-            global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.populatePDFASchemaType(meta,
+            global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.PopulatePDFASchemaType(meta,
               (global::DripSharp.PdfCarton.Xmp.Types.PDFASchemaType)(af!), tm, strictParsing);
           }
         }
@@ -100,11 +100,11 @@ public sealed class PdfaExtensionHelper {
     }
   }
 
-  private static void populatePDFASchemaType(global::DripSharp.PdfCarton.Xmp.XMPMetadata meta,
+  private static void PopulatePDFASchemaType(global::DripSharp.PdfCarton.Xmp.XMPMetadata meta,
     global::DripSharp.PdfCarton.Xmp.Types.PDFASchemaType st,
     global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm, bool strictParsing) {
     string namespaceUri = st.GetNamespaceURI();
-    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.requireNonNull(namespaceUri, ()
+    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.RequireNonNull(namespaceUri, ()
       => "Missing pdfaSchema:namespaceURI in type definition");
     namespaceUri = global::DripSharp.Runtime.JavaCompat.StringTrim(namespaceUri);
     string prefix = st.GetPrefixValue();
@@ -118,7 +118,7 @@ public sealed class PdfaExtensionHelper {
     if ((valueTypes != default!)) {
       foreach (global::DripSharp.PdfCarton.Xmp.Types.AbstractField af2__168_32 in valueTypes.GetAllProperties()) {
         if ((af2__168_32 is global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType)) {
-          global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.populatePDFAType(meta,
+          global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.PopulatePDFAType(meta,
             (global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType)(af2__168_32!), tm);
         }
       }
@@ -126,37 +126,37 @@ public sealed class PdfaExtensionHelper {
     if (((properties == default!) && !strictParsing)) {
       return;
     }
-    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.requireNonNull(properties, ()
+    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.RequireNonNull(properties, ()
       => "Missing pdfaSchema:property in type definition");
     foreach (global::DripSharp.PdfCarton.Xmp.Types.AbstractField af2__182_28 in properties.GetAllProperties()) {
       if ((af2__182_28 is global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType)) {
-        global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.populatePDFAPropertyType((global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType)(af2__182_28!),
+        global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.PopulatePDFAPropertyType((global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType)(af2__182_28!),
           tm, xsf);
       }
     }
   }
 
-  private static void populatePDFAPropertyType(global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType property,
+  private static void PopulatePDFAPropertyType(global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType property,
     global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm,
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaFactory xsf) {
     string pname = property.GetName();
     string ptype = property.GetValueType();
-    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.requireNonNull(pname, ()
+    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.RequireNonNull(pname, ()
       => global::DripSharp.Runtime.JavaCompat.JavaStringFormat("Missing field '%s' in property definition",
       global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType.Name));
-    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.requireNonNull(ptype, ()
+    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.RequireNonNull(ptype, ()
       => global::DripSharp.Runtime.JavaCompat.JavaStringFormat("Missing field '%s' in property definition",
       global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType.Valuetype));
-    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.requireNonNull(property.GetDescription(),
+    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.RequireNonNull(property.GetDescription(),
       ()
       => global::DripSharp.Runtime.JavaCompat.JavaStringFormat("Missing field '%s' in property definition",
       global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType.Description));
-    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.requireNonNull(property.GetCategory(),
+    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.RequireNonNull(property.GetCategory(),
       ()
       => global::DripSharp.Runtime.JavaCompat.JavaStringFormat("Missing field '%s' in property definition",
       global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType.Category));
     global::DripSharp.PdfCarton.Xmp.Types.PropertyType pt
-      = global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.transformValueType(tm, ptype);
+      = global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.TransformValueType(tm, ptype);
     if ((pt == default!)) {
       throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.NoValueType,
         global::DripSharp.Runtime.JavaCompat.Concat("Unknown property value type : ",
@@ -176,22 +176,22 @@ public sealed class PdfaExtensionHelper {
     }
   }
 
-  private static void populatePDFAType(global::DripSharp.PdfCarton.Xmp.XMPMetadata meta,
+  private static void PopulatePDFAType(global::DripSharp.PdfCarton.Xmp.XMPMetadata meta,
     global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType type,
     global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm) {
     string ttype = type.GetType();
     string tns = type.GetNamespaceURI();
     string tprefix = type.GetPrefixValue();
-    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.requireNonNull(ttype, ()
+    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.RequireNonNull(ttype, ()
       => global::DripSharp.Runtime.JavaCompat.JavaStringFormat("Missing field '%s' in type definition",
       global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType.Type));
-    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.requireNonNull(tns, ()
+    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.RequireNonNull(tns, ()
       => global::DripSharp.Runtime.JavaCompat.JavaStringFormat("Missing field '%s' in type definition",
       global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType.NsUri));
-    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.requireNonNull(tprefix, ()
+    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.RequireNonNull(tprefix, ()
       => global::DripSharp.Runtime.JavaCompat.JavaStringFormat("Missing field '%s' in type definition",
       global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType.Prefix));
-    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.requireNonNull(type.GetDescription(), ()
+    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.RequireNonNull(type.GetDescription(), ()
       => global::DripSharp.Runtime.JavaCompat.JavaStringFormat("Missing field '%s' in type definition",
       global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType.Description));
     global::DripSharp.PdfCarton.Xmp.Types.DefinedStructuredType structuredType
@@ -203,7 +203,7 @@ public sealed class PdfaExtensionHelper {
         = fields.GetAllProperties();
       foreach (global::DripSharp.PdfCarton.Xmp.Types.AbstractField af3 in definedFields) {
         if ((af3 is global::DripSharp.PdfCarton.Xmp.Types.PDFAFieldType)) {
-          global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.populatePDFAFieldType((global::DripSharp.PdfCarton.Xmp.Types.PDFAFieldType)(af3!),
+          global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.PopulatePDFAFieldType((global::DripSharp.PdfCarton.Xmp.Types.PDFAFieldType)(af3!),
             structuredType);
         }
       }
@@ -215,23 +215,23 @@ public sealed class PdfaExtensionHelper {
     tm.AddToDefinedStructuredTypes(ttype, tns, pm);
   }
 
-  private static void populatePDFAFieldType(global::DripSharp.PdfCarton.Xmp.Types.PDFAFieldType field,
+  private static void PopulatePDFAFieldType(global::DripSharp.PdfCarton.Xmp.Types.PDFAFieldType field,
     global::DripSharp.PdfCarton.Xmp.Types.DefinedStructuredType structuredType) {
     string fName = field.GetName();
     string fValueType = field.GetValueType();
-    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.requireNonNull(fName, ()
+    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.RequireNonNull(fName, ()
       => global::DripSharp.Runtime.JavaCompat.JavaStringFormat("Missing field '%s' in field definition",
       global::DripSharp.PdfCarton.Xmp.Types.PDFAFieldType.Name));
-    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.requireNonNull(field.GetDescription(),
+    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.RequireNonNull(field.GetDescription(),
       ()
       => global::DripSharp.Runtime.JavaCompat.JavaStringFormat("Missing field '%s' in field definition",
       global::DripSharp.PdfCarton.Xmp.Types.PDFAFieldType.Description));
-    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.requireNonNull(fValueType, ()
+    global::DripSharp.PdfCarton.Xmp.Xml.PdfaExtensionHelper.RequireNonNull(fValueType, ()
       => global::DripSharp.Runtime.JavaCompat.JavaStringFormat("Missing field '%s' in field definition",
       global::DripSharp.PdfCarton.Xmp.Types.PDFAFieldType.Valuetype));
     try {
       global::DripSharp.PdfCarton.Xmp.Types.Types fValue
-        = global::DripSharp.PdfCarton.Xmp.Types.Types.valueOf(fValueType);
+        = global::DripSharp.PdfCarton.Xmp.Types.Types.ValueOf(fValueType);
       structuredType.AddProperty(fName,
         global::DripSharp.PdfCarton.Xmp.Types.TypeMapping.CreatePropertyType(fValue,
         global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple));
@@ -242,7 +242,7 @@ public sealed class PdfaExtensionHelper {
     }
   }
 
-  private static global::DripSharp.PdfCarton.Xmp.Types.PropertyType transformValueType(global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm,
+  private static global::DripSharp.PdfCarton.Xmp.Types.PropertyType TransformValueType(global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm,
     string valueType) {
     if (global::DripSharp.Runtime.JavaCompat.Equals("Lang Alt", valueType)) {
       return global::DripSharp.PdfCarton.Xmp.Types.TypeMapping.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt,
@@ -287,8 +287,8 @@ public sealed class PdfaExtensionHelper {
     string vt = valueType.Substring(unchecked((pos + 1)));
     global::DripSharp.PdfCarton.Xmp.Types.Types type = default!;
     try {
-      type = ((pos < 0) ? global::DripSharp.PdfCarton.Xmp.Types.Types.valueOf(valueType)
-        : global::DripSharp.PdfCarton.Xmp.Types.Types.valueOf(vt));
+      type = ((pos < 0) ? global::DripSharp.PdfCarton.Xmp.Types.Types.ValueOf(valueType)
+        : global::DripSharp.PdfCarton.Xmp.Types.Types.ValueOf(vt));
     } catch (global::System.ArgumentException) {
       if (tm.IsDefinedType(vt)) {
         type = global::DripSharp.PdfCarton.Xmp.Types.Types.DefinedType;
@@ -297,7 +297,7 @@ public sealed class PdfaExtensionHelper {
     return global::DripSharp.PdfCarton.Xmp.Types.TypeMapping.CreatePropertyType(type!, card);
   }
 
-  private static void requireNonNull(object value, global::System.Func<string> message) {
+  private static void RequireNonNull(object value, global::System.Func<string> message) {
     if ((value == default!)) {
       throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.RequiredProperty,
         message());

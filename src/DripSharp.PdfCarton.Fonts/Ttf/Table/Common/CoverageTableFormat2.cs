@@ -16,7 +16,7 @@ public class CoverageTableFormat2
   public CoverageTableFormat2(int coverageFormat,
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.RangeRecord[] rangeRecords)
   : base(coverageFormat,
-    global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.CoverageTableFormat2.getRangeRecordsAsArray(rangeRecords)) {
+    global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.CoverageTableFormat2.GetRangeRecordsAsArray(rangeRecords)) {
     this.rangeRecords = rangeRecords;
   }
 
@@ -24,7 +24,7 @@ public class CoverageTableFormat2
     return this.rangeRecords;
   }
 
-  private static int[] getRangeRecordsAsArray(global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.RangeRecord[] rangeRecords) {
+  private static int[] GetRangeRecordsAsArray(global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.RangeRecord[] rangeRecords) {
     global::System.Collections.Generic.IList<int> glyphIds
       = new global::System.Collections.Generic.List<int>();
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.RangeRecord rangeRecord in rangeRecords) {

@@ -142,7 +142,7 @@ internal class SoftMask : global::DripSharp.PdfCarton.Drawing.IPaint {
             int g = gray[unchecked((x - left))];
             factor = this.factors[g];
             if (float.IsNaN(factor)) {
-              factor = this.transfer(g, outside);
+              factor = this.Transfer(g, outside);
               this.factors[g] = factor;
             }
           }
@@ -154,7 +154,7 @@ internal class SoftMask : global::DripSharp.PdfCarton.Drawing.IPaint {
       return outputRaster;
     }
 
-    private float transfer(int gray, float outside) {
+    private float Transfer(int gray, float outside) {
       try {
         return this.__outer.transferFunction.Eval(new float[] { (gray / (float)255.0F) })[0];
       } catch (global::System.IO.IOException ex) {

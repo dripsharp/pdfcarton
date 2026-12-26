@@ -33,15 +33,15 @@ public class PfbParser {
   }
 
   public PfbParser(global::System.IO.Stream @in) {
-    byte[] pfb = this.readFully(@in);
-    this.parsePfb(pfb);
+    byte[] pfb = this.ReadFully(@in);
+    this.ParsePfb(pfb);
   }
 
   public PfbParser(byte[] bytes) {
-    this.parsePfb(bytes);
+    this.ParsePfb(bytes);
   }
 
-  private void parsePfb(byte[] pfb) {
+  private void ParsePfb(byte[] pfb) {
     if ((pfb.Length < global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.PFB_HEADER_LENGTH)) {
       throw new global::System.IO.IOException("PFB header missing");
     }
@@ -149,7 +149,7 @@ public class PfbParser {
     }
   }
 
-  private byte[] readFully(global::System.IO.Stream @in) {
+  private byte[] ReadFully(global::System.IO.Stream @in) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream @out
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     byte[] tmpbuf = new byte[global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.BUFFER_SIZE];

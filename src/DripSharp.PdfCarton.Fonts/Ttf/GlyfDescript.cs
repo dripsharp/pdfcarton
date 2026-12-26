@@ -39,7 +39,7 @@ public abstract class GlyfDescript : global::DripSharp.PdfCarton.Fonts.Ttf.Glyph
     return this.instructions;
   }
 
-  internal virtual void readInstructions(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream bais,
+  internal virtual void ReadInstructions(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream bais,
     int count) {
     this.instructions = bais.ReadUnsignedByteArray(count);
   }

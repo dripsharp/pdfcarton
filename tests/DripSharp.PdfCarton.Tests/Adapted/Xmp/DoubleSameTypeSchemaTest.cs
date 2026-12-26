@@ -8,7 +8,7 @@ public class DoubleSameTypeSchemaTest {
   private readonly global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
     = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
 
-  internal virtual void testDoubleDublinCore() {
+  internal virtual void TestDoubleDublinCore() {
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc1
       = this.metadata.CreateAndAddDublinCoreSchema();
     string ownPrefix = "test";
@@ -56,7 +56,7 @@ public class DoubleSameTypeSchemaTest {
   [Xunit.Fact]
   public void __Upstream_1343937058_41b497e61185a983() {
     try {
-      this.testDoubleDublinCore();
+      this.TestDoubleDublinCore();
     } finally {
     }
   }

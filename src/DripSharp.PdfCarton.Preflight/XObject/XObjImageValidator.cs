@@ -73,7 +73,7 @@ public class XObjImageValidator
       = this.Xobject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.BitsPerComponent);
     global::DripSharp.PdfCarton.Cos.COSBase mask
       = this.Xobject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Mask);
-    if (this.isImageMaskTrue()) {
+    if (this.IsImageMaskTrue()) {
       if (((csImg != default!) || (mask != default!))) {
         base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorGraphicUnexpectedKey,
           "ImageMask entry is true, ColorSpace and Mask are forbidden."));
@@ -105,7 +105,7 @@ public class XObjImageValidator
     }
   }
 
-  private bool isImageMaskTrue() {
+  private bool IsImageMaskTrue() {
     global::DripSharp.PdfCarton.Cos.COSBase imgMask = this.Xobject.GetItem("ImageMask");
     if ((imgMask is global::DripSharp.PdfCarton.Cos.COSBoolean)) {
       return ((global::DripSharp.PdfCarton.Cos.COSBoolean)(imgMask!)).GetValue();

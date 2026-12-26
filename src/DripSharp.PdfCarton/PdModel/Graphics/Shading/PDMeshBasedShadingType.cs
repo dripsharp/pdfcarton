@@ -17,7 +17,7 @@ public abstract class PDMeshBasedShadingType
 
   }
 
-  internal global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Patch> collectPatches(global::SkiaSharp.SKMatrix xform,
+  internal global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Patch> CollectPatches(global::SkiaSharp.SKMatrix xform,
     global::DripSharp.PdfCarton.Util.Matrix matrix, int controlPoints) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.GetCOSObject();
     if (!((dict is global::DripSharp.PdfCarton.Cos.COSStream))) {
@@ -179,19 +179,19 @@ public abstract class PDMeshBasedShadingType
         (global::System.Exception)ex, global::DripSharp.Runtime.JavaCompat.StringValueOf("EOF"));
       return default!;
     }
-    return this.generatePatch(points, color);
+    return this.GeneratePatch(points, color);
   }
 
-  protected internal abstract global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Patch generatePatch(global::DripSharp.PdfCarton.Drawing.Point2D[] points,
+  protected internal abstract global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Patch GeneratePatch(global::DripSharp.PdfCarton.Drawing.Point2D[] points,
     float[][] color);
 
   public abstract override global::SkiaSharp.SKRect GetBounds(global::SkiaSharp.SKMatrix xform,
     global::DripSharp.PdfCarton.Util.Matrix matrix);
 
-  internal virtual global::SkiaSharp.SKRect getBounds(global::SkiaSharp.SKMatrix xform,
+  internal virtual global::SkiaSharp.SKRect GetBounds(global::SkiaSharp.SKMatrix xform,
     global::DripSharp.PdfCarton.Util.Matrix matrix, int controlPoints) {
     global::SkiaSharp.SKRect bounds = default!;
-    foreach (global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Patch patch in this.collectPatches(xform,
+    foreach (global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Patch patch in this.CollectPatches(xform,
       matrix, controlPoints)) {
       foreach (global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle shadedTriangle in patch.ListOfTriangles) {
         if ((bounds! == default!)) {

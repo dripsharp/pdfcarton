@@ -36,7 +36,7 @@ public abstract class PDChoice
   public virtual global::System.Collections.Generic.IList<string> GetOptions() {
     global::DripSharp.PdfCarton.Cos.COSBase values
       = this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Opt);
-    return global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.getPairableItems(values,
+    return global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.GetPairableItems(values,
       0);
   }
 
@@ -63,10 +63,10 @@ public abstract class PDChoice
         throw new global::System.ArgumentException("The number of entries for exportValue and displayValue shall be the same.");
       } else {
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.KeyValue> keyValuePairs
-          = global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.toKeyValueList(exportValues,
+          = global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.ToKeyValueList(exportValues,
           displayValues);
         if (this.IsSort()) {
-          global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.sortByValue(keyValuePairs);
+          global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.SortByValue(keyValuePairs);
         }
         global::DripSharp.PdfCarton.Cos.COSArray options
           = new global::DripSharp.PdfCarton.Cos.COSArray();
@@ -90,7 +90,7 @@ public abstract class PDChoice
   public virtual global::System.Collections.Generic.IList<string> GetOptionsDisplayValues() {
     global::DripSharp.PdfCarton.Cos.COSBase values
       = this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Opt);
-    return global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.getPairableItems(values,
+    return global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.GetPairableItems(values,
       1);
   }
 
@@ -197,7 +197,7 @@ public abstract class PDChoice
       }
       this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.V,
         global::DripSharp.PdfCarton.Cos.COSArray.OfCOSStrings(values));
-      this.updateSelectedOptionsIndex(values, options);
+      this.UpdateSelectedOptionsIndex(values, options);
     } else {
       this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.V);
       this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.I);
@@ -206,14 +206,14 @@ public abstract class PDChoice
   }
 
   public virtual global::System.Collections.Generic.IList<string> GetValue() {
-    return this.getValueFor(global::DripSharp.PdfCarton.Cos.COSName.V);
+    return this.GetValueFor(global::DripSharp.PdfCarton.Cos.COSName.V);
   }
 
   public virtual global::System.Collections.Generic.IList<string> GetDefaultValue() {
-    return this.getValueFor(global::DripSharp.PdfCarton.Cos.COSName.Dv);
+    return this.GetValueFor(global::DripSharp.PdfCarton.Cos.COSName.Dv);
   }
 
-  private global::System.Collections.Generic.IList<string> getValueFor(global::DripSharp.PdfCarton.Cos.COSName name) {
+  private global::System.Collections.Generic.IList<string> GetValueFor(global::DripSharp.PdfCarton.Cos.COSName name) {
     global::DripSharp.PdfCarton.Cos.COSBase value = this.GetCOSObject().GetDictionaryObject(name);
     if ((value is global::DripSharp.PdfCarton.Cos.COSString)) {
       return global::DripSharp.Runtime.JavaCompat.ListOf<string>(((global::DripSharp.PdfCarton.Cos.COSString)(value!)).GetString());
@@ -229,7 +229,7 @@ public abstract class PDChoice
     return global::DripSharp.Runtime.JavaCompat.ArrayToString(global::DripSharp.Runtime.JavaCompat.ToObjectArray(this.GetValue()));
   }
 
-  private void updateSelectedOptionsIndex(global::System.Collections.Generic.IList<string> values,
+  private void UpdateSelectedOptionsIndex(global::System.Collections.Generic.IList<string> values,
     global::System.Collections.Generic.IList<string> options) {
     global::System.Collections.Generic.IList<int> indices
       = new global::System.Collections.Generic.List<int>(global::DripSharp.Runtime.JavaCompat.CollectionCount(values));
@@ -241,7 +241,7 @@ public abstract class PDChoice
     this.SetSelectedOptionsIndex(indices);
   }
 
-  internal abstract override void constructAppearances();
+  internal abstract override void ConstructAppearances();
 
   static PDChoice() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDVariableText).TypeHandle);

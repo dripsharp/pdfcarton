@@ -25,11 +25,11 @@ public class FDFAnnotationPolyline : global::DripSharp.PdfCarton.PdModel.Fdf.FDF
   public FDFAnnotationPolyline(global::System.Xml.XmlElement element) : base(element) {
     base.Annot.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationPolyline.Subtype);
-    this.initVertices(element);
-    this.initStyles(element);
+    this.InitVertices(element);
+    this.InitStyles(element);
   }
 
-  private void initVertices(global::System.Xml.XmlElement element) {
+  private void InitVertices(global::System.Xml.XmlElement element) {
     global::DripSharp.Runtime.JavaXPath xpath
       = global::DripSharp.Runtime.JavaXPathFactory.Instance.NewXPath();
     try {
@@ -39,7 +39,7 @@ public class FDFAnnotationPolyline : global::DripSharp.PdfCarton.PdModel.Fdf.FDF
       }
       string[] verticesValues = global::DripSharp.Runtime.JavaCompat.StringSplit(vertices, "[,;]",
         0);
-      float[] values = this.parseFloats(verticesValues);
+      float[] values = this.ParseFloats(verticesValues);
       this.SetVertices(values);
     } catch (global::System.Xml.XPath.XPathException e) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationPolyline.LOG,
@@ -48,7 +48,7 @@ public class FDFAnnotationPolyline : global::DripSharp.PdfCarton.PdModel.Fdf.FDF
     }
   }
 
-  private void initStyles(global::System.Xml.XmlElement element) {
+  private void InitStyles(global::System.Xml.XmlElement element) {
     string startStyle = element.GetAttribute("head");
     if (((startStyle != default!) && !((startStyle.Length == 0)))) {
       this.SetStartPointEndingStyle(startStyle);
@@ -135,7 +135,7 @@ public class FDFAnnotationPolyline : global::DripSharp.PdfCarton.PdModel.Fdf.FDF
   }
 
   public virtual global::DripSharp.PdfCarton.Drawing.RgbColor GetInteriorColor() {
-    return this.getColor(global::DripSharp.PdfCarton.Cos.COSName.Ic);
+    return this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Ic);
   }
 
   static FDFAnnotationPolyline() {

@@ -33,27 +33,27 @@ internal abstract class ShadingContext : global::DripSharp.PdfCarton.Drawing.IPa
     global::DripSharp.PdfCarton.Cos.COSArray bg = shading.GetBackground();
     if ((bg != default!)) {
       this.background = bg.ToFloatArray();
-      this.rgbBackground = this.convertToRGB(this.background);
+      this.rgbBackground = this.ConvertToRGB(this.background);
     }
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace getShadingColorSpace() {
+  internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetShadingColorSpace() {
     return this.shadingColorSpace;
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading getShading() {
+  internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading GetShading() {
     return this.shading;
   }
 
-  internal virtual float[] getBackground() {
+  internal virtual float[] GetBackground() {
     return this.background;
   }
 
-  internal virtual int getRgbBackground() {
+  internal virtual int GetRgbBackground() {
     return this.rgbBackground;
   }
 
-  internal int convertToRGB(float[] values) {
+  internal int ConvertToRGB(float[] values) {
     int normRGBValues;
     float[] rgbValues = this.shadingColorSpace.ToRGB(values);
     normRGBValues

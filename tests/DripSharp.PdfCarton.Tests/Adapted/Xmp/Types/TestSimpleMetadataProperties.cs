@@ -8,7 +8,7 @@ public class TestSimpleMetadataProperties {
   private readonly global::DripSharp.PdfCarton.Xmp.XMPMetadata parent
     = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
 
-  internal virtual void testBooleanBadTypeDetection() {
+  internal virtual void TestBooleanBadTypeDetection() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(() => {
         new global::DripSharp.PdfCarton.Xmp.Types.BooleanType(this.parent, (string)default!,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "test"),
@@ -16,7 +16,7 @@ public class TestSimpleMetadataProperties {
       }, null);
   }
 
-  internal virtual void testDateBadTypeDetection() {
+  internal virtual void TestDateBadTypeDetection() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(() => {
         new global::DripSharp.PdfCarton.Xmp.Types.DateType(this.parent, (string)default!,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "test"),
@@ -32,7 +32,7 @@ public class TestSimpleMetadataProperties {
       => date.SetValue(3), null);
   }
 
-  internal virtual void testIntegerBadTypeDetection() {
+  internal virtual void TestIntegerBadTypeDetection() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(() => {
         new global::DripSharp.PdfCarton.Xmp.Types.IntegerType(this.parent, (string)default!,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "test"),
@@ -40,7 +40,7 @@ public class TestSimpleMetadataProperties {
       }, null);
   }
 
-  internal virtual void testRealBadTypeDetection() {
+  internal virtual void TestRealBadTypeDetection() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(() => {
         new global::DripSharp.PdfCarton.Xmp.Types.RealType(this.parent, (string)default!,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "test"),
@@ -48,7 +48,7 @@ public class TestSimpleMetadataProperties {
       }, null);
   }
 
-  internal virtual void testTextBadTypeDetection() {
+  internal virtual void TestTextBadTypeDetection() {
     global::System.DateTimeOffset? calendar = global::System.DateTimeOffset.Now;
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(() => {
         new global::DripSharp.PdfCarton.Xmp.Types.TextType(this.parent, (string)default!,
@@ -57,7 +57,7 @@ public class TestSimpleMetadataProperties {
       }, null);
   }
 
-  internal virtual void testElementAndObjectSynchronization() {
+  internal virtual void TestElementAndObjectSynchronization() {
     bool boolv = true;
     global::System.DateTimeOffset? datev = global::System.DateTimeOffset.Now;
     int integerv = 1;
@@ -94,7 +94,7 @@ public class TestSimpleMetadataProperties {
     global::DripSharp.Testing.JavaAssertions.Equal(textv, text.GetStringValue(), null);
   }
 
-  internal virtual void testCreationFromString() {
+  internal virtual void TestCreationFromString() {
     string boolv = "False";
     string datev = "2010-03-22T14:33:11+01:00";
     string integerv = "10";
@@ -127,7 +127,7 @@ public class TestSimpleMetadataProperties {
     global::DripSharp.Testing.JavaAssertions.Equal(textv, text.GetStringValue(), null);
   }
 
-  internal virtual void testObjectCreationWithNamespace() {
+  internal virtual void TestObjectCreationWithNamespace() {
     string ns = "http://www.test.org/pdfa/";
     global::DripSharp.PdfCarton.Xmp.Types.BooleanType @bool
       = this.parent.GetTypeMapping().CreateBoolean(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -158,7 +158,7 @@ public class TestSimpleMetadataProperties {
     global::DripSharp.Testing.JavaAssertions.Equal(ns, text.GetNamespace(), null);
   }
 
-  internal virtual void testAttribute() {
+  internal virtual void TestAttribute() {
     global::DripSharp.PdfCarton.Xmp.Types.IntegerType integer
       = new global::DripSharp.PdfCarton.Xmp.Types.IntegerType(this.parent, (string)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "test"),
@@ -206,7 +206,7 @@ public class TestSimpleMetadataProperties {
   [Xunit.Fact]
   public void __Upstream_2830273066_12819c66466f8198() {
     try {
-      this.testAttribute();
+      this.TestAttribute();
     } finally {
     }
   }
@@ -214,7 +214,7 @@ public class TestSimpleMetadataProperties {
   [Xunit.Fact]
   public void __Upstream_2473848764_46ea059e694ac716() {
     try {
-      this.testBooleanBadTypeDetection();
+      this.TestBooleanBadTypeDetection();
     } finally {
     }
   }
@@ -222,7 +222,7 @@ public class TestSimpleMetadataProperties {
   [Xunit.Fact]
   public void __Upstream_2287385804_e13f019269ffc9fd() {
     try {
-      this.testCreationFromString();
+      this.TestCreationFromString();
     } finally {
     }
   }
@@ -230,7 +230,7 @@ public class TestSimpleMetadataProperties {
   [Xunit.Fact]
   public void __Upstream_1426822118_e813094443fe972a() {
     try {
-      this.testDateBadTypeDetection();
+      this.TestDateBadTypeDetection();
     } finally {
     }
   }
@@ -238,7 +238,7 @@ public class TestSimpleMetadataProperties {
   [Xunit.Fact]
   public void __Upstream_2953585588_057cc31677cd25e4() {
     try {
-      this.testElementAndObjectSynchronization();
+      this.TestElementAndObjectSynchronization();
     } finally {
     }
   }
@@ -246,7 +246,7 @@ public class TestSimpleMetadataProperties {
   [Xunit.Fact]
   public void __Upstream_3994884306_5b7ed04e659d085c() {
     try {
-      this.testIntegerBadTypeDetection();
+      this.TestIntegerBadTypeDetection();
     } finally {
     }
   }
@@ -254,7 +254,7 @@ public class TestSimpleMetadataProperties {
   [Xunit.Fact]
   public void __Upstream_4086642853_0558798514de55a1() {
     try {
-      this.testObjectCreationWithNamespace();
+      this.TestObjectCreationWithNamespace();
     } finally {
     }
   }
@@ -262,7 +262,7 @@ public class TestSimpleMetadataProperties {
   [Xunit.Fact]
   public void __Upstream_3563068886_a716d090bf62d345() {
     try {
-      this.testRealBadTypeDetection();
+      this.TestRealBadTypeDetection();
     } finally {
     }
   }
@@ -270,7 +270,7 @@ public class TestSimpleMetadataProperties {
   [Xunit.Fact]
   public void __Upstream_3524135781_93fed16d043d9ef7() {
     try {
-      this.testTextBadTypeDetection();
+      this.TestTextBadTypeDetection();
     } finally {
     }
   }

@@ -37,7 +37,7 @@ public class PostScriptTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     this.glyphNames = default!;
   }
 
-  internal override void read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     this.formatType = data.Read32Fixed();
     this.italicAngle = data.Read32Fixed();

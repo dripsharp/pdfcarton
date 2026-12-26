@@ -42,9 +42,9 @@ public class GlyfSimpleDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDesc
     this.xCoordinates = new short[this.pointCount];
     this.yCoordinates = new short[this.pointCount];
     int instructionCount = bais.ReadUnsignedShort();
-    this.readInstructions(bais, instructionCount);
-    this.readFlags(this.pointCount, bais);
-    this.readCoords(this.pointCount, bais, x0);
+    this.ReadInstructions(bais, instructionCount);
+    this.ReadFlags(this.pointCount, bais);
+    this.ReadCoords(this.pointCount, bais, x0);
   }
 
   public override int GetEndPtOfContours(int i) {
@@ -71,7 +71,7 @@ public class GlyfSimpleDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDesc
     return this.pointCount;
   }
 
-  private void readCoords(int count, global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream bais,
+  private void ReadCoords(int count, global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream bais,
     short x0) {
     short x = x0;
     short y = unchecked((short)(0));
@@ -123,7 +123,7 @@ public class GlyfSimpleDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDesc
     }
   }
 
-  private void readFlags(int flagCount, global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream bais) {
+  private void ReadFlags(int flagCount, global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream bais) {
     for (int index = 0; (index < flagCount); index++) {
       this.flags[index] = unchecked((byte)(unchecked((byte)(bais.ReadUnsignedByte()))));
       if (((this.flags[index] & global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDescript.Repeat) != 0)) {

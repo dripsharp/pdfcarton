@@ -49,7 +49,7 @@ public class CmapTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
 
   }
 
-  internal override void read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     int version = data.ReadUnsignedShort();
     int numberOfTables = data.ReadUnsignedShort();
@@ -57,12 +57,12 @@ public class CmapTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     for (int i__78_18 = 0; (i__78_18 < numberOfTables); i__78_18++) {
       global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable cmap
         = new global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable();
-      cmap.initData(data);
+      cmap.InitData(data);
       this.cmaps[i__78_18] = cmap;
     }
     int numberOfGlyphs = ttf.GetNumberOfGlyphs();
     for (int i__85_18 = 0; (i__85_18 < numberOfTables); i__85_18++) {
-      this.cmaps[i__85_18].initSubtable(this, numberOfGlyphs, data);
+      this.cmaps[i__85_18].InitSubtable(this, numberOfGlyphs, data);
     }
     base.Initialized = true;
   }

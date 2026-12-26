@@ -27,11 +27,11 @@ public class Type2CharStringParser {
     byte[][] globalSubrIndex, byte[][] localSubrIndex, string glyphName) {
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData
       = new global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData(this);
-    this.parseSequence(bytes, globalSubrIndex, localSubrIndex, glyphData);
+    this.ParseSequence(bytes, globalSubrIndex, localSubrIndex, glyphData);
     return glyphData.sequence;
   }
 
-  private void parseSequence(byte[] bytes, byte[][] globalSubrIndex, byte[][] localSubrIndex,
+  private void ParseSequence(byte[] bytes, byte[][] globalSubrIndex, byte[][] localSubrIndex,
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput input
@@ -42,17 +42,17 @@ public class Type2CharStringParser {
       }
       int b0 = input.ReadUnsignedByte();
       if ((b0 == global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.CALLSUBR)) {
-        this.processCallSubr(globalSubrIndex, localSubrIndex, glyphData);
+        this.ProcessCallSubr(globalSubrIndex, localSubrIndex, glyphData);
       } else {
         if ((b0 == global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.CALLGSUBR)) {
-          this.processCallGSubr(globalSubrIndex, localSubrIndex, glyphData);
+          this.ProcessCallGSubr(globalSubrIndex, localSubrIndex, glyphData);
         } else {
           if (((b0 == global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.HINTMASK) || (b0
             == global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.CNTRMASK))) {
             glyphData.vstemCount
-              += global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.countNumbers(glyphData.sequence),
+              += global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.CountNumbers(glyphData.sequence),
               2);
-            int maskLength = this.getMaskLength(glyphData.hstemCount, glyphData.vstemCount);
+            int maskLength = this.GetMaskLength(glyphData.hstemCount, glyphData.vstemCount);
             for (int i = 0; (i < maskLength); i++) {
               input.ReadUnsignedByte();
             }
@@ -62,11 +62,11 @@ public class Type2CharStringParser {
             if (((((b0 >= 0) && (b0 <= 18)) || ((b0 >= 21) && (b0 <= 27))) || ((b0 >= 29) && (b0
               <= 31)))) {
               global::DripSharp.Runtime.JavaCompat.Add(glyphData.sequence,
-                this.readCommand(b0, input, glyphData));
+                this.ReadCommand(b0, input, glyphData));
             } else {
               if (((b0 == 28) || ((b0 >= 32) && (b0 <= 255)))) {
                 global::DripSharp.Runtime.JavaCompat.Add(glyphData.sequence,
-                  this.readNumber(b0, input));
+                  this.ReadNumber(b0, input));
               } else {
                 throw new global::System.ArgumentException();
               }
@@ -77,34 +77,34 @@ public class Type2CharStringParser {
     }
   }
 
-  private byte[] getSubrBytes(byte[][] subrIndex,
+  private byte[] GetSubrBytes(byte[][] subrIndex,
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData) {
     int subrNumber
-      = this.calculateSubrNumber((int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)global::DripSharp.Runtime.JavaCompat.ListRemove(glyphData.sequence,
+      = this.CalculateSubrNumber((int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)global::DripSharp.Runtime.JavaCompat.ListRemove(glyphData.sequence,
       unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(glyphData.sequence)
       - 1))))), subrIndex.Length);
     return ((subrNumber < subrIndex.Length) ? subrIndex[subrNumber] : (byte[])(default!));
   }
 
-  private void processCallSubr(byte[][] globalSubrIndex, byte[][] localSubrIndex,
+  private void ProcessCallSubr(byte[][] globalSubrIndex, byte[][] localSubrIndex,
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData) {
     if (((localSubrIndex != default!) && (localSubrIndex.Length > 0))) {
-      byte[] subrBytes = this.getSubrBytes(localSubrIndex, glyphData);
-      this.processSubr(globalSubrIndex, localSubrIndex, subrBytes, glyphData);
+      byte[] subrBytes = this.GetSubrBytes(localSubrIndex, glyphData);
+      this.ProcessSubr(globalSubrIndex, localSubrIndex, subrBytes, glyphData);
     }
   }
 
-  private void processCallGSubr(byte[][] globalSubrIndex, byte[][] localSubrIndex,
+  private void ProcessCallGSubr(byte[][] globalSubrIndex, byte[][] localSubrIndex,
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData) {
     if (((globalSubrIndex != default!) && (globalSubrIndex.Length > 0))) {
-      byte[] subrBytes = this.getSubrBytes(globalSubrIndex, glyphData);
-      this.processSubr(globalSubrIndex, localSubrIndex, subrBytes, glyphData);
+      byte[] subrBytes = this.GetSubrBytes(globalSubrIndex, glyphData);
+      this.ProcessSubr(globalSubrIndex, localSubrIndex, subrBytes, glyphData);
     }
   }
 
-  private void processSubr(byte[][] globalSubrIndex, byte[][] localSubrIndex, byte[] subrBytes,
+  private void ProcessSubr(byte[][] globalSubrIndex, byte[][] localSubrIndex, byte[] subrBytes,
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData) {
-    this.parseSequence(subrBytes, globalSubrIndex, localSubrIndex, glyphData);
+    this.ParseSequence(subrBytes, globalSubrIndex, localSubrIndex, glyphData);
     object lastItem
       = global::DripSharp.Runtime.JavaCompat.ListGet(glyphData.sequence,
       unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(glyphData.sequence)
@@ -118,7 +118,7 @@ public class Type2CharStringParser {
     }
   }
 
-  private int calculateSubrNumber(int operand, int subrIndexlength) {
+  private int CalculateSubrNumber(int operand, int subrIndexlength) {
     if ((subrIndexlength < 1240)) {
       return unchecked((107 + operand));
     }
@@ -128,20 +128,20 @@ public class Type2CharStringParser {
     return unchecked((32768 + operand));
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand readCommand(int b0,
+  private global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand ReadCommand(int b0,
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData) {
     switch (b0) {
       case var __case_171_14_0 when __case_171_14_0 == 1:
       case var __case_172_14_0 when __case_172_14_0 == 18:
         glyphData.hstemCount
-          += global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.countNumbers(glyphData.sequence),
+          += global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.CountNumbers(glyphData.sequence),
           2);
         return global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.GetInstance(b0);
       case var __case_175_14_0 when __case_175_14_0 == 3:
       case var __case_176_14_0 when __case_176_14_0 == 23:
         glyphData.vstemCount
-          += global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.countNumbers(glyphData.sequence),
+          += global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.CountNumbers(glyphData.sequence),
           2);
         return global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.GetInstance(b0);
       case var __case_179_14_0 when __case_179_14_0 == 12:
@@ -152,7 +152,7 @@ public class Type2CharStringParser {
     }
   }
 
-  private global::System.IConvertible readNumber(int b0,
+  private global::System.IConvertible ReadNumber(int b0,
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
     if ((b0 == 28)) {
       return (int)(((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(input)).ReadShort());
@@ -179,7 +179,7 @@ public class Type2CharStringParser {
     throw new global::System.ArgumentException();
   }
 
-  private int getMaskLength(int hstemCount, int vstemCount) {
+  private int GetMaskLength(int hstemCount, int vstemCount) {
     int hintCount = unchecked((hstemCount + vstemCount));
     int length = global::DripSharp.Runtime.JavaCompat.IntegralDivide(hintCount, 8);
     if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(hintCount,
@@ -189,7 +189,7 @@ public class Type2CharStringParser {
     return length;
   }
 
-  private int countNumbers(global::System.Collections.Generic.IList<object> sequence) {
+  private int CountNumbers(global::System.Collections.Generic.IList<object> sequence) {
     int count = 0;
     for (int i
       = unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
@@ -225,10 +225,10 @@ public class Type2CharStringParser {
   }
 
   static Type2CharStringParser() {
-    CALLSUBR = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callsubr.getHashValue();
+    CALLSUBR = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callsubr.GetHashValue();
     CALLGSUBR
-      = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callgsubr.getHashValue();
-    HINTMASK = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hintmask.getHashValue();
-    CNTRMASK = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Cntrmask.getHashValue();
+      = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callgsubr.GetHashValue();
+    HINTMASK = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hintmask.GetHashValue();
+    CNTRMASK = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Cntrmask.GetHashValue();
   }
 }

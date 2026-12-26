@@ -49,9 +49,9 @@ public sealed class Language {
     return this.scriptNames;
   }
 
-  public static Language[] values()
+  public static Language[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<Language>();
-  public static Language valueOf(string name)
+  public static Language ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Language>(name);
 
   public override string ToString()

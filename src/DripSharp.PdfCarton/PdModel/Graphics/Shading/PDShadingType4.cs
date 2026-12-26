@@ -34,7 +34,7 @@ public class PDShadingType4
     return new global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Type4ShadingPaint(this, matrix);
   }
 
-  internal override global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> collectTriangles(global::SkiaSharp.SKMatrix xform,
+  internal override global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> CollectTriangles(global::SkiaSharp.SKMatrix xform,
     global::DripSharp.PdfCarton.Util.Matrix matrix) {
     int bitsPerFlag = this.GetBitsPerFlag();
     global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.GetCOSObject();

@@ -24,7 +24,7 @@ public class PDPolylineAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPolyline annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPolyline)(this.getAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPolyline)(this.GetAnnotation()!);
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.GetRectangle();
     if ((rect == default!)) {
       return;
@@ -34,7 +34,7 @@ public class PDPolylineAppearanceHandler
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder ab
-      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.getAnnotationBorder(annotation,
+      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.GetAnnotationBorder(annotation,
       annotation.GetBorderStyle());
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.GetColor();
     if ((((color == default!) || (color.GetComponents().Length == 0))
@@ -62,11 +62,11 @@ public class PDPolylineAppearanceHandler
     annotation.SetRectangle(rect);
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs
-          = this.getNormalAppearanceAsContentStream();
+          = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_94_40_0 = null!;
         try {
           bool hasBackground = cs.SetNonStrokingColorOnDemand(annotation.GetInteriorColor());
-          this.setOpacity(cs, annotation.GetConstantOpacity());
+          this.SetOpacity(cs, annotation.GetConstantOpacity());
           bool hasStroke = cs.SetStrokingColorOnDemand(color);
           if ((ab.dashArray != default!)) {
             cs.SetLineDashPattern(ab.dashArray, (float)(0));
@@ -136,7 +136,7 @@ public class PDPolylineAppearanceHandler
               cs.Transform(global::DripSharp.PdfCarton.Util.Matrix.GetTranslateInstance(x1__159_23,
                 y1__160_23));
             }
-            this.drawStyle(startPointEndingStyle, cs, (float)(0), (float)(0), ab.width, hasStroke,
+            this.DrawStyle(startPointEndingStyle, cs, (float)(0), (float)(0), ab.width, hasStroke,
               hasBackground, false);
             cs.RestoreGraphicsState();
           }
@@ -156,7 +156,7 @@ public class PDPolylineAppearanceHandler
               cs.Transform(global::DripSharp.PdfCarton.Util.Matrix.GetTranslateInstance(x2__180_23,
                 y2__181_23));
             }
-            this.drawStyle(endPointEndingStyle, cs, (float)(0), (float)(0), ab.width, hasStroke,
+            this.DrawStyle(endPointEndingStyle, cs, (float)(0), (float)(0), ab.width, hasStroke,
               hasBackground, true);
           }
         } catch (global::System.Exception __dripsharpCaught_94_40_0) {

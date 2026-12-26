@@ -58,9 +58,9 @@ public class PDTransitionDirection {
     }
   }
 
-  public static PDTransitionDirection[] values()
+  public static PDTransitionDirection[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<PDTransitionDirection>();
-  public static PDTransitionDirection valueOf(string name)
+  public static PDTransitionDirection ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<PDTransitionDirection>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

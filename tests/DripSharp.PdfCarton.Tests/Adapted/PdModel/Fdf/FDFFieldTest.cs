@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Fdf;
 
 public class FDFFieldTest {
-  internal virtual void testCOSStringValue() {
+  internal virtual void TestCOSStringValue() {
     string testString = "Test value";
     global::DripSharp.PdfCarton.Cos.COSString testCOSString
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -17,11 +17,11 @@ public class FDFFieldTest {
     global::DripSharp.Testing.JavaAssertions.Equal(testString, field.GetValue(), null);
   }
 
-  internal virtual void testTextAsCOSStreamValue() {
+  internal virtual void TestTextAsCOSStreamValue() {
     string testString = "Test value";
     byte[] testBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes(testString,
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    global::DripSharp.PdfCarton.Cos.COSStream stream = this.createStream(testBytes,
+    global::DripSharp.PdfCarton.Cos.COSStream stream = this.CreateStream(testBytes,
       (global::DripSharp.PdfCarton.Cos.COSBase)default!);
     global::DripSharp.PdfCarton.PdModel.Fdf.FDFField field
       = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFField();
@@ -29,7 +29,7 @@ public class FDFFieldTest {
     global::DripSharp.Testing.JavaAssertions.Equal(testString, field.GetValue(), null);
   }
 
-  internal virtual void testCOSNameValue() {
+  internal virtual void TestCOSNameValue() {
     string testString = "Yes";
     global::DripSharp.PdfCarton.Cos.COSName testCOSSName
       = global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -41,7 +41,7 @@ public class FDFFieldTest {
     global::DripSharp.Testing.JavaAssertions.Equal(testString, field.GetValue(), null);
   }
 
-  internal virtual void testCOSArrayValue() {
+  internal virtual void TestCOSArrayValue() {
     global::System.Collections.Generic.IList<string> testList
       = new global::System.Collections.Generic.List<string>();
     global::DripSharp.Runtime.JavaCompat.Add(testList, "A");
@@ -55,7 +55,7 @@ public class FDFFieldTest {
     global::DripSharp.Testing.JavaAssertions.Equal(testList, field.GetValue(), null);
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSStream createStream(byte[] testString,
+  private global::DripSharp.PdfCarton.Cos.COSStream CreateStream(byte[] testString,
     global::DripSharp.PdfCarton.Cos.COSBase filters) {
     global::DripSharp.PdfCarton.Cos.COSStream stream
       = new global::DripSharp.PdfCarton.Cos.COSStream(); {
@@ -76,7 +76,7 @@ public class FDFFieldTest {
   [Xunit.Fact]
   public void __Upstream_0031294477_0feb3bb8980db47c() {
     try {
-      this.testCOSArrayValue();
+      this.TestCOSArrayValue();
     } finally {
     }
   }
@@ -84,7 +84,7 @@ public class FDFFieldTest {
   [Xunit.Fact]
   public void __Upstream_2650881425_1ec668f790dcffb5() {
     try {
-      this.testCOSNameValue();
+      this.TestCOSNameValue();
     } finally {
     }
   }
@@ -92,7 +92,7 @@ public class FDFFieldTest {
   [Xunit.Fact]
   public void __Upstream_2952891659_ca7e0751ac8b33c8() {
     try {
-      this.testCOSStringValue();
+      this.TestCOSStringValue();
     } finally {
     }
   }
@@ -100,7 +100,7 @@ public class FDFFieldTest {
   [Xunit.Fact]
   public void __Upstream_2380719515_937f4c2d73e9a2d0() {
     try {
-      this.testTextAsCOSStreamValue();
+      this.TestTextAsCOSStreamValue();
     } finally {
     }
   }

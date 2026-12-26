@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public class TestCOSUpdateInfo {
-  internal virtual void testIsSetNeedToBeUpdate() {
+  internal virtual void TestIsSetNeedToBeUpdate() {
     global::DripSharp.PdfCarton.Cos.COSDocumentState origin
       = new global::DripSharp.PdfCarton.Cos.COSDocumentState();
     origin.SetParsing(false);
@@ -39,7 +39,7 @@ public class TestCOSUpdateInfo {
   [Xunit.Fact]
   public void __Upstream_1831862979_adf12c40ece81a9a() {
     try {
-      this.testIsSetNeedToBeUpdate();
+      this.TestIsSetNeedToBeUpdate();
     } finally {
     }
   }

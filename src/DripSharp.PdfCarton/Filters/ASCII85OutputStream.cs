@@ -62,7 +62,7 @@ internal sealed class ASCII85OutputStream : global::DripSharp.PdfCarton.IO.Filte
     return this.maxline;
   }
 
-  private void transformASCII85() {
+  private void TransformASCII85() {
     long word
       = ((((((((sbyte)this.indata[0]) << unchecked((int)(8))) | (this.indata[1] & 255)) << unchecked((int)(16))) | ((this.indata[2] & 255) << unchecked((int)(8)))) | (this.indata[3] & 255)) & 4294967295L);
     if ((word == 0)) {
@@ -100,7 +100,7 @@ internal sealed class ASCII85OutputStream : global::DripSharp.PdfCarton.IO.Filte
     if ((this.count < 4)) {
       return;
     }
-    this.transformASCII85();
+    this.TransformASCII85();
     for (int i = 0; (i < 5); i++) {
       if (((int)(this.outdata[i]) == 0)) {
         break;
@@ -123,7 +123,7 @@ internal sealed class ASCII85OutputStream : global::DripSharp.PdfCarton.IO.Filte
       for (int i__193_22 = this.count; (i__193_22 < 4); i__193_22++) {
         this.indata[i__193_22] = unchecked((byte)(0));
       }
-      this.transformASCII85();
+      this.TransformASCII85();
       if (((int)(this.outdata[0])
         == (int)(global::DripSharp.PdfCarton.Filters.ASCII85OutputStream.Z))) {
         for (int i__200_26 = 0; (i__200_26 < 5); i__200_26++) {

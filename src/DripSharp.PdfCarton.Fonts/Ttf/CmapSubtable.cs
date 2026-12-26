@@ -32,13 +32,13 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
   private global::System.Collections.Generic.IDictionary<int, int> characterCodeToGlyphId
     = global::DripSharp.Runtime.JavaCompat.EmptyMap<int, int>();
 
-  internal virtual void initData(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
+  internal virtual void InitData(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     this.platformId = data.ReadUnsignedShort();
     this.platformEncodingId = data.ReadUnsignedShort();
     this.subTableOffset = data.ReadUnsignedInt();
   }
 
-  internal virtual void initSubtable(global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable cmap,
+  internal virtual void InitSubtable(global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable cmap,
     int numGlyphs, global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     data.Seek(unchecked((cmap.GetOffset() + this.subTableOffset)));
     int subtableFormat = data.ReadUnsignedShort();
@@ -54,31 +54,31 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     }
     switch (subtableFormat) {
       case var __case_93_14_0 when __case_93_14_0 == 0:
-        this.processSubtype0(data);
+        this.ProcessSubtype0(data);
         break;
       case var __case_96_14_0 when __case_96_14_0 == 2:
-        this.processSubtype2(data, numGlyphs);
+        this.ProcessSubtype2(data, numGlyphs);
         break;
       case var __case_99_14_0 when __case_99_14_0 == 4:
-        this.processSubtype4(data, numGlyphs);
+        this.ProcessSubtype4(data, numGlyphs);
         break;
       case var __case_102_14_0 when __case_102_14_0 == 6:
-        this.processSubtype6(data, numGlyphs);
+        this.ProcessSubtype6(data, numGlyphs);
         break;
       case var __case_105_14_0 when __case_105_14_0 == 8:
-        this.processSubtype8(data, numGlyphs);
+        this.ProcessSubtype8(data, numGlyphs);
         break;
       case var __case_108_14_0 when __case_108_14_0 == 10:
-        this.processSubtype10(data, numGlyphs);
+        this.ProcessSubtype10(data, numGlyphs);
         break;
       case var __case_111_14_0 when __case_111_14_0 == 12:
-        this.processSubtype12(data, numGlyphs);
+        this.ProcessSubtype12(data, numGlyphs);
         break;
       case var __case_114_14_0 when __case_114_14_0 == 13:
-        this.processSubtype13(data, numGlyphs);
+        this.ProcessSubtype13(data, numGlyphs);
         break;
       case var __case_117_14_0 when __case_117_14_0 == 14:
-        this.processSubtype14(data, numGlyphs);
+        this.ProcessSubtype14(data, numGlyphs);
         break;
       default:
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Unknown cmap format:",
@@ -86,14 +86,14 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     }
   }
 
-  internal virtual void processSubtype8(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
+  internal virtual void ProcessSubtype8(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     int numGlyphs) {
     int[] is32 = data.ReadUnsignedByteArray(8192);
     long nbGroups = data.ReadUnsignedInt();
     if ((nbGroups > 65536)) {
       throw new global::System.IO.IOException("CMap ( Subtype8 ) is invalid");
     }
-    this.glyphIdToCharacterCode = this.newGlyphIdToCharacterCode(numGlyphs);
+    this.glyphIdToCharacterCode = this.NewGlyphIdToCharacterCode(numGlyphs);
     this.characterCodeToGlyphId
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
     if ((numGlyphs == 0)) {
@@ -146,7 +146,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     }
   }
 
-  internal virtual void processSubtype10(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
+  internal virtual void ProcessSubtype10(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     int numGlyphs) {
     long startCode = data.ReadUnsignedInt();
     long numChars = data.ReadUnsignedInt();
@@ -162,11 +162,11 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     }
   }
 
-  internal virtual void processSubtype12(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
+  internal virtual void ProcessSubtype12(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     int numGlyphs) {
     int maxGlyphId = 0;
     long nbGroups = data.ReadUnsignedInt();
-    this.glyphIdToCharacterCode = this.newGlyphIdToCharacterCode(numGlyphs);
+    this.glyphIdToCharacterCode = this.NewGlyphIdToCharacterCode(numGlyphs);
     this.characterCodeToGlyphId
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
     if ((numGlyphs == 0)) {
@@ -205,13 +205,13 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
           (int)(unchecked((firstCode + j))), (int)glyphIndex);
       }
     }
-    this.buildGlyphIdToCharacterCodeLookup(maxGlyphId);
+    this.BuildGlyphIdToCharacterCodeLookup(maxGlyphId);
   }
 
-  internal virtual void processSubtype13(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
+  internal virtual void ProcessSubtype13(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     int numGlyphs) {
     long nbGroups = data.ReadUnsignedInt();
-    this.glyphIdToCharacterCode = this.newGlyphIdToCharacterCode(numGlyphs);
+    this.glyphIdToCharacterCode = this.NewGlyphIdToCharacterCode(numGlyphs);
     this.characterCodeToGlyphId
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
     if ((numGlyphs == 0)) {
@@ -254,13 +254,13 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     }
   }
 
-  internal virtual void processSubtype14(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
+  internal virtual void ProcessSubtype14(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     int numGlyphs) {
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf("Format 14 cmap table is not supported and will be ignored"));
   }
 
-  internal virtual void processSubtype6(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
+  internal virtual void ProcessSubtype6(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     int numGlyphs) {
     int firstCode = data.ReadUnsignedShort();
     int entryCount = data.ReadUnsignedShort();
@@ -276,10 +276,10 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
       global::DripSharp.Runtime.JavaCompat.MapPut(this.characterCodeToGlyphId,
         unchecked((firstCode + i)), glyphIdArray[i]);
     }
-    this.buildGlyphIdToCharacterCodeLookup(maxGlyphId);
+    this.BuildGlyphIdToCharacterCodeLookup(maxGlyphId);
   }
 
-  internal virtual void processSubtype4(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
+  internal virtual void ProcessSubtype4(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     int numGlyphs) {
     int segCountX2 = data.ReadUnsignedShort();
     int segCount = global::DripSharp.Runtime.JavaCompat.IntegralDivide(segCountX2,
@@ -330,11 +330,11 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
         global::DripSharp.Runtime.JavaCompat.StringValueOf("cmap format 4 subtable is empty"));
       return;
     }
-    this.buildGlyphIdToCharacterCodeLookup(maxGlyphId);
+    this.BuildGlyphIdToCharacterCodeLookup(maxGlyphId);
   }
 
-  private void buildGlyphIdToCharacterCodeLookup(int maxGlyphId) {
-    this.glyphIdToCharacterCode = this.newGlyphIdToCharacterCode(unchecked((maxGlyphId + 1)));
+  private void BuildGlyphIdToCharacterCodeLookup(int maxGlyphId) {
+    this.glyphIdToCharacterCode = this.NewGlyphIdToCharacterCode(unchecked((maxGlyphId + 1)));
     global::DripSharp.Runtime.JavaCompat.ForEach(this.characterCodeToGlyphId, (key,
       value) => {
         if ((this.glyphIdToCharacterCode[value] == unchecked(-1))) {
@@ -357,7 +357,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
       });
   }
 
-  internal virtual void processSubtype2(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
+  internal virtual void ProcessSubtype2(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     int numGlyphs) {
     int[] subHeaderKeys = new int[256];
     int maxSubHeaderIndex = 0;
@@ -382,7 +382,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
         entryCount__509_17, idDelta__510_19, idRangeOffset__511_17);
     }
     long startGlyphIndexOffset = data.GetCurrentPosition();
-    this.glyphIdToCharacterCode = this.newGlyphIdToCharacterCode(numGlyphs);
+    this.glyphIdToCharacterCode = this.NewGlyphIdToCharacterCode(numGlyphs);
     this.characterCodeToGlyphId
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
     if ((numGlyphs == 0)) {
@@ -395,10 +395,10 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     bool maxLoggingReached = false;
     for (int i__524_18 = 0; (i__524_18 <= maxSubHeaderIndex); ++i__524_18) {
       global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.SubHeader sh = subHeaders[i__524_18];
-      int firstCode__527_17 = sh.getFirstCode();
-      int idRangeOffset__528_17 = sh.getIdRangeOffset();
-      int idDelta__529_17 = sh.getIdDelta();
-      int entryCount__530_17 = sh.getEntryCount();
+      int firstCode__527_17 = sh.GetFirstCode();
+      int idRangeOffset__528_17 = sh.GetIdRangeOffset();
+      int idDelta__529_17 = sh.GetIdDelta();
+      int entryCount__530_17 = sh.GetEntryCount();
       data.Seek(unchecked((startGlyphIndexOffset + idRangeOffset__528_17)));
       for (int j = 0; (j < entryCount__530_17); ++j) {
         int charCode = i__524_18;
@@ -435,9 +435,9 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     }
   }
 
-  internal virtual void processSubtype0(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
+  internal virtual void ProcessSubtype0(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     byte[] glyphMapping = data.Read(256);
-    this.glyphIdToCharacterCode = this.newGlyphIdToCharacterCode(256);
+    this.glyphIdToCharacterCode = this.NewGlyphIdToCharacterCode(256);
     this.characterCodeToGlyphId
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
       int>(glyphMapping.Length);
@@ -449,7 +449,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     }
   }
 
-  private int[] newGlyphIdToCharacterCode(int size) {
+  private int[] NewGlyphIdToCharacterCode(int size) {
     int[] gidToCode = new int[size];
     global::DripSharp.Runtime.JavaCompat.Fill(gidToCode, unchecked(-1));
     return gidToCode;
@@ -479,7 +479,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
       : global::DripSharp.Runtime.JavaCompat.Unbox(glyphId));
   }
 
-  private int getCharCode(int gid) {
+  private int GetCharCode(int gid) {
     if ((((gid < 0) || (this.glyphIdToCharacterCode == default!)) || (gid
       >= this.glyphIdToCharacterCode.Length))) {
       return unchecked(-1);
@@ -488,7 +488,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
   }
 
   public virtual global::System.Collections.Generic.IList<int> GetCharCodes(int gid) {
-    int code = this.getCharCode(gid);
+    int code = this.GetCharCode(gid);
     if ((code == unchecked(-1))) {
       return default!;
     }
@@ -529,19 +529,19 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
       this.idRangeOffset = idRangeOffsetValue;
     }
 
-    internal int getFirstCode() {
+    internal int GetFirstCode() {
       return this.firstCode;
     }
 
-    internal int getEntryCount() {
+    internal int GetEntryCount() {
       return this.entryCount;
     }
 
-    internal short getIdDelta() {
+    internal short GetIdDelta() {
       return this.idDelta;
     }
 
-    internal int getIdRangeOffset() {
+    internal int GetIdRangeOffset() {
       return this.idRangeOffset;
     }
   }

@@ -7,11 +7,11 @@ namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 public class CCITTFactoryTest {
   private static readonly global::DripSharp.Runtime.JavaFile TESTRESULTSDIR;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactoryTest.TESTRESULTSDIR);
   }
 
-  internal virtual void testCreateFromRandomAccessSingle() {
+  internal virtual void TestCreateFromRandomAccessSingle() {
     string tiffG3Path = "src/test/resources/org/apache/pdfbox/pdmodel/graphics/image/ccittg3.tif";
     string tiffG4Path = "src/test/resources/org/apache/pdfbox/pdmodel/graphics/image/ccittg4.tif"; {
       global::DripSharp.PdfCarton.PdModel.PDDocument document__81_25
@@ -117,7 +117,7 @@ public class CCITTFactoryTest {
     }
   }
 
-  internal virtual void testCreateFromRandomAccessMulti() {
+  internal virtual void TestCreateFromRandomAccessMulti() {
     string tiffPath
       = "src/test/resources/org/apache/pdfbox/pdmodel/graphics/image/ccittg4multi.tif"; {
       global::DripSharp.PdfCarton.Imaging.ImageInputStream @is
@@ -222,7 +222,7 @@ public class CCITTFactoryTest {
     }
   }
 
-  internal virtual void testCreateFromBufferedImage() {
+  internal virtual void TestCreateFromBufferedImage() {
     string tiffG4Path = "src/test/resources/org/apache/pdfbox/pdmodel/graphics/image/ccittg4.tif"; {
       global::DripSharp.PdfCarton.PdModel.PDDocument document__171_25
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
@@ -288,7 +288,7 @@ public class CCITTFactoryTest {
     }
   }
 
-  internal virtual void testCreateFromBufferedChessImage() { {
+  internal virtual void TestCreateFromBufferedChessImage() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document__197_25
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_197_25_0 = null!;
@@ -365,7 +365,7 @@ public class CCITTFactoryTest {
     }
   }
 
-  internal virtual void testCreateFromFileLock() {
+  internal virtual void TestCreateFromFileLock() {
     string tiffG3Path = "src/test/resources/org/apache/pdfbox/pdmodel/graphics/image/ccittg3.tif";
     global::DripSharp.Runtime.JavaFile copiedTiffFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactoryTest.TESTRESULTSDIR,
@@ -394,7 +394,7 @@ public class CCITTFactoryTest {
     }
   }
 
-  internal virtual void testCreateFromFileNumberLock() {
+  internal virtual void TestCreateFromFileNumberLock() {
     string tiffG3Path = "src/test/resources/org/apache/pdfbox/pdmodel/graphics/image/ccittg3.tif";
     global::DripSharp.Runtime.JavaFile copiedTiffFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactoryTest.TESTRESULTSDIR,
@@ -423,7 +423,7 @@ public class CCITTFactoryTest {
     }
   }
 
-  internal virtual void testByteShortPaddedWithGarbage() { {
+  internal virtual void TestByteShortPaddedWithGarbage() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_274_25_0 = null!;
@@ -455,7 +455,7 @@ public class CCITTFactoryTest {
     }
   }
 
-  internal virtual void testFillOrder2() {
+  internal virtual void TestFillOrder2() {
     byte[] ba; {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -539,7 +539,7 @@ public class CCITTFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testByteShortPaddedWithGarbage();
+      this.TestByteShortPaddedWithGarbage();
     } finally {
     }
   }
@@ -549,7 +549,7 @@ public class CCITTFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateFromBufferedChessImage();
+      this.TestCreateFromBufferedChessImage();
     } finally {
     }
   }
@@ -559,7 +559,7 @@ public class CCITTFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateFromBufferedImage();
+      this.TestCreateFromBufferedImage();
     } finally {
     }
   }
@@ -569,7 +569,7 @@ public class CCITTFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateFromFileLock();
+      this.TestCreateFromFileLock();
     } finally {
     }
   }
@@ -579,7 +579,7 @@ public class CCITTFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateFromFileNumberLock();
+      this.TestCreateFromFileNumberLock();
     } finally {
     }
   }
@@ -589,7 +589,7 @@ public class CCITTFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateFromRandomAccessMulti();
+      this.TestCreateFromRandomAccessMulti();
     } finally {
     }
   }
@@ -599,7 +599,7 @@ public class CCITTFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCreateFromRandomAccessSingle();
+      this.TestCreateFromRandomAccessSingle();
     } finally {
     }
   }
@@ -609,7 +609,7 @@ public class CCITTFactoryTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testFillOrder2();
+      this.TestFillOrder2();
     } finally {
     }
   }
@@ -617,7 +617,7 @@ public class CCITTFactoryTest {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

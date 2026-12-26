@@ -81,20 +81,20 @@ internal class AxialShadingContext
       - deviceBounds.Top), (double)(2))));
     this.factor
       = unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::System.Math.Ceiling((double)(dist)))));
-    this.colorTable = this.calcColorTable();
+    this.colorTable = this.CalcColorTable();
   }
 
-  private int[] calcColorTable() {
+  private int[] CalcColorTable() {
     int[] map = new int[unchecked((this.factor + 1))];
     if (((this.factor == 0) || (global::DripSharp.Runtime.JavaCompat.CompareFloat(this.d1d0,
       (float)(0)) == 0))) {
       float[] values__143_21 = this.axialShadingType.EvalFunction(this.domain[0]);
-      map[0] = this.convertToRGB(values__143_21);
+      map[0] = this.ConvertToRGB(values__143_21);
     } else {
       for (int i = 0; (i <= this.factor); i++) {
         float t = (this.domain[0] + ((float)((this.d1d0 * i)) / this.factor));
         float[] values__151_25 = this.axialShadingType.EvalFunction(t);
-        map[i] = this.convertToRGB(values__151_25);
+        map[i] = this.ConvertToRGB(values__151_25);
       }
     }
     return map;
@@ -122,7 +122,7 @@ internal class AxialShadingContext
         double inputValue = ((this.x1x0 * (values[0] - this.coords[0])) + (this.y1y0 * (values[1]
           - this.coords[1])));
         if ((global::DripSharp.Runtime.JavaCompat.CompareDouble(this.denom, (double)(0)) == 0)) {
-          if ((this.getBackground() == default!)) {
+          if ((this.GetBackground() == default!)) {
             continue;
           }
           useBackground = true;
@@ -133,7 +133,7 @@ internal class AxialShadingContext
           if (this.extend[0]) {
             inputValue = this.domain[0];
           } else {
-            if ((this.getBackground() == default!)) {
+            if ((this.GetBackground() == default!)) {
               continue;
             }
             useBackground = true;
@@ -143,7 +143,7 @@ internal class AxialShadingContext
             if (this.extend[1]) {
               inputValue = this.domain[1];
             } else {
-              if ((this.getBackground() == default!)) {
+              if ((this.GetBackground() == default!)) {
                 continue;
               }
               useBackground = true;
@@ -152,7 +152,7 @@ internal class AxialShadingContext
         }
         int value;
         if (useBackground) {
-          value = this.getRgbBackground();
+          value = this.GetRgbBackground();
         } else {
           int key = unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue((inputValue
             * this.factor))));

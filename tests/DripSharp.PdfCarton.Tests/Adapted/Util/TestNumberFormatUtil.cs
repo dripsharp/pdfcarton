@@ -7,7 +7,7 @@ namespace DripSharp.PdfCarton.Util;
 public class TestNumberFormatUtil {
   private readonly byte[] buffer = new byte[64];
 
-  internal virtual void testFormatOfIntegerValues() {
+  internal virtual void TestFormatOfIntegerValues() {
     global::DripSharp.Testing.JavaAssertions.Equal(2,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast((float)(51), 5,
       this.buffer), null);
@@ -55,7 +55,7 @@ public class TestNumberFormatUtil {
       global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 11), null);
   }
 
-  internal virtual void testFormatOfRealValues() {
+  internal virtual void TestFormatOfRealValues() {
     global::DripSharp.Testing.JavaAssertions.Equal(3,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast(0.7F, 5, this.buffer),
       null);
@@ -84,7 +84,7 @@ public class TestNumberFormatUtil {
       global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 6), null);
   }
 
-  internal virtual void testFormatOfRealValuesReturnsMinusOneIfItCannotBeFormatted() {
+  internal virtual void TestFormatOfRealValuesReturnsMinusOneIfItCannotBeFormatted() {
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1),
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast(float.NaN, 5, this.buffer),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -107,7 +107,7 @@ public class TestNumberFormatUtil {
       "Too big negative number should not be formattable"));
   }
 
-  internal virtual void testRoundingUp() {
+  internal virtual void TestRoundingUp() {
     global::DripSharp.Testing.JavaAssertions.Equal(1,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast(0.999999F, 5, this.buffer),
       null);
@@ -127,7 +127,7 @@ public class TestNumberFormatUtil {
       global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 2), null);
   }
 
-  internal virtual void testRoundingDown() {
+  internal virtual void TestRoundingDown() {
     global::DripSharp.Testing.JavaAssertions.Equal(4,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast(0.994F, 2, this.buffer),
       null);
@@ -136,7 +136,7 @@ public class TestNumberFormatUtil {
       global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 4), null);
   }
 
-  internal virtual void testFormattingInRange() {
+  internal virtual void TestFormattingInRange() {
     global::DripSharp.Runtime.JavaCompat.JavaBigDecimal minVal
       = global::DripSharp.Runtime.JavaCompat.JavaBigDecimalParse(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "-10"));
@@ -185,7 +185,7 @@ public class TestNumberFormatUtil {
   [Xunit.Fact]
   public void __Upstream_3093506304_120fd52411c0f850() {
     try {
-      this.testFormatOfIntegerValues();
+      this.TestFormatOfIntegerValues();
     } finally {
     }
   }
@@ -193,7 +193,7 @@ public class TestNumberFormatUtil {
   [Xunit.Fact]
   public void __Upstream_2053263200_2938ed684c0496b1() {
     try {
-      this.testFormatOfRealValues();
+      this.TestFormatOfRealValues();
     } finally {
     }
   }
@@ -201,7 +201,7 @@ public class TestNumberFormatUtil {
   [Xunit.Fact]
   public void __Upstream_3160067893_14fdd4f848ef3c70() {
     try {
-      this.testFormatOfRealValuesReturnsMinusOneIfItCannotBeFormatted();
+      this.TestFormatOfRealValuesReturnsMinusOneIfItCannotBeFormatted();
     } finally {
     }
   }
@@ -209,7 +209,7 @@ public class TestNumberFormatUtil {
   [Xunit.Fact]
   public void __Upstream_4137030017_d0239b95ce1d9647() {
     try {
-      this.testFormattingInRange();
+      this.TestFormattingInRange();
     } finally {
     }
   }
@@ -217,7 +217,7 @@ public class TestNumberFormatUtil {
   [Xunit.Fact]
   public void __Upstream_0479711240_17a36766aaa96515() {
     try {
-      this.testRoundingDown();
+      this.TestRoundingDown();
     } finally {
     }
   }
@@ -225,7 +225,7 @@ public class TestNumberFormatUtil {
   [Xunit.Fact]
   public void __Upstream_1296587649_11d8f0cc95022676() {
     try {
-      this.testRoundingUp();
+      this.TestRoundingUp();
     } finally {
     }
   }

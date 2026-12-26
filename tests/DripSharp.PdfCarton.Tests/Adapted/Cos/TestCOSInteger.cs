@@ -5,13 +5,13 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase
       = global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "0"));
   }
 
-  internal virtual void testEquals() {
+  internal virtual void TestEquals() {
     for (int i = unchecked(-1000); (i < 3000); i += 200) {
       global::DripSharp.PdfCarton.Cos.COSInteger test1
         = global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(i));
@@ -31,7 +31,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     }
   }
 
-  internal virtual void testHashCode() {
+  internal virtual void TestHashCode() {
     for (int i = unchecked(-1000); (i < 3000); i += 200) {
       global::DripSharp.PdfCarton.Cos.COSInteger test1
         = global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(i));
@@ -46,28 +46,28 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     }
   }
 
-  internal override void testFloatValue() {
+  internal override void TestFloatValue() {
     for (int i = unchecked(-1000); (i < 3000); i += 200) {
       global::DripSharp.Testing.JavaAssertions.Equal((float)((float)i),
         global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(i)).FloatValue(), null);
     }
   }
 
-  internal override void testIntValue() {
+  internal override void TestIntValue() {
     for (int i = unchecked(-1000); (i < 3000); i += 200) {
       global::DripSharp.Testing.JavaAssertions.Equal(i,
         global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(i)).IntValue(), null);
     }
   }
 
-  internal override void testLongValue() {
+  internal override void TestLongValue() {
     for (int i = unchecked(-1000); (i < 3000); i += 200) {
       global::DripSharp.Testing.JavaAssertions.Equal((long)((long)i),
         global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(i)).LongValue(), null);
     }
   }
 
-  internal override void testAccept() {
+  internal override void TestAccept() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream outStream
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     global::DripSharp.PdfCarton.PdfWriter.COSWriter visitor
@@ -87,7 +87,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     }
   }
 
-  internal virtual void testWritePDF() {
+  internal virtual void TestWritePDF() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream outStream
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     for (int i = unchecked(-1000); (i < 3000); i += 200) {
@@ -110,7 +110,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testAccept();
+      this.TestAccept();
     } finally {
     }
   }
@@ -120,7 +120,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testEquals();
+      this.TestEquals();
     } finally {
     }
   }
@@ -130,7 +130,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testFloatValue();
+      this.TestFloatValue();
     } finally {
     }
   }
@@ -140,7 +140,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testGet();
+      this.TestGet();
     } finally {
     }
   }
@@ -150,7 +150,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testGetCOSObject();
+      this.TestGetCOSObject();
     } finally {
     }
   }
@@ -160,7 +160,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testHashCode();
+      this.TestHashCode();
     } finally {
     }
   }
@@ -170,7 +170,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testIntValue();
+      this.TestIntValue();
     } finally {
     }
   }
@@ -180,7 +180,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testInvalidNumber();
+      this.TestInvalidNumber();
     } finally {
     }
   }
@@ -190,7 +190,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testIsSetDirect();
+      this.TestIsSetDirect();
     } finally {
     }
   }
@@ -200,7 +200,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testLargeNumber();
+      this.TestLargeNumber();
     } finally {
     }
   }
@@ -210,7 +210,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testLongValue();
+      this.TestLongValue();
     } finally {
     }
   }
@@ -220,7 +220,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testWritePDF();
+      this.TestWritePDF();
     } finally {
     }
   }
@@ -228,7 +228,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

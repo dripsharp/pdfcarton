@@ -39,7 +39,7 @@ public sealed class FieldUtils {
 
   private FieldUtils() {}
 
-  internal static global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.KeyValue> toKeyValueList(global::System.Collections.Generic.IList<string> key,
+  internal static global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.KeyValue> ToKeyValueList(global::System.Collections.Generic.IList<string> key,
     global::System.Collections.Generic.IList<string> value) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.KeyValue> list
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.KeyValue>(global::DripSharp.Runtime.JavaCompat.CollectionCount(key));
@@ -51,17 +51,17 @@ public sealed class FieldUtils {
     return list;
   }
 
-  internal static void sortByValue(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.KeyValue> pairs) {
+  internal static void SortByValue(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.KeyValue> pairs) {
     global::DripSharp.Runtime.JavaCompat.SortList(pairs,
       global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.BY_VALUE_COMPARATOR);
   }
 
-  internal static void sortByKey(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.KeyValue> pairs) {
+  internal static void SortByKey(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.KeyValue> pairs) {
     global::DripSharp.Runtime.JavaCompat.SortList(pairs,
       global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.BY_KEY_COMPARATOR);
   }
 
-  internal static global::System.Collections.Generic.IList<string> getPairableItems(global::DripSharp.PdfCarton.Cos.COSBase items,
+  internal static global::System.Collections.Generic.IList<string> GetPairableItems(global::DripSharp.PdfCarton.Cos.COSBase items,
     int pairIdx) {
     if (((pairIdx < 0) || (pairIdx > 1))) {
       throw new global::System.ArgumentException("Only 0 and 1 are allowed as an index into two-element arrays");

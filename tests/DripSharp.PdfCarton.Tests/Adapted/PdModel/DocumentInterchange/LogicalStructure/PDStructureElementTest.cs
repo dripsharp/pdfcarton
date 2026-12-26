@@ -7,7 +7,7 @@ namespace DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure;
 public class PDStructureElementTest {
   private static readonly global::DripSharp.Runtime.JavaFile TARGETPDFDIR;
 
-  internal virtual void testPDFBox4197() {
+  internal virtual void TestPDFBox4197() {
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.Revisions<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject>> attributeSet
       = new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.Revisions<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject>>();
     global::System.Collections.Generic.ISet<string> classSet
@@ -21,7 +21,7 @@ public class PDStructureElementTest {
       try {
         global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot structureTreeRoot
           = doc.GetDocumentCatalog().GetStructureTreeRoot();
-        this.checkElement(structureTreeRoot.GetK(), attributeSet, structureTreeRoot.GetClassMap(),
+        this.CheckElement(structureTreeRoot.GetK(), attributeSet, structureTreeRoot.GetClassMap(),
           classSet);
       } catch (global::System.Exception __dripsharpCaught_63_25_0) {
         __dripsharpPrimary_63_25_0 = __dripsharpCaught_63_25_0;
@@ -38,7 +38,7 @@ public class PDStructureElementTest {
     global::DripSharp.Testing.JavaAssertions.Equal(0, classSet.Count, null);
   }
 
-  internal virtual void testClassMap() {
+  internal virtual void TestClassMap() {
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.Revisions<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject>> attributeSet
       = new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.Revisions<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject>>();
     global::System.Collections.Generic.ISet<string> classSet
@@ -50,7 +50,7 @@ public class PDStructureElementTest {
       try {
         global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot structureTreeRoot
           = doc.GetDocumentCatalog().GetStructureTreeRoot();
-        this.checkElement(structureTreeRoot.GetK(), attributeSet, structureTreeRoot.GetClassMap(),
+        this.CheckElement(structureTreeRoot.GetK(), attributeSet, structureTreeRoot.GetClassMap(),
           classSet);
       } catch (global::System.Exception __dripsharpCaught_86_25_0) {
         __dripsharpPrimary_86_25_0 = __dripsharpCaught_86_25_0;
@@ -92,7 +92,7 @@ public class PDStructureElementTest {
     global::DripSharp.Testing.JavaAssertions.Equal(10, classSet.Count, null);
   }
 
-  private void checkElement(global::DripSharp.PdfCarton.Cos.COSBase @base,
+  private void CheckElement(global::DripSharp.PdfCarton.Cos.COSBase @base,
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.Revisions<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject>> attributeSet,
     global::System.Collections.Generic.IDictionary<string, object> classMap,
     global::System.Collections.Generic.ISet<string> classSet) {
@@ -102,7 +102,7 @@ public class PDStructureElementTest {
           if ((base2 is global::DripSharp.PdfCarton.Cos.COSObject)) {
             base2 = ((global::DripSharp.PdfCarton.Cos.COSObject)(base2!)).GetObject();
           }
-          this.checkElement(base2, attributeSet, classMap, classSet);
+          this.CheckElement(base2, attributeSet, classMap, classSet);
         }
       }
     } else {
@@ -130,14 +130,14 @@ public class PDStructureElementTest {
           }
         }
         if (kdict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.K)) {
-          this.checkElement(kdict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.K),
+          this.CheckElement(kdict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.K),
             attributeSet, classMap, classSet);
         }
       }
     }
   }
 
-  internal virtual void testSimple() {
+  internal virtual void TestSimple() {
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement structureElement
       = new global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "S"),
@@ -219,7 +219,7 @@ public class PDStructureElementTest {
   [Xunit.Fact]
   public void __Upstream_3554240374_22f98ff64d8f6664() {
     try {
-      this.testClassMap();
+      this.TestClassMap();
     } finally {
     }
   }
@@ -227,7 +227,7 @@ public class PDStructureElementTest {
   [Xunit.Fact]
   public void __Upstream_1724574598_d58589e1cb65d3dd() {
     try {
-      this.testPDFBox4197();
+      this.TestPDFBox4197();
     } finally {
     }
   }
@@ -235,7 +235,7 @@ public class PDStructureElementTest {
   [Xunit.Fact]
   public void __Upstream_3864931556_0f9f217cdc6a970f() {
     try {
-      this.testSimple();
+      this.TestSimple();
     } finally {
     }
   }

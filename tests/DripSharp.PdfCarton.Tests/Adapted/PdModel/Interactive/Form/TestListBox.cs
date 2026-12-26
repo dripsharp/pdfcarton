@@ -13,7 +13,7 @@ public class TestListBox {
 
   internal global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDListBox choice = null!;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.exportValues = new global::System.Collections.Generic.List<string>();
     global::DripSharp.Runtime.JavaCompat.Add(this.exportValues, "export01");
     global::DripSharp.Runtime.JavaCompat.Add(this.exportValues, "export02");
@@ -50,12 +50,12 @@ public class TestListBox {
     global::DripSharp.Runtime.JavaCompat.Add(page.GetAnnotations(), widget);
   }
 
-  internal virtual void testNoNullsReturned() {
+  internal virtual void TestNoNullsReturned() {
     global::DripSharp.Testing.JavaAssertions.NotNull(this.choice.GetOptions(), null);
     global::DripSharp.Testing.JavaAssertions.NotNull(this.choice.GetValue(), null);
   }
 
-  internal virtual void testExportValuesGetterSetter() {
+  internal virtual void TestExportValuesGetterSetter() {
     this.choice.SetOptions(this.exportValues);
     global::DripSharp.Testing.JavaAssertions.Equal(this.exportValues,
       this.choice.GetOptionsDisplayValues(), null);
@@ -81,7 +81,7 @@ public class TestListBox {
     global::DripSharp.Testing.JavaAssertions.Equal(retrievedOptions, this.exportValues, null);
   }
 
-  internal virtual void testFieldValueSetterGetter() {
+  internal virtual void TestFieldValueSetterGetter() {
     this.choice.SetOptions(this.exportValues);
     this.choice.SetMultiSelect(true);
     this.choice.SetValue(this.exportValues);
@@ -103,7 +103,7 @@ public class TestListBox {
     global::DripSharp.Testing.JavaAssertions.Null(indexItems, null);
   }
 
-  internal virtual void testMultiselect() {
+  internal virtual void TestMultiselect() {
     this.choice.SetOptions(this.exportValues);
     this.choice.SetMultiSelect(false);
     global::System.Exception exception
@@ -116,7 +116,7 @@ public class TestListBox {
     this.choice.SetValue(this.exportValues);
   }
 
-  internal virtual void testOptIsRemovedForNull() {
+  internal virtual void TestOptIsRemovedForNull() {
     this.choice.SetOptions(this.exportValues);
     global::DripSharp.Testing.JavaAssertions.NotNull(this.choice.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
       null);
@@ -127,7 +127,7 @@ public class TestListBox {
       this.choice.GetOptions(), null);
   }
 
-  internal virtual void testSetExportAndDisplay() {
+  internal virtual void TestSetExportAndDisplay() {
     this.choice.SetOptions(this.exportValues, this.displayValues);
     global::DripSharp.Testing.JavaAssertions.Equal(this.displayValues,
       this.choice.GetOptionsDisplayValues(), null);
@@ -135,7 +135,7 @@ public class TestListBox {
       this.choice.GetOptionsExportValues(), null);
   }
 
-  internal virtual void testSortOption() {
+  internal virtual void TestSortOption() {
     this.choice.SetOptions(this.exportValues, this.displayValues);
     global::DripSharp.Testing.JavaAssertions.Equal("display02",
       global::DripSharp.Runtime.JavaCompat.ListGet(this.choice.GetOptionsDisplayValues(), 0), null);
@@ -149,7 +149,7 @@ public class TestListBox {
       global::DripSharp.Runtime.JavaCompat.ListGet(this.choice.GetOptionsDisplayValues(), 2), null);
   }
 
-  internal virtual void testEmptyOptionsNotNull() {
+  internal virtual void TestEmptyOptionsNotNull() {
     this.choice.SetOptions((global::System.Collections.Generic.IList<string>)default!,
       this.displayValues);
     global::DripSharp.Testing.JavaAssertions.Null(this.choice.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
@@ -162,7 +162,7 @@ public class TestListBox {
       this.choice.GetOptionsExportValues(), null);
   }
 
-  internal virtual void testExceptionForDifferentNumberOfEntries() {
+  internal virtual void TestExceptionForDifferentNumberOfEntries() {
     global::DripSharp.Runtime.JavaCompat.ListRemove(this.exportValues, 1);
     global::System.Exception exception
       = global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(() => {
@@ -172,97 +172,97 @@ public class TestListBox {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(exception), null);
   }
 
-  internal virtual void tearDown() {
+  internal virtual void TearDown() {
     global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly(this.doc);
   }
 
   [Xunit.Fact]
   public void __Upstream_2986283831_9f157f6d871153b8() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testEmptyOptionsNotNull();
+      this.TestEmptyOptionsNotNull();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_4167512003_e827b92272664052() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testExceptionForDifferentNumberOfEntries();
+      this.TestExceptionForDifferentNumberOfEntries();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1175854386_65cec81e2a78f69b() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testExportValuesGetterSetter();
+      this.TestExportValuesGetterSetter();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0672552915_a68cfc4631b87a45() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testFieldValueSetterGetter();
+      this.TestFieldValueSetterGetter();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2130096003_772f58c54ce36c15() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testMultiselect();
+      this.TestMultiselect();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2634957448_291aa75967d201d3() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testNoNullsReturned();
+      this.TestNoNullsReturned();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3019016219_20b49bf1ea50cf27() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testOptIsRemovedForNull();
+      this.TestOptIsRemovedForNull();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3131828303_e9ca74b454ceedab() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testSetExportAndDisplay();
+      this.TestSetExportAndDisplay();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0602099173_1a82dd5483eb9c0f() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testSortOption();
+      this.TestSortOption();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 }

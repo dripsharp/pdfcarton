@@ -116,7 +116,7 @@ public sealed class PDSoftMask : global::DripSharp.PdfCarton.PdModel.Common.COSO
     return this.transferFunction;
   }
 
-  internal void setInitialTransformationMatrix(global::DripSharp.PdfCarton.Util.Matrix ctm) {
+  internal void SetInitialTransformationMatrix(global::DripSharp.PdfCarton.Util.Matrix ctm) {
     this.ctm = ctm;
   }
 

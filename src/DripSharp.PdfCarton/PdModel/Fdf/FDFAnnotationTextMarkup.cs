@@ -27,7 +27,7 @@ public abstract class FDFAnnotationTextMarkup
     if ((coordsValues.Length < 8)) {
       throw new global::System.IO.IOException("Error: too little numbers in attribute 'coords'");
     }
-    float[] values = this.parseFloats(coordsValues);
+    float[] values = this.ParseFloats(coordsValues);
     this.SetCoords(values);
   }
 

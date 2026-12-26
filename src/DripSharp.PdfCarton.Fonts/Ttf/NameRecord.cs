@@ -117,7 +117,7 @@ public class NameRecord {
     this.platformId = platformIdValue;
   }
 
-  internal virtual void initData(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal virtual void InitData(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     this.platformId = data.ReadUnsignedShort();
     this.platformEncodingId = data.ReadUnsignedShort();

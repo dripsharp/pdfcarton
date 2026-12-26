@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Filters;
 public sealed class Predictor {
   private Predictor() {}
 
-  internal static void decodePredictorRow(int predictor, int colors, int bitsPerComponent,
+  internal static void DecodePredictorRow(int predictor, int colors, int bitsPerComponent,
     int columns, byte[] actline, byte[] lastline) {
     if ((predictor == 1)) {
       return;
@@ -87,13 +87,13 @@ public sealed class Predictor {
             - global::DripSharp.Runtime.JavaCompat.IntegralRemainder(unchecked((unchecked((p__128_26
             - colors)) * bitsPerComponent)), 8))) - bitsPerComponent));
           int sub__135_25
-            = global::DripSharp.PdfCarton.Filters.Predictor.getBitSeq((int)((sbyte)(actline[bytePosSub])),
+            = global::DripSharp.PdfCarton.Filters.Predictor.GetBitSeq((int)((sbyte)(actline[bytePosSub])),
             bitPosSub, bitsPerComponent);
           int left__136_25
-            = global::DripSharp.PdfCarton.Filters.Predictor.getBitSeq((int)((sbyte)(actline[bytePosLeft])),
+            = global::DripSharp.PdfCarton.Filters.Predictor.GetBitSeq((int)((sbyte)(actline[bytePosLeft])),
             bitPosLeft, bitsPerComponent);
           actline[bytePosSub]
-            = unchecked((byte)(unchecked((byte)(global::DripSharp.PdfCarton.Filters.Predictor.calcSetBitSeq((int)((sbyte)(actline[bytePosSub])),
+            = unchecked((byte)(unchecked((byte)(global::DripSharp.PdfCarton.Filters.Predictor.CalcSetBitSeq((int)((sbyte)(actline[bytePosSub])),
             bitPosSub, bitsPerComponent, unchecked((sub__135_25 + left__136_25)))))));
         }
         break;
@@ -157,25 +157,25 @@ public sealed class Predictor {
     }
   }
 
-  internal static int calculateRowLength(int colors, int bitsPerComponent, int columns) {
+  internal static int CalculateRowLength(int colors, int bitsPerComponent, int columns) {
     int bitsPerPixel = unchecked((colors * bitsPerComponent));
     return global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((unchecked((columns
       * bitsPerPixel)) + 7)), 8);
   }
 
-  internal static int getBitSeq(int by, int startBit, int bitSize) {
+  internal static int GetBitSeq(int by, int startBit, int bitSize) {
     int mask = unchecked(((1 << unchecked((int)(bitSize))) - 1));
     return ((by >>> unchecked((int)(startBit))) & mask);
   }
 
-  internal static int calcSetBitSeq(int by, int startBit, int bitSize, int val) {
+  internal static int CalcSetBitSeq(int by, int startBit, int bitSize, int val) {
     int mask = unchecked(((1 << unchecked((int)(bitSize))) - 1));
     int truncatedVal = (val & mask);
     mask = ~((mask << unchecked((int)(startBit))));
     return ((by & mask) | (truncatedVal << unchecked((int)(startBit))));
   }
 
-  internal static global::System.IO.Stream wrapPredictor(global::System.IO.Stream @out,
+  internal static global::System.IO.Stream WrapPredictor(global::System.IO.Stream @out,
     global::DripSharp.PdfCarton.Cos.COSDictionary decodeParams) {
     int predictor = decodeParams.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Predictor);
     if ((predictor > 1)) {
@@ -222,7 +222,7 @@ public sealed class Predictor {
       this.colors = colors;
       this.bitsPerComponent = bitsPerComponent;
       this.columns = columns;
-      this.rowLength = global::DripSharp.PdfCarton.Filters.Predictor.calculateRowLength(colors,
+      this.rowLength = global::DripSharp.PdfCarton.Filters.Predictor.CalculateRowLength(colors,
         bitsPerComponent, columns);
       if ((this.rowLength < 0)) {
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Calculated row length is negative: ",
@@ -255,20 +255,20 @@ public sealed class Predictor {
           this.currentRowData += toRead;
           currentOffset += toRead;
           if ((this.currentRowData == this.currentRow.Length)) {
-            this.decodeAndWriteRow();
+            this.DecodeAndWriteRow();
           }
         }
       }
     }
 
-    internal void decodeAndWriteRow() {
-      global::DripSharp.PdfCarton.Filters.Predictor.decodePredictorRow(this.predictor, this.colors,
+    internal void DecodeAndWriteRow() {
+      global::DripSharp.PdfCarton.Filters.Predictor.DecodePredictorRow(this.predictor, this.colors,
         this.bitsPerComponent, this.columns, this.currentRow, this.lastRow);
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, this.currentRow);
-      this.flipRows();
+      this.FlipRows();
     }
 
-    internal void flipRows() {
+    internal void FlipRows() {
       byte[] temp = this.lastRow;
       this.lastRow = this.currentRow;
       this.currentRow = temp;
@@ -280,7 +280,7 @@ public sealed class Predictor {
       if ((this.currentRowData > 0)) {
         global::DripSharp.Runtime.JavaCompat.Fill(this.currentRow, this.currentRowData,
           this.rowLength, unchecked((byte)(0)));
-        this.decodeAndWriteRow();
+        this.DecodeAndWriteRow();
       }
       base.Flush();
     }

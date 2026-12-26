@@ -33,12 +33,12 @@ public class TestSynchronizedMetadataValidation {
   protected internal global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> Ve
     = null!;
 
-  internal static void initSynchronizedMetadataValidation() {
+  internal static void InitSynchronizedMetadataValidation() {
     global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync
       = new global::DripSharp.PdfCarton.Preflight.Metadata.SynchronizedMetaDataValidation();
   }
 
-  internal virtual void initNewDocumentInformation() {
+  internal virtual void InitNewDocumentInformation() {
     this.Doc = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     this.Dico = this.Doc.GetDocumentInformation();
     this.Metadata = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
@@ -73,8 +73,8 @@ public class TestSynchronizedMetadataValidation {
     }
   }
 
-  internal virtual void testEmptyXMP() {
-    this.initValues();
+  internal virtual void TestEmptyXMP() {
+    this.InitValues();
     this.Dico.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title));
     this.Dico.SetAuthor(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       this.Author));
@@ -102,8 +102,8 @@ public class TestSynchronizedMetadataValidation {
     }
   }
 
-  internal virtual void testEmptyXMPSchemas() {
-    this.initValues();
+  internal virtual void TestEmptyXMPSchemas() {
+    this.InitValues();
     this.Metadata.CreateAndAddDublinCoreSchema();
     this.Metadata.CreateAndAddAdobePDFSchema();
     this.Metadata.CreateAndAddXMPBasicSchema();
@@ -132,7 +132,7 @@ public class TestSynchronizedMetadataValidation {
     }
   }
 
-  internal virtual void testNullArrayValue() {
+  internal virtual void TestNullArrayValue() {
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
       = this.Metadata.CreateAndAddDublinCoreSchema();
     this.Dico.SetAuthor(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -157,7 +157,7 @@ public class TestSynchronizedMetadataValidation {
     }
   }
 
-  internal virtual void testBadSizeOfArrays() {
+  internal virtual void TestBadSizeOfArrays() {
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
       = this.Metadata.CreateAndAddDublinCoreSchema();
     global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema pdf
@@ -206,7 +206,7 @@ public class TestSynchronizedMetadataValidation {
     }
   }
 
-  internal virtual void testAllInfoUnsynchronized() {
+  internal virtual void TestAllInfoUnsynchronized() {
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
       = this.Metadata.CreateAndAddDublinCoreSchema();
     global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema pdf
@@ -253,8 +253,8 @@ public class TestSynchronizedMetadataValidation {
     }
   }
 
-  internal virtual void testAllInfoSynchronized() {
-    this.initValues();
+  internal virtual void TestAllInfoSynchronized() {
+    this.InitValues();
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
       = this.Metadata.CreateAndAddDublinCoreSchema();
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp
@@ -297,15 +297,15 @@ public class TestSynchronizedMetadataValidation {
     }
   }
 
-  internal virtual void checkSchemaAccessException() {
+  internal virtual void CheckSchemaAccessException() {
     global::System.Exception cause = global::DripSharp.Runtime.JavaCompat.NewThrowable();
     global::DripSharp.Testing.JavaAssertions.Same(cause,
       global::DripSharp.Runtime.JavaCompat.GetCause(global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.SchemaAccessException(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       "test"), cause))!, null);
   }
 
-  internal virtual void testBadPrefixSchemas() {
-    this.initValues();
+  internal virtual void TestBadPrefixSchemas() {
+    this.InitValues();
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
       = new global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema(this.Metadata,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "dctest"));
@@ -356,8 +356,8 @@ public class TestSynchronizedMetadataValidation {
     }
   }
 
-  internal virtual void testdoublePrefixSchemas() {
-    this.initValues();
+  internal virtual void TestdoublePrefixSchemas() {
+    this.InitValues();
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
       = this.Metadata.CreateAndAddDublinCoreSchema();
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc2
@@ -416,8 +416,8 @@ public class TestSynchronizedMetadataValidation {
     }
   }
 
-  internal virtual void testPDFBox4292() {
-    this.initValues();
+  internal virtual void TestPDFBox4292() {
+    this.InitValues();
     global::System.DateTimeOffset? cal1
       = global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       "20180817115837+02'00'"));
@@ -451,7 +451,7 @@ public class TestSynchronizedMetadataValidation {
     }
   }
 
-  private void initValues() {
+  private void InitValues() {
     this.Title = "TITLE";
     this.Author = "AUTHOR(S)";
     this.Subject = "SUBJECTS";
@@ -468,7 +468,7 @@ public class TestSynchronizedMetadataValidation {
   public void __Upstream_0814671377_0abecf11f7d17148() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.initNewDocumentInformation();
+    this.InitNewDocumentInformation();
     try {
       this.TestDocumentWithoutInformation();
     } finally {
@@ -480,7 +480,7 @@ public class TestSynchronizedMetadataValidation {
   public void __Upstream_3106280852_d67cb7b3db767297() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.initNewDocumentInformation();
+    this.InitNewDocumentInformation();
     try {
       this.TestNullDocument();
     } finally {
@@ -492,7 +492,7 @@ public class TestSynchronizedMetadataValidation {
   public void __Upstream_1793602504_073472bbe0218745() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.initNewDocumentInformation();
+    this.InitNewDocumentInformation();
     try {
       this.TestNullMetaData();
     } finally {
@@ -504,9 +504,9 @@ public class TestSynchronizedMetadataValidation {
   public void __Upstream_3047151426_77b534046a295a3c() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.initNewDocumentInformation();
+    this.InitNewDocumentInformation();
     try {
-      this.checkSchemaAccessException();
+      this.CheckSchemaAccessException();
     } finally {
       this.CheckErrors();
     }
@@ -516,9 +516,9 @@ public class TestSynchronizedMetadataValidation {
   public void __Upstream_0120474289_822ccd43d6f58d7e() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.initNewDocumentInformation();
+    this.InitNewDocumentInformation();
     try {
-      this.testAllInfoSynchronized();
+      this.TestAllInfoSynchronized();
     } finally {
       this.CheckErrors();
     }
@@ -528,9 +528,9 @@ public class TestSynchronizedMetadataValidation {
   public void __Upstream_2059225226_eab772885d89ac2d() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.initNewDocumentInformation();
+    this.InitNewDocumentInformation();
     try {
-      this.testAllInfoUnsynchronized();
+      this.TestAllInfoUnsynchronized();
     } finally {
       this.CheckErrors();
     }
@@ -540,9 +540,9 @@ public class TestSynchronizedMetadataValidation {
   public void __Upstream_1125647533_a1eae0447cf1459d() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.initNewDocumentInformation();
+    this.InitNewDocumentInformation();
     try {
-      this.testBadPrefixSchemas();
+      this.TestBadPrefixSchemas();
     } finally {
       this.CheckErrors();
     }
@@ -552,9 +552,9 @@ public class TestSynchronizedMetadataValidation {
   public void __Upstream_2918708933_fcc7604c2e072fa3() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.initNewDocumentInformation();
+    this.InitNewDocumentInformation();
     try {
-      this.testBadSizeOfArrays();
+      this.TestBadSizeOfArrays();
     } finally {
       this.CheckErrors();
     }
@@ -564,9 +564,9 @@ public class TestSynchronizedMetadataValidation {
   public void __Upstream_4062946880_b6e9d03765bec6e7() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.initNewDocumentInformation();
+    this.InitNewDocumentInformation();
     try {
-      this.testEmptyXMP();
+      this.TestEmptyXMP();
     } finally {
       this.CheckErrors();
     }
@@ -576,9 +576,9 @@ public class TestSynchronizedMetadataValidation {
   public void __Upstream_0676784274_b7e4321a162425b4() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.initNewDocumentInformation();
+    this.InitNewDocumentInformation();
     try {
-      this.testEmptyXMPSchemas();
+      this.TestEmptyXMPSchemas();
     } finally {
       this.CheckErrors();
     }
@@ -588,9 +588,9 @@ public class TestSynchronizedMetadataValidation {
   public void __Upstream_2180648113_a3e6ddc18d0a3a4f() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.initNewDocumentInformation();
+    this.InitNewDocumentInformation();
     try {
-      this.testNullArrayValue();
+      this.TestNullArrayValue();
     } finally {
       this.CheckErrors();
     }
@@ -600,9 +600,9 @@ public class TestSynchronizedMetadataValidation {
   public void __Upstream_1724575554_732bd5748146ad33() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.initNewDocumentInformation();
+    this.InitNewDocumentInformation();
     try {
-      this.testPDFBox4292();
+      this.TestPDFBox4292();
     } finally {
       this.CheckErrors();
     }
@@ -612,9 +612,9 @@ public class TestSynchronizedMetadataValidation {
   public void __Upstream_4266224093_3b64228c0eb1a80d() {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.initNewDocumentInformation();
+    this.InitNewDocumentInformation();
     try {
-      this.testdoublePrefixSchemas();
+      this.TestdoublePrefixSchemas();
     } finally {
       this.CheckErrors();
     }
@@ -623,7 +623,7 @@ public class TestSynchronizedMetadataValidation {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    initSynchronizedMetadataValidation();
+    InitSynchronizedMetadataValidation();
     return true;
   }
 

@@ -19,8 +19,8 @@ public sealed class Hex {
 
   public static string GetString(byte b) {
     char[] chars
-      = new char[] { global::DripSharp.PdfCarton.Util.Hex.HEX_CHARS[global::DripSharp.PdfCarton.Util.Hex.getHighNibble(b)],
-      global::DripSharp.PdfCarton.Util.Hex.HEX_CHARS[global::DripSharp.PdfCarton.Util.Hex.getLowNibble(b)] };
+      = new char[] { global::DripSharp.PdfCarton.Util.Hex.HEX_CHARS[global::DripSharp.PdfCarton.Util.Hex.GetHighNibble(b)],
+      global::DripSharp.PdfCarton.Util.Hex.HEX_CHARS[global::DripSharp.PdfCarton.Util.Hex.GetLowNibble(b)] };
     return new string(chars);
   }
 
@@ -28,23 +28,23 @@ public sealed class Hex {
     global::System.Text.StringBuilder @string
       = new global::System.Text.StringBuilder(unchecked((bytes.Length * 2)));
     foreach (byte b in bytes) {
-      @string.Append(global::DripSharp.PdfCarton.Util.Hex.HEX_CHARS[global::DripSharp.PdfCarton.Util.Hex.getHighNibble(b)]).Append(global::DripSharp.PdfCarton.Util.Hex.HEX_CHARS[global::DripSharp.PdfCarton.Util.Hex.getLowNibble(b)]);
+      @string.Append(global::DripSharp.PdfCarton.Util.Hex.HEX_CHARS[global::DripSharp.PdfCarton.Util.Hex.GetHighNibble(b)]).Append(global::DripSharp.PdfCarton.Util.Hex.HEX_CHARS[global::DripSharp.PdfCarton.Util.Hex.GetLowNibble(b)]);
     }
     return @string.ToString();
   }
 
   public static byte[] GetBytes(byte b) {
-    return new byte[] { global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getHighNibble(b)],
-      global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getLowNibble(b)] };
+    return new byte[] { global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.GetHighNibble(b)],
+      global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.GetLowNibble(b)] };
   }
 
   public static byte[] GetBytes(byte[] bytes) {
     byte[] asciiBytes = new byte[unchecked((bytes.Length * 2))];
     for (int i = 0; (i < bytes.Length); i++) {
       asciiBytes[unchecked((i * 2))]
-        = unchecked((byte)(global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getHighNibble(bytes[i])]));
+        = unchecked((byte)(global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.GetHighNibble(bytes[i])]));
       asciiBytes[unchecked((unchecked((i * 2)) + 1))]
-        = unchecked((byte)(global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getLowNibble(bytes[i])]));
+        = unchecked((byte)(global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.GetLowNibble(bytes[i])]));
     }
     return asciiBytes;
   }
@@ -75,9 +75,9 @@ public sealed class Hex {
 
   public static void WriteHexByte(byte b, global::System.IO.Stream output) {
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
-      (int)(global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getHighNibble(b)]));
+      (int)(global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.GetHighNibble(b)]));
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
-      (int)(global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getLowNibble(b)]));
+      (int)(global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.GetLowNibble(b)]));
   }
 
   public static void WriteHexBytes(byte[] bytes, global::System.IO.Stream output) {
@@ -86,11 +86,11 @@ public sealed class Hex {
     }
   }
 
-  private static int getHighNibble(byte b) {
+  private static int GetHighNibble(byte b) {
     return ((b & 240) >> unchecked((int)(4)));
   }
 
-  private static int getLowNibble(byte b) {
+  private static int GetLowNibble(byte b) {
     return (b & 15);
   }
 

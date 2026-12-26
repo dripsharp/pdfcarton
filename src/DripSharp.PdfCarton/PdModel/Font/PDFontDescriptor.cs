@@ -46,85 +46,85 @@ public sealed class PDFontDescriptor : global::DripSharp.PdfCarton.PdModel.Commo
   }
 
   public bool IsFixedPitch() {
-    return this.isFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_FIXED_PITCH);
+    return this.IsFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_FIXED_PITCH);
   }
 
   public void SetFixedPitch(bool flag) {
-    this.setFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_FIXED_PITCH,
+    this.SetFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_FIXED_PITCH,
       flag);
   }
 
   public bool IsSerif() {
-    return this.isFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SERIF);
+    return this.IsFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SERIF);
   }
 
   public void SetSerif(bool flag) {
-    this.setFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SERIF, flag);
+    this.SetFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SERIF, flag);
   }
 
   public bool IsSymbolic() {
-    return this.isFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SYMBOLIC);
+    return this.IsFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SYMBOLIC);
   }
 
   public void SetSymbolic(bool flag) {
-    this.setFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SYMBOLIC, flag);
+    this.SetFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SYMBOLIC, flag);
   }
 
   public bool IsScript() {
-    return this.isFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SCRIPT);
+    return this.IsFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SCRIPT);
   }
 
   public void SetScript(bool flag) {
-    this.setFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SCRIPT, flag);
+    this.SetFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SCRIPT, flag);
   }
 
   public bool IsNonSymbolic() {
-    return this.isFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_NON_SYMBOLIC);
+    return this.IsFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_NON_SYMBOLIC);
   }
 
   public void SetNonSymbolic(bool flag) {
-    this.setFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_NON_SYMBOLIC,
+    this.SetFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_NON_SYMBOLIC,
       flag);
   }
 
   public bool IsItalic() {
-    return this.isFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_ITALIC);
+    return this.IsFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_ITALIC);
   }
 
   public void SetItalic(bool flag) {
-    this.setFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_ITALIC, flag);
+    this.SetFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_ITALIC, flag);
   }
 
   public bool IsAllCap() {
-    return this.isFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_ALL_CAP);
+    return this.IsFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_ALL_CAP);
   }
 
   public void SetAllCap(bool flag) {
-    this.setFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_ALL_CAP, flag);
+    this.SetFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_ALL_CAP, flag);
   }
 
   public bool IsSmallCap() {
-    return this.isFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SMALL_CAP);
+    return this.IsFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SMALL_CAP);
   }
 
   public void SetSmallCap(bool flag) {
-    this.setFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SMALL_CAP, flag);
+    this.SetFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_SMALL_CAP, flag);
   }
 
   public bool IsForceBold() {
-    return this.isFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_FORCE_BOLD);
+    return this.IsFlagBitOn(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_FORCE_BOLD);
   }
 
   public void SetForceBold(bool flag) {
-    this.setFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_FORCE_BOLD,
+    this.SetFlagBit(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor.FLAG_FORCE_BOLD,
       flag);
   }
 
-  private bool isFlagBitOn(int bit) {
+  private bool IsFlagBitOn(int bit) {
     return ((this.GetFlags() & bit) != 0);
   }
 
-  private void setFlagBit(int bit, bool value) {
+  private void SetFlagBit(int bit, bool value) {
     int flags = this.GetFlags();
     if (value) {
       flags = (flags | bit);

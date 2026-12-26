@@ -29,8 +29,8 @@ public sealed class Format {
     return this.fname;
   }
 
-  public static Format[] values() => global::DripSharp.Runtime.JavaCompat.EnumValues<Format>();
-  public static Format valueOf(string name)
+  public static Format[] Values() => global::DripSharp.Runtime.JavaCompat.EnumValues<Format>();
+  public static Format ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Format>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

@@ -36,7 +36,7 @@ public abstract class PDField : global::DripSharp.PdfCarton.PdModel.Common.COSOb
     this.parent = parent;
   }
 
-  internal static global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField fromDictionary(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm form,
+  internal static global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField FromDictionary(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm form,
     global::DripSharp.PdfCarton.Cos.COSDictionary field,
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField parent) {
     return global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDFieldFactory.CreateField(form,
@@ -108,7 +108,7 @@ public abstract class PDField : global::DripSharp.PdfCarton.PdModel.Common.COSOb
       : (global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDFormFieldAdditionalActions)(default!));
   }
 
-  public virtual void importFDF(global::DripSharp.PdfCarton.PdModel.Fdf.FDFField fdfField) {
+  public virtual void ImportFDF(global::DripSharp.PdfCarton.PdModel.Fdf.FDFField fdfField) {
     global::DripSharp.PdfCarton.Cos.COSBase fieldValue = fdfField.GetCOSValue();
     if (((fieldValue != default!)
       && (this is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTerminalField))) {
@@ -159,13 +159,13 @@ public abstract class PDField : global::DripSharp.PdfCarton.PdModel.Common.COSOb
     }
   }
 
-  internal abstract global::DripSharp.PdfCarton.PdModel.Fdf.FDFField exportFDF();
+  internal abstract global::DripSharp.PdfCarton.PdModel.Fdf.FDFField ExportFDF();
 
   public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField GetParent() {
     return this.parent;
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField findKid(string[] name,
+  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField FindKid(string[] name,
     int nameIndex) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField retval = default!;
@@ -178,11 +178,11 @@ public abstract class PDField : global::DripSharp.PdfCarton.PdModel.Common.COSOb
         if (global::DripSharp.Runtime.JavaCompat.Equals(name[nameIndex],
           kidDictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.T))) {
           retval
-            = global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField.fromDictionary(this.acroForm,
+            = global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField.FromDictionary(this.acroForm,
             kidDictionary,
             (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField)(this!));
           if (((retval! != default!) && (name.Length > unchecked((nameIndex + 1))))) {
-            retval = retval!.findKid(name, unchecked((nameIndex + 1)));
+            retval = retval!.FindKid(name, unchecked((nameIndex + 1)));
           }
         }
       }

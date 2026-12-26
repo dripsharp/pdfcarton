@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
 
 public class PDTransitionTest {
-  internal virtual void defaultStyle() {
+  internal virtual void DefaultStyle() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Trans,
@@ -14,7 +14,7 @@ public class PDTransitionTest {
       transition.GetStyle(), null);
   }
 
-  internal virtual void getStyle() {
+  internal virtual void GetStyle() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle.Fade);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Trans,
@@ -23,7 +23,7 @@ public class PDTransitionTest {
       transition.GetStyle(), null);
   }
 
-  internal virtual void defaultValues() {
+  internal virtual void DefaultValues() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition(new global::DripSharp.PdfCarton.Cos.COSDictionary());
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle.R),
@@ -41,7 +41,7 @@ public class PDTransitionTest {
     global::DripSharp.Testing.JavaAssertions.False(transition.IsFlyAreaOpaque(), null);
   }
 
-  internal virtual void dimension() {
+  internal virtual void Dimension() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
     transition.SetDimension(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDimension.H);
@@ -49,7 +49,7 @@ public class PDTransitionTest {
       transition.GetDimension(), null);
   }
 
-  internal virtual void directionNone() {
+  internal virtual void DirectionNone() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
     transition.SetDirection(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.None);
@@ -61,7 +61,7 @@ public class PDTransitionTest {
       transition.GetDirection(), null);
   }
 
-  internal virtual void directionNumber() {
+  internal virtual void DirectionNumber() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
     transition.SetDirection(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.LeftToRight);
@@ -73,7 +73,7 @@ public class PDTransitionTest {
       transition.GetDirection(), null);
   }
 
-  internal virtual void motion() {
+  internal virtual void Motion() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
     transition.SetMotion(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionMotion.O);
@@ -81,7 +81,7 @@ public class PDTransitionTest {
       transition.GetMotion(), null);
   }
 
-  internal virtual void duration() {
+  internal virtual void Duration() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
     transition.SetDuration((float)(4));
@@ -89,7 +89,7 @@ public class PDTransitionTest {
       (float)(0));
   }
 
-  internal virtual void flyScale() {
+  internal virtual void FlyScale() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
     transition.SetFlyScale((float)(4));
@@ -97,7 +97,7 @@ public class PDTransitionTest {
       (float)(0));
   }
 
-  internal virtual void flyArea() {
+  internal virtual void FlyArea() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
     transition.SetFlyAreaOpaque(true);
@@ -107,7 +107,7 @@ public class PDTransitionTest {
   [Xunit.Fact]
   public void __Upstream_1486166000_51b5d176fc03bf96() {
     try {
-      this.defaultStyle();
+      this.DefaultStyle();
     } finally {
     }
   }
@@ -115,7 +115,7 @@ public class PDTransitionTest {
   [Xunit.Fact]
   public void __Upstream_3189435075_3d62201e5949b37a() {
     try {
-      this.defaultValues();
+      this.DefaultValues();
     } finally {
     }
   }
@@ -123,7 +123,7 @@ public class PDTransitionTest {
   [Xunit.Fact]
   public void __Upstream_1052470630_3e2c1b648eb3c40d() {
     try {
-      this.dimension();
+      this.Dimension();
     } finally {
     }
   }
@@ -131,7 +131,7 @@ public class PDTransitionTest {
   [Xunit.Fact]
   public void __Upstream_1617384279_94ff877800aa1e3f() {
     try {
-      this.directionNone();
+      this.DirectionNone();
     } finally {
     }
   }
@@ -139,7 +139,7 @@ public class PDTransitionTest {
   [Xunit.Fact]
   public void __Upstream_3828609960_ac22c8479b6ee517() {
     try {
-      this.directionNumber();
+      this.DirectionNumber();
     } finally {
     }
   }
@@ -147,7 +147,7 @@ public class PDTransitionTest {
   [Xunit.Fact]
   public void __Upstream_0155471252_ed495eb8cb85f844() {
     try {
-      this.duration();
+      this.Duration();
     } finally {
     }
   }
@@ -155,7 +155,7 @@ public class PDTransitionTest {
   [Xunit.Fact]
   public void __Upstream_1389322144_d5bdcbf7db926b11() {
     try {
-      this.flyArea();
+      this.FlyArea();
     } finally {
     }
   }
@@ -163,7 +163,7 @@ public class PDTransitionTest {
   [Xunit.Fact]
   public void __Upstream_0135486615_42d06c1237f1bf36() {
     try {
-      this.flyScale();
+      this.FlyScale();
     } finally {
     }
   }
@@ -171,7 +171,7 @@ public class PDTransitionTest {
   [Xunit.Fact]
   public void __Upstream_4113089531_0d010d0d54a6fb53() {
     try {
-      this.getStyle();
+      this.GetStyle();
     } finally {
     }
   }
@@ -179,7 +179,7 @@ public class PDTransitionTest {
   [Xunit.Fact]
   public void __Upstream_1079164854_336cdf0d66bc0941() {
     try {
-      this.motion();
+      this.Motion();
     } finally {
     }
   }

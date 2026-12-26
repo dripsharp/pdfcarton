@@ -9,7 +9,7 @@ public class GlyphSubstitutionTableTest {
 
   private static readonly global::System.Collections.Generic.ICollection<string> EXPECTED_FEATURE_NAMES;
 
-  internal virtual void testGetGsubData() { {
+  internal virtual void TestGetGsubData() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Fonts.Ttf.GSUBTableDebugger),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "/ttf/Lohit-Bengali.ttf"));
@@ -26,7 +26,7 @@ public class GlyphSubstitutionTableTest {
             rarbds.Seek((long)(global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTableTest.DATA_POSITION_FOR_GSUB_TABLE));
             global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable testClass
               = new global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable();
-            testClass.read((global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont)default!, rarbds);
+            testClass.Read((global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont)default!, rarbds);
             global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData gsubData = testClass.GetGsubData();
             global::DripSharp.Testing.JavaAssertions.NotNull(gsubData, null);
             global::DripSharp.Testing.JavaAssertions.NotEqual(global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubDataStatics.NoDataFound,
@@ -47,7 +47,7 @@ public class GlyphSubstitutionTableTest {
                 featureName)));
               global::System.Collections.Generic.IDictionary<global::System.Collections.Generic.IList<int>,
                 int> expectedGsubTableRawData
-                = this.getExpectedGsubTableRawData(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+                = this.GetExpectedGsubTableRawData(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
                 global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
                 templatePathToFile), featureName)));
               global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature scriptFeature
@@ -79,7 +79,7 @@ public class GlyphSubstitutionTableTest {
   }
 
   private global::System.Collections.Generic.IDictionary<global::System.Collections.Generic.IList<int>,
-    int> getExpectedGsubTableRawData(string pathToResource) {
+    int> GetExpectedGsubTableRawData(string pathToResource) {
     global::System.Collections.Generic.IDictionary<global::System.Collections.Generic.IList<int>,
       int> gsubData
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<global::System.Collections.Generic.IList<int>,
@@ -134,7 +134,7 @@ public class GlyphSubstitutionTableTest {
   [Xunit.Fact]
   public void __Upstream_0817725767_85885688e65ce532() {
     try {
-      this.testGetGsubData();
+      this.TestGetGsubData();
     } finally {
     }
   }

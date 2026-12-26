@@ -17,7 +17,7 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
 
   private readonly global::DripSharp.PdfCarton.Xmp.Types.TypeMapping typeMapping = null!;
 
-  internal virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema getSchema() {
+  internal virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema GetSchema() {
     switch (this.schemaClass.Name) {
       case var __case_55_18_0 when global::System.Object.Equals(__case_55_18_0, "DublinCoreSchema"):
         return this.metadata.CreateAndAddDublinCoreSchema();
@@ -41,7 +41,7 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
   }
 
   public virtual void TestInitializedToNull() {
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.getSchema();
+    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.GetSchema();
     global::DripSharp.Testing.JavaAssertions.Null(schema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       this.fieldName)), null);
     if ((this.cardinality == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple)) {
@@ -66,22 +66,22 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
   }
 
   public virtual void TestSettingValue() {
-    this.internalTestSettingValue();
+    this.InternalTestSettingValue();
   }
 
   public virtual void TestRandomSettingValue() {
     this.InitializeSeed(new global::DripSharp.PdfCarton.Tests.JavaRandom());
     for (int i = 0; (i < global::DripSharp.PdfCarton.Xmp.Types.AbstractTypeTester.RandLoopCount);
       i++) {
-      this.internalTestSettingValue();
+      this.InternalTestSettingValue();
     }
   }
 
-  private void internalTestSettingValue() {
+  private void InternalTestSettingValue() {
     if ((this.cardinality != global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple)) {
       return;
     }
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.getSchema();
+    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.GetSchema();
     object value = this.GetJavaValue(this.type);
     global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty property
       = schema.InstanciateSimple(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -106,22 +106,22 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
   }
 
   public virtual void TestSettingValueInArray() {
-    this.internalTestSettingValueInArray();
+    this.InternalTestSettingValueInArray();
   }
 
   public virtual void TestRandomSettingValueInArray() {
     this.InitializeSeed(new global::DripSharp.PdfCarton.Tests.JavaRandom());
     for (int i = 0; (i < global::DripSharp.PdfCarton.Xmp.Types.AbstractTypeTester.RandLoopCount);
       i++) {
-      this.internalTestSettingValueInArray();
+      this.InternalTestSettingValueInArray();
     }
   }
 
-  private void internalTestSettingValueInArray() {
+  private void InternalTestSettingValueInArray() {
     if ((this.cardinality == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple)) {
       return;
     }
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.getSchema();
+    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.GetSchema();
     object value = this.GetJavaValue(this.type);
     global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty property
       = schema.InstanciateSimple(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -159,14 +159,14 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
   }
 
   public virtual void TestPropertySetterSimple() {
-    this.internalTestPropertySetterSimple();
+    this.InternalTestPropertySetterSimple();
   }
 
   public virtual void TestRandomPropertySetterSimple() {
     this.InitializeSeed(new global::DripSharp.PdfCarton.Tests.JavaRandom());
     for (int i = 0; (i < global::DripSharp.PdfCarton.Xmp.Types.AbstractTypeTester.RandLoopCount);
       i++) {
-      this.internalTestPropertySetterSimple();
+      this.InternalTestPropertySetterSimple();
     }
   }
 
@@ -174,15 +174,15 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
     this.InitializeSeed(new global::DripSharp.PdfCarton.Tests.JavaRandom());
     for (int i = 0; (i < global::DripSharp.PdfCarton.Xmp.Types.AbstractTypeTester.RandLoopCount);
       i++) {
-      this.internalTestSetterSimple();
+      this.InternalTestSetterSimple();
     }
   }
 
-  private void internalTestPropertySetterSimple() {
+  private void InternalTestPropertySetterSimple() {
     if ((this.cardinality != global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple)) {
       return;
     }
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.getSchema();
+    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.GetSchema();
     string setter
       = global::DripSharp.Runtime.JavaCompat.Concat(this.CalculateSimpleSetter(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       this.fieldName)), "Property");
@@ -214,22 +214,22 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
   }
 
   public virtual void TestPropertySetterInArray() {
-    this.internalTestPropertySetterInArray();
+    this.InternalTestPropertySetterInArray();
   }
 
   public virtual void TestRandomPropertySetterInArray() {
     this.InitializeSeed(new global::DripSharp.PdfCarton.Tests.JavaRandom());
     for (int i = 0; (i < global::DripSharp.PdfCarton.Xmp.Types.AbstractTypeTester.RandLoopCount);
       i++) {
-      this.internalTestPropertySetterInArray();
+      this.InternalTestPropertySetterInArray();
     }
   }
 
-  private void internalTestPropertySetterInArray() {
+  private void InternalTestPropertySetterInArray() {
     if ((this.cardinality == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple)) {
       return;
     }
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.getSchema();
+    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.GetSchema();
     string setter = global::DripSharp.Runtime.JavaCompat.Concat("add",
       this.CalculateFieldNameForMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       this.fieldName)));
@@ -272,7 +272,7 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
   }
 
   protected internal virtual string GetPropertyQualifiedName(string name) {
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.getSchema();
+    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.GetSchema();
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
     sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       schema.GetPrefix())).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -280,7 +280,7 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
     return sb.ToString();
   }
 
-  private void internalTestSetterSimple() {
+  private void InternalTestSetterSimple() {
     if ((this.cardinality != global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple)) {
       return;
     }
@@ -290,7 +290,7 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
       || global::DripSharp.Runtime.JavaCompat.Equals("DateCreated", this.fieldName)))) {
       return;
     }
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.getSchema();
+    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.GetSchema();
     string setter
       = this.CalculateSimpleSetter(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       this.fieldName));

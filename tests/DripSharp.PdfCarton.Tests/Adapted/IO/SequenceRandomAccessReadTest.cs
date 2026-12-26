@@ -287,7 +287,7 @@ public class SequenceRandomAccessReadTest {
     }
   }
 
-  internal virtual void testPDFBox5981() {
+  internal virtual void TestPDFBox5981() {
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer r1
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(new byte[2448]);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer r2
@@ -386,7 +386,7 @@ public class SequenceRandomAccessReadTest {
   [Xunit.Fact]
   public void __Upstream_1724612040_12b239978312ff80() {
     try {
-      this.testPDFBox5981();
+      this.TestPDFBox5981();
     } finally {
     }
   }

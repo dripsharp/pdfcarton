@@ -38,7 +38,7 @@ public sealed class InstructionSequenceBuilder
     return builder.GetInstructionSequence();
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence getCurrentSequence() {
+  private global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence GetCurrentSequence() {
     return this.seqStack.Peek();
   }
 
@@ -51,7 +51,7 @@ public sealed class InstructionSequenceBuilder
     if (global::DripSharp.Runtime.JavaCompat.Equals("{", token)) {
       global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence child
         = new global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence();
-      this.getCurrentSequence().AddProc(child);
+      this.GetCurrentSequence().AddProc(child);
       this.seqStack.Push(child);
     } else {
       if (global::DripSharp.Runtime.JavaCompat.Equals("}", token)) {
@@ -61,17 +61,17 @@ public sealed class InstructionSequenceBuilder
           = global::DripSharp.Runtime.JavaCompat.RegexMatcher(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequenceBuilder.INTEGER_PATTERN,
           token);
         if (m.Matches()) {
-          this.getCurrentSequence().AddInteger(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequenceBuilder.ParseInt(token));
+          this.GetCurrentSequence().AddInteger(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequenceBuilder.ParseInt(token));
           return;
         }
         m
           = global::DripSharp.Runtime.JavaCompat.RegexMatcher(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequenceBuilder.REAL_PATTERN,
           token);
         if (m.Matches()) {
-          this.getCurrentSequence().AddReal(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequenceBuilder.ParseReal(token));
+          this.GetCurrentSequence().AddReal(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequenceBuilder.ParseReal(token));
           return;
         }
-        this.getCurrentSequence().AddName(token);
+        this.GetCurrentSequence().AddName(token);
       }
     }
   }

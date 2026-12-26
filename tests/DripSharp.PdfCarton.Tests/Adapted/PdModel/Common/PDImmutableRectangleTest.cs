@@ -10,7 +10,7 @@ public class PDImmutableRectangleTest {
 
   public PDImmutableRectangleTest() {}
 
-  internal virtual void testClass() {
+  internal virtual void TestClass() {
     global::DripSharp.Testing.JavaAssertions.True((this.rect is global::DripSharp.PdfCarton.PdModel.Common.PDImmutableRectangle),
       null);
     global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.A0 is global::DripSharp.PdfCarton.PdModel.Common.PDImmutableRectangle),
@@ -33,22 +33,22 @@ public class PDImmutableRectangleTest {
       null);
   }
 
-  internal virtual void testSetUpperRightY() {
+  internal virtual void TestSetUpperRightY() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
       => this.rect.SetUpperRightY((float)(0)), null);
   }
 
-  internal virtual void testSetUpperRightX() {
+  internal virtual void TestSetUpperRightX() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
       => this.rect.SetUpperRightX((float)(0)), null);
   }
 
-  internal virtual void testSetLowerLeftY() {
+  internal virtual void TestSetLowerLeftY() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
       => this.rect.SetLowerLeftY((float)(0)), null);
   }
 
-  internal virtual void testSetLowerLeftX() {
+  internal virtual void TestSetLowerLeftX() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
       => this.rect.SetLowerLeftX((float)(0)), null);
   }
@@ -56,7 +56,7 @@ public class PDImmutableRectangleTest {
   [Xunit.Fact]
   public void __Upstream_0941260806_447f2e36f5f4a78b() {
     try {
-      this.testClass();
+      this.TestClass();
     } finally {
     }
   }
@@ -64,7 +64,7 @@ public class PDImmutableRectangleTest {
   [Xunit.Fact]
   public void __Upstream_1437166912_793f4e9195418711() {
     try {
-      this.testSetLowerLeftX();
+      this.TestSetLowerLeftX();
     } finally {
     }
   }
@@ -72,7 +72,7 @@ public class PDImmutableRectangleTest {
   [Xunit.Fact]
   public void __Upstream_1437166913_c79be7e11a955f41() {
     try {
-      this.testSetLowerLeftY();
+      this.TestSetLowerLeftY();
     } finally {
     }
   }
@@ -80,7 +80,7 @@ public class PDImmutableRectangleTest {
   [Xunit.Fact]
   public void __Upstream_2356062318_3bc14bd967140e9a() {
     try {
-      this.testSetUpperRightX();
+      this.TestSetUpperRightX();
     } finally {
     }
   }
@@ -88,7 +88,7 @@ public class PDImmutableRectangleTest {
   [Xunit.Fact]
   public void __Upstream_2356062319_64a3276bfc72e802() {
     try {
-      this.testSetUpperRightY();
+      this.TestSetUpperRightY();
     } finally {
     }
   }

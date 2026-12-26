@@ -34,15 +34,15 @@ public class PDComplexFileSpecification
     return this.fs;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSDictionary getEFDictionary() {
+  private global::DripSharp.PdfCarton.Cos.COSDictionary GetEFDictionary() {
     if (((this.efDictionary == default!) && (this.fs != default!))) {
       this.efDictionary = this.fs.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Ef);
     }
     return this.efDictionary;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSBase getObjectFromEFDictionary(global::DripSharp.PdfCarton.Cos.COSName key) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary ef = this.getEFDictionary();
+  private global::DripSharp.PdfCarton.Cos.COSBase GetObjectFromEFDictionary(global::DripSharp.PdfCarton.Cos.COSName key) {
+    global::DripSharp.PdfCarton.Cos.COSDictionary ef = this.GetEFDictionary();
     if ((ef != default!)) {
       return ef.GetDictionaryObject(key);
     }
@@ -104,7 +104,7 @@ public class PDComplexFileSpecification
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile GetEmbeddedFile() {
     global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.getObjectFromEFDictionary(global::DripSharp.PdfCarton.Cos.COSName.F);
+      = this.GetObjectFromEFDictionary(global::DripSharp.PdfCarton.Cos.COSName.F);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSStream)) {
       return new global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile((global::DripSharp.PdfCarton.Cos.COSStream)(@base!));
     }
@@ -112,7 +112,7 @@ public class PDComplexFileSpecification
   }
 
   public virtual void SetEmbeddedFile(global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile file) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary ef = this.getEFDictionary();
+    global::DripSharp.PdfCarton.Cos.COSDictionary ef = this.GetEFDictionary();
     if (((ef == default!) && (file != default!))) {
       ef = new global::DripSharp.PdfCarton.Cos.COSDictionary();
       this.fs.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ef, ef);
@@ -124,7 +124,7 @@ public class PDComplexFileSpecification
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile GetEmbeddedFileDos() {
     global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.getObjectFromEFDictionary(global::DripSharp.PdfCarton.Cos.COSName.Dos);
+      = this.GetObjectFromEFDictionary(global::DripSharp.PdfCarton.Cos.COSName.Dos);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSStream)) {
       return new global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile((global::DripSharp.PdfCarton.Cos.COSStream)(@base!));
     }
@@ -133,7 +133,7 @@ public class PDComplexFileSpecification
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile GetEmbeddedFileMac() {
     global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.getObjectFromEFDictionary(global::DripSharp.PdfCarton.Cos.COSName.Mac);
+      = this.GetObjectFromEFDictionary(global::DripSharp.PdfCarton.Cos.COSName.Mac);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSStream)) {
       return new global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile((global::DripSharp.PdfCarton.Cos.COSStream)(@base!));
     }
@@ -142,7 +142,7 @@ public class PDComplexFileSpecification
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile GetEmbeddedFileUnix() {
     global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.getObjectFromEFDictionary(global::DripSharp.PdfCarton.Cos.COSName.Unix);
+      = this.GetObjectFromEFDictionary(global::DripSharp.PdfCarton.Cos.COSName.Unix);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSStream)) {
       return new global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile((global::DripSharp.PdfCarton.Cos.COSStream)(@base!));
     }
@@ -151,7 +151,7 @@ public class PDComplexFileSpecification
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile GetEmbeddedFileUnicode() {
     global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.getObjectFromEFDictionary(global::DripSharp.PdfCarton.Cos.COSName.Uf);
+      = this.GetObjectFromEFDictionary(global::DripSharp.PdfCarton.Cos.COSName.Uf);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSStream)) {
       return new global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile((global::DripSharp.PdfCarton.Cos.COSStream)(@base!));
     }
@@ -159,7 +159,7 @@ public class PDComplexFileSpecification
   }
 
   public virtual void SetEmbeddedFileUnicode(global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile file) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary ef = this.getEFDictionary();
+    global::DripSharp.PdfCarton.Cos.COSDictionary ef = this.GetEFDictionary();
     if (((ef == default!) && (file != default!))) {
       ef = new global::DripSharp.PdfCarton.Cos.COSDictionary();
       this.fs.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ef, ef);

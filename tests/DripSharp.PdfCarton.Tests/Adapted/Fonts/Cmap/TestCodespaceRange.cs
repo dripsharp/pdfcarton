@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Cmap;
 
 public class TestCodespaceRange {
-  internal virtual void testCodeLength() {
+  internal virtual void TestCodeLength() {
     byte[] startBytes1 = new byte[] { unchecked((byte)(0)) };
     byte[] endBytes1 = new byte[] { unchecked((byte)(32)) };
     global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange range1
@@ -18,7 +18,7 @@ public class TestCodespaceRange {
     global::DripSharp.Testing.JavaAssertions.Equal(2, range2.GetCodeLength(), null);
   }
 
-  internal virtual void testConstructor() {
+  internal virtual void TestConstructor() {
     byte[] startBytes1 = new byte[] { unchecked((byte)(0)) };
     byte[] endBytes2 = new byte[] { unchecked((byte)0xFF),
       unchecked((byte)0xFF) };
@@ -29,7 +29,7 @@ public class TestCodespaceRange {
       => new global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange(startBytes3, endBytes4), null);
   }
 
-  internal virtual void testMatches() {
+  internal virtual void TestMatches() {
     byte[] startBytes1 = new byte[] { unchecked((byte)(0)) };
     byte[] endBytes1 = new byte[] { unchecked((byte)0xA0) };
     global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange range1
@@ -79,7 +79,7 @@ public class TestCodespaceRange {
   [Xunit.Fact]
   public void __Upstream_0297927013_11b313f19262d04c() {
     try {
-      this.testCodeLength();
+      this.TestCodeLength();
     } finally {
     }
   }
@@ -87,7 +87,7 @@ public class TestCodespaceRange {
   [Xunit.Fact]
   public void __Upstream_4194569224_b5761cb612b0f651() {
     try {
-      this.testConstructor();
+      this.TestConstructor();
     } finally {
     }
   }
@@ -95,7 +95,7 @@ public class TestCodespaceRange {
   [Xunit.Fact]
   public void __Upstream_2595746881_ae057b5348642a96() {
     try {
-      this.testMatches();
+      this.TestMatches();
     } finally {
     }
   }

@@ -69,7 +69,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
 
   public global::DripSharp.PdfCarton.PdModel.Font.PDFont GetFont(global::DripSharp.PdfCarton.Cos.COSName name) {
     global::DripSharp.PdfCarton.Cos.COSObject indirect
-      = this.getIndirect(global::DripSharp.PdfCarton.Cos.COSName.Font, name);
+      = this.GetIndirect(global::DripSharp.PdfCarton.Cos.COSName.Font, name);
     if (((this.cache != default!) && (indirect != default!))) {
       global::DripSharp.PdfCarton.PdModel.Font.PDFont cached__147_20 = this.cache.GetFont(indirect);
       if ((cached__147_20 != default!)) {
@@ -89,7 +89,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
     }
     global::DripSharp.PdfCarton.PdModel.Font.PDFont font = default!;
     global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.get(global::DripSharp.PdfCarton.Cos.COSName.Font, name);
+      = this.Get(global::DripSharp.PdfCarton.Cos.COSName.Font, name);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
       font
         = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.CreateFont((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!),
@@ -113,7 +113,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
   public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetColorSpace(global::DripSharp.PdfCarton.Cos.COSName name,
     bool wasDefault) {
     global::DripSharp.PdfCarton.Cos.COSObject indirect
-      = this.getIndirect(global::DripSharp.PdfCarton.Cos.COSName.Colorspace, name);
+      = this.GetIndirect(global::DripSharp.PdfCarton.Cos.COSName.Colorspace, name);
     if (((this.cache != default!) && (indirect != default!))) {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace cached
         = this.cache.GetColorSpace(indirect);
@@ -123,7 +123,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace;
     global::DripSharp.PdfCarton.Cos.COSBase @object
-      = this.get(global::DripSharp.PdfCarton.Cos.COSName.Colorspace, name);
+      = this.Get(global::DripSharp.PdfCarton.Cos.COSName.Colorspace, name);
     if ((@object != default!)) {
       colorSpace = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace.Create(@object,
         this, wasDefault);
@@ -139,12 +139,12 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
   }
 
   public bool HasColorSpace(global::DripSharp.PdfCarton.Cos.COSName name) {
-    return (this.get(global::DripSharp.PdfCarton.Cos.COSName.Colorspace, name) != default!);
+    return (this.Get(global::DripSharp.PdfCarton.Cos.COSName.Colorspace, name) != default!);
   }
 
   public global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState GetExtGState(global::DripSharp.PdfCarton.Cos.COSName name) {
     global::DripSharp.PdfCarton.Cos.COSObject indirect
-      = this.getIndirect(global::DripSharp.PdfCarton.Cos.COSName.ExtGState, name);
+      = this.GetIndirect(global::DripSharp.PdfCarton.Cos.COSName.ExtGState, name);
     if (((this.cache != default!) && (indirect != default!))) {
       global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState cached
         = this.cache.GetExtGState(indirect);
@@ -154,7 +154,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState extGState = default!;
     global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.get(global::DripSharp.PdfCarton.Cos.COSName.ExtGState, name);
+      = this.Get(global::DripSharp.PdfCarton.Cos.COSName.ExtGState, name);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
       extGState
         = new global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!),
@@ -168,7 +168,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
 
   public global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading GetShading(global::DripSharp.PdfCarton.Cos.COSName name) {
     global::DripSharp.PdfCarton.Cos.COSObject indirect
-      = this.getIndirect(global::DripSharp.PdfCarton.Cos.COSName.Shading, name);
+      = this.GetIndirect(global::DripSharp.PdfCarton.Cos.COSName.Shading, name);
     if (((this.cache != default!) && (indirect != default!))) {
       global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading cached
         = this.cache.GetShading(indirect);
@@ -178,7 +178,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading shading = default!;
     global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.get(global::DripSharp.PdfCarton.Cos.COSName.Shading, name);
+      = this.Get(global::DripSharp.PdfCarton.Cos.COSName.Shading, name);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
       shading
         = global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading.Create((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!));
@@ -191,7 +191,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
 
   public global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern GetPattern(global::DripSharp.PdfCarton.Cos.COSName name) {
     global::DripSharp.PdfCarton.Cos.COSObject indirect
-      = this.getIndirect(global::DripSharp.PdfCarton.Cos.COSName.Pattern, name);
+      = this.GetIndirect(global::DripSharp.PdfCarton.Cos.COSName.Pattern, name);
     if (((this.cache != default!) && (indirect != default!))) {
       global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern cached
         = this.cache.GetPattern(indirect);
@@ -201,7 +201,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern pattern = default!;
     global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.get(global::DripSharp.PdfCarton.Cos.COSName.Pattern, name);
+      = this.Get(global::DripSharp.PdfCarton.Cos.COSName.Pattern, name);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
       pattern
         = global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern.Create((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!),
@@ -215,7 +215,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
 
   public global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList GetProperties(global::DripSharp.PdfCarton.Cos.COSName name) {
     global::DripSharp.PdfCarton.Cos.COSObject indirect
-      = this.getIndirect(global::DripSharp.PdfCarton.Cos.COSName.Properties, name);
+      = this.GetIndirect(global::DripSharp.PdfCarton.Cos.COSName.Properties, name);
     if (((this.cache != default!) && (indirect != default!))) {
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList cached
         = this.cache.GetProperties(indirect);
@@ -226,7 +226,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList propertyList
       = default!;
     global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.get(global::DripSharp.PdfCarton.Cos.COSName.Properties, name);
+      = this.Get(global::DripSharp.PdfCarton.Cos.COSName.Properties, name);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
       propertyList
         = global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList.Create((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!));
@@ -239,7 +239,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
 
   public bool IsImageXObject(global::DripSharp.PdfCarton.Cos.COSName name) {
     global::DripSharp.PdfCarton.Cos.COSBase value
-      = this.get(global::DripSharp.PdfCarton.Cos.COSName.Xobject, name);
+      = this.Get(global::DripSharp.PdfCarton.Cos.COSName.Xobject, name);
     if ((value == default!)) {
       return false;
     } else {
@@ -257,7 +257,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
 
   public global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject GetXObject(global::DripSharp.PdfCarton.Cos.COSName name) {
     global::DripSharp.PdfCarton.Cos.COSObject indirect
-      = this.getIndirect(global::DripSharp.PdfCarton.Cos.COSName.Xobject, name);
+      = this.GetIndirect(global::DripSharp.PdfCarton.Cos.COSName.Xobject, name);
     if (((this.cache != default!) && (indirect != default!))) {
       global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject cached
         = this.cache.GetXObject(indirect);
@@ -267,7 +267,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xobject;
     global::DripSharp.PdfCarton.Cos.COSBase value
-      = this.get(global::DripSharp.PdfCarton.Cos.COSName.Xobject, name);
+      = this.Get(global::DripSharp.PdfCarton.Cos.COSName.Xobject, name);
     if ((value == default!)) {
       xobject = default!;
     } else {
@@ -279,13 +279,13 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
         xobject = global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject.CreateXObject(value, this);
       }
     }
-    if ((((this.cache != default!) && (indirect != default!)) && this.isAllowedCache(xobject))) {
+    if ((((this.cache != default!) && (indirect != default!)) && this.IsAllowedCache(xobject))) {
       this.cache.Put(indirect, xobject);
     }
     return xobject;
   }
 
-  private bool isAllowedCache(global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xobject) {
+  private bool IsAllowedCache(global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xobject) {
     if ((xobject is global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject)) {
       global::DripSharp.PdfCarton.Cos.COSName colorSpaceName
         = xobject.GetCOSObject().GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Colorspace);
@@ -310,7 +310,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
     return true;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSObject getIndirect(global::DripSharp.PdfCarton.Cos.COSName kind,
+  private global::DripSharp.PdfCarton.Cos.COSObject GetIndirect(global::DripSharp.PdfCarton.Cos.COSName kind,
     global::DripSharp.PdfCarton.Cos.COSName name) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.resources.GetCOSDictionary(kind);
     if ((dict == default!)) {
@@ -323,7 +323,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
     return default!;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSBase get(global::DripSharp.PdfCarton.Cos.COSName kind,
+  private global::DripSharp.PdfCarton.Cos.COSBase Get(global::DripSharp.PdfCarton.Cos.COSName kind,
     global::DripSharp.PdfCarton.Cos.COSName name) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.resources.GetCOSDictionary(kind);
     return ((dict != default!) ? dict.GetDictionaryObject(name)
@@ -331,34 +331,34 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
   }
 
   public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetColorSpaceNames() {
-    return this.getNames(global::DripSharp.PdfCarton.Cos.COSName.Colorspace);
+    return this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Colorspace);
   }
 
   public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetXObjectNames() {
-    return this.getNames(global::DripSharp.PdfCarton.Cos.COSName.Xobject);
+    return this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Xobject);
   }
 
   public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetFontNames() {
-    return this.getNames(global::DripSharp.PdfCarton.Cos.COSName.Font);
+    return this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Font);
   }
 
   public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetPropertiesNames() {
-    return this.getNames(global::DripSharp.PdfCarton.Cos.COSName.Properties);
+    return this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Properties);
   }
 
   public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetShadingNames() {
-    return this.getNames(global::DripSharp.PdfCarton.Cos.COSName.Shading);
+    return this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Shading);
   }
 
   public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetPatternNames() {
-    return this.getNames(global::DripSharp.PdfCarton.Cos.COSName.Pattern);
+    return this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Pattern);
   }
 
   public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetExtGStateNames() {
-    return this.getNames(global::DripSharp.PdfCarton.Cos.COSName.ExtGState);
+    return this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.ExtGState);
   }
 
-  private global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> getNames(global::DripSharp.PdfCarton.Cos.COSName kind) {
+  private global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetNames(global::DripSharp.PdfCarton.Cos.COSName kind) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.resources.GetCOSDictionary(kind);
     return ((dict != default!)
       ? (global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName>)(dict.KeySet())
@@ -366,47 +366,47 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
   }
 
   public global::DripSharp.PdfCarton.Cos.COSName Add(global::DripSharp.PdfCarton.PdModel.Font.PDFont font) {
-    return this.add(global::DripSharp.PdfCarton.Cos.COSName.Font, "F", font);
+    return this.Add(global::DripSharp.PdfCarton.Cos.COSName.Font, "F", font);
   }
 
   public global::DripSharp.PdfCarton.Cos.COSName Add(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace) {
-    return this.add(global::DripSharp.PdfCarton.Cos.COSName.Colorspace, "cs", colorSpace);
+    return this.Add(global::DripSharp.PdfCarton.Cos.COSName.Colorspace, "cs", colorSpace);
   }
 
   public global::DripSharp.PdfCarton.Cos.COSName Add(global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState extGState) {
-    return this.add(global::DripSharp.PdfCarton.Cos.COSName.ExtGState, "gs", extGState);
+    return this.Add(global::DripSharp.PdfCarton.Cos.COSName.ExtGState, "gs", extGState);
   }
 
   public global::DripSharp.PdfCarton.Cos.COSName Add(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading shading) {
-    return this.add(global::DripSharp.PdfCarton.Cos.COSName.Shading, "sh", shading);
+    return this.Add(global::DripSharp.PdfCarton.Cos.COSName.Shading, "sh", shading);
   }
 
   public global::DripSharp.PdfCarton.Cos.COSName Add(global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern pattern) {
-    return this.add(global::DripSharp.PdfCarton.Cos.COSName.Pattern, "p", pattern);
+    return this.Add(global::DripSharp.PdfCarton.Cos.COSName.Pattern, "p", pattern);
   }
 
   public global::DripSharp.PdfCarton.Cos.COSName Add(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList properties) {
     if ((properties is global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup)) {
-      return this.add(global::DripSharp.PdfCarton.Cos.COSName.Properties, "oc", properties);
+      return this.Add(global::DripSharp.PdfCarton.Cos.COSName.Properties, "oc", properties);
     } else {
-      return this.add(global::DripSharp.PdfCarton.Cos.COSName.Properties, "Prop", properties);
+      return this.Add(global::DripSharp.PdfCarton.Cos.COSName.Properties, "Prop", properties);
     }
   }
 
   public global::DripSharp.PdfCarton.Cos.COSName Add(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image) {
-    return this.add(global::DripSharp.PdfCarton.Cos.COSName.Xobject, "Im", image);
+    return this.Add(global::DripSharp.PdfCarton.Cos.COSName.Xobject, "Im", image);
   }
 
   public global::DripSharp.PdfCarton.Cos.COSName Add(global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject form) {
-    return this.add(global::DripSharp.PdfCarton.Cos.COSName.Xobject, "Form", form);
+    return this.Add(global::DripSharp.PdfCarton.Cos.COSName.Xobject, "Form", form);
   }
 
   public global::DripSharp.PdfCarton.Cos.COSName Add(global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xobject,
     string prefix) {
-    return this.add(global::DripSharp.PdfCarton.Cos.COSName.Xobject, prefix, xobject);
+    return this.Add(global::DripSharp.PdfCarton.Cos.COSName.Xobject, prefix, xobject);
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSName add(global::DripSharp.PdfCarton.Cos.COSName kind,
+  private global::DripSharp.PdfCarton.Cos.COSName Add(global::DripSharp.PdfCarton.Cos.COSName kind,
     string prefix, global::DripSharp.PdfCarton.PdModel.Common.COSObjectable @object) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.resources.GetCOSDictionary(kind);
     if (((dict != default!) && dict.ContainsValue(@object.GetCOSObject()))) {
@@ -421,12 +421,12 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
         }
       }
     }
-    global::DripSharp.PdfCarton.Cos.COSName name = this.createKey(kind, prefix);
-    this.put(kind, name, @object);
+    global::DripSharp.PdfCarton.Cos.COSName name = this.CreateKey(kind, prefix);
+    this.Put(kind, name, @object);
     return name;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSName createKey(global::DripSharp.PdfCarton.Cos.COSName kind,
+  private global::DripSharp.PdfCarton.Cos.COSName CreateKey(global::DripSharp.PdfCarton.Cos.COSName kind,
     string prefix) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.resources.GetCOSDictionary(kind);
     if ((dict == default!)) {
@@ -442,7 +442,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
     return global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(key);
   }
 
-  private void put(global::DripSharp.PdfCarton.Cos.COSName kind,
+  private void Put(global::DripSharp.PdfCarton.Cos.COSName kind,
     global::DripSharp.PdfCarton.Cos.COSName name,
     global::DripSharp.PdfCarton.PdModel.Common.COSObjectable @object) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.resources.GetCOSDictionary(kind);
@@ -455,37 +455,37 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
 
   public void Put(global::DripSharp.PdfCarton.Cos.COSName name,
     global::DripSharp.PdfCarton.PdModel.Font.PDFont font) {
-    this.put(global::DripSharp.PdfCarton.Cos.COSName.Font, name, font);
+    this.Put(global::DripSharp.PdfCarton.Cos.COSName.Font, name, font);
   }
 
   public void Put(global::DripSharp.PdfCarton.Cos.COSName name,
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace) {
-    this.put(global::DripSharp.PdfCarton.Cos.COSName.Colorspace, name, colorSpace);
+    this.Put(global::DripSharp.PdfCarton.Cos.COSName.Colorspace, name, colorSpace);
   }
 
   public void Put(global::DripSharp.PdfCarton.Cos.COSName name,
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState extGState) {
-    this.put(global::DripSharp.PdfCarton.Cos.COSName.ExtGState, name, extGState);
+    this.Put(global::DripSharp.PdfCarton.Cos.COSName.ExtGState, name, extGState);
   }
 
   public void Put(global::DripSharp.PdfCarton.Cos.COSName name,
     global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading shading) {
-    this.put(global::DripSharp.PdfCarton.Cos.COSName.Shading, name, shading);
+    this.Put(global::DripSharp.PdfCarton.Cos.COSName.Shading, name, shading);
   }
 
   public void Put(global::DripSharp.PdfCarton.Cos.COSName name,
     global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern pattern) {
-    this.put(global::DripSharp.PdfCarton.Cos.COSName.Pattern, name, pattern);
+    this.Put(global::DripSharp.PdfCarton.Cos.COSName.Pattern, name, pattern);
   }
 
   public void Put(global::DripSharp.PdfCarton.Cos.COSName name,
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList properties) {
-    this.put(global::DripSharp.PdfCarton.Cos.COSName.Properties, name, properties);
+    this.Put(global::DripSharp.PdfCarton.Cos.COSName.Properties, name, properties);
   }
 
   public void Put(global::DripSharp.PdfCarton.Cos.COSName name,
     global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xobject) {
-    this.put(global::DripSharp.PdfCarton.Cos.COSName.Xobject, name, xobject);
+    this.Put(global::DripSharp.PdfCarton.Cos.COSName.Xobject, name, xobject);
   }
 
   public global::DripSharp.PdfCarton.PdModel.ResourceCache GetResourceCache() {

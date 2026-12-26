@@ -9,7 +9,7 @@ public class ContentStreamWriterTest {
 
   private static readonly global::DripSharp.Runtime.JavaFile TESTDIROUT;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIRIN);
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIROUT);
     global::DripSharp.PdfCarton.Drawing.ColorSpace csRGB
@@ -20,7 +20,7 @@ public class ContentStreamWriterTest {
     csXYZ.ToRgb(new float[] { 0, 0, 0 });
   }
 
-  internal virtual void testPDFBox4750() {
+  internal virtual void TestPDFBox4750() {
     string filename = "PDFBOX-4750.pdf";
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -92,7 +92,7 @@ public class ContentStreamWriterTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testPDFBox4750();
+      this.TestPDFBox4750();
     } finally {
     }
   }
@@ -100,7 +100,7 @@ public class ContentStreamWriterTest {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

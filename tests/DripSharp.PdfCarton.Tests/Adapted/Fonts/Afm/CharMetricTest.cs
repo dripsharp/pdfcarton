@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Afm;
 
 public class CharMetricTest {
-  internal virtual void testCharMetricSimpleValues() {
+  internal virtual void TestCharMetricSimpleValues() {
     global::DripSharp.PdfCarton.Fonts.Afm.CharMetric charMetric
       = new global::DripSharp.PdfCarton.Fonts.Afm.CharMetric();
     charMetric.SetCharacterCode(0);
@@ -26,7 +26,7 @@ public class CharMetricTest {
     global::DripSharp.Testing.JavaAssertions.Equal(60.0F, charMetric.GetW1y(), null, 0.0F);
   }
 
-  internal virtual void testCharMetricArrayValues() {
+  internal virtual void TestCharMetricArrayValues() {
     global::DripSharp.PdfCarton.Fonts.Afm.CharMetric charMetric
       = new global::DripSharp.PdfCarton.Fonts.Afm.CharMetric();
     charMetric.SetW(new float[] { 10.0F, 20.0F });
@@ -43,7 +43,7 @@ public class CharMetricTest {
     global::DripSharp.Testing.JavaAssertions.Equal(80.0F, charMetric.GetVv()[1], null, 0.0F);
   }
 
-  internal virtual void testCharMetricComplexValues() {
+  internal virtual void TestCharMetricComplexValues() {
     global::DripSharp.PdfCarton.Fonts.Afm.CharMetric charMetric
       = new global::DripSharp.PdfCarton.Fonts.Afm.CharMetric();
     charMetric.SetBoundingBox(new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox((float)(10),
@@ -75,7 +75,7 @@ public class CharMetricTest {
   [Xunit.Fact]
   public void __Upstream_3852490467_bf305022eacf506c() {
     try {
-      this.testCharMetricArrayValues();
+      this.TestCharMetricArrayValues();
     } finally {
     }
   }
@@ -83,7 +83,7 @@ public class CharMetricTest {
   [Xunit.Fact]
   public void __Upstream_1433635322_15a5afa63702ce07() {
     try {
-      this.testCharMetricComplexValues();
+      this.TestCharMetricComplexValues();
     } finally {
     }
   }
@@ -91,7 +91,7 @@ public class CharMetricTest {
   [Xunit.Fact]
   public void __Upstream_3340446828_43ad86195fa4915a() {
     try {
-      this.testCharMetricSimpleValues();
+      this.TestCharMetricSimpleValues();
     } finally {
     }
   }

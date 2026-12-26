@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdfParser;
 
 public class EndstreamFilterStreamTest {
-  internal virtual void testEndstreamFilterStream() {
+  internal virtual void TestEndstreamFilterStream() {
     global::DripSharp.PdfCarton.PdfParser.EndstreamFilterStream feos
       = new global::DripSharp.PdfCarton.PdfParser.EndstreamFilterStream();
     byte[] tab1 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
@@ -95,7 +95,7 @@ public class EndstreamFilterStreamTest {
       feos.CalculateLength(), null);
   }
 
-  internal virtual void testPDFBox2079EmbeddedFile() { {
+  internal virtual void TestPDFBox2079EmbeddedFile() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -148,7 +148,7 @@ public class EndstreamFilterStreamTest {
   [Xunit.Fact]
   public void __Upstream_3414365025_6f7e1572ca709527() {
     try {
-      this.testEndstreamFilterStream();
+      this.TestEndstreamFilterStream();
     } finally {
     }
   }
@@ -156,7 +156,7 @@ public class EndstreamFilterStreamTest {
   [Xunit.Fact]
   public void __Upstream_0249735569_9bbaa4ee5f9e2a89() {
     try {
-      this.testPDFBox2079EmbeddedFile();
+      this.TestPDFBox2079EmbeddedFile();
     } finally {
     }
   }

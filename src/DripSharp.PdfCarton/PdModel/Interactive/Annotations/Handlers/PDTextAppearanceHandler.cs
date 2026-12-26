@@ -49,87 +49,87 @@ public class PDTextAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText)(this.getAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText)(this.GetAnnotation()!);
     if (!global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDTextAppearanceHandler.SUPPORTED_NAMES,
       annotation.GetName())) {
       return;
     }
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream
-          = this.getNormalAppearanceAsContentStream();
+          = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_90_40_0 = null!;
         try {
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor bgColor = this.getColor();
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor bgColor = this.GetColor();
           if ((bgColor == default!)) {
             contentStream.SetNonStrokingColor(1.0F);
           } else {
             contentStream.SetNonStrokingColor(bgColor);
           }
-          this.setOpacity(contentStream, annotation.GetConstantOpacity());
+          this.SetOpacity(contentStream, annotation.GetConstantOpacity());
           switch (annotation.GetName()) {
             case var __case_108_22_0 when global::System.Object.Equals(__case_108_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameNote):
-              this.drawNote(annotation, contentStream);
+              this.DrawNote(annotation, contentStream);
               break;
             case var __case_111_22_0 when global::System.Object.Equals(__case_111_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameCross):
-              this.drawZapf(annotation, contentStream, 19, 0, "a22");
+              this.DrawZapf(annotation, contentStream, 19, 0, "a22");
               break;
             case var __case_114_22_0 when global::System.Object.Equals(__case_114_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameCircle):
-              this.drawCircles(annotation, contentStream);
+              this.DrawCircles(annotation, contentStream);
               break;
             case var __case_117_22_0 when global::System.Object.Equals(__case_117_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameInsert):
-              this.drawInsert(annotation, contentStream);
+              this.DrawInsert(annotation, contentStream);
               break;
             case var __case_120_22_0 when global::System.Object.Equals(__case_120_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameHelp):
-              this.drawHelp(annotation, contentStream);
+              this.DrawHelp(annotation, contentStream);
               break;
             case var __case_123_22_0 when global::System.Object.Equals(__case_123_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameParagraph):
-              this.drawParagraph(annotation, contentStream);
+              this.DrawParagraph(annotation, contentStream);
               break;
             case var __case_126_22_0 when global::System.Object.Equals(__case_126_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameNewParagraph):
-              this.drawNewParagraph(annotation, contentStream);
+              this.DrawNewParagraph(annotation, contentStream);
               break;
             case var __case_129_22_0 when global::System.Object.Equals(__case_129_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameStar):
-              this.drawZapf(annotation, contentStream, 19, 0, "a35");
+              this.DrawZapf(annotation, contentStream, 19, 0, "a35");
               break;
             case var __case_132_22_0 when global::System.Object.Equals(__case_132_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameCheck):
-              this.drawZapf(annotation, contentStream, 19, 50, "a20");
+              this.DrawZapf(annotation, contentStream, 19, 50, "a20");
               break;
             case var __case_135_22_0 when global::System.Object.Equals(__case_135_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameRightArrow):
-              this.drawRightArrow(annotation, contentStream);
+              this.DrawRightArrow(annotation, contentStream);
               break;
             case var __case_138_22_0 when global::System.Object.Equals(__case_138_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameRightPointer):
-              this.drawZapf(annotation, contentStream, 17, 50, "a174");
+              this.DrawZapf(annotation, contentStream, 17, 50, "a174");
               break;
             case var __case_141_22_0 when global::System.Object.Equals(__case_141_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameCrossHairs):
-              this.drawCrossHairs(annotation, contentStream);
+              this.DrawCrossHairs(annotation, contentStream);
               break;
             case var __case_144_22_0 when global::System.Object.Equals(__case_144_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameUpArrow):
-              this.drawUpArrow(annotation, contentStream);
+              this.DrawUpArrow(annotation, contentStream);
               break;
             case var __case_147_22_0 when global::System.Object.Equals(__case_147_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameUpLeftArrow):
-              this.drawUpLeftArrow(annotation, contentStream);
+              this.DrawUpLeftArrow(annotation, contentStream);
               break;
             case var __case_150_22_0 when global::System.Object.Equals(__case_150_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameComment):
-              this.drawComment(annotation, contentStream);
+              this.DrawComment(annotation, contentStream);
               break;
             case var __case_153_22_0 when global::System.Object.Equals(__case_153_22_0,
                 global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameKey):
-              this.drawKey(annotation, contentStream);
+              this.DrawKey(annotation, contentStream);
               break;
             default:
               break;
@@ -148,9 +148,9 @@ public class PDTextAppearanceHandler
     }
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Common.PDRectangle adjustRectAndBBox(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
+  private global::DripSharp.PdfCarton.PdModel.Common.PDRectangle AdjustRectAndBBox(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
     float width, float height) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.getRectangle();
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.GetRectangle();
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox;
     if (!(annotation.IsNoZoom())) {
       rect.SetUpperRightX((rect.GetLowerLeftX() + width));
@@ -166,9 +166,9 @@ public class PDTextAppearanceHandler
     return bbox;
   }
 
-  private void drawNote(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
+  private void DrawNote(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
     global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.adjustRectAndBBox(annotation,
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.AdjustRectAndBBox(annotation,
       (float)(18), (float)(20));
     contentStream.SetMiterLimit((float)(4));
     contentStream.SetLineJoinStyle(1);
@@ -188,9 +188,9 @@ public class PDTextAppearanceHandler
     contentStream.FillAndStroke();
   }
 
-  private void drawCircles(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
+  private void DrawCircles(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
     global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.adjustRectAndBBox(annotation,
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.AdjustRectAndBBox(annotation,
       (float)(20), (float)(20));
     float smallR = 6.36F;
     float largeR = 9.756F;
@@ -212,18 +212,18 @@ public class PDTextAppearanceHandler
     contentStream.SetNonStrokingColor(1.0F);
     float width = ((float)(bbox.GetWidth()) / 2);
     float height = ((float)(bbox.GetHeight()) / 2);
-    this.drawCircle(contentStream, width, height, smallR);
+    this.DrawCircle(contentStream, width, height, smallR);
     contentStream.Fill();
     contentStream.RestoreGraphicsState();
     contentStream.SetLineWidth(0.59F);
-    this.drawCircle(contentStream, width, height, smallR);
-    this.drawCircle2(contentStream, width, height, largeR);
+    this.DrawCircle(contentStream, width, height, smallR);
+    this.DrawCircle2(contentStream, width, height, largeR);
     contentStream.FillAndStroke();
   }
 
-  private void drawInsert(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
+  private void DrawInsert(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
     global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.adjustRectAndBBox(annotation,
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.AdjustRectAndBBox(annotation,
       (float)(17), (float)(20));
     contentStream.SetMiterLimit((float)(4));
     contentStream.SetLineJoinStyle(0);
@@ -235,9 +235,9 @@ public class PDTextAppearanceHandler
     contentStream.CloseAndFillAndStroke();
   }
 
-  private void drawHelp(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
+  private void DrawHelp(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
     global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.adjustRectAndBBox(annotation,
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.AdjustRectAndBBox(annotation,
       (float)(20), (float)(20));
     float min = global::System.Math.Min(bbox.GetWidth(), bbox.GetHeight());
     contentStream.SetMiterLimit((float)(4));
@@ -254,7 +254,7 @@ public class PDTextAppearanceHandler
     gs.SetBlendMode(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal);
     contentStream.SetGraphicsStateParameters(gs);
     contentStream.SetNonStrokingColor(1.0F);
-    this.drawCircle2(contentStream, ((float)min / 2), ((float)min / 2), (((float)min / 2) - 1));
+    this.DrawCircle2(contentStream, ((float)min / 2), ((float)min / 2), (((float)min / 2) - 1));
     contentStream.Fill();
     contentStream.RestoreGraphicsState();
     contentStream.SaveGraphicsState();
@@ -265,15 +265,15 @@ public class PDTextAppearanceHandler
     global::DripSharp.PdfCarton.Drawing.Path2D path
       = global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GetGlyphPath(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaBold,
       "question");
-    this.addPath(contentStream, path);
+    this.AddPath(contentStream, path);
     contentStream.RestoreGraphicsState();
-    this.drawCircle2(contentStream, ((float)min / 2), ((float)min / 2), (((float)min / 2) - 1));
+    this.DrawCircle2(contentStream, ((float)min / 2), ((float)min / 2), (((float)min / 2) - 1));
     contentStream.FillAndStroke();
   }
 
-  private void drawParagraph(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
+  private void DrawParagraph(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
     global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.adjustRectAndBBox(annotation,
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.AdjustRectAndBBox(annotation,
       (float)(20), (float)(20));
     float min = global::System.Math.Min(bbox.GetWidth(), bbox.GetHeight());
     contentStream.SetMiterLimit((float)(4));
@@ -290,7 +290,7 @@ public class PDTextAppearanceHandler
     gs.SetBlendMode(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal);
     contentStream.SetGraphicsStateParameters(gs);
     contentStream.SetNonStrokingColor(1.0F);
-    this.drawCircle2(contentStream, ((float)min / 2), ((float)min / 2), (((float)min / 2) - 1));
+    this.DrawCircle2(contentStream, ((float)min / 2), ((float)min / 2), (((float)min / 2) - 1));
     contentStream.Fill();
     contentStream.RestoreGraphicsState();
     contentStream.SaveGraphicsState();
@@ -301,16 +301,16 @@ public class PDTextAppearanceHandler
     global::DripSharp.PdfCarton.Drawing.Path2D path
       = global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GetGlyphPath(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica,
       "paragraph");
-    this.addPath(contentStream, path);
+    this.AddPath(contentStream, path);
     contentStream.RestoreGraphicsState();
     contentStream.FillAndStroke();
-    this.drawCircle(contentStream, ((float)min / 2), ((float)min / 2), (((float)min / 2) - 1));
+    this.DrawCircle(contentStream, ((float)min / 2), ((float)min / 2), (((float)min / 2) - 1));
     contentStream.Stroke();
   }
 
-  private void drawNewParagraph(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
+  private void DrawNewParagraph(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
     global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
-    this.adjustRectAndBBox(annotation, (float)(13), (float)(20));
+    this.AdjustRectAndBBox(annotation, (float)(13), (float)(20));
     contentStream.SetMiterLimit((float)(4));
     contentStream.SetLineJoinStyle(0);
     contentStream.SetLineCapStyle(0);
@@ -323,24 +323,24 @@ public class PDTextAppearanceHandler
       (0.001F * 4)));
     contentStream.Transform(global::DripSharp.PdfCarton.Util.Matrix.GetTranslateInstance((float)(200),
       (float)(0)));
-    this.addPath(contentStream,
+    this.AddPath(contentStream,
       global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GetGlyphPath(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaBold,
       "N"));
     contentStream.Transform(global::DripSharp.PdfCarton.Util.Matrix.GetTranslateInstance((float)(1300),
       (float)(0)));
-    this.addPath(contentStream,
+    this.AddPath(contentStream,
       global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GetGlyphPath(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaBold,
       "P"));
     contentStream.Fill();
   }
 
-  private void drawCrossHairs(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
+  private void DrawCrossHairs(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
     global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
     global::System.Collections.Generic.IList<global::System.IConvertible> fontMatrix
       = new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Symbol).GetFontBoxFont().GetFontMatrix();
     float xScale = (float)global::DripSharp.Runtime.JavaCompat.ListGet(fontMatrix, 0);
     float yScale = (float)global::DripSharp.Runtime.JavaCompat.ListGet(fontMatrix, 3);
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.adjustRectAndBBox(annotation,
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.AdjustRectAndBBox(annotation,
       (float)(20), (float)(20));
     float min = global::System.Math.Min(bbox.GetWidth(), bbox.GetHeight());
     contentStream.SetMiterLimit((float)(4));
@@ -354,13 +354,13 @@ public class PDTextAppearanceHandler
     global::DripSharp.PdfCarton.Drawing.Path2D path
       = global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GetGlyphPath(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Symbol,
       "circleplus");
-    this.addPath(contentStream, path);
+    this.AddPath(contentStream, path);
     contentStream.FillAndStroke();
   }
 
-  private void drawUpArrow(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
+  private void DrawUpArrow(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
     global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
-    this.adjustRectAndBBox(annotation, (float)(17), (float)(20));
+    this.AdjustRectAndBBox(annotation, (float)(17), (float)(20));
     contentStream.SetMiterLimit((float)(4));
     contentStream.SetLineJoinStyle(1);
     contentStream.SetLineCapStyle(0);
@@ -375,9 +375,9 @@ public class PDTextAppearanceHandler
     contentStream.CloseAndFillAndStroke();
   }
 
-  private void drawUpLeftArrow(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
+  private void DrawUpLeftArrow(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
     global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
-    this.adjustRectAndBBox(annotation, (float)(17), (float)(17));
+    this.AdjustRectAndBBox(annotation, (float)(17), (float)(17));
     contentStream.SetMiterLimit((float)(4));
     contentStream.SetLineJoinStyle(1);
     contentStream.SetLineCapStyle(0);
@@ -394,9 +394,9 @@ public class PDTextAppearanceHandler
     contentStream.CloseAndFillAndStroke();
   }
 
-  private void drawRightArrow(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
+  private void DrawRightArrow(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
     global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.adjustRectAndBBox(annotation,
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.AdjustRectAndBBox(annotation,
       (float)(20), (float)(20));
     float min = global::System.Math.Min(bbox.GetWidth(), bbox.GetHeight());
     contentStream.SetMiterLimit((float)(4));
@@ -413,7 +413,7 @@ public class PDTextAppearanceHandler
     gs.SetBlendMode(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal);
     contentStream.SetGraphicsStateParameters(gs);
     contentStream.SetNonStrokingColor(1.0F);
-    this.drawCircle2(contentStream, ((float)min / 2), ((float)min / 2), (((float)min / 2) - 1));
+    this.DrawCircle2(contentStream, ((float)min / 2), ((float)min / 2), (((float)min / 2) - 1));
     contentStream.Fill();
     contentStream.RestoreGraphicsState();
     contentStream.SaveGraphicsState();
@@ -426,13 +426,13 @@ public class PDTextAppearanceHandler
     contentStream.LineTo((float)(18), (float)(10));
     contentStream.ClosePath();
     contentStream.RestoreGraphicsState();
-    this.drawCircle(contentStream, ((float)min / 2), ((float)min / 2), (((float)min / 2) - 1));
+    this.DrawCircle(contentStream, ((float)min / 2), ((float)min / 2), (((float)min / 2) - 1));
     contentStream.FillAndStroke();
   }
 
-  private void drawComment(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
+  private void DrawComment(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
     global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
-    this.adjustRectAndBBox(annotation, (float)(18), (float)(18));
+    this.AdjustRectAndBBox(annotation, (float)(18), (float)(18));
     contentStream.SetMiterLimit((float)(4));
     contentStream.SetLineJoinStyle(1);
     contentStream.SetLineCapStyle(0);
@@ -485,9 +485,9 @@ public class PDTextAppearanceHandler
     contentStream.CloseAndFillAndStroke();
   }
 
-  private void drawKey(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
+  private void DrawKey(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
     global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
-    this.adjustRectAndBBox(annotation, (float)(13), (float)(18));
+    this.AdjustRectAndBBox(annotation, (float)(13), (float)(18));
     contentStream.SetMiterLimit((float)(4));
     contentStream.SetLineJoinStyle(1);
     contentStream.SetLineCapStyle(0);
@@ -538,10 +538,10 @@ public class PDTextAppearanceHandler
     contentStream.FillAndStroke();
   }
 
-  private void drawZapf(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
+  private void DrawZapf(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText annotation,
     global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream, int by, int ty,
     string glyphName) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.adjustRectAndBBox(annotation,
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.AdjustRectAndBBox(annotation,
       (float)(20), (float)(by));
     float min = global::System.Math.Min(bbox.GetWidth(), bbox.GetHeight());
     contentStream.SetMiterLimit((float)(4));
@@ -559,11 +559,11 @@ public class PDTextAppearanceHandler
     global::DripSharp.PdfCarton.Drawing.Path2D path
       = global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GetGlyphPath(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.ZapfDingbats,
       glyphName);
-    this.addPath(contentStream, path);
+    this.AddPath(contentStream, path);
     contentStream.FillAndStroke();
   }
 
-  private void addPath(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream,
+  private void AddPath(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream,
     global::DripSharp.PdfCarton.Drawing.Path2D path) {
     double curX = 0;
     double curY = 0;

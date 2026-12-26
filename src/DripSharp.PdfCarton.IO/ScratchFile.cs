@@ -79,7 +79,7 @@ public class ScratchFile : global::DripSharp.PdfCarton.IO.RandomAccessStreamCach
       global::DripSharp.PdfCarton.IO.ScratchFile.PAGE_SIZE))) : int.MaxValue) : 0);
   }
 
-  private void initPages() {
+  private void InitPages() {
     if ((this.inMemoryPages == default!)) {
       this.inMemoryPages = new byte[(this.maxMainMemoryIsRestricted ? this.inMemoryMaxPageCount
         : global::DripSharp.PdfCarton.IO.ScratchFile.INIT_UNRESTRICTED_MAINMEM_PAGECOUNT)][];
@@ -111,12 +111,12 @@ public class ScratchFile : global::DripSharp.PdfCarton.IO.RandomAccessStreamCach
     }
   }
 
-  internal virtual int getNewPage() {
+  internal virtual int GetNewPage() {
     lock (this.freePages) {
-      this.initPages();
+      this.InitPages();
       int idx = this.freePages.nextSetBit(0);
       if ((idx < 0)) {
-        this.enlarge();
+        this.Enlarge();
         idx = this.freePages.nextSetBit(0);
         if ((idx < 0)) {
           throw new global::System.IO.IOException("Maximum allowed scratch file memory exceeded.");
@@ -130,9 +130,9 @@ public class ScratchFile : global::DripSharp.PdfCarton.IO.RandomAccessStreamCach
     }
   }
 
-  private void enlarge() {
+  private void Enlarge() {
     lock (this.ioLock) {
-      this.checkClosed();
+      this.CheckClosed();
       if ((this.pageCount >= this.maxPageCount)) {
         return;
       }
@@ -190,20 +190,20 @@ public class ScratchFile : global::DripSharp.PdfCarton.IO.RandomAccessStreamCach
     }
   }
 
-  internal virtual int getPageSize() {
+  internal virtual int GetPageSize() {
     return global::DripSharp.PdfCarton.IO.ScratchFile.PAGE_SIZE;
   }
 
-  internal virtual byte[] readPage(int pageIdx) {
+  internal virtual byte[] ReadPage(int pageIdx) {
     if (((pageIdx < 0) || (pageIdx >= this.pageCount))) {
-      this.checkClosed();
+      this.CheckClosed();
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Page index out of range: ",
         pageIdx), ". Max value: "), unchecked((this.pageCount - 1))));
     }
     if ((pageIdx < this.inMemoryMaxPageCount)) {
       byte[] page__339_20 = this.inMemoryPages[pageIdx];
       if ((page__339_20 == default!)) {
-        this.checkClosed();
+        this.CheckClosed();
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Requested page with index ",
           pageIdx), " was not written before."));
       }
@@ -211,7 +211,7 @@ public class ScratchFile : global::DripSharp.PdfCarton.IO.RandomAccessStreamCach
     }
     lock (this.ioLock) {
       if ((this.raf == default!)) {
-        this.checkClosed();
+        this.CheckClosed();
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Missing scratch file to read page with index ",
           pageIdx), " from."));
       }
@@ -223,9 +223,9 @@ public class ScratchFile : global::DripSharp.PdfCarton.IO.RandomAccessStreamCach
     }
   }
 
-  internal virtual void writePage(int pageIdx, byte[] page) {
+  internal virtual void WritePage(int pageIdx, byte[] page) {
     if (((pageIdx < 0) || (pageIdx >= this.pageCount))) {
-      this.checkClosed();
+      this.CheckClosed();
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Page index out of range: ",
         pageIdx), ". Max value: "), unchecked((this.pageCount - 1))));
     }
@@ -241,10 +241,10 @@ public class ScratchFile : global::DripSharp.PdfCarton.IO.RandomAccessStreamCach
           this.inMemoryPages[pageIdx] = page;
         }
       }
-      this.checkClosed();
+      this.CheckClosed();
     } else {
       lock (this.ioLock) {
-        this.checkClosed();
+        this.CheckClosed();
         this.raf.seek(unchecked((unchecked(((long)pageIdx - this.inMemoryMaxPageCount))
           * global::DripSharp.PdfCarton.IO.ScratchFile.PAGE_SIZE)));
         this.raf.write(page);
@@ -252,7 +252,7 @@ public class ScratchFile : global::DripSharp.PdfCarton.IO.RandomAccessStreamCach
     }
   }
 
-  internal virtual void checkClosed() {
+  internal virtual void CheckClosed() {
     if (this.isClosed) {
       throw new global::System.IO.IOException("Scratch file already closed");
     }
@@ -267,13 +267,13 @@ public class ScratchFile : global::DripSharp.PdfCarton.IO.RandomAccessStreamCach
     return newBuffer;
   }
 
-  internal virtual void removeBuffer(global::DripSharp.PdfCarton.IO.ScratchFileBuffer buffer) {
+  internal virtual void RemoveBuffer(global::DripSharp.PdfCarton.IO.ScratchFileBuffer buffer) {
     lock (this.buffers) {
       global::DripSharp.Runtime.JavaCompat.CollectionRemove(this.buffers, buffer);
     }
   }
 
-  internal virtual void markPagesAsFree(int[] pageIndexes, int off, int count) {
+  internal virtual void MarkPagesAsFree(int[] pageIndexes, int off, int count) {
     lock (this.freePages) {
       for (int aIdx = off; (aIdx < count); aIdx++) {
         int pageIdx = pageIndexes[aIdx];
@@ -296,7 +296,7 @@ public class ScratchFile : global::DripSharp.PdfCarton.IO.RandomAccessStreamCach
       this.isClosed = true;
       foreach (global::DripSharp.PdfCarton.IO.ScratchFileBuffer buffer in this.buffers) {
         if (((buffer != default!) && !(buffer.IsClosed()))) {
-          buffer.close(false);
+          buffer.Close(false);
         }
       }
       (this.buffers).Clear();

@@ -139,7 +139,7 @@ public sealed class PDTextField
     return this.GetValue();
   }
 
-  internal override void constructAppearances() {
+  internal override void ConstructAppearances() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper apHelper;
     apHelper
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper(this);

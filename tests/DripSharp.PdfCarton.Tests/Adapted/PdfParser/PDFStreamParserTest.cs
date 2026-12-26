@@ -5,130 +5,130 @@
 namespace DripSharp.PdfCarton.PdfParser;
 
 public class PDFStreamParserTest {
-  internal virtual void testInlineImages() {
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+  internal virtual void TestInlineImages() {
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI Q"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI EMC"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI Q "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI EMC "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI  Q"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI  EMC"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI  Q "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI  EMC "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI \u0000Q"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI Q                             "),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI EMC                           "),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage1op(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage1op(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"));
-    this.testInlineImage1op(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage1op(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI                               "),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI                               Q "),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI                               EMC "),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI                               Q"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12345EI                               EMC"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12345"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage1op(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage1op(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12EI5"));
-    this.testInlineImage1op(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage1op(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12EI5"));
-    this.testInlineImage1op(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage1op(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EIQEI"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12EI5EIQ"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EIQEI Q"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12EI5EIQ"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI Q"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12EI5"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI Q "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12EI5"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI EMC"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12EI5"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI EMC "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12EI5"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI                                Q"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12EI5"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI                                Q "),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12EI5"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI                                EMC"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12EI5"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI                                EMC "),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "12EI5"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI       EMC "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "12EI5"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI        EMC "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "12EI5"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI         EMC "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "12EI5"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI          EMC "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "12EI5"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EMC"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI       Q   "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "12EI5"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI        Q   "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "12EI5"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI         Q   "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "12EI5"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
-    this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ID\n12EI5EI          Q   "), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "12EI5"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Q"));
   }
 
-  internal virtual void testNestedBI() {
+  internal virtual void TestNestedBI() {
     global::System.IO.IOException ex
       = global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => this.testInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      => this.TestInlineImage2ops(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "BI/IB/IB BI/ BI"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ""),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "")), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Nested '",
@@ -137,9 +137,9 @@ public class PDFStreamParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  private void testInlineImage2ops(string s, string imageDataString, string opName) {
+  private void TestInlineImage2ops(string s, string imageDataString, string opName) {
     global::System.Collections.Generic.IList<object> tokens
-      = this.parseTokenString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", s));
+      = this.ParseTokenString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", s));
     global::DripSharp.Testing.JavaAssertions.Equal(2,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(tokens), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImageData,
@@ -157,9 +157,9 @@ public class PDFStreamParserTest {
       1)!)).GetName(), null);
   }
 
-  private void testInlineImage1op(string s, string imageDataString) {
+  private void TestInlineImage1op(string s, string imageDataString) {
     global::System.Collections.Generic.IList<object> tokens
-      = this.parseTokenString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", s));
+      = this.ParseTokenString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", s));
     global::DripSharp.Testing.JavaAssertions.Equal(1,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(tokens), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImageData,
@@ -174,7 +174,7 @@ public class PDFStreamParserTest {
       0)!)).GetImageData(), null);
   }
 
-  private global::System.Collections.Generic.IList<object> parseTokenString(string s) {
+  private global::System.Collections.Generic.IList<object> ParseTokenString(string s) {
     global::DripSharp.PdfCarton.PdfParser.PDFStreamParser pdfStreamParser
       = new global::DripSharp.PdfCarton.PdfParser.PDFStreamParser(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::System.Text.Encoding.UTF8));
@@ -184,7 +184,7 @@ public class PDFStreamParserTest {
   [Xunit.Fact]
   public void __Upstream_3271182371_e76ea85cd58becda() {
     try {
-      this.testInlineImages();
+      this.TestInlineImages();
     } finally {
     }
   }
@@ -192,7 +192,7 @@ public class PDFStreamParserTest {
   [Xunit.Fact]
   public void __Upstream_4143578672_8f2059ed4a4161e4() {
     try {
-      this.testNestedBI();
+      this.TestNestedBI();
     } finally {
     }
   }

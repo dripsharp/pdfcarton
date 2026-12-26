@@ -65,14 +65,14 @@ internal class Type1ShadingContext
           0, 1);
         if (((((values[0] < this.domain[0]) || (values[0] > this.domain[1]))
           || (values[1] < this.domain[2])) || (values[1] > this.domain[3]))) {
-          if ((this.getBackground() == default!)) {
+          if ((this.GetBackground() == default!)) {
             continue;
           }
           useBackground = true;
         }
         float[] tmpValues;
         if (useBackground) {
-          tmpValues = this.getBackground();
+          tmpValues = this.GetBackground();
         } else {
           try {
             tmpValues = this.type1ShadingType.EvalFunction(values);
@@ -84,7 +84,7 @@ internal class Type1ShadingContext
           }
         }
         global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace shadingColorSpace
-          = this.getShadingColorSpace();
+          = this.GetShadingColorSpace();
         if ((shadingColorSpace != default!)) {
           try {
             tmpValues = shadingColorSpace.ToRGB(tmpValues);

@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Afm;
 
 public class TrackKernTest {
-  internal virtual void testTrackKern() {
+  internal virtual void TestTrackKern() {
     global::DripSharp.PdfCarton.Fonts.Afm.TrackKern trackKern
       = new global::DripSharp.PdfCarton.Fonts.Afm.TrackKern(0, 1.0F, 1.0F, 10.0F, 10.0F);
     global::DripSharp.Testing.JavaAssertions.Equal(0, trackKern.GetDegree(), null);
@@ -18,7 +18,7 @@ public class TrackKernTest {
   [Xunit.Fact]
   public void __Upstream_3546731663_c5358faecf689ee1() {
     try {
-      this.testTrackKern();
+      this.TestTrackKern();
     } finally {
     }
   }

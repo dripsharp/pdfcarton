@@ -5,14 +5,14 @@
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestFDF {
-  internal virtual void testLoad2() {
-    this.checkFields(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+  internal virtual void TestLoad2() {
+    this.CheckFields(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "/org/apache/pdfbox/pdfparser/withcatalog.fdf"));
-    this.checkFields(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.CheckFields(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "/org/apache/pdfbox/pdfparser/nocatalog.fdf"));
   }
 
-  internal virtual void testPDFBox5894() { {
+  internal virtual void TestPDFBox5894() { {
       global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument fdf
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadFDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -39,7 +39,7 @@ public class TestFDF {
     }
   }
 
-  private void checkFields(string name) { {
+  private void CheckFields(string name) { {
       global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument fdf
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadFDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -97,7 +97,7 @@ public class TestFDF {
   [Xunit.Fact]
   public void __Upstream_0949661338_c35e7bd329b2edc7() {
     try {
-      this.testLoad2();
+      this.TestLoad2();
     } finally {
     }
   }
@@ -105,7 +105,7 @@ public class TestFDF {
   [Xunit.Fact]
   public void __Upstream_1724611113_e3ae5e885cc81e41() {
     try {
-      this.testPDFBox5894();
+      this.TestPDFBox5894();
     } finally {
     }
   }

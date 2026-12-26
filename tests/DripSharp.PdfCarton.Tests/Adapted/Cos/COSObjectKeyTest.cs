@@ -5,14 +5,14 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public class COSObjectKeyTest {
-  internal virtual void testInputValues() {
+  internal virtual void TestInputValues() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
       => new global::DripSharp.PdfCarton.Cos.COSObjectKey(unchecked(-1L), 0), null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
       => new global::DripSharp.PdfCarton.Cos.COSObjectKey(1L, unchecked(-1)), null);
   }
 
-  internal virtual void compareToInputNotNullOutputZero() {
+  internal virtual void CompareToInputNotNullOutputZero() {
     global::DripSharp.PdfCarton.Cos.COSObjectKey objectUnderTest
       = new global::DripSharp.PdfCarton.Cos.COSObjectKey(1L, 0);
     global::DripSharp.PdfCarton.Cos.COSObjectKey other
@@ -21,7 +21,7 @@ public class COSObjectKeyTest {
     global::DripSharp.Testing.JavaAssertions.Equal(0, retval, null);
   }
 
-  internal virtual void compareToInputNotNullOutputNotNull() {
+  internal virtual void CompareToInputNotNullOutputNotNull() {
     global::DripSharp.PdfCarton.Cos.COSObjectKey objectUnderTest
       = new global::DripSharp.PdfCarton.Cos.COSObjectKey(1L, 0);
     global::DripSharp.PdfCarton.Cos.COSObjectKey other
@@ -32,14 +32,14 @@ public class COSObjectKeyTest {
     global::DripSharp.Testing.JavaAssertions.Equal(1, retvalPositive, null);
   }
 
-  internal virtual void testEquals() {
+  internal virtual void TestEquals() {
     global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100),
       0), new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100), 0), null);
     global::DripSharp.Testing.JavaAssertions.NotEqual(new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100),
       0), new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(101), 0), null);
   }
 
-  internal virtual void testInternalRepresentation() {
+  internal virtual void TestInternalRepresentation() {
     global::DripSharp.PdfCarton.Cos.COSObjectKey key
       = new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100), 0);
     global::DripSharp.Testing.JavaAssertions.Equal((long)(100), key.GetNumber(), null);
@@ -55,7 +55,7 @@ public class COSObjectKeyTest {
     global::DripSharp.Testing.JavaAssertions.Equal(123, key.GetGeneration(), null);
   }
 
-  internal virtual void testSortingOrder() {
+  internal virtual void TestSortingOrder() {
     global::DripSharp.PdfCarton.Cos.COSObjectKey key40
       = new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(4), 0);
     global::DripSharp.PdfCarton.Cos.COSObjectKey key41
@@ -69,7 +69,7 @@ public class COSObjectKeyTest {
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), key41.CompareTo(key50), null);
   }
 
-  internal virtual void checkHashCode() {
+  internal virtual void CheckHashCode() {
     global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100),
       0).GetHashCode(), new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100),
       0).GetHashCode(), null);
@@ -81,7 +81,7 @@ public class COSObjectKeyTest {
       1).GetHashCode(), null);
   }
 
-  internal virtual void testPDFBox5742() {
+  internal virtual void TestPDFBox5742() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos1
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos2
@@ -180,7 +180,7 @@ public class COSObjectKeyTest {
   [Xunit.Fact]
   public void __Upstream_0414870851_f30412dc496283a4() {
     try {
-      this.checkHashCode();
+      this.CheckHashCode();
     } finally {
     }
   }
@@ -188,7 +188,7 @@ public class COSObjectKeyTest {
   [Xunit.Fact]
   public void __Upstream_2578868841_43ab294bcad116e1() {
     try {
-      this.compareToInputNotNullOutputNotNull();
+      this.CompareToInputNotNullOutputNotNull();
     } finally {
     }
   }
@@ -196,7 +196,7 @@ public class COSObjectKeyTest {
   [Xunit.Fact]
   public void __Upstream_3049629081_d98440224a86372a() {
     try {
-      this.compareToInputNotNullOutputZero();
+      this.CompareToInputNotNullOutputZero();
     } finally {
     }
   }
@@ -204,7 +204,7 @@ public class COSObjectKeyTest {
   [Xunit.Fact]
   public void __Upstream_3471735537_544d0c96d4870e40() {
     try {
-      this.testEquals();
+      this.TestEquals();
     } finally {
     }
   }
@@ -212,7 +212,7 @@ public class COSObjectKeyTest {
   [Xunit.Fact]
   public void __Upstream_1250203034_d4f17768df5da2b2() {
     try {
-      this.testInputValues();
+      this.TestInputValues();
     } finally {
     }
   }
@@ -220,7 +220,7 @@ public class COSObjectKeyTest {
   [Xunit.Fact]
   public void __Upstream_1596929052_5696a30cbac20e9b() {
     try {
-      this.testInternalRepresentation();
+      this.TestInternalRepresentation();
     } finally {
     }
   }
@@ -228,7 +228,7 @@ public class COSObjectKeyTest {
   [Xunit.Fact]
   public void __Upstream_1724609995_c3e6fa3c642b66c7() {
     try {
-      this.testPDFBox5742();
+      this.TestPDFBox5742();
     } finally {
     }
   }
@@ -236,7 +236,7 @@ public class COSObjectKeyTest {
   [Xunit.Fact]
   public void __Upstream_3283968476_69b69ebfa3a84b72() {
     try {
-      this.testSortingOrder();
+      this.TestSortingOrder();
     } finally {
     }
   }

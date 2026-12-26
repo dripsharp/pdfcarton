@@ -32,10 +32,10 @@ internal class RandomAccessReadUnbufferedDataStream
   }
 
   public override long ReadLong() {
-    return (((long)(this.readInt()) << unchecked((int)(32))) | (this.readInt() & 4294967295L));
+    return (((long)(this.ReadInt()) << unchecked((int)(32))) | (this.ReadInt() & 4294967295L));
   }
 
-  private int readInt() {
+  private int ReadInt() {
     int b1 = this.Read();
     int b2 = this.Read();
     int b3 = this.Read();

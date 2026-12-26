@@ -11,7 +11,7 @@ public class PDChoiceTest {
 
   private global::System.Collections.Generic.IList<string> options = null!;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.document = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     this.acroForm
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(this.document);
@@ -21,7 +21,7 @@ public class PDChoiceTest {
     global::DripSharp.Runtime.JavaCompat.Add(this.options, "B");
   }
 
-  internal virtual void createListBox() {
+  internal virtual void CreateListBox() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice choiceField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDListBox(this.acroForm);
     global::DripSharp.Testing.JavaAssertions.Equal(choiceField.GetFieldType(),
@@ -30,7 +30,7 @@ public class PDChoiceTest {
     global::DripSharp.Testing.JavaAssertions.False(choiceField.IsCombo(), null);
   }
 
-  internal virtual void createComboBox() {
+  internal virtual void CreateComboBox() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice choiceField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDComboBox(this.acroForm);
     global::DripSharp.Testing.JavaAssertions.Equal(choiceField.GetFieldType(),
@@ -39,7 +39,7 @@ public class PDChoiceTest {
     global::DripSharp.Testing.JavaAssertions.True(choiceField.IsCombo(), null);
   }
 
-  internal virtual void getOptionsFromStrings() {
+  internal virtual void GetOptionsFromStrings() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice choiceField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDComboBox(this.acroForm);
     global::DripSharp.PdfCarton.Cos.COSArray choiceFieldOptions
@@ -55,7 +55,7 @@ public class PDChoiceTest {
     global::DripSharp.Testing.JavaAssertions.Equal(this.options, choiceField.GetOptions(), null);
   }
 
-  internal virtual void getOptionsFromCOSArray() {
+  internal virtual void GetOptionsFromCOSArray() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice choiceField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDComboBox(this.acroForm);
     global::DripSharp.PdfCarton.Cos.COSArray choiceFieldOptions
@@ -77,7 +77,7 @@ public class PDChoiceTest {
     global::DripSharp.Testing.JavaAssertions.Equal(this.options, choiceField.GetOptions(), null);
   }
 
-  internal virtual void getOptionsFromMixed() {
+  internal virtual void GetOptionsFromMixed() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice choiceField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDComboBox(this.acroForm);
     global::DripSharp.PdfCarton.Cos.COSArray choiceFieldOptions
@@ -140,7 +140,7 @@ public class PDChoiceTest {
 
   [Xunit.Fact]
   public void __Upstream_0137141679_769adc65565fa8cc() {
-    this.setUp();
+    this.SetUp();
     try {
       this.PDFBox6150();
     } finally {
@@ -149,45 +149,45 @@ public class PDChoiceTest {
 
   [Xunit.Fact]
   public void __Upstream_2457733753_80295b308e6b7a9d() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.createComboBox();
+      this.CreateComboBox();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0280972209_d8a3694f30b43a41() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.createListBox();
+      this.CreateListBox();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3368570212_b73b8e626dfee0c7() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.getOptionsFromCOSArray();
+      this.GetOptionsFromCOSArray();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_4208677097_bbd7af2cc44818c0() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.getOptionsFromMixed();
+      this.GetOptionsFromMixed();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0019063792_a26b61534ce33baa() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.getOptionsFromStrings();
+      this.GetOptionsFromStrings();
     } finally {
     }
   }

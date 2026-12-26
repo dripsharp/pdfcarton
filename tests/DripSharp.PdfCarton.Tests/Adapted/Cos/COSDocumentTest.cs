@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public class COSDocumentTest {
-  internal virtual void testPDFBox6132() {
+  internal virtual void TestPDFBox6132() {
     global::DripSharp.PdfCarton.Cos.COSDocument document
       = new global::DripSharp.PdfCarton.Cos.COSDocument();
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
@@ -22,7 +22,7 @@ public class COSDocumentTest {
   [Xunit.Fact]
   public void __Upstream_1724633989_28668cdca7cc80f9() {
     try {
-      this.testPDFBox6132();
+      this.TestPDFBox6132();
     } finally {
     }
   }

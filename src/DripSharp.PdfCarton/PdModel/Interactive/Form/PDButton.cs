@@ -63,11 +63,11 @@ public abstract class PDButton
   }
 
   public override void SetValue(string value) {
-    this.checkValue(value);
+    this.CheckValue(value);
     if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.GetExportValues())) {
-      this.updateByOption(value);
+      this.UpdateByOption(value);
     } else {
-      this.updateByValue(value);
+      this.UpdateByValue(value);
     }
     this.ApplyChange();
   }
@@ -81,7 +81,7 @@ public abstract class PDButton
         ", valid indices are from 0 to "),
         unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(exportValues) - 1))));
     }
-    this.updateByValue(global::DripSharp.Runtime.JavaCompat.StringValueOf(index));
+    this.UpdateByValue(global::DripSharp.Runtime.JavaCompat.StringValueOf(index));
     this.ApplyChange();
   }
 
@@ -96,7 +96,7 @@ public abstract class PDButton
   }
 
   public virtual void SetDefaultValue(string value) {
-    this.checkValue(value);
+    this.CheckValue(value);
     this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Dv, value);
   }
 
@@ -131,7 +131,7 @@ public abstract class PDButton
     }
   }
 
-  internal override void constructAppearances() {
+  internal override void ConstructAppearances() {
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in this.GetWidgets()) {
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary appearance
         = widget.GetAppearance();
@@ -161,21 +161,21 @@ public abstract class PDButton
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget> widgets
       = this.GetWidgets();
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in widgets) {
-      onValues.Add(this.getOnValueForWidget(widget));
+      onValues.Add(this.GetOnValueForWidget(widget));
     }
     return onValues;
   }
 
-  private string getOnValue(int index) {
+  private string GetOnValue(int index) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget> widgets
       = this.GetWidgets();
     if ((index < global::DripSharp.Runtime.JavaCompat.CollectionCount(widgets))) {
-      return this.getOnValueForWidget(global::DripSharp.Runtime.JavaCompat.ListGet(widgets, index));
+      return this.GetOnValueForWidget(global::DripSharp.Runtime.JavaCompat.ListGet(widgets, index));
     }
     return "";
   }
 
-  private string getOnValueForWidget(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget) {
+  private string GetOnValueForWidget(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary apDictionary
       = widget.GetAppearance();
     if ((apDictionary != default!)) {
@@ -194,7 +194,7 @@ public abstract class PDButton
     return "";
   }
 
-  internal virtual void checkValue(string value) {
+  internal virtual void CheckValue(string value) {
     global::System.Collections.Generic.ISet<string> onValues = this.GetOnValues();
     if (((global::DripSharp.Runtime.JavaCompat.StringCompareTo(global::DripSharp.PdfCarton.Cos.COSName.Off.GetName(),
       value) != 0) && !global::DripSharp.Runtime.JavaCompat.CollectionContains(onValues, value))) {
@@ -205,7 +205,7 @@ public abstract class PDButton
     }
   }
 
-  private void updateByValue(string value) {
+  private void UpdateByValue(string value) {
     global::DripSharp.PdfCarton.Cos.COSName matchingKey = default!;
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in this.GetWidgets()) {
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary appearance
@@ -217,7 +217,7 @@ public abstract class PDButton
         = appearance.GetNormalAppearance();
       global::DripSharp.PdfCarton.Cos.COSDictionary appearanceDict = appearanceEntry.GetCOSObject();
       global::DripSharp.PdfCarton.Cos.COSName widgetMatchingKey
-        = this.findMatchingAppearanceKey(appearanceDict, value);
+        = this.FindMatchingAppearanceKey(appearanceDict, value);
       if (((widgetMatchingKey != default!) && (matchingKey! == default!))) {
         matchingKey = widgetMatchingKey;
       }
@@ -234,7 +234,7 @@ public abstract class PDButton
     }
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSName findMatchingAppearanceKey(global::DripSharp.PdfCarton.Cos.COSDictionary appearanceDict,
+  private global::DripSharp.PdfCarton.Cos.COSName FindMatchingAppearanceKey(global::DripSharp.PdfCarton.Cos.COSDictionary appearanceDict,
     string value) {
     foreach (global::DripSharp.PdfCarton.Cos.COSName key in appearanceDict.KeySet()) {
       if (global::DripSharp.Runtime.JavaCompat.Equals(value, key.GetName())) {
@@ -244,7 +244,7 @@ public abstract class PDButton
     return default!;
   }
 
-  private void updateByOption(string value) {
+  private void UpdateByOption(string value) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget> widgets
       = this.GetWidgets();
     global::System.Collections.Generic.IList<string> options = this.GetExportValues();
@@ -254,11 +254,11 @@ public abstract class PDButton
     }
     if (global::DripSharp.Runtime.JavaCompat.Equals(value,
       global::DripSharp.PdfCarton.Cos.COSName.Off.GetName())) {
-      this.updateByValue(value);
+      this.UpdateByValue(value);
     } else {
       int optionsIndex = global::DripSharp.Runtime.JavaCompat.ListIndexOf(options, value);
       if ((optionsIndex != unchecked(-1))) {
-        this.updateByValue(this.getOnValue(optionsIndex));
+        this.UpdateByValue(this.GetOnValue(optionsIndex));
       }
     }
   }

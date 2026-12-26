@@ -77,7 +77,7 @@ public abstract class PDTriangleBasedShadingType
     return this.numberOfColorComponents;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSArray getDecodeValues() {
+  private global::DripSharp.PdfCarton.Cos.COSArray GetDecodeValues() {
     if ((this.decode == default!)) {
       this.decode = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Decode);
     }
@@ -91,7 +91,7 @@ public abstract class PDTriangleBasedShadingType
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRange GetDecodeForParameter(int paramNum) {
     global::DripSharp.PdfCarton.PdModel.Common.PDRange retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSArray decodeValues = this.getDecodeValues();
+    global::DripSharp.PdfCarton.Cos.COSArray decodeValues = this.GetDecodeValues();
     if (((decodeValues != default!) && (decodeValues.Size() >= unchecked((unchecked((paramNum * 2))
       + 1))))) {
       retval = new global::DripSharp.PdfCarton.PdModel.Common.PDRange(decodeValues, paramNum);
@@ -139,13 +139,13 @@ public abstract class PDTriangleBasedShadingType
     return new global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Vertex(p, colorComponentTab);
   }
 
-  internal abstract global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> collectTriangles(global::SkiaSharp.SKMatrix xform,
+  internal abstract global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> CollectTriangles(global::SkiaSharp.SKMatrix xform,
     global::DripSharp.PdfCarton.Util.Matrix matrix);
 
   public override global::SkiaSharp.SKRect GetBounds(global::SkiaSharp.SKMatrix xform,
     global::DripSharp.PdfCarton.Util.Matrix matrix) {
     global::SkiaSharp.SKRect bounds = default!;
-    foreach (global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle shadedTriangle in this.collectTriangles(xform,
+    foreach (global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle shadedTriangle in this.CollectTriangles(xform,
       matrix)) {
       if ((bounds! == default!)) {
         bounds = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Rectangle(shadedTriangle.Corner[0].X,

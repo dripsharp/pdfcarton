@@ -33,7 +33,7 @@ public sealed class PDComboBox : global::DripSharp.PdfCarton.PdModel.Interactive
       global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDComboBox.FLAG_EDIT, edit);
   }
 
-  internal override void constructAppearances() {
+  internal override void ConstructAppearances() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper apHelper;
     apHelper
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper(this);

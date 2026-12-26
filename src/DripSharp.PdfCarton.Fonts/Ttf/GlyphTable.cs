@@ -35,7 +35,7 @@ public class GlyphTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     this.maxp = default!;
   }
 
-  internal override void read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     this.loca = ttf.GetIndexToLocation();
     this.numGlyphs = ttf.GetNumberOfGlyphs();
@@ -66,10 +66,10 @@ public class GlyphTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
   }
 
   public virtual global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData GetGlyph(int gid) {
-    return this.getGlyph(gid, 0);
+    return this.GetGlyph(gid, 0);
   }
 
-  internal virtual global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData getGlyph(int gid, int level) {
+  internal virtual global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData GetGlyph(int gid, int level) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (((gid < 0) || (gid >= this.numGlyphs))) {
       return default!;
@@ -83,11 +83,11 @@ public class GlyphTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
       if (((offsets[gid] == offsets[unchecked((gid + 1))]) || (offsets[gid]
         == this.data.GetOriginalDataSize()))) {
         glyph = new global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData();
-        glyph.initEmptyData();
+        glyph.InitEmptyData();
       } else {
         long currentPosition = this.data.GetCurrentPosition();
         this.data.Seek(offsets[gid]);
-        glyph = this.getGlyphData(gid, level);
+        glyph = this.GetGlyphData(gid, level);
         this.data.Seek(currentPosition);
       }
       if ((((this.glyphs != default!) && (this.glyphs[gid] == default!))
@@ -99,7 +99,7 @@ public class GlyphTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     }
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData getGlyphData(int gid, int level) {
+  private global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData GetGlyphData(int gid, int level) {
     if ((level > this.maxp.GetMaxComponentDepth())) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("composite glyph maximum level (",
         this.maxp.GetMaxComponentDepth()), ") reached"));
@@ -107,7 +107,7 @@ public class GlyphTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData glyph
       = new global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData();
     int leftSideBearing = ((this.hmt == default!) ? 0 : this.hmt.GetLeftSideBearing(gid));
-    glyph.initData(this, this.data, leftSideBearing, level);
+    glyph.InitData(this, this.data, leftSideBearing, level);
     if (glyph.GetDescription().IsComposite()) {
       glyph.GetDescription().Resolve();
     }

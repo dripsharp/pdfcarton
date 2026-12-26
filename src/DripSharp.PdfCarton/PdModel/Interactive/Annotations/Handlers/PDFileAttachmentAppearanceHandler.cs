@@ -24,17 +24,17 @@ public class PDFileAttachmentAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFileAttachment annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFileAttachment)(this.getAnnotation()!);
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.getRectangle();
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFileAttachment)(this.GetAnnotation()!);
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.GetRectangle();
     if ((rect == default!)) {
       return;
     }
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream
-          = this.getNormalAppearanceAsContentStream();
+          = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_57_40_0 = null!;
         try {
-          this.setOpacity(contentStream, annotation.GetConstantOpacity());
+          this.SetOpacity(contentStream, annotation.GetConstantOpacity());
           int size = 18;
           rect.SetUpperRightX((rect.GetLowerLeftX() + size));
           rect.SetLowerLeftY((rect.GetUpperRightY() - size));
@@ -44,16 +44,16 @@ public class PDFileAttachmentAppearanceHandler
           string attachmentName = annotation.GetAttachmentName();
           switch (attachmentName) {
             case var __case_72_22_0 when global::System.Object.Equals(__case_72_22_0, "Paperclip"):
-              this.drawPaperclip(contentStream);
+              this.DrawPaperclip(contentStream);
               break;
             case var __case_75_22_0 when global::System.Object.Equals(__case_75_22_0, "Graph"):
-              this.drawGraph(contentStream);
+              this.DrawGraph(contentStream);
               break;
             case var __case_78_22_0 when global::System.Object.Equals(__case_78_22_0, "Tag"):
-              this.drawTag(contentStream);
+              this.DrawTag(contentStream);
               break;
             default:
-              this.drawPushPin(contentStream);
+              this.DrawPushPin(contentStream);
               break;
           }
         } catch (global::System.Exception __dripsharpCaught_57_40_0) {
@@ -70,7 +70,7 @@ public class PDFileAttachmentAppearanceHandler
     }
   }
 
-  private void drawPaperclip(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
+  private void DrawPaperclip(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
     contentStream.MoveTo(13.574F, 9.301F);
     contentStream.LineTo(8.926F, 13.949F);
     contentStream.CurveTo(7.648F, 15.227F, 5.625F, 15.227F, 4.426F, 13.949F);
@@ -101,7 +101,7 @@ public class PDFileAttachmentAppearanceHandler
     contentStream.Fill();
   }
 
-  private void drawPushPin(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
+  private void DrawPushPin(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
     contentStream.Transform(new global::DripSharp.PdfCarton.Util.Matrix(0.022F, (float)(0),
       (float)(0), -0.022F, 0.0F, 18.0F));
     contentStream.Transform(global::DripSharp.PdfCarton.Util.Matrix.GetTranslateInstance(586.47F,
@@ -151,7 +151,7 @@ public class PDFileAttachmentAppearanceHandler
     contentStream.Fill();
   }
 
-  private void drawGraph(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
+  private void DrawGraph(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
     contentStream.Transform(new global::DripSharp.PdfCarton.Util.Matrix(0.022F, (float)(0),
       (float)(0), -0.022F, 0.0F, 18.0F));
     contentStream.Transform(global::DripSharp.PdfCarton.Util.Matrix.GetTranslateInstance(736.04F,
@@ -235,7 +235,7 @@ public class PDFileAttachmentAppearanceHandler
     contentStream.Fill();
   }
 
-  private void drawTag(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
+  private void DrawTag(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream) {
     contentStream.Transform(new global::DripSharp.PdfCarton.Util.Matrix(0.022F, (float)(0),
       (float)(0), -0.022F, 0.0F, 18.0F));
     contentStream.SaveGraphicsState();

@@ -44,15 +44,15 @@ public abstract class PDAbstractAppearanceHandler
     return this.defaultFont;
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation getAnnotation() {
+  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation GetAnnotation() {
     return this.annotation;
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor getColor() {
+  internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetColor() {
     return this.annotation.GetColor();
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle getRectangle() {
+  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetRectangle() {
     return this.annotation.GetRectangle();
   }
 
@@ -61,7 +61,7 @@ public abstract class PDAbstractAppearanceHandler
       : this.Document.GetDocument().CreateCOSStream());
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary getAppearance() {
+  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary GetAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary appearanceDictionary
       = this.annotation.GetAppearance();
     if ((appearanceDictionary == default!)) {
@@ -72,19 +72,19 @@ public abstract class PDAbstractAppearanceHandler
     return appearanceDictionary;
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream getNormalAppearanceAsContentStream() {
-    return this.getNormalAppearanceAsContentStream(false);
+  internal virtual global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream GetNormalAppearanceAsContentStream() {
+    return this.GetNormalAppearanceAsContentStream(false);
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream getNormalAppearanceAsContentStream(bool compress) {
+  internal virtual global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream GetNormalAppearanceAsContentStream(bool compress) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry appearanceEntry
-      = this.getNormalAppearance();
-    return this.getAppearanceEntryAsContentStream(appearanceEntry, compress);
+      = this.GetNormalAppearance();
+    return this.GetAppearanceEntryAsContentStream(appearanceEntry, compress);
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry getDownAppearance() {
+  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry GetDownAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary appearanceDictionary
-      = this.getAppearance();
+      = this.GetAppearance();
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry downAppearanceEntry
       = appearanceDictionary.GetDownAppearance();
     if (downAppearanceEntry.IsSubDictionary()) {
@@ -95,9 +95,9 @@ public abstract class PDAbstractAppearanceHandler
     return downAppearanceEntry;
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry getRolloverAppearance() {
+  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry GetRolloverAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary appearanceDictionary
-      = this.getAppearance();
+      = this.GetAppearance();
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry rolloverAppearanceEntry
       = appearanceDictionary.GetRolloverAppearance();
     if (rolloverAppearanceEntry.IsSubDictionary()) {
@@ -108,14 +108,14 @@ public abstract class PDAbstractAppearanceHandler
     return rolloverAppearanceEntry;
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle getPaddedRectangle(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rectangle,
+  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetPaddedRectangle(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rectangle,
     float padding) {
     return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((rectangle.GetLowerLeftX()
       + padding), (rectangle.GetLowerLeftY() + padding), (rectangle.GetWidth() - (2 * padding)),
       (rectangle.GetHeight() - (2 * padding)));
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle addRectDifferences(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rectangle,
+  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle AddRectDifferences(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rectangle,
     float[] differences) {
     if (((differences == default!) || (differences.Length != 4))) {
       return rectangle;
@@ -126,7 +126,7 @@ public abstract class PDAbstractAppearanceHandler
       + differences[3]));
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle applyRectDifferences(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rectangle,
+  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle ApplyRectDifferences(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rectangle,
     float[] differences) {
     if (((differences == default!) || (differences.Length != 4))) {
       return rectangle;
@@ -137,7 +137,7 @@ public abstract class PDAbstractAppearanceHandler
       - differences[3]));
   }
 
-  internal virtual void setOpacity(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream,
+  internal virtual void SetOpacity(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream,
     float opacity) {
     if ((opacity < 1)) {
       global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState gs
@@ -148,7 +148,7 @@ public abstract class PDAbstractAppearanceHandler
     }
   }
 
-  internal virtual void drawStyle(string style,
+  internal virtual void DrawStyle(string style,
     global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs, float x, float y, float width,
     bool hasStroke, bool hasBackground, bool ending) {
     int sign = (ending ? unchecked(-1) : 1);
@@ -157,7 +157,7 @@ public abstract class PDAbstractAppearanceHandler
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeOpenArrow):
       case var __case_307_18_0 when global::System.Object.Equals(__case_307_18_0,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeClosedArrow):
-        this.drawArrow(cs, (x + (sign * width)), y, ((sign * width) * 9));
+        this.DrawArrow(cs, (x + (sign * width)), y, ((sign * width) * 9));
         break;
       case var __case_310_18_0 when global::System.Object.Equals(__case_310_18_0,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeButt):
@@ -166,7 +166,7 @@ public abstract class PDAbstractAppearanceHandler
         break;
       case var __case_314_18_0 when global::System.Object.Equals(__case_314_18_0,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeDiamond):
-        this.drawDiamond(cs, x, y, (width * 3));
+        this.DrawDiamond(cs, x, y, (width * 3));
         break;
       case var __case_317_18_0 when global::System.Object.Equals(__case_317_18_0,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeSquare):
@@ -174,13 +174,13 @@ public abstract class PDAbstractAppearanceHandler
         break;
       case var __case_320_18_0 when global::System.Object.Equals(__case_320_18_0,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeCircle):
-        this.drawCircle(cs, x, y, (width * 3));
+        this.DrawCircle(cs, x, y, (width * 3));
         break;
       case var __case_323_18_0 when global::System.Object.Equals(__case_323_18_0,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeROpenArrow):
       case var __case_324_18_0 when global::System.Object.Equals(__case_324_18_0,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeRClosedArrow):
-        this.drawArrow(cs, (x + (unchecked(-sign) * width)), y, ((unchecked(-sign) * width) * 9));
+        this.DrawArrow(cs, (x + (unchecked(-sign) * width)), y, ((unchecked(-sign) * width) * 9));
         break;
       case var __case_327_18_0 when global::System.Object.Equals(__case_327_18_0,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeSlash):
@@ -210,7 +210,7 @@ public abstract class PDAbstractAppearanceHandler
       style) && hasBackground));
   }
 
-  internal virtual void drawArrow(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs,
+  internal virtual void DrawArrow(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs,
     float x, float y, float len) {
     float armX = (x
       + (float)((global::System.Math.Cos(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDAbstractAppearanceHandler.ARROW_ANGLE)
@@ -223,7 +223,7 @@ public abstract class PDAbstractAppearanceHandler
     cs.LineTo(armX, (y - armYdelta));
   }
 
-  internal virtual void drawDiamond(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs,
+  internal virtual void DrawDiamond(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs,
     float x, float y, float r) {
     cs.MoveTo((x - r), y);
     cs.LineTo(x, (y + r));
@@ -232,7 +232,7 @@ public abstract class PDAbstractAppearanceHandler
     cs.ClosePath();
   }
 
-  internal virtual void drawCircle(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs,
+  internal virtual void DrawCircle(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs,
     float x, float y, float r) {
     float magic = (r * 0.551784F);
     cs.MoveTo(x, (y + r));
@@ -243,7 +243,7 @@ public abstract class PDAbstractAppearanceHandler
     cs.ClosePath();
   }
 
-  internal virtual void drawCircle2(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs,
+  internal virtual void DrawCircle2(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs,
     float x, float y, float r) {
     float magic = (r * 0.551784F);
     cs.MoveTo(x, (y + r));
@@ -254,7 +254,7 @@ public abstract class PDAbstractAppearanceHandler
     cs.ClosePath();
   }
 
-  private static global::System.Collections.Generic.ISet<string> createShortStyles() {
+  private static global::System.Collections.Generic.ISet<string> CreateShortStyles() {
     global::System.Collections.Generic.ISet<string> shortStyles
       = new global::System.Collections.Generic.HashSet<string>();
     shortStyles.Add(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeOpenArrow);
@@ -265,7 +265,7 @@ public abstract class PDAbstractAppearanceHandler
     return global::DripSharp.Runtime.JavaCompat.UnmodifiableSet(shortStyles);
   }
 
-  private static global::System.Collections.Generic.ISet<string> createInteriorColorStyles() {
+  private static global::System.Collections.Generic.ISet<string> CreateInteriorColorStyles() {
     global::System.Collections.Generic.ISet<string> interiorColorStyles
       = new global::System.Collections.Generic.HashSet<string>();
     interiorColorStyles.Add(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeClosedArrow);
@@ -276,7 +276,7 @@ public abstract class PDAbstractAppearanceHandler
     return global::DripSharp.Runtime.JavaCompat.UnmodifiableSet(interiorColorStyles);
   }
 
-  private static global::System.Collections.Generic.ISet<string> createAngledStyles() {
+  private static global::System.Collections.Generic.ISet<string> CreateAngledStyles() {
     global::System.Collections.Generic.ISet<string> angledStyles
       = new global::System.Collections.Generic.HashSet<string>();
     angledStyles.Add(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeClosedArrow);
@@ -288,9 +288,9 @@ public abstract class PDAbstractAppearanceHandler
     return global::DripSharp.Runtime.JavaCompat.UnmodifiableSet(angledStyles);
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry getNormalAppearance() {
+  private global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry GetNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary appearanceDictionary
-      = this.getAppearance();
+      = this.GetAppearance();
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry normalAppearanceEntry
       = appearanceDictionary.GetNormalAppearance();
     if (((normalAppearanceEntry == default!) || normalAppearanceEntry.IsSubDictionary())) {
@@ -301,11 +301,11 @@ public abstract class PDAbstractAppearanceHandler
     return normalAppearanceEntry;
   }
 
-  private global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream getAppearanceEntryAsContentStream(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry appearanceEntry,
+  private global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream GetAppearanceEntryAsContentStream(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry appearanceEntry,
     bool compress) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream
       = appearanceEntry.GetAppearanceStream();
-    this.setTransformationMatrix(appearanceStream);
+    this.SetTransformationMatrix(appearanceStream);
     global::DripSharp.PdfCarton.PdModel.PDResources resources = appearanceStream.GetResources();
     if ((resources == default!)) {
       resources = new global::DripSharp.PdfCarton.PdModel.PDResources();
@@ -315,8 +315,8 @@ public abstract class PDAbstractAppearanceHandler
       compress);
   }
 
-  private void setTransformationMatrix(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.getRectangle();
+  private void SetTransformationMatrix(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream) {
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = this.GetRectangle();
     appearanceStream.SetBBox(bbox);
     global::SkiaSharp.SKMatrix transform
       = global::DripSharp.PdfCarton.Drawing.PathHelpers.Translation((double)(-(bbox.GetLowerLeftX())),
@@ -324,16 +324,16 @@ public abstract class PDAbstractAppearanceHandler
     appearanceStream.SetMatrix(transform);
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle handleBorderBox(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquareCircle annotation,
+  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle HandleBorderBox(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquareCircle annotation,
     float lineWidth) {
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle borderBox;
     float[] rectDifferences = annotation.GetRectDifferences();
     if ((rectDifferences.Length == 0)) {
-      borderBox = this.getPaddedRectangle(this.getRectangle(), ((float)lineWidth / 2));
+      borderBox = this.GetPaddedRectangle(this.GetRectangle(), ((float)lineWidth / 2));
       annotation.SetRectDifferences(((float)lineWidth / 2));
-      annotation.SetRectangle(this.addRectDifferences(this.getRectangle(),
+      annotation.SetRectangle(this.AddRectDifferences(this.GetRectangle(),
         annotation.GetRectDifferences()));
-      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.getRectangle();
+      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.GetRectangle();
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream
         = annotation.GetNormalAppearanceStream();
       global::SkiaSharp.SKMatrix transform
@@ -342,20 +342,20 @@ public abstract class PDAbstractAppearanceHandler
       appearanceStream.SetBBox(rect);
       appearanceStream.SetMatrix(transform);
     } else {
-      borderBox = this.applyRectDifferences(this.getRectangle(), rectDifferences);
-      borderBox = this.getPaddedRectangle(borderBox, ((float)lineWidth / 2));
+      borderBox = this.ApplyRectDifferences(this.GetRectangle(), rectDifferences);
+      borderBox = this.GetPaddedRectangle(borderBox, ((float)lineWidth / 2));
     }
     return borderBox;
   }
 
   static PDAbstractAppearanceHandler() {
     ShortStyles
-      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDAbstractAppearanceHandler.createShortStyles();
+      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDAbstractAppearanceHandler.CreateShortStyles();
     ARROW_ANGLE = global::DripSharp.Runtime.JavaCompat.ToRadians((double)(30));
     InteriorColorStyles
-      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDAbstractAppearanceHandler.createInteriorColorStyles();
+      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDAbstractAppearanceHandler.CreateInteriorColorStyles();
     AngledStyles
-      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDAbstractAppearanceHandler.createAngledStyles();
+      = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDAbstractAppearanceHandler.CreateAngledStyles();
   }
 
   public virtual void GenerateAppearanceStreams() {

@@ -39,9 +39,9 @@ public sealed class Cardinality {
     return this.array;
   }
 
-  public static Cardinality[] values()
+  public static Cardinality[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<Cardinality>();
-  public static Cardinality valueOf(string name)
+  public static Cardinality ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Cardinality>(name);
 
   public override string ToString()

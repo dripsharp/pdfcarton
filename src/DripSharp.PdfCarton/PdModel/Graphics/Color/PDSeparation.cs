@@ -100,13 +100,13 @@ public class PDSeparation : global::DripSharp.PdfCarton.PdModel.Graphics.Color.P
 
   public override global::DripSharp.PdfCarton.Drawing.Bitmap ToRGBImage(global::DripSharp.PdfCarton.Drawing.Raster raster) {
     if ((this.alternateColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDLab)) {
-      return this.toRGBImage2(raster);
+      return this.ToRGBImage2(raster);
     } else {
       if ((this.alternateColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)) {
         global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace iccAlternateColorSpace
           = ((global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)(this.alternateColorSpace!)).GetAlternateColorSpace();
         if ((iccAlternateColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDLab)) {
-          return this.toRGBImage2(raster);
+          return this.ToRGBImage2(raster);
         }
       }
     }
@@ -136,7 +136,7 @@ public class PDSeparation : global::DripSharp.PdfCarton.PdModel.Graphics.Color.P
     return this.alternateColorSpace.ToRGBImage(altRaster);
   }
 
-  private global::DripSharp.PdfCarton.Drawing.Bitmap toRGBImage2(global::DripSharp.PdfCarton.Drawing.Raster raster) {
+  private global::DripSharp.PdfCarton.Drawing.Bitmap ToRGBImage2(global::DripSharp.PdfCarton.Drawing.Raster raster) {
     int width = raster.Width;
     int height = raster.Height;
     global::DripSharp.PdfCarton.Drawing.Bitmap rgbImage

@@ -43,7 +43,7 @@ public class CFFParser {
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> Parse(byte[] bytes,
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ByteSource source) {
     this.source = source;
-    return this.parse(new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(bytes));
+    return this.Parse(new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(bytes));
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> Parse(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
@@ -57,7 +57,7 @@ public class CFFParser {
     }
     randomAccessRead.Seek((long)(0));
     this.source = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.CFFBytesource(bytes);
-    return this.parse(new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(randomAccessRead));
+    return this.Parse(new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(randomAccessRead));
   }
 
   public virtual void ParseFirstSubFontROS(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
@@ -65,41 +65,41 @@ public class CFFParser {
     randomAccessRead.Seek((long)(0));
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput input
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(randomAccessRead);
-    input = this.skipHeader(input);
-    string[] nameIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readStringIndexData(input);
+    input = this.SkipHeader(input);
+    string[] nameIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadStringIndexData(input);
     if ((nameIndex.Length == 0)) {
       outHeaders.SetError("Name index missing in CFF font");
       return;
     }
-    byte[][] topDictIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
+    byte[][] topDictIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadIndexData(input);
     if ((topDictIndex.Length == 0)) {
       outHeaders.SetError("Top DICT INDEX missing in CFF font");
       return;
     }
-    this.stringIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readStringIndexData(input);
+    this.stringIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadStringIndexData(input);
     global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray topDictInput
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(topDictIndex[0]);
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData topDict
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readDictData(topDictInput);
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadDictData(topDictInput);
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry syntheticBaseEntry
       = topDict.GetEntry("SyntheticBase");
     if ((syntheticBaseEntry != default!)) {
       outHeaders.SetError("Synthetic Fonts are not supported");
       return;
     }
-    global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont cffCIDFont = this.parseROS(topDict);
+    global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont cffCIDFont = this.ParseROS(topDict);
     if ((cffCIDFont != default!)) {
       outHeaders.SetOtfROS(cffCIDFont.GetRegistry(), cffCIDFont.GetOrdering(),
         cffCIDFont.GetSupplement());
     }
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.DataInput skipHeader(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
-    string firstTag = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readTagName(input);
+  private global::DripSharp.PdfCarton.Fonts.Cff.DataInput SkipHeader(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
+    string firstTag = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadTagName(input);
     switch (firstTag) {
       case var __case_170_18_0 when global::System.Object.Equals(__case_170_18_0,
           global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.TAG_OTTO):
-        input = this.createTaggedCFFDataInput(input);
+        input = this.CreateTaggedCFFDataInput(input);
         break;
       case var __case_173_18_0 when global::System.Object.Equals(__case_173_18_0,
           global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.TAG_TTCF):
@@ -112,45 +112,45 @@ public class CFFParser {
         break;
     }
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Header header
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readHeader(input);
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadHeader(input);
     return input;
   }
 
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> parse(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
-    input = this.skipHeader(input);
-    string[] nameIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readStringIndexData(input);
+  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> Parse(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
+    input = this.SkipHeader(input);
+    string[] nameIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadStringIndexData(input);
     if ((nameIndex.Length == 0)) {
       throw new global::System.IO.IOException("Name index missing in CFF font");
     }
-    byte[][] topDictIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
+    byte[][] topDictIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadIndexData(input);
     if ((topDictIndex.Length == 0)) {
       throw new global::System.IO.IOException("Top DICT INDEX missing in CFF font");
     }
-    this.stringIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readStringIndexData(input);
+    this.stringIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadStringIndexData(input);
     byte[][] globalSubrIndex
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadIndexData(input);
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> fonts
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont>(nameIndex.Length);
     for (int i = 0; (i < nameIndex.Length); i++) {
-      global::DripSharp.PdfCarton.Fonts.Cff.CFFFont font = this.parseFont(input, nameIndex[i],
+      global::DripSharp.PdfCarton.Fonts.Cff.CFFFont font = this.ParseFont(input, nameIndex[i],
         topDictIndex[i]);
-      font.setGlobalSubrIndex(globalSubrIndex);
-      font.setData(this.source);
+      font.SetGlobalSubrIndex(globalSubrIndex);
+      font.SetData(this.source);
       global::DripSharp.Runtime.JavaCompat.Add(fonts, font);
     }
     return fonts;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.DataInput createTaggedCFFDataInput(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
+  private global::DripSharp.PdfCarton.Fonts.Cff.DataInput CreateTaggedCFFDataInput(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
     short numTables = ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(input)).ReadShort();
     short searchRange = ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(input)).ReadShort();
     short entrySelector = ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(input)).ReadShort();
     short rangeShift = ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(input)).ReadShort();
     for (int q = 0; (q < (int)numTables); q++) {
-      string tagName = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readTagName(input);
-      long checksum = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readLong(input);
-      long offset = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readLong(input);
-      long length = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readLong(input);
+      string tagName = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadTagName(input);
+      long checksum = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadLong(input);
+      long offset = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadLong(input);
+      long length = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadLong(input);
       if (global::DripSharp.Runtime.JavaCompat.Equals("CFF ", tagName)) {
         input.SetPosition((int)((int)offset));
         byte[] bytes2 = input.ReadBytes((int)((int)length));
@@ -160,17 +160,17 @@ public class CFFParser {
     throw new global::System.IO.IOException("CFF tag not found in this OpenType font.");
   }
 
-  private static string readTagName(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
+  private static string ReadTagName(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
     byte[] b = input.ReadBytes(4);
     return global::DripSharp.Runtime.JavaCompat.NewString(b,
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
   }
 
-  private static long readLong(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
+  private static long ReadLong(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
     return ((((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(input)).ReadUnsignedShort() << unchecked((int)(16))) | ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(input)).ReadUnsignedShort());
   }
 
-  private static int readOffSize(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
+  private static int ReadOffSize(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
     int offSize = input.ReadUnsignedByte();
     if (((offSize < 1) || (offSize > 4))) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Illegal (< 1 or > 4) offSize value ",
@@ -179,21 +179,21 @@ public class CFFParser {
     return offSize;
   }
 
-  private static global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Header readHeader(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
+  private static global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Header ReadHeader(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
     int major = input.ReadUnsignedByte();
     int minor = input.ReadUnsignedByte();
     int hdrSize = input.ReadUnsignedByte();
-    int offSize = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readOffSize(input);
+    int offSize = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadOffSize(input);
     return new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Header(major, minor, hdrSize,
       offSize);
   }
 
-  private static int[] readIndexDataOffsets(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
+  private static int[] ReadIndexDataOffsets(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
     int count = ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(input)).ReadUnsignedShort();
     if ((count == 0)) {
       return new int[0];
     }
-    int offSize = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readOffSize(input);
+    int offSize = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadOffSize(input);
     int[] offsets = new int[unchecked((count + 1))];
     for (int i = 0; (i <= count); i++) {
       int offset = ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(input)).ReadOffset(offSize);
@@ -206,8 +206,8 @@ public class CFFParser {
     return offsets;
   }
 
-  private static byte[][] readIndexData(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
-    int[] offsets = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexDataOffsets(input);
+  private static byte[][] ReadIndexData(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
+    int[] offsets = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadIndexDataOffsets(input);
     if ((offsets.Length == 0)) {
       return new byte[0][];
     }
@@ -220,8 +220,8 @@ public class CFFParser {
     return indexDataValues;
   }
 
-  private static string[] readStringIndexData(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
-    int[] offsets = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexDataOffsets(input);
+  private static string[] ReadStringIndexData(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
+    int[] offsets = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadIndexDataOffsets(input);
     if ((offsets.Length == 0)) {
       return new string[0];
     }
@@ -241,16 +241,16 @@ public class CFFParser {
     return indexDataValues;
   }
 
-  private static global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData readDictData(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
+  private static global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData ReadDictData(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData dict
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData();
     while (input.HasRemaining()) {
-      dict.Add(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readEntry(input));
+      dict.Add(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadEntry(input));
     }
     return dict;
   }
 
-  private static global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData readDictData(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
+  private static global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData ReadDictData(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
     int offset, int dictSize) {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData dict
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData();
@@ -258,31 +258,31 @@ public class CFFParser {
       input.SetPosition(offset);
       int endPosition = unchecked((offset + dictSize));
       while ((input.GetPosition() < endPosition)) {
-        dict.Add(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readEntry(input));
+        dict.Add(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadEntry(input));
       }
     }
     return dict;
   }
 
-  private static global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry readEntry(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
+  private static global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry ReadEntry(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry entry
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry();
     while (true) {
       int b0 = input.ReadUnsignedByte();
       if (((b0 >= 0) && (b0 <= 21))) {
-        entry.operatorName = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readOperator(input,
+        entry.operatorName = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadOperator(input,
           b0);
         break;
       } else {
         if (((b0 == 28) || (b0 == 29))) {
-          entry.AddOperand(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIntegerNumber(input,
+          entry.AddOperand(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadIntegerNumber(input,
             b0));
         } else {
           if ((b0 == 30)) {
-            entry.AddOperand(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readRealNumber(input));
+            entry.AddOperand(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadRealNumber(input));
           } else {
             if (((b0 >= 32) && (b0 <= 254))) {
-              entry.AddOperand(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIntegerNumber(input,
+              entry.AddOperand(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadIntegerNumber(input,
                 b0));
             } else {
               throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("invalid DICT data b0 byte: ",
@@ -295,7 +295,7 @@ public class CFFParser {
     return entry;
   }
 
-  private static string readOperator(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
+  private static string ReadOperator(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
     int b0) {
     if ((b0 == 12)) {
       int b1 = input.ReadUnsignedByte();
@@ -304,7 +304,7 @@ public class CFFParser {
     return global::DripSharp.PdfCarton.Fonts.Cff.CFFOperator.GetOperator(b0);
   }
 
-  private static int? readIntegerNumber(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
+  private static int? ReadIntegerNumber(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
     int b0) {
     if ((b0 == 28)) {
       return (int)(((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(input)).ReadShort());
@@ -333,7 +333,7 @@ public class CFFParser {
     }
   }
 
-  private static double? readRealNumber(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
+  private static double? ReadRealNumber(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
     bool done = false;
     bool exponentMissing = false;
@@ -410,7 +410,7 @@ public class CFFParser {
     }
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont parseROS(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData topDict) {
+  private global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont ParseROS(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData topDict) {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry rosEntry
       = topDict.GetEntry("ROS");
     if ((rosEntry != default!)) {
@@ -419,27 +419,27 @@ public class CFFParser {
       }
       global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont cffCIDFont
         = new global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont();
-      cffCIDFont.setRegistry(this.readString(global::DripSharp.Runtime.JavaCompat.NumberIntValue(rosEntry.GetNumber(0))));
-      cffCIDFont.setOrdering(this.readString(global::DripSharp.Runtime.JavaCompat.NumberIntValue(rosEntry.GetNumber(1))));
-      cffCIDFont.setSupplement(global::DripSharp.Runtime.JavaCompat.NumberIntValue(rosEntry.GetNumber(2)));
+      cffCIDFont.SetRegistry(this.ReadString(global::DripSharp.Runtime.JavaCompat.NumberIntValue(rosEntry.GetNumber(0))));
+      cffCIDFont.SetOrdering(this.ReadString(global::DripSharp.Runtime.JavaCompat.NumberIntValue(rosEntry.GetNumber(1))));
+      cffCIDFont.SetSupplement(global::DripSharp.Runtime.JavaCompat.NumberIntValue(rosEntry.GetNumber(2)));
       return cffCIDFont;
     }
     return default!;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.CFFFont parseFont(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
+  private global::DripSharp.PdfCarton.Fonts.Cff.CFFFont ParseFont(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
     string name, byte[] topDictIndex) {
     global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray topDictInput
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(topDictIndex);
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData topDict
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readDictData(topDictInput);
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadDictData(topDictInput);
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry syntheticBaseEntry
       = topDict.GetEntry("SyntheticBase");
     if ((syntheticBaseEntry != default!)) {
       throw new global::System.IO.IOException("Synthetic Fonts are not supported");
     }
     global::DripSharp.PdfCarton.Fonts.Cff.CFFFont font;
-    global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont cffCIDFont = this.parseROS(topDict);
+    global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont cffCIDFont = this.ParseROS(topDict);
     bool isCIDFont = (cffCIDFont != default!);
     if ((cffCIDFont != default!)) {
       font = cffCIDFont;
@@ -447,13 +447,13 @@ public class CFFParser {
       font = new global::DripSharp.PdfCarton.Fonts.Cff.CFFType1Font();
     }
     this.debugFontName = name;
-    font.setName(name);
-    font.AddValueToTopDict("version", this.getString(topDict, "version"));
-    font.AddValueToTopDict("Notice", this.getString(topDict, "Notice"));
-    font.AddValueToTopDict("Copyright", this.getString(topDict, "Copyright"));
-    font.AddValueToTopDict("FullName", this.getString(topDict, "FullName"));
-    font.AddValueToTopDict("FamilyName", this.getString(topDict, "FamilyName"));
-    font.AddValueToTopDict("Weight", this.getString(topDict, "Weight"));
+    font.SetName(name);
+    font.AddValueToTopDict("version", this.GetString(topDict, "version"));
+    font.AddValueToTopDict("Notice", this.GetString(topDict, "Notice"));
+    font.AddValueToTopDict("Copyright", this.GetString(topDict, "Copyright"));
+    font.AddValueToTopDict("FullName", this.GetString(topDict, "FullName"));
+    font.AddValueToTopDict("FamilyName", this.GetString(topDict, "FamilyName"));
+    font.AddValueToTopDict("Weight", this.GetString(topDict, "Weight"));
     font.AddValueToTopDict("isFixedPitch", topDict.GetBoolean("isFixedPitch", false));
     font.AddValueToTopDict("ItalicAngle", topDict.GetNumber("ItalicAngle", 0));
     font.AddValueToTopDict("UnderlinePosition", topDict.GetNumber("UnderlinePosition",
@@ -481,7 +481,7 @@ public class CFFParser {
       = global::DripSharp.Runtime.JavaCompat.NumberIntValue(charStringsEntry.GetNumber(0));
     input.SetPosition(charStringsOffset);
     byte[][] charStringsIndex
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadIndexData(input);
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry charsetEntry
       = topDict.GetEntry("charset");
     global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset charset;
@@ -499,7 +499,7 @@ public class CFFParser {
           } else {
             if ((charStringsIndex.Length > 0)) {
               input.SetPosition(charsetId);
-              charset = this.readCharset(input, charStringsIndex.Length, isCIDFont);
+              charset = this.ReadCharset(input, charStringsIndex.Length, isCIDFont);
             } else {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.LOG,
                 global::DripSharp.Runtime.JavaCompat.StringValueOf("Couldn't read CharStrings index - returning empty charset instead"));
@@ -516,7 +516,7 @@ public class CFFParser {
         charset = global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset.GetInstance();
       }
     }
-    font.setCharset(charset);
+    font.SetCharset(charset);
     font.CharStrings = charStringsIndex;
     if (isCIDFont) {
       int numEntries = 0;
@@ -526,7 +526,7 @@ public class CFFParser {
       } else {
         numEntries = charStringsIndex.Length;
       }
-      this.parseCIDFontDicts(input, topDict,
+      this.ParseCIDFontDicts(input, topDict,
         (global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont)(font!), numEntries);
       global::System.Collections.Generic.IList<global::System.Collections.Generic.IDictionary<string,
         object>> fontDicts
@@ -550,17 +550,17 @@ public class CFFParser {
         }
       } else {
         if ((privMatrix! != default!)) {
-          this.concatenateMatrix(matrix, privMatrix!);
+          this.ConcatenateMatrix(matrix, privMatrix!);
         }
       }
     } else {
-      this.parseType1Dicts(input, topDict,
+      this.ParseType1Dicts(input, topDict,
         (global::DripSharp.PdfCarton.Fonts.Cff.CFFType1Font)(font!), charset);
     }
     return font;
   }
 
-  private void concatenateMatrix(global::System.Collections.Generic.IList<global::System.IConvertible> matrixDest,
+  private void ConcatenateMatrix(global::System.Collections.Generic.IList<global::System.IConvertible> matrixDest,
     global::System.Collections.Generic.IList<global::System.IConvertible> matrixConcat) {
     double a1
       = global::System.Convert.ToDouble(global::DripSharp.Runtime.JavaCompat.ListGet(matrixDest,
@@ -612,7 +612,7 @@ public class CFFParser {
       * d2)) + y2));
   }
 
-  private void parseCIDFontDicts(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
+  private void ParseCIDFontDicts(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData topDict,
     global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont font, int nrOfcharStrings) {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry fdArrayEntry
@@ -623,7 +623,7 @@ public class CFFParser {
     int fontDictOffset
       = global::DripSharp.Runtime.JavaCompat.NumberIntValue(fdArrayEntry.GetNumber(0));
     input.SetPosition(fontDictOffset);
-    byte[][] fdIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
+    byte[][] fdIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadIndexData(input);
     if ((fdIndex.Length == 0)) {
       throw new global::System.IO.IOException("Font dict index is missing for a CIDKeyed Font");
     }
@@ -640,11 +640,11 @@ public class CFFParser {
       global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray fontDictInput
         = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(bytes);
       global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData fontDict
-        = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readDictData(fontDictInput);
+        = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadDictData(fontDictInput);
       global::System.Collections.Generic.IDictionary<string, object> fontDictMap
         = new global::DripSharp.Runtime.JavaLinkedHashMap<string, object>(4);
       global::DripSharp.Runtime.JavaCompat.MapPut(fontDictMap, "FontName",
-        this.getString(fontDict, "FontName"));
+        this.GetString(fontDict, "FontName"));
       global::DripSharp.Runtime.JavaCompat.MapPut(fontDictMap, "FontType",
         fontDict.GetNumber("FontType", 0));
       global::DripSharp.Runtime.JavaCompat.MapPut(fontDictMap, "FontBBox",
@@ -666,11 +666,11 @@ public class CFFParser {
       int privateSize
         = global::DripSharp.Runtime.JavaCompat.NumberIntValue(privateEntry.GetNumber(0));
       global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData privateDict
-        = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readDictData(input, privateOffset,
+        = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadDictData(input, privateOffset,
         privateSize);
       privateDictPopulated = true;
       global::System.Collections.Generic.IDictionary<string, object> privDict
-        = this.readPrivateDict(privateDict);
+        = this.ReadPrivateDict(privateDict);
       global::DripSharp.Runtime.JavaCompat.Add(privateDictionaries, privDict);
       global::System.IConvertible localSubrOffset = privateDict.GetNumber("Subrs", 0);
       if (((localSubrOffset is int)
@@ -678,7 +678,7 @@ public class CFFParser {
         input.SetPosition(unchecked((privateOffset
           + global::DripSharp.Runtime.JavaCompat.UnboxObject<int>((int)localSubrOffset))));
         global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "Subrs",
-          global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input));
+          global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadIndexData(input));
       }
     }
     if (!privateDictPopulated) {
@@ -693,14 +693,14 @@ public class CFFParser {
       = global::DripSharp.Runtime.JavaCompat.NumberIntValue(fdSelectEntry.GetNumber(0));
     input.SetPosition(fdSelectPos);
     global::DripSharp.PdfCarton.Fonts.Cff.FDSelect fdSelect
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readFDSelect(input, nrOfcharStrings);
-    font.setFontDict(fontDictionaries);
-    font.setPrivDict(privateDictionaries);
-    font.setFdSelect(fdSelect);
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadFDSelect(input, nrOfcharStrings);
+    font.SetFontDict(fontDictionaries);
+    font.SetPrivDict(privateDictionaries);
+    font.SetFdSelect(fdSelect);
   }
 
   private global::System.Collections.Generic.IDictionary<string,
-    object> readPrivateDict(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData privateDict) {
+    object> ReadPrivateDict(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData privateDict) {
     global::System.Collections.Generic.IDictionary<string, object> privDict
       = new global::DripSharp.Runtime.JavaLinkedHashMap<string, object>(17);
     global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "BlueValues",
@@ -747,7 +747,7 @@ public class CFFParser {
     return privDict;
   }
 
-  private void parseType1Dicts(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
+  private void ParseType1Dicts(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData topDict,
     global::DripSharp.PdfCarton.Fonts.Cff.CFFType1Font font,
     global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset charset) {
@@ -766,10 +766,10 @@ public class CFFParser {
         break;
       default:
         input.SetPosition(encodingId);
-        encoding = this.readEncoding(input, charset);
+        encoding = this.ReadEncoding(input, charset);
         break;
     }
-    font.setEncoding(encoding);
+    font.SetEncoding(encoding);
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry privateEntry
       = topDict.GetEntry("Private");
     if (((privateEntry == default!) || (privateEntry.Size() < 2))) {
@@ -781,22 +781,22 @@ public class CFFParser {
     int privateSize
       = global::DripSharp.Runtime.JavaCompat.NumberIntValue(privateEntry.GetNumber(0));
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData privateDict
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readDictData(input, privateOffset,
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadDictData(input, privateOffset,
       privateSize);
     global::System.Collections.Generic.IDictionary<string, object> privDict
-      = this.readPrivateDict(privateDict);
-    global::DripSharp.Runtime.JavaCompat.ForEach(privDict, font.addToPrivateDict);
+      = this.ReadPrivateDict(privateDict);
+    global::DripSharp.Runtime.JavaCompat.ForEach(privDict, font.AddToPrivateDict);
     global::System.IConvertible localSubrOffset = privateDict.GetNumber("Subrs", 0);
     if (((localSubrOffset is int)
       && (global::DripSharp.Runtime.JavaCompat.UnboxObject<int>((int)localSubrOffset) > 0))) {
       input.SetPosition(unchecked((privateOffset
         + global::DripSharp.Runtime.JavaCompat.UnboxObject<int>((int)localSubrOffset))));
-      font.addToPrivateDict("Subrs",
-        global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input));
+      font.AddToPrivateDict("Subrs",
+        global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadIndexData(input));
     }
   }
 
-  private string readString(int index) {
+  private string ReadString(int index) {
     if ((index < 0)) {
       throw new global::System.IO.IOException("Invalid negative index when reading a string");
     }
@@ -809,30 +809,30 @@ public class CFFParser {
     return global::DripSharp.Runtime.JavaCompat.Concat("SID", index);
   }
 
-  private string getString(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData dict,
+  private string GetString(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData dict,
     string name) {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry entry = dict.GetEntry(name);
     return (((entry != default!) && entry.HasOperands())
-      ? this.readString(global::DripSharp.Runtime.JavaCompat.NumberIntValue(entry.GetNumber(0)))
+      ? this.ReadString(global::DripSharp.Runtime.JavaCompat.NumberIntValue(entry.GetNumber(0)))
       : (string)(default!));
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.CFFEncoding readEncoding(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
+  private global::DripSharp.PdfCarton.Fonts.Cff.CFFEncoding ReadEncoding(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
     global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset charset) {
     int format = dataInput.ReadUnsignedByte();
     int baseFormat = (format & 127);
     switch (baseFormat) {
       case var __case_940_18_0 when __case_940_18_0 == 0:
-        return this.readFormat0Encoding(dataInput, charset, format);
+        return this.ReadFormat0Encoding(dataInput, charset, format);
       case var __case_942_18_0 when __case_942_18_0 == 1:
-        return this.readFormat1Encoding(dataInput, charset, format);
+        return this.ReadFormat1Encoding(dataInput, charset, format);
       default:
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid encoding base format ",
           baseFormat));
     }
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format0Encoding readFormat0Encoding(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
+  private global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format0Encoding ReadFormat0Encoding(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
     global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset charset, int format) {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format0Encoding encoding
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format0Encoding(dataInput.ReadUnsignedByte());
@@ -840,15 +840,15 @@ public class CFFParser {
     for (int gid = 1; (gid <= encoding.nCodes); gid++) {
       int code = dataInput.ReadUnsignedByte();
       int sid = charset.GetSIDForGID(gid);
-      encoding.Add(code, sid, this.readString(sid));
+      encoding.Add(code, sid, this.ReadString(sid));
     }
     if (((format & 128) != 0)) {
-      this.readSupplement(dataInput, encoding);
+      this.ReadSupplement(dataInput, encoding);
     }
     return encoding;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format1Encoding readFormat1Encoding(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
+  private global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format1Encoding ReadFormat1Encoding(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
     global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset charset, int format) {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format1Encoding encoding
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format1Encoding(dataInput.ReadUnsignedByte());
@@ -859,17 +859,17 @@ public class CFFParser {
       int rangeLeft = dataInput.ReadUnsignedByte();
       for (int j = 0; (j <= rangeLeft); j++) {
         int sid = charset.GetSIDForGID(gid);
-        encoding.Add(unchecked((rangeFirst + j)), sid, this.readString(sid));
+        encoding.Add(unchecked((rangeFirst + j)), sid, this.ReadString(sid));
         gid++;
       }
     }
     if (((format & 128) != 0)) {
-      this.readSupplement(dataInput, encoding);
+      this.ReadSupplement(dataInput, encoding);
     }
     return encoding;
   }
 
-  private void readSupplement(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
+  private void ReadSupplement(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.CFFBuiltInEncoding encoding) {
     int nSups = dataInput.ReadUnsignedByte();
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.CFFBuiltInEncoding.Supplement[] supplement
@@ -880,26 +880,26 @@ public class CFFParser {
       int sid = ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(dataInput)).ReadUnsignedShort();
       supplement[i]
         = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.CFFBuiltInEncoding.Supplement(code,
-        sid, this.readString(sid));
+        sid, this.ReadString(sid));
       encoding.Add(supplement[i]);
     }
   }
 
-  private static global::DripSharp.PdfCarton.Fonts.Cff.FDSelect readFDSelect(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
+  private static global::DripSharp.PdfCarton.Fonts.Cff.FDSelect ReadFDSelect(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
     int nGlyphs) {
     int format = dataInput.ReadUnsignedByte();
     switch (format) {
       case var __case_1019_18_0 when __case_1019_18_0 == 0:
-        return global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readFormat0FDSelect(dataInput,
+        return global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadFormat0FDSelect(dataInput,
           nGlyphs);
       case var __case_1021_18_0 when __case_1021_18_0 == 3:
-        return global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readFormat3FDSelect(dataInput);
+        return global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ReadFormat3FDSelect(dataInput);
       default:
         throw new global::System.ArgumentException();
     }
   }
 
-  private static global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format0FDSelect readFormat0FDSelect(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
+  private static global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format0FDSelect ReadFormat0FDSelect(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
     int nGlyphs) {
     int[] fds = new int[nGlyphs];
     for (int i = 0; (i < nGlyphs); i++) {
@@ -908,7 +908,7 @@ public class CFFParser {
     return new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format0FDSelect(fds);
   }
 
-  private static global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format3FDSelect readFormat3FDSelect(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput) {
+  private static global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format3FDSelect ReadFormat3FDSelect(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput) {
     int nbRanges
       = ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(dataInput)).ReadUnsignedShort();
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Range3[] range3
@@ -998,23 +998,23 @@ public class CFFParser {
     }
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset readCharset(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
+  private global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset ReadCharset(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
     int nGlyphs, bool isCIDFont) {
     int format = dataInput.ReadUnsignedByte();
     switch (format) {
       case var __case_1173_18_0 when __case_1173_18_0 == 0:
-        return this.readFormat0Charset(dataInput, nGlyphs, isCIDFont);
+        return this.ReadFormat0Charset(dataInput, nGlyphs, isCIDFont);
       case var __case_1175_18_0 when __case_1175_18_0 == 1:
-        return this.readFormat1Charset(dataInput, nGlyphs, isCIDFont);
+        return this.ReadFormat1Charset(dataInput, nGlyphs, isCIDFont);
       case var __case_1177_18_0 when __case_1177_18_0 == 2:
-        return this.readFormat2Charset(dataInput, nGlyphs, isCIDFont);
+        return this.ReadFormat2Charset(dataInput, nGlyphs, isCIDFont);
       default:
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Incorrect charset format ",
           format));
     }
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format0Charset readFormat0Charset(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
+  private global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format0Charset ReadFormat0Charset(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
     int nGlyphs, bool isCIDFont) {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format0Charset charset
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format0Charset(isCIDFont);
@@ -1029,13 +1029,13 @@ public class CFFParser {
       for (int gid__1200_22 = 1; (gid__1200_22 < nGlyphs); gid__1200_22++) {
         int sid
           = ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(dataInput)).ReadUnsignedShort();
-        charset.AddSID(gid__1200_22, sid, this.readString(sid));
+        charset.AddSID(gid__1200_22, sid, this.ReadString(sid));
       }
     }
     return charset;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format1Charset readFormat1Charset(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
+  private global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format1Charset ReadFormat1Charset(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
     int nGlyphs, bool isCIDFont) {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format1Charset charset
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format1Charset(isCIDFont);
@@ -1059,7 +1059,7 @@ public class CFFParser {
         int rangeLeft__1232_21 = unchecked((dataInput.ReadUnsignedByte() + 1));
         for (int j = 0; (j < rangeLeft__1232_21); j++) {
           int sid = unchecked((rangeFirst__1231_21 + j));
-          charset.AddSID(unchecked((gid__1228_17 + j)), sid, this.readString(sid));
+          charset.AddSID(unchecked((gid__1228_17 + j)), sid, this.ReadString(sid));
         }
         gid__1228_17 += rangeLeft__1232_21;
       }
@@ -1067,7 +1067,7 @@ public class CFFParser {
     return charset;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format2Charset readFormat2Charset(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
+  private global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format2Charset ReadFormat2Charset(global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput,
     int nGlyphs, bool isCIDFont) {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format2Charset charset
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.Format2Charset(isCIDFont);
@@ -1094,7 +1094,7 @@ public class CFFParser {
           + 1));
         for (int j = 0; (j < nLeft__1267_21); j++) {
           int sid = unchecked((first__1266_21 + j));
-          charset.AddSID(unchecked((gid__1263_17 + j)), sid, this.readString(sid));
+          charset.AddSID(unchecked((gid__1263_17 + j)), sid, this.ReadString(sid));
         }
         gid__1263_17 += nLeft__1267_21;
       }
@@ -1377,8 +1377,8 @@ public class CFFParser {
     public override int GetCIDForGID(int gid) {
       if (this.IsCIDFont()) {
         foreach (global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.RangeMapping mapping in this.rangesCID2GID) {
-          if (mapping.isInRange(gid)) {
-            return mapping.mapValue(gid);
+          if (mapping.IsInRange(gid)) {
+            return mapping.MapValue(gid);
           }
         }
       }
@@ -1388,8 +1388,8 @@ public class CFFParser {
     public override int GetGIDForCID(int cid) {
       if (this.IsCIDFont()) {
         foreach (global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.RangeMapping mapping in this.rangesCID2GID) {
-          if (mapping.isInReverseRange(cid)) {
-            return mapping.mapReverseValue(cid);
+          if (mapping.IsInReverseRange(cid)) {
+            return mapping.MapReverseValue(cid);
           }
         }
       }
@@ -1416,8 +1416,8 @@ public class CFFParser {
 
     public override int GetCIDForGID(int gid) {
       foreach (global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.RangeMapping mapping in this.rangesCID2GID) {
-        if (mapping.isInRange(gid)) {
-          return mapping.mapValue(gid);
+        if (mapping.IsInRange(gid)) {
+          return mapping.MapValue(gid);
         }
       }
       return base.GetCIDForGID(gid);
@@ -1425,8 +1425,8 @@ public class CFFParser {
 
     public override int GetGIDForCID(int cid) {
       foreach (global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.RangeMapping mapping in this.rangesCID2GID) {
-        if (mapping.isInReverseRange(cid)) {
-          return mapping.mapReverseValue(cid);
+        if (mapping.IsInReverseRange(cid)) {
+          return mapping.MapReverseValue(cid);
         }
       }
       return base.GetGIDForCID(cid);
@@ -1453,21 +1453,21 @@ public class CFFParser {
       this.endMappedValue = unchecked((this.startMappedValue + nLeft));
     }
 
-    internal bool isInRange(int value) {
+    internal bool IsInRange(int value) {
       return ((value >= this.startValue) && (value <= this.endValue));
     }
 
-    internal bool isInReverseRange(int value) {
+    internal bool IsInReverseRange(int value) {
       return ((value >= this.startMappedValue) && (value <= this.endMappedValue));
     }
 
-    internal int mapValue(int value) {
-      return (this.isInRange(value) ? unchecked((this.startMappedValue + unchecked((value
+    internal int MapValue(int value) {
+      return (this.IsInRange(value) ? unchecked((this.startMappedValue + unchecked((value
         - this.startValue)))) : 0);
     }
 
-    internal int mapReverseValue(int value) {
-      return (this.isInReverseRange(value) ? unchecked((this.startValue + unchecked((value
+    internal int MapReverseValue(int value) {
+      return (this.IsInReverseRange(value) ? unchecked((this.startValue + unchecked((value
         - this.startMappedValue)))) : 0);
     }
 

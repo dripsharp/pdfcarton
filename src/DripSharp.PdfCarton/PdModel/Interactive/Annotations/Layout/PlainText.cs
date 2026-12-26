@@ -38,7 +38,7 @@ public class PlainText {
       new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Paragraph(part)));
   }
 
-  internal virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Paragraph> getParagraphs() {
+  internal virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Paragraph> GetParagraphs() {
     return this.paragraphs;
   }
 
@@ -64,11 +64,11 @@ public class PlainText {
       this.textContent = text;
     }
 
-    internal virtual string getText() {
+    internal virtual string GetText() {
       return this.textContent;
     }
 
-    internal virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Line> getLines(global::DripSharp.PdfCarton.PdModel.Font.PDFont font,
+    internal virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Line> GetLines(global::DripSharp.PdfCarton.PdModel.Font.PDFont font,
       float fontSize, float width) {
       if ((width <= 0)) {
         return global::System.Array.Empty<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Line>();
@@ -98,7 +98,7 @@ public class PlainText {
           lineWidth = (lineWidth - whitespaceWidth);
         }
         if ((lineWidth >= width)) {
-          textLine.setWidth(textLine.calculateWidth(font, fontSize));
+          textLine.SetWidth(textLine.CalculateWidth(font, fontSize));
           global::DripSharp.Runtime.JavaCompat.Add(textLines, textLine);
           textLine
             = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Line();
@@ -110,12 +110,12 @@ public class PlainText {
           wordWidth);
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Word wordInstance
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Word(word);
-        wordInstance.setAttributes(@as);
-        textLine.addWord(wordInstance);
+        wordInstance.SetAttributes(@as);
+        textLine.AddWord(wordInstance);
         start = end;
         end = iterator.Next();
       }
-      textLine.setWidth(textLine.calculateWidth(font, fontSize));
+      textLine.SetWidth(textLine.CalculateWidth(font, fontSize));
       global::DripSharp.Runtime.JavaCompat.Add(textLines, textLine);
       return textLines;
     }
@@ -127,15 +127,15 @@ public class PlainText {
 
     internal float lineWidth = default;
 
-    internal virtual float getWidth() {
+    internal virtual float GetWidth() {
       return this.lineWidth;
     }
 
-    internal virtual void setWidth(float width) {
+    internal virtual void SetWidth(float width) {
       this.lineWidth = width;
     }
 
-    internal virtual float calculateWidth(global::DripSharp.PdfCarton.PdModel.Font.PDFont font,
+    internal virtual float CalculateWidth(global::DripSharp.PdfCarton.PdModel.Font.PDFont font,
       float fontSize) {
       float scale = ((float)fontSize
         / (float)(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.FONTSCALE));
@@ -143,8 +143,8 @@ public class PlainText {
       int indexOfWord = 0;
       foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Word word in this.words) {
         calculatedWidth = (calculatedWidth
-          + global::DripSharp.Runtime.JavaCompat.UnboxObject<float>((float?)(word.getAttributes().GetIterator().GetAttribute(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.TextAttribute.Width))));
-        string text = word.getText();
+          + global::DripSharp.Runtime.JavaCompat.UnboxObject<float>((float?)(word.GetAttributes().GetIterator().GetAttribute(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.TextAttribute.Width))));
+        string text = word.GetText();
         if (((indexOfWord
           == unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.words) - 1)))
           && global::DripSharp.Runtime.JavaCompat.IsWhitespace(text[unchecked((text.Length
@@ -158,16 +158,16 @@ public class PlainText {
       return calculatedWidth;
     }
 
-    internal virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Word> getWords() {
+    internal virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Word> GetWords() {
       return this.words;
     }
 
-    internal virtual float getInterWordSpacing(float width) {
+    internal virtual float GetInterWordSpacing(float width) {
       return ((float)((width - this.lineWidth))
         / unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.words) - 1)));
     }
 
-    internal virtual void addWord(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Word word) {
+    internal virtual void AddWord(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Word word) {
       global::DripSharp.Runtime.JavaCompat.Add(this.words, word);
     }
   }
@@ -181,15 +181,15 @@ public class PlainText {
       this.textContent = text;
     }
 
-    internal virtual string getText() {
+    internal virtual string GetText() {
       return this.textContent;
     }
 
-    internal virtual global::DripSharp.PdfCarton.Text.AttributedString getAttributes() {
+    internal virtual global::DripSharp.PdfCarton.Text.AttributedString GetAttributes() {
       return this.attributedString;
     }
 
-    internal virtual void setAttributes(global::DripSharp.PdfCarton.Text.AttributedString @as) {
+    internal virtual void SetAttributes(global::DripSharp.PdfCarton.Text.AttributedString @as) {
       this.attributedString = @as;
     }
   }

@@ -95,7 +95,7 @@ internal class Line {
     }
   }
 
-  internal bool contains(int x, int y) {
+  internal bool Contains(int x, int y) {
     foreach ((int X, int Y) point in this.Points) {
       if (((point.X == x) && (point.Y == y))) {
         return true;
@@ -105,10 +105,10 @@ internal class Line {
   }
 
   protected internal virtual float[] CalcColor(global::DripSharp.PdfCarton.Drawing.PixelPoint p) {
-    return this.calcColor(p.IntX, p.IntY);
+    return this.CalcColor(p.IntX, p.IntY);
   }
 
-  internal float[] calcColor(int x, int y) {
+  internal float[] CalcColor(int x, int y) {
     if (((this.x0 == this.x1) && (this.y0 == this.y1))) {
       // The caller may change the result.
       return new global::System.ReadOnlySpan<float>(this.color0).ToArray();

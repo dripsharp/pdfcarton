@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class CFFCharsetTest {
-  internal virtual void testEmbeddedCharset() {
+  internal virtual void TestEmbeddedCharset() {
     global::DripSharp.PdfCarton.Fonts.Cff.EmbeddedCharset embeddedCharsetCID
       = new global::DripSharp.PdfCarton.Fonts.Cff.EmbeddedCharset(true);
     global::DripSharp.Testing.JavaAssertions.True(embeddedCharsetCID.IsCIDFont(), null);
@@ -46,7 +46,7 @@ public class CFFCharsetTest {
       => embeddedCharsetType1.AddCID(0, 0), null);
   }
 
-  internal virtual void testCFFCharsetCID() {
+  internal virtual void TestCFFCharsetCID() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFCharsetCID cffCharsetCID
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFCharsetCID();
     global::DripSharp.Testing.JavaAssertions.True(cffCharsetCID.IsCIDFont(), null);
@@ -69,7 +69,7 @@ public class CFFCharsetTest {
       => cffCharsetCID.GetNameForGID(0), null);
   }
 
-  internal virtual void testCFFCharsetType1() {
+  internal virtual void TestCFFCharsetType1() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFCharsetType1 cffCharsetType1
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFCharsetType1();
     global::DripSharp.Testing.JavaAssertions.False(cffCharsetType1.IsCIDFont(), null);
@@ -90,7 +90,7 @@ public class CFFCharsetTest {
       => cffCharsetType1.AddCID(0, 0), null);
   }
 
-  internal virtual void testCFFExpertCharset() {
+  internal virtual void TestCFFExpertCharset() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertCharset cffExpertCharset
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertCharset.GetInstance();
     global::DripSharp.Testing.JavaAssertions.Equal(0, cffExpertCharset.GetSIDForGID(0), null);
@@ -119,7 +119,7 @@ public class CFFCharsetTest {
       cffExpertCharset.GetNameForGID(134), null);
   }
 
-  internal virtual void testCFFExpertSubsetCharset() {
+  internal virtual void TestCFFExpertSubsetCharset() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertSubsetCharset cffExpertSubsetCharset
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertSubsetCharset.GetInstance();
     global::DripSharp.Testing.JavaAssertions.Equal(0, cffExpertSubsetCharset.GetSIDForGID(0), null);
@@ -151,7 +151,7 @@ public class CFFCharsetTest {
       cffExpertSubsetCharset.GetNameForGID(85), null);
   }
 
-  internal virtual void testCFFISOAdobeCharset() {
+  internal virtual void TestCFFISOAdobeCharset() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset cffISOAdobeCharset
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset.GetInstance();
     global::DripSharp.Testing.JavaAssertions.Equal(0, cffISOAdobeCharset.GetSIDForGID(0), null);
@@ -182,7 +182,7 @@ public class CFFCharsetTest {
   [Xunit.Fact]
   public void __Upstream_3738988835_deb7980cdf212583() {
     try {
-      this.testCFFCharsetCID();
+      this.TestCFFCharsetCID();
     } finally {
     }
   }
@@ -190,7 +190,7 @@ public class CFFCharsetTest {
   [Xunit.Fact]
   public void __Upstream_2592786268_1d1583f99f32ee64() {
     try {
-      this.testCFFCharsetType1();
+      this.TestCFFCharsetType1();
     } finally {
     }
   }
@@ -198,7 +198,7 @@ public class CFFCharsetTest {
   [Xunit.Fact]
   public void __Upstream_3813013713_1906543b1dce6dea() {
     try {
-      this.testCFFExpertCharset();
+      this.TestCFFExpertCharset();
     } finally {
     }
   }
@@ -206,7 +206,7 @@ public class CFFCharsetTest {
   [Xunit.Fact]
   public void __Upstream_1001191567_954d464dc5fd630f() {
     try {
-      this.testCFFExpertSubsetCharset();
+      this.TestCFFExpertSubsetCharset();
     } finally {
     }
   }
@@ -214,7 +214,7 @@ public class CFFCharsetTest {
   [Xunit.Fact]
   public void __Upstream_2782742225_f9b47569bef9b317() {
     try {
-      this.testCFFISOAdobeCharset();
+      this.TestCFFISOAdobeCharset();
     } finally {
     }
   }
@@ -222,7 +222,7 @@ public class CFFCharsetTest {
   [Xunit.Fact]
   public void __Upstream_2755415152_6555473ed2bb70b3() {
     try {
-      this.testEmbeddedCharset();
+      this.TestEmbeddedCharset();
     } finally {
     }
   }

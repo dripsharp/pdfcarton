@@ -57,10 +57,10 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
       throw new global::System.IO.IOException("Missing or wrong type in descendant font dictionary");
     }
     this.descendantFont
-      = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.createDescendantFont(descendantFontDict,
+      = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.CreateDescendantFont(descendantFontDict,
       this);
-    this.readEncoding();
-    this.fetchCMapUCS2();
+    this.ReadEncoding();
+    this.FetchCMapUCS2();
   }
 
   private PDType0Font(global::DripSharp.PdfCarton.PdModel.PDDocument document,
@@ -76,8 +76,8 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     this.embedder = new global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType2Embedder(document,
       base.Dict, ttf, embedSubset, this, vertical);
     this.descendantFont = this.embedder.GetCIDFont();
-    this.readEncoding();
-    this.fetchCMapUCS2();
+    this.ReadEncoding();
+    this.FetchCMapUCS2();
     if (closeTTF) {
       if (embedSubset) {
         this.ttf = ttf;
@@ -189,7 +189,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     return ((this.embedder != default!) && this.embedder.NeedsSubset());
   }
 
-  private void readEncoding() {
+  private void ReadEncoding() {
     global::DripSharp.PdfCarton.Cos.COSBase encoding
       = base.Dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Encoding);
     if ((encoding is global::DripSharp.PdfCarton.Cos.COSName)) {
@@ -224,7 +224,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     }
   }
 
-  private void fetchCMapUCS2() {
+  private void FetchCMapUCS2() {
     global::DripSharp.PdfCarton.Cos.COSName name
       = base.Dict.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Encoding);
     if (((this.isCMapPredefined && !(((name == global::DripSharp.PdfCarton.Cos.COSName.IdentityH)

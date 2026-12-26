@@ -72,11 +72,11 @@ public class COSDocument : global::DripSharp.PdfCarton.Cos.COSBase, global::Syst
     this.__field_hasHybridXRef = false;
     this.documentState = new global::DripSharp.PdfCarton.Cos.COSDocumentState();
 
-    this.streamCache = this.getStreamCache(streamCacheCreateFunction);
+    this.streamCache = this.GetStreamCache(streamCacheCreateFunction);
     this.parser = parser;
   }
 
-  private global::DripSharp.PdfCarton.IO.RandomAccessStreamCache getStreamCache(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
+  private global::DripSharp.PdfCarton.IO.RandomAccessStreamCache GetStreamCache(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
     if ((streamCacheCreateFunction == default!)) {
       return default!;
     }
@@ -147,19 +147,19 @@ public class COSDocument : global::DripSharp.PdfCarton.Cos.COSBase, global::Syst
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObjectKey> originKeys
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSObjectKey>(global::DripSharp.Runtime.JavaCompat.MapKeySet(this.xrefTable));
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObject> retval
-      = this.getObjectsByType(originKeys, type1, type2);
+      = this.GetObjectsByType(originKeys, type1, type2);
     if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(originKeys) < global::DripSharp.Runtime.JavaCompat.MapCount(this.xrefTable))) {
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObjectKey> additionalKeys
         = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSObjectKey>(global::DripSharp.Runtime.JavaCompat.MapKeySet(this.xrefTable));
       global::DripSharp.Runtime.JavaCompat.RemoveAll(additionalKeys,
         global::DripSharp.Runtime.JavaCompat.CastObjects(originKeys));
-      global::DripSharp.Runtime.JavaCompat.AddAll(retval, this.getObjectsByType(additionalKeys,
+      global::DripSharp.Runtime.JavaCompat.AddAll(retval, this.GetObjectsByType(additionalKeys,
         type1, type2));
     }
     return retval;
   }
 
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObject> getObjectsByType(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObjectKey> keys,
+  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObject> GetObjectsByType(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObjectKey> keys,
     global::DripSharp.PdfCarton.Cos.COSName type1, global::DripSharp.PdfCarton.Cos.COSName type2) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObject> retval
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSObject>();

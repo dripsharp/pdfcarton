@@ -48,7 +48,7 @@ public class PDPushButton : global::DripSharp.PdfCarton.PdModel.Interactive.Form
     return global::DripSharp.Runtime.JavaCompat.EmptySet<string>();
   }
 
-  internal override void constructAppearances() {}
+  internal override void ConstructAppearances() {}
 
   static PDPushButton() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButton).TypeHandle);

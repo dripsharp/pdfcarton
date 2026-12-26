@@ -53,7 +53,7 @@ public class COSFloat : global::DripSharp.PdfCarton.Cos.COSNumber {
 
   // Plain decimals with a few digits. Both numbers in the division are exact, so
   // its result is the float closest to the text, as in a full parser.
-  private static bool tryParseShort(string text, out float value) {
+  private static bool TryParseShort(string text, out float value) {
     value = 0;
     int start = (((text.Length > 0) && ((text[0] == '-') || (text[0] == '+'))) ? 1 : 0);
     int digits = 0;
@@ -93,8 +93,8 @@ public class COSFloat : global::DripSharp.PdfCarton.Cos.COSNumber {
     = new float[] { 1F, 10F, 100F, 1000F, 10000F, 100000F, 1000000F, 10000000F };
 
   public COSFloat(string aFloat) {
-    if (global::DripSharp.PdfCarton.Cos.COSFloat.tryParseShort(aFloat, out float shortValue)) {
-      this.value = this.coerce(shortValue);
+    if (global::DripSharp.PdfCarton.Cos.COSFloat.TryParseShort(aFloat, out float shortValue)) {
+      this.value = this.Coerce(shortValue);
       this.valueAsString = aFloat;
       return;
     }
@@ -102,7 +102,7 @@ public class COSFloat : global::DripSharp.PdfCarton.Cos.COSNumber {
     string stringValue = default!;
     try {
       float f = global::DripSharp.Runtime.JavaCompat.ParseFloat(aFloat);
-      parsedValue = this.coerce(f);
+      parsedValue = this.Coerce(f);
       stringValue = ((f == parsedValue) ? aFloat : (string)(default!));
     } catch (global::DripSharp.Runtime.JavaNumberFormatException e) {
       if (global::DripSharp.Runtime.JavaCompat.StringStartsWith(aFloat, "--")) {
@@ -122,7 +122,7 @@ public class COSFloat : global::DripSharp.PdfCarton.Cos.COSNumber {
         }
       }
       try {
-        parsedValue = this.coerce(global::DripSharp.Runtime.JavaCompat.ParseFloat(aFloat));
+        parsedValue = this.Coerce(global::DripSharp.Runtime.JavaCompat.ParseFloat(aFloat));
       } catch (global::DripSharp.Runtime.JavaNumberFormatException e2) {
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Error expected floating point number actual='",
           aFloat), "'"), e2);
@@ -132,7 +132,7 @@ public class COSFloat : global::DripSharp.PdfCarton.Cos.COSNumber {
     this.valueAsString = stringValue!;
   }
 
-  private float coerce(float floatValue) {
+  private float Coerce(float floatValue) {
     if ((floatValue == float.PositiveInfinity)) {
       return float.MaxValue;
     }
@@ -169,10 +169,10 @@ public class COSFloat : global::DripSharp.PdfCarton.Cos.COSNumber {
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("COSFloat{",
-      this.formatString()), "}");
+      this.FormatString()), "}");
   }
 
-  private string formatString() {
+  private string FormatString() {
     if (((this.valueAsString == null) && (this.shortText != 0))) {
       global::System.Text.StringBuilder text = new global::System.Text.StringBuilder(8);
       for (ulong rest = this.shortText; (rest != 0); rest >>= 8) {
@@ -195,7 +195,7 @@ public class COSFloat : global::DripSharp.PdfCarton.Cos.COSNumber {
 
   public virtual void WritePDF(global::System.IO.Stream output) {
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
-      global::DripSharp.Runtime.JavaCompat.StringGetBytes(this.formatString(),
+      global::DripSharp.Runtime.JavaCompat.StringGetBytes(this.FormatString(),
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
   }
 

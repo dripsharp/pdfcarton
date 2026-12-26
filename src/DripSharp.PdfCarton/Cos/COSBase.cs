@@ -24,10 +24,10 @@ public abstract class COSBase : global::DripSharp.PdfCarton.PdModel.Common.COSOb
   // the hash of an object that has none yet.
   public override int GetHashCode() {
     int known = this.hash;
-    return ((known != 0) ? known : this.makeHash());
+    return ((known != 0) ? known : this.MakeHash());
   }
 
-  private int makeHash() {
+  private int MakeHash() {
     uint next = lastHash;
     if ((next == 0)) {
       next = (unchecked(((uint)global::System.Environment.CurrentManagedThreadId * 2654435769u)) | 1u);

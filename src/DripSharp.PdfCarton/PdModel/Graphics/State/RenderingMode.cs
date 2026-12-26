@@ -50,7 +50,7 @@ public sealed class RenderingMode {
     = new global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode(7);
 
   private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode[] VALUES
-    = global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.values();
+    = global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.Values();
 
   public static global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode FromInt(int value) {
     return global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.VALUES[value];
@@ -87,9 +87,9 @@ public sealed class RenderingMode {
       || (this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.NeitherClip));
   }
 
-  public static RenderingMode[] values()
+  public static RenderingMode[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<RenderingMode>();
-  public static RenderingMode valueOf(string name)
+  public static RenderingMode ValueOf(string name)
     => global::DripSharp.Runtime.JavaCompat.EnumValueOf<RenderingMode>(name);
 
   public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

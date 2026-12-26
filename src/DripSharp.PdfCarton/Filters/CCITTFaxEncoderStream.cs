@@ -61,7 +61,7 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.PdfCarton.IO.Out
     this.inputBuffer[this.currentBufferLength] = unchecked((byte)(unchecked((byte)(b))));
     this.currentBufferLength++;
     if ((this.currentBufferLength == this.inputBufferLength)) {
-      this.encodeRow();
+      this.EncodeRow();
       this.currentBufferLength = 0;
     }
   }
@@ -77,7 +77,7 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.PdfCarton.IO.Out
     this.stream.Dispose();
   }
 
-  private void encodeRow() {
+  private void EncodeRow() {
     this.currentRow++;
     int[] tmp = this.changesReferenceRow;
     this.changesReferenceRow = this.changesCurrentRow;
@@ -97,19 +97,19 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.PdfCarton.IO.Out
       }
       index++;
     }
-    this.encodeRowType6();
+    this.EncodeRowType6();
     if ((this.currentRow == this.rows)) {
-      this.writeEOL();
-      this.writeEOL();
-      this.fill();
+      this.WriteEOL();
+      this.WriteEOL();
+      this.Fill();
     }
   }
 
-  private void encodeRowType6() {
-    this.encode2D();
+  private void EncodeRowType6() {
+    this.Encode2D();
   }
 
-  private int[] getNextChanges(int pos, bool white) {
+  private int[] GetNextChanges(int pos, bool white) {
     int[] result = new int[] { this.columns, this.columns };
     for (int i = 0; (i < this.changesCurrentRowLength); i++) {
       if (((pos < this.changesCurrentRow[i]) || ((pos == 0) && white))) {
@@ -123,18 +123,18 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.PdfCarton.IO.Out
     return result;
   }
 
-  private void writeRun(int runLength, bool white) {
+  private void WriteRun(int runLength, bool white) {
     int nonterm = global::DripSharp.Runtime.JavaCompat.IntegralDivide(runLength, 64);
     global::DripSharp.PdfCarton.Filters.CCITTFaxEncoderStream.Code[] codes = (white
       ? global::DripSharp.PdfCarton.Filters.CCITTFaxEncoderStream.WHITE_NONTERMINATING_CODES
       : global::DripSharp.PdfCarton.Filters.CCITTFaxEncoderStream.BLACK_NONTERMINATING_CODES);
     while ((nonterm > 0)) {
       if ((nonterm >= codes.Length)) {
-        this.write(codes[unchecked((codes.Length - 1))].code, codes[unchecked((codes.Length
+        this.Write(codes[unchecked((codes.Length - 1))].code, codes[unchecked((codes.Length
           - 1))].length);
         nonterm -= codes.Length;
       } else {
-        this.write(codes[unchecked((nonterm - 1))].code, codes[unchecked((nonterm - 1))].length);
+        this.Write(codes[unchecked((nonterm - 1))].code, codes[unchecked((nonterm - 1))].length);
         nonterm = 0;
       }
     }
@@ -143,47 +143,47 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.PdfCarton.IO.Out
       64)]
       : global::DripSharp.PdfCarton.Filters.CCITTFaxEncoderStream.BLACK_TERMINATING_CODES[global::DripSharp.Runtime.JavaCompat.IntegralRemainder(runLength,
       64)]);
-    this.write(c.code, c.length);
+    this.Write(c.code, c.length);
   }
 
-  private void encode2D() {
+  private void Encode2D() {
     bool white = true;
     int index = 0;
     while ((index < this.columns)) {
-      int[] nextChanges = this.getNextChanges(index, white);
-      int[] nextRefs = this.getNextRefChanges(index, white);
+      int[] nextChanges = this.GetNextChanges(index, white);
+      int[] nextRefs = this.GetNextRefChanges(index, white);
       int difference = unchecked((nextChanges[0] - nextRefs[0]));
       if ((nextChanges[0] > nextRefs[1])) {
-        this.write(1, 4);
+        this.Write(1, 4);
         index = nextRefs[1];
       } else {
         if (((difference > 3) || (difference < unchecked(-3)))) {
-          this.write(1, 3);
-          this.writeRun(unchecked((nextChanges[0] - index)), white);
-          this.writeRun(unchecked((nextChanges[1] - nextChanges[0])), !white);
+          this.Write(1, 3);
+          this.WriteRun(unchecked((nextChanges[0] - index)), white);
+          this.WriteRun(unchecked((nextChanges[1] - nextChanges[0])), !white);
           index = nextChanges[1];
         } else {
           switch (difference) {
             case var __case_195_26_0 when __case_195_26_0 == 0:
-              this.write(1, 1);
+              this.Write(1, 1);
               break;
             case var __case_198_26_0 when __case_198_26_0 == 1:
-              this.write(3, 3);
+              this.Write(3, 3);
               break;
             case var __case_201_26_0 when __case_201_26_0 == 2:
-              this.write(3, 6);
+              this.Write(3, 6);
               break;
             case var __case_204_26_0 when __case_204_26_0 == 3:
-              this.write(3, 7);
+              this.Write(3, 7);
               break;
             case var __case_207_26_0 when __case_207_26_0 == unchecked(-1):
-              this.write(2, 3);
+              this.Write(2, 3);
               break;
             case var __case_210_26_0 when __case_210_26_0 == unchecked(-2):
-              this.write(2, 6);
+              this.Write(2, 6);
               break;
             case var __case_213_26_0 when __case_213_26_0 == unchecked(-3):
-              this.write(2, 7);
+              this.Write(2, 7);
               break;
             default:
               break;
@@ -195,7 +195,7 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.PdfCarton.IO.Out
     }
   }
 
-  private int[] getNextRefChanges(int a0, bool white) {
+  private int[] GetNextRefChanges(int a0, bool white) {
     int[] result = new int[] { this.columns, this.columns };
     for (int i = (white ? 0 : 1); (i < this.changesReferenceRowLength); i += 2) {
       if (((this.changesReferenceRow[i] > a0) || ((a0 == 0) && (i == 0)))) {
@@ -209,7 +209,7 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.PdfCarton.IO.Out
     return result;
   }
 
-  private void write(int code, int codeLength) {
+  private void Write(int code, int codeLength) {
     for (int i = 0; (i < codeLength); i++) {
       bool codeBit = (((code >> unchecked((int)(unchecked((unchecked((codeLength - i)) - 1))))) & 1)
         == 1);
@@ -232,23 +232,23 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.PdfCarton.IO.Out
       if (((int)(this.outputBufferBitLength) == 8)) {
         global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.stream,
           (int)(this.outputBuffer));
-        this.clearOutputBuffer();
+        this.ClearOutputBuffer();
       }
     }
   }
 
-  private void writeEOL() {
-    this.write(1, 12);
+  private void WriteEOL() {
+    this.Write(1, 12);
   }
 
-  private void fill() {
+  private void Fill() {
     if (((int)(this.outputBufferBitLength) != 0)) {
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.stream, (int)(this.outputBuffer));
     }
-    this.clearOutputBuffer();
+    this.ClearOutputBuffer();
   }
 
-  private void clearOutputBuffer() {
+  private void ClearOutputBuffer() {
     this.outputBuffer = unchecked((byte)(0));
     this.outputBufferBitLength = unchecked((byte)(0));
   }

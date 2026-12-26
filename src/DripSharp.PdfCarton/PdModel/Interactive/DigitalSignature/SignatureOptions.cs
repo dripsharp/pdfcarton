@@ -37,14 +37,14 @@ public class SignatureOptions : global::System.IDisposable {
   }
 
   internal void __JavaFile_SetVisualSignature(global::DripSharp.Runtime.JavaFile file) {
-    this.initFromRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(file));
+    this.InitFromRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(file));
   }
 
   public virtual void SetVisualSignature(global::System.IO.Stream @is) {
-    this.initFromRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(@is));
+    this.InitFromRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(@is));
   }
 
-  private void initFromRandomAccessRead(global::DripSharp.PdfCarton.IO.RandomAccessRead rar) {
+  private void InitFromRandomAccessRead(global::DripSharp.PdfCarton.IO.RandomAccessRead rar) {
     this.pdfSource = rar;
     global::DripSharp.PdfCarton.PdfParser.PDFParser parser
       = new global::DripSharp.PdfCarton.PdfParser.PDFParser(this.pdfSource);

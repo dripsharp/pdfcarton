@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.IO;
 
 public class RandomAccessInputStreamTest {
-  internal virtual void testPositionSkip() {
+  internal virtual void TestPositionSkip() {
     byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -34,7 +34,7 @@ public class RandomAccessInputStreamTest {
     }
   }
 
-  internal virtual void testPositionRead() {
+  internal virtual void TestPositionRead() {
     byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -62,7 +62,7 @@ public class RandomAccessInputStreamTest {
     }
   }
 
-  internal virtual void testSeekEOF() {
+  internal virtual void TestSeekEOF() {
     byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -91,7 +91,7 @@ public class RandomAccessInputStreamTest {
     }
   }
 
-  internal virtual void testPositionReadBytes() {
+  internal virtual void TestPositionReadBytes() {
     byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
       unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
       unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
@@ -127,7 +127,7 @@ public class RandomAccessInputStreamTest {
     }
   }
 
-  internal virtual void testEmptyBuffer() { {
+  internal virtual void TestEmptyBuffer() { {
       global::DripSharp.PdfCarton.IO.RandomAccessInputStream randomAccessInputStream
         = new global::DripSharp.PdfCarton.IO.RandomAccessInputStream(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer((new global::DripSharp.Runtime.JavaByteArrayOutputStream()).ToArray()));
       global::System.Exception __dripsharpPrimary_111_38_0 = null!;
@@ -152,7 +152,7 @@ public class RandomAccessInputStreamTest {
   [Xunit.Fact]
   public void __Upstream_2184989691_3bca7954d48bf27c() {
     try {
-      this.testEmptyBuffer();
+      this.TestEmptyBuffer();
     } finally {
     }
   }
@@ -160,7 +160,7 @@ public class RandomAccessInputStreamTest {
   [Xunit.Fact]
   public void __Upstream_3212572689_3f41c3b988087afd() {
     try {
-      this.testPositionRead();
+      this.TestPositionRead();
     } finally {
     }
   }
@@ -168,7 +168,7 @@ public class RandomAccessInputStreamTest {
   [Xunit.Fact]
   public void __Upstream_0136067802_43d3462c7661f2ca() {
     try {
-      this.testPositionReadBytes();
+      this.TestPositionReadBytes();
     } finally {
     }
   }
@@ -176,7 +176,7 @@ public class RandomAccessInputStreamTest {
   [Xunit.Fact]
   public void __Upstream_3212608506_1dec748414831e55() {
     try {
-      this.testPositionSkip();
+      this.TestPositionSkip();
     } finally {
     }
   }
@@ -184,7 +184,7 @@ public class RandomAccessInputStreamTest {
   [Xunit.Fact]
   public void __Upstream_3726669426_83bdc945d1189352() {
     try {
-      this.testSeekEOF();
+      this.TestSeekEOF();
     } finally {
     }
   }

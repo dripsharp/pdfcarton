@@ -7,7 +7,7 @@ namespace DripSharp.PdfCarton.PdModel;
 public class TestPDPageAnnotationsFiltering {
   private global::DripSharp.PdfCarton.PdModel.PDPage page = null!;
 
-  internal virtual void initMock() {
+  internal virtual void InitMock() {
     global::DripSharp.PdfCarton.Cos.COSDictionary mockedPageWithAnnotations
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     global::DripSharp.PdfCarton.Cos.COSArray annotsDictionary
@@ -20,7 +20,7 @@ public class TestPDPageAnnotationsFiltering {
     this.page = new global::DripSharp.PdfCarton.PdModel.PDPage(mockedPageWithAnnotations);
   }
 
-  internal virtual void validateNoFiltering() {
+  internal virtual void ValidateNoFiltering() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations
       = this.page.GetAnnotations();
     global::DripSharp.Testing.JavaAssertions.Equal(3,
@@ -34,7 +34,7 @@ public class TestPDPageAnnotationsFiltering {
       2) is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink), null);
   }
 
-  internal virtual void validateAllFiltered() {
+  internal virtual void ValidateAllFiltered() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations
       = this.page.GetAnnotations(new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.__AnnotationFilterFunctionalAdapter((annotation)
       => false));
@@ -42,7 +42,7 @@ public class TestPDPageAnnotationsFiltering {
       global::DripSharp.Runtime.JavaCompat.CollectionCount(annotations), null);
   }
 
-  internal virtual void validateSelectedFew() {
+  internal virtual void ValidateSelectedFew() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations
       = this.page.GetAnnotations(new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.__AnnotationFilterFunctionalAdapter((annotation)
       => ((annotation is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)
@@ -57,27 +57,27 @@ public class TestPDPageAnnotationsFiltering {
 
   [Xunit.Fact]
   public void __Upstream_1649126370_33237c144795dc10() {
-    this.initMock();
+    this.InitMock();
     try {
-      this.validateAllFiltered();
+      this.ValidateAllFiltered();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2884737459_c5968a98247348b3() {
-    this.initMock();
+    this.InitMock();
     try {
-      this.validateNoFiltering();
+      this.ValidateNoFiltering();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2416933895_dedfece20e9a6320() {
-    this.initMock();
+    this.InitMock();
     try {
-      this.validateSelectedFew();
+      this.ValidateSelectedFew();
     } finally {
     }
   }

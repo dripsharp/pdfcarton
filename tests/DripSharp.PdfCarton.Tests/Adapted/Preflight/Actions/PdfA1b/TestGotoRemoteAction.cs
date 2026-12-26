@@ -6,7 +6,7 @@ namespace DripSharp.PdfCarton.Preflight.Actions.PdfA1b;
 
 public class TestGotoRemoteAction
 : global::DripSharp.PdfCarton.Preflight.Actions.PdfA1b.AbstractTestAction {
-  internal virtual void testGoto_OK() {
+  internal virtual void TestGoto_OK() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo gotoAction
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo();
     gotoAction.SetD(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -31,7 +31,7 @@ public class TestGotoRemoteAction
     }
   }
 
-  internal virtual void testGoto_KO_InvalidContent() {
+  internal virtual void TestGoto_KO_InvalidContent() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo gotoAction
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo();
     gotoAction.SetD(new global::DripSharp.PdfCarton.Cos.COSDictionary());
@@ -56,7 +56,7 @@ public class TestGotoRemoteAction
     }
   }
 
-  internal virtual void testGoto_KO_MissingD() {
+  internal virtual void TestGoto_KO_MissingD() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo gotoAction
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo();
     gotoAction.SetFile(new Anonymous_92_28());
@@ -80,7 +80,7 @@ public class TestGotoRemoteAction
     }
   }
 
-  internal virtual void testGoto_KO_MissingF() {
+  internal virtual void TestGoto_KO_MissingF() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo gotoAction
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo();
     gotoAction.SetD(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -92,7 +92,7 @@ public class TestGotoRemoteAction
   [Xunit.Fact]
   public void __Upstream_2863796787_e2878687f4ac771c() {
     try {
-      this.testGoto_KO_InvalidContent();
+      this.TestGoto_KO_InvalidContent();
     } finally {
     }
   }
@@ -100,7 +100,7 @@ public class TestGotoRemoteAction
   [Xunit.Fact]
   public void __Upstream_1524469775_046c6988635bd65b() {
     try {
-      this.testGoto_KO_MissingD();
+      this.TestGoto_KO_MissingD();
     } finally {
     }
   }
@@ -108,7 +108,7 @@ public class TestGotoRemoteAction
   [Xunit.Fact]
   public void __Upstream_1524469777_7edeaf33a8fdea24() {
     try {
-      this.testGoto_KO_MissingF();
+      this.TestGoto_KO_MissingF();
     } finally {
     }
   }
@@ -116,7 +116,7 @@ public class TestGotoRemoteAction
   [Xunit.Fact]
   public void __Upstream_1966848326_03ddf084fd03aeee() {
     try {
-      this.testGoto_OK();
+      this.TestGoto_OK();
     } finally {
     }
   }

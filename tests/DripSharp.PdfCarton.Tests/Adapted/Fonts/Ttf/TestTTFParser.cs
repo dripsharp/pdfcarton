@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class TestTTFParser {
-  internal virtual void testUTCDate() {
+  internal virtual void TestUTCDate() {
     global::DripSharp.Runtime.JavaFile testFile
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "src/test/resources/ttf/LiberationSans-Regular.ttf"));
@@ -28,7 +28,7 @@ public class TestTTFParser {
     global::DripSharp.Testing.JavaAssertions.Equal(target, created, null);
   }
 
-  internal virtual void testPostTable() {
+  internal virtual void TestPostTable() {
     global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font; {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Fonts.Ttf.TestTTFParser),
@@ -73,7 +73,7 @@ public class TestTTFParser {
   [Xunit.Fact]
   public void __Upstream_0514455196_65f592dbc79f212b() {
     try {
-      this.testPostTable();
+      this.TestPostTable();
     } finally {
     }
   }
@@ -81,7 +81,7 @@ public class TestTTFParser {
   [Xunit.Fact]
   public void __Upstream_0687480448_2f5f29809b9b482e() {
     try {
-      this.testUTCDate();
+      this.TestUTCDate();
     } finally {
     }
   }

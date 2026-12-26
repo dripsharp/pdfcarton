@@ -29,7 +29,7 @@ public class PDAppearanceCharacteristicsDictionary
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetBorderColour() {
-    return this.getColor(global::DripSharp.PdfCarton.Cos.COSName.Bc);
+    return this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Bc);
   }
 
   public virtual void SetBorderColour(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor c) {
@@ -37,7 +37,7 @@ public class PDAppearanceCharacteristicsDictionary
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetBackground() {
-    return this.getColor(global::DripSharp.PdfCarton.Cos.COSName.Bg);
+    return this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Bg);
   }
 
   public virtual void SetBackground(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor c) {
@@ -92,7 +92,7 @@ public class PDAppearanceCharacteristicsDictionary
       : (global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)(default!));
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor getColor(global::DripSharp.PdfCarton.Cos.COSName itemName) {
+  private global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetColor(global::DripSharp.PdfCarton.Cos.COSName itemName) {
     global::DripSharp.PdfCarton.Cos.COSArray cs = this.GetCOSObject().GetCOSArray(itemName);
     if ((cs != default!)) {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace;

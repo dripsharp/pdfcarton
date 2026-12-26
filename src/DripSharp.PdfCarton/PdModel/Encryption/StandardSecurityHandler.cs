@@ -39,7 +39,7 @@ public sealed class StandardSecurityHandler
 
   }
 
-  private int computeRevisionNumber(int version) {
+  private int ComputeRevisionNumber(int version) {
     global::DripSharp.PdfCarton.PdModel.Encryption.StandardProtectionPolicy protectionPolicy
       = this.GetProtectionPolicy();
     global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permissions
@@ -130,7 +130,7 @@ public sealed class StandardSecurityHandler
         }
       }
     }
-    byte[] documentIDBytes = this.getDocumentIDBytes(documentIDArray);
+    byte[] documentIDBytes = this.GetDocumentIDBytes(documentIDArray);
     bool encryptMetadata = encryption.IsEncryptMetaData();
     byte[] userKey = encryption.GetUserKey();
     byte[] ownerKey = encryption.GetOwnerKey();
@@ -148,7 +148,7 @@ public sealed class StandardSecurityHandler
     }
     if ((dicRevision
       == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_6)) {
-      password = global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.saslPrepQuery(password);
+      password = global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.SaslPrepQuery(password);
     }
     global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission currentAccessPermission;
     byte[] encryptedKey;
@@ -164,7 +164,7 @@ public sealed class StandardSecurityHandler
         != global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_5)
         && (dicRevision
         != global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_6))) {
-        passwordBytes = this.getUserPassword234(passwordBytes, ownerKey, dicRevision, dicLength);
+        passwordBytes = this.GetUserPassword234(passwordBytes, ownerKey, dicRevision, dicLength);
       }
       isOwnerPassword = true;
     } else {
@@ -193,11 +193,11 @@ public sealed class StandardSecurityHandler
       == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_5)
       || (dicRevision
       == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_6))) {
-      this.validatePerms(encryption, dicPermissions, encryptMetadata);
+      this.ValidatePerms(encryption, dicPermissions, encryptMetadata);
     }
   }
 
-  private byte[] getDocumentIDBytes(global::DripSharp.PdfCarton.Cos.COSArray documentIDArray) {
+  private byte[] GetDocumentIDBytes(global::DripSharp.PdfCarton.Cos.COSArray documentIDArray) {
     byte[] documentIDBytes;
     if (((documentIDArray != default!) && (documentIDArray.Size() >= 1))) {
       global::DripSharp.PdfCarton.Cos.COSString id
@@ -209,7 +209,7 @@ public sealed class StandardSecurityHandler
     return documentIDBytes;
   }
 
-  private void validatePerms(global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption encryption,
+  private void ValidatePerms(global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption encryption,
     int dicPermissions, bool encryptMetadata) {
     try {
       global::DripSharp.Runtime.JavaCipher cipher
@@ -236,7 +236,7 @@ public sealed class StandardSecurityHandler
           global::DripSharp.Runtime.JavaCompat.StringValueOf("Verification of permissions failed (EncryptMetadata)"));
       }
     } catch (global::System.Security.Cryptography.CryptographicException e) {
-      global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.logIfStrongEncryptionMissing();
+      global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.LogIfStrongEncryptionMissing();
       throw new global::System.IO.IOException(null, e);
     }
   }
@@ -248,7 +248,7 @@ public sealed class StandardSecurityHandler
       encryptionDictionary = new global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption();
     }
     int version = this.ComputeVersionNumber();
-    int revision = this.computeRevisionNumber(version);
+    int revision = this.ComputeRevisionNumber(version);
     encryptionDictionary.SetFilter(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.Filter);
     encryptionDictionary.SetVersion(version);
     if (((version
@@ -278,20 +278,20 @@ public sealed class StandardSecurityHandler
     if ((revision
       == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_6)) {
       ownerPassword
-        = global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.saslPrepStored(ownerPassword);
+        = global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.SaslPrepStored(ownerPassword);
       userPassword
-        = global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.saslPrepStored(userPassword);
-      this.prepareEncryptionDictRev6(ownerPassword, userPassword, encryptionDictionary,
+        = global::DripSharp.PdfCarton.PdModel.Encryption.SaslPrep.SaslPrepStored(userPassword);
+      this.PrepareEncryptionDictRev6(ownerPassword, userPassword, encryptionDictionary,
         permissionInt);
     } else {
-      this.prepareEncryptionDictRev234(ownerPassword, userPassword, encryptionDictionary,
+      this.PrepareEncryptionDictRev234(ownerPassword, userPassword, encryptionDictionary,
         permissionInt, document, revision, length);
     }
     document.SetEncryptionDictionary(encryptionDictionary);
     document.GetDocument().SetEncryptionDictionary(encryptionDictionary.GetCOSObject());
   }
 
-  private void prepareEncryptionDictRev6(string ownerPassword, string userPassword,
+  private void PrepareEncryptionDictRev6(string ownerPassword, string userPassword,
     global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption encryptionDictionary,
     int permissionInt) {
     try {
@@ -300,40 +300,40 @@ public sealed class StandardSecurityHandler
       this.SetEncryptionKey(new byte[32]);
       global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.RANDOM.NextBytes(this.GetEncryptionKey());
       byte[] userPasswordBytes
-        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.truncate127(global::DripSharp.Runtime.JavaCompat.StringGetBytes(userPassword,
+        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.Truncate127(global::DripSharp.Runtime.JavaCompat.StringGetBytes(userPassword,
         global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
       byte[] userValidationSalt = new byte[8];
       byte[] userKeySalt = new byte[8];
       global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.RANDOM.NextBytes(userValidationSalt);
       global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.RANDOM.NextBytes(userKeySalt);
       byte[] hashU
-        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.computeHash2B(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.concat(userPasswordBytes,
+        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.ComputeHash2B(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.Concat(userPasswordBytes,
         userValidationSalt), userPasswordBytes, (byte[])default!);
       byte[] u
-        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.concat(hashU,
+        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.Concat(hashU,
         userValidationSalt, userKeySalt);
       byte[] hashUE
-        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.computeHash2B(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.concat(userPasswordBytes,
+        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.ComputeHash2B(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.Concat(userPasswordBytes,
         userKeySalt), userPasswordBytes, (byte[])default!);
       cipher.Init(global::DripSharp.Runtime.JavaCipher.ENCRYPT_MODE,
         new global::DripSharp.Runtime.JavaSecretKeySpec(hashUE, "AES"),
         new global::DripSharp.Runtime.JavaIvParameterSpec(new byte[16]));
       byte[] ue = cipher.DoFinal(this.GetEncryptionKey());
       byte[] ownerPasswordBytes
-        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.truncate127(global::DripSharp.Runtime.JavaCompat.StringGetBytes(ownerPassword,
+        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.Truncate127(global::DripSharp.Runtime.JavaCompat.StringGetBytes(ownerPassword,
         global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
       byte[] ownerValidationSalt = new byte[8];
       byte[] ownerKeySalt = new byte[8];
       global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.RANDOM.NextBytes(ownerValidationSalt);
       global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.RANDOM.NextBytes(ownerKeySalt);
       byte[] hashO
-        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.computeHash2B(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.concat(ownerPasswordBytes,
+        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.ComputeHash2B(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.Concat(ownerPasswordBytes,
         ownerValidationSalt, u), ownerPasswordBytes, u);
       byte[] o
-        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.concat(hashO,
+        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.Concat(hashO,
         ownerValidationSalt, ownerKeySalt);
       byte[] hashOE
-        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.computeHash2B(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.concat(ownerPasswordBytes,
+        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.ComputeHash2B(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.Concat(ownerPasswordBytes,
         ownerKeySalt, u), ownerPasswordBytes, u);
       cipher.Init(global::DripSharp.Runtime.JavaCipher.ENCRYPT_MODE,
         new global::DripSharp.Runtime.JavaSecretKeySpec(hashOE, "AES"),
@@ -343,7 +343,7 @@ public sealed class StandardSecurityHandler
       encryptionDictionary.SetUserEncryptionKey(ue);
       encryptionDictionary.SetOwnerKey(o);
       encryptionDictionary.SetOwnerEncryptionKey(oe);
-      this.prepareEncryptionDictAES(encryptionDictionary,
+      this.PrepareEncryptionDictAES(encryptionDictionary,
         global::DripSharp.PdfCarton.Cos.COSName.Aesv3);
       byte[] perms = new byte[16];
       perms[0] = unchecked((byte)(unchecked((byte)(permissionInt))));
@@ -368,12 +368,12 @@ public sealed class StandardSecurityHandler
       byte[] permsEnc = cipher.DoFinal(perms);
       encryptionDictionary.SetPerms(permsEnc);
     } catch (global::System.Security.Cryptography.CryptographicException e) {
-      global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.logIfStrongEncryptionMissing();
+      global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.LogIfStrongEncryptionMissing();
       throw new global::System.IO.IOException(null, e);
     }
   }
 
-  private void prepareEncryptionDictRev234(string ownerPassword, string userPassword,
+  private void PrepareEncryptionDictRev234(string ownerPassword, string userPassword,
     global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption encryptionDictionary,
     int permissionInt, global::DripSharp.PdfCarton.PdModel.PDDocument document, int revision,
     int length) {
@@ -384,7 +384,7 @@ public sealed class StandardSecurityHandler
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
     if (((idArray == default!) || (idArray.Size() < 2))) {
       global::DripSharp.Runtime.JavaMessageDigest md
-        = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.getMD5();
+        = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.GetMD5();
       global::System.Numerics.BigInteger time
         = new global::System.Numerics.BigInteger(global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
       md.Update(global::DripSharp.Runtime.JavaCompat.BigIntegerToByteArray(time));
@@ -409,18 +409,18 @@ public sealed class StandardSecurityHandler
     byte[] idBytes = id__543_19.GetBytes();
     byte[] userBytes = this.ComputeUserPassword(userPasswordBytes, ownerBytes, permissionInt,
       idBytes, revision, length, true);
-    this.SetEncryptionKey(this.computeEncryptedKeyRev234(userPasswordBytes, ownerBytes,
+    this.SetEncryptionKey(this.ComputeEncryptedKeyRev234(userPasswordBytes, ownerBytes,
       permissionInt, idBytes, true, length, revision));
     encryptionDictionary.SetOwnerKey(ownerBytes);
     encryptionDictionary.SetUserKey(userBytes);
     if ((revision
       == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_4)) {
-      this.prepareEncryptionDictAES(encryptionDictionary,
+      this.PrepareEncryptionDictAES(encryptionDictionary,
         global::DripSharp.PdfCarton.Cos.COSName.Aesv2);
     }
   }
 
-  private void prepareEncryptionDictAES(global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption encryptionDictionary,
+  private void PrepareEncryptionDictAES(global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption encryptionDictionary,
     global::DripSharp.PdfCarton.Cos.COSName aesVName) {
     global::DripSharp.PdfCarton.PdModel.Encryption.PDCryptFilterDictionary cryptFilterDictionary
       = new global::DripSharp.PdfCarton.PdModel.Encryption.PDCryptFilterDictionary();
@@ -441,44 +441,44 @@ public sealed class StandardSecurityHandler
         == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_3:
       case var __case_600_14_0 when __case_600_14_0
         == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_4:
-      return this.isOwnerPassword234(ownerPassword, user, owner, permissions, id, encRevision,
+      return this.IsOwnerPassword234(ownerPassword, user, owner, permissions, id, encRevision,
         keyLengthInBytes, encryptMetadata);
       case var __case_603_14_0 when __case_603_14_0
         == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_5:
       case var __case_604_14_0 when __case_604_14_0
         == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_6:
-      return this.isOwnerPassword56(ownerPassword, user, owner, encRevision);
+      return this.IsOwnerPassword56(ownerPassword, user, owner, encRevision);
       default:
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Unknown Encryption Revision ",
           encRevision));
     }
   }
 
-  private bool isOwnerPassword234(byte[] ownerPassword, byte[] user, byte[] owner,
+  private bool IsOwnerPassword234(byte[] ownerPassword, byte[] user, byte[] owner,
     int permissions, byte[] id, int encRevision, int keyLengthInBytes, bool encryptMetadata) {
-    byte[] userPassword = this.getUserPassword234(ownerPassword, owner, encRevision,
+    byte[] userPassword = this.GetUserPassword234(ownerPassword, owner, encRevision,
       keyLengthInBytes);
-    return this.isUserPassword234(userPassword, user, owner, permissions, id, encRevision,
+    return this.IsUserPassword234(userPassword, user, owner, permissions, id, encRevision,
       keyLengthInBytes, encryptMetadata);
   }
 
-  private bool isOwnerPassword56(byte[] ownerPassword, byte[] user, byte[] owner,
+  private bool IsOwnerPassword56(byte[] ownerPassword, byte[] user, byte[] owner,
     int encRevision) {
     if ((owner.Length < 40)) {
       throw new global::System.IO.IOException("Owner password is too short");
     }
     byte[] truncatedOwnerPassword
-      = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.truncate127(ownerPassword);
+      = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.Truncate127(ownerPassword);
     byte[] oHash = new byte[32];
     byte[] oValidationSalt = new byte[8];
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(owner, 0, oHash, 0, 32);
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(owner, 32, oValidationSalt, 0, 8);
     if ((encRevision
       == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_5)) {
-      return global::DripSharp.Runtime.JavaMessageDigest.IsEqual(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.computeSHA256(truncatedOwnerPassword,
+      return global::DripSharp.Runtime.JavaMessageDigest.IsEqual(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.ComputeSHA256(truncatedOwnerPassword,
         oValidationSalt, user), oHash);
     } else {
-      return global::DripSharp.Runtime.JavaMessageDigest.IsEqual(this.computeHash2A(truncatedOwnerPassword,
+      return global::DripSharp.Runtime.JavaMessageDigest.IsEqual(this.ComputeHash2A(truncatedOwnerPassword,
         oValidationSalt, user), oHash);
     }
   }
@@ -491,15 +491,15 @@ public sealed class StandardSecurityHandler
       == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_6))) {
       return new byte[0];
     } else {
-      return this.getUserPassword234(ownerPassword, owner, encRevision, length);
+      return this.GetUserPassword234(ownerPassword, owner, encRevision, length);
     }
   }
 
-  private byte[] getUserPassword234(byte[] ownerPassword, byte[] owner, int encRevision,
+  private byte[] GetUserPassword234(byte[] ownerPassword, byte[] owner, int encRevision,
     int length) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream result
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    byte[] rc4Key = this.computeRC4key(ownerPassword, encRevision, length);
+    byte[] rc4Key = this.ComputeRC4key(ownerPassword, encRevision, length);
     if ((encRevision
       == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_2)) {
       this.EncryptDataRC4(rc4Key, owner, result);
@@ -533,18 +533,18 @@ public sealed class StandardSecurityHandler
       == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_5)
       || (encRevision
       == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_6))) {
-      return this.computeEncryptedKeyRev56(password, isOwnerPassword, o, u, oe, ue, encRevision);
+      return this.ComputeEncryptedKeyRev56(password, isOwnerPassword, o, u, oe, ue, encRevision);
     } else {
-      return this.computeEncryptedKeyRev234(password, o, permissions, id, encryptMetadata,
+      return this.ComputeEncryptedKeyRev234(password, o, permissions, id, encryptMetadata,
         keyLengthInBytes, encRevision);
     }
   }
 
-  private byte[] computeEncryptedKeyRev234(byte[] password, byte[] o, int permissions,
+  private byte[] ComputeEncryptedKeyRev234(byte[] password, byte[] o, int permissions,
     byte[] id, bool encryptMetadata, int length, int encRevision) {
-    byte[] padded = this.truncateOrPad(password);
+    byte[] padded = this.TruncateOrPad(password);
     global::DripSharp.Runtime.JavaMessageDigest md
-      = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.getMD5();
+      = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.GetMD5();
     md.Update(padded);
     md.Update(o);
     md.Update(unchecked((byte)(unchecked((byte)(permissions)))));
@@ -573,7 +573,7 @@ public sealed class StandardSecurityHandler
     return result;
   }
 
-  private byte[] computeEncryptedKeyRev56(byte[] password, bool isOwnerPassword, byte[] o,
+  private byte[] ComputeEncryptedKeyRev56(byte[] password, bool isOwnerPassword, byte[] o,
     byte[] u, byte[] oe, byte[] ue, int encRevision) {
     byte[] hash;
     byte[] fileKeyEnc;
@@ -586,10 +586,10 @@ public sealed class StandardSecurityHandler
       if ((encRevision
         == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_5)) {
         hash
-          = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.computeSHA256(password,
+          = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.ComputeSHA256(password,
           oKeySalt, u);
       } else {
-        hash = this.computeHash2A(password, oKeySalt, u);
+        hash = this.ComputeHash2A(password, oKeySalt, u);
       }
       fileKeyEnc = oe;
     } else {
@@ -601,10 +601,10 @@ public sealed class StandardSecurityHandler
       if ((encRevision
         == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_5)) {
         hash
-          = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.computeSHA256(password,
+          = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.ComputeSHA256(password,
           uKeySalt, (byte[])default!);
       } else {
-        hash = this.computeHash2A(password, uKeySalt, (byte[])default!);
+        hash = this.ComputeHash2A(password, uKeySalt, (byte[])default!);
       }
       fileKeyEnc = ue;
     }
@@ -616,7 +616,7 @@ public sealed class StandardSecurityHandler
         new global::DripSharp.Runtime.JavaIvParameterSpec(new byte[16]));
       return cipher.DoFinal(fileKeyEnc);
     } catch (global::System.Security.Cryptography.CryptographicException e) {
-      global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.logIfStrongEncryptionMissing();
+      global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.LogIfStrongEncryptionMissing();
       throw new global::System.IO.IOException(null, e);
     }
   }
@@ -631,7 +631,7 @@ public sealed class StandardSecurityHandler
     }
     global::DripSharp.Runtime.JavaByteArrayOutputStream result
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    byte[] encKey = this.computeEncryptedKeyRev234(password, owner, permissions, id,
+    byte[] encKey = this.ComputeEncryptedKeyRev234(password, owner, permissions, id,
       encryptMetadata, keyLengthInBytes, encRevision);
     if ((encRevision
       == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_2)) {
@@ -644,7 +644,7 @@ public sealed class StandardSecurityHandler
         || (encRevision
         == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_4))) {
         global::DripSharp.Runtime.JavaMessageDigest md
-          = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.getMD5();
+          = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.GetMD5();
         md.Update(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.ENCRYPT_PADDING);
         md.Update(id);
         global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(result, md.Digest());
@@ -679,8 +679,8 @@ public sealed class StandardSecurityHandler
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Expected length=5 actual=",
         length));
     }
-    byte[] rc4Key = this.computeRC4key(ownerPassword, encRevision, length);
-    byte[] paddedUser = this.truncateOrPad(userPassword);
+    byte[] rc4Key = this.ComputeRC4key(ownerPassword, encRevision, length);
+    byte[] paddedUser = this.TruncateOrPad(userPassword);
     global::DripSharp.Runtime.JavaByteArrayOutputStream encrypted
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     this.EncryptDataRC4(rc4Key, global::DripSharp.Runtime.JavaCompat.NewMemoryStream(paddedUser),
@@ -705,11 +705,11 @@ public sealed class StandardSecurityHandler
     return encrypted.ToArray();
   }
 
-  private byte[] computeRC4key(byte[] ownerPassword, int encRevision, int length) {
+  private byte[] ComputeRC4key(byte[] ownerPassword, int encRevision, int length) {
     try {
       global::DripSharp.Runtime.JavaMessageDigest md
-        = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.getMD5();
-      byte[] digest = md.Digest(this.truncateOrPad(ownerPassword));
+        = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.GetMD5();
+      byte[] digest = md.Digest(this.TruncateOrPad(ownerPassword));
       if (((encRevision
         == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_3)
         || (encRevision
@@ -727,7 +727,7 @@ public sealed class StandardSecurityHandler
     }
   }
 
-  private byte[] truncateOrPad(byte[] password) {
+  private byte[] TruncateOrPad(byte[] password) {
     byte[] padded
       = new byte[global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.ENCRYPT_PADDING.Length];
     int bytesBeforePad = global::System.Math.Min(password.Length, padded.Length);
@@ -748,20 +748,20 @@ public sealed class StandardSecurityHandler
         == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_3:
       case var __case_1021_14_0 when __case_1021_14_0
         == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_4:
-      return this.isUserPassword234(password, user, owner, permissions, id, encRevision,
+      return this.IsUserPassword234(password, user, owner, permissions, id, encRevision,
         keyLengthInBytes, encryptMetadata);
       case var __case_1024_14_0 when __case_1024_14_0
         == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_5:
       case var __case_1025_14_0 when __case_1025_14_0
         == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_6:
-      return this.isUserPassword56(password, user, encRevision);
+      return this.IsUserPassword56(password, user, encRevision);
       default:
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Unknown Encryption Revision ",
           encRevision));
     }
   }
 
-  private bool isUserPassword234(byte[] password, byte[] user, byte[] owner, int permissions,
+  private bool IsUserPassword234(byte[] password, byte[] user, byte[] owner, int permissions,
     byte[] id, int encRevision, int length, bool encryptMetadata) {
     byte[] passwordBytes = this.ComputeUserPassword(password, owner, permissions, id, encRevision,
       length, encryptMetadata);
@@ -774,9 +774,9 @@ public sealed class StandardSecurityHandler
     }
   }
 
-  private bool isUserPassword56(byte[] password, byte[] user, int encRevision) {
+  private bool IsUserPassword56(byte[] password, byte[] user, int encRevision) {
     byte[] truncatedPassword
-      = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.truncate127(password);
+      = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.Truncate127(password);
     byte[] uHash = new byte[32];
     byte[] uValidationSalt = new byte[8];
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(user, 0, uHash, 0, 32);
@@ -785,10 +785,10 @@ public sealed class StandardSecurityHandler
     if ((encRevision
       == global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.REVISION_5)) {
       hash
-        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.computeSHA256(truncatedPassword,
+        = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.ComputeSHA256(truncatedPassword,
         uValidationSalt, (byte[])default!);
     } else {
-      hash = this.computeHash2A(truncatedPassword, uValidationSalt, (byte[])default!);
+      hash = this.ComputeHash2A(truncatedPassword, uValidationSalt, (byte[])default!);
     }
     return global::DripSharp.Runtime.JavaMessageDigest.IsEqual(hash, uHash);
   }
@@ -816,22 +816,22 @@ public sealed class StandardSecurityHandler
       encRevision, keyLengthInBytes, encryptMetadata);
   }
 
-  private byte[] computeHash2A(byte[] password, byte[] salt, byte[] u) {
+  private byte[] ComputeHash2A(byte[] password, byte[] salt, byte[] u) {
     byte[] userKey
-      = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.adjustUserKey(u);
+      = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.AdjustUserKey(u);
     byte[] truncatedPassword
-      = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.truncate127(password);
+      = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.Truncate127(password);
     byte[] input
-      = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.concat(truncatedPassword,
+      = global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.Concat(truncatedPassword,
       salt, userKey);
-    return global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.computeHash2B(input,
+    return global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.ComputeHash2B(input,
       truncatedPassword, userKey);
   }
 
-  private static byte[] computeHash2B(byte[] input, byte[] password, byte[] userKey) {
+  private static byte[] ComputeHash2B(byte[] input, byte[] password, byte[] userKey) {
     try {
       global::DripSharp.Runtime.JavaMessageDigest md
-        = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.getSHA256();
+        = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.GetSHA256();
       byte[] k = md.Digest(input);
       byte[] e = default!;
       for (int round = 0; ((round < 64) || ((e![unchecked((e!.Length
@@ -886,20 +886,20 @@ public sealed class StandardSecurityHandler
         return k;
       }
     } catch (global::System.Security.Cryptography.CryptographicException e) {
-      global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.logIfStrongEncryptionMissing();
+      global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.LogIfStrongEncryptionMissing();
       throw new global::System.IO.IOException(null, e);
     }
   }
 
-  private static byte[] computeSHA256(byte[] input, byte[] password, byte[] userKey) {
+  private static byte[] ComputeSHA256(byte[] input, byte[] password, byte[] userKey) {
     global::DripSharp.Runtime.JavaMessageDigest md
-      = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.getSHA256();
+      = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.GetSHA256();
     md.Update(input);
     md.Update(password);
-    return md.Digest(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.adjustUserKey(userKey));
+    return md.Digest(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.AdjustUserKey(userKey));
   }
 
-  private static byte[] adjustUserKey(byte[] u) {
+  private static byte[] AdjustUserKey(byte[] u) {
     if ((u == default!)) {
       return new byte[0];
     }
@@ -914,14 +914,14 @@ public sealed class StandardSecurityHandler
     return u;
   }
 
-  private static byte[] concat(byte[] a, byte[] b) {
+  private static byte[] Concat(byte[] a, byte[] b) {
     byte[] o = new byte[unchecked((a.Length + b.Length))];
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(a, 0, o, 0, a.Length);
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(b, 0, o, a.Length, b.Length);
     return o;
   }
 
-  private static byte[] concat(byte[] a, byte[] b, byte[] c) {
+  private static byte[] Concat(byte[] a, byte[] b, byte[] c) {
     byte[] o = new byte[unchecked((unchecked((a.Length + b.Length)) + c.Length))];
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(a, 0, o, 0, a.Length);
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(b, 0, o, a.Length, b.Length);
@@ -930,7 +930,7 @@ public sealed class StandardSecurityHandler
     return o;
   }
 
-  private static byte[] truncate127(byte[] @in) {
+  private static byte[] Truncate127(byte[] @in) {
     if ((@in.Length <= 127)) {
       return @in;
     }
@@ -939,7 +939,7 @@ public sealed class StandardSecurityHandler
     return trunc;
   }
 
-  private static void logIfStrongEncryptionMissing() {
+  private static void LogIfStrongEncryptionMissing() {
     try {
       if ((global::DripSharp.Runtime.JavaCipher.GetMaxAllowedKeyLength("AES") != int.MaxValue)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler.LOG,

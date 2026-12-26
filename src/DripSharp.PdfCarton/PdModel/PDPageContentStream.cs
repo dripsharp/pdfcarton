@@ -36,9 +36,9 @@ public sealed class PDPageContentStream
 
     private AppendMode() {}
 
-    public static AppendMode[] values()
+    public static AppendMode[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<AppendMode>();
-    public static AppendMode valueOf(string name)
+    public static AppendMode ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<AppendMode>(name);
 
     public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);

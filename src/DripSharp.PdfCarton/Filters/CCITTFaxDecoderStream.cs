@@ -85,11 +85,11 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
     }
   }
 
-  private void fetch() {
+  private void Fetch() {
     if ((this.decodedPos >= this.decodedLength)) {
       this.decodedLength = 0;
       try {
-        this.decodeRow();
+        this.DecodeRow();
       } catch (global::System.IndexOutOfRangeException e) {
         throw new global::System.IO.IOException("Malformed CCITT stream", e);
       } catch (global::System.IO.EndOfStreamException) {
@@ -102,7 +102,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
     }
   }
 
-  private void decode1D() {
+  private void Decode1D() {
     int index = 0;
     bool white = true;
     this.changesCurrentRowCount = 0;
@@ -110,10 +110,10 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
       int completeRun;
       if (white) {
         completeRun
-          = this.decodeRun(global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.whiteRunTree);
+          = this.DecodeRun(global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.whiteRunTree);
       } else {
         completeRun
-          = this.decodeRun(global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.blackRunTree);
+          = this.DecodeRun(global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.blackRunTree);
       }
       index += completeRun;
       this.changesCurrentRow[this.changesCurrentRowCount++] = index;
@@ -121,7 +121,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
     } while ((index < this.columns));
   }
 
-  private void decode2D() {
+  private void Decode2D() {
     this.changesReferenceRowCount = this.changesCurrentRowCount;
     int[] tmp = this.changesCurrentRow;
     this.changesCurrentRow = this.changesReferenceRow;
@@ -133,7 +133,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
       global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node n
         = global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.root;
       while (true) {
-        n = n.walk(this.readBit());
+        n = n.Walk(this.ReadBit());
         if ((n == default!)) {
           goto __java_continue_0;
         } else {
@@ -142,12 +142,12 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
               case var __case_197_30_0 when __case_197_30_0
                 == global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.VALUE_HMODE:
               int runLength;
-              runLength = this.decodeRun((white
+              runLength = this.DecodeRun((white
                 ? global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.whiteRunTree
                 : global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.blackRunTree));
               index += runLength;
               this.changesCurrentRow[this.changesCurrentRowCount++] = index;
-              runLength = this.decodeRun((white
+              runLength = this.DecodeRun((white
                 ? global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.blackRunTree
                 : global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.whiteRunTree));
               index += runLength;
@@ -155,7 +155,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
               break;
               case var __case_208_30_0 when __case_208_30_0
                 == global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.VALUE_PASSMODE:
-              int pChangingElement = unchecked((this.getNextChangingElement(index, white) + 1));
+              int pChangingElement = unchecked((this.GetNextChangingElement(index, white) + 1));
               if ((pChangingElement >= this.changesReferenceRowCount)) {
                 index = this.columns;
               } else {
@@ -163,7 +163,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
               }
               break;
               default:
-                int vChangingElement = this.getNextChangingElement(index, white);
+                int vChangingElement = this.GetNextChangingElement(index, white);
                 if (((vChangingElement >= this.changesReferenceRowCount) || (vChangingElement
                   == unchecked(-1)))) {
                   index = unchecked((this.columns + n.value));
@@ -183,7 +183,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
     }
   }
 
-  private int getNextChangingElement(int a0, bool white) {
+  private int GetNextChangingElement(int a0, bool white) {
     int start = unchecked(((this.lastChangingElement & -2) + (white ? 0 : 1)));
     if ((start > 2)) {
       start -= 2;
@@ -200,22 +200,22 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
     return unchecked(-1);
   }
 
-  private void decodeRowType2() {
+  private void DecodeRowType2() {
     if (this.optionByteAligned) {
-      this.resetBuffer();
+      this.ResetBuffer();
     }
-    this.decode1D();
+    this.Decode1D();
   }
 
-  private void decodeRowType4() {
+  private void DecodeRowType4() {
     if (this.optionByteAligned) {
-      this.resetBuffer();
+      this.ResetBuffer();
     }
     while (true) {
       global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node n
         = global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.eolOnlyTree.root;
       while (true) {
-        n = n.walk(this.readBit());
+        n = n.Walk(this.ReadBit());
         if ((n == default!)) {
           goto __java_continue_0;
         }
@@ -226,33 +226,33 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
       __java_continue_0:;
     }
     __java_break_0:;
-    if ((!(this.optionG32D) || this.readBit())) {
-      this.decode1D();
+    if ((!(this.optionG32D) || this.ReadBit())) {
+      this.Decode1D();
     } else {
-      this.decode2D();
+      this.Decode2D();
     }
   }
 
-  private void decodeRowType6() {
+  private void DecodeRowType6() {
     if (this.optionByteAligned) {
-      this.resetBuffer();
+      this.ResetBuffer();
     }
-    this.decode2D();
+    this.Decode2D();
   }
 
-  private void decodeRow() {
+  private void DecodeRow() {
     switch (this.type) {
       case var __case_309_18_0 when __case_309_18_0
         == global::DripSharp.PdfCarton.Filters.TIFFExtensionStatics.CompressionCcittModifiedHuffmanRle:
-      this.decodeRowType2();
+      this.DecodeRowType2();
       break;
       case var __case_312_18_0 when __case_312_18_0
         == global::DripSharp.PdfCarton.Filters.TIFFExtensionStatics.CompressionCcittT4:
-      this.decodeRowType4();
+      this.DecodeRowType4();
       break;
       case var __case_315_18_0 when __case_315_18_0
         == global::DripSharp.PdfCarton.Filters.TIFFExtensionStatics.CompressionCcittT6:
-      this.decodeRowType6();
+      this.DecodeRowType6();
       break;
       default:
         throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Illegal parameter: ",
@@ -309,12 +309,12 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
       8);
   }
 
-  private int decodeRun(global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Tree tree) {
+  private int DecodeRun(global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Tree tree) {
     int total = 0;
     global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node n = tree.root;
     while (true) {
-      bool bit = this.readBit();
-      n = n.walk(bit);
+      bool bit = this.ReadBit();
+      n = n.Walk(bit);
       if ((n == default!)) {
         throw new global::System.IO.IOException("Unknown code in Huffman RLE stream");
       }
@@ -333,7 +333,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
     }
   }
 
-  private void resetBuffer() {
+  private void ResetBuffer() {
     this.bufferPos = unchecked(-1);
   }
 
@@ -341,7 +341,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
 
   internal int bufferPos;
 
-  private bool readBit() {
+  private bool ReadBit() {
     if (((this.bufferPos < 0) || (this.bufferPos > 7))) {
       this.buffer = global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in);
       if ((this.buffer == unchecked(-1))) {
@@ -360,7 +360,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
       return 0;
     }
     if ((this.decodedPos >= this.decodedLength)) {
-      this.fetch();
+      this.Fetch();
       if ((this.decodedLength < 0)) {
         return 0;
       }
@@ -375,7 +375,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
       return len;
     }
     if ((this.decodedPos >= this.decodedLength)) {
-      this.fetch();
+      this.Fetch();
       if ((this.decodedLength < 0)) {
         global::DripSharp.Runtime.JavaCompat.Fill(b, off, unchecked((off + len)),
           unchecked((byte)(0)));
@@ -393,7 +393,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
       return unchecked(-1);
     }
     if ((this.decodedPos >= this.decodedLength)) {
-      this.fetch();
+      this.Fetch();
       if ((this.decodedLength < 0)) {
         return unchecked(-1);
       }
@@ -423,7 +423,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
 
     internal bool isLeaf = false;
 
-    internal void set(bool next,
+    internal void Set(bool next,
       global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node node) {
       if (!next) {
         this.left = node;
@@ -432,7 +432,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
       }
     }
 
-    internal global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node walk(bool next) {
+    internal global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node Walk(bool next) {
       return (next ? this.right : this.left);
     }
 
@@ -446,12 +446,12 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
     internal readonly global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node root
       = new global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node();
 
-    internal void fill(int depth, int path, int value) {
+    internal void Fill(int depth, int path, int value) {
       global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node current = this.root;
       for (int i = 0; (i < depth); i++) {
         int bitPos = unchecked((unchecked((depth - 1)) - i));
         bool isSet = (((path >> unchecked((int)(bitPos))) & 1) == 1);
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node next = current.walk(isSet);
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node next = current.Walk(isSet);
         if ((next == default!)) {
           next = new global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node();
           if ((i == unchecked((depth - 1)))) {
@@ -461,7 +461,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
           if ((path == 0)) {
             next.canBeFill = true;
           }
-          current.set(isSet, next);
+          current.Set(isSet, next);
         } else {
           if (next.isLeaf) {
             throw new global::System.IO.IOException("node is leaf, no other following");
@@ -471,13 +471,13 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
       }
     }
 
-    internal void fill(int depth, int path,
+    internal void Fill(int depth, int path,
       global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node node) {
       global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node current = this.root;
       for (int i = 0; (i < depth); i++) {
         int bitPos = unchecked((unchecked((depth - 1)) - i));
         bool isSet = (((path >> unchecked((int)(bitPos))) & 1) == 1);
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node next = current.walk(isSet);
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Node next = current.Walk(isSet);
         if ((next == default!)) {
           if ((i == unchecked((depth - 1)))) {
             next = node;
@@ -487,7 +487,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
           if ((path == 0)) {
             next.canBeFill = true;
           }
-          current.set(isSet, next);
+          current.Set(isSet, next);
         } else {
           if (next.isLeaf) {
             throw new global::System.IO.IOException("node is leaf, no other following");
@@ -579,9 +579,9 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
       global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.eolOnlyTree
         = new global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Tree();
       try {
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.eolOnlyTree.fill(12, 0,
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.eolOnlyTree.Fill(12, 0,
           global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.FILL);
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.eolOnlyTree.fill(12, 1,
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.eolOnlyTree.Fill(12, 1,
           global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.EOL);
       } catch (global::System.IO.IOException e) {
         throw new global::DripSharp.Runtime.JavaAssertionError(e);
@@ -595,15 +595,15 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
           for (int j__771_26 = 0;
             (j__771_26 < global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.BLACK_CODES[i__770_22].Length);
             j__771_26++) {
-            global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.blackRunTree.fill(unchecked((i__770_22
+            global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.blackRunTree.Fill(unchecked((i__770_22
               + 2)),
               (int)(global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.BLACK_CODES[i__770_22][j__771_26]),
               (int)(global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.BLACK_RUN_LENGTHS[i__770_22][j__771_26]));
           }
         }
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.blackRunTree.fill(12, 0,
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.blackRunTree.Fill(12, 0,
           global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.FILL);
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.blackRunTree.fill(12, 1,
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.blackRunTree.Fill(12, 1,
           global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.EOL);
       } catch (global::System.IO.IOException e) {
         throw new global::DripSharp.Runtime.JavaAssertionError(e);
@@ -617,15 +617,15 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
           for (int j__785_26 = 0;
             (j__785_26 < global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.WhiteCodes[i__784_22].Length);
             j__785_26++) {
-            global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.whiteRunTree.fill(unchecked((i__784_22
+            global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.whiteRunTree.Fill(unchecked((i__784_22
               + 4)),
               (int)(global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.WhiteCodes[i__784_22][j__785_26]),
               (int)(global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.WhiteRunLengths[i__784_22][j__785_26]));
           }
         }
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.whiteRunTree.fill(12, 0,
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.whiteRunTree.Fill(12, 0,
           global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.FILL);
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.whiteRunTree.fill(12, 1,
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.whiteRunTree.Fill(12, 1,
           global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.EOL);
       } catch (global::System.IO.IOException e) {
         throw new global::DripSharp.Runtime.JavaAssertionError(e);
@@ -633,17 +633,17 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.PdfCarton.IO.Fil
       global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree
         = new global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.Tree();
       try {
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.fill(4, 1,
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.Fill(4, 1,
           global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.VALUE_PASSMODE);
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.fill(3, 1,
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.Fill(3, 1,
           global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.VALUE_HMODE);
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.fill(1, 1, 0);
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.fill(3, 3, 1);
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.fill(6, 3, 2);
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.fill(7, 3, 3);
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.fill(3, 2, unchecked(-1));
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.fill(6, 2, unchecked(-2));
-        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.fill(7, 2, unchecked(-3));
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.Fill(1, 1, 0);
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.Fill(3, 3, 1);
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.Fill(6, 3, 2);
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.Fill(7, 3, 3);
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.Fill(3, 2, unchecked(-1));
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.Fill(6, 2, unchecked(-2));
+        global::DripSharp.PdfCarton.Filters.CCITTFaxDecoderStream.codeTree.Fill(7, 2, unchecked(-3));
       } catch (global::System.IO.IOException e) {
         throw new global::DripSharp.Runtime.JavaAssertionError(e);
       }

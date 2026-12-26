@@ -72,7 +72,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
     }
   }
 
-  private void setSpecifiedSimpleTypeProperty(global::DripSharp.PdfCarton.Xmp.Types.Types type,
+  private void SetSpecifiedSimpleTypeProperty(global::DripSharp.PdfCarton.Xmp.Types.Types type,
     string qualifiedName, object propertyValue) {
     if ((propertyValue == default!)) {
       foreach (global::DripSharp.PdfCarton.Xmp.Types.AbstractField child__192_32 in this.GetContainer().GetAllProperties()) {
@@ -104,7 +104,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
     }
   }
 
-  private void setSpecifiedSimpleTypeProperty(global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty prop) {
+  private void SetSpecifiedSimpleTypeProperty(global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty prop) {
     foreach (global::DripSharp.PdfCarton.Xmp.Types.AbstractField child in this.GetAllProperties()) {
       if (global::DripSharp.Runtime.JavaCompat.Equals(child.GetPropertyName(),
         prop.GetPropertyName())) {
@@ -117,11 +117,11 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
   }
 
   public virtual void SetTextProperty(global::DripSharp.PdfCarton.Xmp.Types.TextType prop) {
-    this.setSpecifiedSimpleTypeProperty(prop);
+    this.SetSpecifiedSimpleTypeProperty(prop);
   }
 
   public virtual void SetTextPropertyValue(string qualifiedName, string propertyValue) {
-    this.setSpecifiedSimpleTypeProperty(global::DripSharp.PdfCarton.Xmp.Types.Types.Text,
+    this.SetSpecifiedSimpleTypeProperty(global::DripSharp.PdfCarton.Xmp.Types.Types.Text,
       qualifiedName, propertyValue);
   }
 
@@ -174,7 +174,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
   }
 
   public virtual void SetDateProperty(global::DripSharp.PdfCarton.Xmp.Types.DateType date) {
-    this.setSpecifiedSimpleTypeProperty(date);
+    this.SetSpecifiedSimpleTypeProperty(date);
   }
 
   public virtual void SetDatePropertyValueAsSimple(string simpleName,
@@ -184,7 +184,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
 
   public virtual void SetDatePropertyValue(string qualifiedName,
     global::System.DateTimeOffset? date) {
-    this.setSpecifiedSimpleTypeProperty(global::DripSharp.PdfCarton.Xmp.Types.Types.Date,
+    this.SetSpecifiedSimpleTypeProperty(global::DripSharp.PdfCarton.Xmp.Types.Types.Date,
       qualifiedName, date);
   }
 
@@ -219,7 +219,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
   }
 
   public virtual void SetBooleanProperty(global::DripSharp.PdfCarton.Xmp.Types.BooleanType @bool) {
-    this.setSpecifiedSimpleTypeProperty(@bool);
+    this.SetSpecifiedSimpleTypeProperty(@bool);
   }
 
   public virtual void SetBooleanPropertyValueAsSimple(string simpleName, bool? @bool) {
@@ -227,7 +227,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
   }
 
   public virtual void SetBooleanPropertyValue(string qualifiedName, bool? @bool) {
-    this.setSpecifiedSimpleTypeProperty(global::DripSharp.PdfCarton.Xmp.Types.Types.Boolean,
+    this.SetSpecifiedSimpleTypeProperty(global::DripSharp.PdfCarton.Xmp.Types.Types.Boolean,
       qualifiedName, @bool);
   }
 
@@ -260,7 +260,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
   }
 
   public virtual void SetIntegerProperty(global::DripSharp.PdfCarton.Xmp.Types.IntegerType prop) {
-    this.setSpecifiedSimpleTypeProperty(prop);
+    this.SetSpecifiedSimpleTypeProperty(prop);
   }
 
   public virtual void SetIntegerPropertyValueAsSimple(string simpleName, int? intValue) {
@@ -268,11 +268,11 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
   }
 
   public virtual void SetIntegerPropertyValue(string qualifiedName, int? intValue) {
-    this.setSpecifiedSimpleTypeProperty(global::DripSharp.PdfCarton.Xmp.Types.Types.Integer,
+    this.SetSpecifiedSimpleTypeProperty(global::DripSharp.PdfCarton.Xmp.Types.Types.Integer,
       qualifiedName, intValue);
   }
 
-  private void removeUnqualifiedArrayValue(string arrayName, string fieldValue) {
+  private void RemoveUnqualifiedArrayValue(string arrayName, string fieldValue) {
     global::DripSharp.PdfCarton.Xmp.Types.AbstractField abstractProperty
       = this.GetAbstractProperty(arrayName);
     if (!((abstractProperty is global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty))) {
@@ -295,14 +295,14 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
   }
 
   public virtual void RemoveUnqualifiedBagValue(string bagName, string bagValue) {
-    this.removeUnqualifiedArrayValue(bagName, bagValue);
+    this.RemoveUnqualifiedArrayValue(bagName, bagValue);
   }
 
   public virtual void AddBagValueAsSimple(string simpleName, string bagValue) {
-    this.internalAddBagValue(simpleName, bagValue);
+    this.InternalAddBagValue(simpleName, bagValue);
   }
 
-  private void internalAddBagValue(string qualifiedBagName, string bagValue) {
+  private void InternalAddBagValue(string qualifiedBagName, string bagValue) {
     global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty bag
       = (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(this.GetAbstractProperty(qualifiedBagName)!);
     global::DripSharp.PdfCarton.Xmp.Types.TextType li
@@ -319,7 +319,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
   }
 
   public virtual void AddQualifiedBagValue(string simpleName, string bagValue) {
-    this.internalAddBagValue(simpleName, bagValue);
+    this.InternalAddBagValue(simpleName, bagValue);
   }
 
   public virtual global::System.Collections.Generic.IList<string> GetUnqualifiedBagValueList(string bagName) {
@@ -332,7 +332,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
   }
 
   public virtual void RemoveUnqualifiedSequenceValue(string qualifiedSeqName, string seqValue) {
-    this.removeUnqualifiedArrayValue(qualifiedSeqName, seqValue);
+    this.RemoveUnqualifiedArrayValue(qualifiedSeqName, seqValue);
   }
 
   public virtual void RemoveUnqualifiedArrayValue(string arrayName,
@@ -624,7 +624,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
               analyzedPropQualifiedName))) {
               global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> itNewValues
                 = global::DripSharp.Runtime.JavaCompat.Iterator(((global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(child!)).GetContainer().GetAllProperties());
-              if (this.mergeComplexProperty(itNewValues,
+              if (this.MergeComplexProperty(itNewValues,
                 (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(tmpEmbeddedProperty!))) {
                 return;
               }
@@ -637,7 +637,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
     }
   }
 
-  private bool mergeComplexProperty(global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> itNewValues,
+  private bool MergeComplexProperty(global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> itNewValues,
     global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty arrayProperty) {
     while (itNewValues.HasNext()) {
       global::DripSharp.PdfCarton.Xmp.Types.TextType tmpNewValue
@@ -680,7 +680,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructure
       propertyName, value);
   }
 
-  internal virtual T getPropertyAs<T>(string name, global::System.Type type) {
+  internal virtual T GetPropertyAs<T>(string name, global::System.Type type) {
     global::DripSharp.PdfCarton.Xmp.Types.AbstractField property = this.GetProperty(name);
     return (type.IsInstanceOfType(property)
       ? (T)(global::DripSharp.Runtime.JavaCompat.ClassCast<T>(type, property))

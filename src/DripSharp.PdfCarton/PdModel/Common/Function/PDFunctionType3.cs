@@ -50,7 +50,7 @@ public class PDFunctionType3 : global::DripSharp.PdfCarton.PdModel.Common.Functi
     if ((this.functionsArray.Length == 1)) {
       function = this.functionsArray[0];
       global::DripSharp.PdfCarton.PdModel.Common.PDRange encRange__87_21
-        = this.getEncodeForParameter(0);
+        = this.GetEncodeForParameter(0);
       x = this.Interpolate(x, domain.GetMin(), domain.GetMax(), encRange__87_21.GetMin(),
         encRange__87_21.GetMax());
     } else {
@@ -71,7 +71,7 @@ public class PDFunctionType3 : global::DripSharp.PdfCarton.PdModel.Common.Functi
           partitionValues[unchecked((i__105_22 + 1))]) == 0))))) {
           function = this.functionsArray[i__105_22];
           global::DripSharp.PdfCarton.PdModel.Common.PDRange encRange__111_29
-            = this.getEncodeForParameter(i__105_22);
+            = this.GetEncodeForParameter(i__105_22);
           x = this.Interpolate(x, partitionValues[i__105_22], partitionValues[unchecked((i__105_22
             + 1))], encRange__111_29.GetMin(), encRange__111_29.GetMax());
           break;
@@ -108,7 +108,7 @@ public class PDFunctionType3 : global::DripSharp.PdfCarton.PdModel.Common.Functi
     return this.encode;
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Common.PDRange getEncodeForParameter(int n) {
+  private global::DripSharp.PdfCarton.PdModel.Common.PDRange GetEncodeForParameter(int n) {
     global::DripSharp.PdfCarton.Cos.COSArray encodeValues = this.GetEncode();
     return new global::DripSharp.PdfCarton.PdModel.Common.PDRange(encodeValues, n);
   }

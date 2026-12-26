@@ -13,7 +13,7 @@ public class FDFParser : global::DripSharp.PdfCarton.PdfParser.COSParser {
 
   }
 
-  private void initialParse() {
+  private void InitialParse() {
     global::DripSharp.PdfCarton.Cos.COSDictionary trailer = this.RetrieveTrailer();
     global::DripSharp.PdfCarton.Cos.COSDictionary root
       = trailer.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Root);
@@ -29,7 +29,7 @@ public class FDFParser : global::DripSharp.PdfCarton.PdfParser.COSParser {
       if (!(this.ParseFDFHeader())) {
         throw new global::System.IO.IOException("Error: Header doesn't contain versioninfo");
       }
-      this.initialParse();
+      this.InitialParse();
       exceptionOccurred = false;
       return new global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument(base.Document, base.Source);
     } finally {

@@ -24,7 +24,7 @@ public sealed class JPEGFactory {
     global::System.IO.MemoryStream byteStream
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(byteArray);
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.Dimensions meta
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.retrieveDimensions(byteStream);
+      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.RetrieveDimensions(byteStream);
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace;
     switch (meta.numComponents) {
       case var __case_107_18_0 when __case_107_18_0 == 1:
@@ -67,7 +67,7 @@ public sealed class JPEGFactory {
     internal int numComponents = default;
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.Dimensions retrieveDimensions(global::System.IO.MemoryStream stream) {
+  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.Dimensions RetrieveDimensions(global::System.IO.MemoryStream stream) {
     global::DripSharp.PdfCarton.Imaging.ImageReader reader
       = global::DripSharp.PdfCarton.Filters.Filter.FindRasterReader("JPEG",
       "a suitable JAI I/O image filter is not installed");
@@ -83,7 +83,7 @@ public sealed class JPEGFactory {
           meta.height = reader.GetHeight(0);
           try {
             meta.numComponents
-              = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.getNumComponentsFromImageMetadata(reader);
+              = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.GetNumComponentsFromImageMetadata(reader);
             if ((meta.numComponents != 0)) {
               return meta;
             }
@@ -111,7 +111,7 @@ public sealed class JPEGFactory {
     }
   }
 
-  private static int getNumComponentsFromImageMetadata(global::DripSharp.PdfCarton.Imaging.ImageReader reader) {
+  private static int GetNumComponentsFromImageMetadata(global::DripSharp.PdfCarton.Imaging.ImageReader reader) {
     global::DripSharp.PdfCarton.Imaging.ImageMetadata imageMetadata = reader.GetImageMetadata(0);
     if ((imageMetadata == default!)) {
       return 0;
@@ -151,11 +151,11 @@ public sealed class JPEGFactory {
 
   public static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject CreateFromImage(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.Drawing.Bitmap image, float quality, int dpi) {
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.createJPEG(document,
+    return global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.CreateJPEG(document,
       image, quality, dpi);
   }
 
-  private static global::DripSharp.PdfCarton.Drawing.Bitmap getAlphaImage(global::DripSharp.PdfCarton.Drawing.Bitmap image) {
+  private static global::DripSharp.PdfCarton.Drawing.Bitmap GetAlphaImage(global::DripSharp.PdfCarton.Drawing.Bitmap image) {
     if (!(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).HasAlpha)) {
       return default!;
     }
@@ -177,12 +177,12 @@ public sealed class JPEGFactory {
     return alphaImage;
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject createJPEG(global::DripSharp.PdfCarton.PdModel.PDDocument document,
+  private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject CreateJPEG(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.Drawing.Bitmap image, float quality, int dpi) {
     global::DripSharp.PdfCarton.Drawing.Bitmap awtColorImage
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.getColorImage(image);
+      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.GetColorImage(image);
     byte[] encoded
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.encodeImageToJPEGStream(awtColorImage,
+      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.EncodeImageToJPEGStream(awtColorImage,
       quality, dpi);
     global::System.IO.MemoryStream encodedByteStream
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(encoded);
@@ -191,9 +191,9 @@ public sealed class JPEGFactory {
       encodedByteStream, global::DripSharp.PdfCarton.Cos.COSName.DctDecode,
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(awtColorImage),
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(awtColorImage), 8,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.getColorSpaceFromAWT(awtColorImage));
+      global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.GetColorSpaceFromAWT(awtColorImage));
     global::DripSharp.PdfCarton.Drawing.Bitmap awtAlphaImage
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.getAlphaImage(image);
+      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.GetAlphaImage(image);
     if ((awtAlphaImage != default!)) {
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImage xAlpha
         = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.CreateFromImage(document,
@@ -203,7 +203,7 @@ public sealed class JPEGFactory {
     return pdImage;
   }
 
-  private static global::DripSharp.PdfCarton.Imaging.ImageWriter getJPEGImageWriter() {
+  private static global::DripSharp.PdfCarton.Imaging.ImageWriter GetJPEGImageWriter() {
     global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Imaging.ImageWriter> writers
       = global::DripSharp.PdfCarton.Imaging.ImageIO.GetImageWritersBySuffix("jpeg");
     while (writers.HasNext()) {
@@ -219,10 +219,10 @@ public sealed class JPEGFactory {
     throw new global::System.IO.IOException("No ImageWriter found for JPEG format");
   }
 
-  private static byte[] encodeImageToJPEGStream(global::DripSharp.PdfCarton.Drawing.Bitmap image,
+  private static byte[] EncodeImageToJPEGStream(global::DripSharp.PdfCarton.Drawing.Bitmap image,
     float quality, int dpi) {
     global::DripSharp.PdfCarton.Imaging.ImageWriter imageWriter
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.getJPEGImageWriter();
+      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.GetJPEGImageWriter();
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     try { {
@@ -266,7 +266,7 @@ public sealed class JPEGFactory {
     }
   }
 
-  private static global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace getColorSpaceFromAWT(global::DripSharp.PdfCarton.Drawing.Bitmap awtImage) {
+  private static global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetColorSpaceFromAWT(global::DripSharp.PdfCarton.Drawing.Bitmap awtImage) {
     if ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(awtImage).NumberOfComponents
       == 1)) {
       return global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance;
@@ -293,7 +293,7 @@ public sealed class JPEGFactory {
     }
   }
 
-  private static global::DripSharp.PdfCarton.Drawing.Bitmap getColorImage(global::DripSharp.PdfCarton.Drawing.Bitmap image) {
+  private static global::DripSharp.PdfCarton.Drawing.Bitmap GetColorImage(global::DripSharp.PdfCarton.Drawing.Bitmap image) {
     if (!(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).HasAlpha)) {
       return image;
     }

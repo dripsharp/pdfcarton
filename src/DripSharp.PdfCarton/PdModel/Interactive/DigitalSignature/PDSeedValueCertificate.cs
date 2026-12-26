@@ -109,13 +109,13 @@ public class PDSeedValueCertificate : global::DripSharp.PdfCarton.PdModel.Common
     global::DripSharp.PdfCarton.Cos.COSArray array
       = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Subject);
     return ((array != default!)
-      ? global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValueCertificate.getListOfByteArraysFromCOSArray(array)
+      ? global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValueCertificate.GetListOfByteArraysFromCOSArray(array)
       : (global::System.Collections.Generic.IList<byte[]>)(default!));
   }
 
   public virtual void SetSubject(global::System.Collections.Generic.IList<byte[]> subjects) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Subject,
-      global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValueCertificate.convertListOfByteArraysToCOSArray(subjects));
+      global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValueCertificate.ConvertListOfByteArraysToCOSArray(subjects));
   }
 
   public virtual void AddSubject(byte[] subject) {
@@ -248,13 +248,13 @@ public class PDSeedValueCertificate : global::DripSharp.PdfCarton.PdModel.Common
     global::DripSharp.PdfCarton.Cos.COSArray array
       = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Issuer);
     return ((array != default!)
-      ? global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValueCertificate.getListOfByteArraysFromCOSArray(array)
+      ? global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValueCertificate.GetListOfByteArraysFromCOSArray(array)
       : (global::System.Collections.Generic.IList<byte[]>)(default!));
   }
 
   public virtual void SetIssuer(global::System.Collections.Generic.IList<byte[]> issuers) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Issuer,
-      global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValueCertificate.convertListOfByteArraysToCOSArray(issuers));
+      global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValueCertificate.ConvertListOfByteArraysToCOSArray(issuers));
   }
 
   public virtual void AddIssuer(byte[] issuer) {
@@ -279,13 +279,13 @@ public class PDSeedValueCertificate : global::DripSharp.PdfCarton.PdModel.Common
     global::DripSharp.PdfCarton.Cos.COSArray array
       = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Oid);
     return ((array != default!)
-      ? global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValueCertificate.getListOfByteArraysFromCOSArray(array)
+      ? global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValueCertificate.GetListOfByteArraysFromCOSArray(array)
       : (global::System.Collections.Generic.IList<byte[]>)(default!));
   }
 
   public virtual void SetOID(global::System.Collections.Generic.IList<byte[]> oidByteStrings) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Oid,
-      global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValueCertificate.convertListOfByteArraysToCOSArray(oidByteStrings));
+      global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValueCertificate.ConvertListOfByteArraysToCOSArray(oidByteStrings));
   }
 
   public virtual void AddOID(byte[] oid) {
@@ -322,7 +322,7 @@ public class PDSeedValueCertificate : global::DripSharp.PdfCarton.PdModel.Common
     this.dictionary.SetName(global::DripSharp.PdfCarton.Cos.COSName.UrlType, urlType);
   }
 
-  private static global::System.Collections.Generic.IList<byte[]> getListOfByteArraysFromCOSArray(global::DripSharp.PdfCarton.Cos.COSArray array) {
+  private static global::System.Collections.Generic.IList<byte[]> GetListOfByteArraysFromCOSArray(global::DripSharp.PdfCarton.Cos.COSArray array) {
     global::System.Collections.Generic.IList<byte[]> result
       = new global::System.Collections.Generic.List<byte[]>();
     foreach (global::DripSharp.PdfCarton.Cos.COSBase item in array) {
@@ -334,7 +334,7 @@ public class PDSeedValueCertificate : global::DripSharp.PdfCarton.PdModel.Common
     return result;
   }
 
-  private static global::DripSharp.PdfCarton.Cos.COSArray convertListOfByteArraysToCOSArray(global::System.Collections.Generic.IList<byte[]> strings) {
+  private static global::DripSharp.PdfCarton.Cos.COSArray ConvertListOfByteArraysToCOSArray(global::System.Collections.Generic.IList<byte[]> strings) {
     global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();
     global::DripSharp.Runtime.JavaCompat.ForEach(strings, (s)
       => array.Add(new global::DripSharp.PdfCarton.Cos.COSString(s)));

@@ -91,7 +91,7 @@ public abstract class AnnotationValidator {
             = apDict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.N);
           global::DripSharp.PdfCarton.Cos.COSName subtype
             = this.AnnotDictionary.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Subtype);
-          global::DripSharp.PdfCarton.Cos.COSBase ft = this.getFieldType();
+          global::DripSharp.PdfCarton.Cos.COSBase ft = this.GetFieldType();
           if ((global::DripSharp.PdfCarton.Cos.COSName.Widget.Equals(subtype)
             && global::DripSharp.PdfCarton.Cos.COSName.Btn.Equals(ft))) {
             if ((apn is global::DripSharp.PdfCarton.Cos.COSStream)) {
@@ -213,7 +213,7 @@ public abstract class AnnotationValidator {
     this.annotFact = fact;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSBase getFieldType() {
+  private global::DripSharp.PdfCarton.Cos.COSBase GetFieldType() {
     global::DripSharp.PdfCarton.Cos.COSBase ft
       = this.AnnotDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ft);
     global::DripSharp.PdfCarton.Cos.COSDictionary parent = this.AnnotDictionary;

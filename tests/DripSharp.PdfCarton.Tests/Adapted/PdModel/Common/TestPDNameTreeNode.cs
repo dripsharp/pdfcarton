@@ -20,7 +20,7 @@ public class TestPDNameTreeNode {
   private global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Cos.COSInteger> node24
     = null!;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.node5 = new global::DripSharp.PdfCarton.PdModel.Common.PDIntegerNameTreeNode();
     global::System.Collections.Generic.IDictionary<string,
       global::DripSharp.PdfCarton.Cos.COSInteger> names
@@ -83,7 +83,7 @@ public class TestPDNameTreeNode {
     this.node1.SetKids(kids);
   }
 
-  internal virtual void testUpperLimit() {
+  internal virtual void TestUpperLimit() {
     global::DripSharp.Testing.JavaAssertions.Equal("Astatine", this.node5.GetUpperLimit(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Astatine", this.node2.GetUpperLimit(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Zirconium", this.node24.GetUpperLimit(), null);
@@ -92,7 +92,7 @@ public class TestPDNameTreeNode {
       null);
   }
 
-  internal virtual void testLowerLimit() {
+  internal virtual void TestLowerLimit() {
     global::DripSharp.Testing.JavaAssertions.Equal("Actinium", this.node5.GetLowerLimit(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Actinium", this.node2.GetLowerLimit(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Xenon", this.node24.GetLowerLimit(), null);
@@ -103,18 +103,18 @@ public class TestPDNameTreeNode {
 
   [Xunit.Fact]
   public void __Upstream_2642606956_258420b60ecb9c3d() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testLowerLimit();
+      this.TestLowerLimit();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_4046727787_1ec2cd4b630712f2() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testUpperLimit();
+      this.TestUpperLimit();
     } finally {
     }
   }

@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Xmp;
 
 public class TestValidatePermitedMetadata {
-  internal static global::System.Collections.Generic.ICollection<object[]> initializeParameters() {
+  internal static global::System.Collections.Generic.ICollection<object[]> InitializeParameters() {
     global::System.Collections.Generic.IList<object[]> @params
       = new global::System.Collections.Generic.List<object[]>();
     global::System.IO.Stream @is
@@ -33,7 +33,7 @@ public class TestValidatePermitedMetadata {
     return @params;
   }
 
-  internal virtual void checkExistence(string @namespace, string preferred, string fieldname) {
+  internal virtual void CheckExistence(string @namespace, string preferred, string fieldname) {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmpmd
       = new global::DripSharp.PdfCarton.Xmp.XMPMetadata();
     global::DripSharp.PdfCarton.Xmp.Types.TypeMapping mapping
@@ -74,7 +74,7 @@ public class TestValidatePermitedMetadata {
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_071c0541a8bc3d8a() {
-    foreach (var value in initializeParameters()) {
+    foreach (var value in InitializeParameters()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[0]),
@@ -88,7 +88,7 @@ public class TestValidatePermitedMetadata {
   public void __Upstream_2608205338_b66d1360c0f4a5ea(string @namespace, string preferred,
     string fieldname) {
     try {
-      this.checkExistence(@namespace, preferred, fieldname);
+      this.CheckExistence(@namespace, preferred, fieldname);
     } finally {
     }
   }

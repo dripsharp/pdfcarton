@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdfWriter;
 
 public class COSWriterCompressionPoolTest {
-  internal virtual void testPDFBox6036() {
+  internal virtual void TestPDFBox6036() {
     for (int i = 1; (i <= 222222); i *= 2) { {
         global::DripSharp.PdfCarton.PdModel.PDDocument document
           = new global::DripSharp.PdfCarton.PdModel.PDDocument();
@@ -34,7 +34,7 @@ public class COSWriterCompressionPoolTest {
   [Xunit.Fact]
   public void __Upstream_1724633032_663bbf64b3343b68() {
     try {
-      this.testPDFBox6036();
+      this.TestPDFBox6036();
     } finally {
     }
   }

@@ -40,14 +40,14 @@ public class TestFilters {
             }
           }
         }
-        foreach (global::DripSharp.PdfCarton.Filters.Filter filter in global::DripSharp.PdfCarton.Filters.FilterFactory.Instance.getAllFilters()) {
+        foreach (global::DripSharp.PdfCarton.Filters.Filter filter in global::DripSharp.PdfCarton.Filters.FilterFactory.Instance.GetAllFilters()) {
           if (((((filter is global::DripSharp.PdfCarton.Filters.DCTFilter)
             || (filter is global::DripSharp.PdfCarton.Filters.CCITTFaxFilter))
             || (filter is global::DripSharp.PdfCarton.Filters.JPXFilter))
             || (filter is global::DripSharp.PdfCarton.Filters.JBIG2Filter))) {
             continue;
           }
-          this.checkEncodeDecode(filter, original);
+          this.CheckEncodeDecode(filter, original);
         }
         success = true;
       } finally {
@@ -59,7 +59,7 @@ public class TestFilters {
     }
   }
 
-  internal virtual void testPDFBOX4517() { {
+  internal virtual void TestPDFBOX4517() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string) },
@@ -78,7 +78,7 @@ public class TestFilters {
     }
   }
 
-  internal virtual void testPDFBOX1977() { {
+  internal virtual void TestPDFBOX1977() { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-1977.bin"));
@@ -87,7 +87,7 @@ public class TestFilters {
         global::DripSharp.PdfCarton.Filters.Filter lzwFilter
           = global::DripSharp.PdfCarton.Filters.FilterFactory.Instance.GetFilter(global::DripSharp.PdfCarton.Cos.COSName.LzwDecode);
         byte[] byteArray = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
-        this.checkEncodeDecode(lzwFilter, byteArray);
+        this.CheckEncodeDecode(lzwFilter, byteArray);
       } catch (global::System.Exception __dripsharpCaught_151_26_0) {
         __dripsharpPrimary_151_26_0 = __dripsharpCaught_151_26_0;
         throw;
@@ -97,32 +97,32 @@ public class TestFilters {
     }
   }
 
-  internal virtual void testRLE() {
+  internal virtual void TestRLE() {
     global::DripSharp.PdfCarton.Filters.Filter rleFilter
       = global::DripSharp.PdfCarton.Filters.FilterFactory.Instance.GetFilter(global::DripSharp.PdfCarton.Cos.COSName.RunLengthDecode);
     byte[] input0 = new byte[0];
-    this.checkEncodeDecode(rleFilter, input0);
+    this.CheckEncodeDecode(rleFilter, input0);
     byte[] input1 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
       unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)), unchecked((byte)0x80),
       unchecked((byte)0x8C), unchecked((byte)0xB4), unchecked((byte)0xFF) };
-    this.checkEncodeDecode(rleFilter, input1);
+    this.CheckEncodeDecode(rleFilter, input1);
     byte[] input2 = new byte[10];
-    this.checkEncodeDecode(rleFilter, input2);
+    this.CheckEncodeDecode(rleFilter, input2);
     byte[] input3 = new byte[128];
-    this.checkEncodeDecode(rleFilter, input3);
+    this.CheckEncodeDecode(rleFilter, input3);
     byte[] input4 = new byte[129];
-    this.checkEncodeDecode(rleFilter, input4);
+    this.CheckEncodeDecode(rleFilter, input4);
     byte[] input5 = new byte[unchecked((128 + 128))];
-    this.checkEncodeDecode(rleFilter, input5);
+    this.CheckEncodeDecode(rleFilter, input5);
     byte[] input6 = new byte[1];
-    this.checkEncodeDecode(rleFilter, input6);
+    this.CheckEncodeDecode(rleFilter, input6);
     byte[] input7 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)) };
-    this.checkEncodeDecode(rleFilter, input7);
+    this.CheckEncodeDecode(rleFilter, input7);
     byte[] input8 = new byte[2];
-    this.checkEncodeDecode(rleFilter, input8);
+    this.CheckEncodeDecode(rleFilter, input8);
   }
 
-  internal virtual void testEmptyFilterList() {
+  internal virtual void TestEmptyFilterList() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(() => {
         global::DripSharp.PdfCarton.Filters.Filter.Decode((global::System.IO.Stream)default!,
         new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Filters.Filter>(),
@@ -132,7 +132,7 @@ public class TestFilters {
       }, null);
   }
 
-  private void checkEncodeDecode(global::DripSharp.PdfCarton.Filters.Filter filter,
+  private void CheckEncodeDecode(global::DripSharp.PdfCarton.Filters.Filter filter,
     byte[] original) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream encoded
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
@@ -152,7 +152,7 @@ public class TestFilters {
   [Xunit.Fact]
   public void __Upstream_1692587633_2f3c54a8f7853bed() {
     try {
-      this.testEmptyFilterList();
+      this.TestEmptyFilterList();
     } finally {
     }
   }
@@ -168,7 +168,7 @@ public class TestFilters {
   [Xunit.Fact]
   public void __Upstream_0778807347_143680755b477192() {
     try {
-      this.testPDFBOX1977();
+      this.TestPDFBOX1977();
     } finally {
     }
   }
@@ -176,7 +176,7 @@ public class TestFilters {
   [Xunit.Fact]
   public void __Upstream_0778892690_85f31f5eabfe618a() {
     try {
-      this.testPDFBOX4517();
+      this.TestPDFBOX4517();
     } finally {
     }
   }
@@ -184,7 +184,7 @@ public class TestFilters {
   [Xunit.Fact]
   public void __Upstream_0725014393_e83bc42416bf19a8() {
     try {
-      this.testRLE();
+      this.TestRLE();
     } finally {
     }
   }

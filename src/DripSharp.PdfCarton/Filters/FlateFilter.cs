@@ -19,7 +19,7 @@ internal sealed class FlateFilter : global::DripSharp.PdfCarton.Filters.Filter {
       global::System.Exception __dripsharpPrimary_42_39_0 = null!;
       try {
         global::System.IO.Stream wrapPredictor
-          = global::DripSharp.PdfCarton.Filters.Predictor.wrapPredictor(decoded, decodeParams);
+          = global::DripSharp.PdfCarton.Filters.Predictor.WrapPredictor(decoded, decodeParams);
         global::DripSharp.PdfCarton.IO.IOUtils.Copy(decoderStream, wrapPredictor);
         wrapPredictor.Flush();
       } catch (global::System.Exception __dripsharpCaught_42_39_0) {

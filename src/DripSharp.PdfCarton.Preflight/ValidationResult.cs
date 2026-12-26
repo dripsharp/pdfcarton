@@ -43,7 +43,7 @@ public class ValidationResult {
     return this.xmpMetaData;
   }
 
-  internal virtual void setXmpMetaData(global::DripSharp.PdfCarton.Xmp.XMPMetadata xmpMetaData) {
+  internal virtual void SetXmpMetaData(global::DripSharp.PdfCarton.Xmp.XMPMetadata xmpMetaData) {
     this.xmpMetaData = xmpMetaData;
   }
 

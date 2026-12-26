@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestPDDocumentInformation {
-  internal virtual void testMetadataExtraction() { {
+  internal virtual void TestMetadataExtraction() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -60,7 +60,7 @@ public class TestPDDocumentInformation {
     }
   }
 
-  internal virtual void testPDFBox3068() { {
+  internal virtual void TestPDFBox3068() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDDocumentInformation),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-3068.pdf"))));
@@ -82,7 +82,7 @@ public class TestPDDocumentInformation {
   [Xunit.Fact]
   public void __Upstream_0101124264_90f7badaa012a355() {
     try {
-      this.testMetadataExtraction();
+      this.TestMetadataExtraction();
     } finally {
     }
   }
@@ -90,7 +90,7 @@ public class TestPDDocumentInformation {
   [Xunit.Fact]
   public void __Upstream_1724543754_cdd6eefe656f3293() {
     try {
-      this.testPDFBox3068();
+      this.TestPDFBox3068();
     } finally {
     }
   }

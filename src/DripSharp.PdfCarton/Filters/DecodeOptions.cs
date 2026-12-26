@@ -83,13 +83,13 @@ public class DecodeOptions {
     return this.filterSubsampled;
   }
 
-  internal virtual void setFilterSubsampled(bool filterSubsampled) {
+  internal virtual void SetFilterSubsampled(bool filterSubsampled) {
     this.filterSubsampled = filterSubsampled;
   }
 
   internal class FinalDecodeOptions : global::DripSharp.PdfCarton.Filters.DecodeOptions {
     internal FinalDecodeOptions(bool filterSubsampled) {
-      base.setFilterSubsampled(filterSubsampled);
+      base.SetFilterSubsampled(filterSubsampled);
     }
 
     public override void SetSourceRegion(global::SkiaSharp.SKRectI sourceRegion) {
@@ -112,7 +112,7 @@ public class DecodeOptions {
       throw new global::System.NotSupportedException("This instance may not be modified.");
     }
 
-    internal override void setFilterSubsampled(bool filterSubsampled) {}
+    internal override void SetFilterSubsampled(bool filterSubsampled) {}
 
     static FinalDecodeOptions() {
       global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Filters.DecodeOptions).TypeHandle);

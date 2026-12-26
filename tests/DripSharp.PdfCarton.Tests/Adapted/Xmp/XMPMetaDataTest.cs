@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Xmp;
 
 public class XMPMetaDataTest {
-  internal virtual void testAddingSchem() {
+  internal virtual void TestAddingSchem() {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
       = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
     string tmpNsURI = "http://www.test.org/schem/";
@@ -58,7 +58,7 @@ public class XMPMetaDataTest {
       tmp2), null);
   }
 
-  internal virtual void testTransformerExceptionMessage() {
+  internal virtual void TestTransformerExceptionMessage() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializationException>(()
       => {
         throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializationException(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -66,7 +66,7 @@ public class XMPMetaDataTest {
       }, null);
   }
 
-  internal virtual void testTransformerExceptionWithCause() {
+  internal virtual void TestTransformerExceptionWithCause() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializationException>(()
       => {
         throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializationException(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -74,7 +74,7 @@ public class XMPMetaDataTest {
       }, null);
   }
 
-  internal virtual void testInitMetaDataWithInfo() {
+  internal virtual void TestInitMetaDataWithInfo() {
     string xpacketBegin = "TESTBEG";
     string xpacketId = "TESTID";
     string xpacketBytes = "TESTBYTES";
@@ -91,7 +91,7 @@ public class XMPMetaDataTest {
       null);
   }
 
-  internal virtual void testPDFBOX3257() {
+  internal virtual void TestPDFBOX3257() {
     string xmpmeta
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<?xpacket id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n",
       "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"Adobe XMP Core 4.0-c316 44.253921, Sun Oct 01 2006 17:14:39\">\n"),
@@ -144,7 +144,7 @@ public class XMPMetaDataTest {
   [Xunit.Fact]
   public void __Upstream_0630240173_5d3a5ed78c33ddb3() {
     try {
-      this.testAddingSchem();
+      this.TestAddingSchem();
     } finally {
     }
   }
@@ -152,7 +152,7 @@ public class XMPMetaDataTest {
   [Xunit.Fact]
   public void __Upstream_3627569125_4849bc4c101d2b4a() {
     try {
-      this.testInitMetaDataWithInfo();
+      this.TestInitMetaDataWithInfo();
     } finally {
     }
   }
@@ -160,7 +160,7 @@ public class XMPMetaDataTest {
   [Xunit.Fact]
   public void __Upstream_0778860140_2da0670e3c4ea84c() {
     try {
-      this.testPDFBOX3257();
+      this.TestPDFBOX3257();
     } finally {
     }
   }
@@ -168,7 +168,7 @@ public class XMPMetaDataTest {
   [Xunit.Fact]
   public void __Upstream_1844197375_bf03bf8d956162a8() {
     try {
-      this.testTransformerExceptionMessage();
+      this.TestTransformerExceptionMessage();
     } finally {
     }
   }
@@ -176,7 +176,7 @@ public class XMPMetaDataTest {
   [Xunit.Fact]
   public void __Upstream_0778500411_789d6ce7e11ccf7f() {
     try {
-      this.testTransformerExceptionWithCause();
+      this.TestTransformerExceptionWithCause();
     } finally {
     }
   }

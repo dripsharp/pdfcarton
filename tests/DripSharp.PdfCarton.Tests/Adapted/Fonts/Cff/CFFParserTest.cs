@@ -7,21 +7,21 @@ namespace DripSharp.PdfCarton.Fonts.Cff;
 public class CFFParserTest {
   private static global::DripSharp.PdfCarton.Fonts.Cff.CFFType1Font testCFFType1Font = null!;
 
-  internal static void loadCFFFont() {
+  internal static void LoadCFFFont() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> fonts
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.readFont(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.ReadFont(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "target/fonts/SourceSansProBold.otf"));
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font
       = (global::DripSharp.PdfCarton.Fonts.Cff.CFFType1Font)(global::DripSharp.Runtime.JavaCompat.ListGet(fonts,
       0)!);
   }
 
-  internal virtual void testFontname() {
+  internal virtual void TestFontname() {
     global::DripSharp.Testing.JavaAssertions.Equal("SourceSansPro-Bold",
       global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetName(), null);
   }
 
-  internal virtual void testFontBBox() {
+  internal virtual void TestFontBBox() {
     global::DripSharp.PdfCarton.Fonts.Util.BoundingBox fontBBox
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetFontBBox();
     global::DripSharp.Testing.JavaAssertions.NotNull(fontBBox,
@@ -32,18 +32,18 @@ public class CFFParserTest {
     global::DripSharp.Testing.JavaAssertions.Equal(974.0F, fontBBox.GetUpperRightY(), null);
   }
 
-  internal virtual void testFontMatrix() {
+  internal virtual void TestFontMatrix() {
     global::System.Collections.Generic.IList<global::System.IConvertible> fontMatrix
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetFontMatrix();
     global::DripSharp.Testing.JavaAssertions.NotNull(fontMatrix,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "FontMatrix must not be null"));
-    this.assertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+    this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       global::DripSharp.Runtime.JavaCompat.Concat("FontMatrix values are different than expected",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(fontMatrix))), new float[] { 0.001F, 0.0F,
         0.0F, 0.001F, 0.0F, 0.0F }, fontMatrix);
   }
 
-  internal virtual void testCharset() {
+  internal virtual void TestCharset() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset charset
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetCharset();
     global::DripSharp.Testing.JavaAssertions.NotNull(charset,
@@ -106,7 +106,7 @@ public class CFFParserTest {
       "Unexpected value for name2sid mapping"));
   }
 
-  internal virtual void voidEncoding() {
+  internal virtual void VoidEncoding() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFEncoding encoding
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetEncoding();
     global::DripSharp.Testing.JavaAssertions.NotNull(encoding,
@@ -116,7 +116,7 @@ public class CFFParserTest {
       "Encoding is not an instance of CFFStandardEncoding"));
   }
 
-  internal virtual void testCharStringBytess() {
+  internal virtual void TestCharStringBytess() {
     global::System.Collections.Generic.IList<byte[]> charStringBytes
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetCharStringBytes();
     global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(charStringBytes),
@@ -167,7 +167,7 @@ public class CFFParserTest {
       "Other char strings byte values than expected"));
   }
 
-  internal virtual void testGlobalSubrIndex() {
+  internal virtual void TestGlobalSubrIndex() {
     global::System.Collections.Generic.IList<byte[]> globalSubrIndex
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetGlobalSubrIndex();
     global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(globalSubrIndex),
@@ -199,52 +199,52 @@ public class CFFParserTest {
       "Other global subr index values than expected"));
   }
 
-  internal virtual void testDeltaLists() {
+  internal virtual void TestDeltaLists() {
     global::System.Collections.Generic.IList<global::System.IConvertible> blues
       = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetPrivateDict(),
       "BlueValues"));
-    this.assertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+    this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       global::DripSharp.Runtime.JavaCompat.Concat("Blue values are different than expected: ",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(blues))), new int[] { unchecked(-12), 0,
         496, 508, 578, 590, 635, 647, 652, 664, 701, 713 }, blues);
     global::System.Collections.Generic.IList<global::System.IConvertible> otherBlues
       = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetPrivateDict(),
       "OtherBlues"));
-    this.assertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+    this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       global::DripSharp.Runtime.JavaCompat.Concat("Other blues are different than expected: ",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(otherBlues))), new int[] { unchecked(-196),
         unchecked(-184) }, otherBlues);
     global::System.Collections.Generic.IList<global::System.IConvertible> familyBlues
       = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetPrivateDict(),
       "FamilyBlues"));
-    this.assertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+    this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       global::DripSharp.Runtime.JavaCompat.Concat("Other blues are different than expected: ",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(familyBlues))), new int[] { unchecked(-12),
         0, 486, 498, 574, 586, 638, 650, 656, 668, 712, 724 }, familyBlues);
     global::System.Collections.Generic.IList<global::System.IConvertible> familyOtherBlues
       = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetPrivateDict(),
       "FamilyOtherBlues"));
-    this.assertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+    this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       global::DripSharp.Runtime.JavaCompat.Concat("Other blues are different than expected: ",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(familyOtherBlues))),
       new int[] { unchecked(-217), unchecked(-205) }, familyOtherBlues);
     global::System.Collections.Generic.IList<global::System.IConvertible> stemSnapH
       = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetPrivateDict(),
       "StemSnapH"));
-    this.assertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+    this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       global::DripSharp.Runtime.JavaCompat.Concat("StemSnapH values are different than expected: ",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(stemSnapH))), new int[] { 115 },
       stemSnapH);
     global::System.Collections.Generic.IList<global::System.IConvertible> stemSnapV
       = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetPrivateDict(),
       "StemSnapV"));
-    this.assertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+    this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       global::DripSharp.Runtime.JavaCompat.Concat("StemSnapV values are different than expected: ",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(stemSnapV))), new int[] { 146, 150 },
       stemSnapV);
   }
 
-  internal virtual void testMultiThreadParse() {
+  internal virtual void TestMultiThreadParse() {
     global::System.Threading.CountdownEvent latch = new global::System.Threading.CountdownEvent(2);
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.PathRunner pathRunner1
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.PathRunner(latch, this);
@@ -292,7 +292,7 @@ public class CFFParserTest {
     private static readonly bool __UpstreamBeforeAll;
 
     private static bool __RunUpstreamBeforeAll() {
-      loadCFFFont();
+      LoadCFFFont();
       return true;
     }
 
@@ -306,7 +306,7 @@ public class CFFParserTest {
       => value.Run;
   }
 
-  private static global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> readFont(string filename) {
+  private static global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> ReadFont(string filename) {
     global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile randomAccessRead
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       filename));
@@ -315,7 +315,7 @@ public class CFFParserTest {
     return parser.Parse(randomAccessRead);
   }
 
-  private void assertNumberList(string message, int[] expected,
+  private void AssertNumberList(string message, int[] expected,
     global::System.Collections.Generic.IList<global::System.IConvertible> found) {
     global::DripSharp.Testing.JavaAssertions.Equal(expected.Length,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(found),
@@ -327,7 +327,7 @@ public class CFFParserTest {
     }
   }
 
-  private void assertNumberList(string message, float[] expected,
+  private void AssertNumberList(string message, float[] expected,
     global::System.Collections.Generic.IList<global::System.IConvertible> found) {
     global::DripSharp.Testing.JavaAssertions.Equal(expected.Length,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(found),
@@ -345,7 +345,7 @@ public class CFFParserTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCharStringBytess();
+      this.TestCharStringBytess();
     } finally {
     }
   }
@@ -355,7 +355,7 @@ public class CFFParserTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testCharset();
+      this.TestCharset();
     } finally {
     }
   }
@@ -365,7 +365,7 @@ public class CFFParserTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testDeltaLists();
+      this.TestDeltaLists();
     } finally {
     }
   }
@@ -375,7 +375,7 @@ public class CFFParserTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testFontBBox();
+      this.TestFontBBox();
     } finally {
     }
   }
@@ -385,7 +385,7 @@ public class CFFParserTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testFontMatrix();
+      this.TestFontMatrix();
     } finally {
     }
   }
@@ -395,7 +395,7 @@ public class CFFParserTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testFontname();
+      this.TestFontname();
     } finally {
     }
   }
@@ -405,7 +405,7 @@ public class CFFParserTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testGlobalSubrIndex();
+      this.TestGlobalSubrIndex();
     } finally {
     }
   }
@@ -415,7 +415,7 @@ public class CFFParserTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testMultiThreadParse();
+      this.TestMultiThreadParse();
     } finally {
     }
   }
@@ -425,7 +425,7 @@ public class CFFParserTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.voidEncoding();
+      this.VoidEncoding();
     } finally {
     }
   }
@@ -433,7 +433,7 @@ public class CFFParserTest {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    loadCFFFont();
+    LoadCFFFont();
     return true;
   }
 

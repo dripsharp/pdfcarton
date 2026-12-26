@@ -5,14 +5,14 @@
 namespace DripSharp.PdfCarton.Fonts.Cmap;
 
 public class CMapStringsTest {
-  internal virtual void getNonCachedMappings() {
+  internal virtual void GetNonCachedMappings() {
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetMapping(new byte[] { unchecked((byte)(0)),
         unchecked((byte)(0)), unchecked((byte)(0)) }), null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetMapping(new byte[] { unchecked((byte)(0)),
         unchecked((byte)(0)), unchecked((byte)(0)), unchecked((byte)(0)) }), null);
   }
 
-  internal virtual void getMappingOneByte() {
+  internal virtual void GetMappingOneByte() {
     byte[] minValueOneByte = new byte[] { unchecked((byte)(0)) };
     string minValueMapping = global::DripSharp.Runtime.JavaCompat.NewString(minValueOneByte,
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
@@ -42,7 +42,7 @@ public class CMapStringsTest {
       global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetMapping(anyValueOneByte), null);
   }
 
-  internal virtual void getMappingTwoByte() {
+  internal virtual void GetMappingTwoByte() {
     byte[] minValueTwoByte = new byte[] { unchecked((byte)(0)), unchecked((byte)(0)) };
     string minValueMapping = global::DripSharp.Runtime.JavaCompat.NewString(minValueTwoByte,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF16BE);
@@ -90,7 +90,7 @@ public class CMapStringsTest {
       global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetMapping(anyValueTwoByte3), null);
   }
 
-  internal virtual void getByteValuesOneByte() {
+  internal virtual void GetByteValuesOneByte() {
     byte[] minValueOneByte = new byte[] { unchecked((byte)(0)) };
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetByteValue(minValueOneByte),
       global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetByteValue(minValueOneByte), null);
@@ -114,7 +114,7 @@ public class CMapStringsTest {
       global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetByteValue(anyValueOneByte), null);
   }
 
-  internal virtual void getByteValuesTwoByte() {
+  internal virtual void GetByteValuesTwoByte() {
     byte[] minValueTwoByte = new byte[] { unchecked((byte)(0)), unchecked((byte)(0)) };
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetByteValue(minValueTwoByte),
       global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetByteValue(minValueTwoByte), null);
@@ -152,14 +152,14 @@ public class CMapStringsTest {
       global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetByteValue(anyValueTwoByte3), null);
   }
 
-  internal virtual void getNonCachedByteValues() {
+  internal virtual void GetNonCachedByteValues() {
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetByteValue(new byte[] { unchecked((byte)(0)),
         unchecked((byte)(0)), unchecked((byte)(0)) }), null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetByteValue(new byte[] { unchecked((byte)(0)),
         unchecked((byte)(0)), unchecked((byte)(0)), unchecked((byte)(0)) }), null);
   }
 
-  internal virtual void getIndexValuesOneByte() {
+  internal virtual void GetIndexValuesOneByte() {
     byte[] minValueOneByte = new byte[] { unchecked((byte)(0)) };
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetIndexValue(minValueOneByte),
       global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetIndexValue(minValueOneByte), null);
@@ -183,7 +183,7 @@ public class CMapStringsTest {
       global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetIndexValue(anyValueOneByte), null);
   }
 
-  internal virtual void getIndexValuesTwoByte() {
+  internal virtual void GetIndexValuesTwoByte() {
     byte[] minValueTwoByte = new byte[] { unchecked((byte)(0)), unchecked((byte)(0)) };
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetIndexValue(minValueTwoByte),
       global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetIndexValue(minValueTwoByte), null);
@@ -221,7 +221,7 @@ public class CMapStringsTest {
       global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetIndexValue(anyValueTwoByte3), null);
   }
 
-  internal virtual void getNonCachedIndexValues() {
+  internal virtual void GetNonCachedIndexValues() {
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetIndexValue(new byte[] { unchecked((byte)(0)),
         unchecked((byte)(0)), unchecked((byte)(0)) }), null);
     global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetIndexValue(new byte[] { unchecked((byte)(0)),
@@ -231,7 +231,7 @@ public class CMapStringsTest {
   [Xunit.Fact]
   public void __Upstream_3826349102_8896a0dbb3dc47ed() {
     try {
-      this.getByteValuesOneByte();
+      this.GetByteValuesOneByte();
     } finally {
     }
   }
@@ -239,7 +239,7 @@ public class CMapStringsTest {
   [Xunit.Fact]
   public void __Upstream_4235797780_50c41bd56bb25c00() {
     try {
-      this.getByteValuesTwoByte();
+      this.GetByteValuesTwoByte();
     } finally {
     }
   }
@@ -247,7 +247,7 @@ public class CMapStringsTest {
   [Xunit.Fact]
   public void __Upstream_0178847568_378ab98aa4cdbdb8() {
     try {
-      this.getIndexValuesOneByte();
+      this.GetIndexValuesOneByte();
     } finally {
     }
   }
@@ -255,7 +255,7 @@ public class CMapStringsTest {
   [Xunit.Fact]
   public void __Upstream_0588296246_543d51260301b345() {
     try {
-      this.getIndexValuesTwoByte();
+      this.GetIndexValuesTwoByte();
     } finally {
     }
   }
@@ -263,7 +263,7 @@ public class CMapStringsTest {
   [Xunit.Fact]
   public void __Upstream_1124288726_6bfa56ac8d084558() {
     try {
-      this.getMappingOneByte();
+      this.GetMappingOneByte();
     } finally {
     }
   }
@@ -271,7 +271,7 @@ public class CMapStringsTest {
   [Xunit.Fact]
   public void __Upstream_1533737404_b15186f402d1ad99() {
     try {
-      this.getMappingTwoByte();
+      this.GetMappingTwoByte();
     } finally {
     }
   }
@@ -279,7 +279,7 @@ public class CMapStringsTest {
   [Xunit.Fact]
   public void __Upstream_0969945283_8ffee9c85ed14f52() {
     try {
-      this.getNonCachedByteValues();
+      this.GetNonCachedByteValues();
     } finally {
     }
   }
@@ -287,7 +287,7 @@ public class CMapStringsTest {
   [Xunit.Fact]
   public void __Upstream_1110945595_a0bf1e07ca141703() {
     try {
-      this.getNonCachedIndexValues();
+      this.GetNonCachedIndexValues();
     } finally {
     }
   }
@@ -295,7 +295,7 @@ public class CMapStringsTest {
   [Xunit.Fact]
   public void __Upstream_0892074014_41c785078a1aef56() {
     try {
-      this.getNonCachedMappings();
+      this.GetNonCachedMappings();
     } finally {
     }
   }

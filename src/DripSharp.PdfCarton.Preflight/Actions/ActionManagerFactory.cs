@@ -20,33 +20,33 @@ public class ActionManagerFactory {
     global::DripSharp.PdfCarton.Cos.COSBase aDict
       = dictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.A);
     if ((aDict != default!)) {
-      this.callCreateAction(aDict, ctx, result, alreadyCreated);
+      this.CallCreateAction(aDict, ctx, result, alreadyCreated);
     }
     global::DripSharp.PdfCarton.Cos.COSBase oaDict
       = dictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.OpenAction);
     if (((oaDict != default!) && !((oaDict is global::DripSharp.PdfCarton.Cos.COSArray)))) {
-      this.callCreateAction(oaDict, ctx, result, alreadyCreated);
+      this.CallCreateAction(oaDict, ctx, result, alreadyCreated);
     }
     global::DripSharp.PdfCarton.Cos.COSDictionary aaDict
       = dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Aa);
     if ((aaDict != default!)) {
       foreach (global::DripSharp.PdfCarton.Cos.COSName name in aaDict.KeySet()) {
-        this.callCreateAction(aaDict.GetDictionaryObject(name), ctx, result, name.GetName(),
+        this.CallCreateAction(aaDict.GetDictionaryObject(name), ctx, result, name.GetName(),
           alreadyCreated);
       }
     }
     return result;
   }
 
-  private void callCreateAction(global::DripSharp.PdfCarton.Cos.COSBase aDict,
+  private void CallCreateAction(global::DripSharp.PdfCarton.Cos.COSBase aDict,
     global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.Actions.AbstractActionManager> result,
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
     bool> alreadyCreated) {
-    this.callCreateAction(aDict, ctx, result, (string)default!, alreadyCreated);
+    this.CallCreateAction(aDict, ctx, result, (string)default!, alreadyCreated);
   }
 
-  private void callCreateAction(global::DripSharp.PdfCarton.Cos.COSBase aDict,
+  private void CallCreateAction(global::DripSharp.PdfCarton.Cos.COSBase aDict,
     global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.Actions.AbstractActionManager> result,
     string additionActionKey,
@@ -91,10 +91,10 @@ public class ActionManagerFactory {
         global::DripSharp.PdfCarton.Cos.COSArray array
           = (global::DripSharp.PdfCarton.Cos.COSArray)(nextDict!);
         for (int i = 0; (i < array.Size()); ++i) {
-          this.callCreateAction(array.GetObject(i), ctx, result, alreadyCreated);
+          this.CallCreateAction(array.GetObject(i), ctx, result, alreadyCreated);
         }
       } else {
-        this.callCreateAction(nextDict, ctx, result, alreadyCreated);
+        this.CallCreateAction(nextDict, ctx, result, alreadyCreated);
       }
     }
     return result;

@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdfWriter;
 
 public class COSWriterTest {
-  internal virtual void testPDFBox4321() { {
+  internal virtual void TestPDFBox4321() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_63_25_0 = null!;
@@ -34,7 +34,7 @@ public class COSWriterTest {
     }
   }
 
-  internal virtual void testPDFBox5485() {
+  internal virtual void TestPDFBox5485() {
     global::DripSharp.Runtime.JavaFile pdfFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.PathOf(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -69,14 +69,14 @@ public class COSWriterTest {
     }
   }
 
-  internal virtual void testPDFBox5945() {
-    byte[] input = global::DripSharp.PdfCarton.PdfWriter.COSWriterTest.create();
-    global::DripSharp.PdfCarton.PdfWriter.COSWriterTest.checkTrailerSize(input);
-    byte[] output = global::DripSharp.PdfCarton.PdfWriter.COSWriterTest.edit(input);
-    global::DripSharp.PdfCarton.PdfWriter.COSWriterTest.checkTrailerSize(output);
+  internal virtual void TestPDFBox5945() {
+    byte[] input = global::DripSharp.PdfCarton.PdfWriter.COSWriterTest.Create();
+    global::DripSharp.PdfCarton.PdfWriter.COSWriterTest.CheckTrailerSize(input);
+    byte[] output = global::DripSharp.PdfCarton.PdfWriter.COSWriterTest.Edit(input);
+    global::DripSharp.PdfCarton.PdfWriter.COSWriterTest.CheckTrailerSize(output);
   }
 
-  private static void checkTrailerSize(byte[] docData) { {
+  private static void CheckTrailerSize(byte[] docData) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument pdDocument
         = global::DripSharp.PdfCarton.Loader.LoadPDF(docData);
       global::System.Exception __dripsharpPrimary_108_25_0 = null!;
@@ -98,7 +98,7 @@ public class COSWriterTest {
     }
   }
 
-  private static byte[] create() { {
+  private static byte[] Create() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument pdDocument
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_120_25_0 = null!;
@@ -147,7 +147,7 @@ public class COSWriterTest {
     }
   }
 
-  private static byte[] edit(byte[] input) { {
+  private static byte[] Edit(byte[] input) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument pdDocument
         = global::DripSharp.PdfCarton.Loader.LoadPDF(input);
       global::System.Exception __dripsharpPrimary_148_25_0 = null!;
@@ -170,7 +170,7 @@ public class COSWriterTest {
     }
   }
 
-  internal virtual void testPDFBox6036() {
+  internal virtual void TestPDFBox6036() {
     global::System.Uri emptyURL
       = global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "https://issues.apache.org/jira/secure/attachment/13066015/empty.pdf"));
@@ -308,7 +308,7 @@ public class COSWriterTest {
   [Xunit.Fact]
   public void __Upstream_1724576297_1c1656de78521df4() {
     try {
-      this.testPDFBox4321();
+      this.TestPDFBox4321();
     } finally {
     }
   }
@@ -316,7 +316,7 @@ public class COSWriterTest {
   [Xunit.Fact]
   public void __Upstream_1724607239_7c2cd3532ade2d86() {
     try {
-      this.testPDFBox5485();
+      this.TestPDFBox5485();
     } finally {
     }
   }
@@ -324,7 +324,7 @@ public class COSWriterTest {
   [Xunit.Fact]
   public void __Upstream_1724611920_80b19cb515c64c39() {
     try {
-      this.testPDFBox5945();
+      this.TestPDFBox5945();
     } finally {
     }
   }
@@ -332,7 +332,7 @@ public class COSWriterTest {
   [Xunit.Fact]
   public void __Upstream_1724633032_6eb5068150657b3a() {
     try {
-      this.testPDFBox6036();
+      this.TestPDFBox6036();
     } finally {
     }
   }

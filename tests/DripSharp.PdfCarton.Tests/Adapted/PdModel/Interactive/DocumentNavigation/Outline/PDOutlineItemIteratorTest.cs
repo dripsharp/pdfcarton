@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline;
 
 public class PDOutlineItemIteratorTest {
-  internal virtual void singleItem() {
+  internal virtual void SingleItem() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem first
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator iterator
@@ -15,12 +15,12 @@ public class PDOutlineItemIteratorTest {
     global::DripSharp.Testing.JavaAssertions.False(iterator.HasNext(), null);
   }
 
-  internal virtual void multipleItem() {
+  internal virtual void MultipleItem() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem first
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem second
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
-    first.setNextSibling(second);
+    first.SetNextSibling(second);
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator iterator
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator(first);
     global::DripSharp.Testing.JavaAssertions.True(iterator.HasNext(), null);
@@ -30,14 +30,14 @@ public class PDOutlineItemIteratorTest {
     global::DripSharp.Testing.JavaAssertions.False(iterator.HasNext(), null);
   }
 
-  internal virtual void removeUnsupported() {
+  internal virtual void RemoveUnsupported() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator pdOutlineItemIterator
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(pdOutlineItemIterator.Remove,
       null);
   }
 
-  internal virtual void noChildren() {
+  internal virtual void NoChildren() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator iterator
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator((global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem)default!);
     global::DripSharp.Testing.JavaAssertions.False(iterator.HasNext(), null);
@@ -46,7 +46,7 @@ public class PDOutlineItemIteratorTest {
   [Xunit.Fact]
   public void __Upstream_2402946371_a23b5ecc557ca56a() {
     try {
-      this.multipleItem();
+      this.MultipleItem();
     } finally {
     }
   }
@@ -54,7 +54,7 @@ public class PDOutlineItemIteratorTest {
   [Xunit.Fact]
   public void __Upstream_0671055584_4ea007950a9cb485() {
     try {
-      this.noChildren();
+      this.NoChildren();
     } finally {
     }
   }
@@ -62,7 +62,7 @@ public class PDOutlineItemIteratorTest {
   [Xunit.Fact]
   public void __Upstream_4220720913_7c3f009233b88506() {
     try {
-      this.removeUnsupported();
+      this.RemoveUnsupported();
     } finally {
     }
   }
@@ -70,7 +70,7 @@ public class PDOutlineItemIteratorTest {
   [Xunit.Fact]
   public void __Upstream_3060797307_f419d86face2c6b4() {
     try {
-      this.singleItem();
+      this.SingleItem();
     } finally {
     }
   }

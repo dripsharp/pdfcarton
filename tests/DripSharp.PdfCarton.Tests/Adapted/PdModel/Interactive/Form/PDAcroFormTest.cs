@@ -13,14 +13,14 @@ public class PDAcroFormTest {
 
   private static readonly global::DripSharp.Runtime.JavaFile IN_DIR;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.document = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     this.acroForm
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(this.document);
     this.document.GetDocumentCatalog().SetAcroForm(this.acroForm);
   }
 
-  internal virtual void testFieldsEntry() {
+  internal virtual void TestFieldsEntry() {
     global::DripSharp.Testing.JavaAssertions.NotNull(this.acroForm.GetFields(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(this.acroForm.GetFields()), null);
@@ -34,7 +34,7 @@ public class PDAcroFormTest {
       "foo")), null);
   }
 
-  internal virtual void testAcroFormProperties() {
+  internal virtual void TestAcroFormProperties() {
     global::DripSharp.Testing.JavaAssertions.True((this.acroForm.GetDefaultAppearance().Length
       == 0), null);
     this.acroForm.SetDefaultAppearance(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -43,7 +43,7 @@ public class PDAcroFormTest {
       this.acroForm.GetDefaultAppearance(), null);
   }
 
-  internal virtual void testFlatten() {
+  internal virtual void TestFlatten() {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.OUT_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AlignmentTests-flattened.pdf"));
@@ -83,7 +83,7 @@ public class PDAcroFormTest {
     }
   }
 
-  internal virtual void testFlattenWidgetNoRef() {
+  internal virtual void TestFlattenWidgetNoRef() {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.OUT_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -132,7 +132,7 @@ public class PDAcroFormTest {
     }
   }
 
-  internal virtual void testFlattenSpecificFieldsOnly() {
+  internal virtual void TestFlattenSpecificFieldsOnly() {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.OUT_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -151,7 +151,7 @@ public class PDAcroFormTest {
           = testPdf.GetDocumentCatalog().GetAcroForm();
         int numFieldsBeforeFlatten
           = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroFormToFlatten.GetFields());
-        int numWidgetsBeforeFlatten = this.countWidgets(testPdf);
+        int numWidgetsBeforeFlatten = this.CountWidgets(testPdf);
         global::DripSharp.Runtime.JavaCompat.Add(fieldsToFlatten,
           acroFormToFlatten.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AlignLeft-Border_Small-Filled")));
@@ -167,7 +167,7 @@ public class PDAcroFormTest {
         acroFormToFlatten.Flatten(fieldsToFlatten, true);
         int numFieldsAfterFlatten
           = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroFormToFlatten.GetFields());
-        int numWidgetsAfterFlatten = this.countWidgets(testPdf);
+        int numWidgetsAfterFlatten = this.CountWidgets(testPdf);
         global::DripSharp.Testing.JavaAssertions.Equal(numFieldsBeforeFlatten,
           unchecked((numFieldsAfterFlatten
           + global::DripSharp.Runtime.JavaCompat.CollectionCount(fieldsToFlatten))), null);
@@ -186,9 +186,9 @@ public class PDAcroFormTest {
     }
   }
 
-  internal virtual void testDontAddMissingInformationOnDocumentLoad() {
+  internal virtual void TestDontAddMissingInformationOnDocumentLoad() {
     try {
-      byte[] pdfBytes = this.createAcroFormWithMissingResourceInformation(); {
+      byte[] pdfBytes = this.CreateAcroFormWithMissingResourceInformation(); {
         global::DripSharp.PdfCarton.PdModel.PDDocument pdfDocument
           = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfBytes);
         global::System.Exception __dripsharpPrimary_204_29_0 = null!;
@@ -217,9 +217,9 @@ public class PDAcroFormTest {
     }
   }
 
-  internal virtual void testAddMissingInformationOnAcroFormAccess() {
+  internal virtual void TestAddMissingInformationOnAcroFormAccess() {
     try {
-      byte[] pdfBytes = this.createAcroFormWithMissingResourceInformation(); {
+      byte[] pdfBytes = this.CreateAcroFormWithMissingResourceInformation(); {
         global::DripSharp.PdfCarton.PdModel.PDDocument pdfDocument
           = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfBytes);
         global::System.Exception __dripsharpPrimary_235_29_0 = null!;
@@ -257,7 +257,7 @@ public class PDAcroFormTest {
     }
   }
 
-  internal virtual void testBadDA() { {
+  internal virtual void TestBadDA() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_269_25_0 = null!;
@@ -297,7 +297,7 @@ public class PDAcroFormTest {
     }
   }
 
-  internal virtual void testAcroFormDefaultFonts() {
+  internal virtual void TestAcroFormDefaultFonts() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc__306_25
@@ -381,7 +381,7 @@ public class PDAcroFormTest {
     }
   }
 
-  internal virtual void testIllegalFieldsDefinition() {
+  internal virtual void TestIllegalFieldsDefinition() {
     string sourceUrl = "https://issues.apache.org/jira/secure/attachment/12866226/D1790B.PDF"; {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -402,7 +402,7 @@ public class PDAcroFormTest {
     }
   }
 
-  internal virtual void testPDFBox3347() {
+  internal virtual void TestPDFBox3347() {
     string sourceUrl
       = "https://issues.apache.org/jira/secure/attachment/12968302/KYF%20211%20Best%C3%A4llning%202014.pdf";
     {
@@ -444,7 +444,7 @@ public class PDAcroFormTest {
     }
   }
 
-  internal virtual void testPDFBox5797() { {
+  internal virtual void TestPDFBox5797() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
@@ -484,11 +484,11 @@ public class PDAcroFormTest {
     }
   }
 
-  internal virtual void tearDown() {
+  internal virtual void TearDown() {
     this.document.Dispose();
   }
 
-  private byte[] createAcroFormWithMissingResourceInformation() { {
+  private byte[] CreateAcroFormWithMissingResourceInformation() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument tmpDocument
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_448_25_0 = null!;
@@ -534,7 +534,7 @@ public class PDAcroFormTest {
     }
   }
 
-  private int countWidgets(global::DripSharp.PdfCarton.PdModel.PDDocument documentToTest) {
+  private int CountWidgets(global::DripSharp.PdfCarton.PdModel.PDDocument documentToTest) {
     int count = 0;
     foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in documentToTest.GetPages()) {
       try {
@@ -550,121 +550,121 @@ public class PDAcroFormTest {
 
   [Xunit.Fact]
   public void __Upstream_2642120408_a1c7d05cafb47d84() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testAcroFormDefaultFonts();
+      this.TestAcroFormDefaultFonts();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1866220808_104c4d6cb4fe6b89() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testAcroFormProperties();
+      this.TestAcroFormProperties();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2294800731_5313730badd3c885() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testAddMissingInformationOnAcroFormAccess();
+      this.TestAddMissingInformationOnAcroFormAccess();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0940010960_262a5840a096fd69() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testBadDA();
+      this.TestBadDA();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3571568676_4db49048fd5fafc5() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testDontAddMissingInformationOnDocumentLoad();
+      this.TestDontAddMissingInformationOnDocumentLoad();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2719684935_373809b1fcf1742c() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testFieldsEntry();
+      this.TestFieldsEntry();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0976080146_77b34c716d884d85() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testFlatten();
+      this.TestFlatten();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2515182985_a91e1844a4be5b75() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testFlattenSpecificFieldsOnly();
+      this.TestFlattenSpecificFieldsOnly();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2400234172_2eca8f3053d0da5e() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testFlattenWidgetNoRef();
+      this.TestFlattenWidgetNoRef();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_0125007760_0dd12c2ed92c5189() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testIllegalFieldsDefinition();
+      this.TestIllegalFieldsDefinition();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1724546574_dc059680ccba31bb() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testPDFBox3347();
+      this.TestPDFBox3347();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_1724610155_e5910a96478bc1c2() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testPDFBox5797();
+      this.TestPDFBox5797();
     } finally {
-      this.tearDown();
+      this.TearDown();
     }
   }
 

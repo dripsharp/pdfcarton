@@ -24,8 +24,8 @@ public class PDPolygonAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPolygon annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPolygon)(this.getAnnotation()!);
-    float lineWidth = this.getLineWidth();
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPolygon)(this.GetAnnotation()!);
+    float lineWidth = this.GetLineWidth();
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.GetRectangle();
     if ((rect == default!)) {
       return;
@@ -34,7 +34,7 @@ public class PDPolygonAppearanceHandler
     float minY = float.MaxValue;
     float maxX = float.Epsilon;
     float maxY = float.Epsilon;
-    float[][] pathArray = this.getPathArray(annotation);
+    float[][] pathArray = this.GetPathArray(annotation);
     if ((pathArray == default!)) {
       return;
     }
@@ -57,13 +57,13 @@ public class PDPolygonAppearanceHandler
     annotation.SetRectangle(rect);
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream
-          = this.getNormalAppearanceAsContentStream();
+          = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_97_40_0 = null!;
         try {
-          bool hasStroke = contentStream.SetStrokingColorOnDemand(this.getColor());
+          bool hasStroke = contentStream.SetStrokingColorOnDemand(this.GetColor());
           bool hasBackground
             = contentStream.SetNonStrokingColorOnDemand(annotation.GetInteriorColor());
-          this.setOpacity(contentStream, annotation.GetConstantOpacity());
+          this.SetOpacity(contentStream, annotation.GetConstantOpacity());
           contentStream.SetBorderLine(lineWidth, annotation.GetBorderStyle(),
             annotation.GetBorder());
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary borderEffect
@@ -73,13 +73,13 @@ public class PDPolygonAppearanceHandler
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary.StyleCloudy))) {
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder cloudyBorder
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder(contentStream,
-              (double)(borderEffect.GetIntensity()), (double)(lineWidth), this.getRectangle());
-            cloudyBorder.createCloudyPolygon(pathArray);
-            annotation.SetRectangle(cloudyBorder.getRectangle());
+              (double)(borderEffect.GetIntensity()), (double)(lineWidth), this.GetRectangle());
+            cloudyBorder.CreateCloudyPolygon(pathArray);
+            annotation.SetRectangle(cloudyBorder.GetRectangle());
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream
               = annotation.GetNormalAppearanceStream();
-            appearanceStream.SetBBox(cloudyBorder.getBBox());
-            appearanceStream.SetMatrix(cloudyBorder.getMatrix());
+            appearanceStream.SetBBox(cloudyBorder.GetBBox());
+            appearanceStream.SetMatrix(cloudyBorder.GetMatrix());
           } else {
             for (int i__124_26 = 0; (i__124_26 < pathArray.Length); i__124_26++) {
               float[] pointsArray = pathArray[i__124_26];
@@ -113,7 +113,7 @@ public class PDPolygonAppearanceHandler
     }
   }
 
-  private float[][] getPathArray(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPolygon annotation) {
+  private float[][] GetPathArray(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPolygon annotation) {
     float[][] pathArray = annotation.GetPath();
     if ((pathArray == default!)) {
       float[] verticesArray = annotation.GetVertices();
@@ -134,9 +134,9 @@ public class PDPolygonAppearanceHandler
 
   public override void GenerateDownAppearance() {}
 
-  internal virtual float getLineWidth() {
+  internal virtual float GetLineWidth() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup)(this.getAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup)(this.GetAnnotation()!);
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary bs
       = annotation.GetBorderStyle();
     if ((bs != default!)) {

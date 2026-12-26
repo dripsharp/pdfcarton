@@ -36,22 +36,22 @@ public class PlainTextFormatter {
       this.alignment = alignment;
     }
 
-    internal int getTextAlign() {
+    internal int GetTextAlign() {
       return this.alignment;
     }
 
     public static global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainTextFormatter.TextAlign ValueOf(int alignment) {
-      foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainTextFormatter.TextAlign textAlignment in global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainTextFormatter.TextAlign.values()) {
-        if ((textAlignment.getTextAlign() == alignment)) {
+      foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainTextFormatter.TextAlign textAlignment in global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainTextFormatter.TextAlign.Values()) {
+        if ((textAlignment.GetTextAlign() == alignment)) {
           return textAlignment;
         }
       }
       return global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainTextFormatter.TextAlign.Left;
     }
 
-    public static TextAlign[] values()
+    public static TextAlign[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<TextAlign>();
-    public static TextAlign valueOf(string name)
+    public static TextAlign ValueOf(string name)
       => global::DripSharp.Runtime.JavaCompat.EnumValueOf<TextAlign>(name);
 
     public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);
@@ -159,20 +159,20 @@ public class PlainTextFormatter {
 
   public virtual void Format() {
     if (((this.textContent != default!)
-      && !global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.textContent.getParagraphs()))) {
+      && !global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.textContent.GetParagraphs()))) {
       bool isFirstParagraph = true;
-      foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Paragraph paragraph in this.textContent.getParagraphs()) {
+      foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Paragraph paragraph in this.textContent.GetParagraphs()) {
         if (this.wrapLines) {
           global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Line> lines
-            = paragraph.getLines(this.appearanceStyle.getFont(), this.appearanceStyle.getFontSize(),
+            = paragraph.GetLines(this.appearanceStyle.GetFont(), this.appearanceStyle.GetFontSize(),
             this.width);
-          this.processLines(lines, isFirstParagraph);
+          this.ProcessLines(lines, isFirstParagraph);
           isFirstParagraph = false;
         } else {
           float startOffset = 0.0F;
           float lineWidth
-            = ((float)((this.appearanceStyle.getFont().GetStringWidth(paragraph.getText())
-            * this.appearanceStyle.getFontSize()))
+            = ((float)((this.appearanceStyle.GetFont().GetStringWidth(paragraph.GetText())
+            * this.appearanceStyle.GetFontSize()))
             / global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainTextFormatter.FONTSCALE);
           if ((lineWidth < this.width)) {
             switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(this.textAlignment)) {
@@ -189,13 +189,13 @@ public class PlainTextFormatter {
             }
           }
           this.contents.NewLineAtOffset((this.horizontalOffset + startOffset), this.verticalOffset);
-          this.contents.ShowText(paragraph.getText());
+          this.contents.ShowText(paragraph.GetText());
         }
       }
     }
   }
 
-  private void processLines(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Line> lines,
+  private void ProcessLines(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Line> lines,
     bool isFirstParagraph) {
     float wordWidth;
     float lastPos = 0.0F;
@@ -204,15 +204,15 @@ public class PlainTextFormatter {
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Line line in lines) {
       switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(this.textAlignment)) {
         case 1:
-          startOffset = ((float)((this.width - line.getWidth())) / 2);
+          startOffset = ((float)((this.width - line.GetWidth())) / 2);
           break;
         case 2:
-          startOffset = (this.width - line.getWidth());
+          startOffset = (this.width - line.GetWidth());
           break;
         case 3:
           if ((global::DripSharp.Runtime.JavaCompat.ListIndexOf(lines, line)
             != unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(lines) - 1)))) {
-            interWordSpacing = line.getInterWordSpacing(this.width);
+            interWordSpacing = line.GetInterWordSpacing(this.width);
           }
           break;
         default:
@@ -224,17 +224,17 @@ public class PlainTextFormatter {
         && isFirstParagraph)) {
         this.contents.NewLineAtOffset(offset, this.verticalOffset);
       } else {
-        this.verticalOffset = (this.verticalOffset - this.appearanceStyle.getLeading());
-        this.contents.NewLineAtOffset(offset, -(this.appearanceStyle.getLeading()));
+        this.verticalOffset = (this.verticalOffset - this.appearanceStyle.GetLeading());
+        this.contents.NewLineAtOffset(offset, -(this.appearanceStyle.GetLeading()));
       }
       lastPos += offset;
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Word> words
-        = line.getWords();
+        = line.GetWords();
       int wordIndex = 0;
       foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.Word word in words) {
-        this.contents.ShowText(word.getText());
+        this.contents.ShowText(word.GetText());
         wordWidth
-          = global::DripSharp.Runtime.JavaCompat.Unbox((float?)(word.getAttributes().GetIterator().GetAttribute(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.TextAttribute.Width)));
+          = global::DripSharp.Runtime.JavaCompat.Unbox((float?)(word.GetAttributes().GetIterator().GetAttribute(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText.TextAttribute.Width)));
         if ((wordIndex != unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(words)
           - 1)))) {
           this.contents.NewLineAtOffset((wordWidth + interWordSpacing), 0.0F);

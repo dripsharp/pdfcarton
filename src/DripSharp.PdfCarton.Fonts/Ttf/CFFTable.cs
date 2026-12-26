@@ -17,7 +17,7 @@ public class CFFTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
 
   }
 
-  internal override void read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     byte[] bytes = data.Read((int)((int)(this.GetLength())));
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser parser
@@ -27,7 +27,7 @@ public class CFFTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     base.Initialized = true;
   }
 
-  internal override void readHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
+  internal override void ReadHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders outHeaders) { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead subReader

@@ -11,11 +11,11 @@ public class MergeAcroFormsTest {
 
   private static readonly global::DripSharp.Runtime.JavaFile TARGET_PDF_DIR;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.MultiPdf.MergeAcroFormsTest.OUT_DIR);
   }
 
-  internal virtual void testLegacyModeMerge() {
+  internal virtual void TestLegacyModeMerge() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility merger
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.Runtime.JavaFile toBeMerged
@@ -70,7 +70,7 @@ public class MergeAcroFormsTest {
             global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField toBeComparedField__91_25
               = toBeComparedAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
               compliantField__87_26.GetFullyQualifiedName()));
-            this.compareFieldProperties(compliantField__87_26, toBeComparedField__91_25);
+            this.CompareFieldProperties(compliantField__87_26, toBeComparedField__91_25);
           }
           foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField toBeComparedField__95_26 in toBeComparedAcroForm.GetFieldTree()) {
             global::DripSharp.Testing.JavaAssertions.NotNull(compliantAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -80,7 +80,7 @@ public class MergeAcroFormsTest {
             global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField compliantField__99_25
               = compliantAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
               toBeComparedField__95_26.GetFullyQualifiedName()));
-            this.compareFieldProperties(toBeComparedField__95_26, compliantField__99_25);
+            this.CompareFieldProperties(toBeComparedField__95_26, compliantField__99_25);
           }
         } catch (global::System.Exception __dripsharpCaught_77_28_0) {
           __dripsharpPrimary_77_28_0 = __dripsharpCaught_77_28_0;
@@ -99,7 +99,7 @@ public class MergeAcroFormsTest {
     }
   }
 
-  private void compareFieldProperties(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField sourceField,
+  private void CompareFieldProperties(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField sourceField,
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField toBeComapredField) {
     string[] keys = new string[] { "FT", "T", "TU", "TM", "Ff", "V", "DV", "Opts", "TI", "I",
       "Rect", "DA" };
@@ -126,7 +126,7 @@ public class MergeAcroFormsTest {
     }
   }
 
-  internal virtual void testAnnotsEntry() {
+  internal virtual void TestAnnotsEntry() {
     global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility merger
       = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
     global::DripSharp.Runtime.JavaFile f1
@@ -179,7 +179,7 @@ public class MergeAcroFormsTest {
     }
   }
 
-  internal virtual void testAPEntry() {
+  internal virtual void TestAPEntry() {
     global::DripSharp.Runtime.JavaFile file1
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.MergeAcroFormsTest.TARGET_PDF_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-1100-1.pdf"));
@@ -242,7 +242,7 @@ public class MergeAcroFormsTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testAPEntry();
+      this.TestAPEntry();
     } finally {
     }
   }
@@ -252,7 +252,7 @@ public class MergeAcroFormsTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testAnnotsEntry();
+      this.TestAnnotsEntry();
     } finally {
     }
   }
@@ -262,7 +262,7 @@ public class MergeAcroFormsTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testLegacyModeMerge();
+      this.TestLegacyModeMerge();
     } finally {
     }
   }
@@ -270,7 +270,7 @@ public class MergeAcroFormsTest {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

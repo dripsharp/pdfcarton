@@ -27,9 +27,9 @@ public class PDNonTerminalField : global::DripSharp.PdfCarton.PdModel.Interactiv
     return this.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.Ff, 0);
   }
 
-  public override void importFDF(global::DripSharp.PdfCarton.PdModel.Fdf.FDFField fdfField) {
+  public override void ImportFDF(global::DripSharp.PdfCarton.PdModel.Fdf.FDFField fdfField) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
-    base.importFDF(fdfField);
+    base.ImportFDF(fdfField);
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> fdfKids
       = fdfField.GetKids();
     if ((fdfKids == default!)) {
@@ -44,13 +44,13 @@ public class PDNonTerminalField : global::DripSharp.PdfCarton.PdModel.Interactiv
         string fdfName = fdfChild.GetPartialFieldName();
         if (((fdfName != default!) && global::DripSharp.Runtime.JavaCompat.Equals(fdfName,
           pdChild.GetPartialName()))) {
-          pdChild.importFDF(fdfChild);
+          pdChild.ImportFDF(fdfChild);
         }
       }
     }
   }
 
-  internal override global::DripSharp.PdfCarton.PdModel.Fdf.FDFField exportFDF() {
+  internal override global::DripSharp.PdfCarton.PdModel.Fdf.FDFField ExportFDF() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.PdModel.Fdf.FDFField fdfField
       = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFField();
@@ -61,7 +61,7 @@ public class PDNonTerminalField : global::DripSharp.PdfCarton.PdModel.Interactiv
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> fdfChildren
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField>(global::DripSharp.Runtime.JavaCompat.CollectionCount(children));
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField child in children) {
-      global::DripSharp.Runtime.JavaCompat.Add(fdfChildren, child.exportFDF());
+      global::DripSharp.Runtime.JavaCompat.Add(fdfChildren, child.ExportFDF());
     }
     fdfField.SetKids(fdfChildren);
     return fdfField;
@@ -84,7 +84,7 @@ public class PDNonTerminalField : global::DripSharp.PdfCarton.PdModel.Interactiv
           continue;
         }
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field
-          = global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField.fromDictionary(this.GetAcroForm(),
+          = global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField.FromDictionary(this.GetAcroForm(),
           (global::DripSharp.PdfCarton.Cos.COSDictionary)(kid!), this);
         if ((field != default!)) {
           global::DripSharp.Runtime.JavaCompat.Add(children, field);

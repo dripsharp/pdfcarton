@@ -35,7 +35,7 @@ public sealed class FlateFilterDecoderStream : global::DripSharp.PdfCarton.IO.Fi
     global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in);
   }
 
-  private bool fetch() {
+  private bool Fetch() {
     this.currentDataIndex = 0;
     if ((this.isEOF || this.inflater.Finished())) {
       this.isEOF = true;
@@ -80,7 +80,7 @@ public sealed class FlateFilterDecoderStream : global::DripSharp.PdfCarton.IO.Fi
     if (this.isEOF) {
       return unchecked(-1);
     }
-    if (((this.currentDataIndex == this.bytesDecoded) && !(this.fetch()))) {
+    if (((this.currentDataIndex == this.bytesDecoded) && !(this.Fetch()))) {
       return unchecked(-1);
     }
     return (this.decodedData[this.currentDataIndex++] & 255);
@@ -101,7 +101,7 @@ public sealed class FlateFilterDecoderStream : global::DripSharp.PdfCarton.IO.Fi
         this.currentDataIndex += bytes2Copy;
         numberOfBytesRead += bytes2Copy;
       } else {
-        if (!(this.fetch())) {
+        if (!(this.Fetch())) {
           break;
         }
       }

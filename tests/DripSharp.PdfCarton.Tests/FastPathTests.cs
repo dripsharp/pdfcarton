@@ -340,7 +340,7 @@ public sealed class FastPathTests
 
             var (user, userStrings, userCodes) = (new CMap(), new Dictionary<(int, int), string>(), new Dictionary<string, byte[]>());
             Fill(user, userStrings, userCodes, seed % 2 * 500);
-            user.useCmap(map);
+            user.UseCmap(map);
             foreach (var pair in strings) userStrings[pair.Key] = pair.Value;
             foreach (var ((length, code), text) in userStrings) Assert.Equal(text, user.ToUnicode(code, length));
             foreach (var text in strings.Values.Concat(userCodes.Keys)) Assert.NotNull(user.GetCodesFromUnicode(text));
@@ -356,7 +356,7 @@ public sealed class FastPathTests
                     code &= (1 << 8 * length) - 1;
                     var bytes = Enumerable.Range(1, length).Select(n => (byte)(code >> 8 * (length - n))).ToArray();
                     var text = ((char)('a' + random.Next(2000))).ToString();
-                    target.addCharMapping(bytes, text);
+                    target.AddCharMapping(bytes, text);
                     expected[(length, code)] = text;
                     reverse[text] = bytes;
                     if (askEarly && index == count / 2) Assert.NotNull(target.GetCodesFromUnicode(text));
@@ -582,11 +582,11 @@ public sealed class FastPathTests
             Assert.Equal(((x0, y0), (x1, y1)), (points[0], points[^1]));
             foreach (var (a, b) in points.Zip(points.Skip(1)))
                 Assert.Equal(1, Math.Max(Math.Abs(a.X - b.X), Math.Abs(a.Y - b.Y)));
-            Assert.Equal(from, line.calcColor(x0, y0));
+            Assert.Equal(from, line.CalcColor(x0, y0));
         }
         Assert.Equal(5001, Points(new Line(0, 0, 5000, -7, from, to)).Count);
         // Whoever asks for a colour may change it.
-        new Line(1, 1, 1, 1, from, to).calcColor(1, 1)[0] = 5;
+        new Line(1, 1, 1, 1, from, to).CalcColor(1, 1)[0] = 5;
         Assert.Equal(0, from[0]);
 
         static List<(int X, int Y)> Points(Line line)
@@ -608,13 +608,13 @@ public sealed class FastPathTests
         var triangle = new ShadedTriangle([new(x0, y0), new(x1, y1), new(x2, y2)], [[1, 0, 0], [0, 1, 0], [0, 0, 1]]);
 
         Assert.Equal(degree, triangle.GetDeg());
-        Assert.True(triangle.contains(x0, y0) && triangle.contains(x1, y1) && triangle.contains(x2, y2));
-        Assert.False(triangle.contains(-1, 3) || triangle.contains(41, 3) || triangle.contains(35, 25));
+        Assert.True(triangle.Contains(x0, y0) && triangle.Contains(x1, y1) && triangle.Contains(x2, y2));
+        Assert.False(triangle.Contains(-1, 3) || triangle.Contains(41, 3) || triangle.Contains(35, 25));
         if (degree != 3) return;
-        Assert.Equal([1, 0, 0], triangle.calcColor(x0, y0));
-        Assert.Equal([0, 1, 0], triangle.calcColor(x1, y1));
-        Assert.Equal([0.25f, 0.25f, 0.5f], triangle.calcColor(10, 15));
-        Assert.True(triangle.contains(19, 15));
-        Assert.False(triangle.contains(21, 15));
+        Assert.Equal([1, 0, 0], triangle.CalcColor(x0, y0));
+        Assert.Equal([0, 1, 0], triangle.CalcColor(x1, y1));
+        Assert.Equal([0.25f, 0.25f, 0.5f], triangle.CalcColor(10, 15));
+        Assert.True(triangle.Contains(19, 15));
+        Assert.False(triangle.Contains(21, 15));
     }
 }

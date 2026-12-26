@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.PdModel.Encryption;
 internal sealed class MessageDigests {
   private MessageDigests() {}
 
-  internal static global::DripSharp.Runtime.JavaMessageDigest getMD5() {
+  internal static global::DripSharp.Runtime.JavaMessageDigest GetMD5() {
     try {
       return global::DripSharp.Runtime.JavaMessageDigest.GetInstance("MD5");
     } catch (global::DripSharp.Runtime.JavaNoSuchAlgorithmException e) {
@@ -19,7 +19,7 @@ internal sealed class MessageDigests {
     }
   }
 
-  internal static global::DripSharp.Runtime.JavaMessageDigest getSHA1() {
+  internal static global::DripSharp.Runtime.JavaMessageDigest GetSHA1() {
     try {
       return global::DripSharp.Runtime.JavaMessageDigest.GetInstance("SHA-1");
     } catch (global::DripSharp.Runtime.JavaNoSuchAlgorithmException e) {
@@ -27,7 +27,7 @@ internal sealed class MessageDigests {
     }
   }
 
-  internal static global::DripSharp.Runtime.JavaMessageDigest getSHA256() {
+  internal static global::DripSharp.Runtime.JavaMessageDigest GetSHA256() {
     try {
       return global::DripSharp.Runtime.JavaMessageDigest.GetInstance("SHA-256");
     } catch (global::DripSharp.Runtime.JavaNoSuchAlgorithmException e) {

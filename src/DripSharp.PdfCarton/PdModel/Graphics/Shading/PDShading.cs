@@ -196,7 +196,7 @@ public abstract class PDShading : global::DripSharp.PdfCarton.PdModel.Common.COS
     return this.function;
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction[] getFunctionsArray() {
+  private global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction[] GetFunctionsArray() {
     if ((this.functionArray == default!)) {
       global::DripSharp.PdfCarton.Cos.COSBase functionObject
         = this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Function);
@@ -229,7 +229,7 @@ public abstract class PDShading : global::DripSharp.PdfCarton.PdModel.Common.COS
 
   public virtual float[] EvalFunction(float[] input) {
     global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction[] functions
-      = this.getFunctionsArray();
+      = this.GetFunctionsArray();
     int numberOfFunctions = functions.Length;
     float[] returnValues;
     if ((numberOfFunctions == 1)) {

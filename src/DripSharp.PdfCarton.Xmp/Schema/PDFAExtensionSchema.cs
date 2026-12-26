@@ -25,7 +25,7 @@ public class PDFAExtensionSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSch
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetSchemasProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema.Schemas,
+    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema.Schemas,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
   }
 

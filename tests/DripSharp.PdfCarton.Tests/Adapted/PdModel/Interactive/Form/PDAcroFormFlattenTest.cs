@@ -9,17 +9,17 @@ public class PDAcroFormFlattenTest {
 
   private static readonly global::DripSharp.Runtime.JavaFile OUT_DIR;
 
-  internal static void setUp() {
+  internal static void SetUp() {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.IN_DIR);
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.OUT_DIR);
   }
 
-  internal virtual void testFlatten(string sourceUrl, string targetFileName) {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.flattenAndCompare(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+  internal virtual void TestFlatten(string sourceUrl, string targetFileName) {
+    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.FlattenAndCompare(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       sourceUrl), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", targetFileName));
   }
 
-  internal virtual void flattenSingleField() {
+  internal virtual void FlattenSingleField() {
     string filename
       = "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form/MultilineFields.pdf";
     global::DripSharp.PdfCarton.PdModel.PDDocument document
@@ -47,11 +47,11 @@ public class PDAcroFormFlattenTest {
       "the flattened field shall no longer exist"));
   }
 
-  internal virtual void flattenTestPDFBOX5254() {
+  internal virtual void FlattenTestPDFBOX5254() {
     string sourceUrl
       = "https://issues.apache.org/jira/secure/attachment/13005793/f1040sb%20test.pdf";
     string targetFileName = "PDFBOX-4889-5254.pdf";
-    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.generateSamples(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.GenerateSamples(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       sourceUrl), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", targetFileName));
     global::DripSharp.Runtime.JavaFile inputFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.IN_DIR,
@@ -91,17 +91,17 @@ public class PDAcroFormFlattenTest {
         global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.OUT_DIR)) }))) {
       global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
     } else {
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.removeAllRenditions(inputFile);
+      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.RemoveAllRenditions(inputFile);
       global::DripSharp.Runtime.JavaCompat.FileDelete(inputFile);
       global::DripSharp.Runtime.JavaCompat.FileDelete(outputFile);
     }
   }
 
-  internal virtual void flattenTestPDFBOX5225() {
+  internal virtual void FlattenTestPDFBOX5225() {
     string sourceUrl
       = "https://issues.apache.org/jira/secure/attachment/13027311/SourceFailure.pdf";
     string targetFileName = "PDFBOX-5225.pdf";
-    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.generateSamples(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.GenerateSamples(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       sourceUrl), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", targetFileName));
     global::DripSharp.Runtime.JavaFile inputFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.IN_DIR,
@@ -158,14 +158,14 @@ public class PDAcroFormFlattenTest {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.IN_DIR),
         " directory")));
     } else {
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.removeAllRenditions(inputFile);
+      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.RemoveAllRenditions(inputFile);
       global::DripSharp.Runtime.JavaCompat.FileDelete(inputFile);
       global::DripSharp.Runtime.JavaCompat.FileDelete(outputFile);
     }
   }
 
-  private static void flattenAndCompare(string sourceUrl, string targetFileName) {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.generateSamples(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+  private static void FlattenAndCompare(string sourceUrl, string targetFileName) {
+    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.GenerateSamples(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       sourceUrl), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", targetFileName));
     global::DripSharp.Runtime.JavaFile inputFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.IN_DIR,
@@ -202,14 +202,14 @@ public class PDAcroFormFlattenTest {
         global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.OUT_DIR)) }))) {
       global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
     } else {
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.removeAllRenditions(inputFile);
+      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.RemoveAllRenditions(inputFile);
       global::DripSharp.Runtime.JavaCompat.FileDelete(inputFile);
       global::DripSharp.Runtime.JavaCompat.FileDelete(outputFile);
     }
   }
 
-  private static void generateSamples(string sourceUrl, string targetFile) {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.getFromUrl(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+  private static void GenerateSamples(string sourceUrl, string targetFile) {
+    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.GetFromUrl(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       sourceUrl), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", targetFile));
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFlattenTest.IN_DIR,
@@ -246,7 +246,7 @@ public class PDAcroFormFlattenTest {
     }
   }
 
-  private static void getFromUrl(string sourceUrl, string targetFile) { {
+  private static void GetFromUrl(string sourceUrl, string targetFile) { {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         sourceUrl)));
@@ -264,7 +264,7 @@ public class PDAcroFormFlattenTest {
     }
   }
 
-  private static void removeAllRenditions(global::DripSharp.Runtime.JavaFile inputFile) {
+  private static void RemoveAllRenditions(global::DripSharp.Runtime.JavaFile inputFile) {
     global::DripSharp.Runtime.JavaFile[] testFiles
       = global::DripSharp.PdfCarton.Tests.Support.ListFiles(global::DripSharp.PdfCarton.Tests.Support.ParentFile(inputFile),
       (dir, name) => (global::DripSharp.Runtime.JavaCompat.StringStartsWith(name,
@@ -280,7 +280,7 @@ public class PDAcroFormFlattenTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.flattenSingleField();
+      this.FlattenSingleField();
     } finally {
     }
   }
@@ -290,7 +290,7 @@ public class PDAcroFormFlattenTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.flattenTestPDFBOX5225();
+      this.FlattenTestPDFBOX5225();
     } finally {
     }
   }
@@ -300,7 +300,7 @@ public class PDAcroFormFlattenTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.flattenTestPDFBOX5254();
+      this.FlattenTestPDFBOX5254();
     } finally {
     }
   }
@@ -330,7 +330,7 @@ public class PDAcroFormFlattenTest {
     if (!__UpstreamBeforeAll)
     throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
     try {
-      this.testFlatten(sourceUrl, targetFileName);
+      this.TestFlatten(sourceUrl, targetFileName);
     } finally {
     }
   }
@@ -338,7 +338,7 @@ public class PDAcroFormFlattenTest {
   private static readonly bool __UpstreamBeforeAll;
 
   private static bool __RunUpstreamBeforeAll() {
-    setUp();
+    SetUp();
     return true;
   }
 

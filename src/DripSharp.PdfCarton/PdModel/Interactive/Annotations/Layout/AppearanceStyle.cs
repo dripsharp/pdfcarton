@@ -15,7 +15,7 @@ public class AppearanceStyle {
 
   private float leading = 14.4F;
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Font.PDFont getFont() {
+  internal virtual global::DripSharp.PdfCarton.PdModel.Font.PDFont GetFont() {
     return this.font;
   }
 
@@ -23,7 +23,7 @@ public class AppearanceStyle {
     this.font = font;
   }
 
-  internal virtual float getFontSize() {
+  internal virtual float GetFontSize() {
     return this.fontSize;
   }
 
@@ -32,11 +32,11 @@ public class AppearanceStyle {
     this.leading = (fontSize * 1.2F);
   }
 
-  internal virtual float getLeading() {
+  internal virtual float GetLeading() {
     return this.leading;
   }
 
-  internal virtual void setLeading(float leading) {
+  internal virtual void SetLeading(float leading) {
     this.leading = leading;
   }
 }

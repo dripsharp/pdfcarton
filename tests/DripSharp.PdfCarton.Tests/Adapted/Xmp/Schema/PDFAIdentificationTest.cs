@@ -11,13 +11,13 @@ public class PDFAIdentificationTest {
 
   private global::System.Type schemaClass = null!;
 
-  internal virtual void initMetadata() {
+  internal virtual void InitMetadata() {
     this.metadata = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
     this.schema = this.metadata.CreateAndAddPDFAIdentificationSchema();
     this.schemaClass = typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema);
   }
 
-  internal virtual void testElementValue(string property,
+  internal virtual void TestElementValue(string property,
     global::DripSharp.PdfCarton.Xmp.Types.PropertyType type, object value) {
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester xmpSchemaTester
       = new global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester(this.metadata, this.schema,
@@ -26,7 +26,7 @@ public class PDFAIdentificationTest {
     xmpSchemaTester.TestGetSetValue();
   }
 
-  internal virtual void testElementProperty(string property,
+  internal virtual void TestElementProperty(string property,
     global::DripSharp.PdfCarton.Xmp.Types.PropertyType type, object value) {
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester xmpSchemaTester
       = new global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester(this.metadata, this.schema,
@@ -35,7 +35,7 @@ public class PDFAIdentificationTest {
     xmpSchemaTester.TestGetSetProperty();
   }
 
-  internal static global::System.Collections.Generic.IEnumerable<object[]> initializeParameters() {
+  internal static global::System.Collections.Generic.IEnumerable<object[]> InitializeParameters() {
     return global::DripSharp.Runtime.JavaCompat.StreamOf(new object[] { "part",
         global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types.Integer),
         1 }, new object[] { "amd",
@@ -48,7 +48,7 @@ public class PDFAIdentificationTest {
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_928d1f4ebc11768a() {
-    foreach (var value in initializeParameters()) {
+    foreach (var value in InitializeParameters()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[0]),
@@ -58,7 +58,7 @@ public class PDFAIdentificationTest {
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_9d205129c65b3551() {
-    foreach (var value in initializeParameters()) {
+    foreach (var value in InitializeParameters()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[0]),
@@ -71,9 +71,9 @@ public class PDFAIdentificationTest {
   [Xunit.MemberData(nameof(__Data_928d1f4ebc11768a))]
   public void __Upstream_1084695039_c7c7cc4fea5085c9(string property,
     global::DripSharp.PdfCarton.Xmp.Types.PropertyType type, object value) {
-    this.initMetadata();
+    this.InitMetadata();
     try {
-      this.testElementProperty(property, type, value);
+      this.TestElementProperty(property, type, value);
     } finally {
     }
   }
@@ -82,9 +82,9 @@ public class PDFAIdentificationTest {
   [Xunit.MemberData(nameof(__Data_9d205129c65b3551))]
   public void __Upstream_2596523399_8b5a599a52211643(string property,
     global::DripSharp.PdfCarton.Xmp.Types.PropertyType type, object value) {
-    this.initMetadata();
+    this.InitMetadata();
     try {
-      this.testElementValue(property, type, value);
+      this.TestElementValue(property, type, value);
     } finally {
     }
   }

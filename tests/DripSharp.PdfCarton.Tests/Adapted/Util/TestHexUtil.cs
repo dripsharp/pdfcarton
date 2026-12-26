@@ -5,7 +5,7 @@
 namespace DripSharp.PdfCarton.Util;
 
 public class TestHexUtil {
-  internal virtual void testGetCharsFromShortWithoutPassingInABuffer() {
+  internal virtual void TestGetCharsFromShortWithoutPassingInABuffer() {
     global::DripSharp.Testing.JavaAssertions.Equal(new char[] { '0', '0', '0', '0' },
       global::DripSharp.PdfCarton.Util.Hex.GetChars(unchecked((short)(0))), null);
     global::DripSharp.Testing.JavaAssertions.Equal(new char[] { '0', '0', '0', 'F' },
@@ -16,7 +16,7 @@ public class TestHexUtil {
       global::DripSharp.PdfCarton.Util.Hex.GetChars(unchecked((short)(-889275714))), null);
   }
 
-  internal virtual void testGetCharsUTF16BE() {
+  internal virtual void TestGetCharsUTF16BE() {
     global::DripSharp.Testing.JavaAssertions.Equal(new char[] { '0', '0', '6', '1', '0', '0', '6',
       '2' },
       global::DripSharp.PdfCarton.Util.Hex.GetCharsUTF16BE(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -27,7 +27,7 @@ public class TestHexUtil {
       "\u5E2E\u52A9")), null);
   }
 
-  internal virtual void testMisc() {
+  internal virtual void TestMisc() {
     byte[] byteSrcArray = new byte[256];
     for (int i = 0; (i < 256); ++i) {
       byteSrcArray[i] = unchecked((byte)(unchecked((byte)(i))));
@@ -60,7 +60,7 @@ public class TestHexUtil {
       dstString)), null);
   }
 
-  internal virtual void testGetHexValue() {
+  internal virtual void TestGetHexValue() {
     global::System.Collections.Generic.ISet<char> validHexCharacters
       = new global::System.Collections.Generic.HashSet<char>();
     for (char c__94_19 = '0'; ((int)c__94_19 <= (int)'9'); ++c__94_19) {
@@ -93,7 +93,7 @@ public class TestHexUtil {
   [Xunit.Fact]
   public void __Upstream_3270405754_cecfbd19ddb08ce0() {
     try {
-      this.testGetCharsFromShortWithoutPassingInABuffer();
+      this.TestGetCharsFromShortWithoutPassingInABuffer();
     } finally {
     }
   }
@@ -101,7 +101,7 @@ public class TestHexUtil {
   [Xunit.Fact]
   public void __Upstream_2977520694_1ef00148b81dd1dd() {
     try {
-      this.testGetCharsUTF16BE();
+      this.TestGetCharsUTF16BE();
     } finally {
     }
   }
@@ -109,7 +109,7 @@ public class TestHexUtil {
   [Xunit.Fact]
   public void __Upstream_3096066202_59b437b04523c409() {
     try {
-      this.testGetHexValue();
+      this.TestGetHexValue();
     } finally {
     }
   }
@@ -117,7 +117,7 @@ public class TestHexUtil {
   [Xunit.Fact]
   public void __Upstream_1000490142_152e37b3a3eaeb54() {
     try {
-      this.testMisc();
+      this.TestMisc();
     } finally {
     }
   }

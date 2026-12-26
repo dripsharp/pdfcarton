@@ -63,7 +63,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
       try {
         this.__field_isDereferenced = true;
         this.baseObject = this.parser.DereferenceCOSObject(this);
-        this.GetUpdateState().dereferenceChild(this.baseObject);
+        this.GetUpdateState().DereferenceChild(this.baseObject);
       } catch (global::System.IO.IOException e) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Cos.COSObject.LOG,
           (global::System.Exception)e,
@@ -78,7 +78,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
 
   public void SetToNull() {
     if ((this.baseObject != default!)) {
-      this.GetUpdateState().update();
+      this.GetUpdateState().Update();
     }
     this.baseObject = global::DripSharp.PdfCarton.Cos.COSNull.Null;
     this.parser = default!;
@@ -119,10 +119,10 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
   }
 
   public virtual void SetNeedToBeUpdated(bool flag) {
-    this.GetUpdateState().update(flag);
+    this.GetUpdateState().Update(flag);
   }
 
   public virtual global::DripSharp.PdfCarton.Cos.COSIncrement ToIncrement() {
-    return this.GetUpdateState().toIncrement();
+    return this.GetUpdateState().ToIncrement();
   }
 }

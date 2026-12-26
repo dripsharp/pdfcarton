@@ -5,92 +5,92 @@
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
 public class PDImageXObjectTest {
-  internal virtual void testCreateFromFileByExtension() {
-    this.testCompareCreatedFileByExtensionWithCreatedByCCITTFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+  internal virtual void TestCreateFromFileByExtension() {
+    this.TestCompareCreatedFileByExtensionWithCreatedByCCITTFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ccittg4.tif"));
-    this.testCompareCreatedFileByExtensionWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFileByExtensionWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "jpeg.jpg"));
-    this.testCompareCreatedFileByExtensionWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFileByExtensionWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "jpegcmyk.jpg"));
-    this.testCompareCreatedFileByExtensionWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFileByExtensionWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "gif.gif"));
-    this.testCompareCreatedFileByExtensionWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFileByExtensionWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "gif-1bit-transparent.gif"));
-    this.testCompareCreatedFileByExtensionWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFileByExtensionWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "png_indexed_8bit_alpha.png"));
-    this.testCompareCreatedFileByExtensionWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFileByExtensionWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "png.png"));
-    this.testCompareCreatedFileByExtensionWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFileByExtensionWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "lzw.tif"));
   }
 
-  internal virtual void testCreateFromFile() {
-    this.testCompareCreatedFileWithCreatedByCCITTFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+  internal virtual void TestCreateFromFile() {
+    this.TestCompareCreatedFileWithCreatedByCCITTFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ccittg4.tif"));
-    this.testCompareCreatedFileWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFileWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "jpeg.jpg"));
-    this.testCompareCreatedFileWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFileWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "jpegcmyk.jpg"));
-    this.testCompareCreatedFileWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFileWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "gif.gif"));
-    this.testCompareCreatedFileWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFileWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "gif-1bit-transparent.gif"));
-    this.testCompareCreatedFileWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFileWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "png_indexed_8bit_alpha.png"));
-    this.testCompareCreatedFileWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFileWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "png.png"));
-    this.testCompareCreatedFileWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFileWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "lzw.tif"));
   }
 
-  internal virtual void testCreateFromFileByContent() {
-    this.testCompareCreateByContentWithCreatedByCCITTFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+  internal virtual void TestCreateFromFileByContent() {
+    this.TestCompareCreateByContentWithCreatedByCCITTFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ccittg4.tif"));
-    this.testCompareCreatedByContentWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedByContentWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "jpeg.jpg"));
-    this.testCompareCreatedByContentWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedByContentWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "jpegcmyk.jpg"));
-    this.testCompareCreatedByContentWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedByContentWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "gif.gif"));
-    this.testCompareCreatedByContentWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedByContentWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "gif-1bit-transparent.gif"));
-    this.testCompareCreatedByContentWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedByContentWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "png_indexed_8bit_alpha.png"));
-    this.testCompareCreatedByContentWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedByContentWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "png.png"));
-    this.testCompareCreatedByContentWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedByContentWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "lzw.tif"));
   }
 
-  internal virtual void testCreateFromByteArray() {
-    this.testCompareCreatedFromByteArrayWithCreatedByCCITTFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+  internal virtual void TestCreateFromByteArray() {
+    this.TestCompareCreatedFromByteArrayWithCreatedByCCITTFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ccittg4.tif"));
-    this.testCompareCreatedFromByteArrayWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFromByteArrayWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "jpeg.jpg"));
-    this.testCompareCreatedFromByteArrayWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFromByteArrayWithCreatedByJPEGFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "jpegcmyk.jpg"));
-    this.testCompareCreatedFromByteArrayWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFromByteArrayWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "gif.gif"));
-    this.testCompareCreatedFromByteArrayWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFromByteArrayWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "gif-1bit-transparent.gif"));
-    this.testCompareCreatedFromByteArrayWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFromByteArrayWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "png_indexed_8bit_alpha.png"));
-    this.testCompareCreatedFromByteArrayWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFromByteArrayWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "png.png"));
-    this.testCompareCreatedFromByteArrayWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFromByteArrayWithCreatedByLosslessFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "lzw.tif"));
   }
 
-  internal virtual void testCreateFromByteArrayWithCustomFactory() {
-    this.testCompareCreatedFromByteArrayWithCreatedByCustomFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+  internal virtual void TestCreateFromByteArrayWithCustomFactory() {
+    this.TestCompareCreatedFromByteArrayWithCreatedByCustomFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "gif.gif"));
-    this.testCompareCreatedFromByteArrayWithCreatedByCustomFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFromByteArrayWithCreatedByCustomFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "gif-1bit-transparent.gif"));
-    this.testCompareCreatedFromByteArrayWithCreatedByCustomFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    this.TestCompareCreatedFromByteArrayWithCreatedByCustomFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "lzw.tif"));
   }
 
-  private void testCompareCreatedFileByExtensionWithCreatedByLosslessFactory(string filename) { {
+  private void TestCompareCreatedFileByExtensionWithCreatedByLosslessFactory(string filename) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_150_25_0 = null!;
@@ -117,7 +117,7 @@ public class PDImageXObjectTest {
             bim);
           global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
             image.GetSuffix(), null);
-          this.checkIdentARGB(image.GetImage(), expectedImage.GetImage());
+          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
         } catch (global::System.Exception __dripsharpCaught_151_26_0) {
           __dripsharpPrimary_151_26_0 = __dripsharpCaught_151_26_0;
           throw;
@@ -133,7 +133,7 @@ public class PDImageXObjectTest {
     }
   }
 
-  private void testCompareCreatedFileByExtensionWithCreatedByCCITTFactory(string filename) { {
+  private void TestCompareCreatedFileByExtensionWithCreatedByCCITTFactory(string filename) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_167_25_0 = null!;
@@ -157,7 +157,7 @@ public class PDImageXObjectTest {
             (global::DripSharp.Runtime.JavaFile)file });
         global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(), image.GetSuffix(),
           null);
-        this.checkIdentARGB(image.GetImage(), expectedImage.GetImage());
+        this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
       } catch (global::System.Exception __dripsharpCaught_167_25_0) {
         __dripsharpPrimary_167_25_0 = __dripsharpCaught_167_25_0;
         throw;
@@ -167,7 +167,7 @@ public class PDImageXObjectTest {
     }
   }
 
-  private void testCompareCreatedFileByExtensionWithCreatedByJPEGFactory(string filename) {
+  private void TestCompareCreatedFileByExtensionWithCreatedByJPEGFactory(string filename) {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObjectTest),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename))); {
@@ -190,7 +190,7 @@ public class PDImageXObjectTest {
             @is);
           global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
             image.GetSuffix(), null);
-          this.checkIdentARGB(image.GetImage(), expectedImage.GetImage());
+          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
         } catch (global::System.Exception __dripsharpCaught_184_26_0) {
           __dripsharpPrimary_184_26_0 = __dripsharpCaught_184_26_0;
           throw;
@@ -206,7 +206,7 @@ public class PDImageXObjectTest {
     }
   }
 
-  private void testCompareCreatedFileWithCreatedByLosslessFactory(string filename) { {
+  private void TestCompareCreatedFileWithCreatedByLosslessFactory(string filename) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_198_25_0 = null!;
@@ -229,7 +229,7 @@ public class PDImageXObjectTest {
             bim);
           global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
             image.GetSuffix(), null);
-          this.checkIdentARGB(image.GetImage(), expectedImage.GetImage());
+          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
         } catch (global::System.Exception __dripsharpCaught_199_26_0) {
           __dripsharpPrimary_199_26_0 = __dripsharpCaught_199_26_0;
           throw;
@@ -245,7 +245,7 @@ public class PDImageXObjectTest {
     }
   }
 
-  private void testCompareCreatedFileWithCreatedByCCITTFactory(string filename) { {
+  private void TestCompareCreatedFileWithCreatedByCCITTFactory(string filename) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_215_25_0 = null!;
@@ -265,7 +265,7 @@ public class PDImageXObjectTest {
             (global::DripSharp.Runtime.JavaFile)file });
         global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(), image.GetSuffix(),
           null);
-        this.checkIdentARGB(image.GetImage(), expectedImage.GetImage());
+        this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
       } catch (global::System.Exception __dripsharpCaught_215_25_0) {
         __dripsharpPrimary_215_25_0 = __dripsharpCaught_215_25_0;
         throw;
@@ -275,7 +275,7 @@ public class PDImageXObjectTest {
     }
   }
 
-  private void testCompareCreatedFileWithCreatedByJPEGFactory(string filename) {
+  private void TestCompareCreatedFileWithCreatedByJPEGFactory(string filename) {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObjectTest),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename))); {
@@ -294,7 +294,7 @@ public class PDImageXObjectTest {
             @is);
           global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
             image.GetSuffix(), null);
-          this.checkIdentARGB(image.GetImage(), expectedImage.GetImage());
+          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
         } catch (global::System.Exception __dripsharpCaught_232_26_0) {
           __dripsharpPrimary_232_26_0 = __dripsharpCaught_232_26_0;
           throw;
@@ -310,7 +310,7 @@ public class PDImageXObjectTest {
     }
   }
 
-  private void testCompareCreatedByContentWithCreatedByLosslessFactory(string filename) { {
+  private void TestCompareCreatedByContentWithCreatedByLosslessFactory(string filename) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_246_25_0 = null!;
@@ -337,7 +337,7 @@ public class PDImageXObjectTest {
             bim);
           global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
             image.GetSuffix(), null);
-          this.checkIdentARGB(image.GetImage(), expectedImage.GetImage());
+          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
         } catch (global::System.Exception __dripsharpCaught_247_26_0) {
           __dripsharpPrimary_247_26_0 = __dripsharpCaught_247_26_0;
           throw;
@@ -353,7 +353,7 @@ public class PDImageXObjectTest {
     }
   }
 
-  private void testCompareCreateByContentWithCreatedByCCITTFactory(string filename) { {
+  private void TestCompareCreateByContentWithCreatedByCCITTFactory(string filename) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_263_25_0 = null!;
@@ -376,7 +376,7 @@ public class PDImageXObjectTest {
             (global::DripSharp.Runtime.JavaFile)file });
         global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(), image.GetSuffix(),
           null);
-        this.checkIdentARGB(image.GetImage(), expectedImage.GetImage());
+        this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
       } catch (global::System.Exception __dripsharpCaught_263_25_0) {
         __dripsharpPrimary_263_25_0 = __dripsharpCaught_263_25_0;
         throw;
@@ -386,7 +386,7 @@ public class PDImageXObjectTest {
     }
   }
 
-  private void testCompareCreatedByContentWithCreatedByJPEGFactory(string filename) {
+  private void TestCompareCreatedByContentWithCreatedByJPEGFactory(string filename) {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObjectTest),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename))); {
@@ -409,7 +409,7 @@ public class PDImageXObjectTest {
             @is);
           global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
             image.GetSuffix(), null);
-          this.checkIdentARGB(image.GetImage(), expectedImage.GetImage());
+          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
         } catch (global::System.Exception __dripsharpCaught_280_26_0) {
           __dripsharpPrimary_280_26_0 = __dripsharpCaught_280_26_0;
           throw;
@@ -425,7 +425,7 @@ public class PDImageXObjectTest {
     }
   }
 
-  private void testCompareCreatedFromByteArrayWithCreatedByLosslessFactory(string filename) {
+  private void TestCompareCreatedFromByteArrayWithCreatedByLosslessFactory(string filename) {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObjectTest),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename))); {
@@ -452,7 +452,7 @@ public class PDImageXObjectTest {
               bim);
             global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
               image.GetSuffix(), null);
-            this.checkIdentARGB(image.GetImage(), expectedImage.GetImage());
+            this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
           } catch (global::System.Exception __dripsharpCaught_300_25_0) {
             __dripsharpPrimary_300_25_0 = __dripsharpCaught_300_25_0;
             throw;
@@ -474,7 +474,7 @@ public class PDImageXObjectTest {
     }
   }
 
-  private void testCompareCreatedFromByteArrayWithCreatedByCCITTFactory(string filename) {
+  private void TestCompareCreatedFromByteArrayWithCreatedByCCITTFactory(string filename) {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObjectTest),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename))); {
@@ -498,7 +498,7 @@ public class PDImageXObjectTest {
               (global::DripSharp.Runtime.JavaFile)file });
           global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
             image.GetSuffix(), null);
-          this.checkIdentARGB(image.GetImage(), expectedImage.GetImage());
+          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
         } catch (global::System.Exception __dripsharpCaught_318_25_0) {
           __dripsharpPrimary_318_25_0 = __dripsharpCaught_318_25_0;
           throw;
@@ -514,7 +514,7 @@ public class PDImageXObjectTest {
     }
   }
 
-  private void testCompareCreatedFromByteArrayWithCreatedByJPEGFactory(string filename) {
+  private void TestCompareCreatedFromByteArrayWithCreatedByJPEGFactory(string filename) {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObjectTest),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename))); {
@@ -537,7 +537,7 @@ public class PDImageXObjectTest {
               is2);
             global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
               image.GetSuffix(), null);
-            this.checkIdentARGB(image.GetImage(), expectedImage.GetImage());
+            this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
           } catch (global::System.Exception __dripsharpCaught_336_25_0) {
             __dripsharpPrimary_336_25_0 = __dripsharpCaught_336_25_0;
             throw;
@@ -559,7 +559,7 @@ public class PDImageXObjectTest {
     }
   }
 
-  private void testCompareCreatedFromByteArrayWithCreatedByCustomFactory(string filename) {
+  private void TestCompareCreatedFromByteArrayWithCreatedByCustomFactory(string filename) {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObjectTest),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename))); {
@@ -572,16 +572,16 @@ public class PDImageXObjectTest {
         try {
           byte[] byteArray = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.CustomFactory customFactory
-            = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.__CustomFactoryFunctionalAdapter(this.alphaFlattenedJPEGFactory);
+            = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.__CustomFactoryFunctionalAdapter(this.AlphaFlattenedJPEGFactory);
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image
             = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject.CreateFromByteArray(doc,
             byteArray, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename),
             customFactory);
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject expectedImage
-            = this.alphaFlattenedJPEGFactory(doc, byteArray);
+            = this.AlphaFlattenedJPEGFactory(doc, byteArray);
           global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
             image.GetSuffix(), null);
-          this.checkIdentARGB(image.GetImage(), expectedImage.GetImage());
+          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
         } catch (global::System.Exception __dripsharpCaught_353_25_0) {
           __dripsharpPrimary_353_25_0 = __dripsharpCaught_353_25_0;
           throw;
@@ -597,7 +597,7 @@ public class PDImageXObjectTest {
     }
   }
 
-  private void checkIdentARGB(global::DripSharp.PdfCarton.Drawing.Bitmap expectedImage,
+  private void CheckIdentARGB(global::DripSharp.PdfCarton.Drawing.Bitmap expectedImage,
     global::DripSharp.PdfCarton.Drawing.Bitmap actualImage) {
     string errMsg = "";
     int w = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(expectedImage);
@@ -623,7 +623,7 @@ public class PDImageXObjectTest {
     }
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject alphaFlattenedJPEGFactory(global::DripSharp.PdfCarton.PdModel.PDDocument document,
+  private global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject AlphaFlattenedJPEGFactory(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     byte[] byteArray) {
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(byteArray);
@@ -658,7 +658,7 @@ public class PDImageXObjectTest {
   [Xunit.Fact]
   public void __Upstream_2113068057_a7a5fa15a4429c2c() {
     try {
-      this.testCreateFromByteArray();
+      this.TestCreateFromByteArray();
     } finally {
     }
   }
@@ -666,7 +666,7 @@ public class PDImageXObjectTest {
   [Xunit.Fact]
   public void __Upstream_0136517146_c9f83d829632aab8() {
     try {
-      this.testCreateFromByteArrayWithCustomFactory();
+      this.TestCreateFromByteArrayWithCustomFactory();
     } finally {
     }
   }
@@ -674,7 +674,7 @@ public class PDImageXObjectTest {
   [Xunit.Fact]
   public void __Upstream_0572493460_b323f1a5fc8526da() {
     try {
-      this.testCreateFromFile();
+      this.TestCreateFromFile();
     } finally {
     }
   }
@@ -682,7 +682,7 @@ public class PDImageXObjectTest {
   [Xunit.Fact]
   public void __Upstream_3069720558_4bda8b8f5f50d7fe() {
     try {
-      this.testCreateFromFileByContent();
+      this.TestCreateFromFileByContent();
     } finally {
     }
   }
@@ -690,7 +690,7 @@ public class PDImageXObjectTest {
   [Xunit.Fact]
   public void __Upstream_3448444532_463c31aa5f3b341b() {
     try {
-      this.testCreateFromFileByExtension();
+      this.TestCreateFromFileByExtension();
     } finally {
     }
   }

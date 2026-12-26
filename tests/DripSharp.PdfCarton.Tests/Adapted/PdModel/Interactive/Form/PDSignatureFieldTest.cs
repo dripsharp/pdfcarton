@@ -9,13 +9,13 @@ public class PDSignatureFieldTest {
 
   private global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm = null!;
 
-  internal virtual void setUp() {
+  internal virtual void SetUp() {
     this.document = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     this.acroForm
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(this.document);
   }
 
-  internal virtual void createDefaultSignatureField() {
+  internal virtual void CreateDefaultSignatureField() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField sigField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField(this.acroForm);
     sigField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -36,7 +36,7 @@ public class PDSignatureFieldTest {
       "SignatureField")), null);
   }
 
-  internal virtual void setValueForAbstractedSignatureField() {
+  internal virtual void SetValueForAbstractedSignatureField() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField sigField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField(this.acroForm);
     sigField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -47,7 +47,7 @@ public class PDSignatureFieldTest {
       }, null);
   }
 
-  internal virtual void testGetContents() {
+  internal virtual void TestGetContents() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature signature
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature();
     signature.SetByteRange(new int[] { 0, 10, 30, 10 });
@@ -64,27 +64,27 @@ public class PDSignatureFieldTest {
 
   [Xunit.Fact]
   public void __Upstream_1380863015_3aa10957eec38a19() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.createDefaultSignatureField();
+      this.CreateDefaultSignatureField();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_3823494141_d152ac57efbdbe62() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.setValueForAbstractedSignatureField();
+      this.SetValueForAbstractedSignatureField();
     } finally {
     }
   }
 
   [Xunit.Fact]
   public void __Upstream_2998586526_aa13422f0b91c9c0() {
-    this.setUp();
+    this.SetUp();
     try {
-      this.testGetContents();
+      this.TestGetContents();
     } finally {
     }
   }

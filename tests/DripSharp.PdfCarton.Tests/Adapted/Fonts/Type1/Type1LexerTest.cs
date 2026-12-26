@@ -5,13 +5,13 @@
 namespace DripSharp.PdfCarton.Fonts.Type1;
 
 public class Type1LexerTest {
-  internal virtual void testRealNumbers() {
+  internal virtual void TestRealNumbers() {
     string s = "/FontMatrix [1e-3 0e-3 0e-3 -1E-03 0 0 1.23 -1.23 ] readonly def";
     global::DripSharp.PdfCarton.Fonts.Type1.Type1Lexer t1l
       = new global::DripSharp.PdfCarton.Fonts.Type1.Type1Lexer(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII));
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Type1.Token> tokens
-      = this.readTokens(t1l);
+      = this.ReadTokens(t1l);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.LITERAL,
       global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).GetKind(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("FontMatrix",
@@ -60,7 +60,7 @@ public class Type1LexerTest {
       global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 12).GetKind(), null);
   }
 
-  internal virtual void testEmptyName() {
+  internal virtual void TestEmptyName() {
     string s = "dup 127 / put";
     global::DripSharp.PdfCarton.Fonts.Type1.Type1Lexer t1l
       = new global::DripSharp.PdfCarton.Fonts.Type1.Type1Lexer(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
@@ -77,14 +77,14 @@ public class Type1LexerTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  internal virtual void testProcAndNameAndDictAndString() {
+  internal virtual void TestProcAndNameAndDictAndString() {
     string s
       = "/ND {noaccess def} executeonly def \n 8#173 +2#110 \n%comment \n<< (string \\n \\r \\t \\b \\f \\\\ \\( \\) \\123) >>";
     global::DripSharp.PdfCarton.Fonts.Type1.Type1Lexer t1l
       = new global::DripSharp.PdfCarton.Fonts.Type1.Type1Lexer(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII));
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Type1.Token> tokens
-      = this.readTokens(t1l);
+      = this.ReadTokens(t1l);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.LITERAL,
       global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).GetKind(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("ND",
@@ -133,7 +133,7 @@ public class Type1LexerTest {
       = new global::DripSharp.PdfCarton.Fonts.Type1.Type1Lexer(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII));
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Type1.Token> tokens
-      = this.readTokens(t1l);
+      = this.ReadTokens(t1l);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER,
       global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).GetKind(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(3,
@@ -156,12 +156,12 @@ public class Type1LexerTest {
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII));
     global::System.IO.IOException ex
       = global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => this.readTokens(t1l), null);
+      => this.ReadTokens(t1l), null);
     global::DripSharp.Testing.JavaAssertions.Equal("String length 999 is larger than input",
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Type1.Token> readTokens(global::DripSharp.PdfCarton.Fonts.Type1.Type1Lexer t1l) {
+  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Type1.Token> ReadTokens(global::DripSharp.PdfCarton.Fonts.Type1.Type1Lexer t1l) {
     global::DripSharp.PdfCarton.Fonts.Type1.Token nextToken;
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Type1.Token> tokens
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Fonts.Type1.Token>();
@@ -193,7 +193,7 @@ public class Type1LexerTest {
   [Xunit.Fact]
   public void __Upstream_1397024006_e3994efdfc554dfa() {
     try {
-      this.testEmptyName();
+      this.TestEmptyName();
     } finally {
     }
   }
@@ -201,7 +201,7 @@ public class Type1LexerTest {
   [Xunit.Fact]
   public void __Upstream_1850549781_d8ef9578ec176ff6() {
     try {
-      this.testProcAndNameAndDictAndString();
+      this.TestProcAndNameAndDictAndString();
     } finally {
     }
   }
@@ -209,7 +209,7 @@ public class Type1LexerTest {
   [Xunit.Fact]
   public void __Upstream_4100625114_fa8ae8afc64fd293() {
     try {
-      this.testRealNumbers();
+      this.TestRealNumbers();
     } finally {
     }
   }

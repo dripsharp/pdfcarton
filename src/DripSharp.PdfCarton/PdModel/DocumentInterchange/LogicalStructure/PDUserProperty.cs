@@ -27,7 +27,7 @@ public class PDUserProperty : global::DripSharp.PdfCarton.PdModel.Common.PDDicti
   }
 
   public virtual void SetName(string name) {
-    this.potentiallyNotifyChanged(this.GetName(), name);
+    this.PotentiallyNotifyChanged(this.GetName(), name);
     this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.N, name);
   }
 
@@ -36,7 +36,7 @@ public class PDUserProperty : global::DripSharp.PdfCarton.PdModel.Common.PDDicti
   }
 
   public virtual void SetValue(global::DripSharp.PdfCarton.Cos.COSBase value) {
-    this.potentiallyNotifyChanged(this.GetValue(), value);
+    this.PotentiallyNotifyChanged(this.GetValue(), value);
     this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.V, value);
   }
 
@@ -45,7 +45,7 @@ public class PDUserProperty : global::DripSharp.PdfCarton.PdModel.Common.PDDicti
   }
 
   public virtual void SetFormattedValue(string formattedValue) {
-    this.potentiallyNotifyChanged(this.GetFormattedValue(), formattedValue);
+    this.PotentiallyNotifyChanged(this.GetFormattedValue(), formattedValue);
     this.GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.F, formattedValue);
   }
 
@@ -54,7 +54,7 @@ public class PDUserProperty : global::DripSharp.PdfCarton.PdModel.Common.PDDicti
   }
 
   public virtual void SetHidden(bool hidden) {
-    this.potentiallyNotifyChanged(this.IsHidden(), hidden);
+    this.PotentiallyNotifyChanged(this.IsHidden(), hidden);
     this.GetCOSObject().SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.H, hidden);
   }
 
@@ -64,13 +64,13 @@ public class PDUserProperty : global::DripSharp.PdfCarton.PdModel.Common.PDDicti
       this.GetFormattedValue()), ", Hidden="), this.IsHidden());
   }
 
-  private void potentiallyNotifyChanged(object oldEntry, object newEntry) {
-    if (this.isEntryChanged(oldEntry, newEntry)) {
+  private void PotentiallyNotifyChanged(object oldEntry, object newEntry) {
+    if (this.IsEntryChanged(oldEntry, newEntry)) {
       this.userAttributeObject.UserPropertyChanged(this);
     }
   }
 
-  private bool isEntryChanged(object oldEntry, object newEntry) {
+  private bool IsEntryChanged(object oldEntry, object newEntry) {
     if ((oldEntry == default!)) {
       return (newEntry != default!);
     }
