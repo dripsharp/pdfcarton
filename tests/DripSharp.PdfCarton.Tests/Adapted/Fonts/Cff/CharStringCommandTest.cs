@@ -8,34 +8,26 @@ using Xunit;
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class CharStringCommandTest {
-    [Fact]
-    public void TestKey() {
-        JavaAssertions.Equal(
-            CharStringCommand.Key.ValueOfKey(1),
-            CharStringCommand.Key.Hstem,
-            null
-        );
-        JavaAssertions.Equal(
-            CharStringCommand.Key.ValueOfKey(12),
-            CharStringCommand.Key.Escape,
-            null
-        );
-        JavaAssertions.Equal(
-            CharStringCommand.Key.ValueOfKey(12, 0),
-            CharStringCommand.Key.Dotsection,
-            null
-        );
-        JavaAssertions.Equal(
-            CharStringCommand.Key.ValueOfKey(12, 3),
-            CharStringCommand.Key.And,
-            null
-        );
-        JavaAssertions.Equal(
-            CharStringCommand.Key.ValueOfKey(13),
-            CharStringCommand.Key.Hsbw,
-            null
-        );
-    }
+    [Theory]
+    [InlineData(1, "HSTEM|")]
+    [InlineData(12, "ESCAPE|")]
+    [InlineData(13, "HSBW|")]
+    [InlineData(31, "HVCURVETO|")]
+    [InlineData(0, "unknown command|")]
+    [InlineData(-1, "unknown command|")]
+    [InlineData(255, "unknown command|")]
+    public void OneByteCommands(int b0, string expected) =>
+        Assert.Equal(expected, CharStringCommand.GetInstance(b0).ToString());
+
+    [Theory]
+    [InlineData(0, "DOTSECTION|")]
+    [InlineData(3, "AND|")]
+    [InlineData(37, "FLEX1|")]
+    [InlineData(8, "unknown command|")]
+    [InlineData(38, "unknown command|")]
+    [InlineData(255, "unknown command|")]
+    public void TwoByteCommands(int b1, string expected) =>
+        Assert.Equal(expected, CharStringCommand.GetInstance(12, b1).ToString());
 
     [Fact]
     public void TestCharStringCommand() {

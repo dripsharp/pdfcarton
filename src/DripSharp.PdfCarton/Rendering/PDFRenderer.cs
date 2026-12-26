@@ -24,7 +24,7 @@ public class PDFRenderer {
 
     bool subsamplingAllowed = false;
 
-    RenderDestination defaultDestination = null;
+    RenderDestination? defaultDestination;
 
     RenderingHints renderingHints = null;
 
@@ -49,7 +49,10 @@ public class PDFRenderer {
         set => this.subsamplingAllowed = value;
     }
 
-    public virtual RenderDestination DefaultDestination {
+    /// <summary>
+    /// What the output is for. If null, images are for export and other graphics for viewing.
+    /// </summary>
+    public virtual RenderDestination? DefaultDestination {
         get => this.defaultDestination;
         set => this.defaultDestination = value;
     }
@@ -85,7 +88,7 @@ public class PDFRenderer {
             pageIndex,
             scale,
             imageType,
-            this.defaultDestination == null ? RenderDestination.Export : this.defaultDestination
+            this.defaultDestination ?? RenderDestination.Export
         );
     }
 
@@ -191,7 +194,7 @@ public class PDFRenderer {
             graphics,
             scaleX,
             scaleY,
-            this.defaultDestination == null ? RenderDestination.View : this.defaultDestination
+            this.defaultDestination ?? RenderDestination.View
         );
     }
 

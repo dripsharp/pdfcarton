@@ -137,7 +137,7 @@ static class Program {
         PropertiesDescription description = new();
         description.AddNewProperty(
             "field",
-            TypeMapping.CreatePropertyType(Types.Text, Cardinality.Simple)
+            TypeMapping.CreatePropertyType(XmpType.Text, Cardinality.Simple)
         );
         mapping.AddToDefinedStructuredTypes("PdfCartonExtension", extensionNamespace, description);
         Observe(
@@ -185,7 +185,7 @@ static class Program {
             )
         );
 
-        var structured = mapping.InstanciateStructuredType(Types.Job, "jobs");
+        var structured = mapping.InstanciateStructuredType(XmpType.Job, "jobs");
         var job = (JobType)structured;
         job.Id = "job-1";
         job.Name = "translate";

@@ -123,16 +123,13 @@ public sealed class PDImageXObject : PDXObject, IPDImage {
     }
 
     public static PDImageXObject CreateFromFileByContent(FileInfo file, PDDocument doc) {
-        FileType fileType = null;
+        FileType fileType;
         try {
             using (var bufferedInputStream = new BufferedStream(JavaCompat.OpenFileInput(file))) {
                 fileType = FileTypeDetector.DetectFileType(bufferedInputStream);
             }
         } catch (IOException e) {
             throw new IOException($"Could not determine file type: {file.Name}", e);
-        }
-        if (fileType == null) {
-            throw new ArgumentException($"Image type not supported: {file.Name}");
         }
         if (fileType == FileType.Jpeg) {
             using (var fis = JavaCompat.OpenFileInput(file)) {
@@ -169,9 +166,6 @@ public sealed class PDImageXObject : PDXObject, IPDImage {
         CustomFactory customFactory
     ) {
         var fileType = FileTypeDetector.DetectFileType(byteArray);
-        if (fileType == null) {
-            throw new ArgumentException($"Image type not supported: {name}");
-        }
         if (fileType == FileType.Jpeg) {
             return JPEGFactory.CreateFromByteArray(document, byteArray);
         }

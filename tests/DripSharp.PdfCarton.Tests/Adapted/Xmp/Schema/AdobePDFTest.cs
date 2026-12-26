@@ -59,17 +59,13 @@ public class AdobePDFTest {
         return JavaCompat.StreamOf(
             new object[] {
                 "Keywords",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Text),
+                XMPSchemaTester.CreatePropertyType(XmpType.Text),
                 "kw1 kw2 kw3",
             },
-            new object[] {
-                "PDFVersion",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Text),
-                "1.4",
-            },
+            new object[] { "PDFVersion", XMPSchemaTester.CreatePropertyType(XmpType.Text), "1.4" },
             new object[] {
                 "Producer",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Text),
+                XMPSchemaTester.CreatePropertyType(XmpType.Text),
                 "testcase",
             }
         );

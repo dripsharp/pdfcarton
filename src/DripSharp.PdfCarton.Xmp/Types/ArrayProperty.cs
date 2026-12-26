@@ -11,7 +11,7 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Xmp.Types;
 
 public class ArrayProperty : AbstractComplexProperty {
-    readonly Cardinality arrayType = null;
+    readonly Cardinality arrayType;
 
     readonly string @namespace = null;
 

@@ -17,7 +17,7 @@ public sealed class PageDrawerParameters {
 
     readonly bool subsamplingAllowed = default;
 
-    readonly RenderDestination destination = null;
+    readonly RenderDestination destination;
 
     readonly RenderingHints renderingHints = null;
 

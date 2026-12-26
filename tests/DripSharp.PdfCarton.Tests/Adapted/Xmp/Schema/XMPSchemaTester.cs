@@ -39,44 +39,42 @@ class XMPSchemaTester {
         this.value = value;
     }
 
-    public static IPropertyType CreatePropertyType(Types.Types type) {
+    public static IPropertyType CreatePropertyType(XmpType type) {
         return TypeMapping.CreatePropertyType(type, Cardinality.Simple);
     }
 
-    public static IPropertyType CreatePropertyType(Types.Types type, Cardinality card) {
+    public static IPropertyType CreatePropertyType(XmpType type, Cardinality card) {
         return TypeMapping.CreatePropertyType(type, card);
     }
 
     public virtual void TestGetSetValue() {
-        if (this.type.Type == Types.Types.Text && this.type.Card() == Cardinality.Simple) {
+        if (this.type.Type == XmpType.Text && this.type.Card() == Cardinality.Simple) {
             TestGetSetTextValue();
         } else {
-            if (this.type.Type == Types.Types.Boolean && this.type.Card() == Cardinality.Simple) {
+            if (this.type.Type == XmpType.Boolean && this.type.Card() == Cardinality.Simple) {
                 TestGetSetBooleanValue();
             } else {
-                if (this.type.Type == Types.Types.Integer && this.type.Card() == Cardinality.Simple) {
+                if (this.type.Type == XmpType.Integer && this.type.Card() == Cardinality.Simple) {
                     TestGetSetIntegerValue();
                 } else {
-                    if (this.type.Type == Types.Types.Date && this.type.Card() == Cardinality.Simple) {
+                    if (this.type.Type == XmpType.Date && this.type.Card() == Cardinality.Simple) {
                         TestGetSetDateValue();
                     } else {
-                        if (this.type.Type == Types.Types.Uri && this.type.Card() == Cardinality.Simple) {
+                        if (this.type.Type == XmpType.URI && this.type.Card() == Cardinality.Simple) {
                             TestGetSetTextValue();
                         } else {
-                            if (this.type.Type == Types.Types.Url
-                                && this.type.Card() == Cardinality.Simple
-                            ) {
+                            if (this.type.Type == XmpType.URL && this.type.Card() == Cardinality.Simple) {
                                 TestGetSetTextValue();
                             } else {
-                                if (this.type.Type == Types.Types.AgentName
+                                if (this.type.Type == XmpType.AgentName
                                     && this.type.Card() == Cardinality.Simple
                                 ) {
                                     TestGetSetTextValue();
                                 } else {
-                                    if (this.type.Type == Types.Types.LangAlt
+                                    if (this.type.Type == XmpType.LangAlt
                                         && this.type.Card() == Cardinality.Simple
                                     ) { } else {
-                                        if (this.type.Type == Types.Types.ResourceRef
+                                        if (this.type.Type == XmpType.ResourceRef
                                             && this.type.Card() == Cardinality.Simple
                                         ) { } else {
                                             if (this.type.Card() != Cardinality.Simple) { } else {
@@ -99,74 +97,69 @@ class XMPSchemaTester {
     }
 
     public virtual void TestGetSetProperty() {
-        if (this.type.Type == Types.Types.Text && this.type.Card() == Cardinality.Simple) {
+        if (this.type.Type == XmpType.Text && this.type.Card() == Cardinality.Simple) {
             TestGetSetTextProperty();
         } else {
-            if (this.type.Type == Types.Types.Uri && this.type.Card() == Cardinality.Simple) {
+            if (this.type.Type == XmpType.URI && this.type.Card() == Cardinality.Simple) {
                 TestGetSetURIProperty();
             } else {
-                if (this.type.Type == Types.Types.Url && this.type.Card() == Cardinality.Simple) {
+                if (this.type.Type == XmpType.URL && this.type.Card() == Cardinality.Simple) {
                     TestGetSetURLProperty();
                 } else {
-                    if (this.type.Type == Types.Types.AgentName
-                        && this.type.Card() == Cardinality.Simple
-                    ) {
+                    if (this.type.Type == XmpType.AgentName && this.type.Card() == Cardinality.Simple) {
                         TestGetSetAgentNameProperty();
                     } else {
-                        if (this.type.Type == Types.Types.Boolean
-                            && this.type.Card() == Cardinality.Simple
-                        ) {
+                        if (this.type.Type == XmpType.Boolean && this.type.Card() == Cardinality.Simple) {
                             TestGetSetBooleanProperty();
                         } else {
-                            if (this.type.Type == Types.Types.Integer
+                            if (this.type.Type == XmpType.Integer
                                 && this.type.Card() == Cardinality.Simple
                             ) {
                                 TestGetSetIntegerProperty();
                             } else {
-                                if (this.type.Type == Types.Types.Date
+                                if (this.type.Type == XmpType.Date
                                     && this.type.Card() == Cardinality.Simple
                                 ) {
                                     TestGetSetDateProperty();
                                 } else {
-                                    if (this.type.Type == Types.Types.Text
+                                    if (this.type.Type == XmpType.Text
                                         && this.type.Card() == Cardinality.Seq
                                     ) {
                                         TestGetSetTextListValue("seq");
                                     } else {
-                                        if (this.type.Type == Types.Types.Version
+                                        if (this.type.Type == XmpType.Version
                                             && this.type.Card() == Cardinality.Seq
                                         ) {
                                             TestGetSetTextListValue("seq");
                                         } else {
-                                            if (this.type.Type == Types.Types.Text
+                                            if (this.type.Type == XmpType.Text
                                                 && this.type.Card() == Cardinality.Bag
                                             ) {
                                                 TestGetSetTextListValue("bag");
                                             } else {
-                                                if (this.type.Type == Types.Types.ProperName
+                                                if (this.type.Type == XmpType.ProperName
                                                     && this.type.Card() == Cardinality.Bag
                                                 ) {
                                                     TestGetSetTextListValue("bag");
                                                 } else {
-                                                    if (this.type.Type == Types.Types.XPath
+                                                    if (this.type.Type == XmpType.XPath
                                                         && this.type.Card() == Cardinality.Bag
                                                     ) {
                                                         TestGetSetTextListValue("bag");
                                                     } else {
-                                                        if (this.type.Type == Types.Types.Date
+                                                        if (this.type.Type == XmpType.Date
                                                             && this.type.Card() == Cardinality.Seq
                                                         ) {
                                                             TestGetSetDateListValue("seq");
                                                         } else {
-                                                            if (this.type.Type
-                                                                    == Types.Types.LangAlt
+                                                            if (this.type.Type == XmpType.LangAlt
                                                                 && this.type.Card()
                                                                     == Cardinality.Simple
                                                             ) {
                                                                 TestGetSetLangAltValue();
                                                             } else {
                                                                 if (this.type.Type
-                                                                        == Types.Types.Thumbnail
+                                                                        == XmpType.Thumbnail
                                                                     && this.type.Card()
                                                                         == Cardinality.Alt
                                                                 ) {
@@ -199,10 +192,10 @@ class XMPSchemaTester {
                 && !JavaCompat.Equals(field.GetValue(this.schema), this.property)
             ) {
                 var pt = JavaCompat.FieldGetAnnotation<IPropertyType>(field, typeof(IPropertyType));
-                if (pt.Type == Types.Types.LangAlt) { } else {
-                    if (pt.Type == Types.Types.Thumbnail && pt.Card() == Cardinality.Alt) { } else {
-                        if (pt.Type == Types.Types.ResourceRef) { } else {
-                            if (pt.Type == Types.Types.Version && pt.Card() == Cardinality.Seq) { } else {
+                if (pt.Type == XmpType.LangAlt) { } else {
+                    if (pt.Type == XmpType.Thumbnail && pt.Card() == Cardinality.Alt) { } else {
+                        if (pt.Type == XmpType.ResourceRef) { } else {
+                            if (pt.Type == XmpType.Version && pt.Card() == Cardinality.Seq) { } else {
                                 var spt = RetrievePropertyType(
                                     Support.TestPath(
                                         "xmpbox",

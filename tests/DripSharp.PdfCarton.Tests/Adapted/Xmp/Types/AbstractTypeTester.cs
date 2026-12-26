@@ -63,23 +63,23 @@ public abstract class AbstractTypeTester {
         return sb.ToString();
     }
 
-    public virtual Type GetJavaType(Types type) {
-        if (type.ImplementingClass == typeof(TextType)) {
+    public virtual Type GetJavaType(XmpType type) {
+        if (type.GetImplementingClass() == typeof(TextType)) {
             return typeof(string);
         } else {
-            if (type.ImplementingClass == typeof(DateType)) {
+            if (type.GetImplementingClass() == typeof(DateType)) {
                 return typeof(DateTimeOffset?);
             } else {
-                if (type.ImplementingClass == typeof(IntegerType)) {
+                if (type.GetImplementingClass() == typeof(IntegerType)) {
                     return typeof(int);
                 } else {
-                    if (typeof(TextType).IsAssignableFrom(type.ImplementingClass)) {
+                    if (typeof(TextType).IsAssignableFrom(type.GetImplementingClass())) {
                         return typeof(string);
                     } else {
                         throw new ArgumentException(
                             Support.TestPath(
                                 "xmpbox",
-                                $"Type not expected in test : {JavaCompat.StringValueOf(type.ImplementingClass)}"
+                                $"Type not expected in test : {JavaCompat.StringValueOf(type.GetImplementingClass())}"
                             )
                         );
                     }
@@ -88,25 +88,25 @@ public abstract class AbstractTypeTester {
         }
     }
 
-    public virtual object GetJavaValue(Types type) {
-        if (typeof(TextType).IsAssignableFrom(type.ImplementingClass)) {
+    public virtual object GetJavaValue(XmpType type) {
+        if (typeof(TextType).IsAssignableFrom(type.GetImplementingClass())) {
             return $"Text_String_{JavaCompat.IntegralRemainder(this.counterRandom.NextLong(),
         MAX_COUNTER)}";
         } else {
-            if (type.ImplementingClass == typeof(DateType)) {
+            if (type.GetImplementingClass() == typeof(DateType)) {
                 DateTimeOffset? calendar = DateTimeOffset.Now;
                 calendar = Support.CalendarFromUnixTimeMilliseconds(
                     JavaCompat.IntegralRemainder(this.counterRandom.NextLong(), MAX_COUNTER)
                 );
                 return calendar;
             } else {
-                if (type.ImplementingClass == typeof(IntegerType)) {
+                if (type.GetImplementingClass() == typeof(IntegerType)) {
                     return this.counterRandom.NextInt();
                 } else {
                     throw new ArgumentException(
                         Support.TestPath(
                             "xmpbox",
-                            $"Type not expected in test : {JavaCompat.StringValueOf(type.ImplementingClass)}"
+                            $"Type not expected in test : {JavaCompat.StringValueOf(type.GetImplementingClass())}"
                         )
                     );
                 }

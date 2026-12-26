@@ -169,17 +169,10 @@ public sealed class PdfaExtensionHelper {
                 $"Unknown property value type : {ptype}"
             );
         }
-        if (pt.Type == null) {
-            throw new XmpParsingException(XmpErrorType.NoValueType, $"Type not defined : {ptype}");
+        if (pt.Type.IsSimple() || pt.Type.IsStructured() || pt.Type == XmpType.DefinedType) {
+            xsf.PropertyDefinition.AddNewProperty(pname, pt);
         } else {
-            if (pt.Type.IsSimple || pt.Type.IsStructured || pt.Type == Types.Types.DefinedType) {
-                xsf.PropertyDefinition.AddNewProperty(pname, pt);
-            } else {
-                throw new XmpParsingException(
-                    XmpErrorType.NoValueType,
-                    $"Type not defined : {ptype}"
-                );
-            }
+            throw new XmpParsingException(XmpErrorType.NoValueType, $"Type not defined : {ptype}");
         }
     }
 
@@ -255,7 +248,7 @@ public sealed class PdfaExtensionHelper {
             )
         );
         try {
-            var fValue = Types.Types.ValueOf(fValueType);
+            var fValue = EnumNames.Parse<XmpType>(fValueType);
             structuredType.AddProperty(
                 fName,
                 TypeMapping.CreatePropertyType(fValue, Cardinality.Simple)
@@ -269,9 +262,10 @@ public sealed class PdfaExtensionHelper {
         }
     }
 
-    static IPropertyType TransformValueType(TypeMapping tm, string valueType) {
+    static IPropertyType TransformValueType(TypeMapping tm, string ptype) {
+        var valueType = ptype;
         if ("Lang Alt" == valueType) {
-            return TypeMapping.CreatePropertyType(Types.Types.LangAlt, Cardinality.Simple);
+            return TypeMapping.CreatePropertyType(XmpType.LangAlt, Cardinality.Simple);
         }
         if (valueType.StartsWith(ClosedChoice, StringComparison.Ordinal)
             || valueType.StartsWith(ClosedChoiceU, StringComparison.Ordinal)
@@ -303,13 +297,14 @@ public sealed class PdfaExtensionHelper {
             }
         }
         var vt = valueType.Substring(pos + 1);
-        Types.Types type = null;
-        try {
-            type = pos < 0 ? Types.Types.ValueOf(valueType) : Types.Types.ValueOf(vt);
-        } catch (ArgumentException) {
-            if (tm.IsDefinedType(vt)) {
-                type = Types.Types.DefinedType;
+        if (!EnumNames.TryParse(vt, out XmpType type)) {
+            if (!tm.IsDefinedType(vt)) {
+                throw new XmpParsingException(
+                    XmpErrorType.NoValueType,
+                    $"Type not defined : {ptype}"
+                );
             }
+            type = XmpType.DefinedType;
         }
         return TypeMapping.CreatePropertyType(type, card);
     }

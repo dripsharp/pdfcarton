@@ -61,27 +61,23 @@ public class XmpRightsSchemaTest {
         return JavaCompat.StreamOf(
             new object[] {
                 "Certificate",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Url),
+                XMPSchemaTester.CreatePropertyType(XmpType.URL),
                 "http://une.url.vers.un.certificat/moncert.cer",
             },
-            new object[] {
-                "Marked",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Boolean),
-                true,
-            },
+            new object[] { "Marked", XMPSchemaTester.CreatePropertyType(XmpType.Boolean), true },
             new object[] {
                 "Owner",
-                XMPSchemaTester.CreatePropertyType(Types.Types.ProperName, Cardinality.Bag),
+                XMPSchemaTester.CreatePropertyType(XmpType.ProperName, Cardinality.Bag),
                 new string[] { "OwnerName" },
             },
             new object[] {
                 "UsageTerms",
-                XMPSchemaTester.CreatePropertyType(Types.Types.LangAlt),
+                XMPSchemaTester.CreatePropertyType(XmpType.LangAlt),
                 desc,
             },
             new object[] {
                 "WebStatement",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Url),
+                XMPSchemaTester.CreatePropertyType(XmpType.URL),
                 "http://une.url.vers.une.page.fr/",
             }
         );

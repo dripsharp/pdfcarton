@@ -16,9 +16,7 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Xmp.Types;
 
 public sealed class TypeMapping {
-    IDictionary<Types, PropertiesDescription> structuredMappings = null;
-
-    IDictionary<string, Types> structuredNamespaces = null;
+    IDictionary<XmpType, PropertiesDescription> structuredMappings = null;
 
     IDictionary<string, string> definedStructuredNamespaces = null;
 
@@ -26,7 +24,7 @@ public sealed class TypeMapping {
 
     IDictionary<string, PropertiesDescription> definedStructuredMappings = null;
 
-    IDictionary<string, IList<Types>> structuredNamespaces2 = null;
+    IDictionary<string, IList<XmpType>> structuredNamespaces2 = null;
 
     readonly XMPMetadata metadata = null;
 
@@ -46,25 +44,23 @@ public sealed class TypeMapping {
     };
 
     void Initialize() {
-        this.structuredMappings = new Dictionary<Types, PropertiesDescription>();
-        this.structuredNamespaces = JavaCompat.NewJavaDictionary<string, Types>();
-        this.structuredNamespaces2 = JavaCompat.NewJavaDictionary<string, IList<Types>>();
-        foreach (var type in Types.Values()) {
-            if (type.IsStructured) {
+        this.structuredMappings = new Dictionary<XmpType, PropertiesDescription>();
+        this.structuredNamespaces2 = JavaCompat.NewJavaDictionary<string, IList<XmpType>>();
+        foreach (var type in (XmpType[])Enum.GetValues(typeof(XmpType))) {
+            if (type.IsStructured()) {
                 var clz = JavaCompat.ClassAsSubclass(
-                    type.ImplementingClass,
+                    type.GetImplementingClass(),
                     typeof(AbstractStructuredType)
                 );
                 var st =
                     JavaCompat.ClassGetAnnotation<IStructuredType>(clz, typeof(IStructuredType));
                 var ns = st.@Namespace();
                 var pm = InitializePropMapping(clz);
-                this.structuredNamespaces[ns] = type;
                 var list = JavaCompat.MapGet(this.structuredNamespaces2, ns);
                 if (list != null) {
                     list.Add(type);
                 } else {
-                    list = new List<Types>();
+                    list = new List<XmpType>();
                     list.Add(type);
                     this.structuredNamespaces2[ns] = list;
                 }
@@ -121,10 +117,12 @@ public sealed class TypeMapping {
         return null;
     }
 
-    public AbstractStructuredType InstanciateStructuredType(Types type, string propertyName) {
+    public AbstractStructuredType InstanciateStructuredType(XmpType type, string propertyName) {
         try {
-            var propertyTypeClass =
-                JavaCompat.ClassAsSubclass(type.ImplementingClass, typeof(AbstractStructuredType));
+            var propertyTypeClass = JavaCompat.ClassAsSubclass(
+                type.GetImplementingClass(),
+                typeof(AbstractStructuredType)
+            );
             var construct =
                 JavaCompat.ClassGetDeclaredConstructor(propertyTypeClass, typeof(XMPMetadata));
             var tmp =
@@ -152,11 +150,11 @@ public sealed class TypeMapping {
         string prefix,
         string name,
         object value,
-        Types type
+        XmpType type
     ) {
         var @params = new object[] { this.metadata, nsuri, prefix, name, value };
         var clz =
-            JavaCompat.ClassAsSubclass(type.ImplementingClass, typeof(AbstractSimpleProperty));
+            JavaCompat.ClassAsSubclass(type.GetImplementingClass(), typeof(AbstractSimpleProperty));
         try {
             var cons = JavaCompat.ClassGetDeclaredConstructor(clz, SIMPLEPROPERTYCONSTPARAMS);
             return JavaCompat.ConstructorInvoke<AbstractSimpleProperty>(cons, @params);
@@ -213,7 +211,7 @@ public sealed class TypeMapping {
         this.schemaMap[ns] = new XMPSchemaFactory(ns, typeof(XMPSchema), mapping);
     }
 
-    public PropertiesDescription GetStructuredPropMapping(Types type) {
+    public PropertiesDescription GetStructuredPropMapping(XmpType type) {
         return JavaCompat.MapGet(this.structuredMappings, type);
     }
 
@@ -269,7 +267,7 @@ public sealed class TypeMapping {
             }
             if (list.Count > 1) {
                 foreach (var type2 in list) {
-                    if (JavaCompat.EnumName(type2) == parentTypeName) {
+                    if (type2.ToString() == parentTypeName) {
                         return CreatePropertyType(type2, Cardinality.Simple);
                     }
                 }
@@ -288,7 +286,7 @@ public sealed class TypeMapping {
             }
             throw new BadFieldValueException($"No descriptor found for {JavaCompat.StringValueOf(qName)}");
         } else {
-            return CreatePropertyType(Types.DefinedType, Cardinality.Simple);
+            return CreatePropertyType(XmpType.DefinedType, Cardinality.Simple);
         }
     }
 
@@ -468,23 +466,23 @@ public sealed class TypeMapping {
         return new ArrayProperty(this.metadata, @namespace, prefix, propertyName, type);
     }
 
-    public static IPropertyType CreatePropertyType(Types type, Cardinality card) {
+    public static IPropertyType CreatePropertyType(XmpType type, Cardinality card) {
         return new Anonymous_531_16(type, card);
     }
 
     sealed class Anonymous_531_16 : IPropertyType {
-        readonly Types capture;
+        readonly XmpType capture;
 
         readonly Cardinality capture2;
 
-        public Anonymous_531_16(Types capture, Cardinality capture2) {
+        public Anonymous_531_16(XmpType capture, Cardinality capture2) {
             this.capture = capture;
             this.capture2 = capture2;
         }
 
         public Type AnnotationType => null;
 
-        public Types Type => this.capture;
+        public XmpType Type => this.capture;
 
         public Cardinality Card() {
             return this.capture2;

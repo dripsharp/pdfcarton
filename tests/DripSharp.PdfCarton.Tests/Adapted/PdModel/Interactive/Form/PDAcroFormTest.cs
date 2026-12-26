@@ -268,8 +268,8 @@ public class PDAcroFormTest : System.IDisposable {
             JavaAssertions.InstanceOf<PDType1Font>(zadb, null);
             var helvType1 = (PDType1Font)helv;
             var zadbType1 = (PDType1Font)zadb;
-            JavaAssertions.Equal(Standard14Fonts.FontName.Helvetica.Name, helv.Name, null);
-            JavaAssertions.Equal(Standard14Fonts.FontName.ZapfDingbats.Name, zadb.Name, null);
+            JavaAssertions.Equal(Standard14Fonts.FontName.Helvetica.GetName(), helv.Name, null);
+            JavaAssertions.Equal(Standard14Fonts.FontName.ZapfDingbats.GetName(), zadb.Name, null);
             JavaAssertions.Null(helvType1.Type1Font, null);
             JavaAssertions.Null(zadbType1.Type1Font, null);
         }

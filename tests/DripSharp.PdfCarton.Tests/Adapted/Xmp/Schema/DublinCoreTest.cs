@@ -25,7 +25,7 @@ public class DublinCoreTest {
 
     [Theory]
     [MemberData(nameof(TestInitializedToNullData))]
-    public void TestInitializedToNull(string fieldName, Types.Types type, Cardinality card) {
+    public void TestInitializedToNull(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -38,7 +38,7 @@ public class DublinCoreTest {
 
     [Theory]
     [MemberData(nameof(TestSettingValueData))]
-    public void TestSettingValue(string fieldName, Types.Types type, Cardinality card) {
+    public void TestSettingValue(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -51,7 +51,7 @@ public class DublinCoreTest {
 
     [Theory]
     [MemberData(nameof(TestRandomSettingValueData))]
-    public void TestRandomSettingValue(string fieldName, Types.Types type, Cardinality card) {
+    public void TestRandomSettingValue(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -64,7 +64,7 @@ public class DublinCoreTest {
 
     [Theory]
     [MemberData(nameof(TestSettingValueInArrayData))]
-    public void TestSettingValueInArray(string fieldName, Types.Types type, Cardinality card) {
+    public void TestSettingValueInArray(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -77,11 +77,7 @@ public class DublinCoreTest {
 
     [Theory]
     [MemberData(nameof(TestRandomSettingValueInArrayData))]
-    public void TestRandomSettingValueInArray(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
+    public void TestRandomSettingValueInArray(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -94,7 +90,7 @@ public class DublinCoreTest {
 
     [Theory]
     [MemberData(nameof(TestPropertySetterSimpleData))]
-    public void TestPropertySetterSimple(string fieldName, Types.Types type, Cardinality card) {
+    public void TestPropertySetterSimple(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -107,11 +103,7 @@ public class DublinCoreTest {
 
     [Theory]
     [MemberData(nameof(TestRandomPropertySetterSimpleData))]
-    public void TestRandomPropertySetterSimple(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
+    public void TestRandomPropertySetterSimple(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -124,7 +116,7 @@ public class DublinCoreTest {
 
     [Theory]
     [MemberData(nameof(TestPropertySetterInArrayData))]
-    public void TestPropertySetterInArray(string fieldName, Types.Types type, Cardinality card) {
+    public void TestPropertySetterInArray(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -137,11 +129,7 @@ public class DublinCoreTest {
 
     [Theory]
     [MemberData(nameof(TestRandomPropertySetterInArrayData))]
-    public void TestRandomPropertySetterInArray(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
+    public void TestRandomPropertySetterInArray(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -154,18 +142,18 @@ public class DublinCoreTest {
 
     static IEnumerable<object[]> InitializeParameters() {
         return JavaCompat.StreamOf(
-            new object[] { "contributor", Types.Types.ProperName, Cardinality.Bag },
-            new object[] { "coverage", Types.Types.Text, Cardinality.Simple },
-            new object[] { "creator", Types.Types.ProperName, Cardinality.Seq },
-            new object[] { "date", Types.Types.Date, Cardinality.Seq },
-            new object[] { "format", Types.Types.MIMEType, Cardinality.Simple },
-            new object[] { "identifier", Types.Types.Text, Cardinality.Simple },
-            new object[] { "language", Types.Types.Locale, Cardinality.Bag },
-            new object[] { "publisher", Types.Types.ProperName, Cardinality.Bag },
-            new object[] { "relation", Types.Types.Text, Cardinality.Bag },
-            new object[] { "source", Types.Types.Text, Cardinality.Simple },
-            new object[] { "subject", Types.Types.Text, Cardinality.Bag },
-            new object[] { "type", Types.Types.Text, Cardinality.Bag }
+            new object[] { "contributor", XmpType.ProperName, Cardinality.Bag },
+            new object[] { "coverage", XmpType.Text, Cardinality.Simple },
+            new object[] { "creator", XmpType.ProperName, Cardinality.Seq },
+            new object[] { "date", XmpType.Date, Cardinality.Seq },
+            new object[] { "format", XmpType.MIMEType, Cardinality.Simple },
+            new object[] { "identifier", XmpType.Text, Cardinality.Simple },
+            new object[] { "language", XmpType.Locale, Cardinality.Bag },
+            new object[] { "publisher", XmpType.ProperName, Cardinality.Bag },
+            new object[] { "relation", XmpType.Text, Cardinality.Bag },
+            new object[] { "source", XmpType.Text, Cardinality.Simple },
+            new object[] { "subject", XmpType.Text, Cardinality.Bag },
+            new object[] { "type", XmpType.Text, Cardinality.Bag }
         );
     }
 
@@ -174,7 +162,7 @@ public class DublinCoreTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -185,7 +173,7 @@ public class DublinCoreTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -196,7 +184,7 @@ public class DublinCoreTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -207,7 +195,7 @@ public class DublinCoreTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -218,7 +206,7 @@ public class DublinCoreTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -229,7 +217,7 @@ public class DublinCoreTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -240,7 +228,7 @@ public class DublinCoreTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -251,7 +239,7 @@ public class DublinCoreTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -262,7 +250,7 @@ public class DublinCoreTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }

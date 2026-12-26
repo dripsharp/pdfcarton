@@ -589,7 +589,7 @@ static class Program {
                 "gsub",
                 "bengali-model",
                 Join(
-                    data.Language,
+                    data.Language.ToString().ToUpperInvariant(),
                     data.ActiveScriptName,
                     data.SupportedFeatures.OrderBy(value => value, StringComparer.Ordinal),
                     data.GetFeature("rphf").AllGlyphIdsForSubstitution.Count

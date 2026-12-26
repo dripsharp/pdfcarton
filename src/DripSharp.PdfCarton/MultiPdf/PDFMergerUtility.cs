@@ -292,11 +292,6 @@ public class PDFMergerUtility {
                 }
             }
         }
-        var destPageMode = destCatalog.PageMode;
-        if (destPageMode == null) {
-            var srcPageMode = srcCatalog.PageMode;
-            destCatalog.PageMode = srcPageMode;
-        }
         var srcLabels = srcCatalog.COSObject.GetCOSDictionary(COSName.PageLabels);
         if (srcLabels != null) {
             var destPageCount = destination.NumberOfPages;
@@ -1016,40 +1011,12 @@ public class PDFMergerUtility {
     }
 }
 
-public sealed class AcroFormMergeMode {
-    [JavaEnumName("JOIN_FORM_FIELDS_MODE")]
-    [JavaEnumOrdinal(0)]
-    public static readonly AcroFormMergeMode JoinFormFieldsMode = new AcroFormMergeMode();
-
-    [JavaEnumName("PDFBOX_LEGACY_MODE")]
-    [JavaEnumOrdinal(1)]
-    public static readonly AcroFormMergeMode PdfboxLegacyMode = new AcroFormMergeMode();
-
-    AcroFormMergeMode() { }
-
-    public static AcroFormMergeMode[] Values() => JavaCompat.EnumValues<AcroFormMergeMode>();
-
-    public static AcroFormMergeMode ValueOf(string name) =>
-        JavaCompat.EnumValueOf<AcroFormMergeMode>(name);
-
-    public override string ToString() => JavaCompat.EnumName(this);
+public enum AcroFormMergeMode {
+    JoinFormFieldsMode,
+    PdfboxLegacyMode,
 }
 
-public sealed class DocumentMergeMode {
-    [JavaEnumName("OPTIMIZE_RESOURCES_MODE")]
-    [JavaEnumOrdinal(0)]
-    public static readonly DocumentMergeMode OptimizeResourcesMode = new DocumentMergeMode();
-
-    [JavaEnumName("PDFBOX_LEGACY_MODE")]
-    [JavaEnumOrdinal(1)]
-    public static readonly DocumentMergeMode PdfboxLegacyMode = new DocumentMergeMode();
-
-    DocumentMergeMode() { }
-
-    public static DocumentMergeMode[] Values() => JavaCompat.EnumValues<DocumentMergeMode>();
-
-    public static DocumentMergeMode ValueOf(string name) =>
-        JavaCompat.EnumValueOf<DocumentMergeMode>(name);
-
-    public override string ToString() => JavaCompat.EnumName(this);
+public enum DocumentMergeMode {
+    OptimizeResourcesMode,
+    PdfboxLegacyMode,
 }

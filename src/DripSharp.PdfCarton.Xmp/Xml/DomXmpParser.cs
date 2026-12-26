@@ -270,20 +270,20 @@ public class DomXmpParser {
                         $"No type defined for {{{JavaCompat.XmlNodeNamespaceUri(attr)}}}{attr.LocalName}"
                     );
                 }
-                type = TypeMapping.CreatePropertyType(Types.Types.Text, Cardinality.Simple);
+                type = TypeMapping.CreatePropertyType(XmpType.Text, Cardinality.Simple);
             } else {
-                if (!type.Type.IsSimple || type.Card().IsArray || type.Type == Types.Types.LangAlt) {
+                if (!type.Type.IsSimple() || type.Card().IsArray() || type.Type == XmpType.LangAlt) {
                     if (this.strictParsing) {
                         throw new XmpParsingException(
                             XmpErrorType.InvalidType,
-                            $"The type '{JavaCompat.EnumName(type.Type)}' in '{JavaCompat.XmlNodePrefix(attr)}:{attr.LocalName}={attr.Value}' is a structured or array type, but attributes are simple types"
+                            $"The type '{type.Type}' in '{JavaCompat.XmlNodePrefix(attr)}:{attr.LocalName}={attr.Value}' is a structured or array type, but attributes are simple types"
                         );
                     }
                     if (attr.Value.Length == 0) {
                         schema.RemoveAttribute(attr.LocalName);
                         return;
                     }
-                    type = TypeMapping.CreatePropertyType(Types.Types.Text, Cardinality.Simple);
+                    type = TypeMapping.CreatePropertyType(XmpType.Text, Cardinality.Simple);
                 }
             }
             try {
@@ -356,21 +356,21 @@ public class DomXmpParser {
                         $"No type defined for {{{@namespace}}}{name}"
                     );
                 }
-                ManageSimpleType(xmp, property, Types.Types.Text, container);
+                ManageSimpleType(xmp, property, XmpType.Text, container);
             } else {
-                if (type.Type == Types.Types.LangAlt) {
+                if (type.Type == XmpType.LangAlt) {
                     ManageLangAlt(xmp, property, container);
                 } else {
-                    if (type.Card().IsArray) {
+                    if (type.Card().IsArray()) {
                         ManageArray(xmp, property, type, container);
                     } else {
-                        if (type.Type.IsSimple) {
+                        if (type.Type.IsSimple()) {
                             ManageSimpleType(xmp, property, type.Type, container);
                         } else {
-                            if (type.Type.IsStructured) {
+                            if (type.Type.IsStructured()) {
                                 ManageStructuredType(xmp, property, prefix, container);
                             } else {
-                                if (type.Type == Types.Types.DefinedType) {
+                                if (type.Type == XmpType.DefinedType) {
                                     ManageDefinedType(xmp, property, prefix, container);
                                 }
                             }
@@ -461,7 +461,7 @@ public class DomXmpParser {
     void ManageSimpleType(
         XMPMetadata xmp,
         XmlElement property,
-        Types.Types type,
+        XmpType type,
         ComplexPropertyContainer container
     ) {
         var tm = xmp.TypeMapping;
@@ -491,7 +491,7 @@ public class DomXmpParser {
                     return;
                 }
                 if (firstChild is XmlText) {
-                    ManageSimpleType(xmp, property, Types.Types.Text, container);
+                    ManageSimpleType(xmp, property, XmpType.Text, container);
                     return;
                 }
             }
@@ -510,7 +510,7 @@ public class DomXmpParser {
                 $"Invalid array definition, expecting {type.Card()} and found {whatFound} [prefix={prefix}; name={name}]"
             );
         }
-        if (this.strictParsing && bagOrSeq.LocalName != JavaCompat.EnumName(type.Card())) {
+        if (this.strictParsing && bagOrSeq.LocalName != type.Card().ToString()) {
             throw new XmpParsingException(
                 XmpErrorType.Format,
                 $"Invalid array type, expecting {type.Card()} and found {bagOrSeq.LocalName} [prefix={prefix}; name={name}]"
@@ -532,7 +532,7 @@ public class DomXmpParser {
         ManageArray(
             xmp,
             property,
-            TypeMapping.CreatePropertyType(Types.Types.LangAlt, Cardinality.Alt),
+            TypeMapping.CreatePropertyType(XmpType.LangAlt, Cardinality.Alt),
             container
         );
     }
@@ -561,7 +561,7 @@ public class DomXmpParser {
         XMPMetadata xmp,
         XmlQualifiedName descriptor,
         XmlElement liElement,
-        Types.Types type
+        XmpType type
     ) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         if (DomHelper.IsParseTypeResource(liElement)) {
@@ -585,7 +585,7 @@ public class DomXmpParser {
         }
         var text = liElement.InnerText;
         var tm = xmp.TypeMapping;
-        if (type.IsSimple) {
+        if (type.IsSimple()) {
             AbstractField af = tm.InstanciateSimpleProperty(
                 descriptor.Namespace,
                 JavaCompat.XmlQualifiedNamePrefix(descriptor),
@@ -608,7 +608,7 @@ public class DomXmpParser {
         }
         LoadAttributes(af2, liElement);
         PropertiesDescription pm;
-        if (type.IsStructured) {
+        if (type.IsStructured()) {
             pm = tm.GetStructuredPropMapping(type);
         } else {
             pm = tm.GetDefinedDescriptionByNamespace(
@@ -683,7 +683,7 @@ public class DomXmpParser {
         ast.SetNamespace(JavaCompat.XmlNodeNamespaceUri(firstLiDescriptionElementChild));
         ast.SetPrefix(JavaCompat.XmlNodePrefix(firstLiDescriptionElementChild));
         PropertiesDescription pm;
-        if (tt.IsStructured) {
+        if (tt.IsStructured()) {
             pm = tm.GetStructuredPropMapping(tt);
         } else {
             pm = tm.GetDefinedDescriptionByNamespace(
@@ -703,9 +703,9 @@ public class DomXmpParser {
                         $"Type '{prefix}:{name}' not defined in {JavaCompat.XmlNodeNamespaceUri(liDescriptionElementChild)}"
                     );
                 }
-                type = TypeMapping.CreatePropertyType(Types.Types.Text, Cardinality.Simple);
+                type = TypeMapping.CreatePropertyType(XmpType.Text, Cardinality.Simple);
             }
-            if (type.Card().IsArray) {
+            if (type.Card().IsArray()) {
                 var array = tm.CreateArrayProperty(@namespace, prefix, name, type.Card());
                 ast.Container.AddProperty(array);
                 var bagOrSeq = DomHelper.GetUniqueElementChild(liDescriptionElementChild);
@@ -717,7 +717,7 @@ public class DomXmpParser {
                     }
                 }
             } else {
-                if (type.Type.IsSimple) {
+                if (type.Type.IsSimple()) {
                     var sp = tm.InstanciateSimpleProperty(
                         @namespace,
                         prefix,
@@ -728,7 +728,7 @@ public class DomXmpParser {
                     LoadAttributes(sp, liDescriptionElementChild);
                     ast.Container.AddProperty(sp);
                 } else {
-                    if (type.Type.IsStructured) {
+                    if (type.Type.IsStructured()) {
                         var inner = InstanciateStructured(tm, type.Type, name, (string)null);
                         inner.SetNamespace(@namespace);
                         inner.SetPrefix(prefix);
@@ -931,15 +931,15 @@ public class DomXmpParser {
 
     AbstractStructuredType InstanciateStructured(
         TypeMapping tm,
-        Types.Types type,
+        XmpType type,
         string name,
         string structuredNamespace
     ) {
         try {
-            if (type.IsStructured) {
+            if (type.IsStructured()) {
                 return tm.InstanciateStructuredType(type, name);
             } else {
-                if (type.IsDefined) {
+                if (type == XmpType.DefinedType) {
                     return tm.InstanciateDefinedType(name, structuredNamespace);
                 } else {
                     throw new XmpParsingException(
@@ -1014,7 +1014,7 @@ public class DomXmpParser {
                 var tt = ctype.Type;
                 ast =
                     InstanciateStructured(tm, tt, qName.Name, JavaCompat.XmlNodeNamespaceUri(attr));
-                if (tt.IsStructured) {
+                if (tt.IsStructured()) {
                     pm = tm.GetStructuredPropMapping(tt);
                 } else {
                     pm = tm.GetDefinedDescriptionByNamespace(
@@ -1032,19 +1032,19 @@ public class DomXmpParser {
                             $"No type defined for {{{JavaCompat.XmlNodeNamespaceUri(attr)}}}{attr.LocalName}"
                         );
                     }
-                    type = TypeMapping.CreatePropertyType(Types.Types.Text, Cardinality.Simple);
+                    type = TypeMapping.CreatePropertyType(XmpType.Text, Cardinality.Simple);
                 } else {
-                    if (!type.Type.IsSimple || type.Card().IsArray || type.Type == Types.Types.LangAlt) {
+                    if (!type.Type.IsSimple() || type.Card().IsArray() || type.Type == XmpType.LangAlt) {
                         if (this.strictParsing) {
                             throw new XmpParsingException(
                                 XmpErrorType.InvalidType,
-                                $"The type '{JavaCompat.EnumName(type.Type)}' in '{JavaCompat.XmlNodePrefix(attr)}:{attr.LocalName}={attr.Value}' is a structured or array type, but attributes are simple types"
+                                $"The type '{type.Type}' in '{JavaCompat.XmlNodePrefix(attr)}:{attr.LocalName}={attr.Value}' is a structured or array type, but attributes are simple types"
                             );
                         }
                         if (attr.Value.Length == 0) {
                             continue;
                         }
-                        type = TypeMapping.CreatePropertyType(Types.Types.Text, Cardinality.Simple);
+                        type = TypeMapping.CreatePropertyType(XmpType.Text, Cardinality.Simple);
                     }
                 }
                 var asp = tm.InstanciateSimpleProperty(

@@ -35,7 +35,7 @@ sealed class FileSystemFontProvider : FontProvider {
     internal class FSFontInfo : FontInfo {
         internal readonly string postScriptName = null;
 
-        internal readonly FontFormat format = null;
+        internal readonly FontFormat format;
 
         internal readonly CIDSystemInfo cidSystemInfo = null;
 
@@ -104,14 +104,14 @@ sealed class FileSystemFontProvider : FontProvider {
                     return cached;
                 } else {
                     IFontBoxFont font;
-                    switch (JavaCompat.EnumOrdinal(this.format)) {
-                        case 2:
+                    switch (this.format) {
+                        case FontFormat.Pfb:
                             font = GetType1Font(this.postScriptName, this.file);
                             break;
-                        case 0:
+                        case FontFormat.Ttf:
                             font = GetTrueTypeFont(this.postScriptName, this.file);
                             break;
-                        case 1:
+                        case FontFormat.Otf:
                             font = GetOTFFont(this.postScriptName, this.file);
                             break;
                         default:
@@ -349,10 +349,20 @@ sealed class FileSystemFontProvider : FontProvider {
         }
     }
 
+    // Cache files have the format in capitals, also those written by earlier versions and by PDFBox.
+    internal static string ToCacheName(FontFormat format) => format.ToString().ToUpperInvariant();
+
+    internal static FontFormat ParseCacheName(string name) => name switch {
+        "TTF" => FontFormat.Ttf,
+        "OTF" => FontFormat.Otf,
+        "PFB" => FontFormat.Pfb,
+        _ => throw new ArgumentException($"There is no font format named '{name}'.", nameof(name)),
+    };
+
     void WriteFontInfo(TextWriter writer, FSFontInfo fontInfo) {
         writer.Write(JavaCompat.StringTrim(fontInfo.postScriptName));
         writer.Write("|");
-        writer.Write(fontInfo.format.ToString());
+        writer.Write(ToCacheName(fontInfo.format));
         writer.Write("|");
         if (fontInfo.cidSystemInfo != null) {
             writer.Write(
@@ -428,7 +438,6 @@ sealed class FileSystemFontProvider : FontProvider {
                             continue;
                         }
                         string postScriptName;
-                        FontFormat format;
                         CIDSystemInfo cidSystemInfo = null;
                         int usWeightClass = -1;
                         int sFamilyClass = -1;
@@ -440,7 +449,7 @@ sealed class FileSystemFontProvider : FontProvider {
                         string hash = "";
                         long lastModified = 0;
                         postScriptName = parts[0];
-                        format = FontFormat.ValueOf(parts[1]);
+                        var format = ParseCacheName(parts[1]);
                         if (parts[2].Length > 0) {
                             var ros = JavaCompat.StringSplit(parts[2], "-", 0);
                             cidSystemInfo =
@@ -561,16 +570,9 @@ sealed class FileSystemFontProvider : FontProvider {
     }
 
     void AddTrueTypeFont(JavaFile ttfFile) {
-        FontFormat fontFormat = null;
+        var isOtf = ttfFile.ToString().EndsWith(".otf", StringComparison.OrdinalIgnoreCase);
         try {
-            TTFParser parser;
-            if (ttfFile.ToString().ToLowerInvariant().EndsWith(".otf", StringComparison.Ordinal)) {
-                fontFormat = FontFormat.Otf;
-                parser = new OTFParser(false);
-            } else {
-                fontFormat = FontFormat.Ttf;
-                parser = new TTFParser(false);
-            }
+            var parser = isOtf ? new OTFParser(false) : new TTFParser(false);
             var headers = parser.ParseTableHeaders(new RandomAccessReadBufferedFile(ttfFile));
             AddTrueTypeFontImpl(
                 headers,
@@ -581,7 +583,9 @@ sealed class FileSystemFontProvider : FontProvider {
             );
         } catch (IOException e) {
             LOG.LogWarning(e, "Could not load font file: {TtfFile}", ttfFile);
-            this.fontInfoList.Add(CreateFSIgnored(ttfFile, fontFormat, "*skipexception*"));
+            this.fontInfoList.Add(
+                CreateFSIgnored(ttfFile, isOtf ? FontFormat.Otf : FontFormat.Ttf, "*skipexception*")
+            );
         }
     }
 
@@ -657,7 +661,7 @@ sealed class FileSystemFontProvider : FontProvider {
                     if (LOG.IsEnabled(LogLevel.Trace)) {
                         LOG.LogTrace(
                             "{Format}: '{Name}' / '{FontFamily}' / '{FontSubFamily}'",
-                            JavaCompat.EnumName(format),
+                            ToCacheName(format),
                             name,
                             fontHeaders.FontFamily,
                             fontHeaders.FontSubFamily
@@ -735,7 +739,7 @@ sealed class FileSystemFontProvider : FontProvider {
     public override string ToDebugString() {
         var sb = new StringBuilder();
         foreach (var info in this.fontInfoList) {
-            sb.Append(JavaCompat.StringValueOf(info.Format));
+            sb.Append(ToCacheName(info.Format));
             sb.Append(": ");
             sb.Append(info.PostScriptName);
             sb.Append(": ");

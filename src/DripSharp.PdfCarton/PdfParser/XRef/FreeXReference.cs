@@ -28,7 +28,7 @@ public class FreeXReference : AbstractXReference {
     public override long ThirdColumnValue => ReferencedKey.Generation;
 
     public override string ToString() {
-        return $"FreeReference{{key={this.key}, nextFreeObject={this.nextFreeObject}, type={Type.NumericValue} }}";
+        return $"FreeReference{{key={this.key}, nextFreeObject={this.nextFreeObject}, type={(int)Type} }}";
     }
 
     static FreeXReference() {

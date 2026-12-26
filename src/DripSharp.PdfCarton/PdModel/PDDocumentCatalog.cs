@@ -248,42 +248,30 @@ public class PDDocumentCatalog : ICOSObjectable {
 
     public virtual PageMode PageMode {
         get {
-            var mode = this.root.GetNameAsString(COSName.PageMode);
-            if (mode != null) {
-                try {
-                    return PageMode.FromString(mode);
-                } catch (ArgumentException e) {
-                    LOG.LogDebug(
-                        e,
-                        "Invalid PageMode used '{Mode}' - setting to PageMode.USE_NONE",
-                        mode
-                    );
-                    return PageMode.UseNone;
-                }
-            } else {
-                return PageMode.UseNone;
+            var name = this.root.GetNameAsString(COSName.PageMode);
+            if (PageModeExtensions.TryParse(name, out var mode)) {
+                return mode;
             }
+            if (name != null) {
+                LOG.LogDebug("Invalid PageMode used '{Mode}' - using UseNone", name);
+            }
+            return PageMode.UseNone;
         }
-        set => this.root.SetName(COSName.PageMode, value.StringValue);
+        set => this.root.SetName(COSName.PageMode, value.ToPdfName());
     }
 
     public virtual PageLayout PageLayout {
         get {
-            var mode = this.root.GetNameAsString(COSName.PageLayout);
-            if (mode != null && mode.Length != 0) {
-                try {
-                    return PageLayout.FromString(mode);
-                } catch (ArgumentException e) {
-                    LOG.LogWarning(
-                        e,
-                        "Invalid PageLayout used '{Mode}' - returning PageLayout.SINGLE_PAGE",
-                        mode
-                    );
-                }
+            var name = this.root.GetNameAsString(COSName.PageLayout);
+            if (EnumNames.TryParse(name, out PageLayout layout)) {
+                return layout;
+            }
+            if (!string.IsNullOrEmpty(name)) {
+                LOG.LogWarning("Invalid PageLayout used '{Mode}' - using SinglePage", name);
             }
             return PageLayout.SinglePage;
         }
-        set => this.root.SetName(COSName.PageLayout, value.StringValue);
+        set => this.root.SetName(COSName.PageLayout, value.ToString());
     }
 
     public virtual PDURIDictionary URI {

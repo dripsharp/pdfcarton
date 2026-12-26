@@ -11,19 +11,19 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
 
 [StructuredType("http://ns.adobe.com/xap/1.0/t/pg/", "xmpTPg")]
 public class XMPageTextSchema : XMPSchema {
-    [PropertyType("Dimensions", "Simple")]
+    [PropertyType(XmpType.Dimensions, Cardinality.Simple)]
     public const string MaxPageSizeKey = "MaxPageSize";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string NPagesKey = "NPages";
 
-    [PropertyType("Text", "Seq")]
+    [PropertyType(XmpType.Text, Cardinality.Seq)]
     public const string PlatenamesKey = "PlateNames";
 
-    [PropertyType("Colorant", "Seq")]
+    [PropertyType(XmpType.Colorant, Cardinality.Seq)]
     public const string ColorantsKey = "Colorants";
 
-    [PropertyType("Font", "Bag")]
+    [PropertyType(XmpType.Font, Cardinality.Bag)]
     public const string FontsKey = "Fonts";
 
     public XMPageTextSchema(XMPMetadata metadata) : base(metadata) { }

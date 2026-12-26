@@ -88,36 +88,36 @@ public class Type2CharString : Type1CharString {
             AddCommand(numbers, command);
             return Array.Empty<IConvertible>();
         }
-        switch (JavaCompat.EnumOrdinal(type2KeyWord)) {
-            case 0:
-            case 35:
-            case 1:
-            case 40:
-            case 36:
-            case 37:
+        switch (type2KeyWord) {
+            case Type2KeyWord.Hstem:
+            case Type2KeyWord.Hstemhm:
+            case Type2KeyWord.Vstem:
+            case Type2KeyWord.Vstemhm:
+            case Type2KeyWord.Hintmask:
+            case Type2KeyWord.Cntrmask:
                 numbers = ClearStack(numbers, (numbers.Count % 2) != 0);
                 ExpandStemHints(
                     numbers,
                     type2KeyWord == Type2KeyWord.Hstem || type2KeyWord == Type2KeyWord.Hstemhm
                 );
                 break;
-            case 39:
-            case 2:
+            case Type2KeyWord.Hmoveto:
+            case Type2KeyWord.Vmoveto:
                 numbers = ClearStack(numbers, numbers.Count > 1);
                 MarkPath();
                 AddCommand(numbers, command);
                 break;
-            case 3:
+            case Type2KeyWord.Rlineto:
                 AddCommandList(Split(numbers, 2), command);
                 break;
-            case 4:
-            case 5:
+            case Type2KeyWord.Hlineto:
+            case Type2KeyWord.Vlineto:
                 AddAlternatingLine(numbers, type2KeyWord == Type2KeyWord.Hlineto);
                 break;
-            case 6:
+            case Type2KeyWord.Rrcurveto:
                 AddCommandList(Split(numbers, 6), command);
                 break;
-            case 34:
+            case Type2KeyWord.Endchar:
                 numbers = ClearStack(numbers, numbers.Count == 5 || numbers.Count == 1);
                 CloseCharString2Path();
                 if (numbers.Count == 4) {
@@ -127,16 +127,16 @@ public class Type2CharString : Type1CharString {
                     AddCommand(numbers, command);
                 }
                 break;
-            case 38:
+            case Type2KeyWord.Rmoveto:
                 numbers = ClearStack(numbers, numbers.Count > 2);
                 MarkPath();
                 AddCommand(numbers, command);
                 break;
-            case 48:
-            case 47:
+            case Type2KeyWord.Hvcurveto:
+            case Type2KeyWord.Vhcurveto:
                 AddAlternatingCurve(numbers, type2KeyWord == Type2KeyWord.Hvcurveto);
                 break;
-            case 30:
+            case Type2KeyWord.Hflex:
                 if (numbers.Count >= 7) {
                     var first =
                         JavaCompat.AsList(numbers[0], 0, numbers[1], numbers[2], numbers[3], 0);
@@ -154,7 +154,7 @@ public class Type2CharString : Type1CharString {
                     );
                 }
                 break;
-            case 31: {
+            case Type2KeyWord.Flex: {
                 var first = JavaCompat.SubList(numbers, 0, 6);
                 var second = JavaCompat.SubList(numbers, 6, 12);
                 AddCommandList(
@@ -163,7 +163,7 @@ public class Type2CharString : Type1CharString {
                 );
                 break;
             }
-            case 32:
+            case Type2KeyWord.Hflex1:
                 if (numbers.Count >= 9) {
                     var first = JavaCompat.AsList(
                         numbers[0],
@@ -181,7 +181,7 @@ public class Type2CharString : Type1CharString {
                     );
                 }
                 break;
-            case 33: {
+            case Type2KeyWord.Flex1: {
                 int dx = 0;
                 int dy = 0;
                 for (int i = 0; i < 5; i++) {
@@ -204,7 +204,7 @@ public class Type2CharString : Type1CharString {
                 );
                 break;
             }
-            case 41:
+            case Type2KeyWord.Rcurveline:
                 if (numbers.Count >= 2) {
                     AddCommandList(
                         Split(JavaCompat.SubList(numbers, 0, numbers.Count - 2), 6),
@@ -216,7 +216,7 @@ public class Type2CharString : Type1CharString {
                     );
                 }
                 break;
-            case 42:
+            case Type2KeyWord.Rlinecurve:
                 if (numbers.Count >= 6) {
                     AddCommandList(
                         Split(JavaCompat.SubList(numbers, 0, numbers.Count - 6), 2),
@@ -228,8 +228,8 @@ public class Type2CharString : Type1CharString {
                     );
                 }
                 break;
-            case 44:
-            case 43:
+            case Type2KeyWord.Hhcurveto:
+            case Type2KeyWord.Vvcurveto:
                 AddCurve(numbers, type2KeyWord == Type2KeyWord.Hhcurveto);
                 break;
             default:

@@ -32,7 +32,7 @@ public class XmlResultParser {
     }
 
     XmlElement Validate(XmlDocument rdocument, JavaFile file, string name) {
-        var pdfType = Format.PdfA1b.Fname;
+        var pdfType = Format.PdfA1b.GetName();
         ValidationResult result;
         var before = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         try {

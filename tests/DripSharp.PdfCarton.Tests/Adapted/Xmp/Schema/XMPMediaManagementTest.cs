@@ -58,57 +58,49 @@ public class XMPMediaManagementTest {
         return JavaCompat.StreamOf(
             new object[] {
                 "DocumentID",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Uri),
+                XMPSchemaTester.CreatePropertyType(XmpType.URI),
                 "uuid:FB031973-5E75-11B2-8F06-E7F5C101C07A",
             },
             new object[] {
                 "Manager",
-                XMPSchemaTester.CreatePropertyType(Types.Types.AgentName),
+                XMPSchemaTester.CreatePropertyType(XmpType.AgentName),
                 "Raoul",
             },
-            new object[] {
-                "ManageTo",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Uri),
-                "uuid:36",
-            },
+            new object[] { "ManageTo", XMPSchemaTester.CreatePropertyType(XmpType.URI), "uuid:36" },
             new object[] {
                 "ManageUI",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Uri),
+                XMPSchemaTester.CreatePropertyType(XmpType.URI),
                 "uuid:3635",
             },
             new object[] {
                 "InstanceID",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Uri),
+                XMPSchemaTester.CreatePropertyType(XmpType.URI),
                 "uuid:42",
             },
             new object[] {
                 "OriginalDocumentID",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Text),
+                XMPSchemaTester.CreatePropertyType(XmpType.Text),
                 "uuid:142",
             },
             new object[] {
                 "RenditionParams",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Text),
+                XMPSchemaTester.CreatePropertyType(XmpType.Text),
                 "my params",
             },
-            new object[] {
-                "VersionID",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Text),
-                "14",
-            },
+            new object[] { "VersionID", XMPSchemaTester.CreatePropertyType(XmpType.Text), "14" },
             new object[] {
                 "Versions",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Version, Cardinality.Seq),
+                XMPSchemaTester.CreatePropertyType(XmpType.Version, Cardinality.Seq),
                 new string[] { "1", "2", "3" },
             },
             new object[] {
                 "History",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Text, Cardinality.Seq),
+                XMPSchemaTester.CreatePropertyType(XmpType.Text, Cardinality.Seq),
                 new string[] { "action 1", "action 2", "action 3" },
             },
             new object[] {
                 "Ingredients",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Text, Cardinality.Bag),
+                XMPSchemaTester.CreatePropertyType(XmpType.Text, Cardinality.Bag),
                 new string[] { "resource1", "resource2" },
             }
         );

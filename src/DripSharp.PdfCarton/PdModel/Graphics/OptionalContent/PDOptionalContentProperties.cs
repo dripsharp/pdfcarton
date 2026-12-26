@@ -5,10 +5,10 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System;
 using System.Collections.Generic;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdModel.Common;
-using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.OptionalContent;
 
@@ -94,11 +94,23 @@ public class PDOptionalContentProperties : ICOSObjectable {
         get {
             var d = D;
             var name = d.GetCOSName(COSName.BaseState, COSName.On);
-            return OptionalContentBaseState.ValueOf(name);
+            return name.Value.ToUpperInvariant() switch {
+                "ON" => OptionalContentBaseState.On,
+                "OFF" => OptionalContentBaseState.Off,
+                "UNCHANGED" => OptionalContentBaseState.Unchanged,
+                _ => throw new ArgumentException($"There is no base state named '{name.Value}'."),
+            };
         }
         set {
             var d = D;
-            d.SetItem(COSName.BaseState, value.Name);
+            d.SetItem(
+                COSName.BaseState,
+                value switch {
+                    OptionalContentBaseState.On => COSName.On,
+                    OptionalContentBaseState.Off => COSName.OFF,
+                    _ => COSName.Unchanged,
+                }
+            );
         }
     }
 
@@ -251,39 +263,8 @@ public class PDOptionalContentProperties : ICOSObjectable {
     COSBase ICOSObjectable.COSObject => COSObject;
 }
 
-public sealed class OptionalContentBaseState {
-    [JavaEnumName("ON")]
-    [JavaEnumOrdinal(0)]
-    public static readonly OptionalContentBaseState On = new OptionalContentBaseState(COSName.On);
-
-    [JavaEnumName("OFF")]
-    [JavaEnumOrdinal(1)]
-    public static readonly OptionalContentBaseState Off = new OptionalContentBaseState(COSName.OFF);
-
-    [JavaEnumName("UNCHANGED")]
-    [JavaEnumOrdinal(2)]
-    public static readonly OptionalContentBaseState Unchanged =
-        new OptionalContentBaseState(COSName.Unchanged);
-
-    internal readonly COSName name = null;
-
-    internal OptionalContentBaseState(COSName value) {
-        this.name = value;
-    }
-
-    public COSName Name => this.name;
-
-    public static OptionalContentBaseState ValueOf(COSName state) {
-        if (state == null) {
-            return On;
-        }
-        return ValueOf(state.Value.ToUpper());
-    }
-
-    public static OptionalContentBaseState[] Values() => JavaCompat.EnumValues<OptionalContentBaseState>();
-
-    public static OptionalContentBaseState ValueOf(string name) =>
-        JavaCompat.EnumValueOf<OptionalContentBaseState>(name);
-
-    public override string ToString() => JavaCompat.EnumName(this);
+public enum OptionalContentBaseState {
+    On,
+    Off,
+    Unchanged,
 }

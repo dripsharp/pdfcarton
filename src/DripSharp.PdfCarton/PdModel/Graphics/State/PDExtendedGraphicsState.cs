@@ -48,7 +48,7 @@ public class PDExtendedGraphicsState : ICOSObjectable {
                                 gs.LineDashPattern = LineDashPattern;
                             } else {
                                 if (key.Equals(COSName.Ri)) {
-                                    gs.RenderingIntent = RenderingIntent;
+                                    gs.RenderingIntent = RenderingIntent ?? gs.RenderingIntent;
                                 } else {
                                     if (key.Equals(COSName.Opm)) {
                                         var overprintMode = OverprintMode;
@@ -201,19 +201,13 @@ public class PDExtendedGraphicsState : ICOSObjectable {
         set => this.dict.SetItem(COSName.D, value.COSObject);
     }
 
-    public virtual RenderingIntent RenderingIntent {
+    /// <summary>The rendering intent; null if there is none.</summary>
+    public virtual RenderingIntent? RenderingIntent {
         get {
-            var ri = this.dict.GetNameAsString("RI");
-            if (ri != null) {
-                return RenderingIntent.FromString(ri);
-            } else {
-                return null;
-            }
+            var name = this.dict.GetNameAsString(COSName.Ri);
+            return name == null ? null : RenderingIntentExtensions.Parse(name);
         }
-    }
-
-    public virtual void SetRenderingIntent(string ri) {
-        this.dict.SetName("RI", ri);
+        set => this.dict.SetName(COSName.Ri, value?.ToString());
     }
 
     public virtual bool StrokingOverprintControl {

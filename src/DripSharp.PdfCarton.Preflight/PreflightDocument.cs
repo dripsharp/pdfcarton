@@ -21,7 +21,7 @@ public class PreflightDocument : PDDocument {
 
     PreflightContext context = null;
 
-    readonly Format specification = null;
+    readonly Format specification;
 
     public PreflightDocument(COSDocument doc, Format format)
         : this(doc, format, (PreflightConfiguration)null, (IRandomAccessRead)null) { }

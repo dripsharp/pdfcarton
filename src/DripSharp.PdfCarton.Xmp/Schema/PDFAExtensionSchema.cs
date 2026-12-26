@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
 
 [StructuredType("http://www.aiim.org/pdfa/ns/extension/", "pdfaExtension")]
 public class PDFAExtensionSchema : XMPSchema {
-    [PropertyType("PDFASchema", "Bag")]
+    [PropertyType(XmpType.PDFASchema, Cardinality.Bag)]
     public const string SchemasKey = "schemas";
 
     public PDFAExtensionSchema(XMPMetadata metadata) : base(metadata) { }

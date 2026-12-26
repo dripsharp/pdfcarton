@@ -9,43 +9,43 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 
 [StructuredType("http://ns.adobe.com/xap/1.0/g/", "xmpG")]
 public class ColorantType : AbstractStructuredType {
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string AKey = "A";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string BKey = "B";
 
-    [PropertyType("Real", "Simple")]
+    [PropertyType(XmpType.Real, Cardinality.Simple)]
     public const string LKey = "L";
 
-    [PropertyType("Real", "Simple")]
+    [PropertyType(XmpType.Real, Cardinality.Simple)]
     public const string BlackKey = "black";
 
-    [PropertyType("Real", "Simple")]
+    [PropertyType(XmpType.Real, Cardinality.Simple)]
     public const string CyanKey = "cyan";
 
-    [PropertyType("Real", "Simple")]
+    [PropertyType(XmpType.Real, Cardinality.Simple)]
     public const string MagentaKey = "magenta";
 
-    [PropertyType("Real", "Simple")]
+    [PropertyType(XmpType.Real, Cardinality.Simple)]
     public const string YellowKey = "yellow";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string BlueKey = "blue";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string GreenKey = "green";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string RedKey = "red";
 
-    [PropertyType("Choice", "Simple")]
+    [PropertyType(XmpType.Choice, Cardinality.Simple)]
     public const string ModeKey = "mode";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string SwatchNameKey = "swatchName";
 
-    [PropertyType("Choice", "Simple")]
+    [PropertyType(XmpType.Choice, Cardinality.Simple)]
     public const string TypeKey = "type";
 
     public ColorantType(XMPMetadata metadata) : base(metadata) { }

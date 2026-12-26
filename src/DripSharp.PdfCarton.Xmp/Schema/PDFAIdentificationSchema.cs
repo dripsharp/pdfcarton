@@ -16,16 +16,16 @@ public class PDFAIdentificationSchema : XMPSchema {
     static readonly ISet<string> VALID_VALUES =
         new HashSet<string>(JavaCompat.AsList("A", "B", "U", "e", "f"));
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string PartKey = "part";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string AmdKey = "amd";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string ConformanceKey = "conformance";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string RevKey = "rev";
 
     public PDFAIdentificationSchema(XMPMetadata metadata) : base(metadata) { }

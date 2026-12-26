@@ -9,13 +9,13 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 
 [StructuredType("http://ns.adobe.com/exif/1.0/", "exif")]
 public class DeviceSettingsType : AbstractStructuredType {
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string ColumnsKey = "Columns";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string RowsKey = "Rows";
 
-    [PropertyType("Text", "Seq")]
+    [PropertyType(XmpType.Text, Cardinality.Seq)]
     public const string SettingsKey = "Settings";
 
     public DeviceSettingsType(XMPMetadata metadata) : base(metadata) { }

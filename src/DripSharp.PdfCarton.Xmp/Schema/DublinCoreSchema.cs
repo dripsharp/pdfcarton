@@ -13,49 +13,49 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
 
 [StructuredType("http://purl.org/dc/elements/1.1/", "dc")]
 public class DublinCoreSchema : XMPSchema {
-    [PropertyType("Text", "Bag")]
+    [PropertyType(XmpType.Text, Cardinality.Bag)]
     public const string ContributorKey = "contributor";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string CoverageKey = "coverage";
 
-    [PropertyType("Text", "Seq")]
+    [PropertyType(XmpType.Text, Cardinality.Seq)]
     public const string CreatorKey = "creator";
 
-    [PropertyType("Date", "Seq")]
+    [PropertyType(XmpType.Date, Cardinality.Seq)]
     public const string DateKey = "date";
 
-    [PropertyType("LangAlt", "Simple")]
+    [PropertyType(XmpType.LangAlt, Cardinality.Simple)]
     public const string DescriptionKey = "description";
 
-    [PropertyType("MIMEType", "Simple")]
+    [PropertyType(XmpType.MIMEType, Cardinality.Simple)]
     public const string FormatKey = "format";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string IdentifierKey = "identifier";
 
-    [PropertyType("Text", "Bag")]
+    [PropertyType(XmpType.Text, Cardinality.Bag)]
     public const string LanguageKey = "language";
 
-    [PropertyType("Text", "Bag")]
+    [PropertyType(XmpType.Text, Cardinality.Bag)]
     public const string PublisherKey = "publisher";
 
-    [PropertyType("Text", "Bag")]
+    [PropertyType(XmpType.Text, Cardinality.Bag)]
     public const string RelationKey = "relation";
 
-    [PropertyType("LangAlt", "Simple")]
+    [PropertyType(XmpType.LangAlt, Cardinality.Simple)]
     public const string RightsKey = "rights";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string SourceKey = "source";
 
-    [PropertyType("Text", "Bag")]
+    [PropertyType(XmpType.Text, Cardinality.Bag)]
     public const string SubjectKey = "subject";
 
-    [PropertyType("LangAlt", "Simple")]
+    [PropertyType(XmpType.LangAlt, Cardinality.Simple)]
     public const string TitleKey = "title";
 
-    [PropertyType("Text", "Bag")]
+    [PropertyType(XmpType.Text, Cardinality.Bag)]
     public const string TypeKey = "type";
 
     public DublinCoreSchema(XMPMetadata metadata) : base(metadata) { }

@@ -35,15 +35,15 @@ public class DeviceColorSpaceHelper : StandardColorSpaceHelper {
     protected internal override void ProcessIndexedColorSpace(PDColorSpace colorSpace) {
         var indexed = (PDIndexed)colorSpace;
         var baseColorSpace = indexed.BaseColorSpace;
-        var colorSpaces = ColorSpaces.ValueOf(baseColorSpace.Name);
-        switch (JavaCompat.EnumOrdinal(colorSpaces)) {
-            case 4:
-            case 5:
-            case 6:
+        var colorSpaces = EnumNames.Parse<ColorSpaces>(baseColorSpace.Name);
+        switch (colorSpaces) {
+            case ColorSpaces.Indexed:
+            case ColorSpaces.I:
+            case ColorSpaces.Pattern:
                 base.Context.AddValidationError(
                     new ValidationResult.ValidationError(
                         PreflightConstants.ErrorGraphicInvalidColorSpaceForbidden,
-                        $"{colorSpaces.Label} ColorSpace is forbidden"
+                        $"{colorSpaces} ColorSpace is forbidden"
                     )
                 );
                 break;

@@ -12,49 +12,49 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 
 [StructuredType("http://ns.adobe.com/xap/1.0/sType/ResourceRef#", "stRef")]
 public class ResourceRefType : AbstractStructuredType {
-    [PropertyType("URI", "Simple")]
+    [PropertyType(XmpType.URI, Cardinality.Simple)]
     public const string DocumentIdKey = "documentID";
 
-    [PropertyType("URI", "Simple")]
+    [PropertyType(XmpType.URI, Cardinality.Simple)]
     public const string FilePathKey = "filePath";
 
-    [PropertyType("URI", "Simple")]
+    [PropertyType(XmpType.URI, Cardinality.Simple)]
     public const string InstanceIdKey = "instanceID";
 
-    [PropertyType("Date", "Simple")]
+    [PropertyType(XmpType.Date, Cardinality.Simple)]
     public const string LastModifyDateKey = "lastModifyDate";
 
-    [PropertyType("URI", "Simple")]
+    [PropertyType(XmpType.URI, Cardinality.Simple)]
     public const string ManageToKey = "manageTo";
 
-    [PropertyType("URI", "Simple")]
+    [PropertyType(XmpType.URI, Cardinality.Simple)]
     public const string ManageUiKey = "manageUI";
 
-    [PropertyType("AgentName", "Simple")]
+    [PropertyType(XmpType.AgentName, Cardinality.Simple)]
     public const string ManagerKey = "manager";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string ManagerVariantKey = "managerVariant";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string PartMappingKey = "partMapping";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string RenditionParamsKey = "renditionParams";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string VersionIdKey = "versionID";
 
-    [PropertyType("Choice", "Simple")]
+    [PropertyType(XmpType.Choice, Cardinality.Simple)]
     public const string MaskMarkersKey = "maskMarkers";
 
-    [PropertyType("RenditionClass", "Simple")]
+    [PropertyType(XmpType.RenditionClass, Cardinality.Simple)]
     public const string RenditionClassKey = "renditionClass";
 
-    [PropertyType("Part", "Simple")]
+    [PropertyType(XmpType.Part, Cardinality.Simple)]
     public const string FromPartKey = "fromPart";
 
-    [PropertyType("Part", "Simple")]
+    [PropertyType(XmpType.Part, Cardinality.Simple)]
     public const string ToPartKey = "toPart";
 
     public const string AlternatePathsKey = "alternatePaths";
@@ -259,7 +259,7 @@ public class ResourceRefType : AbstractStructuredType {
         }
         var tm = Metadata.TypeMapping;
         var tt =
-            (TextType)tm.InstanciateSimpleProperty((string)null, "rdf", "li", value, Types.Text);
+            (TextType)tm.InstanciateSimpleProperty((string)null, "rdf", "li", value, XmpType.Text);
         seq.AddProperty(tt);
     }
 

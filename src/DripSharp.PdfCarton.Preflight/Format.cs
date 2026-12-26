@@ -5,30 +5,20 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
-using DripSharp.Runtime;
+using System;
 
 namespace DripSharp.PdfCarton.Preflight;
 
-public sealed class Format {
-    [JavaEnumName("PDF_A1B")]
-    [JavaEnumOrdinal(0)]
-    public static readonly Format PdfA1b = new Format("PDF/A1-b");
+public enum Format {
+    PdfA1b,
+    PdfA1a,
+}
 
-    [JavaEnumName("PDF_A1A")]
-    [JavaEnumOrdinal(1)]
-    public static readonly Format PdfA1a = new Format("PDF/A1-a");
-
-    readonly string fname = null;
-
-    Format(string name) {
-        this.fname = name;
-    }
-
-    public string Fname => this.fname;
-
-    public static Format[] Values() => JavaCompat.EnumValues<Format>();
-
-    public static Format ValueOf(string name) => JavaCompat.EnumValueOf<Format>(name);
-
-    public override string ToString() => JavaCompat.EnumName(this);
+public static class FormatExtensions {
+    /// <summary>The name of the standard, such as "PDF/A1-b".</summary>
+    public static string GetName(this Format format) => format switch {
+        Format.PdfA1b => "PDF/A1-b",
+        Format.PdfA1a => "PDF/A1-a",
+        _ => throw new ArgumentOutOfRangeException(nameof(format), format, null),
+    };
 }

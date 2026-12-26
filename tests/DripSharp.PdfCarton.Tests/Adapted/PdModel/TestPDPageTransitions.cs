@@ -26,14 +26,10 @@ public class TestPDPageTransitions {
             )
         )) {
             var firstTransition = doc.Pages.Get(0).Transition;
-            JavaAssertions.Equal(
-                JavaCompat.EnumName(PDTransitionStyle.Glitter),
-                firstTransition.Style,
-                null
-            );
+            JavaAssertions.Equal(PDTransitionStyle.Glitter, firstTransition.Style, null);
             JavaAssertions.Equal((float)2, firstTransition.Duration, null, (float)0);
             JavaAssertions.Equal(
-                PDTransitionDirection.TopLeftToBottomRight.COSBase,
+                PDTransitionDirection.TopLeftToBottomRight,
                 firstTransition.Direction,
                 null
             );
@@ -47,7 +43,7 @@ public class TestPDPageTransitions {
             var page = new PDPage();
             document.AddPage(page);
             var transition = new PDTransition(PDTransitionStyle.Fly);
-            transition.SetDirection(PDTransitionDirection.None);
+            transition.Direction = PDTransitionDirection.None;
             transition.FlyScale = 0.5F;
             page.SetTransition(transition, 2);
             document.Save(baos);
@@ -56,17 +52,9 @@ public class TestPDPageTransitions {
         using (var doc = Loader.LoadPDF(baos.ToArray())) {
             var page = doc.Pages.Get(0);
             var loadedTransition = page.Transition;
-            JavaAssertions.Equal(
-                JavaCompat.EnumName(PDTransitionStyle.Fly),
-                loadedTransition.Style,
-                null
-            );
+            JavaAssertions.Equal(PDTransitionStyle.Fly, loadedTransition.Style, null);
             JavaAssertions.Equal((float)2, page.COSObject.GetFloat(COSName.Dur), null, (float)0);
-            JavaAssertions.Equal(
-                PDTransitionDirection.None.COSBase,
-                loadedTransition.Direction,
-                null
-            );
+            JavaAssertions.Equal(PDTransitionDirection.None, loadedTransition.Direction, null);
         }
     }
 }

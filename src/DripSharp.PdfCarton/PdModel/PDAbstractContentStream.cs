@@ -898,7 +898,7 @@ public abstract class PDAbstractContentStream : IDisposable {
     }
 
     public virtual void SetRenderingMode(RenderingMode rm) {
-        WriteOperand(rm.IntValue);
+        WriteOperand((int)rm);
         WriteOperator(OperatorName.SetTextRenderingmode);
     }
 

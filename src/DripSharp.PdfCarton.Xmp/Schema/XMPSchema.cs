@@ -67,11 +67,7 @@ public class XMPSchema : AbstractStructuredType {
         }
     }
 
-    void SetSpecifiedSimpleTypeProperty(
-        Types.Types type,
-        string qualifiedName,
-        object propertyValue
-    ) {
+    void SetSpecifiedSimpleTypeProperty(XmpType type, string qualifiedName, object propertyValue) {
         if (propertyValue == null) {
             foreach (var child in Container.AllProperties) {
                 if (child.PropertyName == qualifiedName) {
@@ -123,7 +119,7 @@ public class XMPSchema : AbstractStructuredType {
     }
 
     public virtual void SetTextPropertyValue(string qualifiedName, string propertyValue) {
-        SetSpecifiedSimpleTypeProperty(Types.Types.Text, qualifiedName, propertyValue);
+        SetSpecifiedSimpleTypeProperty(XmpType.Text, qualifiedName, propertyValue);
     }
 
     public virtual void SetTextPropertyValueAsSimple(string simpleName, string propertyValue) {
@@ -181,7 +177,7 @@ public class XMPSchema : AbstractStructuredType {
     }
 
     public virtual void SetDatePropertyValue(string qualifiedName, DateTimeOffset? date) {
-        SetSpecifiedSimpleTypeProperty(Types.Types.Date, qualifiedName, date);
+        SetSpecifiedSimpleTypeProperty(XmpType.Date, qualifiedName, date);
     }
 
     public virtual BooleanType GetBooleanProperty(string qualifiedName) {
@@ -221,7 +217,7 @@ public class XMPSchema : AbstractStructuredType {
     }
 
     public virtual void SetBooleanPropertyValue(string qualifiedName, bool? @bool) {
-        SetSpecifiedSimpleTypeProperty(Types.Types.Boolean, qualifiedName, @bool);
+        SetSpecifiedSimpleTypeProperty(XmpType.Boolean, qualifiedName, @bool);
     }
 
     public virtual IntegerType GetIntegerProperty(string qualifiedName) {
@@ -259,7 +255,7 @@ public class XMPSchema : AbstractStructuredType {
     }
 
     public virtual void SetIntegerPropertyValue(string qualifiedName, int? intValue) {
-        SetSpecifiedSimpleTypeProperty(Types.Types.Integer, qualifiedName, intValue);
+        SetSpecifiedSimpleTypeProperty(XmpType.Integer, qualifiedName, intValue);
     }
 
     void RemoveUnqualifiedArrayValue(string arrayName, string fieldValue) {

@@ -12,7 +12,7 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Fonts.Ttf.Model;
 
 public class MapBackedGsubData : IGsubData {
-    readonly Language language = null;
+    readonly Language language;
 
     readonly string activeScriptName = null;
 

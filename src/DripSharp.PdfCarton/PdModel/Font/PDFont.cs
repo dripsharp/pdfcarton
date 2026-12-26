@@ -56,7 +56,7 @@ public abstract class PDFont : ICOSObjectable, IPDFontLike {
         this.Dict = new COSDictionary();
         this.Dict.SetItem(COSName.Type, COSName.Font);
         this.toUnicodeCMap = null;
-        this.afmStandard14 = Standard14Fonts.GetAFM(baseFont.Name);
+        this.afmStandard14 = Standard14Fonts.GetAFM(baseFont.GetName());
         if (this.afmStandard14 == null) {
             throw new ArgumentException($"No AFM for font {baseFont}");
         }

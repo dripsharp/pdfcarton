@@ -9,28 +9,28 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 
 [StructuredType("http://ns.adobe.com/xap/1.0/sType/Font#", "stFnt")]
 public class FontType : AbstractStructuredType {
-    [PropertyType("Text", "Seq")]
+    [PropertyType(XmpType.Text, Cardinality.Seq)]
     public const string ChildFontFilesKey = "childFontFiles";
 
-    [PropertyType("Boolean", "Simple")]
+    [PropertyType(XmpType.Boolean, Cardinality.Simple)]
     public const string CompositeKey = "composite";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string FontFaceKey = "fontFace";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string FontFamilyKey = "fontFamily";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string FontFileNameKey = "fontFileName";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string FontNameKey = "fontName";
 
-    [PropertyType("Choice", "Simple")]
+    [PropertyType(XmpType.Choice, Cardinality.Simple)]
     public const string FontTypeKey = "fontType";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string VersionStringKey = "versionString";
 
     public FontType(XMPMetadata metadata) : base(metadata) { }

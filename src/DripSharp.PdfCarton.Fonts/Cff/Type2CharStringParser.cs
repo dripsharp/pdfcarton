@@ -14,13 +14,13 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class Type2CharStringParser {
-    static readonly int CALLSUBR = CharStringCommand.Key.Callsubr.HashValue;
+    const int CALLSUBR = (int)Type2KeyWord.Callsubr;
 
-    static readonly int CALLGSUBR = CharStringCommand.Key.Callgsubr.HashValue;
+    const int CALLGSUBR = (int)Type2KeyWord.Callgsubr;
 
-    static readonly int HINTMASK = CharStringCommand.Key.Hintmask.HashValue;
+    const int HINTMASK = (int)Type2KeyWord.Hintmask;
 
-    static readonly int CNTRMASK = CharStringCommand.Key.Cntrmask.HashValue;
+    const int CNTRMASK = (int)Type2KeyWord.Cntrmask;
 
     readonly string fontName = null;
 

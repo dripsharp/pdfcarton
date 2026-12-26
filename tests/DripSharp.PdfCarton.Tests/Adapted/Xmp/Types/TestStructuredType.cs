@@ -16,7 +16,7 @@ public class TestStructuredType : AbstractTypeTester {
         AbstractStructuredType structured,
         Type clz,
         string fieldName,
-        Types _
+        XmpType _
     ) {
         JavaAssertions.Null(structured.GetProperty(Support.TestPath("xmpbox", fieldName)), null);
         var get = Support.ReflectMethod(
@@ -33,7 +33,7 @@ public class TestStructuredType : AbstractTypeTester {
         AbstractStructuredType structured,
         Type clz,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         InternalTestSettingValue(structured, clz, Support.TestPath("xmpbox", fieldName), type);
     }
@@ -44,7 +44,7 @@ public class TestStructuredType : AbstractTypeTester {
         AbstractStructuredType structured,
         Type clz,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         InitializeSeed(new Tests.JavaRandom());
         for (int i = 0; i < AbstractTypeTester.RandLoopCount; i++) {
@@ -56,7 +56,7 @@ public class TestStructuredType : AbstractTypeTester {
         AbstractStructuredType structured,
         Type clz,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         var value = GetJavaValue(type);
         structured.AddSimpleProperty(Support.TestPath("xmpbox", fieldName), value);
@@ -76,7 +76,7 @@ public class TestStructuredType : AbstractTypeTester {
         AbstractStructuredType structured,
         Type _,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         InternalTestPropertyType(structured, Support.TestPath("xmpbox", fieldName), type);
     }
@@ -87,7 +87,7 @@ public class TestStructuredType : AbstractTypeTester {
         AbstractStructuredType structured,
         Type _,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         InitializeSeed(new Tests.JavaRandom());
         for (int i = 0; i < AbstractTypeTester.RandLoopCount; i++) {
@@ -95,13 +95,17 @@ public class TestStructuredType : AbstractTypeTester {
         }
     }
 
-    void InternalTestPropertyType(AbstractStructuredType structured, string fieldName, Types type) {
+    void InternalTestPropertyType(
+        AbstractStructuredType structured,
+        string fieldName,
+        XmpType type
+    ) {
         var value = GetJavaValue(type);
         structured.AddSimpleProperty(Support.TestPath("xmpbox", fieldName), value);
         JavaAssertions.NotNull(structured.GetProperty(Support.TestPath("xmpbox", fieldName)), null);
         var asp =
             (AbstractSimpleProperty)structured.GetProperty(Support.TestPath("xmpbox", fieldName));
-        JavaAssertions.Equal(type.ImplementingClass, ((object)asp).GetType(), null);
+        JavaAssertions.Equal(type.GetImplementingClass(), ((object)asp).GetType(), null);
     }
 
     [Theory]
@@ -110,7 +114,7 @@ public class TestStructuredType : AbstractTypeTester {
         AbstractStructuredType structured,
         Type clz,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         InternalTestSetter(structured, clz, Support.TestPath("xmpbox", fieldName), type);
     }
@@ -121,7 +125,7 @@ public class TestStructuredType : AbstractTypeTester {
         AbstractStructuredType structured,
         Type clz,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         InitializeSeed(new Tests.JavaRandom());
         for (int i = 0; i < AbstractTypeTester.RandLoopCount; i++) {
@@ -133,7 +137,7 @@ public class TestStructuredType : AbstractTypeTester {
         AbstractStructuredType structured,
         Type clz,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         var setter = CalculateSimpleSetter(Support.TestPath("xmpbox", fieldName));
         var value = GetJavaValue(type);
@@ -157,142 +161,162 @@ public class TestStructuredType : AbstractTypeTester {
     static IEnumerable<object[]> InitializeParameters() {
         var xmp = XMPMetadata.CreateXMPMetadata();
         return JavaCompat.StreamOf(
-            new object[] { new JobType(xmp, "job"), typeof(JobType), "id", Types.Text },
-            new object[] { new JobType(xmp, "job"), typeof(JobType), "name", Types.Text },
-            new object[] { new JobType(xmp, "job"), typeof(JobType), "url", Types.Url },
-            new object[] { new LayerType(xmp), typeof(LayerType), "LayerName", Types.Text },
-            new object[] { new LayerType(xmp), typeof(LayerType), "LayerText", Types.Text },
+            new object[] { new JobType(xmp, "job"), typeof(JobType), "id", XmpType.Text },
+            new object[] { new JobType(xmp, "job"), typeof(JobType), "name", XmpType.Text },
+            new object[] { new JobType(xmp, "job"), typeof(JobType), "url", XmpType.URL },
+            new object[] { new LayerType(xmp), typeof(LayerType), "LayerName", XmpType.Text },
+            new object[] { new LayerType(xmp), typeof(LayerType), "LayerText", XmpType.Text },
             new object[] {
                 new ResourceEventType(xmp),
                 typeof(ResourceEventType),
                 "action",
-                Types.Choice,
+                XmpType.Choice,
             },
             new object[] {
                 new ResourceEventType(xmp),
                 typeof(ResourceEventType),
                 "changed",
-                Types.Text,
+                XmpType.Text,
             },
             new object[] {
                 new ResourceEventType(xmp),
                 typeof(ResourceEventType),
                 "instanceID",
-                Types.Guid,
+                XmpType.GUID,
             },
             new object[] {
                 new ResourceEventType(xmp),
                 typeof(ResourceEventType),
                 "parameters",
-                Types.Text,
+                XmpType.Text,
             },
             new object[] {
                 new ResourceEventType(xmp),
                 typeof(ResourceEventType),
                 "softwareAgent",
-                Types.AgentName,
+                XmpType.AgentName,
             },
             new object[] {
                 new ResourceEventType(xmp),
                 typeof(ResourceEventType),
                 "when",
-                Types.Date,
+                XmpType.Date,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "documentID",
-                Types.Uri,
+                XmpType.URI,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "filePath",
-                Types.Uri,
+                XmpType.URI,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "fromPart",
-                Types.Part,
+                XmpType.Part,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "instanceID",
-                Types.Uri,
+                XmpType.URI,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "lastModifyDate",
-                Types.Date,
+                XmpType.Date,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "manager",
-                Types.AgentName,
+                XmpType.AgentName,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "managerVariant",
-                Types.Text,
+                XmpType.Text,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "manageTo",
-                Types.Uri,
+                XmpType.URI,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "manageUI",
-                Types.Uri,
+                XmpType.URI,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "maskMarkers",
-                Types.Choice,
+                XmpType.Choice,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "partMapping",
-                Types.Text,
+                XmpType.Text,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "renditionClass",
-                Types.RenditionClass,
+                XmpType.RenditionClass,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "renditionParams",
-                Types.Text,
+                XmpType.Text,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "toPart",
-                Types.Part,
+                XmpType.Part,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "versionID",
-                Types.Text,
+                XmpType.Text,
             },
-            new object[] { new ThumbnailType(xmp), typeof(ThumbnailType), "format", Types.Choice },
-            new object[] { new ThumbnailType(xmp), typeof(ThumbnailType), "height", Types.Integer },
-            new object[] { new ThumbnailType(xmp), typeof(ThumbnailType), "width", Types.Integer },
-            new object[] { new ThumbnailType(xmp), typeof(ThumbnailType), "image", Types.Text },
-            new object[] { new VersionType(xmp), typeof(VersionType), "modifier", Types.ProperName }
+            new object[] {
+                new ThumbnailType(xmp),
+                typeof(ThumbnailType),
+                "format",
+                XmpType.Choice,
+            },
+            new object[] {
+                new ThumbnailType(xmp),
+                typeof(ThumbnailType),
+                "height",
+                XmpType.Integer,
+            },
+            new object[] {
+                new ThumbnailType(xmp),
+                typeof(ThumbnailType),
+                "width",
+                XmpType.Integer,
+            },
+            new object[] { new ThumbnailType(xmp), typeof(ThumbnailType), "image", XmpType.Text },
+            new object[] {
+                new VersionType(xmp),
+                typeof(VersionType),
+                "modifier",
+                XmpType.ProperName,
+            }
         );
     }
 
@@ -303,7 +327,7 @@ public class TestStructuredType : AbstractTypeTester {
                 Support.TheoryArgument<AbstractStructuredType>(row[0]),
                 Support.TheoryArgument<Type>(row[1]),
                 Support.TheoryArgument<string>(row[2]),
-                Support.TheoryArgument<Types>(row[3]),
+                Support.TheoryArgument<XmpType>(row[3]),
             };
         }
     }
@@ -315,7 +339,7 @@ public class TestStructuredType : AbstractTypeTester {
                 Support.TheoryArgument<AbstractStructuredType>(row[0]),
                 Support.TheoryArgument<Type>(row[1]),
                 Support.TheoryArgument<string>(row[2]),
-                Support.TheoryArgument<Types>(row[3]),
+                Support.TheoryArgument<XmpType>(row[3]),
             };
         }
     }
@@ -327,7 +351,7 @@ public class TestStructuredType : AbstractTypeTester {
                 Support.TheoryArgument<AbstractStructuredType>(row[0]),
                 Support.TheoryArgument<Type>(row[1]),
                 Support.TheoryArgument<string>(row[2]),
-                Support.TheoryArgument<Types>(row[3]),
+                Support.TheoryArgument<XmpType>(row[3]),
             };
         }
     }
@@ -339,7 +363,7 @@ public class TestStructuredType : AbstractTypeTester {
                 Support.TheoryArgument<AbstractStructuredType>(row[0]),
                 Support.TheoryArgument<Type>(row[1]),
                 Support.TheoryArgument<string>(row[2]),
-                Support.TheoryArgument<Types>(row[3]),
+                Support.TheoryArgument<XmpType>(row[3]),
             };
         }
     }
@@ -351,7 +375,7 @@ public class TestStructuredType : AbstractTypeTester {
                 Support.TheoryArgument<AbstractStructuredType>(row[0]),
                 Support.TheoryArgument<Type>(row[1]),
                 Support.TheoryArgument<string>(row[2]),
-                Support.TheoryArgument<Types>(row[3]),
+                Support.TheoryArgument<XmpType>(row[3]),
             };
         }
     }
@@ -363,7 +387,7 @@ public class TestStructuredType : AbstractTypeTester {
                 Support.TheoryArgument<AbstractStructuredType>(row[0]),
                 Support.TheoryArgument<Type>(row[1]),
                 Support.TheoryArgument<string>(row[2]),
-                Support.TheoryArgument<Types>(row[3]),
+                Support.TheoryArgument<XmpType>(row[3]),
             };
         }
     }
@@ -375,7 +399,7 @@ public class TestStructuredType : AbstractTypeTester {
                 Support.TheoryArgument<AbstractStructuredType>(row[0]),
                 Support.TheoryArgument<Type>(row[1]),
                 Support.TheoryArgument<string>(row[2]),
-                Support.TheoryArgument<Types>(row[3]),
+                Support.TheoryArgument<XmpType>(row[3]),
             };
         }
     }

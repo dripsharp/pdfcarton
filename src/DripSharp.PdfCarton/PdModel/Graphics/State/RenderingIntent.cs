@@ -9,45 +9,19 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.State;
 
-public sealed class RenderingIntent {
-    [JavaEnumName("ABSOLUTE_COLORIMETRIC")]
-    [JavaEnumOrdinal(0)]
-    public static readonly RenderingIntent AbsoluteColorimetric =
-        new RenderingIntent("AbsoluteColorimetric");
+public enum RenderingIntent {
+    AbsoluteColorimetric,
+    RelativeColorimetric,
+    Saturation,
+    Perceptual,
+}
 
-    [JavaEnumName("RELATIVE_COLORIMETRIC")]
-    [JavaEnumOrdinal(1)]
-    public static readonly RenderingIntent RelativeColorimetric =
-        new RenderingIntent("RelativeColorimetric");
-
-    [JavaEnumName("SATURATION")]
-    [JavaEnumOrdinal(2)]
-    public static readonly RenderingIntent Saturation = new RenderingIntent("Saturation");
-
-    [JavaEnumName("PERCEPTUAL")]
-    [JavaEnumOrdinal(3)]
-    public static readonly RenderingIntent Perceptual = new RenderingIntent("Perceptual");
-
-    public static RenderingIntent FromString(string value) {
-        foreach (var instance in Values()) {
-            if (instance.value == value) {
-                return instance;
-            }
-        }
-        return RelativeColorimetric;
-    }
-
-    readonly string value = null;
-
-    RenderingIntent(string value) {
-        this.value = value;
-    }
-
-    public string StringValue => this.value;
-
-    public static RenderingIntent[] Values() => JavaCompat.EnumValues<RenderingIntent>();
-
-    public static RenderingIntent ValueOf(string name) => JavaCompat.EnumValueOf<RenderingIntent>(name);
-
-    public override string ToString() => JavaCompat.EnumName(this);
+static class RenderingIntentExtensions {
+    /// <summary>The intent with this name; readers use the relative one for unknown names.</summary>
+    internal static RenderingIntent Parse(string name) => EnumNames.TryParse(
+            name,
+            out RenderingIntent intent
+        )
+        ? intent
+        : RenderingIntent.RelativeColorimetric;
 }

@@ -11,13 +11,13 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
 
 [StructuredType("http://ns.adobe.com/pdf/1.3/", "pdf")]
 public class AdobePDFSchema : XMPSchema {
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string KeywordsKey = "Keywords";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string PdfVersionKey = "PDFVersion";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string ProducerKey = "Producer";
 
     public AdobePDFSchema(XMPMetadata metadata) : base(metadata) { }

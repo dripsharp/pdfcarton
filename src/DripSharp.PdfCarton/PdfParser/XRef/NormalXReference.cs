@@ -45,6 +45,6 @@ public class NormalXReference : AbstractXReference {
 
     public override string ToString() {
         return $"{(IsObjectStream
-      ? "ObjectStreamParent{" : "NormalReference{")} key={this.key}, type={Type.NumericValue}, byteOffset={this.byteOffset} }}";
+      ? "ObjectStreamParent{" : "NormalReference{")} key={this.key}, type={(int)Type}, byteOffset={this.byteOffset} }}";
     }
 }

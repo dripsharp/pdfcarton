@@ -183,7 +183,10 @@ sealed class FontMapperImpl : IFontMapper {
         foreach (var baseName in Standard14Fonts.Names) {
             if (GetSubstitutes(baseName).Count == 0) {
                 var mappedName = Standard14Fonts.GetMappedFontName(baseName);
-                AddSubstitutes(baseName, new List<string>(GetSubstitutes(mappedName.Name)));
+                AddSubstitutes(
+                    baseName,
+                    new List<string>(GetSubstitutes(mappedName.Value.GetName()))
+                );
             }
         }
         try {

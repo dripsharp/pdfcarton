@@ -65,12 +65,12 @@ public class PDType1Font : PDSimpleFont, IPDVectorFont {
         this.codeToBytesMap = JavaCompat.NewJavaDictionary<int, byte[]>();
 
         base.Dict.SetItem(COSName.Subtype, COSName.Type1);
-        base.Dict.SetName(COSName.BaseFont, baseFont.Name);
-        switch (JavaCompat.EnumOrdinal(baseFont)) {
-            case 13:
+        base.Dict.SetName(COSName.BaseFont, baseFont.GetName());
+        switch (baseFont) {
+            case Standard14Fonts.FontName.ZapfDingbats:
                 base.encoding = ZapfDingbatsEncoding.Instance;
                 break;
-            case 12:
+            case Standard14Fonts.FontName.Symbol:
                 base.encoding = SymbolEncoding.Instance;
                 break;
             default:

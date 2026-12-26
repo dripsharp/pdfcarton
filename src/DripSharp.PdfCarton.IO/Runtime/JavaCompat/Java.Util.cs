@@ -4386,8 +4386,6 @@ static partial class JavaCompat {
     internal static HashSet<T> SetOfValues<T>(IEnumerable<T> values) =>
         new(values, new JavaEqualityComparer<T>());
 
-    internal static ISet<T> EnumSetNoneOf<T>(Type _) => new HashSet<T>();
-
     internal static ISet<T> EnumSetOf<T>(params T[] values) => new HashSet<T>(values);
 
     internal static ReadOnlyCollection<T> UnmodifiableList<T>(IEnumerable<T> values) =>

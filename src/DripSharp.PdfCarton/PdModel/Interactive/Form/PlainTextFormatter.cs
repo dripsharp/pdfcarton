@@ -5,51 +5,18 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System;
 using System.Collections.Generic;
 using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
 class PlainTextFormatter {
-    internal sealed class TextAlign {
-        [JavaEnumName("LEFT")]
-        [JavaEnumOrdinal(0)]
-        public static readonly TextAlign Left = new TextAlign(0);
-
-        [JavaEnumName("CENTER")]
-        [JavaEnumOrdinal(1)]
-        public static readonly TextAlign Center = new TextAlign(1);
-
-        [JavaEnumName("RIGHT")]
-        [JavaEnumOrdinal(2)]
-        public static readonly TextAlign Right = new TextAlign(2);
-
-        [JavaEnumName("JUSTIFY")]
-        [JavaEnumOrdinal(3)]
-        public static readonly TextAlign Justify = new TextAlign(4);
-
-        internal readonly int alignment = default;
-
-        internal TextAlign(int alignment) {
-            this.alignment = alignment;
-        }
-
-        internal int Alignment => this.alignment;
-
-        public static TextAlign ValueOf(int alignment) {
-            foreach (var textAlignment in Values()) {
-                if (textAlignment.Alignment == alignment) {
-                    return textAlignment;
-                }
-            }
-            return Left;
-        }
-
-        public static TextAlign[] Values() => JavaCompat.EnumValues<TextAlign>();
-
-        public static TextAlign ValueOf(string name) => JavaCompat.EnumValueOf<TextAlign>(name);
-
-        public override string ToString() => JavaCompat.EnumName(this);
+    internal enum TextAlign {
+        Left = 0,
+        Center = 1,
+        Right = 2,
+        Justify = 4,
     }
 
     const int FONTSCALE = 1000;
@@ -64,7 +31,7 @@ class PlainTextFormatter {
 
     readonly PlainText textContent = null;
 
-    readonly TextAlign textAlignment = null;
+    readonly TextAlign textAlignment;
 
     float horizontalOffset = default;
 
@@ -107,7 +74,9 @@ class PlainTextFormatter {
         }
 
         internal virtual Builder TextAlign(int alignment) {
-            this.textAlignment = PlainTextFormatter.TextAlign.ValueOf(alignment);
+            this.textAlignment = Enum.IsDefined(typeof(TextAlign), alignment)
+                ? (TextAlign)alignment
+                : PlainTextFormatter.TextAlign.Left;
             return this;
         }
 
@@ -161,14 +130,14 @@ class PlainTextFormatter {
                         * this.appearanceStyle.FontSize
                         / FONTSCALE;
                     if (lineWidth < this.width) {
-                        switch (JavaCompat.EnumOrdinal(this.textAlignment)) {
-                            case 1:
+                        switch (this.textAlignment) {
+                            case TextAlign.Center:
                                 startOffset = (this.width - lineWidth) / 2;
                                 break;
-                            case 2:
+                            case TextAlign.Right:
                                 startOffset = this.width - lineWidth;
                                 break;
-                            case 3:
+                            case TextAlign.Justify:
                             default:
                                 startOffset = 0.0F;
                                 break;
@@ -190,14 +159,14 @@ class PlainTextFormatter {
         float startOffset = 0.0F;
         float interWordSpacing = 0.0F;
         foreach (var line in lines) {
-            switch (JavaCompat.EnumOrdinal(this.textAlignment)) {
-                case 1:
+            switch (this.textAlignment) {
+                case TextAlign.Center:
                     startOffset = (this.width - line.Width) / 2;
                     break;
-                case 2:
+                case TextAlign.Right:
                     startOffset = this.width - line.Width;
                     break;
-                case 3:
+                case TextAlign.Justify:
                     if (JavaCompat.ListIndexOf(lines, line) != lines.Count - 1) {
                         interWordSpacing = line.GetInterWordSpacing(this.width);
                     }

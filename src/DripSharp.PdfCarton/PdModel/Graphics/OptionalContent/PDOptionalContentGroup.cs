@@ -9,7 +9,6 @@ using System;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent;
 using DripSharp.PdfCarton.Rendering;
-using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.OptionalContent;
 
@@ -25,35 +24,9 @@ public class PDOptionalContentGroup : PDPropertyList {
         }
     }
 
-    public sealed class RenderState {
-        [JavaEnumName("ON")]
-        [JavaEnumOrdinal(0)]
-        public static readonly RenderState On = new RenderState(COSName.On);
-
-        [JavaEnumName("OFF")]
-        [JavaEnumOrdinal(1)]
-        public static readonly RenderState Off = new RenderState(COSName.OFF);
-
-        internal readonly COSName name = null;
-
-        internal RenderState(COSName value) {
-            this.name = value;
-        }
-
-        public static RenderState ValueOf(COSName state) {
-            if (state == null) {
-                return null;
-            }
-            return ValueOf(state.Value.ToUpper());
-        }
-
-        public COSName Name => this.name;
-
-        public static RenderState[] Values() => JavaCompat.EnumValues<RenderState>();
-
-        public static RenderState ValueOf(string name) => JavaCompat.EnumValueOf<RenderState>(name);
-
-        public override string ToString() => JavaCompat.EnumName(this);
+    public enum RenderState {
+        On,
+        Off,
     }
 
     public virtual string Name {
@@ -61,7 +34,8 @@ public class PDOptionalContentGroup : PDPropertyList {
         set => base.Dict.SetString(COSName.Name, value);
     }
 
-    public virtual RenderState GetRenderState(RenderDestination destination) {
+    /// <summary>The state for this kind of output; null if the group does not say.</summary>
+    public virtual RenderState? GetRenderState(RenderDestination destination) {
         COSName state = null;
         var usage = base.Dict.GetCOSDictionary(COSName.Usage);
         if (usage != null) {
@@ -79,7 +53,12 @@ public class PDOptionalContentGroup : PDPropertyList {
                 state = export == null ? (COSName)null : export.GetCOSName(COSName.ExportState);
             }
         }
-        return state == null ? (RenderState)null : RenderState.ValueOf(state);
+        return state?.Value.ToUpperInvariant() switch {
+            null => null,
+            "ON" => RenderState.On,
+            "OFF" => RenderState.Off,
+            _ => throw new ArgumentException($"There is no render state named '{state.Value}'."),
+        };
     }
 
     public override string ToString() {

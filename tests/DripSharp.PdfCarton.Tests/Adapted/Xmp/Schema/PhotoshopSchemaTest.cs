@@ -25,7 +25,7 @@ public class PhotoshopSchemaTest {
 
     [Theory]
     [MemberData(nameof(TestInitializedToNullData))]
-    public void TestInitializedToNull(string fieldName, Types.Types type, Cardinality card) {
+    public void TestInitializedToNull(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -38,7 +38,7 @@ public class PhotoshopSchemaTest {
 
     [Theory]
     [MemberData(nameof(TestSettingValueData))]
-    public void TestSettingValue(string fieldName, Types.Types type, Cardinality card) {
+    public void TestSettingValue(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -51,7 +51,7 @@ public class PhotoshopSchemaTest {
 
     [Theory]
     [MemberData(nameof(TestRandomSettingValueData))]
-    public void TestRandomSettingValue(string fieldName, Types.Types type, Cardinality card) {
+    public void TestRandomSettingValue(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -64,7 +64,7 @@ public class PhotoshopSchemaTest {
 
     [Theory]
     [MemberData(nameof(TestSettingValueInArrayData))]
-    public void TestSettingValueInArray(string fieldName, Types.Types type, Cardinality card) {
+    public void TestSettingValueInArray(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -77,11 +77,7 @@ public class PhotoshopSchemaTest {
 
     [Theory]
     [MemberData(nameof(TestRandomSettingValueInArrayData))]
-    public void TestRandomSettingValueInArray(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
+    public void TestRandomSettingValueInArray(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -94,7 +90,7 @@ public class PhotoshopSchemaTest {
 
     [Theory]
     [MemberData(nameof(TestPropertySetterSimpleData))]
-    public void TestPropertySetterSimple(string fieldName, Types.Types type, Cardinality card) {
+    public void TestPropertySetterSimple(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -107,11 +103,7 @@ public class PhotoshopSchemaTest {
 
     [Theory]
     [MemberData(nameof(TestRandomPropertySetterSimpleData))]
-    public void TestRandomPropertySetterSimple(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
+    public void TestRandomPropertySetterSimple(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -124,7 +116,7 @@ public class PhotoshopSchemaTest {
 
     [Theory]
     [MemberData(nameof(TestRandomSetterSimpleData))]
-    public void TestRandomSetterSimple(string fieldName, Types.Types type, Cardinality card) {
+    public void TestRandomSetterSimple(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -137,7 +129,7 @@ public class PhotoshopSchemaTest {
 
     [Theory]
     [MemberData(nameof(TestPropertySetterInArrayData))]
-    public void TestPropertySetterInArray(string fieldName, Types.Types type, Cardinality card) {
+    public void TestPropertySetterInArray(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -150,11 +142,7 @@ public class PhotoshopSchemaTest {
 
     [Theory]
     [MemberData(nameof(TestRandomPropertySetterInArrayData))]
-    public void TestRandomPropertySetterInArray(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
+    public void TestRandomPropertySetterInArray(string fieldName, XmpType type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -167,24 +155,24 @@ public class PhotoshopSchemaTest {
 
     static IEnumerable<object[]> InitializeParameters() {
         return JavaCompat.StreamOf(
-            new object[] { "AncestorID", Types.Types.Uri, Cardinality.Simple },
-            new object[] { "AuthorsPosition", Types.Types.Text, Cardinality.Simple },
-            new object[] { "CaptionWriter", Types.Types.ProperName, Cardinality.Simple },
-            new object[] { "Category", Types.Types.Text, Cardinality.Simple },
-            new object[] { "City", Types.Types.Text, Cardinality.Simple },
-            new object[] { "ColorMode", Types.Types.Integer, Cardinality.Simple },
-            new object[] { "Country", Types.Types.Text, Cardinality.Simple },
-            new object[] { "Credit", Types.Types.Text, Cardinality.Simple },
-            new object[] { "DateCreated", Types.Types.Date, Cardinality.Simple },
-            new object[] { "Headline", Types.Types.Text, Cardinality.Simple },
-            new object[] { "History", Types.Types.Text, Cardinality.Simple },
-            new object[] { "ICCProfile", Types.Types.Text, Cardinality.Simple },
-            new object[] { "Instructions", Types.Types.Text, Cardinality.Simple },
-            new object[] { "Source", Types.Types.Text, Cardinality.Simple },
-            new object[] { "State", Types.Types.Text, Cardinality.Simple },
-            new object[] { "SupplementalCategories", Types.Types.Text, Cardinality.Simple },
-            new object[] { "TransmissionReference", Types.Types.Text, Cardinality.Simple },
-            new object[] { "Urgency", Types.Types.Integer, Cardinality.Simple }
+            new object[] { "AncestorID", XmpType.URI, Cardinality.Simple },
+            new object[] { "AuthorsPosition", XmpType.Text, Cardinality.Simple },
+            new object[] { "CaptionWriter", XmpType.ProperName, Cardinality.Simple },
+            new object[] { "Category", XmpType.Text, Cardinality.Simple },
+            new object[] { "City", XmpType.Text, Cardinality.Simple },
+            new object[] { "ColorMode", XmpType.Integer, Cardinality.Simple },
+            new object[] { "Country", XmpType.Text, Cardinality.Simple },
+            new object[] { "Credit", XmpType.Text, Cardinality.Simple },
+            new object[] { "DateCreated", XmpType.Date, Cardinality.Simple },
+            new object[] { "Headline", XmpType.Text, Cardinality.Simple },
+            new object[] { "History", XmpType.Text, Cardinality.Simple },
+            new object[] { "ICCProfile", XmpType.Text, Cardinality.Simple },
+            new object[] { "Instructions", XmpType.Text, Cardinality.Simple },
+            new object[] { "Source", XmpType.Text, Cardinality.Simple },
+            new object[] { "State", XmpType.Text, Cardinality.Simple },
+            new object[] { "SupplementalCategories", XmpType.Text, Cardinality.Simple },
+            new object[] { "TransmissionReference", XmpType.Text, Cardinality.Simple },
+            new object[] { "Urgency", XmpType.Integer, Cardinality.Simple }
         );
     }
 
@@ -193,7 +181,7 @@ public class PhotoshopSchemaTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -204,7 +192,7 @@ public class PhotoshopSchemaTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -215,7 +203,7 @@ public class PhotoshopSchemaTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -226,7 +214,7 @@ public class PhotoshopSchemaTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -237,7 +225,7 @@ public class PhotoshopSchemaTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -248,7 +236,7 @@ public class PhotoshopSchemaTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -259,7 +247,7 @@ public class PhotoshopSchemaTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -270,7 +258,7 @@ public class PhotoshopSchemaTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -281,7 +269,7 @@ public class PhotoshopSchemaTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
@@ -292,7 +280,7 @@ public class PhotoshopSchemaTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<Types.Types>(row[1]),
+                Support.TheoryArgument<XmpType>(row[1]),
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }

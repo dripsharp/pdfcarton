@@ -13,7 +13,7 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
 
 [StructuredType("http://ns.adobe.com/xap/1.0/bj/", "xmpBJ")]
 public class XMPBasicJobTicketSchema : XMPSchema {
-    [PropertyType("Job", "Bag")]
+    [PropertyType(XmpType.Job, Cardinality.Bag)]
     public const string JobRefKey = "JobRef";
 
     ArrayProperty bagJobs = null;

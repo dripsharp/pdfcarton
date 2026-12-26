@@ -16,7 +16,7 @@ public class XrefTrailerResolver {
     internal class XrefTrailerObj {
         protected internal COSDictionary Trailer = null;
 
-        internal XRefType xrefType = null;
+        internal XRefType xrefType;
 
         internal readonly IDictionary<COSObjectKey, long> xrefTable =
             JavaCompat.NewJavaDictionary<COSObjectKey, long>();
@@ -30,22 +30,9 @@ public class XrefTrailerResolver {
         }
     }
 
-    public sealed class XRefType {
-        [JavaEnumName("TABLE")]
-        [JavaEnumOrdinal(0)]
-        public static readonly XRefType Table = new XRefType();
-
-        [JavaEnumName("STREAM")]
-        [JavaEnumOrdinal(1)]
-        public static readonly XRefType Stream = new XRefType();
-
-        XRefType() { }
-
-        public static XRefType[] Values() => JavaCompat.EnumValues<XRefType>();
-
-        public static XRefType ValueOf(string name) => JavaCompat.EnumValueOf<XRefType>(name);
-
-        public override string ToString() => JavaCompat.EnumName(this);
+    public enum XRefType {
+        Table,
+        Stream,
     }
 
     readonly IDictionary<long, XrefTrailerObj> bytePosToXrefMap =
@@ -91,8 +78,8 @@ public class XrefTrailerResolver {
         this.curXrefTrailerObj.xrefType = type;
     }
 
-    public virtual XRefType XrefType =>
-        this.resolvedXrefTrailer == null ? (XRefType)null : this.resolvedXrefTrailer.xrefType;
+    /// <summary>The kind of the resolved cross-reference section; null before that.</summary>
+    public virtual XRefType? XrefType => this.resolvedXrefTrailer?.xrefType;
 
     public virtual void SetXRef(COSObjectKey objKey, long offset) {
         if (this.curXrefTrailerObj == null) {

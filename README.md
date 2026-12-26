@@ -42,7 +42,7 @@ dotnet add package DripSharp.PdfCarton --version 3.0.8-alpha.8
 
 ## Coming from Java PDFBox
 
-Types keep their PDFBox names (`PDDocument`, `COSName`, `PDFTextStripper`), so its documentation and examples still help. Their members follow .NET:
+Classes keep their PDFBox names (`PDDocument`, `COSName`, `PDFTextStripper`), so its documentation and examples still help. The rest follows .NET:
 
 | Java PDFBox | PdfCarton |
 | --- | --- |
@@ -51,12 +51,18 @@ Types keep their PDFBox names (`PDDocument`, `COSName`, `PDFTextStripper`), so i
 | `result.isValid()` | `result.IsValid` |
 | `array.size()`, `name.getName()` | `array.Count`, `name.Value` |
 | `page.getContents()` | `page.GetContents()` |
+| `RandomAccessRead`, `COSObjectable` and other interfaces | `IRandomAccessRead`, `ICOSObjectable` |
 | `AnnotationFilter` and other single-method interfaces | a delegate, so pass a lambda |
 | overriding `startPage(page)` in `PDFTextStripper` | overriding `OnStartPage(page)` |
+| `PageMode.USE_OPTIONAL_CONTENT` | `PageMode.UseOptionalContent`, a C# `enum` |
+| `FontName.TIMES_ROMAN.getName()`, `renderingMode.isFill()` | `FontName.TimesRoman.GetName()`, `renderingMode.IsFill()` (extension methods) |
+| `preferences.setPrintArea(BOUNDARY.TrimBox)` | `preferences.PrintArea = PageBoundary.TrimBox` |
 | `byte[]` (signed), `File`, `InputStream` | `byte[]`, `FileInfo`, `Stream` |
 | `org.apache.pdfbox.pdmodel` | `DripSharp.PdfCarton.PdModel` |
 
 A getter that does real work, such as opening a stream or building a new list, stays a method. So does a setter that takes another type than its getter returns, for example `PDField.SetWidgets`.
+
+An enum cannot be null. Where PDFBox returns null for a missing value, PdfCarton returns a nullable enum, for example `Standard14Fonts.GetMappedFontName`.
 
 Versions up to `3.0.8-alpha.8` had the Java-style members. Code written for them needs these changes.
 

@@ -128,8 +128,8 @@ public class Type1CharString {
             numbers.Clear();
             return;
         }
-        switch (JavaCompat.EnumOrdinal(type1KeyWord)) {
-            case 22:
+        switch (type1KeyWord) {
+            case Type1KeyWord.Rmoveto:
                 if (numbers.Count >= 2) {
                     if (this.isFlex) {
                         this.flexPoints.Add(
@@ -143,7 +143,7 @@ public class Type1CharString {
                     }
                 }
                 break;
-            case 2:
+            case Type1KeyWord.Vmoveto:
                 if (numbers.Count > 0) {
                     if (this.isFlex) {
                         this.flexPoints.Add(
@@ -157,7 +157,7 @@ public class Type1CharString {
                     }
                 }
                 break;
-            case 23:
+            case Type1KeyWord.Hmoveto:
                 if (numbers.Count > 0) {
                     if (this.isFlex) {
                         this.flexPoints.Add(
@@ -171,22 +171,22 @@ public class Type1CharString {
                     }
                 }
                 break;
-            case 3:
+            case Type1KeyWord.Rlineto:
                 if (numbers.Count >= 2) {
                     RlineTo(numbers[0], numbers[1]);
                 }
                 break;
-            case 4:
+            case Type1KeyWord.Hlineto:
                 if (numbers.Count > 0) {
                     RlineTo(numbers[0], 0);
                 }
                 break;
-            case 5:
+            case Type1KeyWord.Vlineto:
                 if (numbers.Count > 0) {
                     RlineTo(0, numbers[0]);
                 }
                 break;
-            case 6:
+            case Type1KeyWord.Rrcurveto:
                 if (numbers.Count >= 6) {
                     RrcurveTo(
                         numbers[0],
@@ -198,10 +198,10 @@ public class Type1CharString {
                     );
                 }
                 break;
-            case 7:
+            case Type1KeyWord.Closepath:
                 CloseCharString1Path();
                 break;
-            case 15:
+            case Type1KeyWord.Sbw:
                 if (numbers.Count >= 3) {
                     this.leftSideBearing = new Point2D(
                         Convert.ToSingle(numbers[0], CultureInfo.InvariantCulture),
@@ -211,7 +211,7 @@ public class Type1CharString {
                     this.current.SetLocation(this.leftSideBearing);
                 }
                 break;
-            case 20:
+            case Type1KeyWord.Hsbw:
                 if (numbers.Count >= 2) {
                     this.leftSideBearing = new Point2D(
                         Convert.ToSingle(numbers[0], CultureInfo.InvariantCulture),
@@ -221,32 +221,32 @@ public class Type1CharString {
                     this.current.SetLocation(this.leftSideBearing);
                 }
                 break;
-            case 24:
+            case Type1KeyWord.Vhcurveto:
                 if (numbers.Count >= 4) {
                     RrcurveTo(0, numbers[0], numbers[1], numbers[2], numbers[3], 0);
                 }
                 break;
-            case 25:
+            case Type1KeyWord.Hvcurveto:
                 if (numbers.Count >= 4) {
                     RrcurveTo(numbers[0], 0, numbers[1], numbers[2], 0, numbers[3]);
                 }
                 break;
-            case 14:
+            case Type1KeyWord.Seac:
                 if (numbers.Count >= 5) {
                     Seac(numbers[0], numbers[1], numbers[2], numbers[3], numbers[4]);
                 }
                 break;
-            case 19:
+            case Type1KeyWord.Setcurrentpoint:
                 if (numbers.Count >= 2) {
                     SetCurrentPoint(numbers[0], numbers[1]);
                 }
                 break;
-            case 17:
+            case Type1KeyWord.Callothersubr:
                 if (numbers.Count > 0) {
                     CallOtherSubr(JavaCompat.NumberIntValue(numbers[0]));
                 }
                 break;
-            case 16:
+            case Type1KeyWord.Div:
                 if (numbers.Count >= 2) {
                     var b =
                         Convert.ToSingle(numbers[numbers.Count - 1], CultureInfo.InvariantCulture);
@@ -259,16 +259,16 @@ public class Type1CharString {
                     return;
                 }
                 break;
-            case 0:
-            case 1:
-            case 13:
-            case 12:
-            case 11:
+            case Type1KeyWord.Hstem:
+            case Type1KeyWord.Vstem:
+            case Type1KeyWord.Hstem3:
+            case Type1KeyWord.Vstem3:
+            case Type1KeyWord.Dotsection:
                 break;
-            case 21:
+            case Type1KeyWord.Endchar:
                 break;
-            case 9:
-            case 8:
+            case Type1KeyWord.Ret:
+            case Type1KeyWord.Callsubr:
                 LOG.LogWarning(
                     "Unexpected charstring command: {Type1KeyWord} in glyph {GlyphName} of font {FontName}",
                     type1KeyWord,

@@ -11,30 +11,11 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 
 public sealed class Parser {
-    internal sealed class State {
-        [JavaEnumName("NEWLINE")]
-        [JavaEnumOrdinal(0)]
-        public static readonly State Newline = new State();
-
-        [JavaEnumName("WHITESPACE")]
-        [JavaEnumOrdinal(1)]
-        public static readonly State Whitespace = new State();
-
-        [JavaEnumName("COMMENT")]
-        [JavaEnumOrdinal(2)]
-        public static readonly State Comment = new State();
-
-        [JavaEnumName("TOKEN")]
-        [JavaEnumOrdinal(3)]
-        public static readonly State Token = new State();
-
-        State() { }
-
-        public static State[] Values() => JavaCompat.EnumValues<State>();
-
-        public static State ValueOf(string name) => JavaCompat.EnumValueOf<State>(name);
-
-        public override string ToString() => JavaCompat.EnumName(this);
+    internal enum State {
+        Newline,
+        Whitespace,
+        Comment,
+        Token,
     }
 
     Parser() { }
@@ -146,14 +127,14 @@ public sealed class Parser {
             while (HasMore) {
                 this.buffer.Length = 0;
                 NextState();
-                switch (JavaCompat.EnumOrdinal(this.state)) {
-                    case 0:
+                switch (this.state) {
+                    case State.Newline:
                         ScanNewLine();
                         break;
-                    case 1:
+                    case State.Whitespace:
                         ScanWhitespace();
                         break;
-                    case 2:
+                    case State.Comment:
                         ScanComment();
                         break;
                     default:

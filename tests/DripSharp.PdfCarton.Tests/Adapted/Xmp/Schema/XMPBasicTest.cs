@@ -58,45 +58,45 @@ public class XMPBasicTest {
         return JavaCompat.StreamOf(
             new object[] {
                 "Advisory",
-                XMPSchemaTester.CreatePropertyType(Types.Types.XPath, Cardinality.Bag),
+                XMPSchemaTester.CreatePropertyType(XmpType.XPath, Cardinality.Bag),
                 new string[] { "xpath1", "xpath2" },
             },
-            new object[] { "BaseURL", XMPSchemaTester.CreatePropertyType(Types.Types.Url), "URL" },
+            new object[] { "BaseURL", XMPSchemaTester.CreatePropertyType(XmpType.URL), "URL" },
             new object[] {
                 "CreateDate",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Date),
+                XMPSchemaTester.CreatePropertyType(XmpType.Date),
                 DateTimeOffset.Now,
             },
             new object[] {
                 "CreatorTool",
-                XMPSchemaTester.CreatePropertyType(Types.Types.AgentName),
+                XMPSchemaTester.CreatePropertyType(XmpType.AgentName),
                 "CreatorTool",
             },
             new object[] {
                 "Identifier",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Text, Cardinality.Bag),
+                XMPSchemaTester.CreatePropertyType(XmpType.Text, Cardinality.Bag),
                 new string[] { "id1", "id2" },
             },
-            new object[] { "Label", XMPSchemaTester.CreatePropertyType(Types.Types.Text), "label" },
+            new object[] { "Label", XMPSchemaTester.CreatePropertyType(XmpType.Text), "label" },
             new object[] {
                 "MetadataDate",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Date),
+                XMPSchemaTester.CreatePropertyType(XmpType.Date),
                 DateTimeOffset.Now,
             },
             new object[] {
                 "ModifyDate",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Date),
+                XMPSchemaTester.CreatePropertyType(XmpType.Date),
                 DateTimeOffset.Now,
             },
             new object[] {
                 "Nickname",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Text),
+                XMPSchemaTester.CreatePropertyType(XmpType.Text),
                 "nick name",
             },
-            new object[] { "Rating", XMPSchemaTester.CreatePropertyType(Types.Types.Integer), 7 },
+            new object[] { "Rating", XMPSchemaTester.CreatePropertyType(XmpType.Integer), 7 },
             new object[] {
                 "Thumbnails",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Thumbnail, Cardinality.Alt),
+                XMPSchemaTester.CreatePropertyType(XmpType.Thumbnail, Cardinality.Alt),
                 (object[])null,
             }
         );

@@ -9,10 +9,10 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 
 [StructuredType("http://ns.adobe.com/photoshop/1.0/", "photoshop")]
 public class LayerType : AbstractStructuredType {
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string LayerNameKey = "LayerName";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string LayerTextKey = "LayerText";
 
     public LayerType(XMPMetadata metadata) : base(metadata) {

@@ -9,13 +9,13 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 
 [StructuredType("http://ns.adobe.com/xap/1.0/sType/Job#", "stJob")]
 public class JobType : AbstractStructuredType {
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string IdKey = "id";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string NameKey = "name";
 
-    [PropertyType("URL", "Simple")]
+    [PropertyType(XmpType.URL, Cardinality.Simple)]
     public const string UrlKey = "url";
 
     public JobType(XMPMetadata metadata) : this(metadata, (string)null) { }

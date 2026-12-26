@@ -18,16 +18,16 @@ public class GsubWorkerFactory {
         if (LOG.IsEnabled(LogLevel.Debug)) {
             LOG.LogDebug("Language: {Language}", gsubData.Language);
         }
-        switch (JavaCompat.EnumOrdinal(gsubData.Language)) {
-            case 0:
+        switch (gsubData.Language) {
+            case Language.Bengali:
                 return new GsubWorkerForBengali(cmapLookup, gsubData);
-            case 1:
+            case Language.Devanagari:
                 return new GsubWorkerForDevanagari(cmapLookup, gsubData);
-            case 2:
+            case Language.Gujarati:
                 return new GsubWorkerForGujarati(cmapLookup, gsubData);
-            case 3:
+            case Language.Latin:
                 return new GsubWorkerForLatin(gsubData);
-            case 4:
+            case Language.Dflt:
                 return new GsubWorkerForDflt(gsubData);
             default:
                 return new DefaultGsubWorker();

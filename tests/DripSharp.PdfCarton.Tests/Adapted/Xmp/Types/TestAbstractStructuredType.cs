@@ -10,10 +10,10 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 
 public class TestAbstractStructuredType {
     public class MyStructuredType : AbstractStructuredType {
-        [PropertyType("Text", "Simple")]
+        [PropertyType(XmpType.Text, Cardinality.Simple)]
         public const string MytextKey = "my-text";
 
-        [PropertyType("Date", "Simple")]
+        [PropertyType(XmpType.Date, Cardinality.Simple)]
         public const string MydateKey = "my-date";
 
         internal MyStructuredType(XMPMetadata metadata, string namespaceURI, string fieldPrefix)

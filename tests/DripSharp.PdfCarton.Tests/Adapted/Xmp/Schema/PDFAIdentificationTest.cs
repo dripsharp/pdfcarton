@@ -56,14 +56,10 @@ public class PDFAIdentificationTest {
 
     internal static IEnumerable<object[]> InitializeParameters() {
         return JavaCompat.StreamOf(
-            new object[] { "part", XMPSchemaTester.CreatePropertyType(Types.Types.Integer), 1 },
-            new object[] { "amd", XMPSchemaTester.CreatePropertyType(Types.Types.Text), "2005" },
-            new object[] {
-                "conformance",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Text),
-                "B",
-            },
-            new object[] { "rev", XMPSchemaTester.CreatePropertyType(Types.Types.Integer), 2020 }
+            new object[] { "part", XMPSchemaTester.CreatePropertyType(XmpType.Integer), 1 },
+            new object[] { "amd", XMPSchemaTester.CreatePropertyType(XmpType.Text), "2005" },
+            new object[] { "conformance", XMPSchemaTester.CreatePropertyType(XmpType.Text), "B" },
+            new object[] { "rev", XMPSchemaTester.CreatePropertyType(XmpType.Integer), 2020 }
         );
     }
 

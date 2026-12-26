@@ -25,22 +25,9 @@ namespace DripSharp.PdfCarton.MultiPdf;
 public class Overlay : IDisposable {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(Overlay));
 
-    public sealed class Position {
-        [JavaEnumName("FOREGROUND")]
-        [JavaEnumOrdinal(0)]
-        public static readonly Position Foreground = new Position();
-
-        [JavaEnumName("BACKGROUND")]
-        [JavaEnumOrdinal(1)]
-        public static readonly Position Background = new Position();
-
-        Position() { }
-
-        public static Position[] Values() => JavaCompat.EnumValues<Position>();
-
-        public static Position ValueOf(string name) => JavaCompat.EnumValueOf<Position>(name);
-
-        public override string ToString() => JavaCompat.EnumName(this);
+    public enum Position {
+        Foreground,
+        Background,
     }
 
     LayoutPage defaultOverlayPage = null;
@@ -318,14 +305,14 @@ public class Overlay : IDisposable {
             var pageDictionary = page.COSObject;
             var originalContent = pageDictionary.GetDictionaryObject(COSName.Contents);
             var newContentArray = new COSArray();
-            switch (JavaCompat.EnumOrdinal(this.position)) {
-                case 0:
+            switch (this.position) {
+                case Position.Foreground:
                     newContentArray.Add(CreateStream("q\n"));
                     AddOriginalContent(originalContent, newContentArray);
                     newContentArray.Add(CreateStream("Q\n"));
                     OverlayPage(page, layoutPage, newContentArray, cloner);
                     break;
-                case 1:
+                case Position.Background:
                     OverlayPage(page, layoutPage, newContentArray, cloner);
                     AddOriginalContent(originalContent, newContentArray);
                     break;

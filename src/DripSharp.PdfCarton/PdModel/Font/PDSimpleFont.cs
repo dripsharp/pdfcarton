@@ -46,7 +46,7 @@ public abstract class PDSimpleFont : PDFont {
         var encodingBase = base.Dict.GetDictionaryObject(COSName.Encoding);
         if (encodingBase is COSName) {
             var encodingName = (COSName)encodingBase;
-            if (Standard14Fonts.FontName.ZapfDingbats.Name == Name && !IsEmbedded) {
+            if ("ZapfDingbats" == Name && !IsEmbedded) {
                 this.encoding = ZapfDingbatsEncoding.Instance;
             } else {
                 this.encoding = Encoding.GetInstance(encodingName);
@@ -269,7 +269,7 @@ public abstract class PDSimpleFont : PDFont {
         return false;
     }
 
-    void AssignGlyphList(Standard14Fonts.FontName fontName) {
+    void AssignGlyphList(Standard14Fonts.FontName? fontName) {
         if (Standard14Fonts.FontName.ZapfDingbats == fontName) {
             this.glyphList = GlyphList.ZapfDingbats;
         } else {

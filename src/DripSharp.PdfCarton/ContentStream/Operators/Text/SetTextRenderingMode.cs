@@ -24,10 +24,10 @@ public class SetTextRenderingMode : OperatorProcessor {
         }
         var mode = (COSNumber)base0;
         var val = mode.IntValue;
-        if (val < 0 || val >= RenderingMode.Values().Length) {
+        if (val is < (int)RenderingMode.Fill or > (int)RenderingMode.NeitherClip) {
             return;
         }
-        var renderingMode = RenderingMode.FromInt(val);
+        var renderingMode = (RenderingMode)val;
         Context.GraphicsState.TextState.RenderingMode = renderingMode;
     }
 

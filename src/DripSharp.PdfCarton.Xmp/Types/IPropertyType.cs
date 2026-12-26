@@ -10,24 +10,16 @@ using System;
 namespace DripSharp.PdfCarton.Xmp.Types;
 
 public interface IPropertyType {
-    public Types Type { get; }
+    public XmpType Type { get; }
 
     public Cardinality Card();
 }
 
 [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
-sealed class PropertyTypeAttribute : System.Attribute, IPropertyType {
-    readonly string __type;
-    readonly string __card;
+sealed class PropertyTypeAttribute(XmpType type, Cardinality card)
+    : System.Attribute,
+        IPropertyType {
+    public XmpType Type { get; } = type;
 
-    public PropertyTypeAttribute(string type, string card) {
-        this.__type = type;
-        this.__card = card;
-    }
-
-    public Types Type => Types.ValueOf(this.__type);
-
-    public Cardinality Card() {
-        return Cardinality.ValueOf(this.__card);
-    }
+    public Cardinality Card() => card;
 }

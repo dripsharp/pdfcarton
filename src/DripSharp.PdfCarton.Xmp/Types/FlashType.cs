@@ -9,19 +9,19 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 
 [StructuredType("http://ns.adobe.com/exif/1.0/", "exif")]
 public class FlashType : AbstractStructuredType {
-    [PropertyType("Boolean", "Simple")]
+    [PropertyType(XmpType.Boolean, Cardinality.Simple)]
     public const string FiredKey = "Fired";
 
-    [PropertyType("Boolean", "Simple")]
+    [PropertyType(XmpType.Boolean, Cardinality.Simple)]
     public const string FunctionKey = "Function";
 
-    [PropertyType("Boolean", "Simple")]
+    [PropertyType(XmpType.Boolean, Cardinality.Simple)]
     public const string RedEyeModeKey = "RedEyeMode";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string ModeKey = "Mode";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string ReturnKey = "Return";
 
     public FlashType(XMPMetadata metadata) : base(metadata) { }
