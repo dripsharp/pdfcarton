@@ -314,22 +314,31 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler
             || (dictionary.GetDictionaryObject(COSName.Contents) is COSString
                 && dictionary.GetDictionaryObject(COSName.Byterange) is COSArray
             );
-        foreach (var entry in dictionary.EntrySet()) {
+        foreach (var entry in dictionary.Items) {
             if (isSignature && COSName.Contents.Equals(entry.Key)) {
                 continue;
             }
             var value = entry.Value;
             if (value is COSString) {
-                entry.SetValue(DecryptStringIfAbsent((COSString)value, objNum, genNum));
+                dictionary.Items.Set(
+                    entry.Key,
+                    DecryptStringIfAbsent((COSString)value, objNum, genNum)
+                );
             } else {
                 if (value is COSArray) {
-                    entry.SetValue(DecryptArray((COSArray)value, objNum, genNum));
+                    dictionary.Items.Set(entry.Key, DecryptArray((COSArray)value, objNum, genNum));
                 } else {
                     if (value is COSStream) {
-                        entry.SetValue(DecryptStreamIfAbsent((COSStream)value, objNum, genNum));
+                        dictionary.Items.Set(
+                            entry.Key,
+                            DecryptStreamIfAbsent((COSStream)value, objNum, genNum)
+                        );
                     } else {
                         if (value is COSDictionary) {
-                            entry.SetValue(DecryptDictionary((COSDictionary)value, objNum, genNum));
+                            dictionary.Items.Set(
+                                entry.Key,
+                                DecryptDictionary((COSDictionary)value, objNum, genNum)
+                            );
                         }
                     }
                 }

@@ -37,11 +37,7 @@ public class MergeAnnotationsTest {
         using (var mergedPDF = Loader.LoadPDF(pdfOutput)) {
             JavaAssertions.Equal(6, mergedPDF.NumberOfPages, "There shall be 6 pages");
             var destinations = mergedPDF.DocumentCatalog.Dests;
-            JavaAssertions.Equal(
-                12,
-                destinations.COSObject.EntrySet().Count,
-                "There shall be 12 entries"
-            );
+            JavaAssertions.Equal(12, destinations.COSObject.Count, "There shall be 12 entries");
             var sourceAnnotations01 = mergedPDF.GetPage(0).Annotations;
             var sourceAnnotations02 = mergedPDF.GetPage(3).Annotations;
             var targetAnnotations01 = mergedPDF.GetPage(2).Annotations;
