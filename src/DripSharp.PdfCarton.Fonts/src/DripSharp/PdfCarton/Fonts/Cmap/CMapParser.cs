@@ -371,9 +371,17 @@ public class CMapParser {
     }
   }
 
+  // Ranges can map every code any number of times. No real CMap maps this many.
+  private const int maxRangeMappings = 1000000;
+
+  private int rangeMappings;
+
   private void addMappingFrombfrange(global::DripSharp.PdfCarton.Fonts.Cmap.CMap cmap,
     sbyte[] startCode, int values, sbyte[] tokenBytes) {
     for (int i = 0; (i < values); i++) {
+      if ((++this.rangeMappings > maxRangeMappings)) {
+        throw new global::System.IO.IOException("Too many mappings in bfrange");
+      }
       string value
         = global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.createStringFromBytes(tokenBytes);
       cmap.addCharMapping(startCode, value);

@@ -74,6 +74,7 @@ public class PDShadingType5
           try {
             bool eof = false;
             while (!eof) {
+              global::DripSharp.PdfCarton.PageBudget.Check();
               global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Vertex p;
               try {
                 p = this.ReadVertex(mciis, maxSrcCoord, maxSrcColor, rangeX, rangeY, colRange,

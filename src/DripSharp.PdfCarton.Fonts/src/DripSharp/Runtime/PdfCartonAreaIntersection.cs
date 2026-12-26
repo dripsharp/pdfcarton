@@ -33,6 +33,12 @@ internal static class PdfCartonAreaIntersection
     private const int OpVerbLimit = 2000;
     // Cells are bisected until both paths together have at most this many.
     private const int CellVerbLimit = 600;
+    // The time Skia takes grows with about the cube of the crossings between
+    // segments: 526 lines that cross 53,000 times took it 12 seconds, and
+    // nothing can stop it. Paths with more pairs of segments that may cross
+    // than this (half a second at worst) go to smaller cells instead. Outlines
+    // and drawings have a few pairs per segment.
+    private const int TangleLimit = 20000;
     private const int ConvexEdgeLimit = 64;
     private const int CellDepthLimit = 48;
     // Off the middle, so split lines rarely meet grid-aligned edges.
@@ -43,12 +49,16 @@ internal static class PdfCartonAreaIntersection
     // path with an inverse fill (which Java paths do not have).
     internal static bool Intersect(SKPath first, SKPath second, SKPath result)
     {
-        if (first.VerbCount + second.VerbCount <= OpVerbLimit && TryOp(first, second, result))
+        var verbs = first.VerbCount + second.VerbCount;
+        // So few segments cannot be tangled.
+        if (verbs * (verbs - 1) / 2 <= TangleLimit && TryOp(first, second, result))
             return true;
         if (IsInverse(first.FillType) || IsInverse(second.FillType))
             return TryOp(first, second, result);
         var a = Shape.Read(first);
         var b = Shape.Read(second);
+        if (verbs <= OpVerbLimit && !IsTangled(a, b) && TryOp(first, second, result))
+            return true;
         if (b.TryConvexPlanes(out var planes))
         {
             Write(ClipAll(a, planes), result);
@@ -102,6 +112,26 @@ internal static class PdfCartonAreaIntersection
         }
     }
 
+    // Whether the bounds of more than TangleLimit pairs of segments overlap.
+    private static bool IsTangled(Shape a, Shape b)
+    {
+        var verbs = a.VerbCount + b.VerbCount;
+        if ((long)verbs * (verbs - 1) / 2 <= TangleLimit) return false;
+        var bounds = new List<Rect>(verbs);
+        a.AddSegmentBounds(bounds);
+        b.AddSegmentBounds(bounds);
+        bounds.Sort((left, right) => left.Y0.CompareTo(right.Y0));
+        var pairs = 0;
+        for (var index = 0; index < bounds.Count; index++)
+        {
+            var segment = bounds[index];
+            for (var other = index + 1; other < bounds.Count && bounds[other].Y0 <= segment.Y1; other++)
+                if (bounds[other].X0 <= segment.X1 && bounds[other].X1 >= segment.X0 && ++pairs > TangleLimit)
+                    return true;
+        }
+        return false;
+    }
+
     private static void Write(Shape shape, SKPath result)
     {
         result.Reset();
@@ -127,6 +157,7 @@ internal static class PdfCartonAreaIntersection
         // margin, so b's runs along its region's boundary never lie on a's.
         internal void Solve(Shape a, Shape b, Rect cell, Rect bRegion, int depth)
         {
+            global::DripSharp.PdfCarton.PageBudget.Check();
             if (a.Contours.Count == 0 || b.Contours.Count == 0) return;
             if (b.TryUniformCoverage(bRegion.Area, out var bCovers))
             {
@@ -148,7 +179,7 @@ internal static class PdfCartonAreaIntersection
             var verbs = a.VerbCount + b.VerbCount;
             if (verbs <= CellVerbLimit || small)
             {
-                if (verbs <= 8 * CellVerbLimit && OpInto(a, b)) return;
+                if (verbs <= 8 * CellVerbLimit && !IsTangled(a, b) && OpInto(a, b)) return;
                 if (small)
                 {
                     FillIfCentreInBoth(a, b, cell);
@@ -294,6 +325,28 @@ internal static class PdfCartonAreaIntersection
             var size = maxX - minX + (maxY - minY);
             if (onlyBoundary && Math.Abs(area) <= 1e-9 * size * size) return null;
             return new Contour(kept, onlyBoundary, area);
+        }
+
+        internal void AddSegmentBounds(List<Rect> bounds)
+        {
+            var last = Segments[^1];
+            double px = last.X, py = last.Y;
+            foreach (var s in Segments)
+            {
+                double x0 = Math.Min(px, s.X), y0 = Math.Min(py, s.Y), x1 = Math.Max(px, s.X), y1 = Math.Max(py, s.Y);
+                if (s.Kind != SegmentKind.Line)
+                {
+                    x0 = Math.Min(x0, s.X1); x1 = Math.Max(x1, s.X1);
+                    y0 = Math.Min(y0, s.Y1); y1 = Math.Max(y1, s.Y1);
+                }
+                if (s.Kind == SegmentKind.Cubic)
+                {
+                    x0 = Math.Min(x0, s.X2); x1 = Math.Max(x1, s.X2);
+                    y0 = Math.Min(y0, s.Y2); y1 = Math.Max(y1, s.Y2);
+                }
+                bounds.Add(new Rect(x0, y0, x1, y1));
+                (px, py) = (s.X, s.Y);
+            }
         }
 
         internal Contour? Clip(HalfPlane plane)
@@ -498,6 +551,11 @@ internal static class PdfCartonAreaIntersection
                 foreach (var contour in Contours) count += contour.Segments.Count + 2;
                 return count;
             }
+        }
+
+        internal void AddSegmentBounds(List<Rect> bounds)
+        {
+            foreach (var contour in Contours) contour.AddSegmentBounds(bounds);
         }
 
         internal static Shape Read(SKPath path)

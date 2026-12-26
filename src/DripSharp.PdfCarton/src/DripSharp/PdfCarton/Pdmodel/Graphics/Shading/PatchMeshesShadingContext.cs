@@ -37,6 +37,7 @@ internal abstract class PatchMeshesShadingContext
       global::DripSharp.Runtime.JavaCompat.Fill(array[i], initialValue);
     }
     foreach (global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Patch it in this.patchList) {
+      global::DripSharp.PdfCarton.PageBudget.Check();
       this.CalcPixelTable(it.ListOfTriangles, array, deviceBounds);
     }
     return array;

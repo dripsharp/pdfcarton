@@ -47,9 +47,16 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
     this.readVerticalDisplacements();
   }
 
+  // The highest CID there is.
+  private const int maxCid = 65535;
+
+  // Ranges can name every CID any number of times. No real font has this many widths.
+  private const int maxRangeWidths = 1000000;
+
   private void readWidths() {
     global::DripSharp.PdfCarton.Cos.COSArray wArray
       = this.Dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.W);
+    int rangeWidths = 0;
     if ((wArray != default!)) {
       int size = wArray.Size();
       int counter = 0;
@@ -102,9 +109,15 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
           global::DripSharp.PdfCarton.Cos.COSNumber rangeWidth
             = (global::DripSharp.PdfCarton.Cos.COSNumber)(rangeWidthBase!);
           int startRange__134_25 = firstCode.IntValue();
-          int endRange = secondCode.IntValue();
+          int endRange = global::System.Math.Min(maxCid, secondCode.IntValue());
           float width__136_27 = rangeWidth.FloatValue();
-          for (int i__137_30 = startRange__134_25; (i__137_30 <= endRange); i__137_30++) {
+          for (int i__137_30 = global::System.Math.Max(0, startRange__134_25); (i__137_30
+            <= endRange); i__137_30++) {
+            if ((++rangeWidths > maxRangeWidths)) {
+              global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont.LOG,
+                "Too many widths; the rest are ignored");
+              return;
+            }
             global::DripSharp.Runtime.JavaCompat.MapPut(this.widths, i__137_30, width__136_27);
           }
         }

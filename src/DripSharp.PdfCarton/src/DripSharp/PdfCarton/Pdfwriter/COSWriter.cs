@@ -74,6 +74,10 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   private readonly global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdfparser.Xref.XReferenceEntry> xRefEntries
     = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Pdfparser.Xref.XReferenceEntry>();
 
+  // The elements of objectsToWrite, to find one quickly.
+  private readonly global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSBase> queuedObjects
+    = new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSBase>();
+
   private readonly global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Cos.COSBase> objectsToWrite
     = new global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Cos.COSBase>();
 
@@ -147,7 +151,9 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     global::DripSharp.PdfCarton.IO.RandomAccessRead inputData,
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary> objectsToWrite)
   : this(outputStream, inputData) {
-    global::DripSharp.Runtime.JavaCompat.AddAll(this.objectsToWrite, objectsToWrite);
+    foreach (global::DripSharp.PdfCarton.Cos.COSDictionary @object in objectsToWrite) {
+      this.queueObject(@object);
+    }
   }
 
   public virtual bool IsCompress() {
@@ -288,8 +294,15 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
 
   private void doWriteObjects() {
     while (!global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(this.objectsToWrite)) {
-      this.DoWriteObject(this.objectsToWrite.Pop());
+      global::DripSharp.PdfCarton.Cos.COSBase next = this.objectsToWrite.Pop();
+      this.queuedObjects.Remove(next);
+      this.DoWriteObject(next);
     }
+  }
+
+  private void queueObject(global::DripSharp.PdfCarton.Cos.COSBase @object) {
+    global::DripSharp.Runtime.JavaCompat.Add(this.objectsToWrite, @object);
+    this.queuedObjects.Add(@object);
   }
 
   private void addObjectToWrite(global::DripSharp.PdfCarton.Cos.COSBase @object) {
@@ -302,7 +315,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     }
     if (((global::DripSharp.Runtime.JavaCompat.CollectionContains(this.writtenObjects, @object)
       || global::DripSharp.Runtime.JavaCompat.CollectionContains(this.actualsAdded, actual))
-      || global::DripSharp.Runtime.JavaCompat.CollectionContains(this.objectsToWrite, @object))) {
+      || this.queuedObjects.Contains(@object))) {
       return;
     }
     global::DripSharp.PdfCarton.Cos.COSBase cosBase = default!;
@@ -316,7 +329,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
         }
       }
     }
-    global::DripSharp.Runtime.JavaCompat.Add(this.objectsToWrite, @object);
+    this.queueObject(@object);
     if ((actual != default!)) {
       this.actualsAdded.Add(actual);
     }
@@ -945,7 +958,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     if (this.incrementalUpdate) {
       global::DripSharp.Runtime.JavaCompat.ForEach(((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(trailer)).ToIncrement().Exclude(trailer),
         (@base) => {
-          global::DripSharp.Runtime.JavaCompat.Add(this.objectsToWrite, @base);
+          this.queueObject(@base);
           if ((@base is global::DripSharp.PdfCarton.Cos.COSObject)) {
             this.actualsAdded.Add(((global::DripSharp.PdfCarton.Cos.COSObject)(@base!)).GetObject());
           } else {
@@ -1030,7 +1043,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     if (this.incrementalUpdate) {
       global::DripSharp.PdfCarton.Cos.COSDictionary trailer = cosDoc.GetTrailer();
       global::DripSharp.Runtime.JavaCompat.ForEach(((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(trailer)).ToIncrement().Exclude(trailer),
-        (value0) => { global::DripSharp.Runtime.JavaCompat.Add(this.objectsToWrite, value0); });
+        this.queueObject);
     }
     this.willEncrypt = false;
     cosDoc.Accept(this);

@@ -440,6 +440,7 @@ internal sealed class Jbig2Decoder
         for (var row = 0; row < rows; row++)
             for (var column = 0; column < columns; column++)
             {
+                global::DripSharp.PdfCarton.PageBudget.Check();
                 var number = 0;
                 foreach (var plane in planes)
                     number = number << 1 | plane.GetPixel(column, row);

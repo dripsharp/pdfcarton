@@ -37,6 +37,9 @@ public class Type2CharStringParser {
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput input
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(bytes);
     while (input.HasRemaining()) {
+      if ((++glyphData.steps > Type1CharStringParser.MaxSteps)) {
+        throw new global::System.IO.IOException("Charstring is too long");
+      }
       int b0 = input.ReadUnsignedByte();
       if ((b0 == global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.CALLSUBR)) {
         this.processCallSubr(globalSubrIndex, localSubrIndex, glyphData);
@@ -211,6 +214,8 @@ public class Type2CharStringParser {
     internal int hstemCount = 0;
 
     internal int vstemCount = 0;
+
+    internal int steps = 0;
 
     internal GlyphData(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser __outer) {
       this.__outer = __outer;

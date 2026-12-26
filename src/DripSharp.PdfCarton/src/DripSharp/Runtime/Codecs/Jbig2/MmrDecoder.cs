@@ -43,6 +43,7 @@ internal static class MmrDecoder
         above[0] = above[1] = above[2] = width;
         for (var y = 0; y < height; y++)
         {
+            global::DripSharp.PdfCarton.PageBudget.Check();
             var count = 0;
             var black = false;
             var next = 0;

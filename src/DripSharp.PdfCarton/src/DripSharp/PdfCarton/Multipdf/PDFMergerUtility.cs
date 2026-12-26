@@ -552,7 +552,9 @@ public class PDFMergerUtility {
     }
     this.mergeOpenAction(srcCatalog, destCatalog, cloner);
     if (mergeStructTree) {
+      this.updatedReferences.Clear();
       this.updatePageReferences(cloner, srcNumberTreeAsMap!, objMapping);
+      this.updatedReferences.Clear();
       int maxSrcKey = unchecked(-1);
       foreach (global::DripSharp.Runtime.JavaMapEntry<int,
         global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable> entry in global::DripSharp.Runtime.JavaCompat.MapEntrySet(srcNumberTreeAsMap!)) {
@@ -837,8 +839,11 @@ public class PDFMergerUtility {
   }
 
   internal static global::System.Collections.Generic.IDictionary<string,
-    global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Logicalstructure.PDStructureElement> getIDTreeAsMap(global::DripSharp.PdfCarton.Pdmodel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Logicalstructure.PDStructureElement> idTree) {
+    global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Logicalstructure.PDStructureElement> getIDTreeAsMap(global::DripSharp.PdfCarton.Pdmodel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Logicalstructure.PDStructureElement> idTree,
+    global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSBase> visited = null) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
+    // Kids can name the same node many times, so each is read once.
+    visited ??= new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSBase>();
     if ((idTree == default!)) {
       return new global::DripSharp.Runtime.JavaLinkedHashMap<string,
         global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Logicalstructure.PDStructureElement>();
@@ -858,17 +863,24 @@ public class PDFMergerUtility {
       = idTree.GetKids();
     if ((kids != default!)) {
       foreach (global::DripSharp.PdfCarton.Pdmodel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Logicalstructure.PDStructureElement> kid in kids) {
+        if (!visited.Add(kid.GetCOSObject())) {
+          continue;
+        }
         global::DripSharp.Runtime.JavaCompat.MapPutAll(names,
           global::DripSharp.Runtime.JavaCompat.CastDictionary<string,
-          global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Logicalstructure.PDStructureElement>(global::DripSharp.PdfCarton.Multipdf.PDFMergerUtility.getIDTreeAsMap(kid)));
+          global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Logicalstructure.PDStructureElement>(global::DripSharp.PdfCarton.Multipdf.PDFMergerUtility.getIDTreeAsMap(kid,
+          visited)));
       }
     }
     return names;
   }
 
   internal static global::System.Collections.Generic.IDictionary<int,
-    global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable> getNumberTreeAsMap(global::DripSharp.PdfCarton.Pdmodel.Common.PDNumberTreeNode tree) {
+    global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable> getNumberTreeAsMap(global::DripSharp.PdfCarton.Pdmodel.Common.PDNumberTreeNode tree,
+    global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSBase> visited = null) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
+    // Kids can name the same node many times, so each is read once.
+    visited ??= new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSBase>();
     if ((tree == default!)) {
       return new global::DripSharp.Runtime.JavaLinkedHashMap<int,
         global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable>();
@@ -887,9 +899,13 @@ public class PDFMergerUtility {
       = tree.GetKids();
     if ((kids != default!)) {
       foreach (global::DripSharp.PdfCarton.Pdmodel.Common.PDNumberTreeNode kid in kids) {
+        if (!visited.Add(kid.GetCOSObject())) {
+          continue;
+        }
         global::DripSharp.Runtime.JavaCompat.MapPutAll(numbers,
           global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
-          global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable>(global::DripSharp.PdfCarton.Multipdf.PDFMergerUtility.getNumberTreeAsMap(kid)));
+          global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable>(global::DripSharp.PdfCarton.Multipdf.PDFMergerUtility.getNumberTreeAsMap(kid,
+          visited)));
       }
     }
     return numbers;
@@ -1044,6 +1060,10 @@ public class PDFMergerUtility {
     this.ignoreAcroFormErrors = ignoreAcroFormErrorsValue;
   }
 
+  // The structure elements updatePageReferences has seen. Each can be named many times.
+  private readonly global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSBase> updatedReferences
+    = new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSBase>();
+
   private void updatePageReferences(global::DripSharp.PdfCarton.Multipdf.PDFCloneUtility cloner,
     global::System.Collections.Generic.IDictionary<int,
     global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable> numberTreeAsMap,
@@ -1072,6 +1092,9 @@ public class PDFMergerUtility {
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSDictionary,
     global::DripSharp.PdfCarton.Cos.COSDictionary> objMapping) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
+    if (!this.updatedReferences.Add(parentTreeEntry)) {
+      return;
+    }
     global::DripSharp.PdfCarton.Cos.COSDictionary pageDict
       = parentTreeEntry.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Pg);
     if (global::DripSharp.Runtime.JavaCompat.MapContainsKey(objMapping, pageDict)) {
@@ -1124,6 +1147,9 @@ public class PDFMergerUtility {
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSDictionary,
     global::DripSharp.PdfCarton.Cos.COSDictionary> objMapping) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
+    if (!this.updatedReferences.Add(parentTreeEntry)) {
+      return;
+    }
     for (int i = 0; (i < parentTreeEntry.Size()); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase subEntry = parentTreeEntry.GetObject(i);
       if ((subEntry is global::DripSharp.PdfCarton.Cos.COSArray)) {

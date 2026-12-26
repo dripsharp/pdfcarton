@@ -116,8 +116,8 @@ public class ShadedTriangle {
         || overlaps(this.x2, this.y2, x, y));
     } else {
       if ((this.degree == 2)) {
-        return (global::System.Array.IndexOf(this.line.LinePoints, ((int)global::DripSharp.Runtime.JavaCompat.MathRound(x), (int)global::DripSharp.Runtime.JavaCompat.MathRound(y)))
-          >= 0);
+        return this.line.contains((int)global::DripSharp.Runtime.JavaCompat.MathRound(x),
+          (int)global::DripSharp.Runtime.JavaCompat.MathRound(y));
       }
     }
     double pv0 = edgeEquationValue(x, y, this.x1, this.y1, this.x2, this.y2);

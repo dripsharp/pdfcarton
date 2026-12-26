@@ -64,6 +64,7 @@ internal static class RegionDecoder
         var repeats = false;
         for (var y = 0; y < height; y++)
         {
+            global::DripSharp.PdfCarton.PageBudget.Check();
             if (repeatsRows)
             {
                 repeats ^= decoder.DecodeBit(contexts, RepeatContext[template]) == 1;
@@ -123,6 +124,7 @@ internal static class RegionDecoder
         var predicts = false;
         for (var y = 0; y < height; y++)
         {
+            global::DripSharp.PdfCarton.PageBudget.Check();
             if (predictsRows)
                 predicts ^= decoder.DecodeBit(contexts, template == 0 ? 0x100 : 0x80) == 1;
             var ry = y - dy;

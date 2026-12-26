@@ -55,6 +55,7 @@ internal class Type1ShadingContext
     int[] data = new int[unchecked((unchecked((w * h)) * 4))];
     float[] values = new float[2];
     for (int j = 0; (j < h); j++) {
+      global::DripSharp.PdfCarton.PageBudget.Check();
       for (int i = 0; (i < w); i++) {
         int index = unchecked((unchecked((unchecked((j * w)) + i)) * 4));
         bool useBackground = false;
@@ -75,7 +76,7 @@ internal class Type1ShadingContext
         } else {
           try {
             tmpValues = this.type1ShadingType.EvalFunction(values);
-          } catch (global::System.IO.IOException e) {
+          } catch (global::System.IO.IOException e) when (e is not global::DripSharp.PdfCarton.PageLimitException) {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Type1ShadingContext.LOG,
               (global::System.Exception)e,
               global::DripSharp.Runtime.JavaCompat.StringValueOf("error while processing a function"));

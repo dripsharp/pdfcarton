@@ -82,6 +82,7 @@ public class PDShadingType4
             }
             bool eof = false;
             while (!eof) {
+              global::DripSharp.PdfCarton.PageBudget.Check();
               global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Vertex p0;
               global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Vertex p1;
               global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Vertex p2;

@@ -17,7 +17,15 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.Pdmodel.Common.Functi
 
   private global::DripSharp.PdfCarton.Cos.COSArray size;
 
-  private int[][] samples;
+  // The decoded stream. A sample is read from it when needed: /Size can promise far more
+  // samples than there are.
+  private byte[] samples;
+
+  private long sampleCount;
+
+  private int sampleBits;
+
+  private int sampleOutputs;
 
   public PDFunctionType0(global::DripSharp.PdfCarton.Cos.COSBase function) : base(function) {
     this.encode = default!;
@@ -133,24 +141,26 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.Pdmodel.Common.Functi
     }
 
     internal float[] rinterpol(int[] coord, int step) {
+      global::DripSharp.PdfCarton.PageBudget.Check();
       float[] resultSample = new float[this.numberOfOutputValues];
       if ((step == unchecked((this.@in.Length - 1)))) {
         if ((this.inPrev[step] == this.inNext[step])) {
           coord[step] = this.inPrev[step];
-          int[] tmpSample = this.getSamples()[this.calcSampleIndex(coord)];
+          int tmpSample = this.calcSampleIndex(coord);
           for (int i__309_30 = 0; (i__309_30 < this.numberOfOutputValues); ++i__309_30) {
-            resultSample[i__309_30] = tmpSample[i__309_30];
+            resultSample[i__309_30] = this.__outer.getSample(tmpSample, i__309_30);
           }
           return resultSample;
         }
         coord[step] = this.inPrev[step];
-        int[] sample1__316_23 = this.getSamples()[this.calcSampleIndex(coord)];
+        int sample1__316_23 = this.calcSampleIndex(coord);
         coord[step] = this.inNext[step];
-        int[] sample2__318_23 = this.getSamples()[this.calcSampleIndex(coord)];
+        int sample2__318_23 = this.calcSampleIndex(coord);
         for (int i__319_26 = 0; (i__319_26 < this.numberOfOutputValues); ++i__319_26) {
           resultSample[i__319_26] = this.__outer.Interpolate(this.@in[step],
             (float)(this.inPrev[step]), (float)(this.inNext[step]),
-            (float)(sample1__316_23[i__319_26]), (float)(sample2__318_23[i__319_26]));
+            (float)(this.__outer.getSample(sample1__316_23, i__319_26)),
+            (float)(this.__outer.getSample(sample2__318_23, i__319_26)));
         }
         return resultSample;
       } else {
@@ -194,58 +204,62 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.Pdmodel.Common.Functi
       return index;
     }
 
-    internal int[][] getSamples() {
-      if ((this.__outer.samples == default!)) {
-        int arraySize = 1;
-        int nIn = this.__outer.GetNumberOfInputParameters();
-        int nOut = this.__outer.GetNumberOfOutputParameters();
-        global::DripSharp.PdfCarton.Cos.COSArray sizes = this.__outer.GetSize();
-        for (int i__387_26 = 0; (i__387_26 < nIn); i__387_26++) {
-          arraySize *= sizes.GetInt(i__387_26);
-        }
-        this.__outer.samples = global::DripSharp.Runtime.JavaCompat.NewJaggedArray<int>(arraySize,
-          nOut);
-        int bitsPerSample = this.__outer.GetBitsPerSample();
-        int index = 0;
-        try { {
-            global::System.IO.Stream @is = this.__outer.GetPDStream().CreateInputStream();
-            global::System.Exception __dripsharpPrimary_394_34_0 = null!;
-            try { {
-                global::DripSharp.Runtime.JavaImageInputStream mciis
-                  = new global::DripSharp.Runtime.JavaImageInputStream(@is);
-                global::System.Exception __dripsharpPrimary_399_43_0 = null!;
-                try {
-                  for (int i__401_34 = 0; (i__401_34 < arraySize); i__401_34++) {
-                    for (int k = 0; (k < nOut); k++) {
-                      this.__outer.samples[index][k] = (int)(mciis.ReadBits(bitsPerSample));
-                    }
-                    index++;
-                  }
-                } catch (global::System.Exception __dripsharpCaught_399_43_0) {
-                  __dripsharpPrimary_399_43_0 = __dripsharpCaught_399_43_0;
-                  throw;
-                } finally {
-                  global::DripSharp.Runtime.JavaCompat.CloseResource(mciis,
-                    __dripsharpPrimary_399_43_0);
-                }
-              }
-            } catch (global::System.Exception __dripsharpCaught_394_34_0) {
-              __dripsharpPrimary_394_34_0 = __dripsharpCaught_394_34_0;
-              throw;
-            } finally {
-              global::DripSharp.Runtime.JavaCompat.CloseResource(@is, __dripsharpPrimary_394_34_0);
-            }
-          }
-        } catch (global::System.IO.IOException exception) {
-          global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Pdmodel.Common.Function.PDFunctionType0.LOG,
-            (global::System.Exception)exception,
-            global::DripSharp.Runtime.JavaCompat.StringValueOf("IOException while reading the sample values of this function."));
-        }
-      }
-      return this.__outer.samples;
-    }
-
     private readonly global::DripSharp.PdfCarton.Pdmodel.Common.Function.PDFunctionType0 __outer;
+  }
+
+  // Missing samples are 0. The index throws when it is outside /Size.
+  private int getSample(int index, int output) {
+    if ((this.samples == default!)) {
+      this.readSamples();
+    }
+    if (((index < 0) || (index >= this.sampleCount))) {
+      throw new global::System.IndexOutOfRangeException("Sample outside the size of the function");
+    }
+    int bits = this.sampleBits;
+    long bit = ((((long)index * this.sampleOutputs) + output) * bits);
+    if (((bit + bits) > (this.samples.LongLength * 8))) {
+      return 0;
+    }
+    long position = (bit >> 3);
+    if ((((bit | (long)bits) & 7) == 0)) {
+      int value = 0;
+      for (int i = 0; (i < bits); i += 8) {
+        value = unchecked(((value << 8) | this.samples[position++]));
+      }
+      return value;
+    }
+    int result = 0;
+    for (int i = 0; (i < bits); i++, bit++) {
+      result = unchecked(((result << 1) | ((this.samples[(bit >> 3)] >> (int)(7 - (bit & 7))) & 1)));
+    }
+    return result;
+  }
+
+  private void readSamples() {
+    int bits = this.GetBitsPerSample();
+    if (((bits < 0) || (bits > 64))) {
+      throw new global::System.ArgumentException("Bit count must be between 0 and 64.");
+    }
+    long count = 1;
+    int nIn = this.GetNumberOfInputParameters();
+    for (int i = 0; (i < nIn); i++) {
+      count = global::System.Math.Min((count * this.GetSize().GetInt(i)), int.MaxValue);
+    }
+    this.sampleCount = count;
+    this.sampleBits = bits;
+    this.sampleOutputs = this.GetNumberOfOutputParameters();
+    byte[] data = global::System.Array.Empty<byte>();
+    try {
+      data = (byte[])(object)this.GetPDStream().ToByteArray();
+      if (((data.LongLength * 8) < ((count * this.sampleOutputs) * bits))) {
+        global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(LOG,
+          "The function has fewer sample values than its size needs; the others are 0.");
+      }
+    } catch (global::System.IO.IOException exception) {
+      global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(LOG, exception,
+        "IOException while reading the sample values of this function.");
+    }
+    this.samples = data;
   }
 
   public override float[] Eval(float[] input) {

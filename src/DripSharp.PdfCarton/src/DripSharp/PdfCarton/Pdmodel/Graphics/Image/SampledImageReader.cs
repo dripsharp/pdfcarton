@@ -213,6 +213,7 @@ internal sealed class SampledImageReader {
             short[] srcColorValuesShort = (isShort ? new short[numComponents]
               : (short[])(default!));
             for (int y = 0; (y < scanHeight); y++) {
+              global::DripSharp.PdfCarton.PageBudget.Check();
               for (int x = 0; (x < scanWidth); x++) {
                 for (int c = 0; (c < numComponents); c++) {
                   int value = (int)(iis.ReadBits(bitsPerComponent));
@@ -508,6 +509,7 @@ internal sealed class SampledImageReader {
             sbyte[] srcColorValues = new sbyte[numComponents];
             sbyte[] alpha = new sbyte[1];
             for (int y = 0; (y < unchecked((starty + scanHeight))); y++) {
+              global::DripSharp.PdfCarton.PageBudget.Check();
               for (int x = 0; (x < unchecked((startx + scanWidth))); x++) {
                 bool isMasked = true;
                 for (int c = 0; (c < numComponents); c++) {

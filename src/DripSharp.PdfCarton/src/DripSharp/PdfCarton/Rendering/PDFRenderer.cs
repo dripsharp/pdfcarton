@@ -101,6 +101,8 @@ public class PDFRenderer {
   public virtual global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage RenderImage(int pageIndex,
     float scale, global::DripSharp.PdfCarton.Rendering.ImageType imageType,
     global::DripSharp.PdfCarton.Rendering.RenderDestination destination) {
+    using global::DripSharp.PdfCarton.PageBudget.Scope budget
+      = global::DripSharp.PdfCarton.PageBudget.Begin();
     global::DripSharp.PdfCarton.Pdmodel.PDPage page = this.pageTree.Get(pageIndex);
     global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle cropBox = page.GetCropBox();
     float widthPt = cropBox.GetWidth();

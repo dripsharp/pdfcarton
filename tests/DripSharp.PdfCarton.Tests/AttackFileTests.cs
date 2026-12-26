@@ -129,13 +129,13 @@ public sealed class AttackFileTests
         return data.ToArray();
     }
 
-    private static byte[] Bytes(string text) => Encoding.Latin1.GetBytes(text);
+    internal static byte[] Bytes(string text) => Encoding.Latin1.GetBytes(text);
 
-    private static byte[] Stream(string entries, byte[] data) =>
+    internal static byte[] Stream(string entries, byte[] data) =>
         [.. Bytes($"<<{entries}/Length {data.Length}>>\nstream\n"), .. data, .. Bytes("\nendstream")];
 
     /// <summary>A PDF with one page. The given objects are numbered from 4.</summary>
-    private static byte[] Pdf(string page, string contents, params byte[][] objects)
+    internal static byte[] Pdf(string page, string contents, params byte[][] objects)
     {
         using var pdf = new MemoryStream();
         var offsets = new List<long>();

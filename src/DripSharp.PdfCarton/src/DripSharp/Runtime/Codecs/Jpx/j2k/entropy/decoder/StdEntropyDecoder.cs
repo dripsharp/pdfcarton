@@ -541,6 +541,7 @@ namespace CoreJ2K.j2k.entropy.decoder
         /// <seealso cref="DataBlk" />
         public override DataBlk GetCodeBlock(int c, int m, int n, SubbandSyn sb, DataBlk cblk)
         {
+            global::DripSharp.PdfCarton.PageBudget.Check();
             //long stime = 0L; // Start time for timed sections
             int[] zc_lut; // The ZC lookup table to use
             int[] out_data; // The outupt data buffer

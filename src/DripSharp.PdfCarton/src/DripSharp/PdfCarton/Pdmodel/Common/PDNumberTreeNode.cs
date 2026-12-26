@@ -84,6 +84,13 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.Pdmodel.Common.COSOb
   }
 
   public virtual object GetValue(int? index) {
+    return this.findValue(index,
+      new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSDictionary>());
+  }
+
+  // Kids can name the same node many times, so each is searched once.
+  private object findValue(int? index,
+    global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary> searched) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::System.Collections.Generic.IDictionary<int,
       global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable> numbers = this.GetNumbers();
@@ -101,8 +108,8 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.Pdmodel.Common.COSOb
         if (((global::DripSharp.Runtime.JavaCompat.Unbox(childNode.GetLowerLimit()).CompareTo(global::DripSharp.Runtime.JavaCompat.Unbox(index))
           <= 0)
           && (global::DripSharp.Runtime.JavaCompat.Unbox(childNode.GetUpperLimit()).CompareTo(global::DripSharp.Runtime.JavaCompat.Unbox(index))
-          >= 0))) {
-          retval = childNode.GetValue((int?)(index));
+          >= 0) && searched.Add(childNode.node))) {
+          retval = childNode.findValue(index, searched);
         }
       }
     } else {

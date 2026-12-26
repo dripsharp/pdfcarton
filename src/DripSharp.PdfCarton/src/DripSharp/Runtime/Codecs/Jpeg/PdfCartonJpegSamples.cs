@@ -48,6 +48,31 @@ internal static class PdfCartonJpegSamples
         return new Decoder(data).Decode();
     }
 
+    // Each scan of a JPEG goes over the whole image, and an empty one takes only a
+    // dozen bytes. libjpeg, and so Skia, decodes them all, without a way to stop it.
+    internal static void CheckScans(byte[] data, long width, long height)
+    {
+        var scans = 0;
+        var position = 2;
+        while (position + 4 <= data.Length)
+        {
+            var skip = Array.IndexOf(data, (byte)0xff, position);
+            if (skip < 0 || skip + 4 > data.Length) break;
+            var code = data[skip + 1];
+            if (code == 0xff)
+            {
+                position = skip + 1;
+                continue;
+            }
+            position = skip + 2;
+            if (code == 0xd9) break;
+            if (code is 0 or 1 or >= 0xd0 and <= 0xd8) continue;
+            if (code == 0xda) scans++;
+            position += data[position] << 8 | data[position + 1];
+        }
+        global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageScans(width, height, scans);
+    }
+
     // Natural (row-major) positions of the zig-zag coefficient order, with
     // libjpeg's 16 extra entries that absorb a corrupt run past 63.
     private static readonly int[] NaturalOrder =
@@ -294,6 +319,7 @@ internal static class PdfCartonJpegSamples
             if (width == 0 || height == 0 || count == 0 || segment.Length < 6 + count * 3)
                 return false;
             global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(width, height);
+            CheckScans(data, width, height);
             progressive = isProgressive;
             components = new Component[count];
             for (var index = 0; index < count; index++)
@@ -382,6 +408,7 @@ internal static class PdfCartonJpegSamples
 
         private bool ReadScan(ReadOnlySpan<byte> segment)
         {
+            global::DripSharp.PdfCarton.PageBudget.Check();
             if (segment.Length < 1) return false;
             var count = segment[0];
             if (count is < 1 or > 4 || segment.Length < 4 + count * 2) return false;

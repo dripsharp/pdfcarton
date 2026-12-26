@@ -29,6 +29,15 @@ public static class PdfCartonSettings
     /// <summary>The value <see cref="MaxDecodedStreamBytes"/> starts with: 100 million.</summary>
     public const long DefaultMaxDecodedStreamBytes = 100_000_000;
 
+    /// <summary>The value <see cref="MaxPageCharacters"/> starts with: 1 million.</summary>
+    public const long DefaultMaxPageCharacters = 1_000_000;
+
+    /// <summary>The value <see cref="MaxPages"/> starts with: 100 thousand.</summary>
+    public const int DefaultMaxPages = 100_000;
+
+    /// <summary>The value <see cref="MaxPageTime"/> starts with: 2 minutes.</summary>
+    public static readonly TimeSpan DefaultMaxPageTime = TimeSpan.FromMinutes(2);
+
     private const long NoLimit = long.MaxValue;
 
     // Data that expands less than this is not taken for an attack.
@@ -38,6 +47,9 @@ public static class PdfCartonSettings
     private static long maxImagePixels = DefaultMaxImagePixels;
     private static long maxPagePixels = DefaultMaxPagePixels;
     private static long maxDecodedStreamBytes = DefaultMaxDecodedStreamBytes;
+    private static long maxPageCharacters = DefaultMaxPageCharacters;
+    private static long maxPageTicks = DefaultMaxPageTime.Ticks;
+    private static long maxPages = DefaultMaxPages;
 
     /// <summary>
     /// Where PdfCarton's log messages go, such as the reason an image or a font
@@ -102,6 +114,55 @@ public static class PdfCartonSettings
         set => Set(ref maxDecodedStreamBytes, value);
     }
 
+    /// <summary>
+    /// The longest that rendering a page, or extracting its text, may take, or null
+    /// for no limit. A few hundred bytes can describe a page that would take years,
+    /// such as forms that each draw the next one ten times. Most real pages take well
+    /// under a second, but large function-based shadings can take many seconds, and
+    /// more at a high resolution.
+    /// </summary>
+    /// <remarks>
+    /// A page that takes longer ends with an <see cref="IOException"/>. The time is
+    /// checked between steps, and a single step, such as filling one very long path or
+    /// decoding one huge image, can take many seconds, so a page can run that much over.
+    /// For a hard limit, run the work in a process you can end.
+    /// </remarks>
+    /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
+    public static TimeSpan? MaxPageTime
+    {
+        get => Get(ref maxPageTicks) is { } ticks ? TimeSpan.FromTicks(ticks) : null;
+        set => Set(ref maxPageTicks, value?.Ticks);
+    }
+
+    /// <summary>
+    /// The most characters text extraction may find on one page, or null for no limit.
+    /// Going over it throws an <see cref="IOException"/>. The text of a page is kept
+    /// in memory until the page ends, at a few hundred bytes per character, and a
+    /// small file can repeat the same text any number of times.
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
+    public static long? MaxPageCharacters
+    {
+        get => Get(ref maxPageCharacters);
+        set => Set(ref maxPageCharacters, value);
+    }
+
+    /// <summary>
+    /// The most pages a PDF may have, or null for no limit. Loading one with more
+    /// throws an <see cref="IOException"/>. The other limits are for a single page, and
+    /// a small file can list the same page any number of times.
+    /// </summary>
+    /// <remarks>
+    /// Pages you add to a document yourself are not limited. A damaged file can hide
+    /// how many pages it has; going through them then throws, instead of loading.
+    /// </remarks>
+    /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
+    public static int? MaxPages
+    {
+        get => (int?)Get(ref maxPages);
+        set => Set(ref maxPages, value);
+    }
+
     private static long? Get(ref long setting)
     {
         var value = Interlocked.Read(ref setting);
@@ -120,6 +181,43 @@ public static class PdfCartonSettings
     internal static long AllowedDecodedBytes(long encodedLength) =>
         Math.Max(Interlocked.Read(ref maxDecodedStreamBytes), encodedLength * NormalExpansion);
 
+    /// <summary>What a page may take, in milliseconds; uint.MaxValue when there is no limit.</summary>
+    internal static uint AllowedPageMilliseconds =>
+        (uint)Math.Min(uint.MaxValue, Interlocked.Read(ref maxPageTicks) / TimeSpan.TicksPerMillisecond);
+
+    /// <summary>How many pages a file may have; long.MaxValue when there is no limit.</summary>
+    internal static long AllowedPages => Interlocked.Read(ref maxPages);
+
+    internal static IOException TooManyPages() =>
+        new LimitExceededException(FormattableString.Invariant(
+            $"PDF has more than {AllowedPages} pages; raise {nameof(PdfCartonSettings)}.{nameof(MaxPages)} to allow it."));
+
+    /// <summary>Throws when a page has more characters than allowed.</summary>
+    internal static void CheckPageCharacters(long characters)
+    {
+        var limit = Interlocked.Read(ref maxPageCharacters);
+        if (characters > limit)
+            throw new PageLimitException(FormattableString.Invariant(
+                $"Page has more than {limit} characters; raise {nameof(PdfCartonSettings)}.{nameof(MaxPageCharacters)} to allow it."));
+    }
+
+    /// <summary>
+    /// The most pixels that transparency groups drawn inside each other may take
+    /// together. Three as large as the largest page is more than real files need.
+    /// </summary>
+    internal static long AllowedOpenGroupPixels
+    {
+        get
+        {
+            var limit = Interlocked.Read(ref maxPagePixels);
+            return limit > NoLimit / 3 ? NoLimit : limit * 3;
+        }
+    }
+
+    internal static IOException TooManyGroupPixels() =>
+        new LimitExceededException(FormattableString.Invariant(
+            $"Transparency groups inside each other take more than {AllowedOpenGroupPixels} pixels, three times {nameof(PdfCartonSettings)}.{nameof(MaxPagePixels)}; use a smaller scale, or raise it to allow them."));
+
     internal static bool IsImageSizeAllowed(long width, long height) =>
         width <= Interlocked.Read(ref maxImagePixels) / height;
 
@@ -130,6 +228,20 @@ public static class PdfCartonSettings
         if (width > limit / height)
             throw new LimitExceededException(FormattableString.Invariant(
                 $"Page of {width}x{height} pixels is over the limit of {limit} pixels; use a smaller scale, or raise {nameof(PdfCartonSettings)}.{nameof(MaxPagePixels)} to allow it."));
+    }
+
+    // Progressive JPEGs normally have about ten scans.
+    private const int NormalScans = 20;
+
+    /// <summary>
+    /// Throws when the scans of an image go over more pixels than those of the largest image.
+    /// </summary>
+    internal static void CheckImageScans(long width, long height, long scans)
+    {
+        var limit = Interlocked.Read(ref maxImagePixels);
+        if (scans > NormalScans && width * height > limit / scans * NormalScans)
+            throw new LimitExceededException(FormattableString.Invariant(
+                $"Image of {width}x{height} pixels has {scans} scans, over the limit of {NormalScans} for an image of {limit} pixels; raise {nameof(PdfCartonSettings)}.{nameof(MaxImagePixels)} to allow it."));
     }
 
     /// <summary>Throws when an image of this size is over the limit.</summary>
