@@ -345,11 +345,13 @@ public abstract class BaseParser {
     return true;
   }
 
+  private sbyte[] threeBytes;
+
   private int checkForEndOfString(int bracesParameter) {
     if ((bracesParameter == 0)) {
       return 0;
     }
-    sbyte[] nextThreeBytes = new sbyte[3];
+    sbyte[] nextThreeBytes = (this.threeBytes ??= new sbyte[3]);
     int amountRead
       = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Read(nextThreeBytes);
     if ((amountRead > 0)) {
@@ -491,7 +493,7 @@ public abstract class BaseParser {
     if ((c != unchecked(-1))) {
       ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Rewind(1);
     }
-    return new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(@out));
+    return global::DripSharp.PdfCarton.Cos.COSString.Owning(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(@out));
   }
 
   private global::DripSharp.PdfCarton.Cos.COSString parseCOSHexString() {
@@ -666,7 +668,8 @@ public abstract class BaseParser {
     if ((c != unchecked(-1))) {
       ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Rewind(1);
     }
-    return global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(buffer));
+    return global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(new global::System.ReadOnlySpan<byte>(buffer.GetBuffer(),
+      0, (int)buffer.Length));
   }
 
   private string decodeBuffer(global::DripSharp.Runtime.JavaByteArrayOutputStream buffer) {
@@ -757,6 +760,9 @@ public abstract class BaseParser {
     }
   }
 
+  // Numbers a content stream has used, so that it can share them. Null for documents.
+  private protected global::DripSharp.PdfCarton.Cos.COSFloat[] RecentFloats;
+
   private global::DripSharp.PdfCarton.Cos.COSNumber parseCOSNumber() {
     global::System.Text.StringBuilder buf = this.TokenBuffer.Clear();
     int ic = this.Source.Read();
@@ -775,7 +781,7 @@ public abstract class BaseParser {
       buf.Remove(unchecked((buf.Length - 1)), 1);
       ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Rewind(1);
     }
-    return global::DripSharp.PdfCarton.Cos.COSNumber.Get(buf.ToString());
+    return global::DripSharp.PdfCarton.Cos.COSNumber.Get(buf, ref this.RecentFloats);
   }
 
   protected internal virtual string ReadString() {
@@ -942,6 +948,9 @@ public abstract class BaseParser {
   protected internal virtual int ReadInt() {
     this.SkipSpaces();
     int retval = 0;
+    if (this.readDigits(9, out long digits)) {
+      return (int)digits;
+    }
     global::System.Text.StringBuilder intBuffer = this.ReadStringNumber();
     try {
       retval = global::DripSharp.Runtime.JavaCompat.ParseInt(intBuffer.ToString(), 10);
@@ -957,6 +966,9 @@ public abstract class BaseParser {
   protected internal virtual long ReadLong() {
     this.SkipSpaces();
     long retval = 0;
+    if (this.readDigits(18, out retval)) {
+      return retval;
+    }
     global::System.Text.StringBuilder longBuffer = this.ReadStringNumber();
     try {
       retval = global::DripSharp.Runtime.JavaCompat.ParseLong(longBuffer.ToString());
@@ -967,6 +979,28 @@ public abstract class BaseParser {
         this.Source.GetPosition()), ", instead got '"), longBuffer), "'"), e);
     }
     return retval;
+  }
+
+  // Reads a whole number of up to maxDigits digits. Otherwise false, back where it began.
+  private bool readDigits(int maxDigits, out long value) {
+    value = 0;
+    int count = 0;
+    int c = this.Source.Read();
+    while ((((c >= (int)'0') && (c <= (int)'9')) && (count < maxDigits))) {
+      value = unchecked(((value * 10) + (c - (int)'0')));
+      count++;
+      c = this.Source.Read();
+    }
+    if ((c != unchecked(-1))) {
+      ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Rewind(1);
+    }
+    if (((count > 0) && !(((c >= (int)'0') && (c <= (int)'9'))))) {
+      return true;
+    }
+    if ((count > 0)) {
+      ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Rewind(count);
+    }
+    return false;
   }
 
   protected internal global::System.Text.StringBuilder ReadStringNumber() {

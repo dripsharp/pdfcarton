@@ -458,6 +458,11 @@ public class PageDrawer : global::DripSharp.PdfCarton.Contentstream.PDFGraphicsS
       graphicsState.GetSoftMask());
   }
 
+  private global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage scaledImage = default!;
+
+  private global::System.WeakReference<global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage> scaledImageSource
+    = default!;
+
   private global::DripSharp.Runtime.JavaStroke getStroke() {
     global::DripSharp.PdfCarton.Pdmodel.Graphics.State.PDGraphicsState state
       = this.GetGraphicsState();
@@ -902,6 +907,23 @@ public class PageDrawer : global::DripSharp.PdfCarton.Contentstream.PDFGraphicsS
     return subsampling;
   }
 
+  // Some pages draw one large image many times, so the last one scaled is kept.
+  private global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage getScaledImage(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image,
+    int width, int height) {
+    if (((((this.scaledImage != default!)
+      && (global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(this.scaledImage) == width))
+      && (global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(this.scaledImage) == height))
+      && (this.scaledImageSource.TryGetTarget(out global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage source)
+      && object.ReferenceEquals(source, image)))) {
+      return this.scaledImage;
+    }
+    this.scaledImage = global::DripSharp.Runtime.PdfCartonFontCompat.ScaleImage(image, width,
+      height, global::DripSharp.Runtime.PdfCartonFontCompat.SCALE_SMOOTH);
+    this.scaledImageSource
+      = new global::System.WeakReference<global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage>(image);
+    return this.scaledImage;
+  }
+
   private void drawBufferedImage(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage pdImage,
     global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image, global::SkiaSharp.SKMatrix at) {
     global::SkiaSharp.SKMatrix originalTransform = this.graphics.GetTransform();
@@ -959,8 +981,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.Contentstream.PDFGraphicsS
           return;
         }
         global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage imageToDraw
-          = global::DripSharp.Runtime.PdfCartonFontCompat.ScaleImage(image, w, h,
-          global::DripSharp.Runtime.PdfCartonFontCompat.SCALE_SMOOTH);
+          = this.getScaledImage(image, w, h);
         global::DripSharp.Runtime.PdfCartonFontCompat.ScaleInPlace(ref imageTransform,
           (double)((((float)1.0F / w)
           * global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image))),

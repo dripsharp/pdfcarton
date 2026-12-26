@@ -167,9 +167,26 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDFontLike {
   }
 
   public virtual global::DripSharp.PdfCarton.Util.Vector GetDisplacement(int code) {
-    return new global::DripSharp.PdfCarton.Util.Vector(((float)(this.GetWidth(code)) / 1000),
-      (float)(0));
+    float x = ((float)(this.GetWidth(code)) / 1000);
+    ref global::DripSharp.PdfCarton.Util.Vector recent
+      = ref (this.recentDisplacements ??= new global::DripSharp.PdfCarton.Util.Vector[128])[(code & 127)];
+    global::DripSharp.PdfCarton.Util.Vector displacement = recent;
+    // Equals also finds NaN.
+    if (((displacement == null) || !displacement.GetX().Equals(x))) {
+      displacement = new global::DripSharp.PdfCarton.Util.Vector(x, 0);
+      recent = displacement;
+    }
+    return displacement;
   }
+
+  /// <summary>Whether ReadCode reads one byte, which a class outside this library could change.</summary>
+  internal bool HasSingleByteCodes => (this.singleByteCodes ??= ((this is global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont)
+    && (((object)(this)).GetType().Assembly == typeof(global::DripSharp.PdfCarton.Pdmodel.Font.PDFont).Assembly)));
+
+  private bool? singleByteCodes;
+
+  // One for each of the last codes shown, as vectors cannot change.
+  private global::DripSharp.PdfCarton.Util.Vector[] recentDisplacements;
 
   public virtual float GetWidth(int code) {
     if (this.codeToWidthMap.TryGetValue(code, out float knownWidth)) {

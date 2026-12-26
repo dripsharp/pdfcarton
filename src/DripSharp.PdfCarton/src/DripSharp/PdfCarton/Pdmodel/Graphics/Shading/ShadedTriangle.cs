@@ -19,6 +19,19 @@ public class ShadedTriangle {
 
   private readonly global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Line line = null!;
 
+  // The corners' coordinates.
+  private readonly double x0;
+
+  private readonly double y0;
+
+  private readonly double x1;
+
+  private readonly double y1;
+
+  private readonly double x2;
+
+  private readonly double y2;
+
   private readonly double v0 = default;
 
   private readonly double v1 = default;
@@ -26,51 +39,48 @@ public class ShadedTriangle {
   private readonly double v2 = default;
 
   internal ShadedTriangle(global::DripSharp.Runtime.JavaPoint2D[] p, float[][] c) {
-    this.Corner = global::DripSharp.Runtime.JavaCompat.Clone(p);
-    this.Color = global::DripSharp.Runtime.JavaCompat.Clone(c);
-    this.area = this.getArea(p[0], p[1], p[2]);
-    this.degree = this.calcDeg(p);
+    this.Corner = new global::DripSharp.Runtime.JavaPoint2D[] { p[0], p[1], p[2] };
+    this.Color = new float[][] { c[0], c[1], c[2] };
+    this.x0 = p[0].X;
+    this.y0 = p[0].Y;
+    this.x1 = p[1].X;
+    this.y1 = p[1].Y;
+    this.x2 = p[2].X;
+    this.y2 = p[2].Y;
+    this.area = getArea(this.x0, this.y0, this.x1, this.y1, this.x2, this.y2);
+    this.degree = this.calcDeg();
     if ((this.degree == 2)) {
-      global::DripSharp.Runtime.JavaPoint2D corner0 = this.Corner[0];
-      global::DripSharp.Runtime.JavaPoint2D corner1 = this.Corner[1];
-      global::DripSharp.Runtime.JavaPoint2D corner2 = this.Corner[2];
-      if ((this.overlaps(corner1, corner2) && !(this.overlaps(corner0, corner2)))) {
-        global::DripSharp.Runtime.JavaPoint p0__72_23
-          = new global::DripSharp.Runtime.JavaPoint((int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(corner0.X)),
-          (int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(corner0.Y)));
-        global::DripSharp.Runtime.JavaPoint p1__74_23
-          = new global::DripSharp.Runtime.JavaPoint((int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(corner2.X)),
-          (int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(corner2.Y)));
-        this.line = new global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Line(p0__72_23,
-          p1__74_23, this.Color[0], this.Color[2]);
+      if ((overlaps(this.x1, this.y1, this.x2, this.y2) && !(overlaps(this.x0, this.y0, this.x2,
+        this.y2)))) {
+        this.line = this.getEdge(0, 2);
       } else {
-        global::DripSharp.Runtime.JavaPoint p0__80_23
-          = new global::DripSharp.Runtime.JavaPoint((int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(corner1.X)),
-          (int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(corner1.Y)));
-        global::DripSharp.Runtime.JavaPoint p1__82_23
-          = new global::DripSharp.Runtime.JavaPoint((int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(corner2.X)),
-          (int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(corner2.Y)));
-        this.line = new global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Line(p0__80_23,
-          p1__82_23, this.Color[1], this.Color[2]);
+        this.line = this.getEdge(1, 2);
       }
     } else {
       this.line = default!;
     }
-    this.v0 = this.edgeEquationValue(p[0], p[1], p[2]);
-    this.v1 = this.edgeEquationValue(p[1], p[2], p[0]);
-    this.v2 = this.edgeEquationValue(p[2], p[0], p[1]);
+    this.v0 = edgeEquationValue(this.x0, this.y0, this.x1, this.y1, this.x2, this.y2);
+    this.v1 = edgeEquationValue(this.x1, this.y1, this.x2, this.y2, this.x0, this.y0);
+    this.v2 = edgeEquationValue(this.x2, this.y2, this.x0, this.y0, this.x1, this.y1);
   }
 
-  private int calcDeg(global::DripSharp.Runtime.JavaPoint2D[] p) {
-    global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaPoint> set
-      = new global::System.Collections.Generic.HashSet<global::DripSharp.Runtime.JavaPoint>();
-    foreach (global::DripSharp.Runtime.JavaPoint2D itp in p) {
-      global::DripSharp.Runtime.JavaPoint np
-        = new global::DripSharp.Runtime.JavaPoint((int)((int)global::DripSharp.Runtime.JavaCompat.MathRound((itp.X
-        * 1000))), (int)((int)global::DripSharp.Runtime.JavaCompat.MathRound((itp.Y * 1000))));
-      set.Add(np);
+  // The number of different corners.
+  private int calcDeg() {
+    (int, int) p0 = ((int)global::DripSharp.Runtime.JavaCompat.MathRound((this.x0 * 1000)), (int)global::DripSharp.Runtime.JavaCompat.MathRound((this.y0 * 1000)));
+    (int, int) p1 = ((int)global::DripSharp.Runtime.JavaCompat.MathRound((this.x1 * 1000)), (int)global::DripSharp.Runtime.JavaCompat.MathRound((this.y1 * 1000)));
+    (int, int) p2 = ((int)global::DripSharp.Runtime.JavaCompat.MathRound((this.x2 * 1000)), (int)global::DripSharp.Runtime.JavaCompat.MathRound((this.y2 * 1000)));
+    if (p0.Equals(p1)) {
+      return (p0.Equals(p2) ? 1 : 2);
     }
-    return set.Count;
+    return ((p0.Equals(p2) || p1.Equals(p2)) ? 2 : 3);
+  }
+
+  // The line between two corners, on whole pixels.
+  internal global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Line getEdge(int from, int to) {
+    global::DripSharp.Runtime.JavaPoint2D p0 = this.Corner[from];
+    global::DripSharp.Runtime.JavaPoint2D p1 = this.Corner[to];
+    return new global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Line((int)global::DripSharp.Runtime.JavaCompat.MathRound(p0.X),
+      (int)global::DripSharp.Runtime.JavaCompat.MathRound(p0.Y), (int)global::DripSharp.Runtime.JavaCompat.MathRound(p1.X), (int)global::DripSharp.Runtime.JavaCompat.MathRound(p1.Y), this.Color[from], this.Color[to]);
   }
 
   public virtual int GetDeg() {
@@ -79,12 +89,12 @@ public class ShadedTriangle {
 
   public virtual int[] GetBoundary() {
     int[] boundary = new int[4];
-    int x0 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.Corner[0].X);
-    int x1 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.Corner[1].X);
-    int x2 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.Corner[2].X);
-    int y0 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.Corner[0].Y);
-    int y1 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.Corner[1].Y);
-    int y2 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.Corner[2].Y);
+    int x0 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.x0);
+    int x1 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.x1);
+    int x2 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.x2);
+    int y0 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.y0);
+    int y1 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.y1);
+    int y2 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.y2);
     boundary[0] = global::System.Math.Min(global::System.Math.Min(x0, x1), x2);
     boundary[1] = global::System.Math.Max(global::System.Math.Max(x0, x1), x2);
     boundary[2] = global::System.Math.Min(global::System.Math.Min(y0, y1), y2);
@@ -97,78 +107,72 @@ public class ShadedTriangle {
   }
 
   public virtual bool Contains(global::DripSharp.Runtime.JavaPoint2D p) {
+    return this.contains(p.X, p.Y);
+  }
+
+  internal bool contains(double x, double y) {
     if ((this.degree == 1)) {
-      return ((this.overlaps(this.Corner[0], p) || this.overlaps(this.Corner[1], p))
-        || this.overlaps(this.Corner[2], p));
+      return ((overlaps(this.x0, this.y0, x, y) || overlaps(this.x1, this.y1, x, y))
+        || overlaps(this.x2, this.y2, x, y));
     } else {
       if ((this.degree == 2)) {
-        global::DripSharp.Runtime.JavaPoint tp
-          = new global::DripSharp.Runtime.JavaPoint((int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(p.X)),
-          (int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(p.Y)));
-        return global::DripSharp.Runtime.JavaCompat.CollectionContains(this.line.LinePoints, tp);
+        return (global::System.Array.IndexOf(this.line.LinePoints, ((int)global::DripSharp.Runtime.JavaCompat.MathRound(x), (int)global::DripSharp.Runtime.JavaCompat.MathRound(y)))
+          >= 0);
       }
     }
-    double pv0 = this.edgeEquationValue(p, this.Corner[1], this.Corner[2]);
+    double pv0 = edgeEquationValue(x, y, this.x1, this.y1, this.x2, this.y2);
     if (((pv0 * this.v0) < 0)) {
       return false;
     }
-    double pv1 = this.edgeEquationValue(p, this.Corner[2], this.Corner[0]);
+    double pv1 = edgeEquationValue(x, y, this.x2, this.y2, this.x0, this.y0);
     if (((pv1 * this.v1) < 0)) {
       return false;
     }
-    double pv2 = this.edgeEquationValue(p, this.Corner[0], this.Corner[1]);
+    double pv2 = edgeEquationValue(x, y, this.x0, this.y0, this.x1, this.y1);
     return ((pv2 * this.v2) >= 0);
   }
 
-  private bool overlaps(global::DripSharp.Runtime.JavaPoint2D p0,
-    global::DripSharp.Runtime.JavaPoint2D p1) {
-    return ((global::System.Math.Abs((p0.X - p1.X)) < 0.001D) && (global::System.Math.Abs((p0.Y
-      - p1.Y)) < 0.001D));
+  private static bool overlaps(double x0, double y0, double x1, double y1) {
+    return ((global::System.Math.Abs((x0 - x1)) < 0.001D) && (global::System.Math.Abs((y0 - y1))
+      < 0.001D));
   }
 
-  private double edgeEquationValue(global::DripSharp.Runtime.JavaPoint2D p,
-    global::DripSharp.Runtime.JavaPoint2D p1, global::DripSharp.Runtime.JavaPoint2D p2) {
-    return (((p2.Y - p1.Y) * (p.X - p1.X)) - ((p2.X - p1.X) * (p.Y - p1.Y)));
+  private static double edgeEquationValue(double x, double y, double x1, double y1, double x2,
+    double y2) {
+    return (((y2 - y1) * (x - x1)) - ((x2 - x1) * (y - y1)));
   }
 
-  private double getArea(global::DripSharp.Runtime.JavaPoint2D a,
-    global::DripSharp.Runtime.JavaPoint2D b, global::DripSharp.Runtime.JavaPoint2D c) {
-    return ((double)(global::System.Math.Abs((((c.X - b.X) * (c.Y - a.Y)) - ((c.X - a.X) * (c.Y
-      - b.Y))))) / (double)2.0D);
+  private static double getArea(double ax, double ay, double bx, double by, double cx, double cy) {
+    return ((double)(global::System.Math.Abs((((cx - bx) * (cy - ay)) - ((cx - ax) * (cy - by)))))
+      / (double)2.0D);
   }
 
   public virtual float[] CalcColor(global::DripSharp.Runtime.JavaPoint2D p) {
-    int numberOfColorComponents = this.Color[0].Length;
-    float[] pCol = default!;
-    switch (this.degree) {
-      case var __case_242_18_0 when __case_242_18_0 == 1:
-        pCol = new float[numberOfColorComponents];
-        for (int i__244_26 = 0; (i__244_26 < numberOfColorComponents); i__244_26++) {
-          pCol![i__244_26] = ((float)(((this.Color[0][i__244_26] + this.Color[1][i__244_26])
-            + this.Color[2][i__244_26])) / (float)3.0F);
-        }
-        break;
-      case var __case_250_18_0 when __case_250_18_0 == 2:
-        global::DripSharp.Runtime.JavaPoint tp
-          = new global::DripSharp.Runtime.JavaPoint((int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(p.X)),
-          (int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(p.Y)));
-        pCol = this.line.CalcColor(tp);
-        break;
-      default:
-        pCol = new float[numberOfColorComponents];
-        float aw = (float)(((double)(this.getArea(p, this.Corner[1], this.Corner[2]))
-          / (double)(this.area)));
-        float bw = (float)(((double)(this.getArea(p, this.Corner[2], this.Corner[0]))
-          / (double)(this.area)));
-        float cw = (float)(((double)(this.getArea(p, this.Corner[0], this.Corner[1]))
-          / (double)(this.area)));
-        for (int i__260_26 = 0; (i__260_26 < numberOfColorComponents); i__260_26++) {
-          pCol![i__260_26] = (((this.Color[0][i__260_26] * aw) + (this.Color[1][i__260_26] * bw))
-            + (this.Color[2][i__260_26] * cw));
-        }
-        break;
+    return this.calcColor(p.X, p.Y);
+  }
+
+  internal float[] calcColor(double x, double y) {
+    float[] color0 = this.Color[0];
+    float[] color1 = this.Color[1];
+    float[] color2 = this.Color[2];
+    float[] pCol;
+    if ((this.degree == 2)) {
+      return this.line.calcColor((int)global::DripSharp.Runtime.JavaCompat.MathRound(x), (int)global::DripSharp.Runtime.JavaCompat.MathRound(y));
     }
-    return pCol!;
+    pCol = new float[color0.Length];
+    if ((this.degree == 1)) {
+      for (int i = 0; (i < pCol.Length); i++) {
+        pCol[i] = ((float)(((color0[i] + color1[i]) + color2[i])) / (float)3.0F);
+      }
+      return pCol;
+    }
+    float aw = (float)(getArea(x, y, this.x1, this.y1, this.x2, this.y2) / this.area);
+    float bw = (float)(getArea(x, y, this.x2, this.y2, this.x0, this.y0) / this.area);
+    float cw = (float)(getArea(x, y, this.x0, this.y0, this.x1, this.y1) / this.area);
+    for (int i = 0; (i < pCol.Length); i++) {
+      pCol[i] = (((color0[i] * aw) + (color1[i] * bw)) + (color2[i] * cw));
+    }
+    return pCol;
   }
 
   public override string ToString() {

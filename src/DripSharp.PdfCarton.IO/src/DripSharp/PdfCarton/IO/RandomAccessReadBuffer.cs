@@ -29,10 +29,9 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
 
   private int bufferListMaxIndex = 0;
 
-  private readonly global::System.Collections.Concurrent.ConcurrentDictionary<long,
-    global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer> rarbCopies
-    = new global::System.Collections.Concurrent.ConcurrentDictionary<long,
-    global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer>();
+  // Null until a view is made: a dictionary is larger than most buffers.
+  private global::System.Collections.Concurrent.ConcurrentDictionary<long,
+    global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer> rarbCopies;
 
   protected internal RandomAccessReadBuffer()
   : this(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb) {
@@ -101,9 +100,11 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
 
   public virtual void Dispose() {
     if (!(this.IsClosed())) {
-      global::DripSharp.Runtime.JavaCompat.ForEach(this.rarbCopies.Values,
-        global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly);
-      this.rarbCopies.Clear();
+      if ((this.rarbCopies != null)) {
+        global::DripSharp.Runtime.JavaCompat.ForEach(this.rarbCopies.Values,
+          global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly);
+        this.rarbCopies.Clear();
+      }
       this.CurrentBuffer = default!;
       (this.bufferList).Clear();
     }
@@ -250,6 +251,11 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
 
   public virtual global::DripSharp.PdfCarton.IO.RandomAccessReadView CreateView(long startPosition,
     long streamLength) {
+    if ((this.rarbCopies == null)) {
+      global::System.Threading.Interlocked.CompareExchange(ref this.rarbCopies,
+        new global::System.Collections.Concurrent.ConcurrentDictionary<long,
+        global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer>(), null);
+    }
     long currentThreadID = global::DripSharp.Runtime.JavaThread.CurrentThread().getId();
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessReadBuffer
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.rarbCopies, currentThreadID);

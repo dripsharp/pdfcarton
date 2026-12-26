@@ -51,6 +51,40 @@ public sealed class Operator {
     return operation;
   }
 
+  /// <summary>
+  /// The operator in the text, if a content stream has used it before and it has
+  /// at most three characters, as all but one of them do. Allocates nothing.
+  /// </summary>
+  internal static global::DripSharp.PdfCarton.Contentstream.@Operator.Operator FindKnown(global::System.Text.StringBuilder text) {
+    if (((text.Length == 0) || (text.Length > 3))) {
+      return null;
+    }
+    uint key = 0;
+    for (int i = 0; (i < text.Length); i++) {
+      key = ((key << 8) | text[i]);
+    }
+    // This factor gives each operator of the PDF specification a slot of its own.
+    int slot = (int)(unchecked((key * 2654436153U)) >> 22);
+    global::DripSharp.PdfCarton.Contentstream.@Operator.Operator known
+      = global::System.Threading.Volatile.Read(ref Known[slot]);
+    if (((known != null) && (known.theOperator.Length == text.Length))) {
+      int i = 0;
+      while (((i < text.Length) && (known.theOperator[i] == text[i]))) {
+        i++;
+      }
+      if ((i == text.Length)) {
+        return known;
+      }
+    }
+    if (operators.TryGetValue(text.ToString(), out known)) {
+      global::System.Threading.Volatile.Write(ref Known[slot], known);
+    }
+    return known;
+  }
+
+  private static readonly global::DripSharp.PdfCarton.Contentstream.@Operator.Operator[] Known
+    = new global::DripSharp.PdfCarton.Contentstream.@Operator.Operator[1024];
+
   public string GetName() {
     return this.theOperator;
   }

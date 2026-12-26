@@ -2595,6 +2595,9 @@ public sealed class JavaRaster
     public int TransferType => transferType;
     internal int PackedPixelBits => packedPixelBits;
     internal int StorageSize => storage?.Length ?? checked(width * height);
+    // True while this raster reads and writes an INT_ARGB bitmap's native pixels.
+    internal bool IsLiveIntArgbView =>
+        bitmap is not null && storage is null && imageType == PdfCartonFontCompat.TYPE_INT_ARGB;
     // A managed sample array that no bitmap view shadows.
     internal bool HasArrayStorage => storage is not null && bitmap is null;
     // True while this raster reads and writes the bitmap's native pixels.
@@ -2805,6 +2808,17 @@ public sealed class JavaRaster
                 for (var column = 0; column < width; column++, index += pixelStride)
                     foreach (var bandOffset in bandOffsets)
                         pixels[offset++] = unchecked((byte)bytes[index + bandOffset]);
+            }
+            return pixels;
+        }
+        if (bitMasks is not null)
+        {
+            var packed = (int[])storage!;
+            for (var row = y; row < y + height; row++)
+            {
+                foreach (var pixel in packed.AsSpan(row * scanlineStride + x, width))
+                    for (var band = 0; band < bitMasks.Length; band++)
+                        pixels[offset++] = unchecked((int)(((uint)pixel & (uint)bitMasks[band]) >> bitShifts![band]));
             }
             return pixels;
         }
@@ -3039,6 +3053,24 @@ public sealed class JavaRaster
                 for (var column = 0; column < width; column++, index += pixelStride)
                     foreach (var bandOffset in bandOffsets)
                         bytes[index + bandOffset] = unchecked((sbyte)pixels[offset++]);
+            }
+            return;
+        }
+        if (bitMasks is not null)
+        {
+            var packed = (int[])storage!;
+            for (var row = y; row < y + height; row++)
+            {
+                foreach (ref var pixel in packed.AsSpan(row * scanlineStride + x, width))
+                {
+                    var value = pixel;
+                    for (var band = 0; band < bitMasks.Length; band++)
+                    {
+                        var mask = bitMasks[band];
+                        value = value & ~mask | pixels[offset++] << bitShifts![band] & mask;
+                    }
+                    pixel = value;
+                }
             }
             return;
         }
@@ -3628,6 +3660,13 @@ public sealed class JavaColorConvertOp
                 : null;
         try
         {
+            if (known is not null && sourceColorModel.ReadsByteSamples(sourceRaster))
+            {
+                ConvertBytes(sourceColorModel, sourceRaster, destinationColorModel, ref output,
+                    start, stop, colorimetric);
+                PdfCartonFontCompat.SetImageData(destination, destinationRaster);
+                return destination;
+            }
             for (var y = 0; y < height; y++)
             {
                 sourceColorModel.GetNormalizedRow(
@@ -3703,6 +3742,88 @@ public sealed class JavaColorConvertOp
         return destination;
     }
 
+    // Convert's loop for up to four byte samples a pixel, as nearly every image
+    // has. A pixel is then one 32-bit number, looked up among the colours
+    // converted lately before anything is computed for it.
+    private void ConvertBytes(
+        JavaColorModel sourceColorModel,
+        JavaRaster sourceRaster,
+        JavaColorModel destinationColorModel,
+        ref PdfCartonPixels output,
+        int start,
+        int stop,
+        bool colorimetric)
+    {
+        int width = sourceRaster.Width, height = sourceRaster.Height;
+        var count = sourceColorModel.NumberOfComponents;
+        var colorCount = destinationColorModel.NumberOfColorComponents;
+        var alphaIndex = destinationColorModel.HasAlpha && sourceColorModel.HasAlpha
+            ? sourceColorModel.NumberOfColorComponents
+            : -1;
+        var sourceColorSpace = sourceColorModel.ColorSpace;
+        var destinationColorSpace = destinationColorModel.ColorSpace;
+        var samples = new int[checked(width * count)];
+        var row = new SKColor[width];
+        var pixels = (long)width * height;
+        var bits = pixels >= 1 << 18 ? 15 : pixels >= 1 << 14 ? 12 : 8;
+        // The source samples above the colour; 0 is an empty slot.
+        var known = new ulong[1 << bits];
+        var normalized = JavaColorModel.NormalizedBytes;
+        var toSrgb = destinationColorSpace.IsSrgb && colorCount == 3 && start >= stop;
+        Span<float> components = stackalloc float[KnownColors.MaximumComponents];
+        components = components.Slice(0, count);
+        Span<float> xyz = stackalloc float[3];
+        Span<float> converted = stackalloc float[JavaColorSpace.MaximumComponents];
+        Span<float> intermediate = stackalloc float[JavaColorSpace.MaximumComponents];
+        for (var y = 0; y < height; y++)
+        {
+            sourceRaster.GetPixels(0, y, width, 1, samples);
+            for (int x = 0, offset = 0; x < width; x++, offset += count)
+            {
+                var key = 0u;
+                for (var index = offset; index < offset + count; index++)
+                    key = key << 8 | (uint)samples[index];
+                var slot = (int)(unchecked(key * 2654435769u) >> (32 - bits));
+                var kept = known[slot];
+                if ((uint)(kept >> 32) == key && (uint)kept != 0)
+                {
+                    row[x] = new SKColor((uint)kept);
+                    continue;
+                }
+                for (var index = 0; index < count; index++)
+                    components[index] = normalized[samples[offset + index]];
+                sourceColorSpace.ConvertToXyz(components, xyz, colorimetric);
+                if (toSrgb)
+                {
+                    var srgb = PdfCartonIccProfileData.XyzD50ToSrgbBytes(xyz[0], xyz[1], xyz[2],
+                        alphaIndex < 0 ? byte.MaxValue : PdfCartonFontCompat.ComponentByte(components[alphaIndex]));
+                    row[x] = srgb;
+                    known[slot] = (ulong)key << 32 | (uint)srgb;
+                    continue;
+                }
+                for (var index = start; index < stop; index++)
+                {
+                    var used = FromXyz(spaces[index], xyz, intermediate, colorimetric, false);
+                    ToXyz(spaces[index], intermediate.Slice(0, used), xyz, colorimetric, false);
+                }
+                if (destinationColorSpace.ConvertFromXyz(xyz, converted, colorimetric) < colorCount)
+                    throw new ArgumentException(
+                        "The converted color has fewer components than the destination.");
+                var first = PdfCartonFontCompat.ComponentByte(converted[0]);
+                var color = colorCount == 1
+                    ? new SKColor(first, first, first)
+                    : new SKColor(
+                        first,
+                        PdfCartonFontCompat.ComponentByte(converted[1]),
+                        PdfCartonFontCompat.ComponentByte(converted[2]),
+                        alphaIndex < 0 ? byte.MaxValue : PdfCartonFontCompat.ComponentByte(components[alphaIndex]));
+                row[x] = color;
+                known[slot] = (ulong)key << 32 | (uint)color;
+            }
+            output.SetRow(y, row);
+        }
+    }
+
     // The colours converted lately, by their source components: a page or a
     // drawing repeats a few, and even a photo repeats many.
     private sealed class KnownColors(int bits)
@@ -3751,6 +3872,15 @@ public sealed class JavaColorConvertOp
         JavaColorModel destinationColorModel,
         JavaRaster destinationRaster)
     {
+        // An opaque source covers whatever was there, and its colours are stored as
+        // they are in a destination that keeps 8-bit sRGB.
+        if (!sourceColorModel.HasAlpha && destination.ColorType == SKColorType.Bgra8888 &&
+            PdfCartonFontCompat.RendersAsStored(destination, destinationColorModel, destinationRaster) &&
+            PdfCartonFontCompat.TryRenderSampleRows(destination, sourceColorModel, sourceRaster))
+        {
+            PdfCartonFontCompat.SetImageData(destination, destinationRaster);
+            return destination;
+        }
         int[]? sourceSamples = null, destinationSamples = null;
         object? sourcePixel = null, destinationPixel = null, element = null;
         float[]? components = null;
@@ -4679,8 +4809,7 @@ public class JavaColorModel
             raster.GetPixels(0, y, width, 1, samples);
             var maxima = componentMaxima ??= ComponentMaxima();
             var clampSamples = raster.TransferType == PdfCartonFontCompat.DATA_BUFFER_TYPE_INT;
-            if (raster.TransferType == PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE &&
-                Array.TrueForAll(maxima, maximum => maximum == 255d))
+            if (ReadsByteSamples(raster))
             {
                 // A byte raster's samples are 0 to 255.
                 var normalized = NormalizedBytes;
@@ -4717,7 +4846,21 @@ public class JavaColorModel
         }
     }
 
-    private static readonly float[] NormalizedBytes = MakeNormalizedBytes();
+    // True when a pixel's components are its samples / 255.
+    internal bool ReadsByteSamples(JavaRaster raster) =>
+        ReadsComponentSamples(raster) &&
+        raster.TransferType == PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE &&
+        Array.TrueForAll(componentMaxima ??= ComponentMaxima(), maximum => maximum == 255d);
+
+    internal static readonly float[] NormalizedBytes = MakeNormalizedBytes();
+
+    // True when GetPixels gives what GetRed, GetGreen, GetBlue and GetAlpha do.
+    internal bool ReadsSrgbSamples(JavaRaster raster) =>
+        raster.NumberOfBands == 4 && NumberOfComponents == 4 && HasAlpha &&
+        ColorSpace.IsSrgb && !ColorSpace.OverridesArrayConversions &&
+        (ReadsByteSamples(raster) ||
+         IsImageTypeModel && imageType == PdfCartonFontCompat.TYPE_INT_ARGB &&
+         (raster.IsLiveIntArgbView || raster.HasBitMasks(PackedMasks(imageType))));
 
     private static float[] MakeNormalizedBytes()
     {
@@ -11089,7 +11232,7 @@ internal static class PdfCartonFontCompat
     // Bulk rows for managed samples whose rendered colors come from per-sample
     // tables (indexed, gray, sRGB and packed INT models): no per-pixel color
     // conversion, and whole rows written to the native pixels at once.
-    private static bool TryRenderSampleRows(
+    internal static bool TryRenderSampleRows(
         PdfCartonImage bitmap,
         JavaColorModel colorModel,
         JavaRaster raster)

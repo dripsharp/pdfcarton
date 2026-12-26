@@ -26,6 +26,20 @@ public sealed class COSString : global::DripSharp.PdfCarton.Cos.COSBase {
     this.bytes = global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(bytes, bytes.Length);
   }
 
+  /// <summary>A string that keeps the array itself. Nothing else may change it.</summary>
+  internal static global::DripSharp.PdfCarton.Cos.COSString Owning(sbyte[] bytes) {
+    return new global::DripSharp.PdfCarton.Cos.COSString(bytes, default(OwnsBytes));
+  }
+
+  private readonly struct OwnsBytes {}
+
+  private COSString(sbyte[] bytes, OwnsBytes _) {
+    this.bytes = bytes;
+  }
+
+  /// <summary>The bytes without a copy, only for reading.</summary>
+  internal sbyte[] SharedBytes => this.bytes;
+
   public COSString(string text) : this(text, false) {
 
   }
@@ -102,7 +116,7 @@ public sealed class COSString : global::DripSharp.PdfCarton.Cos.COSBase {
         }
       }
     }
-    return new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(bytes));
+    return Owning(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(bytes));
   }
 
   public void SetValue(sbyte[] value) {

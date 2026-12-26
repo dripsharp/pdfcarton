@@ -1194,9 +1194,43 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
 
   private readonly sbyte[] nameBytes = null!;
 
+  private readonly int hash;
+
+  private string name;
+
   public static global::DripSharp.PdfCarton.Cos.COSName GetPDFName(string aName) {
     return global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.Runtime.JavaCompat.StringGetBytes(aName,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
+  }
+
+  // The names parsed lately, each in the slot of its hash, so that a name seen before is
+  // found without allocating. Any thread may read or replace a slot; names never change.
+  private static readonly global::DripSharp.PdfCarton.Cos.COSName[] recentNames
+    = new global::DripSharp.PdfCarton.Cos.COSName[1024];
+
+  internal static global::DripSharp.PdfCarton.Cos.COSName GetPDFName(global::System.ReadOnlySpan<byte> bytes) {
+    // As JavaCompat.ArrayHash of the signed bytes.
+    int hash = 1;
+    foreach (byte b in bytes) {
+      hash = unchecked(((31 * hash) + (sbyte)b));
+    }
+    ref global::DripSharp.PdfCarton.Cos.COSName slot
+      = ref recentNames[(int)(unchecked(((uint)hash * 2654435769u)) >> 22)];
+    global::DripSharp.PdfCarton.Cos.COSName recent = slot;
+    global::System.ReadOnlySpan<sbyte> signedBytes
+      = global::System.Runtime.InteropServices.MemoryMarshal.Cast<byte, sbyte>(bytes);
+    if ((((recent != default!) && (recent.hash == hash))
+      && global::System.MemoryExtensions.SequenceEqual(signedBytes,
+      new global::System.ReadOnlySpan<sbyte>(recent.nameBytes)))) {
+      return recent;
+    }
+    global::DripSharp.PdfCarton.Cos.COSName name
+      = global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(signedBytes.ToArray());
+    // The slots keep their names alive, so none may be large.
+    if ((bytes.Length <= 64)) {
+      slot = name;
+    }
+    return name;
   }
 
   public static global::DripSharp.PdfCarton.Cos.COSName GetPDFName(sbyte[] bytes) {
@@ -1224,6 +1258,7 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
     global::DripSharp.Runtime.JavaByteBuffer storedKey
       = global::DripSharp.Runtime.JavaByteBuffer.wrap(storedBytes);
     this.nameBytes = storedBytes;
+    this.hash = global::DripSharp.Runtime.JavaCompat.ArrayHash(storedBytes);
     if (staticValue) {
       global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.Cos.COSName.commonNameMap,
         storedKey, this);
@@ -1248,6 +1283,10 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
   }
 
   public string GetName() {
+    return (this.name ??= this.decodeName());
+  }
+
+  private string decodeName() {
     string utf8String = global::DripSharp.Runtime.JavaCompat.NewString(this.nameBytes,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8);
     if ((global::DripSharp.Runtime.JavaCompat.StringIndexOf(utf8String, (int)('\uFFFD')) >= 0)) {
@@ -1263,13 +1302,14 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
   }
 
   public override bool Equals(object @object) {
-    return ((@object is global::DripSharp.PdfCarton.Cos.COSName)
+    return ReferenceEquals(this, @object) || ((@object is global::DripSharp.PdfCarton.Cos.COSName)
+      && (this.hash == ((global::DripSharp.PdfCarton.Cos.COSName)(@object!)).hash)
       && global::DripSharp.Runtime.JavaCompat.ArrayEquals(this.nameBytes,
       ((global::DripSharp.PdfCarton.Cos.COSName)(@object!)).nameBytes));
   }
 
   public override int GetHashCode() {
-    return global::DripSharp.Runtime.JavaCompat.ArrayHash(this.nameBytes);
+    return this.hash;
   }
 
   public int CompareTo(global::DripSharp.PdfCarton.Cos.COSName other) {
@@ -1321,6 +1361,7 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
 
   public static void ClearResources() {
     global::DripSharp.PdfCarton.Cos.COSName.nameMap.Clear();
+    global::System.Array.Clear(recentNames, 0, recentNames.Length);
   }
 
   static COSName() {

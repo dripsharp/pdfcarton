@@ -24,9 +24,14 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
   private readonly global::DripSharp.PdfCarton.Util.Matrix displacementMatrix
     = new global::DripSharp.PdfCarton.Util.Matrix();
 
+  private readonly global::DripSharp.PdfCarton.Util.Matrix translatedMatrix
+    = new global::DripSharp.PdfCarton.Util.Matrix();
+
   private global::DripSharp.PdfCarton.Cos.COSDictionary lastFont = null!;
 
   private float lastFontHeight;
+
+  private global::DripSharp.PdfCarton.Text.TextPosition.Run lastRun;
 
   private static readonly global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.GlyphList GLYPHLIST
     = null!;
@@ -61,6 +66,11 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
   }
 
   internal LegacyPDFStreamEngine() {
+    // Our ShowGlyph does not keep the matrix it gets, but one in a user's class could.
+    global::System.Action<global::DripSharp.PdfCarton.Util.Matrix, global::DripSharp.PdfCarton.Pdmodel.Font.PDFont, int,
+      global::DripSharp.PdfCarton.Util.Vector> showGlyph = this.ShowGlyph;
+    this.ReusesGlyphMatrix
+      = (showGlyph.Method.DeclaringType == typeof(global::DripSharp.PdfCarton.Text.LegacyPDFStreamEngine));
     this.fontHeightMap
       = new global::DripSharp.Runtime.JavaWeakHashMap<global::DripSharp.PdfCarton.Cos.COSDictionary,
       float>();
@@ -179,18 +189,18 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
     if ((this.translateMatrix == default!)) {
       translatedTextRenderingMatrix = textRenderingMatrix;
     } else {
-      translatedTextRenderingMatrix
-        = global::DripSharp.PdfCarton.Util.Matrix.Concatenate(this.translateMatrix,
-        textRenderingMatrix);
+      translatedTextRenderingMatrix = this.translatedMatrix;
+      translatedTextRenderingMatrix.SetProduct(textRenderingMatrix, this.translateMatrix);
       nextX -= this.pageSize.GetLowerLeftX();
       nextY -= this.pageSize.GetLowerLeftY();
     }
-    this.ProcessTextPosition(new global::DripSharp.PdfCarton.Text.TextPosition(this.pageRotation,
-      this.pageSize.GetWidth(), this.pageSize.GetHeight(), translatedTextRenderingMatrix, nextX,
-      nextY, global::System.Math.Abs(dyDisplay), dxDisplay,
-      global::System.Math.Abs(spaceWidthDisplay), unicode, code, font, fontSize,
+    this.lastRun = global::DripSharp.PdfCarton.Text.TextPosition.Run.For(this.lastRun, this.pageRotation,
+      this.pageSize.GetWidth(), this.pageSize.GetHeight(), translatedTextRenderingMatrix,
+      global::System.Math.Abs(dyDisplay), global::System.Math.Abs(spaceWidthDisplay), font, fontSize,
       (int)(unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue((fontSize
-      * textMatrix.GetScalingFactorX())))))));
+      * textMatrix.GetScalingFactorX()))))));
+    this.ProcessTextPosition(new global::DripSharp.PdfCarton.Text.TextPosition(this.lastRun,
+      translatedTextRenderingMatrix, nextX, nextY, dxDisplay, unicode, code));
   }
 
   private float getFontHeight(global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font) {

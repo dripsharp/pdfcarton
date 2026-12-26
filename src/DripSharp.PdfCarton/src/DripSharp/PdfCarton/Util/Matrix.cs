@@ -177,9 +177,28 @@ public sealed class Matrix : global::DripSharp.Runtime.JavaCloneable {
   internal static global::DripSharp.PdfCarton.Util.Matrix Multiply(global::DripSharp.PdfCarton.Util.Matrix a, global::DripSharp.PdfCarton.Util.Matrix b,
     global::DripSharp.PdfCarton.Util.Matrix c) {
     global::DripSharp.PdfCarton.Util.Matrix product = new global::DripSharp.PdfCarton.Util.Matrix(false);
-    product.SetProduct(a, b);
-    product.SetProduct(product, c);
+    product.SetProduct(a, b, c);
     return product;
+  }
+
+  /// <summary>Sets this matrix, which must be none of the three, to a × b × c.</summary>
+  internal void SetProduct(global::DripSharp.PdfCarton.Util.Matrix a, global::DripSharp.PdfCarton.Util.Matrix b,
+    global::DripSharp.PdfCarton.Util.Matrix c) {
+    this.SetProduct(a, b);
+    this.SetProduct(this, c);
+  }
+
+  /// <summary>Sets every value, as the constructor with the same arguments does.</summary>
+  internal void Set(float a, float b, float c, float d, float e, float f) {
+    this.m0 = a;
+    this.m1 = b;
+    this.m2 = 0;
+    this.m3 = c;
+    this.m4 = d;
+    this.m5 = 0;
+    this.m6 = e;
+    this.m7 = f;
+    this.m8 = 1;
   }
 
   private void checkFloatValues() {
@@ -310,19 +329,21 @@ public sealed class Matrix : global::DripSharp.Runtime.JavaCloneable {
   }
 
   public float GetScalingFactorX() {
-    if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.m1, 0.0F) != 0)) {
-      return (float)(global::System.Math.Sqrt((global::System.Math.Pow((double)(this.m0),
-        (double)(2)) + global::System.Math.Pow((double)(this.m1), (double)(2)))));
-    }
-    return this.m0;
+    return ScalingFactor(this.m0, this.m1);
   }
 
-  public float GetScalingFactorY() {
-    if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.m3, 0.0F) != 0)) {
-      return (float)(global::System.Math.Sqrt((global::System.Math.Pow((double)(this.m3),
-        (double)(2)) + global::System.Math.Pow((double)(this.m4), (double)(2)))));
+  internal static float ScalingFactor(float scale, float shear) {
+    if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(shear, 0.0F) != 0)) {
+      return (float)(global::System.Math.Sqrt((global::System.Math.Pow((double)(scale),
+        (double)(2)) + global::System.Math.Pow((double)(shear), (double)(2)))));
     }
-    return this.m4;
+    return scale;
+  }
+
+  internal bool IsAffine => ((this.m2 == 0) && (this.m5 == 0) && (this.m8 == 1));
+
+  public float GetScalingFactorY() {
+    return ScalingFactor(this.m4, this.m3);
   }
 
   public float GetScaleX() {

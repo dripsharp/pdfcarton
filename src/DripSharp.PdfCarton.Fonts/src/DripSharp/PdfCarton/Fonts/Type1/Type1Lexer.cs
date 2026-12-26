@@ -17,6 +17,51 @@ internal class Type1Lexer {
 
   private int openParens = 0;
 
+  private readonly TokenText text = new TokenText();
+
+  /// <summary>
+  /// Collects the characters of a token. Short ones, which are mostly numbers and a
+  /// few operators, give the same string when they come back.
+  /// </summary>
+  private sealed class TokenText {
+    private const int MaxShared = 8;
+
+    private readonly string[] recent = new string[256];
+
+    private char[] characters = new char[64];
+
+    internal int Length { get; private set; }
+
+    internal TokenText Clear() {
+      this.Length = 0;
+      return this;
+    }
+
+    internal void Append(char c) {
+      if ((this.Length == this.characters.Length)) {
+        global::System.Array.Resize(ref this.characters, (this.Length * 2));
+      }
+      this.characters[this.Length++] = c;
+    }
+
+    public override string ToString() {
+      if ((this.Length > MaxShared)) {
+        return new string(this.characters, 0, this.Length);
+      }
+      uint hash = 0;
+      for (int i = 0; (i < this.Length); i++) {
+        hash = unchecked((hash * 31) + this.characters[i]);
+      }
+      ref string shared = ref this.recent[(int)((hash ^ (hash >> 8)) & 255)];
+      if (((shared == null)
+        || !global::System.MemoryExtensions.SequenceEqual(global::System.MemoryExtensions.AsSpan(shared),
+          new global::System.ReadOnlySpan<char>(this.characters, 0, this.Length)))) {
+        shared = new string(this.characters, 0, this.Length);
+      }
+      return shared;
+    }
+  }
+
   internal Type1Lexer(sbyte[] bytes) {
     this.buffer = global::DripSharp.PdfCarton.Runtime.Fonts.JavaByteBuffer.wrap(bytes);
     this.aheadToken = this.readToken((global::DripSharp.PdfCarton.Fonts.Type1.Token)default!);
@@ -159,8 +204,8 @@ internal class Type1Lexer {
 
   private global::DripSharp.PdfCarton.Fonts.Type1.Token tryReadNumber() {
     this.buffer.mark();
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
-    global::System.Text.StringBuilder radix = default!;
+    TokenText sb = this.text.Clear();
+    string radix = default!;
     char c = this.getChar();
     bool hasDigit = false;
     if ((((int)c == (int)'+') || ((int)c == (int)'-'))) {
@@ -177,8 +222,8 @@ internal class Type1Lexer {
       c = this.getChar();
     } else {
       if (((int)c == (int)'#')) {
-        radix = sb;
-        sb = new global::System.Text.StringBuilder();
+        radix = sb.ToString();
+        sb.Clear();
         c = this.getChar();
       } else {
         if (((sb.Length == 0) || !hasDigit)) {
@@ -230,7 +275,7 @@ internal class Type1Lexer {
       int val;
       try {
         val = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseInt(sb.ToString(),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseInt(radix!.ToString(), 10));
+          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseInt(radix!, 10));
       } catch (global::DripSharp.PdfCarton.Runtime.Fonts.JavaNumberFormatException ex) {
         throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Invalid number '",
           sb), "'"), ex);
@@ -243,7 +288,7 @@ internal class Type1Lexer {
   }
 
   private string readRegular() {
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
+    TokenText sb = this.text.Clear();
     while ((this.buffer.Remaining > 0)) {
       this.buffer.mark();
       char c = this.getChar();
@@ -264,7 +309,7 @@ internal class Type1Lexer {
   }
 
   private string readComment() {
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
+    TokenText sb = this.text.Clear();
     while ((this.buffer.Remaining > 0)) {
       char c = this.getChar();
       if ((((int)c == (int)'\r') || ((int)c == (int)'\n'))) {
@@ -277,7 +322,7 @@ internal class Type1Lexer {
   }
 
   private global::DripSharp.PdfCarton.Fonts.Type1.Token readString() {
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
+    TokenText sb = this.text.Clear();
     while ((this.buffer.Remaining > 0)) {
       char c = this.getChar();
       switch (c) {
@@ -298,7 +343,7 @@ internal class Type1Lexer {
           switch (c1) {
             case var __case_462_30_0 when __case_462_30_0 == 'n':
             case var __case_463_30_0 when __case_463_30_0 == 'r':
-              sb.Append("\n");
+              sb.Append('\n');
               break;
             case var __case_464_30_0 when __case_464_30_0 == 't':
               sb.Append('\t');
@@ -335,7 +380,7 @@ internal class Type1Lexer {
           break;
         case var __case_488_22_0 when __case_488_22_0 == '\r':
         case var __case_489_22_0 when __case_489_22_0 == '\n':
-          sb.Append("\n");
+          sb.Append('\n');
           break;
         default:
           sb.Append(c);

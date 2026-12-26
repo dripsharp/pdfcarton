@@ -69,11 +69,23 @@ internal class SoftMask : global::DripSharp.Runtime.JavaPaint {
   internal class SoftPaintContext : global::DripSharp.Runtime.JavaPaintContext {
     internal readonly global::DripSharp.Runtime.JavaPaintContext context = null!;
 
+    // What each gray of the mask multiplies alpha by, NaN until it is known.
+    private readonly float[] factors = new float[256];
+
+    // The pixels and the mask of a row, reused from tile to tile.
+    private int[] row = new int[0];
+
+    private int[] gray = new int[0];
+
     internal SoftPaintContext(global::DripSharp.Runtime.JavaPaintContext context,
       global::DripSharp.PdfCarton.Rendering.SoftMask __outer) {
       this.__outer = __outer;
 
       this.context = context;
+      for (int g = 0; (g < this.factors.Length); g++) {
+        this.factors[g] = ((__outer.transferFunction != default!) ? float.NaN : (g
+          / (float)255.0F));
+      }
     }
 
     public virtual global::DripSharp.Runtime.JavaColorModel GetColorModel() {
@@ -84,67 +96,73 @@ internal class SoftMask : global::DripSharp.Runtime.JavaPaint {
       global::DripSharp.Runtime.JavaRaster contextRaster = this.context.GetRaster(x1, y1, w, h);
       global::DripSharp.Runtime.JavaColorModel contextRasterColorModel
         = this.context.GetColorModel();
-      float[] input = default!;
-      float[] map = default!;
-      if ((this.__outer.transferFunction != default!)) {
-        map = new float[256];
-        input = new float[1];
-      }
       global::DripSharp.Runtime.JavaRaster outputRaster
         = this.GetColorModel().CreateCompatibleWritableRaster(w, h);
       x1 = unchecked((x1
         - unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(this.__outer.bboxDevice.Left)))));
       y1 = unchecked((y1
         - unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(this.__outer.bboxDevice.Top)))));
-      int[] gray = new int[4];
-      object pixelInput = default!;
-      int[] pixelOutput = new int[4];
       global::DripSharp.Runtime.JavaRaster maskRaster
         = global::DripSharp.Runtime.PdfCartonFontCompat.GetRaster(this.__outer.mask);
+      float outside = (this.__outer.bc / (float)255.0F);
+      if ((this.gray.Length < w)) {
+        this.gray = new int[w];
+        this.row = new int[unchecked((w * 4))];
+      }
+      int[] row = this.row;
+      int[] gray = this.gray;
+      object pixel = default!;
+      bool readsSamples = contextRasterColorModel.ReadsSrgbSamples(contextRaster);
+      // The columns the mask covers.
+      int left = global::System.Math.Min(w, global::System.Math.Max(0, unchecked(-x1)));
+      int right = global::System.Math.Max(left, global::System.Math.Min(w,
+        unchecked((maskRaster.Width - x1))));
       for (int y = 0; (y < h); y++) {
-        for (int x = 0; (x < w); x++) {
-          pixelInput = contextRaster.GetDataElements(x, y, pixelInput!);
-          pixelOutput[0] = contextRasterColorModel.GetRed(pixelInput!);
-          pixelOutput[1] = contextRasterColorModel.GetGreen(pixelInput!);
-          pixelOutput[2] = contextRasterColorModel.GetBlue(pixelInput!);
-          pixelOutput[3] = contextRasterColorModel.GetAlpha(pixelInput!);
-          gray[0] = 0;
-          if (((((unchecked((x1 + x)) >= 0) && (unchecked((y1 + y)) >= 0)) && (unchecked((x1
-            + x)) < maskRaster.Width)) && (unchecked((y1 + y)) < maskRaster.Height))) {
-            maskRaster.GetPixel(unchecked((x1 + x)), unchecked((y1 + y)), gray);
-            int g = gray[0];
-            if ((this.__outer.transferFunction != default!)) {
-              try {
-                if ((map![g] != default!)) {
-                  pixelOutput[3]
-                    = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((pixelOutput[3]
-                    * map![g]));
-                } else {
-                  input![0] = (g / (float)255.0F);
-                  float f = this.__outer.transferFunction.Eval(input!)[0];
-                  map![g] = f;
-                  pixelOutput[3]
-                    = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((pixelOutput[3] * f));
-                }
-              } catch (global::System.IO.IOException ex) {
-                global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Rendering.SoftMask.LOG,
-                  (global::System.Exception)ex,
-                  global::DripSharp.Runtime.JavaCompat.StringValueOf("Couldn't apply transferFunction - treating as outside"));
-                pixelOutput[3] = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((pixelOutput[3]
-                  * (this.__outer.bc / (float)255.0F)));
-              }
-            } else {
-              pixelOutput[3] = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((pixelOutput[3]
-                * (g / (float)255.0F)));
-            }
-          } else {
-            pixelOutput[3] = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((pixelOutput[3]
-              * (this.__outer.bc / (float)255.0F)));
+        if (readsSamples) {
+          contextRaster.GetPixels(0, y, w, 1, row);
+        } else {
+          for (int x = 0; (x < w); x++) {
+            pixel = contextRaster.GetDataElements(x, y, pixel!);
+            int argb = contextRasterColorModel.GetRgb(pixel!);
+            row[(x * 4)] = ((argb >> 16) & 255);
+            row[((x * 4) + 1)] = ((argb >> 8) & 255);
+            row[((x * 4) + 2)] = (argb & 255);
+            row[((x * 4) + 3)] = ((argb >> 24) & 255);
           }
-          outputRaster.SetPixel(x, y, pixelOutput);
         }
+        bool covered = (((right > left) && (unchecked((y1 + y)) >= 0)) && (unchecked((y1 + y))
+          < maskRaster.Height));
+        if (covered) {
+          maskRaster.GetSamples(unchecked((x1 + left)), unchecked((y1 + y)), unchecked((right
+            - left)), 1, 0, gray);
+        }
+        for (int x = 0; (x < w); x++) {
+          float factor = outside;
+          if (((covered && (x >= left)) && (x < right))) {
+            int g = gray[unchecked((x - left))];
+            factor = this.factors[g];
+            if (float.IsNaN(factor)) {
+              factor = this.transfer(g, outside);
+              this.factors[g] = factor;
+            }
+          }
+          row[((x * 4) + 3)] = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((row[((x * 4)
+            + 3)] * factor));
+        }
+        outputRaster.SetPixels(0, y, w, 1, row);
       }
       return outputRaster;
+    }
+
+    private float transfer(int gray, float outside) {
+      try {
+        return this.__outer.transferFunction.Eval(new float[] { (gray / (float)255.0F) })[0];
+      } catch (global::System.IO.IOException ex) {
+        global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Rendering.SoftMask.LOG,
+          (global::System.Exception)ex,
+          global::DripSharp.Runtime.JavaCompat.StringValueOf("Couldn't apply transferFunction - treating as outside"));
+        return outside;
+      }
     }
 
     public virtual void Dispose() {

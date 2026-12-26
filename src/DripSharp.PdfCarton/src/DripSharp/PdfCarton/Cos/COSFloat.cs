@@ -26,6 +26,31 @@ public class COSFloat : global::DripSharp.PdfCarton.Cos.COSNumber {
     this.valueAsString = valueString;
   }
 
+  // Up to eight ASCII characters of the text, the first in the lowest byte, or 0.
+  private ulong shortText;
+
+  internal bool HasShortText(ulong text) {
+    return (this.shortText == text);
+  }
+
+  /// <summary>
+  /// The number for a text of up to eight characters with a decimal point: its
+  /// digits without the point, and how many of them come after it.
+  /// </summary>
+  internal static global::DripSharp.PdfCarton.Cos.COSFloat FromShortText(ulong text, int number,
+    int fraction) {
+    // At most seven digits, so this is as exact as tryParseShort.
+    float value = number;
+    if ((fraction > 0)) {
+      value /= PowersOfTen[fraction];
+    }
+    // As in coerce, there is no negative zero.
+    if ((((text & 255) == '-') && (number != 0))) {
+      value = -value;
+    }
+    return new global::DripSharp.PdfCarton.Cos.COSFloat(value) { shortText = text };
+  }
+
   // Plain decimals with a few digits. Both numbers in the division are exact, so
   // its result is the float closest to the text, as in a full parser.
   private static bool tryParseShort(string text, out float value) {
@@ -148,6 +173,13 @@ public class COSFloat : global::DripSharp.PdfCarton.Cos.COSNumber {
   }
 
   private string formatString() {
+    if (((this.valueAsString == null) && (this.shortText != 0))) {
+      global::System.Text.StringBuilder text = new global::System.Text.StringBuilder(8);
+      for (ulong rest = this.shortText; (rest != 0); rest >>= 8) {
+        text.Append((char)(rest & 255));
+      }
+      this.valueAsString = text.ToString();
+    }
     if ((this.valueAsString == default!)) {
       string s = global::DripSharp.Runtime.JavaCompat.StringValueOf(this.value);
       bool simpleFormat = (global::DripSharp.Runtime.JavaCompat.StringIndexOf(s, (int)('E')) < 0);

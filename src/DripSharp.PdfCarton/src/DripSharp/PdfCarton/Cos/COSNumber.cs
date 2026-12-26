@@ -46,6 +46,55 @@ public abstract class COSNumber : global::DripSharp.PdfCarton.Cos.COSBase {
     }
   }
 
+  /// <summary>
+  /// The same as Get(text.ToString()), but short numbers do not create a string.
+  /// Decimals are taken from recentFloats, unless it is null.
+  /// </summary>
+  internal static global::DripSharp.PdfCarton.Cos.COSNumber Get(global::System.Text.StringBuilder text,
+    ref global::DripSharp.PdfCarton.Cos.COSFloat[] recentFloats) {
+    int length = text.Length;
+    if (((length == 0) || (length > 8))) {
+      return Get(text.ToString());
+    }
+    ulong packed = 0;
+    int digits = 0;
+    int fraction = -1;
+    int number = 0;
+    for (int i = 0; (i < length); i++) {
+      char c = text[i];
+      if (((c >= '0') && (c <= '9'))) {
+        number = ((number * 10) + (c - '0'));
+        digits++;
+        if ((fraction >= 0)) {
+          fraction++;
+        }
+      } else if (((c == '.') && (fraction < 0))) {
+        fraction = 0;
+      } else if (!((i == 0) && ((c == '-') || (c == '+')))) {
+        return Get(text.ToString());
+      }
+      packed |= ((ulong)(c) << (i * 8));
+    }
+    if ((digits == 0)) {
+      return Get(text.ToString());
+    }
+    if ((fraction < 0)) {
+      return global::DripSharp.PdfCarton.Cos.COSInteger.Get(((text[0] == '-') ? -number : number));
+    }
+    if ((recentFloats == null)) {
+      return global::DripSharp.PdfCarton.Cos.COSFloat.FromShortText(packed, number, fraction);
+    }
+    if ((recentFloats.Length == 0)) {
+      recentFloats = new global::DripSharp.PdfCarton.Cos.COSFloat[128];
+    }
+    ref global::DripSharp.PdfCarton.Cos.COSFloat recent
+      = ref recentFloats[(int)(unchecked((packed * 0x9E3779B97F4A7C15UL)) >> 57)];
+    if (((recent == null) || !recent.HasShortText(packed))) {
+      recent = global::DripSharp.PdfCarton.Cos.COSFloat.FromShortText(packed, number, fraction);
+    }
+    return recent;
+  }
+
   private static bool isFloat(string number) {
     int length = number.Length;
     for (int i = 0; (i < length); i++) {

@@ -59,6 +59,15 @@ internal sealed class GlyphPositions
         return false;
     }
 
+    /// <summary>Forgets every point but keeps the first array for new ones.</summary>
+    internal void Clear()
+    {
+        if (chunks.Count > 1)
+            chunks.RemoveRange(1, chunks.Count - 1);
+        if (chunks.Count == 1)
+            chunks[0].Count = 0;
+    }
+
     internal void Add(float x, float y)
     {
         var point = new Point(x, y);

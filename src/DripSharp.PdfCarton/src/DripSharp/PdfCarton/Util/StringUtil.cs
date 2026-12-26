@@ -12,8 +12,46 @@ public sealed class StringUtil {
   public static readonly global::System.Text.RegularExpressions.Regex PatternSpace;
 
   public static string[] SplitOnSpace(string s) {
+    // Every line of a cross-reference table comes here, so plain ASCII does without
+    // the regular expression. The rules are those of String.split.
+    int parts = 1;
+    int start = 0;
+    int i = 0;
+    while (((i < s.Length) && (s[i] < 128))) {
+      if (isSpace(s[i])) {
+        parts++;
+      }
+      i++;
+    }
+    if ((i == s.Length)) {
+      if ((parts == 1)) {
+        return new string[] { s };
+      }
+      int end = s.Length;
+      while (((end > 0) && isSpace(s[(end - 1)]))) {
+        end--;
+        parts--;
+      }
+      if ((end == 0)) {
+        return new string[0];
+      }
+      string[] result = new string[parts];
+      for (int part = 0; (part < parts); part++) {
+        i = start;
+        while (((i < end) && !isSpace(s[i]))) {
+          i++;
+        }
+        result[part] = s.Substring(start, (i - start));
+        start = (i + 1);
+      }
+      return result;
+    }
     return global::DripSharp.Runtime.JavaCompat.RegexSplit(global::DripSharp.PdfCarton.Util.StringUtil.PatternSpace,
       s, 0);
+  }
+
+  private static bool isSpace(char c) {
+    return ((c == ' ') || ((c >= '\t') && (c <= '\r')));
   }
 
   public static string[] TokenizeOnSpace(string s) {

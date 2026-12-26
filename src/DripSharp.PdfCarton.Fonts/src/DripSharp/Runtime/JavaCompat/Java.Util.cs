@@ -868,10 +868,25 @@ internal sealed class JavaInflateEngine
     private static readonly HuffmanTable FixedDistances = HuffmanTable.Fixed(literals: false);
 
     private readonly bool zlibWrapper;
-    private readonly byte[] window = new byte[WindowMask + 1];
-    private readonly byte[] codeLengthLengths = new byte[19];
-    private readonly byte[] lengths = new byte[286 + 30];
-    private byte[] input = Array.Empty<byte>();
+    // The large parts, kept for the next stream on the same thread: a PDF has many
+    // short ones. No code reads what an earlier stream left in them.
+    private sealed class Buffers
+    {
+        internal readonly byte[] Window = new byte[WindowMask + 1];
+        internal readonly byte[] CodeLengthLengths = new byte[19];
+        internal readonly byte[] Lengths = new byte[286 + 30];
+        internal readonly HuffmanTable CodeLengthTable = new(19);
+        internal readonly HuffmanTable Literals = new(288);
+        internal readonly HuffmanTable Distances = new(32);
+        internal byte[] Input = Array.Empty<byte>();
+    }
+
+    [ThreadStatic] private static Buffers? spareBuffers;
+    private Buffers? buffers;
+    private readonly byte[] window;
+    private readonly byte[] codeLengthLengths;
+    private readonly byte[] lengths;
+    private byte[] input;
     private int inputPosition;
     private int inputLimit;
     private ulong bits;
@@ -891,9 +906,9 @@ internal sealed class JavaInflateEngine
     private int distanceCount;
     private int codeLengthCount;
     private int lengthIndex;
-    private HuffmanTable? codeLengthTable;
-    private HuffmanTable? dynamicLiterals;
-    private HuffmanTable? dynamicDistances;
+    private readonly HuffmanTable codeLengthTable;
+    private readonly HuffmanTable dynamicLiterals;
+    private readonly HuffmanTable dynamicDistances;
     private HuffmanTable literalTable = FixedLiterals;
     private HuffmanTable distanceTable = FixedDistances;
     private string? failure;
@@ -902,6 +917,24 @@ internal sealed class JavaInflateEngine
     {
         zlibWrapper = !nowrap;
         mode = nowrap ? Mode.BlockHeader : Mode.Header;
+        buffers = spareBuffers ?? new Buffers();
+        spareBuffers = null;
+        window = buffers.Window;
+        codeLengthLengths = buffers.CodeLengthLengths;
+        lengths = buffers.Lengths;
+        input = buffers.Input;
+        codeLengthTable = buffers.CodeLengthTable;
+        dynamicLiterals = buffers.Literals;
+        dynamicDistances = buffers.Distances;
+    }
+
+    // Lets the next engine use the buffers. This one must not decode any more.
+    internal void Release()
+    {
+        if (buffers == null) return;
+        if (input.Length <= 1 << 16) buffers.Input = input;
+        spareBuffers = buffers;
+        buffers = null;
     }
 
     internal bool Finished => mode == Mode.Done;
@@ -1058,7 +1091,6 @@ internal sealed class JavaInflateEngine
                         if (bitCount < 3) return Starve(produced);
                         codeLengthLengths[CodeLengthOrder[lengthIndex++]] = (byte)Take(3);
                     }
-                    codeLengthTable ??= new HuffmanTable(19);
                     if (!codeLengthTable.Build(codeLengthLengths, 0, 19, incompleteAllowed: false))
                         throw Fail("invalid code lengths set");
                     lengthIndex = 0;
@@ -1127,7 +1159,7 @@ internal sealed class JavaInflateEngine
             var savedPosition = inputPosition;
             var savedBits = bits;
             var savedCount = bitCount;
-            var symbol = DecodeSymbol(codeLengthTable!);
+            var symbol = DecodeSymbol(codeLengthTable);
             if (symbol == NeedMore) return false;
             if (symbol == InvalidCode) throw Fail("invalid code lengths set");
             if (symbol < 16)
@@ -1159,10 +1191,8 @@ internal sealed class JavaInflateEngine
             while (repeat-- > 0) lengths[lengthIndex++] = value;
         }
         if (lengths[256] == 0) throw Fail("invalid code -- missing end-of-block");
-        dynamicLiterals ??= new HuffmanTable(288);
         if (!dynamicLiterals.Build(lengths, 0, literalCount, incompleteAllowed: true))
             throw Fail("invalid literal/lengths set");
-        dynamicDistances ??= new HuffmanTable(32);
         if (!dynamicDistances.Build(lengths, literalCount, distanceCount, incompleteAllowed: true))
             throw Fail("invalid distances set");
         literalTable = dynamicLiterals;
@@ -1606,7 +1636,11 @@ sealed class JavaInflater
         return engine.Inflate(MemoryMarshal.Cast<sbyte, byte>(output.AsSpan()));
     }
 
-    public void End() => ended = true;
+    public void End()
+    {
+        ended = true;
+        engine.Release();
+    }
 }
 
 #if DRIPSHARP_INTERNAL_JAVA_COMPAT

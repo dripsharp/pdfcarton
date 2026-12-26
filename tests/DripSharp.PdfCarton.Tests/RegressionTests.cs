@@ -236,6 +236,38 @@ public sealed class RegressionTests
         return decoded.ToArray();
     }
 
+    /// <summary>
+    /// Every level names the next one twice, so a save that follows each reference
+    /// has twice the work for every level. PDFBox does: a file of 2.5 KB among
+    /// qpdf's tests takes it 12 seconds, and this one would take years.
+    /// </summary>
+    [Fact]
+    public async Task SharedKidsDoNotMakeSavingExponential()
+    {
+        const int levels = 60;
+        var objects = new List<string> { "<</Type/Catalog/Pages 2 0 R/Tree 3 0 R>>", "<</Type/Pages/Kids[]/Count 0>>" };
+        for (var level = 1; level <= levels; level++)
+            objects.Add($"<</Level {level}/Kids[{level + 3} 0 R {level + 3} 0 R]>>");
+        objects.Add("<</Level 0>>");
+        using var document = Loader.LoadPDF(Pdf([.. objects]));
+        using var saved = new MemoryStream();
+
+        var cancellation = TestContext.Current.CancellationToken;
+        await Task.Run(() => document.Save(saved), cancellation).WaitAsync(TimeSpan.FromSeconds(30), cancellation);
+
+        using var again = Loader.LoadPDF((sbyte[])(Array)saved.ToArray());
+        var node = again.GetDocumentCatalog().GetCOSObject().GetCOSDictionary(COSName.GetPDFName("Tree"));
+        for (var level = 1; level <= levels; level++)
+        {
+            Assert.Equal(level, node.GetInt(COSName.GetPDFName("Level")));
+            var kids = node.GetCOSArray(COSName.Kids);
+            Assert.Equal(2, kids.Size());
+            Assert.Same(kids.GetObject(0), kids.GetObject(1));
+            node = (COSDictionary)kids.GetObject(0);
+        }
+        Assert.Equal(0, node.GetInt(COSName.GetPDFName("Level")));
+    }
+
     private static string Stream(string content, string entries = "") =>
         $"<<{entries}/Length {content.Length}>>\nstream\n{content}\nendstream";
 

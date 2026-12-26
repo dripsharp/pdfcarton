@@ -15,6 +15,6 @@ public class CoordinateColorPair {
 
   internal CoordinateColorPair(global::DripSharp.Runtime.JavaPoint2D p, float[] c) {
     this.coordinate = p;
-    this.color = global::DripSharp.Runtime.JavaCompat.Clone(c);
+    this.color = c;
   }
 }
