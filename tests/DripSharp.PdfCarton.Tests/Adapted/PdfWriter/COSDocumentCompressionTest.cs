@@ -12,6 +12,7 @@ using DripSharp.PdfCarton.PdModel.Interactive.Form;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdfWriter;
 
@@ -24,7 +25,8 @@ public class COSDocumentCompressionTest {
         Support.Mkdirs(OUTDIR);
     }
 
-    internal virtual void TestCompressAcroformDoc() {
+    [Fact]
+    public void TestCompressAcroformDoc() {
         var source = JavaCompat.NewJavaFile(INDIR, Support.TestPath("pdfbox", "acroform.pdf"));
         var target = JavaCompat.NewJavaFile(OUTDIR, Support.TestPath("pdfbox", "acroform.pdf"));
         using (var document = Loader.LoadPDF(source)) {
@@ -145,7 +147,8 @@ public class COSDocumentCompressionTest {
         }
     }
 
-    internal virtual void TestCompressAttachmentsDoc() {
+    [Fact]
+    public void TestCompressAttachmentsDoc() {
         var source = JavaCompat.NewJavaFile(INDIR, Support.TestPath("pdfbox", "attachment.pdf"));
         var target = JavaCompat.NewJavaFile(OUTDIR, Support.TestPath("pdfbox", "attachment.pdf"));
         using (var document = Loader.LoadPDF(source)) {
@@ -180,7 +183,8 @@ public class COSDocumentCompressionTest {
         }
     }
 
-    internal virtual void TestCompressEncryptedDoc() {
+    [Fact]
+    public void TestCompressEncryptedDoc() {
         var source = JavaCompat.NewJavaFile(INDIR, Support.TestPath("pdfbox", "unencrypted.pdf"));
         var target = JavaCompat.NewJavaFile(OUTDIR, Support.TestPath("pdfbox", "encrypted.pdf"));
         using (var document = Loader.LoadPDF(source, "user")) {
@@ -195,7 +199,8 @@ public class COSDocumentCompressionTest {
         }
     }
 
-    internal virtual void TestAlteredDoc() {
+    [Fact]
+    public void TestAlteredDoc() {
         var source = JavaCompat.NewJavaFile(INDIR, Support.TestPath("pdfbox", "unencrypted.pdf"));
         var target = JavaCompat.NewJavaFile(OUTDIR, Support.TestPath("pdfbox", "altered.pdf"));
         using (var document = Loader.LoadPDF(source)) {
@@ -229,7 +234,8 @@ public class COSDocumentCompressionTest {
         }
     }
 
-    internal virtual void TestPDFBox5927() {
+    [Fact]
+    public void TestPDFBox5927() {
         var baos = new JavaByteArrayOutputStream();
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
@@ -247,67 +253,10 @@ public class COSDocumentCompressionTest {
         }
     }
 
-    [Xunit.Fact]
-    public void __Upstream_0726120437_ed8b8771c1b74948() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestAlteredDoc();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3478546529_c51987dfa3675c89() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCompressAcroformDoc();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2291719836_18e4187e1b8afa4a() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCompressAttachmentsDoc();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4197713160_ff63bba101d9b94d() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCompressEncryptedDoc();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724611860_d67e073d100289a6() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox5927();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        Init();
-        return true;
-    }
-
     static COSDocumentCompressionTest() {
         INDIR =
             Support.TestFile(Support.TestPath("pdfbox", "src/test/resources/input/compression/"));
         OUTDIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output/compression/"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        Init();
     }
 }

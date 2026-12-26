@@ -10,10 +10,11 @@ using DripSharp.PdfCarton.Tests;
 using DripSharp.PdfCarton.Text;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Encryption;
 
-public class TestPublicKeyEncryption {
+public class TestPublicKeyEncryption : System.IDisposable {
     static readonly JavaFile TESTRESULTSDIR;
 
     AccessPermission permission1 = null;
@@ -39,6 +40,14 @@ public class TestPublicKeyEncryption {
     string producer = null;
 
     public int KeyLength = default;
+
+    public TestPublicKeyEncryption() {
+        SetUp();
+    }
+
+    public void Dispose() {
+        TearDown();
+    }
 
     public static ICollection<int> KeyLengths() {
         return JavaCompat.AsList(40, 128, 256);
@@ -95,7 +104,9 @@ public class TestPublicKeyEncryption {
         this.document.Dispose();
     }
 
-    internal virtual void TestProtectionError(int keyLength) {
+    [Theory]
+    [MemberData(nameof(TestProtectionErrorData))]
+    public void TestProtectionError(int keyLength) {
         var policy = new PublicKeyProtectionPolicy();
         policy.AddRecipient(this.recipient1);
         policy.EncryptionKeyLength = keyLength;
@@ -116,7 +127,9 @@ public class TestPublicKeyEncryption {
         );
     }
 
-    internal virtual void TestProtection(int keyLength) {
+    [Theory]
+    [MemberData(nameof(TestProtectionData))]
+    public void TestProtection(int keyLength) {
         var policy = new PublicKeyProtectionPolicy();
         policy.AddRecipient(this.recipient1);
         policy.EncryptionKeyLength = keyLength;
@@ -140,7 +153,9 @@ public class TestPublicKeyEncryption {
         }
     }
 
-    internal virtual void TestMultipleRecipients(int keyLength) {
+    [Theory]
+    [MemberData(nameof(TestMultipleRecipientsData))]
+    public void TestMultipleRecipients(int keyLength) {
         var policy = new PublicKeyProtectionPolicy();
         policy.AddRecipient(this.recipient1);
         policy.AddRecipient(this.recipient2);
@@ -230,7 +245,8 @@ public class TestPublicKeyEncryption {
         return file;
     }
 
-    internal virtual void TestReadPubkeyEncryptedAES128() {
+    [Fact]
+    public void TestReadPubkeyEncryptedAES128() {
         using (var doc = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 Support.ResourceStream(
@@ -260,7 +276,8 @@ public class TestPublicKeyEncryption {
         }
     }
 
-    internal virtual void TestReadPubkeyEncryptedAES256() {
+    [Fact]
+    public void TestReadPubkeyEncryptedAES256() {
         using (var doc = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 Support.ResourceStream(
@@ -290,7 +307,8 @@ public class TestPublicKeyEncryption {
         }
     }
 
-    internal virtual void TestReadPubkeyEncryptedAES128withMetadataExposed() {
+    [Fact]
+    public void TestReadPubkeyEncryptedAES128withMetadataExposed() {
         using (var doc = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 Support.ResourceStream(
@@ -322,7 +340,8 @@ public class TestPublicKeyEncryption {
         }
     }
 
-    internal virtual void TestReadPubkeyEncryptedAES256withMetadataExposed() {
+    [Fact]
+    public void TestReadPubkeyEncryptedAES256withMetadataExposed() {
         using (var doc = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 Support.ResourceStream(
@@ -354,130 +373,29 @@ public class TestPublicKeyEncryption {
         }
     }
 
-    public static IEnumerable<object[]> __Data_2c082531643b0510() {
+    public static IEnumerable<object[]> TestMultipleRecipientsData() {
         foreach (var value in KeyLengths()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] { Support.TheoryArgument<int>(row[0]) };
         }
     }
 
-    public static IEnumerable<object[]> __Data_b1cfaad308091038() {
+    public static IEnumerable<object[]> TestProtectionData() {
         foreach (var value in KeyLengths()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] { Support.TheoryArgument<int>(row[0]) };
         }
     }
 
-    public static IEnumerable<object[]> __Data_6257d1474cd639dc() {
+    public static IEnumerable<object[]> TestProtectionErrorData() {
         foreach (var value in KeyLengths()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] { Support.TheoryArgument<int>(row[0]) };
         }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_2c082531643b0510))]
-    public void __Upstream_3873947612_1d92c973610ae4f0(int keyLength) {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        SetUp();
-        try {
-            TestMultipleRecipients(keyLength);
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_b1cfaad308091038))]
-    public void __Upstream_4043582731_c225ac39cbf30c9b(int keyLength) {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        SetUp();
-        try {
-            TestProtection(keyLength);
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_6257d1474cd639dc))]
-    public void __Upstream_4065797053_b63e19420a290445(int keyLength) {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        SetUp();
-        try {
-            TestProtectionError(keyLength);
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3601995490_f0f6d7d426d86ab3() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        SetUp();
-        try {
-            TestReadPubkeyEncryptedAES128();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3262868265_fe3b991382e55840() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        SetUp();
-        try {
-            TestReadPubkeyEncryptedAES128withMetadataExposed();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3601996542_87034bfeb367923c() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        SetUp();
-        try {
-            TestReadPubkeyEncryptedAES256();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2676513165_01223b56d2f2e7dd() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        SetUp();
-        try {
-            TestReadPubkeyEncryptedAES256withMetadataExposed();
-        } finally {
-            TearDown();
-        }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        Init();
-        return true;
     }
 
     static TestPublicKeyEncryption() {
         TESTRESULTSDIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output/crypto"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        Init();
     }
 }

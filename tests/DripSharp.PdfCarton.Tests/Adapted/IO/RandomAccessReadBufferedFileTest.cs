@@ -5,11 +5,13 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.IO;
 
 public class RandomAccessReadBufferedFileTest {
-    internal virtual void TestPositionSkip() {
+    [Fact]
+    public void TestPositionSkip() {
         using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -25,7 +27,8 @@ public class RandomAccessReadBufferedFileTest {
         }
     }
 
-    internal virtual void TestPositionRead() {
+    [Fact]
+    public void TestPositionRead() {
         IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -44,7 +47,8 @@ public class RandomAccessReadBufferedFileTest {
         JavaAssertions.True(randomAccessSource.IsClosed, null);
     }
 
-    internal virtual void TestSeekEOF() {
+    [Fact]
+    public void TestSeekEOF() {
         IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -71,7 +75,8 @@ public class RandomAccessReadBufferedFileTest {
         );
     }
 
-    internal virtual void TestPositionReadBytes() {
+    [Fact]
+    public void TestPositionReadBytes() {
         using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -95,7 +100,8 @@ public class RandomAccessReadBufferedFileTest {
         }
     }
 
-    internal virtual void TestPositionPeek() {
+    [Fact]
+    public void TestPositionPeek() {
         using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -112,7 +118,8 @@ public class RandomAccessReadBufferedFileTest {
         }
     }
 
-    internal virtual void TestPathConstructor() {
+    [Fact]
+    public void TestPathConstructor() {
         using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.PathOfUri(
                 Support.ResourceUri(
@@ -125,7 +132,8 @@ public class RandomAccessReadBufferedFileTest {
         }
     }
 
-    internal virtual void TestPositionUnreadBytes() {
+    [Fact]
+    public void TestPositionUnreadBytes() {
         using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -151,7 +159,8 @@ public class RandomAccessReadBufferedFileTest {
         }
     }
 
-    internal virtual void TestEmptyBuffer() {
+    [Fact]
+    public void TestEmptyBuffer() {
         using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -176,7 +185,8 @@ public class RandomAccessReadBufferedFileTest {
         }
     }
 
-    internal virtual void TestView() {
+    [Fact]
+    public void TestView() {
         using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -194,7 +204,8 @@ public class RandomAccessReadBufferedFileTest {
         }
     }
 
-    internal virtual void TestReadFully1() {
+    [Fact]
+    public void TestReadFully1() {
         using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -211,7 +222,8 @@ public class RandomAccessReadBufferedFileTest {
         }
     }
 
-    internal virtual void TestReadFully2() {
+    [Fact]
+    public void TestReadFully2() {
         using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -229,7 +241,8 @@ public class RandomAccessReadBufferedFileTest {
         }
     }
 
-    internal virtual void TestReadFully3() {
+    [Fact]
+    public void TestReadFully3() {
         using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -246,7 +259,8 @@ public class RandomAccessReadBufferedFileTest {
         }
     }
 
-    internal virtual void TestReadFullyEOF() {
+    [Fact]
+    public void TestReadFullyEOF() {
         using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -264,7 +278,8 @@ public class RandomAccessReadBufferedFileTest {
         }
     }
 
-    internal virtual void TestReadFullyExact() {
+    [Fact]
+    public void TestReadFullyExact() {
         JavaPath path = JavaCompat.PathOfUri(
             Support.ResourceUri(
                 ((object)this).GetType(),
@@ -280,7 +295,8 @@ public class RandomAccessReadBufferedFileTest {
         }
     }
 
-    internal virtual void TestReadFullyAcrossBuffers() {
+    [Fact]
+    public void TestReadFullyAcrossBuffers() {
         int bufferLen;
         var file = Support.TestFile(
             Support.TestPath(
@@ -312,7 +328,8 @@ public class RandomAccessReadBufferedFileTest {
         }
     }
 
-    internal virtual void TestReadFullyNothing() {
+    [Fact]
+    public void TestReadFullyNothing() {
         using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -326,117 +343,5 @@ public class RandomAccessReadBufferedFileTest {
             randomAccessSource.ReadFully(b);
             JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2184989691_dc80d0d37eeb26b8() {
-        try {
-            TestEmptyBuffer();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2466971555_2cdf385de3857dc4() {
-        try {
-            TestPathConstructor();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3212513238_1ee3d69456b85971() {
-        try {
-            TestPositionPeek();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3212572689_036bbfa4cf772af4() {
-        try {
-            TestPositionRead();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0136067802_d2af8f1a7a2de915() {
-        try {
-            TestPositionReadBytes();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3212608506_fa3f2acb9a88bf2c() {
-        try {
-            TestPositionSkip();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1224508193_e5c7c28e6ff21d12() {
-        try {
-            TestPositionUnreadBytes();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0561846543_ceb2166345b6a593() {
-        try {
-            TestReadFully1();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0561846544_6462108114595e22() {
-        try {
-            TestReadFully2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0561846545_c6e8a356682b9ffa() {
-        try {
-            TestReadFully3();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1687457394_d0f180f363360704() {
-        try {
-            TestReadFullyAcrossBuffers();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3063637562_407e7f92e1a9f557() {
-        try {
-            TestReadFullyEOF();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2104349885_3206184f672cdc90() {
-        try {
-            TestReadFullyExact();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2803235339_9a19f0e3d13d6a8f() {
-        try {
-            TestReadFullyNothing();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3726669426_8b5bdff1706ed673() {
-        try {
-            TestSeekEOF();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1000757847_24f2d2943ff74dc4() {
-        try {
-            TestView();
-        } finally { }
     }
 }

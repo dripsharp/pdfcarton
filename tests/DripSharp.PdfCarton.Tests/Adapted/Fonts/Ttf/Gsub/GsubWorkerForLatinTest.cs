@@ -6,11 +6,13 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
 public class GsubWorkerForLatinTest {
-    internal virtual void TestApplyLigaturesCalibri() {
+    [Fact]
+    public void TestApplyLigaturesCalibri() {
         var file = Support.TestFile(Support.TestPath("fontbox", "c:/windows/fonts/calibri.ttf"));
         JavaAssertions.AssumeTrue(JavaCompat.FileExists(file), "calibri ligature test skipped");
         ICmapLookup cmapLookup;
@@ -51,7 +53,8 @@ public class GsubWorkerForLatinTest {
         );
     }
 
-    internal virtual void TestApplyLigaturesFoglihtenNo07() {
+    [Fact]
+    public void TestApplyLigaturesFoglihtenNo07() {
         ICmapLookup cmapLookup;
         IGsubWorker gsubWorkerForLatin;
         using (TrueTypeFont ttf = new OTFParser().Parse(
@@ -102,19 +105,5 @@ public class GsubWorkerForLatinTest {
             originalGlyphIds.Add(glyphId);
         }
         return originalGlyphIds;
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3193805074_548fe841cdf062f3() {
-        try {
-            TestApplyLigaturesCalibri();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0962623436_ebe5899e8edb1712() {
-        try {
-            TestApplyLigaturesFoglihtenNo07();
-        } finally { }
     }
 }

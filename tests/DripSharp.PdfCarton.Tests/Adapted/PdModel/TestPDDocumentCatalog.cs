@@ -8,11 +8,13 @@ using DripSharp.PdfCarton.PdModel.Graphics.Color;
 using DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestPDDocumentCatalog {
-    internal virtual void RetrievePageLabels() {
+    [Fact]
+    public void RetrievePageLabels() {
         using (var doc = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 Support.ResourceStream(
@@ -39,7 +41,8 @@ public class TestPDDocumentCatalog {
         }
     }
 
-    internal virtual void RetrievePageLabelsOnMalformedPdf() {
+    [Fact]
+    public void RetrievePageLabelsOnMalformedPdf() {
         using (var doc = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 Support.ResourceStream(
@@ -53,7 +56,8 @@ public class TestPDDocumentCatalog {
         }
     }
 
-    internal virtual void RetrieveNumberOfPages() {
+    [Fact]
+    public void RetrieveNumberOfPages() {
         using (var doc = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 Support.ResourceStream(
@@ -66,7 +70,8 @@ public class TestPDDocumentCatalog {
         }
     }
 
-    internal virtual void HandleOutputIntents() {
+    [Fact]
+    public void HandleOutputIntents() {
         using (var colorProfile = Support.ResourceStream(
             typeof(TestPDDocumentCatalog),
             Support.TestPath("pdfbox", "sRGB.icc")
@@ -96,14 +101,16 @@ public class TestPDDocumentCatalog {
         }
     }
 
-    internal virtual void HandleBooleanInOpenAction() {
+    [Fact]
+    public void HandleBooleanInOpenAction() {
         using (var doc = new PDDocument()) {
             doc.DocumentCatalog.COSObject.SetBoolean(COSName.OpenAction, false);
             JavaAssertions.Null(doc.DocumentCatalog.OpenAction, null);
         }
     }
 
-    internal virtual void TestNullThreads() {
+    [Fact]
+    public void TestNullThreads() {
         using (var doc = new PDDocument()) {
             var documentCatalog = doc.DocumentCatalog;
             JavaAssertions.Equal(0, documentCatalog.Threads.Count, null);
@@ -112,47 +119,5 @@ public class TestPDDocumentCatalog {
             documentCatalog.Threads = (IList<PDThread>)null;
             JavaAssertions.Equal(0, documentCatalog.Threads.Count, null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1380617509_4c480be3457e13fb() {
-        try {
-            HandleBooleanInOpenAction();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1999055822_61992621ec4e5658() {
-        try {
-            HandleOutputIntents();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3045939656_8d2558d8a05080fc() {
-        try {
-            RetrieveNumberOfPages();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3558099146_bca7ccaa8ef588cd() {
-        try {
-            RetrievePageLabels();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0605263392_1e70b283f321a8a7() {
-        try {
-            RetrievePageLabelsOnMalformedPdf();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1809695792_4282be6e8af24a2e() {
-        try {
-            TestNullThreads();
-        } finally { }
     }
 }

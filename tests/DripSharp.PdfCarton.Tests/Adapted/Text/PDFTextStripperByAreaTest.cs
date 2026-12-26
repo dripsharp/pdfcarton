@@ -6,11 +6,13 @@ using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Text;
 
 public class PDFTextStripperByAreaTest {
-    internal virtual void TestSomeMethod() {
+    [Fact]
+    public void TestSomeMethod() {
         var pdfFile = JavaCompat.NewJavaFile(
             Support.TestPath("pdfbox", "src/test/resources/input"),
             Support.TestPath("pdfbox", "eu-001.pdf")
@@ -42,12 +44,5 @@ public class PDFTextStripperByAreaTest {
             JavaAssertions.Equal("Inorganic substances", textForRegion, null);
             JavaAssertions.Equal(1, textAreaStripper.Regions.Count, null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4277878055_5b0f17632c6ea298() {
-        try {
-            TestSomeMethod();
-        } finally { }
     }
 }

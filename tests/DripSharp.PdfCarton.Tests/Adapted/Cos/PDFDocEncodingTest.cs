@@ -5,6 +5,7 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Cos;
 
@@ -57,7 +58,8 @@ public class PDFDocEncodingTest {
         }
     }
 
-    internal virtual void TestDeviations() {
+    [Fact]
+    public void TestDeviations() {
         JavaCompat.ForEach(
             deviations,
             (deviation) => {
@@ -67,26 +69,13 @@ public class PDFDocEncodingTest {
         );
     }
 
-    internal virtual void TestPDFBox3864() {
+    [Fact]
+    public void TestPDFBox3864() {
         for (int i = 0; i < 256; i++) {
             var hex = JavaCompat.JavaStringFormat("FEFF%04X", i);
             var cs1 = COSString.ParseHex(Support.TestPath("pdfbox", hex));
             var cs2 = new COSString(Support.TestPath("pdfbox", cs1.String));
             JavaAssertions.Equal(cs1, cs2, null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2171874884_e7819a5a296abd68() {
-        try {
-            TestDeviations();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724551438_4b0ff6401e41acb5() {
-        try {
-            TestPDFBox3864();
-        } finally { }
     }
 }

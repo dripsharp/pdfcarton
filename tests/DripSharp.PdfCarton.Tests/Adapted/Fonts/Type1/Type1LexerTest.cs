@@ -4,11 +4,13 @@
 #nullable disable
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Type1;
 
 public class Type1LexerTest {
-    internal virtual void TestRealNumbers() {
+    [Fact]
+    public void TestRealNumbers() {
         string s = "/FontMatrix [1e-3 0e-3 0e-3 -1E-03 0 0 1.23 -1.23 ] readonly def";
         var t1l = new Type1Lexer(JavaCompat.StringGetBytes(s, JavaStandardCharsets.USASCII));
         var tokens = ReadTokens(t1l);
@@ -37,7 +39,8 @@ public class Type1LexerTest {
         JavaAssertions.Equal(Token.NAME, tokens[12].Kind, null);
     }
 
-    internal virtual void TestEmptyName() {
+    [Fact]
+    public void TestEmptyName() {
         string s = "dup 127 / put";
         var t1l = new Type1Lexer(JavaCompat.StringGetBytes(s, JavaStandardCharsets.USASCII));
         var ex = JavaAssertions.Throws<DamagedFontException>(
@@ -52,7 +55,8 @@ public class Type1LexerTest {
         JavaAssertions.Equal("Could not read token at position 9", ex.Message, null);
     }
 
-    internal virtual void TestProcAndNameAndDictAndString() {
+    [Fact]
+    public void TestProcAndNameAndDictAndString() {
         string s = "/ND {noaccess def} executeonly def \n 8#173 +2#110 \n%comment \n<< (string \\n \\r \\t \\b \\f \\\\ \\( \\) \\123) >>";
         var t1l = new Type1Lexer(JavaCompat.StringGetBytes(s, JavaStandardCharsets.USASCII));
         var tokens = ReadTokens(t1l);
@@ -78,7 +82,8 @@ public class Type1LexerTest {
         JavaAssertions.Equal(Token.END_DICT, tokens[11].Kind, null);
     }
 
-    internal virtual void TestData() {
+    [Fact]
+    public void TestData() {
         string s = "3 RD 123 ND";
         var t1l = new Type1Lexer(JavaCompat.StringGetBytes(s, JavaStandardCharsets.USASCII));
         var tokens = ReadTokens(t1l);
@@ -94,7 +99,8 @@ public class Type1LexerTest {
         JavaAssertions.Equal("ND", tokens[2].Text, null);
     }
 
-    internal virtual void TestPDFBOX6043() {
+    [Fact]
+    public void TestPDFBOX6043() {
         string s = "999 RD";
         var t1l = new Type1Lexer(JavaCompat.StringGetBytes(s, JavaStandardCharsets.USASCII));
         var ex = JavaAssertions.Throws<IOException>(() => ReadTokens(t1l), null);
@@ -111,40 +117,5 @@ public class Type1LexerTest {
             }
         } while (nextToken != null);
         return tokens;
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1064858492_965061c2da76f0f8() {
-        try {
-            TestData();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4071921668_69fa00110a4d1362() {
-        try {
-            TestPDFBOX6043();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1397024006_e3994efdfc554dfa() {
-        try {
-            TestEmptyName();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1850549781_d8ef9578ec176ff6() {
-        try {
-            TestProcAndNameAndDictAndString();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4100625114_fa8ae8afc64fd293() {
-        try {
-            TestRealNumbers();
-        } finally { }
     }
 }

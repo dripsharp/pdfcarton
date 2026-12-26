@@ -6,6 +6,7 @@ using DripSharp.PdfCarton.Tests;
 using DripSharp.PdfCarton.Xmp.Types;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
@@ -14,7 +15,8 @@ public class XMPSchemaTest {
 
     readonly XMPSchema schem;
 
-    internal virtual void TestBagManagement() {
+    [Fact]
+    public void TestBagManagement() {
         string bagName = "BAGTEST";
         string value1 = "valueOne";
         string value2 = "valueTwo";
@@ -43,7 +45,8 @@ public class XMPSchemaTest {
         JavaAssertions.Equal(value2, values2[0], null);
     }
 
-    internal virtual void TestArrayList() {
+    [Fact]
+    public void TestArrayList() {
         var meta = XMPMetadata.CreateXMPMetadata();
         var newSeq = meta.TypeMapping.CreateArrayProperty(
             (string)null,
@@ -62,7 +65,8 @@ public class XMPSchemaTest {
         JavaAssertions.True(JavaCompat.CollectionContains(list, li2), null);
     }
 
-    internal virtual void TestSeqManagement() {
+    [Fact]
+    public void TestSeqManagement() {
         DateTimeOffset? date = DateTimeOffset.Now;
         var @bool = this.parent.TypeMapping.CreateBoolean((string)null, "rdf", "li", true);
         string textVal = "seqValue";
@@ -103,7 +107,8 @@ public class XMPSchemaTest {
         );
     }
 
-    internal virtual void RdfAboutTest() {
+    [Fact]
+    public void RdfAboutTest() {
         JavaAssertions.Equal("", this.schem.AboutValue, null);
         string about = "about";
         this.schem.SetAboutAsSimple(Support.TestPath("xmpbox", about));
@@ -114,7 +119,8 @@ public class XMPSchemaTest {
         JavaAssertions.Equal("", this.schem.AboutValue, null);
     }
 
-    internal virtual void TestBadRdfAbout() {
+    [Fact]
+    public void TestBadRdfAbout() {
         JavaAssertions.Throws<BadFieldValueException>(
             () => {
                 this.schem.SetAbout(new Types.Attribute((string)null, "about", ""));
@@ -123,7 +129,8 @@ public class XMPSchemaTest {
         );
     }
 
-    internal virtual void TestSetSpecifiedSimpleTypeProperty() {
+    [Fact]
+    public void TestSetSpecifiedSimpleTypeProperty() {
         string prop = "testprop";
         string val = "value";
         string val2 = "value2";
@@ -152,7 +159,8 @@ public class XMPSchemaTest {
         );
     }
 
-    internal virtual void TestSpecifiedSimplePropertyFormer() {
+    [Fact]
+    public void TestSpecifiedSimplePropertyFormer() {
         string prop = "testprop";
         string val = "value";
         string val2 = "value2";
@@ -179,7 +187,8 @@ public class XMPSchemaTest {
         );
     }
 
-    internal virtual void TestAsSimpleMethods() {
+    [Fact]
+    public void TestAsSimpleMethods() {
         string @bool = "bool";
         bool boolVal = true;
         string date = "date";
@@ -313,7 +322,8 @@ public class XMPSchemaTest {
         );
     }
 
-    internal virtual void TestProperties() {
+    [Fact]
+    public void TestProperties() {
         JavaAssertions.Equal("nsURI", this.schem.Namespace, null);
         this.schem.AddNamespace(
             Support.TestPath("xmpbox", "http://www.w3.org/1999/02/22-rdf-syntax-ns#"),
@@ -397,7 +407,8 @@ public class XMPSchemaTest {
         );
     }
 
-    internal virtual void TestAltProperties() {
+    [Fact]
+    public void TestAltProperties() {
         string altProp = "AltProp";
         string defaultLang = "x-default";
         string defaultVal = "Default Language";
@@ -480,7 +491,8 @@ public class XMPSchemaTest {
         );
     }
 
-    internal virtual void TestMergeSchema() {
+    [Fact]
+    public void TestMergeSchema() {
         string bagName = "bagName";
         string seqName = "seqName";
         string altName = "AltProp";
@@ -553,7 +565,8 @@ public class XMPSchemaTest {
         JavaAssertions.True(seq.Contains(valSeqSchem1), null);
     }
 
-    internal virtual void TestListAndContainerAccessor() {
+    [Fact]
+    public void TestListAndContainerAccessor() {
         string boolname = "bool";
         bool boolVal = true;
         var @bool = this.parent.TypeMapping.CreateBoolean(
@@ -577,90 +590,6 @@ public class XMPSchemaTest {
             this.schem.GetProperty(Support.TestPath("xmpbox", boolname)),
             null
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2471294891_ad60b5cfa1ceb696() {
-        try {
-            RdfAboutTest();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1191971914_314a2e90f6f68b6c() {
-        try {
-            TestAltProperties();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1392026149_3238cafd9d4765df() {
-        try {
-            TestArrayList();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3745335196_908ba203e6e6d32d() {
-        try {
-            TestAsSimpleMethods();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1957487276_13f860da5bd09afb() {
-        try {
-            TestBadRdfAbout();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0490262265_032115c2212925fa() {
-        try {
-            TestBagManagement();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2639275329_1b15b05e50f727ee() {
-        try {
-            TestListAndContainerAccessor();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1664675847_23b860318b3852ba() {
-        try {
-            TestMergeSchema();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0507420517_60737c6a39f81265() {
-        try {
-            TestProperties();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3819032208_99ec984908ee8f1f() {
-        try {
-            TestSeqManagement();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2888627009_64bb6df98eb6d332() {
-        try {
-            TestSetSpecifiedSimpleTypeProperty();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1626780502_16fa542ef01fdd33() {
-        try {
-            TestSpecifiedSimplePropertyFormer();
-        } finally { }
     }
 
     public XMPSchemaTest() {

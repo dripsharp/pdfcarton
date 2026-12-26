@@ -6,11 +6,13 @@ using System.Text;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdfParser;
 
 public class PDFObjectStreamParserTest {
-    internal virtual void TestOffsetParsing() {
+    [Fact]
+    public void TestOffsetParsing() {
         var stream = new COSStream();
         stream.SetItem(COSName.N, COSInteger.Two);
         stream.SetItem(COSName.First, COSInteger.Get(8));
@@ -31,7 +33,8 @@ public class PDFObjectStreamParserTest {
         JavaAssertions.Equal(COSBoolean.False, objectStreamParser.ParseObject(6), null);
     }
 
-    internal virtual void TestParseAllObjects() {
+    [Fact]
+    public void TestParseAllObjects() {
         var stream = new COSStream();
         stream.SetItem(COSName.N, COSInteger.Two);
         stream.SetItem(COSName.First, COSInteger.Get(8));
@@ -56,7 +59,8 @@ public class PDFObjectStreamParserTest {
         );
     }
 
-    internal virtual void TestParseAllObjectsIndexed() {
+    [Fact]
+    public void TestParseAllObjectsIndexed() {
         var stream = new COSStream();
         stream.SetItem(COSName.N, COSInteger.Three);
         stream.SetItem(COSName.First, COSInteger.Get(13));
@@ -100,7 +104,8 @@ public class PDFObjectStreamParserTest {
         );
     }
 
-    internal virtual void TestParseAllObjectsSkipMalformedIndex() {
+    [Fact]
+    public void TestParseAllObjectsSkipMalformedIndex() {
         var stream = new COSStream();
         stream.SetItem(COSName.N, COSInteger.Three);
         stream.SetItem(COSName.First, COSInteger.Get(13));
@@ -135,7 +140,8 @@ public class PDFObjectStreamParserTest {
         );
     }
 
-    internal virtual void TestParseAllObjectsUseMalformedIndex() {
+    [Fact]
+    public void TestParseAllObjectsUseMalformedIndex() {
         var stream = new COSStream();
         stream.SetItem(COSName.N, COSInteger.Three);
         stream.SetItem(COSName.First, COSInteger.Get(13));
@@ -152,40 +158,5 @@ public class PDFObjectStreamParserTest {
         var objectStreamParser = new PDFObjectStreamParser(stream, cosDoc);
         var objectNumbers = objectStreamParser.ParseAllObjects();
         JavaAssertions.Equal(0, objectNumbers.Count, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1105606443_e1718c912fc40614() {
-        try {
-            TestOffsetParsing();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0720694356_e8d39f784cd37cc8() {
-        try {
-            TestParseAllObjects();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3705220605_48ee082b4dc1552f() {
-        try {
-            TestParseAllObjectsIndexed();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1198029994_1d142fb99c9594b6() {
-        try {
-            TestParseAllObjectsSkipMalformedIndex();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3299670346_2210f9d7d371e2fa() {
-        try {
-            TestParseAllObjectsUseMalformedIndex();
-        } finally { }
     }
 }

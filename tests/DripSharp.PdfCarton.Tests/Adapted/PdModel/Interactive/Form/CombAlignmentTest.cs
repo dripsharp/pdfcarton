@@ -5,6 +5,7 @@
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
@@ -20,11 +21,16 @@ public class CombAlignmentTest {
 
     const string TEST_VALUE = "1234567";
 
+    public CombAlignmentTest() {
+        SetUp();
+    }
+
     internal virtual void SetUp() {
         Support.Mkdirs(OUT_DIR);
     }
 
-    internal virtual void TestCombFields() {
+    [Fact]
+    public void TestCombFields() {
         using (var document = Loader.LoadPDF(
             JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF))
         )) {
@@ -55,7 +61,8 @@ public class CombAlignmentTest {
         }
     }
 
-    internal virtual void TestPDFBOX5784() {
+    [Fact]
+    public void TestPDFBOX5784() {
         string NAME_OF_PDF = "PDFBOX-5784.pdf";
         using (var document = Loader.LoadPDF(
             JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF))
@@ -81,21 +88,5 @@ public class CombAlignmentTest {
                 );
             }
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0267462476_dc347637ac2d4c68() {
-        SetUp();
-        try {
-            TestCombFields();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0778924617_ba5ae70f268a70c9() {
-        SetUp();
-        try {
-            TestPDFBOX5784();
-        } finally { }
     }
 }

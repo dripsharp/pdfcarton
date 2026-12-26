@@ -7,6 +7,7 @@ using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
@@ -20,14 +21,56 @@ public class PDAcroFormFlattenTest {
         Support.Mkdirs(OUT_DIR);
     }
 
-    internal virtual void TestFlatten(string sourceUrl, string targetFileName) {
+    [Theory]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12682897/FormI-9-English.pdf",
+        "FormI-9-English.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12689788/test.pdf",
+        "test-2586.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12792007/hidden_fields.pdf",
+        "hidden_fields.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12816014/Signed-Document-1.pdf",
+        "Signed-Document-1.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12816016/Signed-Document-2.pdf",
+        "Signed-Document-2.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12821307/Signed-Document-3.pdf",
+        "Signed-Document-3.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12821308/Signed-Document-4.pdf",
+        "Signed-Document-4.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12986337/stenotypeTest-3_rotate_no_flatten.pdf",
+        "PDFBOX-4693-filled.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12994791/flatten.pdf",
+        "PDFBOX-4788.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/13011410/PDFBOX-4955.pdf",
+        "PDFBOX-4955.pdf"
+    )]
+    public void TestFlatten(string sourceUrl, string targetFileName) {
         FlattenAndCompare(
             Support.TestPath("pdfbox", sourceUrl),
             Support.TestPath("pdfbox", targetFileName)
         );
     }
 
-    internal virtual void FlattenSingleField() {
+    [Fact]
+    public void FlattenSingleField() {
         string filename =
             "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form/MultilineFields.pdf";
         var document = Loader.LoadPDF(Support.TestFile(Support.TestPath("pdfbox", filename)));
@@ -48,7 +91,8 @@ public class PDAcroFormFlattenTest {
         );
     }
 
-    internal virtual void FlattenTestPDFBOX5254() {
+    [Fact]
+    public void FlattenTestPDFBOX5254() {
         string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13005793/f1040sb%20test.pdf";
         string targetFileName = "PDFBOX-4889-5254.pdf";
         GenerateSamples(
@@ -81,7 +125,8 @@ public class PDAcroFormFlattenTest {
         }
     }
 
-    internal virtual void FlattenTestPDFBOX5225() {
+    [Fact]
+    public void FlattenTestPDFBOX5225() {
         string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13027311/SourceFailure.pdf";
         string targetFileName = "PDFBOX-5225.pdf";
         GenerateSamples(
@@ -202,96 +247,9 @@ public class PDAcroFormFlattenTest {
         );
     }
 
-    [Xunit.Fact]
-    public void __Upstream_3301782766_2340da1c5ab40918() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            FlattenSingleField();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3613570543_873443f1a49c2a3a() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            FlattenTestPDFBOX5225();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3613570635_5f75f6f9ab2c5dae() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            FlattenTestPDFBOX5254();
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.InlineData(
-        "https://issues.apache.org/jira/secure/attachment/12682897/FormI-9-English.pdf",
-        "FormI-9-English.pdf"
-    )]
-    [Xunit.InlineData(
-        "https://issues.apache.org/jira/secure/attachment/12689788/test.pdf",
-        "test-2586.pdf"
-    )]
-    [Xunit.InlineData(
-        "https://issues.apache.org/jira/secure/attachment/12792007/hidden_fields.pdf",
-        "hidden_fields.pdf"
-    )]
-    [Xunit.InlineData(
-        "https://issues.apache.org/jira/secure/attachment/12816014/Signed-Document-1.pdf",
-        "Signed-Document-1.pdf"
-    )]
-    [Xunit.InlineData(
-        "https://issues.apache.org/jira/secure/attachment/12816016/Signed-Document-2.pdf",
-        "Signed-Document-2.pdf"
-    )]
-    [Xunit.InlineData(
-        "https://issues.apache.org/jira/secure/attachment/12821307/Signed-Document-3.pdf",
-        "Signed-Document-3.pdf"
-    )]
-    [Xunit.InlineData(
-        "https://issues.apache.org/jira/secure/attachment/12821308/Signed-Document-4.pdf",
-        "Signed-Document-4.pdf"
-    )]
-    [Xunit.InlineData(
-        "https://issues.apache.org/jira/secure/attachment/12986337/stenotypeTest-3_rotate_no_flatten.pdf",
-        "PDFBOX-4693-filled.pdf"
-    )]
-    [Xunit.InlineData(
-        "https://issues.apache.org/jira/secure/attachment/12994791/flatten.pdf",
-        "PDFBOX-4788.pdf"
-    )]
-    [Xunit.InlineData(
-        "https://issues.apache.org/jira/secure/attachment/13011410/PDFBOX-4955.pdf",
-        "PDFBOX-4955.pdf"
-    )]
-    public void __Upstream_0976080146_e549fbc04dc67b2c(string sourceUrl, string targetFileName) {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestFlatten(sourceUrl, targetFileName);
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static PDAcroFormFlattenTest() {
         IN_DIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output/flatten/in"));
         OUT_DIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output/flatten/out"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

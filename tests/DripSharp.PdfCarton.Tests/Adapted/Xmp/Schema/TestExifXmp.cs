@@ -7,11 +7,13 @@ using DripSharp.PdfCarton.Xmp.Types;
 using DripSharp.PdfCarton.Xmp.Xml;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
 public class TestExifXmp {
-    internal virtual void TestNonStrict() {
+    [Fact]
+    public void TestNonStrict() {
         using (var @is = Support.ResourceStream(
             ((object)this).GetType(),
             Support.TestPath("xmpbox", "/validxmp/exif.xmp")
@@ -27,7 +29,8 @@ public class TestExifXmp {
         }
     }
 
-    internal virtual void TestGenerate() {
+    [Fact]
+    public void TestGenerate() {
         var metadata = XMPMetadata.CreateXMPMetadata();
         var tmapping = metadata.TypeMapping;
         var exif = new ExifSchema(metadata);
@@ -45,19 +48,5 @@ public class TestExifXmp {
         exif.AddProperty(oecf);
         var serializer = new XmpSerializer();
         serializer.Serialize(metadata, new JavaByteArrayOutputStream(), false);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0377228327_b911c7410e1853e7() {
-        try {
-            TestGenerate();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3072116612_a34f3c8ef4a4fcac() {
-        try {
-            TestNonStrict();
-        } finally { }
     }
 }

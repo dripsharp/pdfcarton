@@ -6,11 +6,13 @@ using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.IO;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Cos;
 
 public class TestCOSStream {
-    internal virtual void TestUncompressedStreamEncode() {
+    [Fact]
+    public void TestUncompressedStreamEncode() {
         var testString = JavaCompat.StringGetBytes(
             "This is a test string to be used as input for TestCOSStream",
             JavaStandardCharsets.USASCII
@@ -19,7 +21,8 @@ public class TestCOSStream {
         ValidateEncoded(stream, testString);
     }
 
-    internal virtual void TestUncompressedStreamDecode() {
+    [Fact]
+    public void TestUncompressedStreamDecode() {
         var testString = JavaCompat.StringGetBytes(
             "This is a test string to be used as input for TestCOSStream",
             JavaStandardCharsets.USASCII
@@ -28,7 +31,8 @@ public class TestCOSStream {
         ValidateDecoded(stream, testString);
     }
 
-    internal virtual void TestCompressedStream1Encode() {
+    [Fact]
+    public void TestCompressedStream1Encode() {
         var testString = JavaCompat.StringGetBytes(
             "This is a test string to be used as input for TestCOSStream",
             JavaStandardCharsets.USASCII
@@ -38,7 +42,8 @@ public class TestCOSStream {
         ValidateEncoded(stream, testStringEncoded);
     }
 
-    internal virtual void TestCompressedStream1Decode() {
+    [Fact]
+    public void TestCompressedStream1Decode() {
         var testString = JavaCompat.StringGetBytes(
             "This is a test string to be used as input for TestCOSStream",
             JavaStandardCharsets.USASCII
@@ -52,7 +57,8 @@ public class TestCOSStream {
         ValidateDecoded(stream, testString);
     }
 
-    internal virtual void TestCompressedStream2Encode() {
+    [Fact]
+    public void TestCompressedStream2Encode() {
         var testString = JavaCompat.StringGetBytes(
             "This is a test string to be used as input for TestCOSStream",
             JavaStandardCharsets.USASCII
@@ -66,7 +72,8 @@ public class TestCOSStream {
         ValidateEncoded(stream, testStringEncoded);
     }
 
-    internal virtual void TestCompressedStream2Decode() {
+    [Fact]
+    public void TestCompressedStream2Decode() {
         var testString = JavaCompat.StringGetBytes(
             "This is a test string to be used as input for TestCOSStream",
             JavaStandardCharsets.USASCII
@@ -84,7 +91,8 @@ public class TestCOSStream {
         ValidateDecoded(stream, testString);
     }
 
-    internal virtual void TestCompressedStreamDoubleClose() {
+    [Fact]
+    public void TestCompressedStreamDoubleClose() {
         var testString = JavaCompat.StringGetBytes(
             "This is a test string to be used as input for TestCOSStream",
             JavaStandardCharsets.USASCII
@@ -98,7 +106,8 @@ public class TestCOSStream {
         ValidateEncoded(stream, testStringEncoded);
     }
 
-    internal virtual void TestHasStreamData() {
+    [Fact]
+    public void TestHasStreamData() {
         using (var stream = new COSStream()) {
             JavaAssertions.False(stream.HasData, null);
             JavaAssertions.Throws<IOException>(
@@ -152,61 +161,5 @@ public class TestCOSStream {
             JavaCompat.ArrayEquals(expected, encoded),
             "Decoded data doesn't match input"
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0498018060_2ccd3e62346c7ea7() {
-        try {
-            TestCompressedStream1Decode();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0534958900_5b2f204acf282353() {
-        try {
-            TestCompressedStream1Encode();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1385521741_4f970dfc7235e8a1() {
-        try {
-            TestCompressedStream2Decode();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1422462581_8fc9063e3e3270b8() {
-        try {
-            TestCompressedStream2Encode();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0662149012_7f7e03ccb818d40d() {
-        try {
-            TestCompressedStreamDoubleClose();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3540963858_30ccedcb7446139a() {
-        try {
-            TestHasStreamData();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2320984122_a1e511bd3e47aeb6() {
-        try {
-            TestUncompressedStreamDecode();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2357924962_6baf56f097182399() {
-        try {
-            TestUncompressedStreamEncode();
-        } finally { }
     }
 }

@@ -3,6 +3,7 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.IO;
 
@@ -11,7 +12,8 @@ public class ScratchFileBufferTest {
 
     const int NUM_ITERATIONS = 3;
 
-    internal virtual void TestEOFBugInSeek() {
+    [Fact]
+    public void TestEOFBugInSeek() {
         using (var scratchFile = new ScratchFile(MemoryUsageSetting.SetupMainMemoryOnly())) {
             var scratchFileBuffer = scratchFile.CreateBuffer();
             var bytes = new byte[PAGE_SIZE];
@@ -29,7 +31,8 @@ public class ScratchFileBufferTest {
         }
     }
 
-    internal virtual void TestBufferLength() {
+    [Fact]
+    public void TestBufferLength() {
         using (var scratchFile = new ScratchFile(MemoryUsageSetting.SetupMainMemoryOnly())) {
             var bytes = new byte[PAGE_SIZE];
             var scratchFileBuffer1 = scratchFile.CreateBuffer();
@@ -38,7 +41,8 @@ public class ScratchFileBufferTest {
         }
     }
 
-    internal virtual void TestBufferSeek() {
+    [Fact]
+    public void TestBufferSeek() {
         using (var scratchFile = new ScratchFile(MemoryUsageSetting.SetupMainMemoryOnly())) {
             var bytes = new byte[PAGE_SIZE];
             var scratchFileBuffer1 = scratchFile.CreateBuffer();
@@ -51,7 +55,8 @@ public class ScratchFileBufferTest {
         }
     }
 
-    internal virtual void TestBufferEOF() {
+    [Fact]
+    public void TestBufferEOF() {
         using (var scratchFile = new ScratchFile(MemoryUsageSetting.SetupMainMemoryOnly())) {
             var bytes = new byte[PAGE_SIZE];
             var scratchFileBuffer1 = scratchFile.CreateBuffer();
@@ -63,7 +68,8 @@ public class ScratchFileBufferTest {
         }
     }
 
-    internal virtual void TestAlreadyClose() {
+    [Fact]
+    public void TestAlreadyClose() {
         using (var scratchFile = new ScratchFile(MemoryUsageSetting.SetupMainMemoryOnly())) {
             var bytes = new byte[PAGE_SIZE];
             var scratchFileBuffer = scratchFile.CreateBuffer();
@@ -73,7 +79,8 @@ public class ScratchFileBufferTest {
         }
     }
 
-    internal virtual void TestBuffersClosed() {
+    [Fact]
+    public void TestBuffersClosed() {
         using (var scratchFile = new ScratchFile(MemoryUsageSetting.SetupMainMemoryOnly())) {
             var bytes = new byte[PAGE_SIZE];
             var scratchFileBuffer1 = scratchFile.CreateBuffer();
@@ -96,7 +103,8 @@ public class ScratchFileBufferTest {
         }
     }
 
-    internal virtual void TestView() {
+    [Fact]
+    public void TestView() {
         using (var scratchFile = new ScratchFile(MemoryUsageSetting.SetupMainMemoryOnly())) {
             var scratchFileBuffer = scratchFile.CreateBuffer();
             var inputValues = new byte[] {
@@ -118,54 +126,5 @@ public class ScratchFileBufferTest {
                 null
             );
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2559771186_9034b2f0f5a45715() {
-        try {
-            TestAlreadyClose();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2878664746_ed413d68326dafec() {
-        try {
-            TestBufferEOF();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0911464696_711aaab1d5ff743e() {
-        try {
-            TestBufferLength();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3339700490_f590266cd25e8fc0() {
-        try {
-            TestBufferSeek();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1763506189_9e5560aae333b2ed() {
-        try {
-            TestBuffersClosed();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0069909735_2a95cc55f9f745d2() {
-        try {
-            TestEOFBugInSeek();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1000757847_a6daf21eb4ab457b() {
-        try {
-            TestView();
-        } finally { }
     }
 }

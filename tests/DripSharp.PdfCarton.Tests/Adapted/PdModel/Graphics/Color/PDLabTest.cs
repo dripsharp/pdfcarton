@@ -7,11 +7,13 @@ using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Color;
 
 public class PDLabTest {
-    internal virtual void TestLAB() {
+    [Fact]
+    public void TestLAB() {
         var pdLab = new PDLab();
         var cosArray = (COSArray)pdLab.COSObject;
         var dict = (COSDictionary)cosArray.GetObject(1);
@@ -70,12 +72,5 @@ public class PDLabTest {
             JavaCompat.ArrayEquals(new float[] { 0, 0, 3 }, pdLab.InitialColor.Components),
             null
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0725008283_775af4aa4c8ed679() {
-        try {
-            TestLAB();
-        } finally { }
     }
 }

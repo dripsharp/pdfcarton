@@ -3,11 +3,13 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Cos;
 
 public class COSDictionaryTest {
-    internal virtual void TestCOSDictionaryNotEqualsCOSStream() {
+    [Fact]
+    public void TestCOSDictionaryNotEqualsCOSStream() {
         var cosDictionary = new COSDictionary();
         var cosStream = new COSStream();
         cosDictionary.SetItem(COSName.Be, COSName.Be);
@@ -23,12 +25,5 @@ public class COSDictionaryTest {
             cosDictionary,
             "a COSStream shall not be equal to a COSDictionary with the same dictionary entries"
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0648835328_9b31eadbc037a47b() {
-        try {
-            TestCOSDictionaryNotEqualsCOSStream();
-        } finally { }
     }
 }

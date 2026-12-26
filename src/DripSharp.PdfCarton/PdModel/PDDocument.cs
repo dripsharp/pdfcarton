@@ -125,7 +125,10 @@ public class PDDocument : IDisposable {
         AddSignature(sigObject, (ISignatureInterface)null, options);
     }
 
-    public virtual void AddSignature(PDSignature sigObject, ISignatureInterface signatureInterface) {
+    public virtual void AddSignature(
+        PDSignature sigObject,
+        ISignatureInterface signatureInterface
+    ) {
         AddSignature(sigObject, signatureInterface, new SignatureOptions());
     }
 
@@ -238,7 +241,10 @@ public class PDDocument : IDisposable {
         return signatureField;
     }
 
-    bool CheckSignatureField(IJavaIterator<PDField> fieldIterator, PDSignatureField signatureField) {
+    bool CheckSignatureField(
+        IJavaIterator<PDField> fieldIterator,
+        PDSignatureField signatureField
+    ) {
         while (fieldIterator.HasNext) {
             var field = fieldIterator.Next();
             if (field is PDSignatureField && object.Equals(field.COSObject, signatureField.COSObject)) {

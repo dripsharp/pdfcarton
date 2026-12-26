@@ -15,6 +15,7 @@ using DripSharp.Runtime;
 using DripSharp.Testing;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Encryption;
 
@@ -48,7 +49,8 @@ public class TestSymmetricKeyEncryption {
         permission.SetReadOnly();
     }
 
-    internal virtual void TestPermissions() {
+    [Fact]
+    public void TestPermissions() {
         var fullAP = new AccessPermission();
         var restrAP = new AccessPermission();
         restrAP.CanPrint = false;
@@ -148,7 +150,8 @@ public class TestSymmetricKeyEncryption {
         }
     }
 
-    internal virtual void TestProtection() {
+    [Fact]
+    public void TestProtection() {
         string filename = "Acroform-PDFBOX-2333.pdf";
         var inputFileAsByteArray = GetFileResourceAsByteArray(Support.TestPath("pdfbox", filename));
         var sizePriorToEncryption = inputFileAsByteArray.Length;
@@ -194,7 +197,8 @@ public class TestSymmetricKeyEncryption {
         );
     }
 
-    internal virtual void TestPDFBox4308() {
+    [Fact]
+    public void TestPDFBox4308() {
         string filename = "PDFBOX-4308.pdf";
         var inputFileAsByteArray = JavaCompat.ReadAllBytes(
             Support.TestPath(
@@ -215,7 +219,8 @@ public class TestSymmetricKeyEncryption {
         );
     }
 
-    internal virtual void TestPDFBox5955() {
+    [Fact]
+    public void TestPDFBox5955() {
         var file40bit = JavaCompat.NewJavaFile(
             Support.TestPath("pdfbox", "target/pdfs"),
             Support.TestPath("pdfbox", "PDFBOX-5955-40bit.pdf")
@@ -249,7 +254,8 @@ public class TestSymmetricKeyEncryption {
         }
     }
 
-    internal virtual void TestProtectionInnerAttachment() {
+    [Fact]
+    public void TestProtectionInnerAttachment() {
         string testFileName = "preEnc_20141025_105451.pdf";
         var inputFileWithEmbeddedFileAsByteArray =
             GetFileResourceAsByteArray(Support.TestPath("pdfbox", testFileName));
@@ -296,7 +302,8 @@ public class TestSymmetricKeyEncryption {
         );
     }
 
-    internal virtual void TestPDFBox4453() {
+    [Fact]
+    public void TestPDFBox4453() {
         int TESTCOUNT = 1000;
         var file =
             JavaCompat.NewJavaFile(TESTRESULTSDIR, Support.TestPath("pdfbox", "PDFBOX-4453.pdf"));
@@ -333,7 +340,8 @@ public class TestSymmetricKeyEncryption {
         }
     }
 
-    internal virtual void TestPDFBox5639() {
+    [Fact]
+    public void TestPDFBox5639() {
         var file = JavaCompat.NewJavaFile(
             Support.TestPath("pdfbox", "target/pdfs"),
             Support.TestPath("pdfbox", "PDFBOX-5639.pdf")
@@ -556,86 +564,9 @@ public class TestSymmetricKeyEncryption {
         return JavaCompat.ReadAllBytes(JavaCompat.FileToPath(f));
     }
 
-    [Xunit.Fact]
-    public void __Upstream_1724576242_4459f72977251ee5() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox4308();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724577353_3198f63b52824b24() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox4453();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724609010_d8e61df4956f8486() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox5639();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724611951_dd74655c6a0b4561() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox5955();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2621712530_7e4e521e97dc4798() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPermissions();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4043582731_31ca50be216c0505() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestProtection();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1034060686_ebe07a730db2cbd9() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestProtectionInnerAttachment();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static TestSymmetricKeyEncryption() {
         LOG = NullLogger.Instance;
         TESTRESULTSDIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output/crypto"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

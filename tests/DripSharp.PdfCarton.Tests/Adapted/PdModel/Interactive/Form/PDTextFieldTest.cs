@@ -5,6 +5,7 @@
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
@@ -13,12 +14,17 @@ public class PDTextFieldTest {
 
     PDAcroForm acroForm = null;
 
+    public PDTextFieldTest() {
+        SetUp();
+    }
+
     internal virtual void SetUp() {
         this.document = new PDDocument();
         this.acroForm = new PDAcroForm(this.document);
     }
 
-    internal virtual void CreateDefaultTextField() {
+    [Fact]
+    public void CreateDefaultTextField() {
         PDField textField = new PDTextField(this.acroForm);
         JavaAssertions.Equal(
             textField.FieldType,
@@ -28,7 +34,8 @@ public class PDTextFieldTest {
         JavaAssertions.Equal("Tx", textField.FieldType, null);
     }
 
-    internal virtual void CreateWidgetForGet() {
+    [Fact]
+    public void CreateWidgetForGet() {
         var textField = new PDTextField(this.acroForm);
         JavaAssertions.Null(textField.COSObject.GetItem(COSName.Type), null);
         JavaAssertions.Null(textField.COSObject.GetNameAsString(COSName.Subtype), null);
@@ -40,21 +47,5 @@ public class PDTextFieldTest {
             null
         );
         JavaAssertions.Equal(widget.COSObject, textField.COSObject, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1373097896_096aa6c73fe042b7() {
-        SetUp();
-        try {
-            CreateDefaultTextField();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0574834765_1dea948058135b7c() {
-        SetUp();
-        try {
-            CreateWidgetForGet();
-        } finally { }
     }
 }

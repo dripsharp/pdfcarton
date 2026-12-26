@@ -55,7 +55,8 @@ public sealed class TypeMapping {
                     type.ImplementingClass,
                     typeof(AbstractStructuredType)
                 );
-                var st = JavaCompat.ClassGetAnnotation<IStructuredType>(clz, typeof(IStructuredType));
+                var st =
+                    JavaCompat.ClassGetAnnotation<IStructuredType>(clz, typeof(IStructuredType));
                 var ns = st.@Namespace();
                 var pm = InitializePropMapping(clz);
                 this.structuredNamespaces[ns] = type;
@@ -200,7 +201,8 @@ public sealed class TypeMapping {
     }
 
     void AddNameSpace(Type classSchem) {
-        var st = JavaCompat.ClassGetAnnotation<IStructuredType>(classSchem, typeof(IStructuredType));
+        var st =
+            JavaCompat.ClassGetAnnotation<IStructuredType>(classSchem, typeof(IStructuredType));
         var ns = st.@Namespace();
         this.schemaMap[ns] =
             new XMPSchemaFactory(ns, classSchem, InitializePropMapping(classSchem));

@@ -45,8 +45,9 @@ public sealed class PdfaExtensionHelper {
         var cprefix = JavaCompat
             .ClassGetAnnotation<IStructuredType>(clz, typeof(IStructuredType))
             .PreferredPrefix;
-        var cnamespace =
-            JavaCompat.ClassGetAnnotation<IStructuredType>(clz, typeof(IStructuredType)).@Namespace();
+        var cnamespace = JavaCompat
+            .ClassGetAnnotation<IStructuredType>(clz, typeof(IStructuredType))
+            .@Namespace();
         if (cprefix == prefix && cnamespace != @namespace) {
             throw new XmpParsingException(
                 XmpErrorType.InvalidPdfaSchema,

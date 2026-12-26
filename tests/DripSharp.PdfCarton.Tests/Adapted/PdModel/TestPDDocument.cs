@@ -8,6 +8,7 @@ using DripSharp.PdfCarton.PdfWriter.Compress;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel;
 
@@ -18,7 +19,8 @@ public class TestPDDocument {
         Support.Mkdirs(TESTRESULTSDIR);
     }
 
-    internal virtual void TestSaveLoadStream() {
+    [Fact]
+    public void TestSaveLoadStream() {
         JavaByteArrayOutputStream baos;
         using (var document = new PDDocument()) {
             document.AddPage(new PDPage());
@@ -45,7 +47,8 @@ public class TestPDDocument {
         }
     }
 
-    internal virtual void TestSaveLoadFile() {
+    [Fact]
+    public void TestSaveLoadFile() {
         var targetFile = JavaCompat.NewJavaFile(
             TESTRESULTSDIR,
             Support.TestPath("pdfbox", "pddocument-saveloadfile.pdf")
@@ -76,7 +79,8 @@ public class TestPDDocument {
         }
     }
 
-    internal virtual void TestVersions() {
+    [Fact]
+    public void TestVersions() {
         using (var document = new PDDocument()) {
             JavaAssertions.Equal(1.4F, document.Version, null, (float)0);
             JavaAssertions.Equal(1.4F, document.Document.Version, null, (float)0);
@@ -116,7 +120,8 @@ public class TestPDDocument {
         );
     }
 
-    internal virtual void TestDeleteBadFile() {
+    [Fact]
+    public void TestDeleteBadFile() {
         var f = JavaCompat.NewJavaFile(
             TESTRESULTSDIR,
             Support.TestPath("pdfbox", "testDeleteBadFile.pdf")
@@ -133,7 +138,8 @@ public class TestPDDocument {
         );
     }
 
-    internal virtual void TestDeleteGoodFile() {
+    [Fact]
+    public void TestDeleteGoodFile() {
         var f = JavaCompat.NewJavaFile(
             TESTRESULTSDIR,
             Support.TestPath("pdfbox", "testDeleteGoodFile.pdf")
@@ -149,7 +155,8 @@ public class TestPDDocument {
         );
     }
 
-    internal virtual void TestSaveArabicLocale() {
+    [Fact]
+    public void TestSaveArabicLocale() {
         var defaultLocale = CultureInfo.CurrentCulture;
         var arabicLocale = new JavaLocaleBuilder().SetLanguageTag("ar-EG-u-nu-arab").Build();
         Support.SetDefaultCulture(arabicLocale);
@@ -162,75 +169,8 @@ public class TestPDDocument {
         Support.SetDefaultCulture(defaultLocale);
     }
 
-    [Xunit.Fact]
-    public void __Upstream_3494588292_c47ff2ab59da841c() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestDeleteBadFile();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0963902422_31cd1b834aa84dfe() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestDeleteGoodFile();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0079810805_7c23a1bad3acb867() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSaveArabicLocale();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0664400337_fe9fc057a0266964() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSaveLoadFile();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3216083605_36b256aa0700f096() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSaveLoadStream();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0876770637_ae4d1f967beeff32() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestVersions();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static TestPDDocument() {
         TESTRESULTSDIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

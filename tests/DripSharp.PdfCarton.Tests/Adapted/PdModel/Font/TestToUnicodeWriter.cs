@@ -6,11 +6,13 @@ using System.Text;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
 public class TestToUnicodeWriter {
-    internal virtual void TestCMapLigatures() {
+    [Fact]
+    public void TestCMapLigatures() {
         var toUnicodeWriter = new ToUnicodeWriter();
         toUnicodeWriter.Add(1024, "a");
         toUnicodeWriter.Add(1025, "b");
@@ -26,7 +28,8 @@ public class TestToUnicodeWriter {
         JavaAssertions.True(output.Contains("<0404> <0404> <00660066006C>"), null);
     }
 
-    internal virtual void TestCMapCIDOverflow() {
+    [Fact]
+    public void TestCMapCIDOverflow() {
         var toUnicodeWriter = new ToUnicodeWriter();
         toUnicodeWriter.Add(1023, "6");
         toUnicodeWriter.Add(1024, "7");
@@ -38,7 +41,8 @@ public class TestToUnicodeWriter {
         JavaAssertions.True(output.Contains("<0400> <0400> <0037>"), null);
     }
 
-    internal virtual void TestCMapStringOverflow() {
+    [Fact]
+    public void TestCMapStringOverflow() {
         var toUnicodeWriter = new ToUnicodeWriter();
         var string1 = new StringBuilder();
         JavaCompat.AppendCodePoint(string1, 1279);
@@ -54,7 +58,8 @@ public class TestToUnicodeWriter {
         JavaAssertions.True(output.Contains("<0400> <0400> <0500>"), null);
     }
 
-    internal virtual void TestCMapSurrogates() {
+    [Fact]
+    public void TestCMapSurrogates() {
         var toUnicodeWriter = new ToUnicodeWriter();
         toUnicodeWriter.Add(
             768,
@@ -85,7 +90,8 @@ public class TestToUnicodeWriter {
         JavaAssertions.True(output.Contains("<0304> <0306> <D87EDC84>"), null);
     }
 
-    internal virtual void TestAllowCIDToUnicodeRange() {
+    [Fact]
+    public void TestAllowCIDToUnicodeRange() {
         JavaMapEntry<int, string> six = new JavaSimpleEntry<int, string>(1023, "6");
         JavaMapEntry<int, string> seven = new JavaSimpleEntry<int, string>(1024, "7");
         JavaMapEntry<int, string> eight = new JavaSimpleEntry<int, string>(1025, "8");
@@ -101,7 +107,8 @@ public class TestToUnicodeWriter {
         JavaAssertions.True(ToUnicodeWriter.AllowCIDToUnicodeRange(seven, eight), null);
     }
 
-    internal virtual void TestAllowCodeRange() {
+    [Fact]
+    public void TestAllowCodeRange() {
         JavaAssertions.False(ToUnicodeWriter.AllowCodeRange(15, 7), null);
         JavaAssertions.False(ToUnicodeWriter.AllowCodeRange(255, 0), null);
         JavaAssertions.False(ToUnicodeWriter.AllowCodeRange(1023, 768), null);
@@ -136,7 +143,8 @@ public class TestToUnicodeWriter {
         JavaAssertions.True(ToUnicodeWriter.AllowCodeRange(65534, 65535), null);
     }
 
-    internal virtual void TestAllowDestinationRange() {
+    [Fact]
+    public void TestAllowDestinationRange() {
         JavaAssertions.False(ToUnicodeWriter.AllowDestinationRange("", ""), null);
         JavaAssertions.False(ToUnicodeWriter.AllowDestinationRange("0", ""), null);
         JavaAssertions.False(ToUnicodeWriter.AllowDestinationRange("", "0"), null);
@@ -153,7 +161,8 @@ public class TestToUnicodeWriter {
         JavaAssertions.False(ToUnicodeWriter.AllowDestinationRange("ff", "fi"), null);
     }
 
-    internal virtual void TestAllowDestinationRangeSurrogates() {
+    [Fact]
+    public void TestAllowDestinationRangeSurrogates() {
         var endOfBMP = new StringBuilder();
         JavaCompat.AppendCodePoint(endOfBMP, 65535);
         var beyondBMP = new StringBuilder();
@@ -192,61 +201,5 @@ public class TestToUnicodeWriter {
             ),
             null
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1501988290_43e5ecd2b2218c2d() {
-        try {
-            TestAllowCIDToUnicodeRange();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4184674105_715f01461a728fd0() {
-        try {
-            TestAllowCodeRange();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2574486982_290a917f0a0d7162() {
-        try {
-            TestAllowDestinationRange();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1345294081_3832774d42cc47ff() {
-        try {
-            TestAllowDestinationRangeSurrogates();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0152021045_a735d958c0e1a1e8() {
-        try {
-            TestCMapCIDOverflow();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1569044573_0797b76fcfa04507() {
-        try {
-            TestCMapLigatures();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3105237438_15624095a5c72ae1() {
-        try {
-            TestCMapStringOverflow();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3842667686_d7f0c6032a689470() {
-        try {
-            TestCMapSurrogates();
-        } finally { }
     }
 }

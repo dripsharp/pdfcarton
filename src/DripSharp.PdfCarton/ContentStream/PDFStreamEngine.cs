@@ -267,7 +267,10 @@ public abstract class PDFStreamEngine {
         return annotation.GetNormalAppearanceStream();
     }
 
-    protected internal virtual void ProcessChildStream(IPDContentStream contentStream, PDPage page) {
+    protected internal virtual void ProcessChildStream(
+        IPDContentStream contentStream,
+        PDPage page
+    ) {
         if (this.isProcessingPage) {
             throw new InvalidOperationException(
                 "Current page has already been set via  #processPage(PDPage) call #processChildStream(PDContentStream) instead"

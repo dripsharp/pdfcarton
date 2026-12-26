@@ -3,23 +3,18 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Afm;
 
 public class TrackKernTest {
-    internal virtual void TestTrackKern() {
+    [Fact]
+    public void TestTrackKern() {
         var trackKern = new TrackKern(0, 1.0F, 1.0F, 10.0F, 10.0F);
         JavaAssertions.Equal(0, trackKern.Degree, null);
         JavaAssertions.Equal(1.0F, trackKern.MinPointSize, null, 0.0F);
         JavaAssertions.Equal(1.0F, trackKern.MinKern, null, 0.0F);
         JavaAssertions.Equal(10.0F, trackKern.MaxPointSize, null, 0.0F);
         JavaAssertions.Equal(10.0F, trackKern.MaxKern, null, 0.0F);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3546731663_c5358faecf689ee1() {
-        try {
-            TestTrackKern();
-        } finally { }
     }
 }

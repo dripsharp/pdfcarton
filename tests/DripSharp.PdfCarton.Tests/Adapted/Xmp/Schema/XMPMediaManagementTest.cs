@@ -5,6 +5,7 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.PdfCarton.Xmp.Types;
 using DripSharp.Runtime;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
@@ -15,13 +16,19 @@ public class XMPMediaManagementTest {
 
     Type schemaClass = null;
 
+    public XMPMediaManagementTest() {
+        InitMetadata();
+    }
+
     internal virtual void InitMetadata() {
         this.metadata = XMPMetadata.CreateXMPMetadata();
         this.schema = this.metadata.CreateAndAddXMPMediaManagementSchema();
         this.schemaClass = typeof(XMPMediaManagementSchema);
     }
 
-    internal virtual void TestElementValue(string property, IPropertyType type, object value) {
+    [Theory]
+    [MemberData(nameof(TestElementValueData))]
+    public void TestElementValue(string property, IPropertyType type, object value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -33,7 +40,9 @@ public class XMPMediaManagementTest {
         xmpSchemaTester.TestGetSetValue();
     }
 
-    internal virtual void TestElementProperty(string property, IPropertyType type, object value) {
+    [Theory]
+    [MemberData(nameof(TestElementPropertyData))]
+    public void TestElementProperty(string property, IPropertyType type, object value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -105,7 +114,7 @@ public class XMPMediaManagementTest {
         );
     }
 
-    public static IEnumerable<object[]> __Data_b37f4cb60d75cb10() {
+    public static IEnumerable<object[]> TestElementPropertyData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -116,7 +125,7 @@ public class XMPMediaManagementTest {
         }
     }
 
-    public static IEnumerable<object[]> __Data_419d59d9cac79a98() {
+    public static IEnumerable<object[]> TestElementValueData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -125,31 +134,5 @@ public class XMPMediaManagementTest {
                 Support.TheoryArgument<object>(row[2]),
             };
         }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_b37f4cb60d75cb10))]
-    public void __Upstream_1084695039_225f973950c0db28(
-        string property,
-        IPropertyType type,
-        object value
-    ) {
-        InitMetadata();
-        try {
-            TestElementProperty(property, type, value);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_419d59d9cac79a98))]
-    public void __Upstream_2596523399_7d62dc706603f88a(
-        string property,
-        IPropertyType type,
-        object value
-    ) {
-        InitMetadata();
-        try {
-            TestElementValue(property, type, value);
-        } finally { }
     }
 }

@@ -7,6 +7,7 @@ using DripSharp.PdfCarton.PdfWriter;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Cos;
 
@@ -19,7 +20,8 @@ public class TestCOSString : TestCOSBase {
         TestCOSBase.baseObject = new COSString("test cos string");
     }
 
-    internal virtual void TestSetForceHexLiteralForm() {
+    [Fact]
+    public void TestSetForceHexLiteralForm() {
         string inputString = "Test with a text and a few numbers 1, 2 and 3";
         var pdfHex = $"<{CreateHex(Support.TestPath("pdfbox", inputString))}>";
         var cosStr = new COSString(Support.TestPath("pdfbox", inputString));
@@ -44,7 +46,8 @@ public class TestCOSString : TestCOSBase {
         JavaAssertions.Equal(expected, Support.OutputText(outStream), null);
     }
 
-    internal virtual void TestFromHex() {
+    [Fact]
+    public void TestFromHex() {
         string expected = "Quick and simple test";
         var hexForm = CreateHex(Support.TestPath("pdfbox", expected));
         var test1 = COSString.ParseHex(Support.TestPath("pdfbox", hexForm));
@@ -67,7 +70,8 @@ public class TestCOSString : TestCOSBase {
         return sb.ToString().ToUpper();
     }
 
-    internal virtual void TestGetHex() {
+    [Fact]
+    public void TestGetHex() {
         string expected = "Test subject for testing getHex";
         var test1 = new COSString(Support.TestPath("pdfbox", expected));
         var hexForm = CreateHex(Support.TestPath("pdfbox", expected));
@@ -80,7 +84,8 @@ public class TestCOSString : TestCOSBase {
         );
     }
 
-    internal virtual void TestGetString() {
+    [Fact]
+    public void TestGetString() {
         string testStr = "Test subject for getString()";
         var test1 = new COSString(Support.TestPath("pdfbox", testStr));
         JavaAssertions.Equal(testStr, test1.String, null);
@@ -95,12 +100,14 @@ public class TestCOSString : TestCOSBase {
         JavaAssertions.Equal(testStr, lineFeedString.String, null);
     }
 
-    internal virtual void TestGetBytes() {
+    [Fact]
+    public void TestGetBytes() {
         var str = new COSString(Support.TestPath("pdfbox", ESC_CHAR_STRING));
         TestByteArrays(JavaCompat.StringGetBytes(ESC_CHAR_STRING, Encoding.UTF8), str.GetBytes());
     }
 
-    internal virtual void TestWritePDF() {
+    [Fact]
+    public void TestWritePDF() {
         var testSubj = new COSString(Support.TestPath("pdfbox", ESC_CHAR_STRING));
         WritePDFTests(Support.TestPath("pdfbox", $"({ESC_CHAR_STRING_PDF_FORMAT})"), testSubj);
         string textString = "This is just an arbitrary piece of text for testing";
@@ -108,7 +115,8 @@ public class TestCOSString : TestCOSBase {
         WritePDFTests(Support.TestPath("pdfbox", $"({textString})"), testSubj2);
     }
 
-    internal virtual void TestUnicode() {
+    [Fact]
+    public void TestUnicode() {
         string theString = "\u4E16";
         var @string = new COSString(Support.TestPath("pdfbox", theString));
         JavaAssertions.Equal(@string.String, theString, null);
@@ -169,7 +177,8 @@ public class TestCOSString : TestCOSBase {
         );
     }
 
-    internal override void TestAccept() {
+    [Fact]
+    public override void TestAccept() {
         var outStream = new JavaByteArrayOutputStream();
         ICOSVisitor visitor = new COSWriter(outStream);
         var testSubj = new COSString(Support.TestPath("pdfbox", ESC_CHAR_STRING));
@@ -190,7 +199,8 @@ public class TestCOSString : TestCOSBase {
         );
     }
 
-    internal virtual void TestEquals() {
+    [Fact]
+    public void TestEquals() {
         for (int i = 0; i < 10; i++) {
             var x1 = new COSString("Test");
             JavaAssertions.Equal(x1, x1, null);
@@ -211,7 +221,8 @@ public class TestCOSString : TestCOSBase {
         }
     }
 
-    internal virtual void TestHashCode() {
+    [Fact]
+    public void TestHashCode() {
         var str1 = new COSString("Test1");
         var str2 = new COSString("Test2");
         JavaAssertions.NotEqual(str1.GetHashCode(), str2.GetHashCode(), null);
@@ -221,7 +232,8 @@ public class TestCOSString : TestCOSBase {
         JavaAssertions.NotEqual(str1.GetHashCode(), str3.GetHashCode(), null);
     }
 
-    internal virtual void TestCompareFromHexString() {
+    [Fact]
+    public void TestCompareFromHexString() {
         var test1 = COSString.ParseHex("000000FF000000");
         var test2 = COSString.ParseHex("000000FF00FFFF");
         JavaAssertions.Equal(test1, test1, null);
@@ -233,159 +245,13 @@ public class TestCOSString : TestCOSBase {
         JavaAssertions.NotEqual(test1.String, test2.String, null);
     }
 
-    internal virtual void TestEmptyStringWithBOM() {
+    [Fact]
+    public void TestEmptyStringWithBOM() {
         JavaAssertions.True(COSString.ParseHex("FEFF").String.Length == 0, null);
         JavaAssertions.True(COSString.ParseHex("FFFE").String.Length == 0, null);
     }
 
-    [Xunit.Fact]
-    public void __Upstream_3343757370_aadb805439fac285() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestAccept();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3244765519_bc34f52e6ff227b0() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCompareFromHexString();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2927605166_ef0667dc91c1e64d() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestEmptyStringWithBOM();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3471735537_7d1ae62308fc58cc() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestEquals();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1160533535_b8ca56ade2412234() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestFromHex();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0516906343_9f33160d43d4d15f() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestGetBytes();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3571534498_d8d600a150d70016() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestGetCOSObject();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3517857559_b5d6699a755fb069() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestGetHex();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3621216917_a27761c59f45e1f2() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestGetString();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3009520333_8367b382f7af8cc5() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestHashCode();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2816239855_dfc2982b715381a7() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestIsSetDirect();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4102662963_060316df1788805d() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSetForceHexLiteralForm();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1467868651_e9127b1ce7b73823() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestUnicode();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1015337797_e1b98251b888c297() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestWritePDF();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static TestCOSString() {
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

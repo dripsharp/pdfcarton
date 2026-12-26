@@ -5,10 +5,11 @@
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
-public class AlignmentTest {
+public class AlignmentTest : System.IDisposable {
     static readonly JavaFile OUT_DIR =
         Support.TestFile(Support.TestPath("pdfbox", "target/test-output"));
 
@@ -24,6 +25,14 @@ public class AlignmentTest {
 
     PDAcroForm acroForm = null;
 
+    public AlignmentTest() {
+        SetUp();
+    }
+
+    public void Dispose() {
+        TearDown();
+    }
+
     internal virtual void SetUp() {
         this.document =
             Loader.LoadPDF(JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF)));
@@ -31,7 +40,8 @@ public class AlignmentTest {
         Support.Mkdirs(OUT_DIR);
     }
 
-    internal virtual void FillFields() {
+    [Fact]
+    public void FillFields() {
         var field = this.acroForm.GetField("AlignLeft");
         field.SetValue(Support.TestPath("pdfbox", TEST_VALUE));
         field = this.acroForm.GetField("AlignLeft-Border_Small");
@@ -86,15 +96,5 @@ public class AlignmentTest {
 
     internal virtual void TearDown() {
         this.document.Dispose();
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1189016092_caee2ab732c82e30() {
-        SetUp();
-        try {
-            FillFields();
-        } finally {
-            TearDown();
-        }
     }
 }

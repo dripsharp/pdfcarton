@@ -8,10 +8,11 @@ using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
-public class MultilineFieldsTest {
+public class MultilineFieldsTest : System.IDisposable {
     static readonly JavaFile OUT_DIR =
         Support.TestFile(Support.TestPath("pdfbox", "target/test-output"));
 
@@ -28,6 +29,14 @@ public class MultilineFieldsTest {
 
     PDAcroForm acroForm = null;
 
+    public MultilineFieldsTest() {
+        SetUp();
+    }
+
+    public void Dispose() {
+        TearDown();
+    }
+
     internal virtual void SetUp() {
         this.document =
             Loader.LoadPDF(JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF)));
@@ -35,7 +44,8 @@ public class MultilineFieldsTest {
         Support.Mkdirs(OUT_DIR);
     }
 
-    internal virtual void FillFields() {
+    [Fact]
+    public void FillFields() {
         var field = (PDTextField)this.acroForm.GetField("AlignLeft");
         field.SetValue(Support.TestPath("pdfbox", TEST_VALUE));
         field = (PDTextField)this.acroForm.GetField("AlignMiddle");
@@ -76,7 +86,8 @@ public class MultilineFieldsTest {
         }
     }
 
-    internal virtual void TestMultilineAuto() {
+    [Fact]
+    public void TestMultilineAuto() {
         var document = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 IN_DIR,
@@ -122,7 +133,8 @@ public class MultilineFieldsTest {
         );
     }
 
-    internal virtual void TestMultilineBreak() {
+    [Fact]
+    public void TestMultilineBreak() {
         string TEST_PDF = "PDFBOX-3835-input-acrobat-wrap.pdf";
         using (var document = Loader.LoadPDF(
             JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", TEST_PDF))
@@ -180,35 +192,5 @@ public class MultilineFieldsTest {
 
     internal virtual void TearDown() {
         this.document.Dispose();
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1189016092_c226c0b6e22b355c() {
-        SetUp();
-        try {
-            FillFields();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2614353034_50a82652b6bca0de() {
-        SetUp();
-        try {
-            TestMultilineAuto();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3736352132_ff250e543819341b() {
-        SetUp();
-        try {
-            TestMultilineBreak();
-        } finally {
-            TearDown();
-        }
     }
 }

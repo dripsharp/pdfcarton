@@ -9,10 +9,11 @@ using DripSharp.PdfCarton.Xmp;
 using DripSharp.PdfCarton.Xmp.Schema;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Preflight.Metadata;
 
-public class TestSynchronizedMetadataValidation {
+public class TestSynchronizedMetadataValidation : System.IDisposable {
     protected internal PDDocument Doc = null;
 
     protected internal PDDocumentInformation Dico = null;
@@ -39,6 +40,14 @@ public class TestSynchronizedMetadataValidation {
 
     protected internal IList<ValidationResult.ValidationError> Ve = null;
 
+    public TestSynchronizedMetadataValidation() {
+        InitNewDocumentInformation();
+    }
+
+    public void Dispose() {
+        CheckErrors();
+    }
+
     internal static void InitSynchronizedMetadataValidation() {
         Sync = new SynchronizedMetaDataValidation();
     }
@@ -49,7 +58,8 @@ public class TestSynchronizedMetadataValidation {
         this.Metadata = XMPMetadata.CreateXMPMetadata();
     }
 
-    internal virtual void TestNullDocument() {
+    [Fact]
+    public void TestNullDocument() {
         JavaAssertions.Throws<ValidationException>(
             () => {
                 Sync.ValidateMetadataSynchronization((PDDocument)null, this.Metadata);
@@ -58,7 +68,8 @@ public class TestSynchronizedMetadataValidation {
         );
     }
 
-    internal virtual void TestNullMetaData() {
+    [Fact]
+    public void TestNullMetaData() {
         JavaAssertions.Throws<ValidationException>(
             () => {
                 Sync.ValidateMetadataSynchronization(this.Doc, (XMPMetadata)null);
@@ -67,7 +78,8 @@ public class TestSynchronizedMetadataValidation {
         );
     }
 
-    internal virtual void TestDocumentWithoutInformation() {
+    [Fact]
+    public void TestDocumentWithoutInformation() {
         try {
             this.Ve = Sync.ValidateMetadataSynchronization(this.Doc, this.Metadata);
             JavaAssertions.Equal(0, this.Ve.Count, null);
@@ -76,7 +88,8 @@ public class TestSynchronizedMetadataValidation {
         }
     }
 
-    internal virtual void TestEmptyXMP() {
+    [Fact]
+    public void TestEmptyXMP() {
         InitValues();
         this.Dico.Title = Support.TestPath("preflight", this.Title);
         this.Dico.Author = Support.TestPath("preflight", this.Author);
@@ -100,7 +113,8 @@ public class TestSynchronizedMetadataValidation {
         }
     }
 
-    internal virtual void TestEmptyXMPSchemas() {
+    [Fact]
+    public void TestEmptyXMPSchemas() {
         InitValues();
         this.Metadata.CreateAndAddDublinCoreSchema();
         this.Metadata.CreateAndAddAdobePDFSchema();
@@ -121,7 +135,8 @@ public class TestSynchronizedMetadataValidation {
         }
     }
 
-    internal virtual void TestNullArrayValue() {
+    [Fact]
+    public void TestNullArrayValue() {
         var dc = this.Metadata.CreateAndAddDublinCoreSchema();
         this.Dico.Author = "dicoAuthor";
         JavaAssertions.Throws<ArgumentException>(
@@ -145,7 +160,8 @@ public class TestSynchronizedMetadataValidation {
         }
     }
 
-    internal virtual void TestBadSizeOfArrays() {
+    [Fact]
+    public void TestBadSizeOfArrays() {
         var dc = this.Metadata.CreateAndAddDublinCoreSchema();
         var pdf = this.Metadata.CreateAndAddAdobePDFSchema();
         var xmp = this.Metadata.CreateAndAddXMPBasicSchema();
@@ -177,7 +193,8 @@ public class TestSynchronizedMetadataValidation {
         }
     }
 
-    internal virtual void TestAllInfoUnsynchronized() {
+    [Fact]
+    public void TestAllInfoUnsynchronized() {
         var dc = this.Metadata.CreateAndAddDublinCoreSchema();
         var pdf = this.Metadata.CreateAndAddAdobePDFSchema();
         var xmp = this.Metadata.CreateAndAddXMPBasicSchema();
@@ -207,7 +224,8 @@ public class TestSynchronizedMetadataValidation {
         }
     }
 
-    internal virtual void TestAllInfoSynchronized() {
+    [Fact]
+    public void TestAllInfoSynchronized() {
         InitValues();
         var dc = this.Metadata.CreateAndAddDublinCoreSchema();
         var xmp = this.Metadata.CreateAndAddXMPBasicSchema();
@@ -236,7 +254,8 @@ public class TestSynchronizedMetadataValidation {
         }
     }
 
-    internal virtual void CheckSchemaAccessException() {
+    [Fact]
+    public void CheckSchemaAccessException() {
         var cause = JavaCompat.NewThrowable();
         JavaAssertions.Same(
             cause,
@@ -245,7 +264,8 @@ public class TestSynchronizedMetadataValidation {
         );
     }
 
-    internal virtual void TestBadPrefixSchemas() {
+    [Fact]
+    public void TestBadPrefixSchemas() {
         InitValues();
         var dc = new DublinCoreSchema(this.Metadata, "dctest");
         this.Metadata.AddSchema(dc);
@@ -283,7 +303,8 @@ public class TestSynchronizedMetadataValidation {
         }
     }
 
-    internal virtual void TestdoublePrefixSchemas() {
+    [Fact]
+    public void TestdoublePrefixSchemas() {
         InitValues();
         var dc = this.Metadata.CreateAndAddDublinCoreSchema();
         var dc2 = new DublinCoreSchema(this.Metadata, "dctest");
@@ -321,7 +342,8 @@ public class TestSynchronizedMetadataValidation {
         }
     }
 
-    internal virtual void TestPDFBox4292() {
+    [Fact]
+    public void TestPDFBox4292() {
         InitValues();
         var cal1 = Util.DateConverter.ToCalendar("20180817115837+02'00'");
         var cal2 =
@@ -360,183 +382,7 @@ public class TestSynchronizedMetadataValidation {
         this.ModifyDate = JavaCompat.CalendarSet(this.ModifyDate, 14, 0);
     }
 
-    [Xunit.Fact]
-    public void __Upstream_0814671377_0abecf11f7d17148() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        InitNewDocumentInformation();
-        try {
-            TestDocumentWithoutInformation();
-        } finally {
-            CheckErrors();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3106280852_d67cb7b3db767297() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        InitNewDocumentInformation();
-        try {
-            TestNullDocument();
-        } finally {
-            CheckErrors();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1793602504_073472bbe0218745() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        InitNewDocumentInformation();
-        try {
-            TestNullMetaData();
-        } finally {
-            CheckErrors();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3047151426_77b534046a295a3c() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        InitNewDocumentInformation();
-        try {
-            CheckSchemaAccessException();
-        } finally {
-            CheckErrors();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0120474289_822ccd43d6f58d7e() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        InitNewDocumentInformation();
-        try {
-            TestAllInfoSynchronized();
-        } finally {
-            CheckErrors();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2059225226_eab772885d89ac2d() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        InitNewDocumentInformation();
-        try {
-            TestAllInfoUnsynchronized();
-        } finally {
-            CheckErrors();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1125647533_a1eae0447cf1459d() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        InitNewDocumentInformation();
-        try {
-            TestBadPrefixSchemas();
-        } finally {
-            CheckErrors();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2918708933_fcc7604c2e072fa3() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        InitNewDocumentInformation();
-        try {
-            TestBadSizeOfArrays();
-        } finally {
-            CheckErrors();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4062946880_b6e9d03765bec6e7() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        InitNewDocumentInformation();
-        try {
-            TestEmptyXMP();
-        } finally {
-            CheckErrors();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0676784274_b7e4321a162425b4() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        InitNewDocumentInformation();
-        try {
-            TestEmptyXMPSchemas();
-        } finally {
-            CheckErrors();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2180648113_a3e6ddc18d0a3a4f() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        InitNewDocumentInformation();
-        try {
-            TestNullArrayValue();
-        } finally {
-            CheckErrors();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724575554_732bd5748146ad33() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        InitNewDocumentInformation();
-        try {
-            TestPDFBox4292();
-        } finally {
-            CheckErrors();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4266224093_3b64228c0eb1a80d() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        InitNewDocumentInformation();
-        try {
-            TestdoublePrefixSchemas();
-        } finally {
-            CheckErrors();
-        }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        InitSynchronizedMetadataValidation();
-        return true;
-    }
-
     static TestSynchronizedMetadataValidation() {
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        InitSynchronizedMetadataValidation();
     }
 }

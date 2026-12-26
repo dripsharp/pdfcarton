@@ -8,10 +8,11 @@ using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
-public class HandleDifferentDALevelsTest {
+public class HandleDifferentDALevelsTest : System.IDisposable {
     static readonly JavaFile OUT_DIR =
         Support.TestFile(Support.TestPath("pdfbox", "target/test-output"));
 
@@ -24,6 +25,14 @@ public class HandleDifferentDALevelsTest {
     PDDocument document = null;
 
     PDAcroForm acroForm = null;
+
+    public HandleDifferentDALevelsTest() {
+        SetUp();
+    }
+
+    public void Dispose() {
+        TearDown();
+    }
 
     internal virtual void SetUp() {
         this.document =
@@ -40,7 +49,8 @@ public class HandleDifferentDALevelsTest {
         this.document.Save(file);
     }
 
-    internal virtual void CheckSingleAnnotation() {
+    [Fact]
+    public void CheckSingleAnnotation() {
         var field = (PDTextField)this.acroForm.GetField("SingleAnnotation");
         var fieldFontSetting = GetFontSettingFromDA(field);
         var widgets = field.Widgets;
@@ -59,7 +69,8 @@ public class HandleDifferentDALevelsTest {
         }
     }
 
-    internal virtual void CheckSameLayout() {
+    [Fact]
+    public void CheckSameLayout() {
         var field = (PDTextField)this.acroForm.GetField("MultipeAnnotations-SameLayout");
         var fieldFontSetting = GetFontSettingFromDA(field);
         var widgets = field.Widgets;
@@ -81,7 +92,8 @@ public class HandleDifferentDALevelsTest {
         }
     }
 
-    internal virtual void CheckDifferentLayout() {
+    [Fact]
+    public void CheckDifferentLayout() {
         var field = (PDTextField)this.acroForm.GetField("MultipleAnnotations-DifferentLayout");
         var fieldFontSetting = GetFontSettingFromDA(field);
         var widgets = field.Widgets;
@@ -123,35 +135,5 @@ public class HandleDifferentDALevelsTest {
             );
         }
         return defaultAppearance;
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1803782811_879fd73280d4c2bd() {
-        SetUp();
-        try {
-            CheckDifferentLayout();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1403148888_2e223ba502487316() {
-        SetUp();
-        try {
-            CheckSameLayout();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1898228415_710e807c3f870e0c() {
-        SetUp();
-        try {
-            CheckSingleAnnotation();
-        } finally {
-            TearDown();
-        }
     }
 }

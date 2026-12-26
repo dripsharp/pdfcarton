@@ -10,11 +10,13 @@ using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
 using SkiaSharp;
+using Xunit;
 
 namespace DripSharp.PdfCarton.MultiPdf;
 
 public class PDFCloneUtilityTest {
-    internal virtual void TestClonePDFWithCosArrayStream() {
+    [Fact]
+    public void TestClonePDFWithCosArrayStream() {
         using (var srcDoc = new PDDocument())
         using (var dstDoc = new PDDocument()) {
             var pdPage = new PDPage();
@@ -40,7 +42,8 @@ public class PDFCloneUtilityTest {
         }
     }
 
-    internal virtual void TestClonePDFWithCosArrayStream2() {
+    [Fact]
+    public void TestClonePDFWithCosArrayStream2() {
         string TESTDIR = "target/test-output/clone/";
         string CLONESRC = "clone-src.pdf";
         string CLONEDST = "clone-dst.pdf";
@@ -115,7 +118,8 @@ public class PDFCloneUtilityTest {
         }
     }
 
-    internal virtual void TestDirectIndirect() {
+    [Fact]
+    public void TestDirectIndirect() {
         using (var doc1 = new PDDocument()) {
             doc1.AddPage(new PDPage());
             doc1.DocumentCatalog.OCProperties = new PDOptionalContentProperties();
@@ -135,26 +139,5 @@ public class PDFCloneUtilityTest {
                 JavaAssertions.Equal(2, doc2.NumberOfPages, null);
             }
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2475150079_4c619884d9c6175a() {
-        try {
-            TestClonePDFWithCosArrayStream();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3715208467_568a90fefd3031e2() {
-        try {
-            TestClonePDFWithCosArrayStream2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0557656457_0d8f7c102aa8232e() {
-        try {
-            TestDirectIndirect();
-        } finally { }
     }
 }

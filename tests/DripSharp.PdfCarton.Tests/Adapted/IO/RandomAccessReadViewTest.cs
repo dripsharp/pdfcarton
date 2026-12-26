@@ -4,11 +4,13 @@
 #nullable disable
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.IO;
 
 public class RandomAccessReadViewTest {
-    internal virtual void TestPositionSkip() {
+    [Fact]
+    public void TestPositionSkip() {
         var values = new byte[] {
             (byte)0,
             (byte)1,
@@ -42,7 +44,8 @@ public class RandomAccessReadViewTest {
         }
     }
 
-    internal virtual void TestPositionRead() {
+    [Fact]
+    public void TestPositionRead() {
         var values = new byte[] {
             (byte)0,
             (byte)1,
@@ -80,7 +83,8 @@ public class RandomAccessReadViewTest {
         }
     }
 
-    internal virtual void TestSeekEOF() {
+    [Fact]
+    public void TestSeekEOF() {
         var values = new byte[] {
             (byte)0,
             (byte)1,
@@ -126,7 +130,8 @@ public class RandomAccessReadViewTest {
         );
     }
 
-    internal virtual void TestPositionReadBytes() {
+    [Fact]
+    public void TestPositionReadBytes() {
         var values = new byte[] {
             (byte)0,
             (byte)1,
@@ -167,7 +172,8 @@ public class RandomAccessReadViewTest {
         }
     }
 
-    internal virtual void TestPositionPeek() {
+    [Fact]
+    public void TestPositionPeek() {
         var values = new byte[] {
             (byte)0,
             (byte)1,
@@ -201,7 +207,8 @@ public class RandomAccessReadViewTest {
         }
     }
 
-    internal virtual void TestPositionUnreadBytes() {
+    [Fact]
+    public void TestPositionUnreadBytes() {
         var values = new byte[] {
             (byte)0,
             (byte)1,
@@ -251,7 +258,8 @@ public class RandomAccessReadViewTest {
         }
     }
 
-    internal virtual void TestCreateView() {
+    [Fact]
+    public void TestCreateView() {
         var values = new byte[] {
             (byte)0,
             (byte)1,
@@ -287,54 +295,5 @@ public class RandomAccessReadViewTest {
                 null
             );
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2802746355_3e86a66c343c2423() {
-        try {
-            TestCreateView();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3212513238_da7978eb92f5914b() {
-        try {
-            TestPositionPeek();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3212572689_85fecde9cabfc554() {
-        try {
-            TestPositionRead();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0136067802_c02fb02f7ae521b2() {
-        try {
-            TestPositionReadBytes();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3212608506_5597e7de1e8d0378() {
-        try {
-            TestPositionSkip();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1224508193_430e9802858a9b33() {
-        try {
-            TestPositionUnreadBytes();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3726669426_0acccf37aac05166() {
-        try {
-            TestSeekEOF();
-        } finally { }
     }
 }

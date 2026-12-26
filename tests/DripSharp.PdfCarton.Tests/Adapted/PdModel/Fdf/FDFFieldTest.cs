@@ -6,11 +6,13 @@ using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Fdf;
 
 public class FDFFieldTest {
-    internal virtual void TestCOSStringValue() {
+    [Fact]
+    public void TestCOSStringValue() {
         string testString = "Test value";
         var testCOSString = new COSString(Support.TestPath("pdfbox", testString));
         var field = new FDFField();
@@ -19,7 +21,8 @@ public class FDFFieldTest {
         JavaAssertions.Equal(testString, field.Value, null);
     }
 
-    internal virtual void TestTextAsCOSStreamValue() {
+    [Fact]
+    public void TestTextAsCOSStreamValue() {
         string testString = "Test value";
         var testBytes = JavaCompat.StringGetBytes(testString, JavaStandardCharsets.USASCII);
         var stream = CreateStream(testBytes, (COSBase)null);
@@ -28,7 +31,8 @@ public class FDFFieldTest {
         JavaAssertions.Equal(testString, field.Value, null);
     }
 
-    internal virtual void TestCOSNameValue() {
+    [Fact]
+    public void TestCOSNameValue() {
         string testString = "Yes";
         var testCOSSName = COSName.GetPDFName(Support.TestPath("pdfbox", testString));
         var field = new FDFField();
@@ -37,7 +41,8 @@ public class FDFFieldTest {
         JavaAssertions.Equal(testString, field.Value, null);
     }
 
-    internal virtual void TestCOSArrayValue() {
+    [Fact]
+    public void TestCOSArrayValue() {
         IList<string> testList = new List<string>();
         testList.Add("A");
         testList.Add("B");
@@ -54,33 +59,5 @@ public class FDFFieldTest {
             output.Write(testString, 0, testString.Length);
         }
         return stream;
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0031294477_0feb3bb8980db47c() {
-        try {
-            TestCOSArrayValue();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2650881425_1ec668f790dcffb5() {
-        try {
-            TestCOSNameValue();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2952891659_ca7e0751ac8b33c8() {
-        try {
-            TestCOSStringValue();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2380719515_937f4c2d73e9a2d0() {
-        try {
-            TestTextAsCOSStreamValue();
-        } finally { }
     }
 }

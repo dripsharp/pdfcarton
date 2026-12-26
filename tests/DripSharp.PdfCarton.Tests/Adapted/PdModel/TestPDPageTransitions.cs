@@ -7,11 +7,13 @@ using DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestPDPageTransitions {
-    internal virtual void ReadTransitions() {
+    [Fact]
+    public void ReadTransitions() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -38,7 +40,8 @@ public class TestPDPageTransitions {
         }
     }
 
-    internal virtual void SaveAndReadTransitions() {
+    [Fact]
+    public void SaveAndReadTransitions() {
         var baos = new JavaByteArrayOutputStream();
         using (var document = new PDDocument()) {
             var page = new PDPage();
@@ -65,19 +68,5 @@ public class TestPDPageTransitions {
                 null
             );
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4074492488_a6edddd81a220e22() {
-        try {
-            ReadTransitions();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2202681294_bb094c1b29fe5af9() {
-        try {
-            SaveAndReadTransitions();
-        } finally { }
     }
 }

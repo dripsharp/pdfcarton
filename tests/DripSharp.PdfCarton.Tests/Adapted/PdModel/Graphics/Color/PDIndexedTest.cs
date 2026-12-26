@@ -7,11 +7,13 @@ using DripSharp.PdfCarton.PdfWriter.Compress;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Color;
 
 public class PDIndexedTest {
-    internal virtual void TestFactory() {
+    [Fact]
+    public void TestFactory() {
         PDColorSpace baseColorspace = PDDeviceRGB.Instance;
         int hival = 5;
         var stringLookupData =
@@ -54,7 +56,8 @@ public class PDIndexedTest {
         }
     }
 
-    internal virtual void TestFactoryParameterChecks() {
+    [Fact]
+    public void TestFactoryParameterChecks() {
         PDColorSpace baseColorspace = PDDeviceRGB.Instance;
         var lookupDataEmpty = new byte[5];
         int hival = 5;
@@ -87,19 +90,5 @@ public class PDIndexedTest {
             () => PDIndexed.Create(baseColorspace, hival, lookupDataOK),
             null
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0663002136_6d62f590f88936c0() {
-        try {
-            TestFactory();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0722903612_c94f64557b823b84() {
-        try {
-            TestFactoryParameterChecks();
-        } finally { }
     }
 }

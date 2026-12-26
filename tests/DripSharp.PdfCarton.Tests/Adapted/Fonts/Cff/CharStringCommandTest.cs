@@ -3,11 +3,13 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class CharStringCommandTest {
-    internal virtual void TestKey() {
+    [Fact]
+    public void TestKey() {
         JavaAssertions.Equal(
             CharStringCommand.Key.ValueOfKey(1),
             CharStringCommand.Key.Hstem,
@@ -35,7 +37,8 @@ public class CharStringCommandTest {
         );
     }
 
-    internal virtual void TestCharStringCommand() {
+    [Fact]
+    public void TestCharStringCommand() {
         var charStringCommand1 = CharStringCommand.GetInstance(1);
         JavaAssertions.Equal(Type1KeyWord.Hstem, charStringCommand1.Type1KeyWord, null);
         JavaAssertions.Equal(Type2KeyWord.Hstem, charStringCommand1.Type2KeyWord, null);
@@ -51,29 +54,9 @@ public class CharStringCommandTest {
         JavaAssertions.Equal("AND|", charStringCommand12_3.ToString(), null);
     }
 
-    internal virtual void TestUnknownCharStringCommand() {
+    [Fact]
+    public void TestUnknownCharStringCommand() {
         var charStringCommandUnknown = CharStringCommand.GetInstance(99);
         JavaAssertions.Equal("unknown command|", charStringCommandUnknown.ToString(), null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3694902226_c978f53db34a75af() {
-        try {
-            TestCharStringCommand();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0725008493_c5dff1c37c4f0119() {
-        try {
-            TestKey();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1982205388_6b55f81aa3fd295d() {
-        try {
-            TestUnknownCharStringCommand();
-        } finally { }
     }
 }

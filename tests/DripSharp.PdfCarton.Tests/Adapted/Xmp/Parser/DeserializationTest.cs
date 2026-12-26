@@ -7,10 +7,11 @@ using DripSharp.PdfCarton.Xmp.Types;
 using DripSharp.PdfCarton.Xmp.Xml;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Parser;
 
-public class DeserializationTest {
+public class DeserializationTest : System.IDisposable {
     JavaByteArrayOutputStream baos = null;
 
     XmpSerializer serializer = null;
@@ -18,6 +19,15 @@ public class DeserializationTest {
     DomXmpParser xdb = null;
 
     static TimeZoneInfo defaultTZ = null;
+
+    public DeserializationTest() {
+        InitAll();
+        Init();
+    }
+
+    public void Dispose() {
+        FinishAll();
+    }
 
     internal static void InitAll() {
         defaultTZ = TimeZoneInfo.Local;
@@ -34,7 +44,8 @@ public class DeserializationTest {
         Support.SetDefaultTimeZone(defaultTZ);
     }
 
-    internal virtual void TestStructuredRecursive() {
+    [Fact]
+    public void TestStructuredRecursive() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/org/apache/xmpbox/parser/structured_recursive.xml")
@@ -48,7 +59,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestEmptyLi() {
+    [Fact]
+    public void TestEmptyLi() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/org/apache/xmpbox/parser/empty_list.xml")
@@ -62,7 +74,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestEmptyLi2() {
+    [Fact]
+    public void TestEmptyLi2() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/validxmp/emptyli.xml")
@@ -78,7 +91,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestGetTitle() {
+    [Fact]
+    public void TestGetTitle() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/validxmp/emptyli.xml")
@@ -90,7 +104,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestAltBagSeq() {
+    [Fact]
+    public void TestAltBagSeq() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/org/apache/xmpbox/parser/AltBagSeqTest.xml")
@@ -104,7 +119,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestIsartorStyleWithThumbs() {
+    [Fact]
+    public void TestIsartorStyleWithThumbs() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/org/apache/xmpbox/parser/ThumbisartorStyle.xml")
@@ -166,7 +182,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestWithNoXPacketStart() {
+    [Fact]
+    public void TestWithNoXPacketStart() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/invalidxmp/noxpacket.xml")
@@ -176,7 +193,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestWithNoXPacketEnd() {
+    [Fact]
+    public void TestWithNoXPacketEnd() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/invalidxmp/noxpacketend.xml")
@@ -186,7 +204,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestWithNoRDFElement() {
+    [Fact]
+    public void TestWithNoRDFElement() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/invalidxmp/noroot.xml")
@@ -196,7 +215,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestWithTwoRDFElement() {
+    [Fact]
+    public void TestWithTwoRDFElement() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/invalidxmp/tworoot.xml")
@@ -206,7 +226,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestWithInvalidRDFElementPrefix() {
+    [Fact]
+    public void TestWithInvalidRDFElementPrefix() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/invalidxmp/invalidroot2.xml")
@@ -216,7 +237,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestWithRDFRootAsText() {
+    [Fact]
+    public void TestWithRDFRootAsText() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/invalidxmp/invalidroot.xml")
@@ -226,7 +248,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestUndefinedSchema() {
+    [Fact]
+    public void TestUndefinedSchema() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/invalidxmp/undefinedschema.xml")
@@ -236,7 +259,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestUndefinedPropertyWithDefinedSchema() {
+    [Fact]
+    public void TestUndefinedPropertyWithDefinedSchema() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/invalidxmp/undefinedpropertyindefinedschema.xml")
@@ -246,7 +270,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestUndefinedStructuredWithDefinedSchema() {
+    [Fact]
+    public void TestUndefinedStructuredWithDefinedSchema() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/invalidxmp/undefinedstructuredindefinedschema.xml")
@@ -256,7 +281,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestRdfAboutFound() {
+    [Fact]
+    public void TestRdfAboutFound() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/validxmp/emptyli.xml")
@@ -269,7 +295,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestWithAttributesAsProperties() {
+    [Fact]
+    public void TestWithAttributesAsProperties() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/validxmp/attr_as_props.xml")
@@ -298,7 +325,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestSpaceTextValues() {
+    [Fact]
+    public void TestSpaceTextValues() {
         using (var @is = Support.ResourceStream(
             typeof(DomXmpParser),
             Support.TestPath("xmpbox", "/validxmp/only_space_fields.xmp")
@@ -314,7 +342,8 @@ public class DeserializationTest {
         }
     }
 
-    internal virtual void TestMetadataParsing() {
+    [Fact]
+    public void TestMetadataParsing() {
         var metadata = XMPMetadata.CreateXMPMetadata();
         var dc = metadata.CreateAndAddDublinCoreSchema();
         dc.Coverage = "coverage";
@@ -331,7 +360,8 @@ public class DeserializationTest {
         );
     }
 
-    internal virtual void TestEmptyDate() {
+    [Fact]
+    public void TestEmptyDate() {
         var xmpmeta =
             "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n<x:xmpmeta x:xmptk=\"Adobe XMP Core 4.2.1-c041 52.342996, 2008/05/07-20:48:00\" xmlns:x=\"adobe:ns:meta/\">\n  <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n   <rdf:Description rdf:about=\"\" xmlns:xmp=\"http://ns.adobe.com/xap/1.0/\">\n    <xmp:CreateDate></xmp:CreateDate>\n   </rdf:Description>\n  </rdf:RDF>\n</x:xmpmeta>\n<?xpacket end=\"w\"?>";
         var metadata =
@@ -359,225 +389,5 @@ public class DeserializationTest {
         JavaAssertions.Equal(expected, result, Support.TestPath("xmpbox", $"output:\n{replaced}"));
         var xmp = this.xdb.Parse(this.baos.ToArray());
         JavaAssertions.Equal(expectedSchemaCount, xmp.AllSchemas.Count, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0391220686_85738244369b0d60() {
-        InitAll();
-        Init();
-        try {
-            TestAltBagSeq();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1396726313_34775d4296b81f84() {
-        InitAll();
-        Init();
-        try {
-            TestEmptyDate();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0131062456_2116680b3fc6d339() {
-        InitAll();
-        Init();
-        try {
-            TestEmptyLi();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4062936186_43889499750f0c9c() {
-        InitAll();
-        Init();
-        try {
-            TestEmptyLi2();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0533053268_516a05da9c258dbb() {
-        InitAll();
-        Init();
-        try {
-            TestGetTitle();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1544648010_c4979e67d3a41b34() {
-        InitAll();
-        Init();
-        try {
-            TestIsartorStyleWithThumbs();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1254804879_b125a867b1c8ee9b() {
-        InitAll();
-        Init();
-        try {
-            TestMetadataParsing();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1187360791_4dc5ac052056bafc() {
-        InitAll();
-        Init();
-        try {
-            TestRdfAboutFound();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2771104611_65e40d58b9b93676() {
-        InitAll();
-        Init();
-        try {
-            TestSpaceTextValues();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0035599343_1f5de7178aa59d76() {
-        InitAll();
-        Init();
-        try {
-            TestStructuredRecursive();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0176021841_da632544d7d1b984() {
-        InitAll();
-        Init();
-        try {
-            TestUndefinedPropertyWithDefinedSchema();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1011336223_006d2de3d982bc39() {
-        InitAll();
-        Init();
-        try {
-            TestUndefinedSchema();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3882679509_c755f88737a5e4d0() {
-        InitAll();
-        Init();
-        try {
-            TestUndefinedStructuredWithDefinedSchema();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2133419156_f72c9a25b085e4d7() {
-        InitAll();
-        Init();
-        try {
-            TestWithAttributesAsProperties();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2975879449_87c220d051c626f0() {
-        InitAll();
-        Init();
-        try {
-            TestWithInvalidRDFElementPrefix();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0637891873_bd47e500a16bea2f() {
-        InitAll();
-        Init();
-        try {
-            TestWithNoRDFElement();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4177255124_b2d10b5f16f4b4a8() {
-        InitAll();
-        Init();
-        try {
-            TestWithNoXPacketEnd();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2855828507_d317b9920c08667c() {
-        InitAll();
-        Init();
-        try {
-            TestWithNoXPacketStart();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2669775357_3822937c7eac82bd() {
-        InitAll();
-        Init();
-        try {
-            TestWithRDFRootAsText();
-        } finally {
-            FinishAll();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3841911228_beee51e2ddf723e8() {
-        InitAll();
-        Init();
-        try {
-            TestWithTwoRDFElement();
-        } finally {
-            FinishAll();
-        }
     }
 }

@@ -6,11 +6,13 @@ using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdModel.Common.FileSpecification;
 using DripSharp.PdfCarton.PdModel.Interactive.Actions;
 using DripSharp.PdfCarton.Tests;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Preflight.Actions.PdfA1b;
 
 public class TestGotoRemoteAction : AbstractTestAction {
-    internal virtual void TestGoto_OK() {
+    [Fact]
+    public void TestGoto_OK() {
         var gotoAction = new PDActionRemoteGoTo();
         gotoAction.D = COSName.GetPDFName("ADest");
         gotoAction.File = new Anonymous_39_28();
@@ -28,7 +30,8 @@ public class TestGotoRemoteAction : AbstractTestAction {
         }
     }
 
-    internal virtual void TestGoto_KO_InvalidContent() {
+    [Fact]
+    public void TestGoto_KO_InvalidContent() {
         var gotoAction = new PDActionRemoteGoTo();
         gotoAction.D = new COSDictionary();
         gotoAction.File = new Anonymous_66_28();
@@ -50,7 +53,8 @@ public class TestGotoRemoteAction : AbstractTestAction {
         }
     }
 
-    internal virtual void TestGoto_KO_MissingD() {
+    [Fact]
+    public void TestGoto_KO_MissingD() {
         var gotoAction = new PDActionRemoteGoTo();
         gotoAction.File = new Anonymous_92_28();
         Valid(
@@ -71,7 +75,8 @@ public class TestGotoRemoteAction : AbstractTestAction {
         }
     }
 
-    internal virtual void TestGoto_KO_MissingF() {
+    [Fact]
+    public void TestGoto_KO_MissingF() {
         var gotoAction = new PDActionRemoteGoTo();
         gotoAction.D = COSName.GetPDFName("ADest");
         Valid(
@@ -79,33 +84,5 @@ public class TestGotoRemoteAction : AbstractTestAction {
             false,
             Support.TestPath("preflight", PreflightConstants.ErrorActionMisingKey)
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2863796787_e2878687f4ac771c() {
-        try {
-            TestGoto_KO_InvalidContent();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1524469775_046c6988635bd65b() {
-        try {
-            TestGoto_KO_MissingD();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1524469777_7edeaf33a8fdea24() {
-        try {
-            TestGoto_KO_MissingF();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1966848326_03ddf084fd03aeee() {
-        try {
-            TestGoto_OK();
-        } finally { }
     }
 }

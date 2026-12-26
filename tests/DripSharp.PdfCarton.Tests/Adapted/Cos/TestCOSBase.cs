@@ -3,19 +3,22 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Cos;
 
 public abstract class TestCOSBase {
     protected internal static COSBase baseObject = null;
 
-    internal virtual void TestGetCOSObject() {
+    [Fact]
+    public void TestGetCOSObject() {
         JavaAssertions.Equal(baseObject, baseObject.COSObject, null);
     }
 
-    internal abstract void TestAccept();
+    public abstract void TestAccept();
 
-    internal virtual void TestIsSetDirect() {
+    [Fact]
+    public void TestIsSetDirect() {
         baseObject.IsDirect = true;
         JavaAssertions.True(baseObject.IsDirect, null);
         baseObject.IsDirect = false;

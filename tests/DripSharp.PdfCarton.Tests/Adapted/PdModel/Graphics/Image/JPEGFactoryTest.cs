@@ -9,6 +9,7 @@ using DripSharp.PdfCarton.PdModel.Graphics.Color;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
@@ -19,7 +20,8 @@ public class JPEGFactoryTest {
         Support.Mkdirs(TESTRESULTSDIR);
     }
 
-    internal virtual void TestCreateFromStream() {
+    [Fact]
+    public void TestCreateFromStream() {
         using (var document = new PDDocument())
         using (var is1 = Support.ResourceStream(
             typeof(JPEGFactoryTest),
@@ -48,7 +50,8 @@ public class JPEGFactoryTest {
         }
     }
 
-    internal virtual void TestCreateFromStreamCMYK() {
+    [Fact]
+    public void TestCreateFromStreamCMYK() {
         using (var is1 = Support.ResourceStream(
             typeof(JPEGFactoryTest),
             Support.TestPath("pdfbox", "jpegcmyk.jpg")
@@ -77,7 +80,8 @@ public class JPEGFactoryTest {
         }
     }
 
-    internal virtual void TestCreateFromStream256() {
+    [Fact]
+    public void TestCreateFromStream256() {
         using (var is1 = Support.ResourceStream(
             typeof(JPEGFactoryTest),
             Support.TestPath("pdfbox", "jpeg256.jpg")
@@ -106,7 +110,8 @@ public class JPEGFactoryTest {
         }
     }
 
-    internal virtual void TestCreateFromImageRGB() {
+    [Fact]
+    public void TestCreateFromImageRGB() {
         using (var @is = Support.ResourceStream(
             typeof(JPEGFactoryTest),
             Support.TestPath("pdfbox", "jpeg.jpg")
@@ -132,7 +137,8 @@ public class JPEGFactoryTest {
         }
     }
 
-    internal virtual void TestCreateFromImage256() {
+    [Fact]
+    public void TestCreateFromImage256() {
         using (var @is = Support.ResourceStream(
             typeof(JPEGFactoryTest),
             Support.TestPath("pdfbox", "jpeg256.jpg")
@@ -158,7 +164,8 @@ public class JPEGFactoryTest {
         }
     }
 
-    internal virtual void TestCreateFromImageINT_ARGB() {
+    [Fact]
+    public void TestCreateFromImageINT_ARGB() {
         if (JavaCompat.GetProperty(Support.TestPath("pdfbox", "java.runtime.name"))
                 == "OpenJDK Runtime Environment"
             && (JavaCompat.GetProperty(Support.TestPath("pdfbox", "java.specification.version"))
@@ -226,7 +233,8 @@ public class JPEGFactoryTest {
         }
     }
 
-    internal virtual void TestCreateFromImage4BYTE_ABGR() {
+    [Fact]
+    public void TestCreateFromImage4BYTE_ABGR() {
         if (JavaCompat.GetProperty(Support.TestPath("pdfbox", "java.runtime.name"))
                 == "OpenJDK Runtime Environment"
             && (JavaCompat.GetProperty(Support.TestPath("pdfbox", "java.specification.version"))
@@ -294,7 +302,8 @@ public class JPEGFactoryTest {
         }
     }
 
-    internal virtual void TestCreateFromImageUSHORT_555_RGB() {
+    [Fact]
+    public void TestCreateFromImageUSHORT_555_RGB() {
         if (JavaCompat.GetProperty(Support.TestPath("pdfbox", "java.runtime.name"))
                 == "OpenJDK Runtime Environment"
             && (JavaCompat.GetProperty(Support.TestPath("pdfbox", "java.specification.version"))
@@ -348,7 +357,8 @@ public class JPEGFactoryTest {
         }
     }
 
-    internal virtual void TestPDFBox5137() {
+    [Fact]
+    public void TestPDFBox5137() {
         var ba = JavaCompat.ReadAllBytes(
             Support.TestPath(
                 "pdfbox",
@@ -397,106 +407,9 @@ public class JPEGFactoryTest {
         }
     }
 
-    [Xunit.Fact]
-    public void __Upstream_3431998512_9da159e757dc9d14() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateFromImage256();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2423293810_3a7c00d665490343() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateFromImage4BYTE_ABGR();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0101756799_9921befac2c52a89() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateFromImageINT_ARGB();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3432029834_e4e641c2d77d76d1() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateFromImageRGB();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0997929454_83493c0db66d63e4() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateFromImageUSHORT_555_RGB();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0792920728_a63b87bc554ad620() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateFromStream();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3876296891_8f8a34bbc9884d48() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateFromStream256();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4201617300_8a7874bc4f9ea797() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateFromStreamCMYK();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724604203_e62c7c3ef80b73a6() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox5137();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static JPEGFactoryTest() {
         TESTRESULTSDIR =
             Support.TestFile(Support.TestPath("pdfbox", "target/test-output/graphics"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

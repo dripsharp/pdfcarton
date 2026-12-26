@@ -6,11 +6,13 @@ using System.Globalization;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp;
 
 public class DateConverterTest {
-    internal virtual void TestDateConversion() {
+    [Fact]
+    public void TestDateConversion() {
         var convDate = DateConverter.ToCalendar("2015");
         JavaAssertions.Equal(2015, JavaCompat.CalendarGet(convDate, 1), null);
         convDate = DateConverter.ToCalendar("2015-05");
@@ -152,7 +154,8 @@ public class DateConverterTest {
         JavaAssertions.Null(DateConverter.ToCalendar(""), null);
     }
 
-    internal virtual void TestDateFormatting() {
+    [Fact]
+    public void TestDateFormatting() {
         var dateFormat = new JavaSimpleDateFormat(
             Support.TestPath("xmpbox", "yyyy-MM-dd'T'HH:mm:ss.SSSZ"),
             CultureInfo.InvariantCulture
@@ -190,19 +193,5 @@ public class DateConverterTest {
         cal = DateConverter.ToCalendar("0000-01-01");
         cal = JavaCompat.CalendarSetTimeZone(cal, JavaCompat.GetTimeZone("UTC"));
         JavaAssertions.Equal("0001-01-01T00:00:00+00:00", DateConverter.ToISO8601(cal), null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4210391190_d8514de537a71abf() {
-        try {
-            TestDateConversion();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2491919077_1603a915d7c171c4() {
-        try {
-            TestDateFormatting();
-        } finally { }
     }
 }

@@ -8,6 +8,7 @@ using DripSharp.PdfCarton.Tests;
 using DripSharp.PdfCarton.Util;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdfParser;
 
@@ -15,7 +16,8 @@ public class TestPDFParser {
     static readonly JavaFile TARGETPDFDIR =
         Support.TestFile(Support.TestPath("pdfbox", "target/pdfs"));
 
-    internal virtual void TestPDFParserMissingCatalog() {
+    [Fact]
+    public void TestPDFParserMissingCatalog() {
         JavaAssertions.DoesNotThrow(
             () => Loader
                 .LoadPDF(
@@ -31,7 +33,8 @@ public class TestPDFParser {
         );
     }
 
-    internal virtual void TestPDFBox3208() {
+    [Fact]
+    public void TestPDFBox3208() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 TARGETPDFDIR,
@@ -62,7 +65,8 @@ public class TestPDFParser {
         }
     }
 
-    internal virtual void TestPDFBox3940() {
+    [Fact]
+    public void TestPDFBox3940() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 TARGETPDFDIR,
@@ -86,7 +90,8 @@ public class TestPDFParser {
         }
     }
 
-    internal virtual void TestPDFBox3783() {
+    [Fact]
+    public void TestPDFBox3783() {
         JavaAssertions.DoesNotThrow(
             () => {
                 Loader
@@ -105,7 +110,8 @@ public class TestPDFParser {
         );
     }
 
-    internal virtual void TestPDFBox3785() {
+    [Fact]
+    public void TestPDFBox3785() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 TARGETPDFDIR,
@@ -116,7 +122,8 @@ public class TestPDFParser {
         }
     }
 
-    internal virtual void TestPDFBox3947() {
+    [Fact]
+    public void TestPDFBox3947() {
         JavaAssertions.DoesNotThrow(
             () => {
                 Loader
@@ -132,7 +139,8 @@ public class TestPDFParser {
         );
     }
 
-    internal virtual void TestPDFBox3948() {
+    [Fact]
+    public void TestPDFBox3948() {
         JavaAssertions.DoesNotThrow(
             () => {
                 Loader
@@ -151,7 +159,8 @@ public class TestPDFParser {
         );
     }
 
-    internal virtual void TestPDFBox3949() {
+    [Fact]
+    public void TestPDFBox3949() {
         JavaAssertions.DoesNotThrow(
             () => {
                 Loader
@@ -170,7 +179,8 @@ public class TestPDFParser {
         );
     }
 
-    internal virtual void TestPDFBox3950() {
+    [Fact]
+    public void TestPDFBox3950() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 TARGETPDFDIR,
@@ -192,7 +202,8 @@ public class TestPDFParser {
         }
     }
 
-    internal virtual void TestPDFBox3951() {
+    [Fact]
+    public void TestPDFBox3951() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 TARGETPDFDIR,
@@ -203,7 +214,8 @@ public class TestPDFParser {
         }
     }
 
-    internal virtual void TestPDFBox3964() {
+    [Fact]
+    public void TestPDFBox3964() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 TARGETPDFDIR,
@@ -214,7 +226,8 @@ public class TestPDFParser {
         }
     }
 
-    internal virtual void TestPDFBox3977() {
+    [Fact]
+    public void TestPDFBox3977() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 TARGETPDFDIR,
@@ -238,7 +251,8 @@ public class TestPDFParser {
         }
     }
 
-    internal virtual void TestParseGenko() {
+    [Fact]
+    public void TestParseGenko() {
         JavaAssertions.DoesNotThrow(
             () => {
                 Loader
@@ -254,7 +268,8 @@ public class TestPDFParser {
         );
     }
 
-    internal virtual void TestPDFBox4338() {
+    [Fact]
+    public void TestPDFBox4338() {
         JavaAssertions.DoesNotThrow(
             () => {
                 Loader
@@ -270,7 +285,8 @@ public class TestPDFParser {
         );
     }
 
-    internal virtual void TestPDFBox4339() {
+    [Fact]
+    public void TestPDFBox4339() {
         JavaAssertions.DoesNotThrow(
             () => {
                 Loader
@@ -286,7 +302,8 @@ public class TestPDFParser {
         );
     }
 
-    internal virtual void TestPDFBox4153() {
+    [Fact]
+    public void TestPDFBox4153() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 TARGETPDFDIR,
@@ -299,7 +316,8 @@ public class TestPDFParser {
         }
     }
 
-    internal virtual void TestPDFBox4490() {
+    [Fact]
+    public void TestPDFBox4490() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(TARGETPDFDIR, Support.TestPath("pdfbox", "PDFBOX-4490.pdf"))
         )) {
@@ -307,7 +325,8 @@ public class TestPDFParser {
         }
     }
 
-    internal virtual void TestPDFBox5025() {
+    [Fact]
+    public void TestPDFBox5025() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(TARGETPDFDIR, Support.TestPath("pdfbox", "PDFBOX-5025.pdf"))
         )) {
@@ -316,131 +335,5 @@ public class TestPDFParser {
             var length1 = font.FontDescriptor.FontFile2.COSObject.GetInt(COSName.Length1);
             JavaAssertions.Equal(74191, length1, null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724545490_e7a8224e1ef92887() {
-        try {
-            TestPDFBox3208();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724550538_abc3d235e54442e8() {
-        try {
-            TestPDFBox3783();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724550540_6ed3936fc46a2fad() {
-        try {
-            TestPDFBox3785();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724552333_5782a9b77a740831() {
-        try {
-            TestPDFBox3940();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724552340_42a48091e28c3eed() {
-        try {
-            TestPDFBox3947();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724552341_ed63ece21d51c94a() {
-        try {
-            TestPDFBox3948();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724552342_cc7799c1f838a52f() {
-        try {
-            TestPDFBox3949();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724552364_cbc743cdda9cae87() {
-        try {
-            TestPDFBox3950();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724552365_893614b3bc1bbb45() {
-        try {
-            TestPDFBox3951();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724552399_d30ade97b01375c5() {
-        try {
-            TestPDFBox3964();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724552433_1e6dffdc6477d1d0() {
-        try {
-            TestPDFBox3977();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724574470_ce758dec5ba6bf5b() {
-        try {
-            TestPDFBox4153();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724576335_d5a09a7673608475() {
-        try {
-            TestPDFBox4338();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724576336_39bedf5db25e8994() {
-        try {
-            TestPDFBox4339();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724577474_fb370fef5e49a9ab() {
-        try {
-            TestPDFBox4490();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724603209_3a1f1e81c28e9146() {
-        try {
-            TestPDFBox5025();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2362941682_14c4eb6760824ea4() {
-        try {
-            TestPDFParserMissingCatalog();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0430229491_e3f03815fd055c44() {
-        try {
-            TestParseGenko();
-        } finally { }
     }
 }

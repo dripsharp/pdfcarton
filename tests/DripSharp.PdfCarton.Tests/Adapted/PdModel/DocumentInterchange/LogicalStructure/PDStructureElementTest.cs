@@ -9,6 +9,7 @@ using DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure;
 
@@ -16,7 +17,8 @@ public class PDStructureElementTest {
     static readonly JavaFile TARGETPDFDIR =
         Support.TestFile(Support.TestPath("pdfbox", "target/pdfs"));
 
-    internal virtual void TestPDFBox4197() {
+    [Fact]
+    public void TestPDFBox4197() {
         ISet<Revisions<PDAttributeObject>> attributeSet = new HashSet<Revisions<PDAttributeObject>>();
         ISet<string> classSet = new HashSet<string>();
         using (var doc = Loader.LoadPDF(
@@ -37,7 +39,8 @@ public class PDStructureElementTest {
         JavaAssertions.Equal(0, classSet.Count, null);
     }
 
-    internal virtual void TestClassMap() {
+    [Fact]
+    public void TestClassMap() {
         ISet<Revisions<PDAttributeObject>> attributeSet = new HashSet<Revisions<PDAttributeObject>>();
         ISet<string> classSet = new HashSet<string>();
         using (var doc = Loader.LoadPDF(
@@ -139,7 +142,8 @@ public class PDStructureElementTest {
         }
     }
 
-    internal virtual void TestSimple() {
+    [Fact]
+    public void TestSimple() {
         var structureElement = new PDStructureElement("S", (PDStructureNode)null);
         JavaAssertions.Equal(PDStructureElement.TypeValue, structureElement.Type, null);
         JavaAssertions.Equal("S", structureElement.StructureType, null);
@@ -188,26 +192,5 @@ public class PDStructureElementTest {
         );
         JavaAssertions.Equal(1, mcr1.MCID, null);
         JavaAssertions.Equal(2, kids[2], null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3554240374_22f98ff64d8f6664() {
-        try {
-            TestClassMap();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724574598_d58589e1cb65d3dd() {
-        try {
-            TestPDFBox4197();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3864931556_0f9f217cdc6a970f() {
-        try {
-            TestSimple();
-        } finally { }
     }
 }

@@ -7,16 +7,19 @@ using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestFDF {
-    internal virtual void TestLoad2() {
+    [Fact]
+    public void TestLoad2() {
         CheckFields(Support.TestPath("pdfbox", "/org/apache/pdfbox/pdfparser/withcatalog.fdf"));
         CheckFields(Support.TestPath("pdfbox", "/org/apache/pdfbox/pdfparser/nocatalog.fdf"));
     }
 
-    internal virtual void TestPDFBox5894() {
+    [Fact]
+    public void TestPDFBox5894() {
         using (var fdf = Loader.LoadFDF(
             Support.TestFile(Support.TestPath("pdfbox", "target/pdfs/PDFBOX-5894.fdf"))
         )) {
@@ -65,19 +68,5 @@ public class TestFDF {
                 JavaAssertions.Equal("Test2", acroForm.GetField("Field2").ValueAsString, null);
             }
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0949661338_c35e7bd329b2edc7() {
-        try {
-            TestLoad2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724611113_e3ae5e885cc81e41() {
-        try {
-            TestPDFBox5894();
-        } finally { }
     }
 }

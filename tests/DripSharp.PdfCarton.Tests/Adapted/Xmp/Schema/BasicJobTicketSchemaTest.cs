@@ -6,11 +6,13 @@ using DripSharp.PdfCarton.Xmp.Types;
 using DripSharp.PdfCarton.Xmp.Xml;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
 public class BasicJobTicketSchemaTest {
-    internal virtual void TestAddTwoJobs() {
+    [Fact]
+    public void TestAddTwoJobs() {
         var metadata = XMPMetadata.CreateXMPMetadata();
         var serializer = new XmpSerializer();
         var builder = new DomXmpParser();
@@ -33,7 +35,8 @@ public class BasicJobTicketSchemaTest {
         JavaAssertions.Equal("zeurl2", jt1.Url, null);
     }
 
-    internal virtual void TestAddWithDefaultPrefix() {
+    [Fact]
+    public void TestAddWithDefaultPrefix() {
         var metadata = XMPMetadata.CreateXMPMetadata();
         var serializer = new XmpSerializer();
         var builder = new DomXmpParser();
@@ -51,7 +54,8 @@ public class BasicJobTicketSchemaTest {
         JavaAssertions.Equal("zeurl2", job.Url, null);
     }
 
-    internal virtual void TestAddWithDefinedPrefix() {
+    [Fact]
+    public void TestAddWithDefinedPrefix() {
         var metadata = XMPMetadata.CreateXMPMetadata();
         var serializer = new XmpSerializer();
         var builder = new DomXmpParser();
@@ -63,33 +67,14 @@ public class BasicJobTicketSchemaTest {
         var jt = rxmp.BasicJobTicketSchema;
         JavaAssertions.Equal(1, jt.GetJobs().Count, null);
         var job = jt.GetJobs()[0];
-        var stjob =
-            JavaCompat.ClassGetAnnotation<IStructuredType>(typeof(JobType), typeof(IStructuredType));
+        var stjob = JavaCompat.ClassGetAnnotation<IStructuredType>(
+            typeof(JobType),
+            typeof(IStructuredType)
+        );
         JavaAssertions.Equal("zeid2", job.Id, null);
         JavaAssertions.Equal("zename2", job.Name, null);
         JavaAssertions.Equal("zeurl2", job.Url, null);
         JavaAssertions.Equal(stjob.@Namespace(), job.Namespace, null);
         JavaAssertions.Equal("aaa", job.Prefix, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2429646611_c0027c3ae454b3d7() {
-        try {
-            TestAddTwoJobs();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3586648606_06dbb9106989f62c() {
-        try {
-            TestAddWithDefaultPrefix();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1151892454_8b84746f6b82acd7() {
-        try {
-            TestAddWithDefinedPrefix();
-        } finally { }
     }
 }

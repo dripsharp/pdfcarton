@@ -449,7 +449,8 @@ public class PDFMergerUtility {
             }
             destParentTreeNextKey += maxSrcKey + 1;
             var newParentTreeNode = new PDNumberTreeNode(typeof(PDParentTreeValue));
-            newParentTreeNode.Numbers = JavaCompat.CastDictionary<int, ICOSObjectable>(destNumberTreeAsMap);
+            newParentTreeNode.Numbers =
+                JavaCompat.CastDictionary<int, ICOSObjectable>(destNumberTreeAsMap);
             destStructTree.ParentTree = newParentTreeNode;
             destStructTree.ParentTreeNextKey = destParentTreeNextKey;
             MergeKEntries(cloner, srcStructTree, destStructTree);

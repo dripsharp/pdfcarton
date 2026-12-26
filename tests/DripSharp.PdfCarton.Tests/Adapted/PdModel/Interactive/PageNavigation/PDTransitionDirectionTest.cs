@@ -4,11 +4,13 @@
 #nullable disable
 using DripSharp.PdfCarton.Cos;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
 
 public class PDTransitionDirectionTest {
-    internal virtual void GetCOSBase() {
+    [Fact]
+    public void GetCOSBase() {
         JavaAssertions.Equal(COSName.None, PDTransitionDirection.None.COSBase, null);
         JavaAssertions.Equal(
             0,
@@ -35,12 +37,5 @@ public class PDTransitionDirectionTest {
             ((COSInteger)PDTransitionDirection.TopLeftToBottomRight.COSBase).IntValue,
             null
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3193313474_b41f74a7533f81cc() {
-        try {
-            GetCOSBase();
-        } finally { }
     }
 }

@@ -13,11 +13,13 @@ using DripSharp.PdfCarton.PdModel.Interactive.Form;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdfWriter;
 
 public class COSWriterTest {
-    internal virtual void TestPDFBox4321() {
+    [Fact]
+    public void TestPDFBox4321() {
         using (var doc = new PDDocument()) {
             var page = new PDPage();
             doc.AddPage(page);
@@ -38,7 +40,8 @@ public class COSWriterTest {
         }
     }
 
-    internal virtual void TestPDFBox5485() {
+    [Fact]
+    public void TestPDFBox5485() {
         var pdfFile = JavaCompat.NewJavaFile(
             Support.TestPath(
                 "pdfbox",
@@ -62,7 +65,8 @@ public class COSWriterTest {
         }
     }
 
-    internal virtual void TestPDFBox5945() {
+    [Fact]
+    public void TestPDFBox5945() {
         var input = Create();
         CheckTrailerSize(input);
         var output = Edit(input);
@@ -122,7 +126,8 @@ public class COSWriterTest {
         }
     }
 
-    internal virtual void TestPDFBox6036() {
+    [Fact]
+    public void TestPDFBox6036() {
         var emptyURL = JavaCompat.NewUri(
             Support.TestPath(
                 "pdfbox",
@@ -186,33 +191,5 @@ public class COSWriterTest {
                 null
             );
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724576297_1c1656de78521df4() {
-        try {
-            TestPDFBox4321();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724607239_7c2cd3532ade2d86() {
-        try {
-            TestPDFBox5485();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724611920_80b19cb515c64c39() {
-        try {
-            TestPDFBox5945();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724633032_6eb5068150657b3a() {
-        try {
-            TestPDFBox6036();
-        } finally { }
     }
 }

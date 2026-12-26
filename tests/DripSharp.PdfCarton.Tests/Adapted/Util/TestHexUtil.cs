@@ -7,11 +7,13 @@ using System.Text;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Util;
 
 public class TestHexUtil {
-    internal virtual void TestGetCharsFromShortWithoutPassingInABuffer() {
+    [Fact]
+    public void TestGetCharsFromShortWithoutPassingInABuffer() {
         JavaAssertions.Equal(new char[] { '0', '0', '0', '0' }, Hex.GetChars((short)0), null);
         JavaAssertions.Equal(new char[] { '0', '0', '0', 'F' }, Hex.GetChars((short)15), null);
         JavaAssertions.Equal(
@@ -26,7 +28,8 @@ public class TestHexUtil {
         );
     }
 
-    internal virtual void TestGetCharsUTF16BE() {
+    [Fact]
+    public void TestGetCharsUTF16BE() {
         JavaAssertions.Equal(
             new char[] { '0', '0', '6', '1', '0', '0', '6', '2' },
             Hex.GetCharsUTF16BE("ab"),
@@ -39,7 +42,8 @@ public class TestHexUtil {
         );
     }
 
-    internal virtual void TestMisc() {
+    [Fact]
+    public void TestMisc() {
         var byteSrcArray = new byte[256];
         for (int i = 0; i < 256; ++i) {
             byteSrcArray[i] = (byte)i;
@@ -79,7 +83,8 @@ public class TestHexUtil {
         );
     }
 
-    internal virtual void TestGetHexValue() {
+    [Fact]
+    public void TestGetHexValue() {
         ISet<char> validHexCharacters = new HashSet<char>();
         for (char c = '0'; (int)c <= (int)'9'; ++c) {
             validHexCharacters.Add(c);
@@ -114,33 +119,5 @@ public class TestHexUtil {
                 JavaAssertions.Equal(-256, Hex.GetHexValue(c), null);
             }
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3270405754_cecfbd19ddb08ce0() {
-        try {
-            TestGetCharsFromShortWithoutPassingInABuffer();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2977520694_1ef00148b81dd1dd() {
-        try {
-            TestGetCharsUTF16BE();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3096066202_59b437b04523c409() {
-        try {
-            TestGetHexValue();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1000490142_152e37b3a3eaeb54() {
-        try {
-            TestMisc();
-        } finally { }
     }
 }

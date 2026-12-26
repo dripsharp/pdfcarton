@@ -4,11 +4,13 @@
 #nullable disable
 using DripSharp.PdfCarton.PdModel.Font.Encodings;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Cos;
 
 public class UnmodifiableCOSDictionaryTest {
-    internal virtual void TestUnmodifiableCOSDictionary() {
+    [Fact]
+    public void TestUnmodifiableCOSDictionary() {
         var unmodifiableCOSDictionary = new COSDictionary().AsUnmodifiableDictionary();
         JavaAssertions.Throws<NotSupportedException>(unmodifiableCOSDictionary.Clear, null);
         JavaAssertions.Throws<NotSupportedException>(
@@ -30,7 +32,8 @@ public class UnmodifiableCOSDictionaryTest {
         );
     }
 
-    internal virtual void TestSetItem() {
+    [Fact]
+    public void TestSetItem() {
         var unmodifiableCOSDictionary = new COSDictionary().AsUnmodifiableDictionary();
         JavaAssertions.Throws<NotSupportedException>(
             () => unmodifiableCOSDictionary.SetItem(COSName.A, COSName.A),
@@ -51,7 +54,8 @@ public class UnmodifiableCOSDictionaryTest {
         );
     }
 
-    internal virtual void TestSetBoolean() {
+    [Fact]
+    public void TestSetBoolean() {
         var unmodifiableCOSDictionary = new COSDictionary().AsUnmodifiableDictionary();
         JavaAssertions.Throws<NotSupportedException>(
             () => unmodifiableCOSDictionary.SetBoolean(COSName.A, true),
@@ -63,7 +67,8 @@ public class UnmodifiableCOSDictionaryTest {
         );
     }
 
-    internal virtual void TestSetName() {
+    [Fact]
+    public void TestSetName() {
         var unmodifiableCOSDictionary = new COSDictionary().AsUnmodifiableDictionary();
         JavaAssertions.Throws<NotSupportedException>(
             () => unmodifiableCOSDictionary.SetName(COSName.A, "A"),
@@ -75,7 +80,8 @@ public class UnmodifiableCOSDictionaryTest {
         );
     }
 
-    internal virtual void TestSetDate() {
+    [Fact]
+    public void TestSetDate() {
         var unmodifiableCOSDictionary = new COSDictionary().AsUnmodifiableDictionary();
         DateTimeOffset? calendar = DateTimeOffset.Now;
         JavaAssertions.Throws<NotSupportedException>(
@@ -88,7 +94,8 @@ public class UnmodifiableCOSDictionaryTest {
         );
     }
 
-    internal virtual void TestSetEmbeddedDate() {
+    [Fact]
+    public void TestSetEmbeddedDate() {
         var unmodifiableCOSDictionary = new COSDictionary().AsUnmodifiableDictionary();
         DateTimeOffset? calendar = DateTimeOffset.Now;
         JavaAssertions.Throws<NotSupportedException>(
@@ -97,7 +104,8 @@ public class UnmodifiableCOSDictionaryTest {
         );
     }
 
-    internal virtual void TestSetString() {
+    [Fact]
+    public void TestSetString() {
         var unmodifiableCOSDictionary = new COSDictionary().AsUnmodifiableDictionary();
         JavaAssertions.Throws<NotSupportedException>(
             () => unmodifiableCOSDictionary.SetString(COSName.A, "A"),
@@ -109,7 +117,8 @@ public class UnmodifiableCOSDictionaryTest {
         );
     }
 
-    internal virtual void TestSetEmbeddedString() {
+    [Fact]
+    public void TestSetEmbeddedString() {
         var unmodifiableCOSDictionary = new COSDictionary().AsUnmodifiableDictionary();
         JavaAssertions.Throws<NotSupportedException>(
             () => unmodifiableCOSDictionary.SetEmbeddedString(COSName.Params, COSName.A, "A"),
@@ -117,7 +126,8 @@ public class UnmodifiableCOSDictionaryTest {
         );
     }
 
-    internal virtual void TestSetInt() {
+    [Fact]
+    public void TestSetInt() {
         var unmodifiableCOSDictionary = new COSDictionary().AsUnmodifiableDictionary();
         JavaAssertions.Throws<NotSupportedException>(
             () => unmodifiableCOSDictionary.SetInt(COSName.A, 0),
@@ -129,7 +139,8 @@ public class UnmodifiableCOSDictionaryTest {
         );
     }
 
-    internal virtual void TestSetEmbeddedInt() {
+    [Fact]
+    public void TestSetEmbeddedInt() {
         var unmodifiableCOSDictionary = new COSDictionary().AsUnmodifiableDictionary();
         JavaAssertions.Throws<NotSupportedException>(
             () => unmodifiableCOSDictionary.SetEmbeddedInt(COSName.Params, COSName.A, 0),
@@ -137,7 +148,8 @@ public class UnmodifiableCOSDictionaryTest {
         );
     }
 
-    internal virtual void TestSetLong() {
+    [Fact]
+    public void TestSetLong() {
         var unmodifiableCOSDictionary = new COSDictionary().AsUnmodifiableDictionary();
         JavaAssertions.Throws<NotSupportedException>(
             () => unmodifiableCOSDictionary.SetLong(COSName.A, 0),
@@ -149,7 +161,8 @@ public class UnmodifiableCOSDictionaryTest {
         );
     }
 
-    internal virtual void TestSetFloat() {
+    [Fact]
+    public void TestSetFloat() {
         var unmodifiableCOSDictionary = new COSDictionary().AsUnmodifiableDictionary();
         JavaAssertions.Throws<NotSupportedException>(
             () => unmodifiableCOSDictionary.SetFloat(COSName.A, 0),
@@ -159,89 +172,5 @@ public class UnmodifiableCOSDictionaryTest {
             () => unmodifiableCOSDictionary.SetFloat("A", 0),
             null
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0176883608_e862db543f636ca0() {
-        try {
-            TestSetBoolean();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3739388478_b688b3b08b8eddc2() {
-        try {
-            TestSetDate();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1852519400_dab27b91e3fa617a() {
-        try {
-            TestSetEmbeddedDate();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2137973877_cac8b26f93fa8876() {
-        try {
-            TestSetEmbeddedInt();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2601614795_7216e7e68552457d() {
-        try {
-            TestSetEmbeddedString();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4254063052_ee39f608d799b979() {
-        try {
-            TestSetFloat();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3861408607_65fc66c5ada0a3c4() {
-        try {
-            TestSetInt();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3739555235_cda42010b550955b() {
-        try {
-            TestSetItem();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3739640076_7365be0117aeb8cc() {
-        try {
-            TestSetLong();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3739686171_f784745f02296860() {
-        try {
-            TestSetName();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3406599841_1f2a02dcb1231ace() {
-        try {
-            TestSetString();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4197954478_95aac2f4fe04f641() {
-        try {
-            TestUnmodifiableCOSDictionary();
-        } finally { }
     }
 }

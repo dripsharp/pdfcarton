@@ -4,6 +4,7 @@
 #nullable disable
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Tests;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Preflight.Actions.PdfA1b;
 
@@ -17,12 +18,14 @@ public class TestHideAction : AbstractTestAction {
         return hideAction;
     }
 
-    internal virtual void testHideAction() {
+    [Fact]
+    public void Validates() {
         var action = CreateHideAction();
         Valid(action, true);
     }
 
-    internal virtual void TestHideAction_InvalideH() {
+    [Fact]
+    public void TestHideAction_InvalideH() {
         var action = CreateHideAction();
         action.SetBoolean(COSName.H, true);
         Valid(
@@ -32,7 +35,8 @@ public class TestHideAction : AbstractTestAction {
         );
     }
 
-    internal virtual void TestHideAction_InvalideT() {
+    [Fact]
+    public void TestHideAction_InvalideT() {
         var action = CreateHideAction();
         action.SetBoolean(COSName.T, true);
         Valid(
@@ -42,7 +46,8 @@ public class TestHideAction : AbstractTestAction {
         );
     }
 
-    internal virtual void TestHideAction_MissingT() {
+    [Fact]
+    public void TestHideAction_MissingT() {
         var action = CreateHideAction();
         action.RemoveItem(COSName.T);
         Valid(
@@ -50,33 +55,5 @@ public class TestHideAction : AbstractTestAction {
             false,
             Support.TestPath("preflight", PreflightConstants.ErrorActionMisingKey)
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1253564490_6d1df790eeb6fb58() {
-        try {
-            testHideAction();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1472856805_022e027890348730() {
-        try {
-            TestHideAction_InvalideH();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1472856817_b81490810ab7db57() {
-        try {
-            TestHideAction_InvalideT();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1957696547_45b8e265fb30c24a() {
-        try {
-            TestHideAction_MissingT();
-        } finally { }
     }
 }

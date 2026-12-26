@@ -7,13 +7,15 @@ using DripSharp.PdfCarton.Xmp.Schema;
 using DripSharp.PdfCarton.Xmp.Types;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp;
 
 public class DoubleSameTypeSchemaTest {
     readonly XMPMetadata metadata = XMPMetadata.CreateXMPMetadata();
 
-    internal virtual void TestDoubleDublinCore() {
+    [Fact]
+    public void TestDoubleDublinCore() {
         var dc1 = this.metadata.CreateAndAddDublinCoreSchema();
         string ownPrefix = "test";
         var dc2 = new DublinCoreSchema(this.metadata, Support.TestPath("xmpbox", ownPrefix));
@@ -60,12 +62,5 @@ public class DoubleSameTypeSchemaTest {
                 null
             );
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1343937058_41b497e61185a983() {
-        try {
-            TestDoubleDublinCore();
-        } finally { }
     }
 }

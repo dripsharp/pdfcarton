@@ -4,11 +4,13 @@
 #nullable disable
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class TrueTypeFontCollectionTest {
-    internal virtual void TestNumberOfFonts() {
+    [Fact]
+    public void TestNumberOfFonts() {
         var payload = new byte[] {
             (byte)116,
             (byte)116,
@@ -27,12 +29,5 @@ public class TrueTypeFontCollectionTest {
             () => new TrueTypeCollection(JavaCompat.NewMemoryStream(payload)),
             "Invalid number of fonts not detected!"
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2711494514_cda9d86807882708() {
-        try {
-            TestNumberOfFonts();
-        } finally { }
     }
 }

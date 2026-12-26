@@ -5,6 +5,7 @@
 using DripSharp.PdfCarton.Cos;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Common;
 
@@ -56,6 +57,10 @@ public class TestPDNumberTreeNode {
         COSBase ICOSObjectable.COSObject => COSObject;
     }
 
+    public TestPDNumberTreeNode() {
+        SetUp();
+    }
+
     internal virtual void SetUp() {
         this.node5 = new PDNumberTreeNode(typeof(PDTest));
         IDictionary<int, PDTest> Numbers = new JavaTreeMap<int, PDTest>();
@@ -99,7 +104,8 @@ public class TestPDNumberTreeNode {
         this.node1.SetKids(kids);
     }
 
-    internal virtual void TestGetValue() {
+    [Fact]
+    public void TestGetValue() {
         JavaAssertions.Equal(new PDTest(51), this.node5.GetValue((int?)4), null);
         JavaAssertions.Equal(new PDTest(70), this.node1.GetValue((int?)9), null);
         this.node1.SetKids((IList<PDNumberTreeNode>)null);
@@ -107,7 +113,8 @@ public class TestPDNumberTreeNode {
         JavaAssertions.Null(this.node1.GetValue((int?)0), null);
     }
 
-    internal virtual void TestUpperLimit() {
+    [Fact]
+    public void TestUpperLimit() {
         JavaAssertions.Equal(7, (int)this.node5.UpperLimit, null);
         JavaAssertions.Equal(7, (int)this.node2.UpperLimit, null);
         JavaAssertions.Equal(12, (int)this.node24.UpperLimit, null);
@@ -123,7 +130,8 @@ public class TestPDNumberTreeNode {
         JavaAssertions.Null(this.node1.UpperLimit, null);
     }
 
-    internal virtual void TestLowerLimit() {
+    [Fact]
+    public void TestLowerLimit() {
         JavaAssertions.Equal(1, (int)this.node5.LowerLimit, null);
         JavaAssertions.Equal(1, (int)this.node2.LowerLimit, null);
         JavaAssertions.Equal(8, (int)this.node24.LowerLimit, null);
@@ -137,29 +145,5 @@ public class TestPDNumberTreeNode {
         JavaAssertions.Null(this.node5.LowerLimit, null);
         this.node1.SetKids((IList<PDNumberTreeNode>)null);
         JavaAssertions.Null(this.node1.LowerLimit, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0534654573_cd50d5c4dc5d4bf7() {
-        SetUp();
-        try {
-            TestGetValue();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2642606956_a58d9e5bdc4272cf() {
-        SetUp();
-        try {
-            TestLowerLimit();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4046727787_727a88e050544ed2() {
-        SetUp();
-        try {
-            TestUpperLimit();
-        } finally { }
     }
 }

@@ -9,10 +9,11 @@ using DripSharp.PdfCarton.PdModel.Font;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
-public class TestListBox {
+public class TestListBox : System.IDisposable {
     IList<string> exportValues = null;
 
     IList<string> displayValues = null;
@@ -20,6 +21,14 @@ public class TestListBox {
     PDDocument doc = null;
 
     internal PDListBox choice = null;
+
+    public TestListBox() {
+        SetUp();
+    }
+
+    public void Dispose() {
+        TearDown();
+    }
 
     internal virtual void SetUp() {
         this.exportValues = new List<string>();
@@ -49,12 +58,14 @@ public class TestListBox {
         page.Annotations.Add(widget);
     }
 
-    internal virtual void TestNoNullsReturned() {
+    [Fact]
+    public void TestNoNullsReturned() {
         JavaAssertions.NotNull(this.choice.Options, null);
         JavaAssertions.NotNull(this.choice.Value, null);
     }
 
-    internal virtual void TestExportValuesGetterSetter() {
+    [Fact]
+    public void TestExportValuesGetterSetter() {
         this.choice.Options = this.exportValues;
         JavaAssertions.Equal(this.exportValues, this.choice.OptionsDisplayValues, null);
         JavaAssertions.Equal(this.exportValues, this.choice.OptionsExportValues, null);
@@ -71,7 +82,8 @@ public class TestListBox {
         JavaAssertions.Equal(retrievedOptions, this.exportValues, null);
     }
 
-    internal virtual void TestFieldValueSetterGetter() {
+    [Fact]
+    public void TestFieldValueSetterGetter() {
         this.choice.Options = this.exportValues;
         this.choice.IsMultiSelect = true;
         this.choice.Value = this.exportValues;
@@ -87,7 +99,8 @@ public class TestListBox {
         JavaAssertions.Null(indexItems, null);
     }
 
-    internal virtual void TestMultiselect() {
+    [Fact]
+    public void TestMultiselect() {
         this.choice.Options = this.exportValues;
         this.choice.IsMultiSelect = false;
         Exception exception = JavaAssertions.Throws<ArgumentException>(
@@ -105,7 +118,8 @@ public class TestListBox {
         this.choice.Value = this.exportValues;
     }
 
-    internal virtual void TestOptIsRemovedForNull() {
+    [Fact]
+    public void TestOptIsRemovedForNull() {
         this.choice.Options = this.exportValues;
         JavaAssertions.NotNull(this.choice.COSObject.GetItem(COSName.Opt), null);
         this.choice.Options = (IList<string>)null;
@@ -113,13 +127,15 @@ public class TestListBox {
         JavaAssertions.Equal(Array.Empty<object>(), this.choice.Options, null);
     }
 
-    internal virtual void TestSetExportAndDisplay() {
+    [Fact]
+    public void TestSetExportAndDisplay() {
         this.choice.SetOptions(this.exportValues, this.displayValues);
         JavaAssertions.Equal(this.displayValues, this.choice.OptionsDisplayValues, null);
         JavaAssertions.Equal(this.exportValues, this.choice.OptionsExportValues, null);
     }
 
-    internal virtual void TestSortOption() {
+    [Fact]
+    public void TestSortOption() {
         this.choice.SetOptions(this.exportValues, this.displayValues);
         JavaAssertions.Equal("display02", this.choice.OptionsDisplayValues[0], null);
         this.choice.IsSort = true;
@@ -129,7 +145,8 @@ public class TestListBox {
         JavaAssertions.Equal("display03", this.choice.OptionsDisplayValues[2], null);
     }
 
-    internal virtual void TestEmptyOptionsNotNull() {
+    [Fact]
+    public void TestEmptyOptionsNotNull() {
         this.choice.SetOptions((IList<string>)null, this.displayValues);
         JavaAssertions.Null(this.choice.COSObject.GetItem(COSName.Opt), null);
         JavaAssertions.Equal(Array.Empty<object>(), this.choice.Options, null);
@@ -137,7 +154,8 @@ public class TestListBox {
         JavaAssertions.Equal(Array.Empty<object>(), this.choice.OptionsExportValues, null);
     }
 
-    internal virtual void TestExceptionForDifferentNumberOfEntries() {
+    [Fact]
+    public void TestExceptionForDifferentNumberOfEntries() {
         JavaCompat.ListRemove(this.exportValues, 1);
         Exception exception = JavaAssertions.Throws<ArgumentException>(
             () => {
@@ -154,95 +172,5 @@ public class TestListBox {
 
     internal virtual void TearDown() {
         IOUtils.CloseQuietly(this.doc);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2986283831_9f157f6d871153b8() {
-        SetUp();
-        try {
-            TestEmptyOptionsNotNull();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4167512003_e827b92272664052() {
-        SetUp();
-        try {
-            TestExceptionForDifferentNumberOfEntries();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1175854386_65cec81e2a78f69b() {
-        SetUp();
-        try {
-            TestExportValuesGetterSetter();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0672552915_a68cfc4631b87a45() {
-        SetUp();
-        try {
-            TestFieldValueSetterGetter();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2130096003_772f58c54ce36c15() {
-        SetUp();
-        try {
-            TestMultiselect();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2634957448_291aa75967d201d3() {
-        SetUp();
-        try {
-            TestNoNullsReturned();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3019016219_20b49bf1ea50cf27() {
-        SetUp();
-        try {
-            TestOptIsRemovedForNull();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3131828303_e9ca74b454ceedab() {
-        SetUp();
-        try {
-            TestSetExportAndDisplay();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0602099173_1a82dd5483eb9c0f() {
-        SetUp();
-        try {
-            TestSortOption();
-        } finally {
-            TearDown();
-        }
     }
 }

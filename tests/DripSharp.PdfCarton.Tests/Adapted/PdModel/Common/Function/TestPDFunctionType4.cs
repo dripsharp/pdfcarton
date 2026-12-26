@@ -6,6 +6,7 @@ using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Common.Function;
 
@@ -26,7 +27,8 @@ public class TestPDFunctionType4 {
         return new PDFunctionType4(stream);
     }
 
-    internal virtual void TestFunctionSimple() {
+    [Fact]
+    public void TestFunctionSimple() {
         string functionText = "{ add }";
         var function = CreateFunction(
             Support.TestPath("pdfbox", functionText),
@@ -47,7 +49,8 @@ public class TestPDFunctionType4 {
         JavaAssertions.Equal(1.0F, output[0], null);
     }
 
-    internal virtual void TestFunctionArgumentOrder() {
+    [Fact]
+    public void TestFunctionArgumentOrder() {
         string functionText = "{ pop }";
         var function = CreateFunction(
             Support.TestPath("pdfbox", functionText),
@@ -58,19 +61,5 @@ public class TestPDFunctionType4 {
         var output = function.Eval(input);
         JavaAssertions.Equal(1, output.Length, null);
         JavaAssertions.Equal(-0.7F, output[0], null, 1.0E-4F);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0258251815_60aee73481269a1b() {
-        try {
-            TestFunctionArgumentOrder();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4075092188_62e1fbd794cb75fd() {
-        try {
-            TestFunctionSimple();
-        } finally { }
     }
 }

@@ -6,6 +6,7 @@ using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
@@ -13,7 +14,8 @@ public class TestFields {
     const string PATH_OF_PDF =
         "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form/AcroFormsBasicFields.pdf";
 
-    internal virtual void TestFlags() {
+    [Fact]
+    public void TestFlags() {
         using (var doc = new PDDocument()) {
             var form = new PDAcroForm(doc);
             var textBox = new PDTextField(form);
@@ -41,7 +43,8 @@ public class TestFields {
         }
     }
 
-    internal virtual void TestAcroFormsBasicFields() {
+    [Fact]
+    public void TestAcroFormsBasicFields() {
         using (var doc = Loader.LoadPDF(Support.TestFile(Support.TestPath("pdfbox", PATH_OF_PDF)))) {
             var form = doc.DocumentCatalog.AcroForm;
             JavaAssertions.NotNull(form, null);
@@ -93,7 +96,8 @@ public class TestFields {
         }
     }
 
-    internal virtual void TestWidgetMissingRect() {
+    [Fact]
+    public void TestWidgetMissingRect() {
         using (var doc = Loader.LoadPDF(Support.TestFile(Support.TestPath("pdfbox", PATH_OF_PDF)))) {
             var form = doc.DocumentCatalog.AcroForm;
             var textField = (PDTextField)form.GetField("TextField-DefaultValue");
@@ -103,26 +107,5 @@ public class TestFields {
             textField.SetValue("field value");
             JavaAssertions.Null(widget.COSObject.GetDictionaryObject(COSName.Ap), null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1274583177_6da02cb439b855f7() {
-        try {
-            TestAcroFormsBasicFields();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0944030997_4316b1edd312dc0f() {
-        try {
-            TestFlags();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1078040852_9ab18f502d3073be() {
-        try {
-            TestWidgetMissingRect();
-        } finally { }
     }
 }

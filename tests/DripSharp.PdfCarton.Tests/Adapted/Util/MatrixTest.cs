@@ -7,11 +7,13 @@ using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Util;
 
 public class MatrixTest {
-    internal virtual void TestConstructionAndCopy() {
+    [Fact]
+    public void TestConstructionAndCopy() {
         var m1 = new Matrix();
         AssertMatrixIsPristine(m1);
         var m2 = m1.Clone();
@@ -19,7 +21,8 @@ public class MatrixTest {
         AssertMatrixIsPristine(m2);
     }
 
-    internal virtual void TestGetScalingFactor() {
+    [Fact]
+    public void TestGetScalingFactor() {
         var m1 = new Matrix();
         JavaAssertions.Equal((float)1, m1.ScalingFactorX, null, (float)0);
         JavaAssertions.Equal((float)1, m1.ScalingFactorY, null, (float)0);
@@ -28,7 +31,8 @@ public class MatrixTest {
         JavaAssertions.Equal((float)Math.Sqrt(20), m2.ScalingFactorY, null, (float)0);
     }
 
-    internal virtual void TestCreateMatrixUsingInvalidInput() {
+    [Fact]
+    public void TestCreateMatrixUsingInvalidInput() {
         var createMatrix = Matrix.CreateMatrix(COSName.A);
         AssertMatrixIsPristine(createMatrix);
         var cosArray = new COSArray();
@@ -43,7 +47,8 @@ public class MatrixTest {
         AssertMatrixIsPristine(createMatrix);
     }
 
-    internal virtual void TestMultiplication() {
+    [Fact]
+    public void TestMultiplication() {
         var const1 = new Matrix();
         var const2 = new Matrix();
         for (int x = 0; x < 3; x++) {
@@ -82,7 +87,8 @@ public class MatrixTest {
         AssertMatrixValuesEqualTo(m1MultipliedByM1, result);
     }
 
-    internal virtual void TestOldMultiplication() {
+    [Fact]
+    public void TestOldMultiplication() {
         var testMatrix = new Matrix();
         for (int x = 0; x < 3; x++) {
             for (int y = 0; y < 3; y++) {
@@ -107,31 +113,36 @@ public class MatrixTest {
         AssertMatrixValuesEqualTo(new float[] { 5, 8, 11, 8, 14, 20, 11, 20, 29 }, retVal);
     }
 
-    internal virtual void TestIllegalValueNaN1() {
+    [Fact]
+    public void TestIllegalValueNaN1() {
         var m = new Matrix();
         m.SetValue(0, 0, float.MaxValue);
         JavaAssertions.Throws<ArgumentException>(() => m.Multiply(m), null);
     }
 
-    internal virtual void TestIllegalValueNaN2() {
+    [Fact]
+    public void TestIllegalValueNaN2() {
         var m = new Matrix();
         m.SetValue(0, 0, float.NaN);
         JavaAssertions.Throws<ArgumentException>(() => m.Multiply(m), null);
     }
 
-    internal virtual void TestIllegalValuePositiveInfinity() {
+    [Fact]
+    public void TestIllegalValuePositiveInfinity() {
         var m = new Matrix();
         m.SetValue(0, 0, float.PositiveInfinity);
         JavaAssertions.Throws<ArgumentException>(() => m.Multiply(m), null);
     }
 
-    internal virtual void TestIllegalValueNegativeInfinity() {
+    [Fact]
+    public void TestIllegalValueNegativeInfinity() {
         var m = new Matrix();
         m.SetValue(0, 0, float.NegativeInfinity);
         JavaAssertions.Throws<ArgumentException>(() => m.Multiply(m), null);
     }
 
-    internal virtual void TestPdfbox2872() {
+    [Fact]
+    public void TestPdfbox2872() {
         var m = new Matrix(2, 4, 5, 8, 2, 0);
         var toCOSArray = m.ToCOSArray();
         JavaAssertions.Equal(new COSFloat(2), toCOSArray.Get(0), null);
@@ -142,7 +153,8 @@ public class MatrixTest {
         JavaAssertions.Equal(COSFloat.Zero, toCOSArray.Get(5), null);
     }
 
-    internal virtual void TestGetValues() {
+    [Fact]
+    public void TestGetValues() {
         var m = new Matrix(2, 4, 4, 2, 15, 30);
         var values = m.Values;
         JavaAssertions.Equal((float)2, values[0][0], null, (float)0);
@@ -156,7 +168,8 @@ public class MatrixTest {
         JavaAssertions.Equal((float)1, values[2][2], null, (float)0);
     }
 
-    internal virtual void TestScaling() {
+    [Fact]
+    public void TestScaling() {
         var m = new Matrix(2, 4, 4, 2, 15, 30);
         m.Scale(2, 3);
         JavaAssertions.Equal((float)4, m.GetValue(0, 0), null, (float)0);
@@ -170,7 +183,8 @@ public class MatrixTest {
         JavaAssertions.Equal((float)1, m.GetValue(2, 2), null, (float)0);
     }
 
-    internal virtual void TestTranslation() {
+    [Fact]
+    public void TestTranslation() {
         var m = new Matrix(2, 4, 4, 2, 15, 30);
         m.Translate(2, 3);
         JavaAssertions.Equal((float)2, m.GetValue(0, 0), null, (float)0);
@@ -223,96 +237,5 @@ public class MatrixTest {
         JavaCompat.@out.WriteLine(
             Support.TestPath("pdfbox", $"Matrix multiplication took {stop - start}ms.")
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3915532777_b1d8c119ced35a85() {
-        try {
-            TestConstructionAndCopy();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1805110504_2c34644839910972() {
-        try {
-            TestCreateMatrixUsingInvalidInput();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3486695602_b11693fe84a78cf6() {
-        try {
-            TestGetScalingFactor();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3689389990_efdc12bf7a9c457f() {
-        try {
-            TestGetValues();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3999469955_e7533fcfe75f0479() {
-        try {
-            TestIllegalValueNaN1();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3999469956_ec534024ec9c8f46() {
-        try {
-            TestIllegalValueNaN2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0374895850_e4eeef7141ae8d46() {
-        try {
-            TestIllegalValueNegativeInfinity();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1720450734_fbdca7c7df20725d() {
-        try {
-            TestIllegalValuePositiveInfinity();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1563848888_fb00ad8e9542c452() {
-        try {
-            TestMultiplication();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0563897115_09dca67b54182ff9() {
-        try {
-            TestOldMultiplication();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2286223596_3ef06332adea044a() {
-        try {
-            TestPdfbox2872();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3665782421_30d1c24e4204aca4() {
-        try {
-            TestScaling();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3942327999_1926a1c9765d87be() {
-        try {
-            TestTranslation();
-        } finally { }
     }
 }

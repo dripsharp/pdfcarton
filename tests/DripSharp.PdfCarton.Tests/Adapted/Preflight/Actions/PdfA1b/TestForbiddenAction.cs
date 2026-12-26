@@ -4,6 +4,7 @@
 #nullable disable
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Tests;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Preflight.Actions.PdfA1b;
 
@@ -15,7 +16,8 @@ public class TestForbiddenAction : AbstractTestAction {
         return action;
     }
 
-    internal virtual void TestLaunch() {
+    [Fact]
+    public void TestLaunch() {
         var action = CreateAction("Launch");
         Valid(
             action,
@@ -27,7 +29,8 @@ public class TestForbiddenAction : AbstractTestAction {
         );
     }
 
-    internal virtual void TestSound() {
+    [Fact]
+    public void TestSound() {
         var action = CreateAction("Sound");
         Valid(
             action,
@@ -39,7 +42,8 @@ public class TestForbiddenAction : AbstractTestAction {
         );
     }
 
-    internal virtual void TestMovie() {
+    [Fact]
+    public void TestMovie() {
         var action = CreateAction("Movie");
         Valid(
             action,
@@ -51,7 +55,8 @@ public class TestForbiddenAction : AbstractTestAction {
         );
     }
 
-    internal virtual void TestImportData() {
+    [Fact]
+    public void TestImportData() {
         var action = CreateAction("ImportData");
         Valid(
             action,
@@ -63,7 +68,8 @@ public class TestForbiddenAction : AbstractTestAction {
         );
     }
 
-    internal virtual void TestResetForm() {
+    [Fact]
+    public void TestResetForm() {
         var action = CreateAction("ResetForm");
         Valid(
             action,
@@ -75,7 +81,8 @@ public class TestForbiddenAction : AbstractTestAction {
         );
     }
 
-    internal virtual void TestJS() {
+    [Fact]
+    public void TestJS() {
         var action = CreateAction("JavaScript");
         Valid(
             action,
@@ -85,47 +92,5 @@ public class TestForbiddenAction : AbstractTestAction {
                 PreflightConstants.ErrorActionForbiddenActionsExplicitlyForbidden
             )
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3558248225_d431895c42e6053f() {
-        try {
-            TestImportData();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1270313307_61f6102ebf9e5380() {
-        try {
-            TestJS();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3657375461_c3d81dee341f3164() {
-        try {
-            TestLaunch();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0950605246_d8cc0c77e4fdd84f() {
-        try {
-            TestMovie();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0545603137_be33e0dd18d64d68() {
-        try {
-            TestResetForm();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0956145565_f6e71bb8f3ad3b91() {
-        try {
-            TestSound();
-        } finally { }
     }
 }

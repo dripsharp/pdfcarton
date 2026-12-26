@@ -6,13 +6,15 @@ using DripSharp.PdfCarton.Fonts.Util;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Afm;
 
 public class AFMParserTest {
     public const string HelveticaAfm = "src/test/resources/afm/Helvetica.afm";
 
-    internal virtual void TestStartFontMetrics() {
+    [Fact]
+    public void TestStartFontMetrics() {
         JavaAssertions.Throws<IOException>(
             () => new AFMParser(
                 JavaCompat.NewMemoryStream(
@@ -26,7 +28,8 @@ public class AFMParserTest {
         );
     }
 
-    internal virtual void TestEndFontMetrics() {
+    [Fact]
+    public void TestEndFontMetrics() {
         using (var @is = JavaCompat.OpenFileInput(
             Support.TestPath("fontbox", "src/test/resources/afm/NoEndFontMetrics.afm")
         )) {
@@ -42,7 +45,8 @@ public class AFMParserTest {
         }
     }
 
-    internal virtual void TestMalformedFloat() {
+    [Fact]
+    public void TestMalformedFloat() {
         using (var @is = JavaCompat.OpenFileInput(
             Support.TestPath("fontbox", "src/test/resources/afm/MalformedFloat.afm")
         )) {
@@ -56,7 +60,8 @@ public class AFMParserTest {
         }
     }
 
-    internal virtual void TestMalformedInteger() {
+    [Fact]
+    public void TestMalformedInteger() {
         using (var @is = JavaCompat.OpenFileInput(
             Support.TestPath("fontbox", "src/test/resources/afm/MalformedInteger.afm")
         )) {
@@ -70,14 +75,16 @@ public class AFMParserTest {
         }
     }
 
-    internal virtual void TestHelveticaFontMetrics() {
+    [Fact]
+    public void TestHelveticaFontMetrics() {
         using (var @is = JavaCompat.OpenFileInput(Support.TestPath("fontbox", HelveticaAfm))) {
             var parser = new AFMParser(@is);
             CheckHelveticaFontMetrics(parser.Parse());
         }
     }
 
-    internal virtual void TestHelveticaCharMetrics() {
+    [Fact]
+    public void TestHelveticaCharMetrics() {
         using (var @is = JavaCompat.OpenFileInput(Support.TestPath("fontbox", HelveticaAfm))) {
             var parser = new AFMParser(@is);
             var fontMetrics = parser.Parse();
@@ -85,7 +92,8 @@ public class AFMParserTest {
         }
     }
 
-    internal virtual void TestHelveticaKernPairs() {
+    [Fact]
+    public void TestHelveticaKernPairs() {
         using (var @is = JavaCompat.OpenFileInput(Support.TestPath("fontbox", HelveticaAfm))) {
             var parser = new AFMParser(@is);
             var fontMetrics = parser.Parse();
@@ -99,14 +107,16 @@ public class AFMParserTest {
         }
     }
 
-    internal virtual void TestHelveticaFontMetricsReducedDataset() {
+    [Fact]
+    public void TestHelveticaFontMetricsReducedDataset() {
         using (var @is = JavaCompat.OpenFileInput(Support.TestPath("fontbox", HelveticaAfm))) {
             var parser = new AFMParser(@is);
             CheckHelveticaFontMetrics(parser.Parse(true));
         }
     }
 
-    internal virtual void TestHelveticaCharMetricsReducedDataset() {
+    [Fact]
+    public void TestHelveticaCharMetricsReducedDataset() {
         using (var @is = JavaCompat.OpenFileInput(Support.TestPath("fontbox", HelveticaAfm))) {
             var parser = new AFMParser(@is);
             var fontMetrics = parser.Parse(true);
@@ -114,7 +124,8 @@ public class AFMParserTest {
         }
     }
 
-    internal virtual void TestHelveticaKernPairsReducedDataset() {
+    [Fact]
+    public void TestHelveticaKernPairsReducedDataset() {
         using (var @is = JavaCompat.OpenFileInput(Support.TestPath("fontbox", HelveticaAfm))) {
             var parser = new AFMParser(@is);
             var fontMetrics = parser.Parse(true);
@@ -224,75 +235,5 @@ public class AFMParserTest {
         JavaAssertions.True(kernPair.IsPresent(), null);
         JavaAssertions.Equal(x, kernPair.Get().X, null, 0.0F);
         JavaAssertions.Equal(y, kernPair.Get().Y, null, 0.0F);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3582781131_410e1d71d70953fe() {
-        try {
-            TestEndFontMetrics();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1111395054_e6fc38871c1dd1ff() {
-        try {
-            TestHelveticaCharMetrics();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0339911016_3364426f2a7bcfe4() {
-        try {
-            TestHelveticaCharMetricsReducedDataset();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0103462869_eecefff6015dd2e9() {
-        try {
-            TestHelveticaFontMetrics();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1450094095_747e34df4e0b1773() {
-        try {
-            TestHelveticaFontMetricsReducedDataset();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2470891524_5bbfc4c6155e682a() {
-        try {
-            TestHelveticaKernPairs();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3553183742_b2f2bc6edae127cd() {
-        try {
-            TestHelveticaKernPairsReducedDataset();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0221691027_1282cbb067aa1abd() {
-        try {
-            TestMalformedFloat();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1021209013_334e299826bfdc2f() {
-        try {
-            TestMalformedInteger();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2611575908_28367511b84df86f() {
-        try {
-            TestStartFontMetrics();
-        } finally { }
     }
 }

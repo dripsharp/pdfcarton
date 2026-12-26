@@ -6,6 +6,7 @@ using DripSharp.PdfCarton.PdfWriter;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Cos;
 
@@ -46,15 +47,8 @@ public class TestCOSFloat : TestCOSNumber {
 
         internal abstract void RunTest(float num);
 
-        static readonly bool __UpstreamBeforeAll;
-
-        static bool __RunUpstreamBeforeAll() {
-            SetUp();
-            return true;
-        }
-
         static BaseTester() {
-            __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+            SetUp();
         }
 
         readonly TestCOSFloat outer;
@@ -64,7 +58,8 @@ public class TestCOSFloat : TestCOSNumber {
         }
     }
 
-    internal virtual void TestEquals() {
+    [Fact]
+    public void TestEquals() {
         new Anonymous_107_9(this).RunTests();
     }
 
@@ -101,15 +96,8 @@ public class TestCOSFloat : TestCOSNumber {
             JavaAssertions.NotSame(test3.GetHashCode(), test1.GetHashCode(), null);
         }
 
-        static readonly bool __UpstreamBeforeAll;
-
-        static bool __RunUpstreamBeforeAll() {
-            SetUp();
-            return true;
-        }
-
         static HashCodeTester() {
-            __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+            SetUp();
         }
 
         readonly TestCOSFloat outer;
@@ -119,7 +107,8 @@ public class TestCOSFloat : TestCOSNumber {
         }
     }
 
-    internal virtual void TestHashCode() {
+    [Fact]
+    public void TestHashCode() {
         new HashCodeTester(this).RunTests();
     }
 
@@ -129,15 +118,8 @@ public class TestCOSFloat : TestCOSNumber {
             JavaAssertions.Equal(num, testFloat.FloatValue, null);
         }
 
-        static readonly bool __UpstreamBeforeAll;
-
-        static bool __RunUpstreamBeforeAll() {
-            SetUp();
-            return true;
-        }
-
         static FloatValueTester() {
-            __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+            SetUp();
         }
 
         readonly TestCOSFloat outer;
@@ -147,7 +129,8 @@ public class TestCOSFloat : TestCOSNumber {
         }
     }
 
-    internal override void TestFloatValue() {
+    [Fact]
+    public override void TestFloatValue() {
         new FloatValueTester(this).RunTests();
     }
 
@@ -157,15 +140,8 @@ public class TestCOSFloat : TestCOSNumber {
             JavaAssertions.Equal(JavaCompat.NumberIntValue(num), testFloat.IntValue, null);
         }
 
-        static readonly bool __UpstreamBeforeAll;
-
-        static bool __RunUpstreamBeforeAll() {
-            SetUp();
-            return true;
-        }
-
         static IntValueTester() {
-            __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+            SetUp();
         }
 
         readonly TestCOSFloat outer;
@@ -175,7 +151,8 @@ public class TestCOSFloat : TestCOSNumber {
         }
     }
 
-    internal override void TestIntValue() {
+    [Fact]
+    public override void TestIntValue() {
         new IntValueTester(this).RunTests();
     }
 
@@ -185,15 +162,8 @@ public class TestCOSFloat : TestCOSNumber {
             JavaAssertions.Equal(JavaCompat.NumberLongValue(num), testFloat.LongValue, null);
         }
 
-        static readonly bool __UpstreamBeforeAll;
-
-        static bool __RunUpstreamBeforeAll() {
-            SetUp();
-            return true;
-        }
-
         static LongValueTester() {
-            __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+            SetUp();
         }
 
         readonly TestCOSFloat outer;
@@ -203,7 +173,8 @@ public class TestCOSFloat : TestCOSNumber {
         }
     }
 
-    internal override void TestLongValue() {
+    [Fact]
+    public override void TestLongValue() {
         new LongValueTester(this).RunTests();
     }
 
@@ -234,15 +205,8 @@ public class TestCOSFloat : TestCOSNumber {
             }
         }
 
-        static readonly bool __UpstreamBeforeAll;
-
-        static bool __RunUpstreamBeforeAll() {
-            SetUp();
-            return true;
-        }
-
         static AcceptTester() {
-            __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+            SetUp();
         }
 
         readonly TestCOSFloat outer;
@@ -254,7 +218,8 @@ public class TestCOSFloat : TestCOSNumber {
         }
     }
 
-    internal override void TestAccept() {
+    [Fact]
+    public override void TestAccept() {
         new AcceptTester(this).RunTests();
     }
 
@@ -296,32 +261,28 @@ public class TestCOSFloat : TestCOSNumber {
             }
         }
 
-        static readonly bool __UpstreamBeforeAll;
-
-        static bool __RunUpstreamBeforeAll() {
-            SetUp();
-            return true;
-        }
-
         static WritePDFTester() {
-            __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+            SetUp();
         }
 
         readonly TestCOSFloat outer;
     }
 
-    internal virtual void TestWritePDF() {
+    [Fact]
+    public void TestWritePDF() {
         var writePDFTester = new WritePDFTester(this);
         writePDFTester.RunTests();
         writePDFTester.RunTest(1.0E-33F);
     }
 
-    internal virtual void TestDoubleNegative() {
+    [Fact]
+    public void TestDoubleNegative() {
         var cosFloat = new COSFloat(Support.TestPath("pdfbox", "--16.33"));
         JavaAssertions.Equal(-16.33F, cosFloat.FloatValue, null);
     }
 
-    internal virtual void TestVerySmallValues() {
+    [Fact]
+    public void TestVerySmallValues() {
         double smallValue = float.Epsilon / 10.0D;
         JavaAssertions.Equal(
             -1,
@@ -350,7 +311,8 @@ public class TestCOSFloat : TestCOSNumber {
         JavaAssertions.Equal(0.0F, cosFloat.FloatValue, null);
     }
 
-    internal virtual void TestVeryLargeValues() {
+    [Fact]
+    public void TestVeryLargeValues() {
         double largeValue = float.MaxValue * 10.0D;
         JavaAssertions.Equal(
             1,
@@ -379,7 +341,8 @@ public class TestCOSFloat : TestCOSNumber {
         JavaAssertions.Equal(-float.MaxValue, cosFloat.FloatValue, null);
     }
 
-    internal virtual void TestMisplacedNegative() {
+    [Fact]
+    public void TestMisplacedNegative() {
         var cosFloat = new COSFloat(Support.TestPath("pdfbox", "0.00000-33917698"));
         JavaAssertions.Equal(
             new COSFloat(Support.TestPath("pdfbox", "-0.0000033917698")),
@@ -394,7 +357,8 @@ public class TestCOSFloat : TestCOSNumber {
         JavaAssertions.Equal(new COSFloat(Support.TestPath("pdfbox", "-12.1")), cosFloat, null);
     }
 
-    internal virtual void TestDuplicateMisplacedNegative() {
+    [Fact]
+    public void TestDuplicateMisplacedNegative() {
         JavaAssertions.Throws<IOException>(
             () => new COSFloat(Support.TestPath("pdfbox", "0.-26-2")),
             null
@@ -409,7 +373,8 @@ public class TestCOSFloat : TestCOSNumber {
         );
     }
 
-    internal virtual void TestStubOperatorMinMaxValues() {
+    [Fact]
+    public void TestStubOperatorMinMaxValues() {
         float largeValue = 32768.0F;
         float largeNegativeValue = -32768.0F;
         JavaAssertions.Equal(largeValue, new COSFloat(largeValue).FloatValue, null);
@@ -442,194 +407,7 @@ public class TestCOSFloat : TestCOSNumber {
         return value;
     }
 
-    [Xunit.Fact]
-    public void __Upstream_3343757370_07d5568ed60ec679() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestAccept();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0658846808_225b179aee7a9212() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestDoubleNegative();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3773113872_63827d8f47a9ffa5() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestDuplicateMisplacedNegative();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3471735537_53c0afab3a596814() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestEquals();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0407743143_490879df11ffd8f0() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestFloatValue();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0725004644_b9e5f213f8369fb1() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestGet();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3571534498_569b58d96bc9524c() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestGetCOSObject();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3009520333_d470b47dc8c22b89() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestHashCode();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3417873780_61addf1c453da637() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestIntValue();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2725022894_e601141d3f633f1e() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestInvalidNumber();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2816239855_53ae77b5d634741b() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestIsSetDirect();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4121304690_c48d1e938196307c() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestLargeNumber();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2936432611_17109c7efa959f6b() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestLongValue();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2832195383_d690f94962df06dc() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestMisplacedNegative();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2376670392_7b491a070b1f48ab() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestStubOperatorMinMaxValues();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3818612277_7005d500aae6ec4b() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestVeryLargeValues();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0175355649_4bc34c65e53bd556() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestVerySmallValues();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1015337797_f491a3413b5fbf67() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestWritePDF();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static TestCOSFloat() {
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

@@ -907,7 +907,12 @@ public abstract class PDAbstractContentStream : IDisposable {
         WriteOperator(OperatorName.SetTextRise);
     }
 
-    byte[] EncodeForGsub(IGsubWorker gsubWorker, ISet<int> glyphIds, PDType0Font font, string text) {
+    byte[] EncodeForGsub(
+        IGsubWorker gsubWorker,
+        ISet<int> glyphIds,
+        PDType0Font font,
+        string text
+    ) {
         var words = StringUtil.TokenizeOnSpace(text);
         var @out = new JavaByteArrayOutputStream(2 * text.Length);
         foreach (var word in words) {

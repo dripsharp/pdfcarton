@@ -6,6 +6,7 @@ using DripSharp.PdfCarton.Tests;
 using DripSharp.PdfCarton.Xmp.Types;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
@@ -16,13 +17,19 @@ public class AdobePDFTest {
 
     Type schemaClass = null;
 
+    public AdobePDFTest() {
+        InitMetadata();
+    }
+
     internal virtual void InitMetadata() {
         this.metadata = XMPMetadata.CreateXMPMetadata();
         this.schema = this.metadata.CreateAndAddAdobePDFSchema();
         this.schemaClass = typeof(AdobePDFSchema);
     }
 
-    internal virtual void TestElementValue(string property, IPropertyType type, string value) {
+    [Theory]
+    [MemberData(nameof(TestElementValueData))]
+    public void TestElementValue(string property, IPropertyType type, string value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -34,7 +41,9 @@ public class AdobePDFTest {
         xmpSchemaTester.TestGetSetValue();
     }
 
-    internal virtual void TestElementProperty(string property, IPropertyType type, string value) {
+    [Theory]
+    [MemberData(nameof(TestElementPropertyData))]
+    public void TestElementProperty(string property, IPropertyType type, string value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -66,7 +75,8 @@ public class AdobePDFTest {
         );
     }
 
-    internal virtual void TestPDFAIdentification() {
+    [Fact]
+    public void TestPDFAIdentification() {
         var metadata2 = XMPMetadata.CreateXMPMetadata();
         var schem = metadata2.CreateAndAddAdobePDFSchema();
         string keywords = "keywords ihih";
@@ -87,7 +97,8 @@ public class AdobePDFTest {
         JavaAssertions.Equal(producer, schem.Producer, null);
     }
 
-    internal virtual void TestBadPDFAConformanceId() {
+    [Fact]
+    public void TestBadPDFAConformanceId() {
         var metadata2 = XMPMetadata.CreateXMPMetadata();
         var pdfaid = metadata2.CreateAndAddPDFAIdentificationSchema();
         string conformance = "kiohiohiohiohio";
@@ -99,7 +110,7 @@ public class AdobePDFTest {
         );
     }
 
-    public static IEnumerable<object[]> __Data_72360d4ff6f4ddb2() {
+    public static IEnumerable<object[]> TestElementPropertyData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -110,7 +121,7 @@ public class AdobePDFTest {
         }
     }
 
-    public static IEnumerable<object[]> __Data_7a27442fa6395e6e() {
+    public static IEnumerable<object[]> TestElementValueData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -119,47 +130,5 @@ public class AdobePDFTest {
                 Support.TheoryArgument<string>(row[2]),
             };
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1655032942_75a20cb52b367ca2() {
-        InitMetadata();
-        try {
-            TestBadPDFAConformanceId();
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_72360d4ff6f4ddb2))]
-    public void __Upstream_1084695039_d73afb776a94e59c(
-        string property,
-        IPropertyType type,
-        string value
-    ) {
-        InitMetadata();
-        try {
-            TestElementProperty(property, type, value);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_7a27442fa6395e6e))]
-    public void __Upstream_2596523399_347caddb44c68241(
-        string property,
-        IPropertyType type,
-        string value
-    ) {
-        InitMetadata();
-        try {
-            TestElementValue(property, type, value);
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3790297615_36a5712055d1a772() {
-        InitMetadata();
-        try {
-            TestPDFAIdentification();
-        } finally { }
     }
 }

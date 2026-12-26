@@ -4,6 +4,7 @@
 #nullable disable
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Util;
 
@@ -24,7 +25,8 @@ public class TestSort {
         );
     }
 
-    internal virtual void testSort() {
+    [Fact]
+    public void Sorts() {
         {
             var input = new int[] { 9, 8, 7, 6, 5, 4, 3, 2, 1 };
             var expected = new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
@@ -66,12 +68,5 @@ public class TestSort {
             Array.Sort(expected);
             DoTest(input, expected);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1000674640_c8811ce803e76a9d() {
-        try {
-            testSort();
-        } finally { }
     }
 }

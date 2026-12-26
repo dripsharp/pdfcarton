@@ -8,6 +8,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Testing;
 using SkiaSharp;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Printing;
 
@@ -16,19 +17,23 @@ public class TestPDFPrintable {
 
     const int IMAGE_HEIGHT = 100;
 
-    internal virtual void TestShowPageBorderIsGrayWithoutRasterization() {
+    [Fact]
+    public void TestShowPageBorderIsGrayWithoutRasterization() {
         TestShowPageBorderIsGray(PDFPrintable.RasterizeOff);
     }
 
-    internal virtual void TestShowPageBorderIsGrayWithRasterization() {
+    [Fact]
+    public void TestShowPageBorderIsGrayWithRasterization() {
         TestShowPageBorderIsGray(150.0F);
     }
 
-    internal virtual void TestPrinterGraphicsStateIsUnchangedAfterPrint() {
+    [Fact]
+    public void TestPrinterGraphicsStateIsUnchangedAfterPrint() {
         AssertPrinterGraphicsStateUnchanged(PDFPrintable.RasterizeOff);
     }
 
-    internal virtual void TestPrinterGraphicsStateIsUnchangedAfterPrintWhenRasterizing() {
+    [Fact]
+    public void TestPrinterGraphicsStateIsUnchangedAfterPrintWhenRasterizing() {
         AssertPrinterGraphicsStateUnchanged(150.0F);
     }
 
@@ -95,7 +100,8 @@ public class TestPDFPrintable {
         return DrawingHelpers.TransformedShapeBounds(g2d.Transform, clip);
     }
 
-    internal virtual void TestPrintReturnsNoSuchPageForInvalidIndex() {
+    [Fact]
+    public void TestPrintReturnsNoSuchPageForInvalidIndex() {
         using (var doc = new PDDocument()) {
             doc.AddPage(new PDPage());
             var printable = new PDFPrintable(doc);
@@ -176,40 +182,5 @@ public class TestPDFPrintable {
         var pf = new PageFormat();
         pf.Paper = paper;
         return pf;
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1059681925_3beff5472479a80c() {
-        try {
-            TestPrintReturnsNoSuchPageForInvalidIndex();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0847680804_6abdc0e884a4e94e() {
-        try {
-            TestPrinterGraphicsStateIsUnchangedAfterPrint();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2555083862_94a571ba2fae2543() {
-        try {
-            TestPrinterGraphicsStateIsUnchangedAfterPrintWhenRasterizing();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2308306666_aa2f12b1bad597ff() {
-        try {
-            TestShowPageBorderIsGrayWithRasterization();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1369685494_420bd09b6cfde1be() {
-        try {
-            TestShowPageBorderIsGrayWithoutRasterization();
-        } finally { }
     }
 }

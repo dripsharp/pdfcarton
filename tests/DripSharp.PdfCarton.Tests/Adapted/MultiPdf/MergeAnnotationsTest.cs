@@ -8,6 +8,7 @@ using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.MultiPdf;
 
@@ -20,7 +21,8 @@ public class MergeAnnotationsTest {
         Support.Mkdirs(OUT_DIR);
     }
 
-    internal virtual void TestLinkAnnotations() {
+    [Fact]
+    public void TestLinkAnnotations() {
         var merger = new PDFMergerUtility();
         var file1 =
             JavaCompat.NewJavaFile(TARGET_PDF_DIR, Support.TestPath("pdfbox", "PDFBOX-1065-1.pdf"));
@@ -94,26 +96,9 @@ public class MergeAnnotationsTest {
         return true;
     }
 
-    [Xunit.Fact]
-    public void __Upstream_3756593112_c8ee712833f1be08() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestLinkAnnotations();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static MergeAnnotationsTest() {
         OUT_DIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output/merge/"));
         TARGET_PDF_DIR = Support.TestFile(Support.TestPath("pdfbox", "target/pdfs"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

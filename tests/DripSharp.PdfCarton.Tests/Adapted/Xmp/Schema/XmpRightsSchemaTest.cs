@@ -5,6 +5,7 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.PdfCarton.Xmp.Types;
 using DripSharp.Runtime;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
@@ -15,13 +16,19 @@ public class XmpRightsSchemaTest {
 
     Type schemaClass = null;
 
+    public XmpRightsSchemaTest() {
+        InitMetadata();
+    }
+
     internal virtual void InitMetadata() {
         this.metadata = XMPMetadata.CreateXMPMetadata();
         this.schema = this.metadata.CreateAndAddXMPRightsManagementSchema();
         this.schemaClass = typeof(XMPRightsManagementSchema);
     }
 
-    internal virtual void TestElementValue(string property, IPropertyType type, object value) {
+    [Theory]
+    [MemberData(nameof(TestElementValueData))]
+    public void TestElementValue(string property, IPropertyType type, object value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -33,7 +40,9 @@ public class XmpRightsSchemaTest {
         xmpSchemaTester.TestGetSetValue();
     }
 
-    internal virtual void TestElementProperty(string property, IPropertyType type, object value) {
+    [Theory]
+    [MemberData(nameof(TestElementPropertyData))]
+    public void TestElementProperty(string property, IPropertyType type, object value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -78,7 +87,7 @@ public class XmpRightsSchemaTest {
         );
     }
 
-    public static IEnumerable<object[]> __Data_efe91ac87041e7de() {
+    public static IEnumerable<object[]> TestElementPropertyData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -89,7 +98,7 @@ public class XmpRightsSchemaTest {
         }
     }
 
-    public static IEnumerable<object[]> __Data_bba5eb3d2243a28f() {
+    public static IEnumerable<object[]> TestElementValueData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -98,31 +107,5 @@ public class XmpRightsSchemaTest {
                 Support.TheoryArgument<object>(row[2]),
             };
         }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_efe91ac87041e7de))]
-    public void __Upstream_1084695039_77550cf2d1113370(
-        string property,
-        IPropertyType type,
-        object value
-    ) {
-        InitMetadata();
-        try {
-            TestElementProperty(property, type, value);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_bba5eb3d2243a28f))]
-    public void __Upstream_2596523399_b3337c5388fb2449(
-        string property,
-        IPropertyType type,
-        object value
-    ) {
-        InitMetadata();
-        try {
-            TestElementValue(property, type, value);
-        } finally { }
     }
 }

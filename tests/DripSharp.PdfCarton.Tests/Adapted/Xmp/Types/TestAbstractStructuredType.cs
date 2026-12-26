@@ -4,6 +4,7 @@
 #nullable disable
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Types;
 
@@ -31,24 +32,28 @@ public class TestAbstractStructuredType {
 
     protected internal readonly MyStructuredType St;
 
-    internal virtual void Validate() {
+    [Fact]
+    public void Validate() {
         JavaAssertions.Equal(MyNs, this.St.Namespace, null);
         JavaAssertions.Equal(MyPrefix, this.St.Prefix, null);
         JavaAssertions.Equal(MyPrefix, this.St.Prefix, null);
     }
 
-    internal virtual void TestNonExistingProperty() {
+    [Fact]
+    public void TestNonExistingProperty() {
         JavaAssertions.Null(this.St.GetProperty("NOT_EXISTING"), null);
     }
 
-    internal virtual void TestNotValuatedPropertyProperty() {
+    [Fact]
+    public void TestNotValuatedPropertyProperty() {
         JavaAssertions.Null(
             this.St.GetProperty(Support.TestPath("xmpbox", MyStructuredType.MytextKey)),
             null
         );
     }
 
-    internal virtual void TestValuatedTextProperty() {
+    [Fact]
+    public void TestValuatedTextProperty() {
         string s = "my value";
         this.St.AddSimpleProperty(Support.TestPath("xmpbox", MyStructuredType.MytextKey), s);
         JavaAssertions.Equal(
@@ -70,7 +75,8 @@ public class TestAbstractStructuredType {
         );
     }
 
-    internal virtual void TestValuatedDateProperty() {
+    [Fact]
+    public void TestValuatedDateProperty() {
         DateTimeOffset? c = DateTimeOffset.Now;
         this.St.AddSimpleProperty(Support.TestPath("xmpbox", MyStructuredType.MydateKey), c);
         JavaAssertions.Equal(
@@ -90,41 +96,6 @@ public class TestAbstractStructuredType {
             this.St.GetProperty(Support.TestPath("xmpbox", MyStructuredType.MydateKey)),
             null
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0125417339_6c2d0ec0ca7c5818() {
-        try {
-            TestNonExistingProperty();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0286764145_1779d3c7c070f4af() {
-        try {
-            TestNotValuatedPropertyProperty();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2297067003_e4ffcd2b74a40329() {
-        try {
-            TestValuatedDateProperty();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3636452474_fd8c6c49503b71e9() {
-        try {
-            TestValuatedTextProperty();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0726210838_5848c22cbd312611() {
-        try {
-            Validate();
-        } finally { }
     }
 
     public TestAbstractStructuredType() {

@@ -74,8 +74,11 @@ public class RandomAccessReadView : IRandomAccessRead {
             return -1;
         }
         RestorePosition();
-        var readBytes =
-            this.randomAccessRead.Read(b, off, Math.Min(len, ((IRandomAccessRead)this).Available()));
+        var readBytes = this.randomAccessRead.Read(
+            b,
+            off,
+            Math.Min(len, ((IRandomAccessRead)this).Available())
+        );
         this.currentPosition += readBytes;
         return readBytes;
     }

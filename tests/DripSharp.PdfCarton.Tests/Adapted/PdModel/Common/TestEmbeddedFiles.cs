@@ -7,11 +7,13 @@ using DripSharp.PdfCarton.PdModel.Common.FileSpecification;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Common;
 
 public class TestEmbeddedFiles {
-    internal virtual void TestNullEmbeddedFile() {
+    [Fact]
+    public void TestNullEmbeddedFile() {
         PDEmbeddedFile embeddedFile = null;
         bool ok = false;
         using (var doc = Loader.LoadPDF(
@@ -43,7 +45,8 @@ public class TestEmbeddedFiles {
         JavaAssertions.Null(embeddedFile, "EmbeddedFile was correctly null");
     }
 
-    internal virtual void TestOSSpecificAttachments() {
+    [Fact]
+    public void TestOSSpecificAttachments() {
         PDEmbeddedFile nonOSFile = null;
         PDEmbeddedFile macFile = null;
         PDEmbeddedFile dosFile = null;
@@ -95,19 +98,5 @@ public class TestEmbeddedFiles {
             Support.EncodingByName(Support.TestPath("pdfbox", encoding))
         );
         return s.ToLowerInvariant().Contains(target);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2480888575_6bda6ce6ab9c48be() {
-        try {
-            TestNullEmbeddedFile();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2998267208_cda1ba278f64e219() {
-        try {
-            TestOSSpecificAttachments();
-        } finally { }
     }
 }

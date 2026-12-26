@@ -9,6 +9,7 @@ using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.MultiPdf;
 
@@ -21,14 +22,16 @@ public class OverlayTest {
         Support.Mkdirs(OUT_DIR);
     }
 
-    internal virtual void TestRotatedOverlays() {
+    [Fact]
+    public void TestRotatedOverlays() {
         TestRotatedOverlay(0);
         TestRotatedOverlay(90);
         TestRotatedOverlay(180);
         TestRotatedOverlay(270);
     }
 
-    internal virtual void TestRotatedOverlaysMap() {
+    [Fact]
+    public void TestRotatedOverlaysMap() {
         using (var baseDocument = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 IN_DIR,
@@ -152,7 +155,8 @@ public class OverlayTest {
         );
     }
 
-    internal virtual void TestOverlayOnRotatedSourcePages() {
+    [Fact]
+    public void TestOverlayOnRotatedSourcePages() {
         using (var overlay = new Overlay()) {
             overlay.InputFile = Support.TestPath(
                 "pdfbox",
@@ -287,48 +291,11 @@ public class OverlayTest {
         }
     }
 
-    [Xunit.Fact]
-    public void __Upstream_3974534909_9afbf520614df326() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestOverlayOnRotatedSourcePages();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1292860602_8388bf2d8995a27a() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestRotatedOverlays();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2638528066_15647e7a67df7937() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestRotatedOverlaysMap();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static OverlayTest() {
         IN_DIR = Support.TestFile(
             Support.TestPath("pdfbox", "src/test/resources/org/apache/pdfbox/multipdf")
         );
         OUT_DIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output/overlay"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

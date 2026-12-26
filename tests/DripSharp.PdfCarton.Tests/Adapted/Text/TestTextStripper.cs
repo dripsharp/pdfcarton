@@ -11,6 +11,7 @@ using DripSharp.Runtime;
 using DripSharp.Testing;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Text;
 
@@ -291,7 +292,8 @@ public class TestTextStripper {
         return pageNum;
     }
 
-    internal virtual void TestStripByOutlineItems() {
+    [Fact]
+    public void TestStripByOutlineItems() {
         var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -376,7 +378,8 @@ public class TestTextStripper {
         }
     }
 
-    internal virtual void TestExtract() {
+    [Fact]
+    public void TestExtract() {
         var filename = JavaCompat.GetProperty(
             Support.TestPath("pdfbox", "org.apache.pdfbox.util.TextStripper.file")
         );
@@ -408,7 +411,8 @@ public class TestTextStripper {
         }
     }
 
-    internal virtual void TestTabula() {
+    [Fact]
+    public void TestTabula() {
         var pdfFile = JavaCompat.NewJavaFile(
             Support.TestPath("pdfbox", "src/test/resources/input"),
             Support.TestPath("pdfbox", "eu-001.pdf")
@@ -483,21 +487,15 @@ public class TestTextStripper {
             return height;
         }
 
-        static readonly bool __UpstreamBeforeAll;
-
-        static bool __RunUpstreamBeforeAll() {
-            Init();
-            return true;
-        }
-
         static PDFTabulaTextStripper() {
-            __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+            Init();
         }
 
         readonly TestTextStripper outer;
     }
 
-    internal virtual void TestStartEndPage() {
+    [Fact]
+    public void TestStartEndPage() {
         var pdfFile = JavaCompat.NewJavaFile(
             Support.TestPath("pdfbox", "src/test/resources/input"),
             Support.TestPath("pdfbox", "eu-001.pdf")
@@ -513,7 +511,8 @@ public class TestTextStripper {
         }
     }
 
-    internal virtual void TestIgnoreContentStreamSpaceGlyphs() {
+    [Fact]
+    public void TestIgnoreContentStreamSpaceGlyphs() {
         using (var doc = new PDDocument()) {
             var page = new PDPage();
             using (var cs = new PDPageContentStream(doc, page)) {
@@ -548,66 +547,9 @@ public class TestTextStripper {
         }
     }
 
-    [Xunit.Fact]
-    public void __Upstream_0449595279_e7ab607af03ba9d9() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestExtract();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0382577528_7d45aa92e60bf618() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestIgnoreContentStreamSpaceGlyphs();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1436764410_e555e9ec80b2c1a2() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestStartEndPage();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4170066395_d6f6178682221445() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestStripByOutlineItems();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3885849639_5425036c4232698c() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestTabula();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        Init();
-        return true;
-    }
-
     static TestTextStripper() {
         log = NullLogger.Instance;
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        Init();
     }
 
     public TestTextStripper() {

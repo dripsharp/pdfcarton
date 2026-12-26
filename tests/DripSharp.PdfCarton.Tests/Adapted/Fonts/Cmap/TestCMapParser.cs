@@ -6,11 +6,13 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Cmap;
 
 public class TestCMapParser {
-    internal virtual void TestLookup() {
+    [Fact]
+    public void TestLookup() {
         string resourceDir = "src/test/resources/cmap";
         var inDir = Support.TestFile(Support.TestPath("fontbox", resourceDir));
         var cMap = new CMapParser().Parse(
@@ -60,7 +62,8 @@ public class TestCMapParser {
         JavaAssertions.Equal(strCID4, cMap.ToCID(cid4), "CID 300 from cidrange <0300> <0300> 300");
     }
 
-    internal virtual void TestIdentity() {
+    [Fact]
+    public void TestIdentity() {
         var cMap = new CMapParser().ParsePredefined("Identity-H");
         JavaAssertions.Equal(
             65,
@@ -79,7 +82,8 @@ public class TestCMapParser {
         );
     }
 
-    internal virtual void TestUniJIS_UTF16_H() {
+    [Fact]
+    public void TestUniJIS_UTF16_H() {
         var cMap = new CMapParser().ParsePredefined("UniJIS-UTF16-H");
         JavaAssertions.Equal(694, cMap.ToCID(177), "UniJIS-UTF16-H CID 0xb1 -> 694");
         JavaAssertions.NotEqual(694, cMap.ToCID(177, 1), "UniJIS-UTF16-H CID 0xb1 -> 694");
@@ -106,7 +110,8 @@ public class TestCMapParser {
         );
     }
 
-    internal virtual void TestUniJIS_UCS2_H() {
+    [Fact]
+    public void TestUniJIS_UCS2_H() {
         var cMap = new CMapParser().ParsePredefined("UniJIS-UCS2-H");
         JavaAssertions.Equal(
             34,
@@ -115,7 +120,8 @@ public class TestCMapParser {
         );
     }
 
-    internal virtual void TestAdobe_GB1_UCS2() {
+    [Fact]
+    public void TestAdobe_GB1_UCS2() {
         var cMap = new CMapParser().ParsePredefined("Adobe-GB1-UCS2");
         JavaAssertions.Equal(
             "0",
@@ -124,7 +130,8 @@ public class TestCMapParser {
         );
     }
 
-    internal virtual void TestParserWithPoorWhitespace() {
+    [Fact]
+    public void TestParserWithPoorWhitespace() {
         var cMap = new CMapParser().Parse(
             new RandomAccessReadBufferedFile(
                 JavaCompat.NewJavaFile(
@@ -136,7 +143,8 @@ public class TestCMapParser {
         JavaAssertions.NotNull(cMap, "Failed to parse nasty CMap file");
     }
 
-    internal virtual void TestParserWithMalformedbfrange1() {
+    [Fact]
+    public void TestParserWithMalformedbfrange1() {
         var cMap = new CMapParser().Parse(
             new RandomAccessReadBufferedFile(
                 JavaCompat.NewJavaFile(
@@ -156,7 +164,8 @@ public class TestCMapParser {
         JavaAssertions.Null(cMap.ToUnicode(bytes2), null);
     }
 
-    internal virtual void TestParserWithMalformedbfrange2() {
+    [Fact]
+    public void TestParserWithMalformedbfrange2() {
         var cMap = new CMapParser().Parse(
             new RandomAccessReadBufferedFile(
                 JavaCompat.NewJavaFile(
@@ -190,7 +199,8 @@ public class TestCMapParser {
         JavaAssertions.Null(cMap.ToUnicode(new byte[] { (byte)2, (byte)0xF1 }), null);
     }
 
-    internal virtual void TestPredefinedMap() {
+    [Fact]
+    public void TestPredefinedMap() {
         var cMap = new CMapParser().ParsePredefined("Adobe-Korea1-UCS2");
         JavaAssertions.NotNull(cMap, "Failed to parse predefined CMap Adobe-Korea1-UCS2");
         JavaAssertions.Equal("Adobe-Korea1-UCS2", cMap.Name, "wrong CMap name");
@@ -201,7 +211,8 @@ public class TestCMapParser {
         JavaAssertions.NotNull(cMap, "Failed to parse predefined CMap Identity-V");
     }
 
-    internal virtual void TestIdentitybfrange() {
+    [Fact]
+    public void TestIdentitybfrange() {
         var cMap = new CMapParser(true).Parse(
             new RandomAccessReadBufferedFile(
                 JavaCompat.NewJavaFile(
@@ -243,88 +254,12 @@ public class TestCMapParser {
         );
     }
 
-    internal virtual void TestBadIncrement() {
+    [Fact]
+    public void TestBadIncrement() {
         var cmapData =
             JavaCompat.StringGetBytes("1 beginbfrange\n<> <> <2223>\nendbfrange", "US-ASCII");
         var parser = new CMapParser();
         var cmap = parser.Parse(new RandomAccessReadBuffer(cmapData));
         JavaAssertions.NotNull(cmap, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2102468280_dc9a4f98d099a94a() {
-        try {
-            TestAdobe_GB1_UCS2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2925998748_132f6732ac12921e() {
-        try {
-            TestBadIncrement();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2726061936_b39a8c81fe583ae8() {
-        try {
-            TestIdentity();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3661271561_3e965c095cdc126f() {
-        try {
-            TestIdentitybfrange();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3670123692_35fae1bbff65f97b() {
-        try {
-            TestLookup();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3898212764_4c8485e867fcd300() {
-        try {
-            TestParserWithMalformedbfrange1();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3898212765_5c5c0c1c7309b589() {
-        try {
-            TestParserWithMalformedbfrange2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0575034326_19536bf8a6f25d6e() {
-        try {
-            TestParserWithPoorWhitespace();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0958829060_49270c23c005d2d6() {
-        try {
-            TestPredefinedMap();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0474692351_c349927f30a83859() {
-        try {
-            TestUniJIS_UCS2_H();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2305182380_4d7db9ed002f55c4() {
-        try {
-            TestUniJIS_UTF16_H();
-        } finally { }
     }
 }

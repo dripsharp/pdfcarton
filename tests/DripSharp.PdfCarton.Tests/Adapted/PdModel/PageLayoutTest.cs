@@ -5,11 +5,13 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel;
 
 public class PageLayoutTest {
-    internal virtual void TestValues() {
+    [Fact]
+    public void TestValues() {
         var pageLayoutSet = JavaCompat.EnumSetNoneOf<PageLayout>(typeof(PageLayout));
         ISet<string> stringSet = new HashSet<string>();
         foreach (var pl in PageLayout.Values()) {
@@ -21,21 +23,8 @@ public class PageLayoutTest {
         JavaAssertions.Equal(PageLayout.Values().Length, stringSet.Count, null);
     }
 
-    internal virtual void FromStringInputNotNullOutputIllegalArgumentException() {
+    [Fact]
+    public void FromStringInputNotNullOutputIllegalArgumentException() {
         JavaAssertions.Throws<ArgumentException>(() => PageLayout.FromString("SinglePag"), null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3325848072_c122ab2b2aee7668() {
-        try {
-            FromStringInputNotNullOutputIllegalArgumentException();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3943405652_2ee212001a38e9c3() {
-        try {
-            TestValues();
-        } finally { }
     }
 }

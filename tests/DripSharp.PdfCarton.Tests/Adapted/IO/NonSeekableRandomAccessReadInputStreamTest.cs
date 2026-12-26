@@ -5,11 +5,13 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.IO;
 
 public class NonSeekableRandomAccessReadInputStreamTest {
-    internal virtual void TestPositionSkip() {
+    [Fact]
+    public void TestPositionSkip() {
         var inputValues = new byte[] {
             (byte)0,
             (byte)1,
@@ -32,7 +34,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestPositionRead() {
+    [Fact]
+    public void TestPositionRead() {
         var inputValues = new byte[] {
             (byte)0,
             (byte)1,
@@ -58,7 +61,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         JavaAssertions.True(randomAccessSource.IsClosed, null);
     }
 
-    internal virtual void TestSeekEOF() {
+    [Fact]
+    public void TestSeekEOF() {
         var inputValues = new byte[] {
             (byte)0,
             (byte)1,
@@ -81,7 +85,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestPositionReadBytes() {
+    [Fact]
+    public void TestPositionReadBytes() {
         var inputValues = new byte[] {
             (byte)0,
             (byte)1,
@@ -112,7 +117,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestPositionPeek() {
+    [Fact]
+    public void TestPositionPeek() {
         var inputValues = new byte[] {
             (byte)0,
             (byte)1,
@@ -136,7 +142,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestPositionUnreadBytes() {
+    [Fact]
+    public void TestPositionUnreadBytes() {
         var inputValues = new byte[] {
             (byte)0,
             (byte)1,
@@ -190,7 +197,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestView() {
+    [Fact]
+    public void TestView() {
         var inputValues = new byte[] {
             (byte)0,
             (byte)1,
@@ -213,7 +221,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestBufferSwitch() {
+    [Fact]
+    public void TestBufferSwitch() {
         var original = CreateRandomData();
         var byteArrayInputStream = JavaCompat.NewMemoryStream(original);
         using (IRandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(byteArrayInputStream)) {
@@ -225,7 +234,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestRewindException() {
+    [Fact]
+    public void TestRewindException() {
         var byteArrayInputStream = JavaCompat.NewMemoryStream(CreateRandomData());
         using (IRandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(byteArrayInputStream)) {
             rar.Skip(10000);
@@ -239,7 +249,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestRewindAcrossBuffers() {
+    [Fact]
+    public void TestRewindAcrossBuffers() {
         var ba = new byte[unchecked(4096 + 5)];
         int rewSize = 7;
         byte testVal = (byte)123;
@@ -260,7 +271,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestRewindAcrossBuffers2() {
+    [Fact]
+    public void TestRewindAcrossBuffers2() {
         var ba = new byte[unchecked(4096 * 2)];
         ba[4095] = (byte)1;
         ba[4096] = (byte)2;
@@ -287,7 +299,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestAccessClosed() {
+    [Fact]
+    public void TestAccessClosed() {
         var ba = new byte[1];
         ba[0] = (byte)1;
         var bais = JavaCompat.NewMemoryStream(ba);
@@ -301,7 +314,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         );
     }
 
-    internal virtual void TestClosedStreamMethods() {
+    [Fact]
+    public void TestClosedStreamMethods() {
         var bais = JavaCompat.NewMemoryStream(new byte[] { (byte)1, (byte)2, (byte)3 });
         var rar = new NonSeekableRandomAccessReadInputStream(bais);
         rar.Dispose();
@@ -335,7 +349,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         );
     }
 
-    internal virtual void TestReadBytesParameterValidation() {
+    [Fact]
+    public void TestReadBytesParameterValidation() {
         var inputValues = new byte[] { (byte)0, (byte)1, (byte)2, (byte)3, (byte)4 };
         var bais = JavaCompat.NewMemoryStream(inputValues);
         using (var rar = new NonSeekableRandomAccessReadInputStream(bais)) {
@@ -364,7 +379,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestReadFully() {
+    [Fact]
+    public void TestReadFully() {
         var inputValues = new byte[10];
         for (int i = 0; i < inputValues.Length; i++) {
             inputValues[i] = (byte)i;
@@ -380,7 +396,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestReadFullyEOF() {
+    [Fact]
+    public void TestReadFullyEOF() {
         var inputValues = new byte[] { (byte)0, (byte)1, (byte)2 };
         var bais = JavaCompat.NewMemoryStream(inputValues);
         using (var rar = new NonSeekableRandomAccessReadInputStream(bais)) {
@@ -391,7 +408,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestSkipPastEOF() {
+    [Fact]
+    public void TestSkipPastEOF() {
         var inputValues = new byte[] { (byte)0, (byte)1, (byte)2, (byte)3, (byte)4 };
         var bais = JavaCompat.NewMemoryStream(inputValues);
         using (var rar = new NonSeekableRandomAccessReadInputStream(bais)) {
@@ -401,7 +419,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestAvailable() {
+    [Fact]
+    public void TestAvailable() {
         var inputValues = new byte[10];
         var bais = JavaCompat.NewMemoryStream(inputValues);
         using (var rar = new NonSeekableRandomAccessReadInputStream(bais)) {
@@ -413,7 +432,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         }
     }
 
-    internal virtual void TestLengthAfterFullConsumption() {
+    [Fact]
+    public void TestLengthAfterFullConsumption() {
         var inputValues = new byte[100];
         var bais = JavaCompat.NewMemoryStream(inputValues);
         using (var rar = new NonSeekableRandomAccessReadInputStream(bais)) {
@@ -447,7 +467,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         return original;
     }
 
-    internal virtual void TestPDFBOX5158() {
+    [Fact]
+    public void TestPDFBOX5158() {
         JavaPath path = JavaCompat.createTempFile("len4096", Support.TestPath("io", ".pdf"));
         using (Stream os = JavaCompat.NewOutputStream(path)) {
             JavaCompat.OutputStreamWrite(os, new byte[4096]);
@@ -461,7 +482,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         JavaCompat.DeleteIfExists(path);
     }
 
-    internal virtual void TestPDFBOX5161() {
+    [Fact]
+    public void TestPDFBOX5161() {
         using (IRandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(
             JavaCompat.NewMemoryStream(new byte[4099])
         )) {
@@ -471,152 +493,5 @@ public class NonSeekableRandomAccessReadInputStreamTest {
             bytesRead = rar.Read(buf, 0, 3);
             JavaAssertions.Equal(3, bytesRead, null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0430650786_7f62de105f63c456() {
-        try {
-            TestAccessClosed();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2083285591_d4030f3c49b85fb6() {
-        try {
-            TestAvailable();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1128355142_40cd8444f60c0f2a() {
-        try {
-            TestBufferSwitch();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0294807572_944eaf05012ae50a() {
-        try {
-            TestClosedStreamMethods();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0533907016_ec8b555ab7f81928() {
-        try {
-            TestLengthAfterFullConsumption();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0778918762_a00754678b706cce() {
-        try {
-            TestPDFBOX5158();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0778918786_3b236224784d734c() {
-        try {
-            TestPDFBOX5161();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3212513238_e5ff871f6141af0a() {
-        try {
-            TestPositionPeek();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3212572689_6991321ec0aa933b() {
-        try {
-            TestPositionRead();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0136067802_3d650f6cd4f6b221() {
-        try {
-            TestPositionReadBytes();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3212608506_5b3f45526260fffe() {
-        try {
-            TestPositionSkip();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1224508193_b9f65b2be6b924ec() {
-        try {
-            TestPositionUnreadBytes();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4160618495_8ffe96de1539de9f() {
-        try {
-            TestReadBytesParameterValidation();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1680692066_a985d8880e8c937e() {
-        try {
-            TestReadFully();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3063637562_0b549dc1bf968bd8() {
-        try {
-            TestReadFullyEOF();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2423878599_e9e4c2474c249f18() {
-        try {
-            TestRewindAcrossBuffers();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2125792587_38d0cc648be7f159() {
-        try {
-            TestRewindAcrossBuffers2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3547210466_e1b8bd6239a8b5ad() {
-        try {
-            TestRewindException();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3726669426_1a8a10a075f14fdc() {
-        try {
-            TestSeekEOF();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3434602777_9319339cefd7c62a() {
-        try {
-            TestSkipPastEOF();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1000757847_a7a1bf26290fadbd() {
-        try {
-            TestView();
-        } finally { }
     }
 }

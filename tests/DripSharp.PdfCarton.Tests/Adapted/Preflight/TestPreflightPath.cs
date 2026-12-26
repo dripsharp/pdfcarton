@@ -3,11 +3,13 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Preflight;
 
 public class TestPreflightPath {
-    internal virtual void Test() {
+    [Fact]
+    public void Test() {
         var path = new PreflightPath();
         JavaAssertions.True(path.IsEmpty, null);
         JavaAssertions.Equal(0, path.Count, null);
@@ -43,23 +45,10 @@ public class TestPreflightPath {
         JavaAssertions.Equal(0, path.Count, null);
     }
 
-    internal virtual void TestPush() {
+    [Fact]
+    public void TestPush() {
         var path = new PreflightPath();
         JavaAssertions.True(path.PushObject("a"), null);
         JavaAssertions.False(path.PushObject((object)null), null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2151040146_8a4e305a684fda03() {
-        try {
-            Test();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1000591052_b08ee89527b925d8() {
-        try {
-            TestPush();
-        } finally { }
     }
 }

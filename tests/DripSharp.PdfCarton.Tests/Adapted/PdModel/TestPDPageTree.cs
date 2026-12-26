@@ -5,11 +5,16 @@
 using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel;
 
-public class TestPDPageTree {
+public class TestPDPageTree : System.IDisposable {
     PDDocument doc = null;
+
+    public void Dispose() {
+        TearDown();
+    }
 
     internal virtual void TearDown() {
         if (this.doc != null) {
@@ -17,7 +22,8 @@ public class TestPDPageTree {
         }
     }
 
-    internal virtual void IndexOfPageFromOutlineDestination() {
+    [Fact]
+    public void IndexOfPageFromOutlineDestination() {
         this.doc = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 Support.ResourceStream(
@@ -38,7 +44,8 @@ public class TestPDPageTree {
         }
     }
 
-    internal virtual void PositiveSingleLevel() {
+    [Fact]
+    public void PositiveSingleLevel() {
         this.doc = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 Support.ResourceStream(
@@ -52,7 +59,8 @@ public class TestPDPageTree {
         }
     }
 
-    internal virtual void PositiveMultipleLevel() {
+    [Fact]
+    public void PositiveMultipleLevel() {
         this.doc = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 Support.ResourceStream(
@@ -66,7 +74,8 @@ public class TestPDPageTree {
         }
     }
 
-    internal virtual void Negative() {
+    [Fact]
+    public void Negative() {
         this.doc = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 Support.ResourceStream(
@@ -78,7 +87,8 @@ public class TestPDPageTree {
         JavaAssertions.Equal(-1, this.doc.Pages.IndexOf(new PDPage()), null);
     }
 
-    internal virtual void TestInsertBeforeBlankPage() {
+    [Fact]
+    public void TestInsertBeforeBlankPage() {
         using (var document = new PDDocument()) {
             var pageOne = new PDPage();
             var pageTwo = new PDPage();
@@ -104,7 +114,8 @@ public class TestPDPageTree {
         }
     }
 
-    internal virtual void TestInsertAfterBlankPage() {
+    [Fact]
+    public void TestInsertAfterBlankPage() {
         using (var document = new PDDocument()) {
             var pageOne = new PDPage();
             var pageTwo = new PDPage();
@@ -130,7 +141,8 @@ public class TestPDPageTree {
         }
     }
 
-    internal virtual void TestNodeLoop() {
+    [Fact]
+    public void TestNodeLoop() {
         this.doc = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 Support.ResourceStream(
@@ -140,68 +152,5 @@ public class TestPDPageTree {
             )
         );
         JavaAssertions.Null(this.doc.GetPage(0).Resources, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0741398094_1d48805557be044d() {
-        try {
-            IndexOfPageFromOutlineDestination();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3068595253_b2ce2c46fa0dee58() {
-        try {
-            Negative();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0380740059_dc9e2175b8531e7c() {
-        try {
-            PositiveMultipleLevel();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3337411683_dca72a9c74c04875() {
-        try {
-            PositiveSingleLevel();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0260301394_c4248996fbf60349() {
-        try {
-            TestInsertAfterBlankPage();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2065400793_6955cc28279dfeec() {
-        try {
-            TestInsertBeforeBlankPage();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3984658040_5ec56271287c11c4() {
-        try {
-            TestNodeLoop();
-        } finally {
-            TearDown();
-        }
     }
 }

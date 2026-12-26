@@ -7,11 +7,13 @@ using DripSharp.PdfCarton.Fonts.Type1;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Pfb;
 
 public class PfbParserTest {
-    internal virtual void TestPfb() {
+    [Fact]
+    public void TestPfb() {
         Type1Font font;
         using (var @is = JavaCompat.OpenFileInput(
             Support.TestPath("fontbox", "target/fonts/OpenSans-Regular.pfb")
@@ -41,7 +43,8 @@ public class PfbParserTest {
         }
     }
 
-    internal virtual void TestPfbPDFBox5713() {
+    [Fact]
+    public void TestPfbPDFBox5713() {
         Type1Font font;
         using (var @is = JavaCompat.OpenFileInput(
             Support.TestPath("fontbox", "target/fonts/DejaVuSerifCondensed.pfb")
@@ -67,11 +70,13 @@ public class PfbParserTest {
         JavaAssertions.Equal(3399, font.CharStringsDict.Count, null);
     }
 
-    internal virtual void TestEmpty() {
+    [Fact]
+    public void TestEmpty() {
         JavaAssertions.Throws<IOException>(() => Type1Font.CreateWithPFB(new byte[0]), null);
     }
 
-    internal virtual void TestNegativeRecordSize() {
+    [Fact]
+    public void TestNegativeRecordSize() {
         var crashInput = new byte[] {
             (byte)0x80,
             (byte)1,
@@ -93,33 +98,5 @@ public class PfbParserTest {
             (byte)64,
         };
         JavaAssertions.Throws<IOException>(() => new PfbParser(crashInput), null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0943152091_3f578c7f862f2c60() {
-        try {
-            TestEmpty();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1243404857_2dda0afbc33b6741() {
-        try {
-            TestNegativeRecordSize();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0725013306_d2be8d82c59e8ac4() {
-        try {
-            TestPfb();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3808940567_2f1f03db27154302() {
-        try {
-            TestPfbPDFBox5713();
-        } finally { }
     }
 }

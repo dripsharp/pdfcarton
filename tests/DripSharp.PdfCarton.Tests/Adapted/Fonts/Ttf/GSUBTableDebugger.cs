@@ -5,13 +5,15 @@
 using DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class GSUBTableDebugger {
     const string LOHIT_BENGALI_FONT_FILE = "/ttf/Lohit-Bengali.ttf";
 
-    internal virtual void PrintLohitBengaliTTF() {
+    [Fact]
+    public void PrintLohitBengaliTTF() {
         using (var is1 = Support.ResourceStream(
             typeof(GSUBTableDebugger),
             Support.TestPath("fontbox", LOHIT_BENGALI_FONT_FILE)
@@ -32,12 +34,5 @@ public class GSUBTableDebugger {
                 trueTypeFont.UnicodeCmapLookup
             );
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0496664711_d1a4dc644f408775() {
-        try {
-            PrintLohitBengaliTTF();
-        } finally { }
     }
 }

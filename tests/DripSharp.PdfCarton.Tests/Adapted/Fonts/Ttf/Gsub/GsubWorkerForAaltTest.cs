@@ -6,11 +6,13 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
 public class GsubWorkerForAaltTest {
-    internal virtual void TestFoglihtenNo07() {
+    [Fact]
+    public void TestFoglihtenNo07() {
         ICmapLookup cmapLookup;
         IGsubWorker gsubWorkerForAlt;
         using (TrueTypeFont ttf = new OTFParser().Parse(
@@ -36,12 +38,5 @@ public class GsubWorkerForAaltTest {
             originalGlyphIds.Add(glyphId);
         }
         return originalGlyphIds;
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4107968550_cd26e3f76985e407() {
-        try {
-            TestFoglihtenNo07();
-        } finally { }
     }
 }

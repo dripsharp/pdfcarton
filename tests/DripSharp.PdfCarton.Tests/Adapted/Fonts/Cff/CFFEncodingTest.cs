@@ -3,11 +3,13 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class CFFEncodingTest {
-    internal virtual void TestCFFExpertEncoding() {
+    [Fact]
+    public void TestCFFExpertEncoding() {
         var cffExpertEncoding = CFFExpertEncoding.Instance;
         JavaAssertions.Equal(".notdef", cffExpertEncoding.GetName(0), null);
         JavaAssertions.Equal("space", cffExpertEncoding.GetName(32), null);
@@ -18,7 +20,8 @@ public class CFFEncodingTest {
         JavaAssertions.Equal(251, cffExpertEncoding.GetCode("Ucircumflexsmall"), null);
     }
 
-    internal virtual void TestCFFStandardEncoding() {
+    [Fact]
+    public void TestCFFStandardEncoding() {
         var cffStandardEncoding = CFFStandardEncoding.Instance;
         JavaAssertions.Equal(".notdef", cffStandardEncoding.GetName(0), null);
         JavaAssertions.Equal("space", cffStandardEncoding.GetName(32), null);
@@ -27,19 +30,5 @@ public class CFFEncodingTest {
         JavaAssertions.Equal(32, cffStandardEncoding.GetCode("space"), null);
         JavaAssertions.Equal(112, cffStandardEncoding.GetCode("p"), null);
         JavaAssertions.Equal(251, cffStandardEncoding.GetCode("germandbls"), null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2514060910_292f735dcc7377cc() {
-        try {
-            TestCFFExpertEncoding();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3851977665_c0f51653ea287de9() {
-        try {
-            TestCFFStandardEncoding();
-        } finally { }
     }
 }

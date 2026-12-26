@@ -95,7 +95,8 @@ public class Operators {
 
     static readonly IOperator ROLL = new StackOperators.Roll();
 
-    readonly IDictionary<string, IOperator> operators = JavaCompat.NewJavaDictionary<string, IOperator>(42);
+    readonly IDictionary<string, IOperator> operators =
+        JavaCompat.NewJavaDictionary<string, IOperator>(42);
 
     public Operators() {
         this.operators["add"] = ADD;

@@ -5,11 +5,13 @@
 using System.Text;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.IO;
 
 public class SequenceRandomAccessReadTest {
-    internal virtual void TestCreateAndRead() {
+    [Fact]
+    public void TestCreateAndRead() {
         string input1 = "This is a test string number 1";
         var randomAccessReadBuffer1 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input1, Encoding.UTF8));
@@ -52,7 +54,8 @@ public class SequenceRandomAccessReadTest {
         );
     }
 
-    internal virtual void TestSeekPeekAndRewind() {
+    [Fact]
+    public void TestSeekPeekAndRewind() {
         string input1 = "01234567890123456789";
         var randomAccessReadBuffer1 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input1, Encoding.UTF8));
@@ -92,7 +95,8 @@ public class SequenceRandomAccessReadTest {
         }
     }
 
-    internal virtual void TestBorderCases() {
+    [Fact]
+    public void TestBorderCases() {
         string input1 = "01234567890123456789";
         var randomAccessReadBuffer1 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input1, Encoding.UTF8));
@@ -141,7 +145,8 @@ public class SequenceRandomAccessReadTest {
         }
     }
 
-    internal virtual void TestEOF() {
+    [Fact]
+    public void TestEOF() {
         string input1 = "01234567890123456789";
         var randomAccessReadBuffer1 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input1, Encoding.UTF8));
@@ -163,7 +168,11 @@ public class SequenceRandomAccessReadTest {
         ((IRandomAccessRead)sequenceRandomAccessRead).Rewind(5);
         JavaAssertions.False(sequenceRandomAccessRead.IsEOF, null);
         var bytesRead = new byte[5];
-        JavaAssertions.Equal(5, ((IRandomAccessRead)sequenceRandomAccessRead).Read(bytesRead), null);
+        JavaAssertions.Equal(
+            5,
+            ((IRandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
+            null
+        );
         JavaAssertions.Equal("pqrst", JavaCompat.NewString(bytesRead, Encoding.UTF8), null);
         JavaAssertions.True(sequenceRandomAccessRead.IsEOF, null);
         sequenceRandomAccessRead.Seek(overallLength + 10);
@@ -179,7 +188,8 @@ public class SequenceRandomAccessReadTest {
         );
     }
 
-    internal virtual void TestEmptyStream() {
+    [Fact]
+    public void TestEmptyStream() {
         string input1 = "01234567890123456789";
         var randomAccessReadBuffer1 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input1, Encoding.UTF8));
@@ -231,7 +241,8 @@ public class SequenceRandomAccessReadTest {
         }
     }
 
-    internal virtual void TestPDFBox5981() {
+    [Fact]
+    public void TestPDFBox5981() {
         var r1 = new RandomAccessReadBuffer(new byte[2448]);
         var r2 = new RandomAccessReadBuffer(new byte[2412]);
         var r3 = new RandomAccessReadBuffer(new byte[2417]);
@@ -257,47 +268,5 @@ public class SequenceRandomAccessReadTest {
             JavaAssertions.Equal(19241, result.Length, null);
             JavaAssertions.Equal(srar.Length, (long)result.Length, null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1213410917_9d7703f2632a7514() {
-        try {
-            TestBorderCases();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0779702239_ceb9ff07b59b9a98() {
-        try {
-            TestCreateAndRead();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2389655274_d5c528f64993e42a() {
-        try {
-            TestEOF();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1674100507_3683de722d46a458() {
-        try {
-            TestEmptyStream();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1783382061_4d8087f66491d537() {
-        try {
-            TestSeekPeekAndRewind();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724612040_12b239978312ff80() {
-        try {
-            TestPDFBox5981();
-        } finally { }
     }
 }

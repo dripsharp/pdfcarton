@@ -622,7 +622,12 @@ public class CFFParser {
         return privDict;
     }
 
-    void ParseType1Dicts(IDataInput input, DictData topDict, CFFType1Font font, ICFFCharset charset) {
+    void ParseType1Dicts(
+        IDataInput input,
+        DictData topDict,
+        CFFType1Font font,
+        ICFFCharset charset
+    ) {
         var encodingEntry = topDict.GetEntry("Encoding");
         CFFEncoding encoding;
         int encodingId = encodingEntry != null && encodingEntry.HasOperands

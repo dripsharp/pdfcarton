@@ -7,6 +7,7 @@ using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Util;
 
@@ -17,7 +18,8 @@ public class TestDateUtil {
 
     const int BAD = -666;
 
-    internal virtual void TestExtract() {
+    [Fact]
+    public void TestExtract() {
         var timezone = TimeZoneInfo.Local;
         Support.SetDefaultTimeZone(JavaCompat.GetTimeZone("UTC"));
         AssertCalendarEquals(
@@ -45,7 +47,8 @@ public class TestDateUtil {
         );
     }
 
-    internal virtual void TestDateConversion() {
+    [Fact]
+    public void TestDateConversion() {
         var c = DateConverter.ToCalendar(Support.TestPath("pdfbox", "D:20050526205258+01'00'"));
         JavaAssertions.Equal(2005, JavaCompat.CalendarGet(c, 1), null);
         JavaAssertions.Equal(unchecked(5 - 1), JavaCompat.CalendarGet(c, 2), null);
@@ -104,7 +107,8 @@ public class TestDateUtil {
         }
     }
 
-    internal virtual void TestDateConverter() {
+    [Fact]
+    public void TestDateConverter() {
         var year = JavaCompat.CalendarGet(DateTimeOffset.Now, 1);
         CheckParse(2010, 4, 23, 0, 0, 0, 0, 0, Support.TestPath("pdfbox", "D:20100423"));
         CheckParse(2011, 4, 23, 0, 0, 0, 0, 0, "20110423");
@@ -426,7 +430,8 @@ public class TestDateUtil {
         JavaAssertions.Equal(iso8601Date, DateConverter.ToISO8601(cal), null);
     }
 
-    internal virtual void TestToString() {
+    [Fact]
+    public void TestToString() {
         var tzPgh = JavaCompat.GetTimeZone(Support.TestPath("pdfbox", "America/New_York"));
         var tzBerlin = JavaCompat.GetTimeZone(Support.TestPath("pdfbox", "Europe/Berlin"));
         var tzMaputo = JavaCompat.GetTimeZone(Support.TestPath("pdfbox", "Africa/Maputo"));
@@ -463,7 +468,8 @@ public class TestDateUtil {
         JavaAssertions.Equal(expect, JavaCompat.CalendarGet(dest, 15), null);
     }
 
-    internal virtual void TestParseTZ() {
+    [Fact]
+    public void TestParseTZ() {
         CheckParseTZ(0 * HRS + unchecked(0 * MINS), Support.TestPath("pdfbox", "+00:00"));
         CheckParseTZ(0 * HRS + unchecked(0 * MINS), "-0000");
         CheckParseTZ(1 * HRS + unchecked(0 * MINS), Support.TestPath("pdfbox", "+1:00"));
@@ -506,7 +512,8 @@ public class TestDateUtil {
         JavaAssertions.Equal(expect, got, null);
     }
 
-    internal virtual void TestFormatTZoffset() {
+    [Fact]
+    public void TestFormatTZoffset() {
         CheckFormatOffset(-12.1D, Support.TestPath("pdfbox", "-12:06"));
         CheckFormatOffset(12.1D, Support.TestPath("pdfbox", "+12:06"));
         CheckFormatOffset(0, Support.TestPath("pdfbox", "+00:00"));
@@ -525,47 +532,5 @@ public class TestDateUtil {
         CheckFormatOffset(-11.1D, Support.TestPath("pdfbox", "-11:06"));
         CheckFormatOffset(14, Support.TestPath("pdfbox", "+14:00"));
         CheckFormatOffset(-14, Support.TestPath("pdfbox", "-14:00"));
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4210391190_44b5dc4960ebb745() {
-        try {
-            TestDateConversion();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1105651232_503f3547b5b2d5e7() {
-        try {
-            TestDateConverter();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0449595279_c89c40a307bd56d2() {
-        try {
-            TestExtract();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2716052674_8ca3708f17633427() {
-        try {
-            TestFormatTZoffset();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0961916807_41ab5fda86585707() {
-        try {
-            TestParseTZ();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1084901662_54565a0602417721() {
-        try {
-            TestToString();
-        } finally { }
     }
 }

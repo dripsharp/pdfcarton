@@ -4,11 +4,13 @@
 #nullable disable
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Filters;
 
 public class PredictorTest {
-    internal virtual void TestGetBitSeq() {
+    [Fact]
+    public void TestGetBitSeq() {
         JavaAssertions.Equal(
             JavaCompat.ParseInt("11111111", 2),
             Predictor.GetBitSeq(JavaCompat.ParseInt("11111111", 2), 0, 8),
@@ -111,7 +113,8 @@ public class PredictorTest {
         );
     }
 
-    internal virtual void TestCalcSetBitSeq() {
+    [Fact]
+    public void TestCalcSetBitSeq() {
         JavaAssertions.Equal(
             JavaCompat.ParseInt("00000000", 2),
             Predictor.CalcSetBitSeq(JavaCompat.ParseInt("11111111", 2), 0, 8, 0),
@@ -218,19 +221,5 @@ public class PredictorTest {
             Predictor.CalcSetBitSeq(JavaCompat.ParseInt("00000000", 2), 1, 1, 3),
             null
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3725116621_d60340aadea37e4b() {
-        try {
-            TestCalcSetBitSeq();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3124400790_dcf444089ce708d3() {
-        try {
-            TestGetBitSeq();
-        } finally { }
     }
 }

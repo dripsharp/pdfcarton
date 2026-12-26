@@ -14,6 +14,7 @@ using DripSharp.PdfCarton.Text;
 using DripSharp.Runtime;
 using DripSharp.Testing;
 using SkiaSharp;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
@@ -24,7 +25,8 @@ public class PDFontTest {
         Support.Mkdirs(OUT_DIR);
     }
 
-    internal virtual void TestPDFBox988() {
+    [Fact]
+    public void TestPDFBox988() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
@@ -38,7 +40,8 @@ public class PDFontTest {
         }
     }
 
-    internal virtual void TestPDFBOX5486() {
+    [Fact]
+    public void TestPDFBOX5486() {
         using (var doc = new PDDocument()) {
             var ttf = PDTrueTypeFont.Load(
                 doc,
@@ -56,7 +59,8 @@ public class PDFontTest {
         }
     }
 
-    internal virtual void TestPDFBox3747() {
+    [Fact]
+    public void TestPDFBox3747() {
         var file = JavaCompat.NewJavaFile(
             Support.TestPath("pdfbox", "c:/windows/fonts"),
             Support.TestPath("pdfbox", "calibri.ttf")
@@ -83,7 +87,8 @@ public class PDFontTest {
         }
     }
 
-    internal virtual void TestPDFBox3826() {
+    [Fact]
+    public void TestPDFBox3826() {
         var url = Support.ResourceUri(
             typeof(PDFont),
             Support.TestPath(
@@ -101,7 +106,8 @@ public class PDFontTest {
         }
     }
 
-    internal virtual void TestPDFBOX4115() {
+    [Fact]
+    public void TestPDFBOX4115() {
         var fontFile = JavaCompat.NewJavaFile(
             Support.TestPath("pdfbox", "target/fonts"),
             Support.TestPath("pdfbox", "n019003l.pfb")
@@ -140,7 +146,8 @@ public class PDFontTest {
         }
     }
 
-    internal virtual void TestPDFox4318() {
+    [Fact]
+    public void TestPDFox4318() {
         var helveticaBold = new PDType1Font(Standard14Fonts.FontName.HelveticaBold);
         JavaAssertions.Throws<ArgumentException>(
             () => helveticaBold.Encode("\u0080"),
@@ -153,7 +160,8 @@ public class PDFontTest {
         );
     }
 
-    internal virtual void TestFullEmbeddingTTC() {
+    [Fact]
+    public void TestFullEmbeddingTTC() {
         var fff = new FontFileFinder();
         TrueTypeCollection ttc = null;
         foreach (var uri in fff.Find()) {
@@ -198,7 +206,8 @@ public class PDFontTest {
         );
     }
 
-    internal virtual void TestPDFox5048() {
+    [Fact]
+    public void TestPDFox5048() {
         using (var doc = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 JavaCompat.OpenUrlStream(
@@ -284,7 +293,8 @@ public class PDFontTest {
         return baos.ToArray();
     }
 
-    internal virtual void TestDeleteFont() {
+    [Fact]
+    public void TestDeleteFont() {
         var tempFontFile = JavaCompat.NewJavaFile(
             OUT_DIR,
             Support.TestPath("pdfbox", "LiberationSans-Regular.ttf")
@@ -325,7 +335,8 @@ public class PDFontTest {
         JavaCompat.DeleteIfExists(JavaCompat.FileToPath(tempPdfFile));
     }
 
-    internal virtual void TestSoftHyphen() {
+    [Fact]
+    public void TestSoftHyphen() {
         string text = "- \u00AD";
         var baos = new JavaByteArrayOutputStream();
         using (var doc = new PDDocument()) {
@@ -365,7 +376,8 @@ public class PDFontTest {
         }
     }
 
-    internal virtual void TestPDFBox5484() {
+    [Fact]
+    public void TestPDFBox5484() {
         var fontFile = JavaCompat.NewJavaFile(
             Support.TestPath("pdfbox", "target/fonts"),
             Support.TestPath("pdfbox", "PDFBOX-5484.ttf")
@@ -384,7 +396,8 @@ public class PDFontTest {
         }
     }
 
-    internal virtual void PDFBOX5920Type0() {
+    [Fact]
+    public void PDFBOX5920Type0() {
         using (var @is = Support.ResourceStream(
             typeof(PDFontTest),
             Support.TestPath(
@@ -405,7 +418,8 @@ public class PDFontTest {
         }
     }
 
-    internal virtual void PDFBOX5920TrueType() {
+    [Fact]
+    public void PDFBOX5920TrueType() {
         using (var @is = Support.ResourceStream(
             typeof(PDFontTest),
             Support.TestPath(
@@ -426,7 +440,8 @@ public class PDFontTest {
         }
     }
 
-    internal virtual void TestSymbol() {
+    [Fact]
+    public void TestSymbol() {
         var baos = new JavaByteArrayOutputStream();
         using (var doc = new PDDocument()) {
             var page = new PDPage();
@@ -449,7 +464,8 @@ public class PDFontTest {
         }
     }
 
-    internal virtual void TestPDFBox6172() {
+    [Fact]
+    public void TestPDFBox6172() {
         using (var document = new PDDocument()) {
             var @is = JavaCompat.OpenFileInput(
                 Support.TestPath("pdfbox", "target/fonts/NotoSansSC-Regular.otf")
@@ -467,165 +483,8 @@ public class PDFontTest {
         }
     }
 
-    [Xunit.Fact]
-    public void __Upstream_2538372611_4870cab1b981e512() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            PDFBOX5920TrueType();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0838060539_385c3e29efe99fbc() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            PDFBOX5920Type0();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3197651660_f5c9a6be4ff958c9() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestDeleteFont();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2394908653_6d59a4d3aef62d27() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestFullEmbeddingTTC();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0778888844_231ccd1b1b51d58b() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBOX4115();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0778921736_7564e5ae08b04642() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBOX5486();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724550418_e9b09033182f2b1f() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox3747();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724551316_211d8b93ab7c3850() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox3826();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724607238_586ad8f7e489b233() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox5484();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724634113_5575f076c86a34d1() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox6172();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0194183790_12bea62ec14140f8() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox988();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1488775503_6514523b6c26641c() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFox4318();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1488802504_b4ed59fc29146e66() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFox5048();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0970998830_551120fd5747455f() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSoftHyphen();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3879694538_6030219f62df0a81() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSymbol();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static PDFontTest() {
         OUT_DIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

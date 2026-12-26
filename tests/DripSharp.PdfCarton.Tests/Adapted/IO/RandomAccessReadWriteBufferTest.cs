@@ -3,13 +3,15 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.IO;
 
 public class RandomAccessReadWriteBufferTest {
     const int NUM_ITERATIONS = 3;
 
-    internal virtual void TestClose() {
+    [Fact]
+    public void TestClose() {
         IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer();
         randomAccessReadWrite.Write(new byte[] { (byte)1, (byte)2, (byte)3, (byte)4 });
         JavaAssertions.False(randomAccessReadWrite.IsClosed, null);
@@ -17,7 +19,8 @@ public class RandomAccessReadWriteBufferTest {
         JavaAssertions.True(randomAccessReadWrite.IsClosed, null);
     }
 
-    internal virtual void TestClear() {
+    [Fact]
+    public void TestClear() {
         using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer(4)) {
             randomAccessReadWrite.Write(new byte[] {
                 (byte)1,
@@ -40,7 +43,8 @@ public class RandomAccessReadWriteBufferTest {
         }
     }
 
-    internal virtual void TestLengthWriteByte() {
+    [Fact]
+    public void TestLengthWriteByte() {
         using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
             JavaAssertions.Equal((long)0, randomAccessReadWrite.Length, null);
             randomAccessReadWrite.Write(1);
@@ -50,7 +54,8 @@ public class RandomAccessReadWriteBufferTest {
         }
     }
 
-    internal virtual void TestLengthWriteBytes() {
+    [Fact]
+    public void TestLengthWriteBytes() {
         using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
             JavaAssertions.Equal((long)0, randomAccessReadWrite.Length, null);
             randomAccessReadWrite.Write(new byte[] {
@@ -68,7 +73,8 @@ public class RandomAccessReadWriteBufferTest {
         }
     }
 
-    internal virtual void TestPaging() {
+    [Fact]
+    public void TestPaging() {
         using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer(5)) {
             JavaAssertions.Equal((long)0, randomAccessReadWrite.Length, null);
             randomAccessReadWrite.Write(new byte[] {
@@ -86,7 +92,8 @@ public class RandomAccessReadWriteBufferTest {
         }
     }
 
-    internal virtual void TestRandomAccessRead() {
+    [Fact]
+    public void TestRandomAccessRead() {
         using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
             randomAccessReadWrite.Write(new byte[] {
                 (byte)1,
@@ -117,7 +124,8 @@ public class RandomAccessReadWriteBufferTest {
         }
     }
 
-    internal virtual void TestEOFBugInSeek() {
+    [Fact]
+    public void TestEOFBugInSeek() {
         using (IRandomAccess randomAccessRwedWrite = new RandomAccessReadWriteBuffer()) {
             var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
             for (int i = 0; i < NUM_ITERATIONS; i++) {
@@ -142,7 +150,8 @@ public class RandomAccessReadWriteBufferTest {
         }
     }
 
-    internal virtual void TestBufferLength() {
+    [Fact]
+    public void TestBufferLength() {
         using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
             var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
             randomAccessReadWrite.Write(bytes);
@@ -154,7 +163,8 @@ public class RandomAccessReadWriteBufferTest {
         }
     }
 
-    internal virtual void TestBufferSeek() {
+    [Fact]
+    public void TestBufferSeek() {
         using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
             var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
             randomAccessReadWrite.Write(bytes);
@@ -162,7 +172,8 @@ public class RandomAccessReadWriteBufferTest {
         }
     }
 
-    internal virtual void TestBufferEOF() {
+    [Fact]
+    public void TestBufferEOF() {
         using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
             var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
             randomAccessReadWrite.Write(bytes);
@@ -173,89 +184,13 @@ public class RandomAccessReadWriteBufferTest {
         }
     }
 
-    internal virtual void TestAlreadyClose() {
+    [Fact]
+    public void TestAlreadyClose() {
         using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
             var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
             randomAccessReadWrite.Write(bytes);
             randomAccessReadWrite.Dispose();
             JavaAssertions.Throws<IOException>(() => randomAccessReadWrite.Seek(0), null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2559771186_da842f384b1a4d7a() {
-        try {
-            TestAlreadyClose();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2878664746_d480391b2c873558() {
-        try {
-            TestBufferEOF();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0911464696_ed55b5e9aa5e0ba9() {
-        try {
-            TestBufferLength();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3339700490_4cac0c9f45ce9c37() {
-        try {
-            TestBufferSeek();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0941264091_f95b617b31b20a0e() {
-        try {
-            TestClear();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0941274246_8d404e4487336801() {
-        try {
-            TestClose();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0069909735_5b6dfd1ffea2c74d() {
-        try {
-            TestEOFBugInSeek();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3902958159_c2d8d0741964c8ac() {
-        try {
-            TestLengthWriteByte();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0732618756_6c6270a4d8f0cb06() {
-        try {
-            TestLengthWriteBytes();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3771470526_a15fe758e51f2f07() {
-        try {
-            TestPaging();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3884728047_1e54b5ba13f58c72() {
-        try {
-            TestRandomAccessRead();
-        } finally { }
     }
 }

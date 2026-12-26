@@ -3,11 +3,13 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class DataInputTest {
-    internal virtual void TestReadBytes() {
+    [Fact]
+    public void TestReadBytes() {
         var data = new byte[] {
             (byte)0,
             (byte)0xFF,
@@ -38,7 +40,8 @@ public class DataInputTest {
         JavaAssertions.Throws<IOException>(() => dataInput.ReadBytes(5), null);
     }
 
-    internal virtual void TestReadByte() {
+    [Fact]
+    public void TestReadByte() {
         var data = new byte[] {
             (byte)0,
             (byte)0xFF,
@@ -62,7 +65,8 @@ public class DataInputTest {
         JavaAssertions.Throws<IOException>(() => { dataInput.ReadByte(); }, null);
     }
 
-    internal virtual void TestReadUnsignedByte() {
+    [Fact]
+    public void TestReadUnsignedByte() {
         var data = new byte[] {
             (byte)0,
             (byte)0xFF,
@@ -86,7 +90,8 @@ public class DataInputTest {
         JavaAssertions.Throws<IOException>(() => { dataInput.ReadUnsignedByte(); }, null);
     }
 
-    internal virtual void TestBasics() {
+    [Fact]
+    public void TestBasics() {
         var data = new byte[] {
             (byte)0,
             (byte)0xFF,
@@ -107,7 +112,8 @@ public class DataInputTest {
         JavaAssertions.Throws<IOException>(() => dataInput.Position = length, null);
     }
 
-    internal virtual void TestPeek() {
+    [Fact]
+    public void TestPeek() {
         var data = new byte[] {
             (byte)0,
             (byte)0xFF,
@@ -128,7 +134,8 @@ public class DataInputTest {
         JavaAssertions.Throws<IOException>(() => dataInput.PeekUnsignedByte(length), null);
     }
 
-    internal virtual void TestReadShort() {
+    [Fact]
+    public void TestReadShort() {
         var data = new byte[] { (byte)0, (byte)15, (byte)0xAA, (byte)0, (byte)0xFE, (byte)0xFF };
         IDataInput dataInput = new DataInputByteArray(data);
         JavaAssertions.Equal((short)15, dataInput.ReadShort(), null);
@@ -137,7 +144,8 @@ public class DataInputTest {
         JavaAssertions.Throws<IOException>(() => { dataInput.ReadShort(); }, null);
     }
 
-    internal virtual void TestReadUnsignedShort() {
+    [Fact]
+    public void TestReadUnsignedShort() {
         var data = new byte[] { (byte)0, (byte)15, (byte)0xAA, (byte)0, (byte)0xFE, (byte)0xFF };
         IDataInput dataInput = new DataInputByteArray(data);
         JavaAssertions.Equal(15, dataInput.ReadUnsignedShort(), null);
@@ -149,7 +157,8 @@ public class DataInputTest {
         JavaAssertions.Throws<IOException>(() => { dataInput2.ReadUnsignedShort(); }, null);
     }
 
-    internal virtual void TestReadInt() {
+    [Fact]
+    public void TestReadInt() {
         var data = new byte[] {
             (byte)0,
             (byte)15,
@@ -167,61 +176,5 @@ public class DataInputTest {
         var data2 = new byte[] { (byte)0, (byte)15, (byte)0xAA };
         IDataInput dataInput2 = new DataInputByteArray(data2);
         JavaAssertions.Throws<IOException>(() => { dataInput2.ReadInt(); }, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3371019575_4ac489cb4016ae90() {
-        try {
-            TestBasics();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1000575245_deafd2cf3f00259d() {
-        try {
-            TestPeek();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1993763440_b284a05d57050441() {
-        try {
-            TestReadByte();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1677124611_db2a71e3f2adb3e2() {
-        try {
-            TestReadBytes();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2835267975_9c7a3841b9c99cba() {
-        try {
-            TestReadInt();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1692313620_4513c53f93e07f59() {
-        try {
-            TestReadShort();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0912382725_91bf7268fb7053af() {
-        try {
-            TestReadUnsignedByte();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2529249823_a4150b68dbb2bcf0() {
-        try {
-            TestReadUnsignedShort();
-        } finally { }
     }
 }

@@ -17,6 +17,7 @@ using DripSharp.PdfCarton.Tests;
 using DripSharp.PdfCarton.Text;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.MultiPdf;
 
@@ -33,7 +34,8 @@ public class PDFMergerUtilityTest {
         Support.Mkdirs(Support.TestFile(Support.TestPath("pdfbox", TARGETTESTDIR)));
     }
 
-    internal virtual void TestPDFMergerUtility() {
+    [Fact]
+    public void TestPDFMergerUtility() {
         CheckMergeIdentical(
             Support.TestPath("pdfbox", "PDFBox.GlobalResourceMergeTest.Doc01.decoded.pdf"),
             Support.TestPath("pdfbox", "PDFBox.GlobalResourceMergeTest.Doc02.decoded.pdf"),
@@ -48,7 +50,8 @@ public class PDFMergerUtilityTest {
         );
     }
 
-    internal virtual void TestPDFMergerUtility2() {
+    [Fact]
+    public void TestPDFMergerUtility2() {
         CheckMergeIdentical(
             Support.TestPath("pdfbox", "PDFBox.GlobalResourceMergeTest.Doc01.pdf"),
             Support.TestPath("pdfbox", "PDFBox.GlobalResourceMergeTest.Doc02.pdf"),
@@ -63,7 +66,8 @@ public class PDFMergerUtilityTest {
         );
     }
 
-    internal virtual void TestJpegCcitt() {
+    [Fact]
+    public void TestJpegCcitt() {
         CheckMergeIdentical(
             Support.TestPath("pdfbox", "jpegrgb.pdf"),
             Support.TestPath("pdfbox", "multitiff.pdf"),
@@ -78,7 +82,8 @@ public class PDFMergerUtilityTest {
         );
     }
 
-    internal virtual void TestPDFMergerOpenAction() {
+    [Fact]
+    public void TestPDFMergerOpenAction() {
         using (var doc1 = new PDDocument()) {
             doc1.AddPage(new PDPage());
             doc1.AddPage(new PDPage());
@@ -135,7 +140,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestStructureTreeMerge() {
+    [Fact]
+    public void TestStructureTreeMerge() {
         var pdfMergerUtility = new PDFMergerUtility();
         var src = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
@@ -178,7 +184,8 @@ public class PDFMergerUtilityTest {
         doc.Dispose();
     }
 
-    internal virtual void TestStructureTreeMerge2() {
+    [Fact]
+    public void TestStructureTreeMerge2() {
         var pdfMergerUtility = new PDFMergerUtility();
         var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
@@ -235,7 +242,8 @@ public class PDFMergerUtilityTest {
         doc.Dispose();
     }
 
-    internal virtual void TestStructureTreeMerge3() {
+    [Fact]
+    public void TestStructureTreeMerge3() {
         var pdfMergerUtility = new PDFMergerUtility();
         var src = Loader.LoadPDF(
             JavaCompat.NewJavaFile(TARGETPDFDIR, Support.TestPath("pdfbox", "PDFBOX-4408.pdf"))
@@ -279,7 +287,8 @@ public class PDFMergerUtilityTest {
         );
     }
 
-    internal virtual void TestStructureTreeMerge4() {
+    [Fact]
+    public void TestStructureTreeMerge4() {
         var pdfMergerUtility = new PDFMergerUtility();
         var src = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
@@ -329,7 +338,8 @@ public class PDFMergerUtilityTest {
         );
     }
 
-    internal virtual void TestStructureTreeMerge5() {
+    [Fact]
+    public void TestStructureTreeMerge5() {
         var pdfMergerUtility = new PDFMergerUtility();
         var src = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
@@ -377,7 +387,8 @@ public class PDFMergerUtilityTest {
         );
     }
 
-    internal virtual void TestStructureTreeMerge6() {
+    [Fact]
+    public void TestStructureTreeMerge6() {
         var pdfMergerUtility = new PDFMergerUtility();
         var src = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
@@ -462,7 +473,8 @@ public class PDFMergerUtilityTest {
         );
     }
 
-    internal virtual void TestStructureTreeMerge7() {
+    [Fact]
+    public void TestStructureTreeMerge7() {
         var pdfMergerUtility = new PDFMergerUtility();
         var src = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
@@ -527,7 +539,8 @@ public class PDFMergerUtilityTest {
         );
     }
 
-    internal virtual void TestMissingParentTreeNextKey() {
+    [Fact]
+    public void TestMissingParentTreeNextKey() {
         var pdfMergerUtility = new PDFMergerUtility();
         var src = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
@@ -561,7 +574,8 @@ public class PDFMergerUtilityTest {
         dst.Dispose();
     }
 
-    internal virtual void TestStructureTreeMergeIDTree() {
+    [Fact]
+    public void TestStructureTreeMergeIDTree() {
         var pdfMergerUtility = new PDFMergerUtility();
         var src = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
@@ -615,7 +629,8 @@ public class PDFMergerUtilityTest {
         );
     }
 
-    internal virtual void TestMergeBogusStructParents1() {
+    [Fact]
+    public void TestMergeBogusStructParents1() {
         var pdfMergerUtility = new PDFMergerUtility();
         using (var src = Loader.LoadPDF(
             JavaCompat.NewJavaFile(TARGETPDFDIR, Support.TestPath("pdfbox", "PDFBOX-4408.pdf"))
@@ -632,7 +647,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestMergeBogusStructParents2() {
+    [Fact]
+    public void TestMergeBogusStructParents2() {
         var pdfMergerUtility = new PDFMergerUtility();
         using (var src = Loader.LoadPDF(
             JavaCompat.NewJavaFile(TARGETPDFDIR, Support.TestPath("pdfbox", "PDFBOX-4408.pdf"))
@@ -649,7 +665,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestParentTree() {
+    [Fact]
+    public void TestParentTree() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 TARGETPDFDIR,
@@ -791,7 +808,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestFileDeletion() {
+    [Fact]
+    public void TestFileDeletion() {
         var outFile = JavaCompat.NewJavaFile(
             Support.TestPath("pdfbox", TARGETTESTDIR),
             Support.TestPath("pdfbox", "PDFBOX-4383-result.pdf")
@@ -825,7 +843,8 @@ public class PDFMergerUtilityTest {
         JavaCompat.DeleteIfExists(JavaCompat.FileToPath(outFile));
     }
 
-    internal virtual void TestPDFBox5198_2() {
+    [Fact]
+    public void TestPDFBox5198_2() {
         var pdfMergerUtility = new PDFMergerUtility();
         pdfMergerUtility.AddSource(
             JavaCompat.NewJavaFile(
@@ -847,7 +866,8 @@ public class PDFMergerUtilityTest {
         );
     }
 
-    internal virtual void TestPDFBox5198_3() {
+    [Fact]
+    public void TestPDFBox5198_3() {
         var pdfMergerUtility = new PDFMergerUtility();
         pdfMergerUtility.AddSource(
             JavaCompat.NewJavaFile(
@@ -1004,15 +1024,8 @@ public class PDFMergerUtilityTest {
             }
         }
 
-        static readonly bool __UpstreamBeforeAll;
-
-        static bool __RunUpstreamBeforeAll() {
-            SetUp();
-            return true;
-        }
-
         static ElementCounter() {
-            __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+            SetUp();
         }
 
         readonly PDFMergerUtilityTest outer;
@@ -1233,7 +1246,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestSplitWithStructureTree() {
+    [Fact]
+    public void TestSplitWithStructureTree() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 Support.TestPath("pdfbox", SRCDIR),
@@ -1265,7 +1279,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestSplitWithStructureTreeAndDestinations() {
+    [Fact]
+    public void TestSplitWithStructureTreeAndDestinations() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 Support.TestPath("pdfbox", SRCDIR),
@@ -1310,7 +1325,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestSplitWithStructureTreeAndDestinationsAndRemovedAnnotations() {
+    [Fact]
+    public void TestSplitWithStructureTreeAndDestinationsAndRemovedAnnotations() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 Support.TestPath("pdfbox", SRCDIR),
@@ -1333,7 +1349,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestSinglePageSplit() {
+    [Fact]
+    public void TestSinglePageSplit() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 Support.TestPath("pdfbox", SRCDIR),
@@ -1402,7 +1419,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestSplitWithPopupAnnotations() {
+    [Fact]
+    public void TestSplitWithPopupAnnotations() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 Support.TestPath("pdfbox", SRCDIR),
@@ -1440,7 +1458,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestSplitWithBrokenDestination() {
+    [Fact]
+    public void TestSplitWithBrokenDestination() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 Support.TestPath("pdfbox", SRCDIR),
@@ -1469,7 +1488,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestSplitWithNamedDestinations() {
+    [Fact]
+    public void TestSplitWithNamedDestinations() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 Support.TestPath("pdfbox", SRCDIR),
@@ -1520,7 +1540,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestSplitWithPgEntryAtTheTop() {
+    [Fact]
+    public void TestSplitWithPgEntryAtTheTop() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(TARGETPDFDIR, Support.TestPath("pdfbox", "PDFBOX-6009.pdf"))
         )) {
@@ -1537,7 +1558,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestSplitWithOrphanPopupAnnotation() {
+    [Fact]
+    public void TestSplitWithOrphanPopupAnnotation() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 Support.TestPath("pdfbox", SRCDIR),
@@ -1562,7 +1584,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestOutlinesSelfParent() {
+    [Fact]
+    public void TestOutlinesSelfParent() {
         var pdfMergerUtility = new PDFMergerUtility();
         pdfMergerUtility.AddSource(
             JavaCompat.NewJavaFile(
@@ -1590,7 +1613,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    internal virtual void TestPDFBox515() {
+    [Fact]
+    public void TestPDFBox515() {
         var pdfMergerUtility = new PDFMergerUtility();
         pdfMergerUtility.AddSource(
             JavaCompat.NewJavaFile(TARGETPDFDIR, Support.TestPath("pdfbox", "ComSquare1.pdf"))
@@ -1623,315 +1647,8 @@ public class PDFMergerUtilityTest {
         }
     }
 
-    [Xunit.Fact]
-    public void __Upstream_2730250012_d1db6b351412d01a() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestFileDeletion();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0289128527_f45d6e34427f1fa1() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestJpegCcitt();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1210741391_fe4bd69f160a86c9() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestMergeBogusStructParents1();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1210741392_24e0d4cc2d822626() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestMergeBogusStructParents2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1968833488_67ee094b85d6554d() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestMissingParentTreeNextKey();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2228919961_1197cb2a3202066a() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestOutlinesSelfParent();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0194179726_505a34b14a2ef30c() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox515();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3782412825_333ea08bf7e45ebc() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox5198_2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3782412826_d4dec97663a7d566() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox5198_3();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4102406938_7341b477dad79083() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFMergerOpenAction();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0236507570_38719d08e27c4f34() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFMergerUtility();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3036767424_55658774211f152d() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFMergerUtility2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1188797850_5bfb5f2bdbe1fb03() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestParentTree();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3908465521_3e075c0c080b9ebc() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSinglePageSplit();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3426129931_0b7bf34c90a2b8eb() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSplitWithBrokenDestination();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0123291408_426afa71901db395() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSplitWithNamedDestinations();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3303676261_8cd50f06b88f2911() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSplitWithOrphanPopupAnnotation();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2227100324_fec7c14b098696ff() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSplitWithPgEntryAtTheTop();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3563927942_97b6980fc9210bfb() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSplitWithPopupAnnotations();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0548235203_166bf49a5b7b8543() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSplitWithStructureTree();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0319976281_7ff63e6f9b44cb48() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSplitWithStructureTreeAndDestinations();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0014007042_47d54c371a419940() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSplitWithStructureTreeAndDestinationsAndRemovedAnnotations();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2413164345_3f09b443aa369172() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestStructureTreeMerge();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1793650713_6aa1fea6e5f8ef95() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestStructureTreeMerge2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1793650714_1f2b8260c3f06ec7() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestStructureTreeMerge3();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1793650715_bb59ce3c7228603d() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestStructureTreeMerge4();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1793650716_9941846e91d10dfc() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestStructureTreeMerge5();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1793650717_932b72512e223fed() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestStructureTreeMerge6();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1793650718_201b2fd2c9279ca5() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestStructureTreeMerge7();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0117167058_22e01653e6a5acff() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestStructureTreeMergeIDTree();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static PDFMergerUtilityTest() {
         TARGETPDFDIR = Support.TestFile(Support.TestPath("pdfbox", "target/pdfs"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

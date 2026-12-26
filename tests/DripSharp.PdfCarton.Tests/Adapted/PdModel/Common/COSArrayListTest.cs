@@ -7,6 +7,7 @@ using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Common;
 
@@ -23,6 +24,10 @@ public class COSArrayListTest {
 
     static readonly JavaFile OUT_DIR =
         Support.TestFile(Support.TestPath("pdfbox", "target/test-output/pdmodel/common"));
+
+    public COSArrayListTest() {
+        SetUp();
+    }
 
     internal virtual void SetUp() {
         annotationsList = new List<PDAnnotation>();
@@ -57,7 +62,8 @@ public class COSArrayListTest {
         Support.Mkdirs(OUT_DIR);
     }
 
-    internal virtual void GetFromList() {
+    [Fact]
+    public void GetFromList() {
         var cosArrayList = new COSArrayList<PDAnnotation>(annotationsList, annotationsArray);
         for (int i = 0; i < cosArrayList.Count; i++) {
             var annot = cosArrayList.Get(i);
@@ -104,7 +110,8 @@ public class COSArrayListTest {
         );
     }
 
-    internal virtual void RemoveFromListByIndex() {
+    [Fact]
+    public void RemoveFromListByIndex() {
         var cosArrayList = new COSArrayList<PDAnnotation>(annotationsList, annotationsArray);
         int positionToRemove = 2;
         var toBeRemoved = cosArrayList.Get(positionToRemove);
@@ -127,7 +134,8 @@ public class COSArrayListTest {
         );
     }
 
-    internal virtual void RemoveUniqueFromListByObject() {
+    [Fact]
+    public void RemoveUniqueFromListByObject() {
         var cosArrayList = new COSArrayList<PDAnnotation>(annotationsList, annotationsArray);
         int positionToRemove = 2;
         var toBeRemoved = annotationsList[positionToRemove];
@@ -165,7 +173,8 @@ public class COSArrayListTest {
         );
     }
 
-    internal virtual void RemoveAllUniqueFromListByObject() {
+    [Fact]
+    public void RemoveAllUniqueFromListByObject() {
         var cosArrayList = new COSArrayList<PDAnnotation>(annotationsList, annotationsArray);
         int positionToRemove = 2;
         var toBeRemoved = annotationsList[positionToRemove];
@@ -182,7 +191,8 @@ public class COSArrayListTest {
         );
     }
 
-    internal virtual void RemoveMultipleFromListByObject() {
+    [Fact]
+    public void RemoveMultipleFromListByObject() {
         var cosArrayList = new COSArrayList<PDAnnotation>(annotationsList, annotationsArray);
         int positionToRemove = 1;
         var toBeRemoved = tbcAnnotationsList[positionToRemove];
@@ -194,7 +204,8 @@ public class COSArrayListTest {
         JavaAssertions.Equal(2, annotationsArray.Count, "COSArray size shall be 2");
     }
 
-    internal virtual void RemoveAllMultipleFromListByObject() {
+    [Fact]
+    public void RemoveAllMultipleFromListByObject() {
         var cosArrayList = new COSArrayList<PDAnnotation>(annotationsList, annotationsArray);
         int positionToRemove = 1;
         var toBeRemoved = annotationsList[positionToRemove];
@@ -211,13 +222,15 @@ public class COSArrayListTest {
         );
     }
 
-    internal virtual void RemoveFromFilteredListByIndex() {
+    [Fact]
+    public void RemoveFromFilteredListByIndex() {
         AnnotationFilter annotsFilter = (annotation) => annotation is not PDAnnotationLink;
         var cosArrayList = (COSArrayList<PDAnnotation>)pdPage.GetAnnotations(annotsFilter);
         JavaAssertions.Throws<NotSupportedException>(() => cosArrayList.Remove(1), null);
     }
 
-    internal virtual void RemoveFromFilteredListByObject() {
+    [Fact]
+    public void RemoveFromFilteredListByObject() {
         AnnotationFilter annotsFilter = (annotation) => annotation is not PDAnnotationLink;
         var cosArrayList = (COSArrayList<PDAnnotation>)pdPage.GetAnnotations(annotsFilter);
         int positionToRemove = 1;
@@ -225,7 +238,8 @@ public class COSArrayListTest {
         JavaAssertions.Throws<NotSupportedException>(() => cosArrayList.Remove(toBeRemoved), null);
     }
 
-    internal virtual void RemoveSingleDirectObject() {
+    [Fact]
+    public void RemoveSingleDirectObject() {
         using (var pdf = new PDDocument()) {
             var page = new PDPage();
             pdf.AddPage(page);
@@ -275,7 +289,8 @@ public class COSArrayListTest {
         }
     }
 
-    internal virtual void RemoveSingleIndirectObject() {
+    [Fact]
+    public void RemoveSingleIndirectObject() {
         using (var pdf = new PDDocument()) {
             var page = new PDPage();
             pdf.AddPage(page);
@@ -323,7 +338,8 @@ public class COSArrayListTest {
         }
     }
 
-    internal virtual void RetainIndirectObject() {
+    [Fact]
+    public void RetainIndirectObject() {
         using (var pdf = new PDDocument()) {
             var page = new PDPage();
             pdf.AddPage(page);
@@ -370,93 +386,5 @@ public class COSArrayListTest {
                 "The size of the internal COSArray shall be 3"
             );
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2980484318_1d329b89f2f5a069() {
-        SetUp();
-        try {
-            GetFromList();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1337664459_5bb2cab10225ca7e() {
-        SetUp();
-        try {
-            RemoveAllMultipleFromListByObject();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3139873484_1084fe17d8a23dc1() {
-        SetUp();
-        try {
-            RemoveAllUniqueFromListByObject();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2239071352_8e0dc3dd36efd070() {
-        SetUp();
-        try {
-            RemoveFromFilteredListByIndex();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0852606041_eafdfd7e15bf26db() {
-        SetUp();
-        try {
-            RemoveFromFilteredListByObject();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3651865871_a9abe432ac6885fd() {
-        SetUp();
-        try {
-            RemoveFromListByIndex();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0796863698_2511815ca75c1f90() {
-        SetUp();
-        try {
-            RemoveMultipleFromListByObject();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0033923220_afb617a86a125aa2() {
-        SetUp();
-        try {
-            RemoveSingleDirectObject();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3635956537_fe7cc465edc7ba69() {
-        SetUp();
-        try {
-            RemoveSingleIndirectObject();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0882330003_aa745c46e9ce9a08() {
-        SetUp();
-        try {
-            RemoveUniqueFromListByObject();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2115724946_62ab30688cf33eb6() {
-        SetUp();
-        try {
-            RetainIndirectObject();
-        } finally { }
     }
 }

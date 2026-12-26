@@ -4,6 +4,7 @@
 #nullable disable
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
@@ -12,7 +13,8 @@ public class Type1FontUtilTest {
 
     internal const long LOOPS = 1000;
 
-    internal virtual void TestHexEncoding() {
+    [Fact]
+    public void TestHexEncoding() {
         long seed = DEFAULTSEED;
         TryHexEncoding(seed);
         for (int i = 0; i < LOOPS; ++i) {
@@ -27,7 +29,8 @@ public class Type1FontUtilTest {
         JavaAssertions.Equal(bytes, decodedBytes, Support.TestPath("fontbox", $"Seed: {seed}"));
     }
 
-    internal virtual void TestEexecEncryption() {
+    [Fact]
+    public void TestEexecEncryption() {
         long seed = DEFAULTSEED;
         TryEexecEncryption(seed);
         for (int i = 0; i < LOOPS; ++i) {
@@ -42,7 +45,8 @@ public class Type1FontUtilTest {
         JavaAssertions.Equal(bytes, decryptedBytes, Support.TestPath("fontbox", $"Seed: {seed}"));
     }
 
-    internal virtual void TestCharstringEncryption() {
+    [Fact]
+    public void TestCharstringEncryption() {
         long seed = DEFAULTSEED;
         TryCharstringEncryption(seed);
         for (int i = 0; i < LOOPS; ++i) {
@@ -64,26 +68,5 @@ public class Type1FontUtilTest {
             bytes[i] = (byte)ramdom.NextInt(256);
         }
         return bytes;
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1956433276_6d46af53181277be() {
-        try {
-            TestCharstringEncryption();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2372488103_cee4c784bbf28df4() {
-        try {
-            TestEexecEncryption();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0545328540_60fdeb501038b359() {
-        try {
-            TestHexEncoding();
-        } finally { }
     }
 }

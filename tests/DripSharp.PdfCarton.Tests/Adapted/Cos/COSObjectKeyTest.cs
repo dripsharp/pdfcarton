@@ -9,23 +9,27 @@ using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Cos;
 
 public class COSObjectKeyTest {
-    internal virtual void TestInputValues() {
+    [Fact]
+    public void TestInputValues() {
         JavaAssertions.Throws<ArgumentException>(() => new COSObjectKey(-1L, 0), null);
         JavaAssertions.Throws<ArgumentException>(() => new COSObjectKey(1L, -1), null);
     }
 
-    internal virtual void CompareToInputNotNullOutputZero() {
+    [Fact]
+    public void CompareToInputNotNullOutputZero() {
         var objectUnderTest = new COSObjectKey(1L, 0);
         var other = new COSObjectKey(1L, 0);
         var retval = objectUnderTest.CompareTo(other);
         JavaAssertions.Equal(0, retval, null);
     }
 
-    internal virtual void CompareToInputNotNullOutputNotNull() {
+    [Fact]
+    public void CompareToInputNotNullOutputNotNull() {
         var objectUnderTest = new COSObjectKey(1L, 0);
         var other = new COSObjectKey(9999999L, 0);
         var retvalNegative = objectUnderTest.CompareTo(other);
@@ -34,12 +38,14 @@ public class COSObjectKeyTest {
         JavaAssertions.Equal(1, retvalPositive, null);
     }
 
-    internal virtual void TestEquals() {
+    [Fact]
+    public void TestEquals() {
         JavaAssertions.Equal(new COSObjectKey(100, 0), new COSObjectKey(100, 0), null);
         JavaAssertions.NotEqual(new COSObjectKey(100, 0), new COSObjectKey(101, 0), null);
     }
 
-    internal virtual void TestInternalRepresentation() {
+    [Fact]
+    public void TestInternalRepresentation() {
         var key = new COSObjectKey(100, 0);
         JavaAssertions.Equal((long)100, key.Number, null);
         JavaAssertions.Equal(0, key.Generation, null);
@@ -54,7 +60,8 @@ public class COSObjectKeyTest {
         JavaAssertions.Equal(123, key.Generation, null);
     }
 
-    internal virtual void TestSortingOrder() {
+    [Fact]
+    public void TestSortingOrder() {
         var key40 = new COSObjectKey(4, 0);
         var key41 = new COSObjectKey(4, 1);
         var key50 = new COSObjectKey(5, 0);
@@ -65,7 +72,8 @@ public class COSObjectKeyTest {
         JavaAssertions.Equal(-1, key41.CompareTo(key50), null);
     }
 
-    internal virtual void CheckHashCode() {
+    [Fact]
+    public void CheckHashCode() {
         JavaAssertions.Equal(
             new COSObjectKey(100, 0).GetHashCode(),
             new COSObjectKey(100, 0).GetHashCode(),
@@ -83,7 +91,8 @@ public class COSObjectKeyTest {
         );
     }
 
-    internal virtual void TestPDFBox5742() {
+    [Fact]
+    public void TestPDFBox5742() {
         var baos1 = new JavaByteArrayOutputStream();
         var baos2 = new JavaByteArrayOutputStream();
         Bitmap bim1orig;
@@ -118,61 +127,5 @@ public class COSObjectKeyTest {
             ValidateXImage.CheckIdent(bim1orig, bim1new);
             ValidateXImage.CheckIdent(bim2orig, bim2new);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0414870851_f30412dc496283a4() {
-        try {
-            CheckHashCode();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2578868841_43ab294bcad116e1() {
-        try {
-            CompareToInputNotNullOutputNotNull();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3049629081_d98440224a86372a() {
-        try {
-            CompareToInputNotNullOutputZero();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3471735537_544d0c96d4870e40() {
-        try {
-            TestEquals();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1250203034_d4f17768df5da2b2() {
-        try {
-            TestInputValues();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1596929052_5696a30cbac20e9b() {
-        try {
-            TestInternalRepresentation();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724609995_c3e6fa3c642b66c7() {
-        try {
-            TestPDFBox5742();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3283968476_69b69ebfa3a84b72() {
-        try {
-            TestSortingOrder();
-        } finally { }
     }
 }

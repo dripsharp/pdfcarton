@@ -6,11 +6,16 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
 public class PDAcroFormGenerateAppearancesTest {
-    internal virtual void TestGetAcroForm(string sourceUrl) {
+    [Theory]
+    [InlineData("https://issues.apache.org/jira/secure/attachment/13016941/REDHAT-1301016-0.pdf")]
+    [InlineData("https://issues.apache.org/jira/secure/attachment/12908175/AML1.PDF")]
+    [InlineData("https://issues.apache.org/jira/secure/attachment/13016992/PDFBOX-3891-5.pdf")]
+    public void TestGetAcroForm(string sourceUrl) {
         using (var testPdf = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 JavaCompat.OpenUrlStream(
@@ -24,15 +29,5 @@ public class PDAcroFormGenerateAppearancesTest {
                 "Getting the AcroForm shall not throw an exception"
             );
         }
-    }
-
-    [Xunit.Theory]
-    [Xunit.InlineData("https://issues.apache.org/jira/secure/attachment/13016941/REDHAT-1301016-0.pdf")]
-    [Xunit.InlineData("https://issues.apache.org/jira/secure/attachment/12908175/AML1.PDF")]
-    [Xunit.InlineData("https://issues.apache.org/jira/secure/attachment/13016992/PDFBOX-3891-5.pdf")]
-    public void __Upstream_1856799943_0d27a08698189767(string sourceUrl) {
-        try {
-            TestGetAcroForm(sourceUrl);
-        } finally { }
     }
 }

@@ -32,7 +32,8 @@ public class PDType3Font : PDSimpleFont {
 
     readonly IResourceCache resourceCache = null;
 
-    public PDType3Font(COSDictionary fontDictionary) : this(fontDictionary, (IResourceCache)null) { }
+    public PDType3Font(COSDictionary fontDictionary)
+        : this(fontDictionary, (IResourceCache)null) { }
 
     public PDType3Font(COSDictionary fontDictionary, IResourceCache resourceCache)
         : base(fontDictionary) {

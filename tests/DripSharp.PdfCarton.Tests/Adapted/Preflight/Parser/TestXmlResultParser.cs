@@ -5,6 +5,7 @@
 using System.Xml;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Preflight.Parser;
 
@@ -19,13 +20,18 @@ public class TestXmlResultParser {
 
     protected internal JavaTestXPath Xpath = null;
 
+    public TestXmlResultParser() {
+        Before();
+    }
+
     public virtual void Before() {
         this.Document = new XmlDocument();
         this.Preflight = this.Parser.GenerateResponseSkeleton(this.Document, "myname", 14);
         this.Xpath = JavaTestXPathFactory.Instance.NewXPath();
     }
 
-    internal virtual void TestOneError() {
+    [Fact]
+    public void TestOneError() {
         var result = new ValidationResult(false);
         result.AddError(new ValidationResult.ValidationError("7"));
         this.Parser.CreateResponseWithError(this.Document, "pdftype", result, this.Preflight);
@@ -42,7 +48,8 @@ public class TestXmlResultParser {
         JavaAssertions.Equal(1, nl.Count, null);
     }
 
-    internal virtual void TestTwoError() {
+    [Fact]
+    public void TestTwoError() {
         var result = new ValidationResult(false);
         result.AddError(new ValidationResult.ValidationError("7"));
         result.AddError(
@@ -62,7 +69,8 @@ public class TestXmlResultParser {
         JavaAssertions.Equal(2, nl.Count, null);
     }
 
-    internal virtual void TestSameErrorTwice() {
+    [Fact]
+    public void TestSameErrorTwice() {
         var result = new ValidationResult(false);
         result.AddError(
             new ValidationResult.ValidationError(Support.TestPath("preflight", ErrorCode))
@@ -93,7 +101,8 @@ public class TestXmlResultParser {
         JavaAssertions.Equal(ErrorCode, code.InnerText, null);
     }
 
-    internal virtual void TestSameCodeWithDifferentMessages() {
+    [Fact]
+    public void TestSameCodeWithDifferentMessages() {
         var result = new ValidationResult(false);
         result.AddError(
             new ValidationResult.ValidationError(
@@ -119,37 +128,5 @@ public class TestXmlResultParser {
                 JavaTestXPathConstants.NODESET
             );
         JavaAssertions.Equal(2, nl.Count, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0545208820_85a052d553baad60() {
-        Before();
-        try {
-            TestOneError();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0216314714_6b7d89195abeab06() {
-        Before();
-        try {
-            TestSameCodeWithDifferentMessages();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3896251960_2625dc07c4180c9b() {
-        Before();
-        try {
-            TestSameErrorTwice();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0353215950_b37bdf9806cf14fc() {
-        Before();
-        try {
-            TestTwoError();
-        } finally { }
     }
 }

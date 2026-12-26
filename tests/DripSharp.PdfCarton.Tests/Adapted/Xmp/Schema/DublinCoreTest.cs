@@ -5,6 +5,7 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.PdfCarton.Xmp.Types;
 using DripSharp.Runtime;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
@@ -13,16 +14,18 @@ public class DublinCoreTest {
 
     Type schemaClass = null;
 
+    public DublinCoreTest() {
+        InitMetadata();
+    }
+
     internal virtual void InitMetadata() {
         this.metadata = XMPMetadata.CreateXMPMetadata();
         this.schemaClass = typeof(DublinCoreSchema);
     }
 
-    internal virtual void TestInitializedToNull(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
+    [Theory]
+    [MemberData(nameof(TestInitializedToNullData))]
+    public void TestInitializedToNull(string fieldName, Types.Types type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -33,7 +36,9 @@ public class DublinCoreTest {
         schemaTester.TestInitializedToNull();
     }
 
-    internal virtual void TestSettingValue(string fieldName, Types.Types type, Cardinality card) {
+    [Theory]
+    [MemberData(nameof(TestSettingValueData))]
+    public void TestSettingValue(string fieldName, Types.Types type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -44,11 +49,9 @@ public class DublinCoreTest {
         schemaTester.TestSettingValue();
     }
 
-    internal virtual void TestRandomSettingValue(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
+    [Theory]
+    [MemberData(nameof(TestRandomSettingValueData))]
+    public void TestRandomSettingValue(string fieldName, Types.Types type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -59,11 +62,9 @@ public class DublinCoreTest {
         schemaTester.TestRandomSettingValue();
     }
 
-    internal virtual void TestSettingValueInArray(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
+    [Theory]
+    [MemberData(nameof(TestSettingValueInArrayData))]
+    public void TestSettingValueInArray(string fieldName, Types.Types type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -74,7 +75,9 @@ public class DublinCoreTest {
         schemaTester.TestSettingValueInArray();
     }
 
-    internal virtual void TestRandomSettingValueInArray(
+    [Theory]
+    [MemberData(nameof(TestRandomSettingValueInArrayData))]
+    public void TestRandomSettingValueInArray(
         string fieldName,
         Types.Types type,
         Cardinality card
@@ -89,11 +92,9 @@ public class DublinCoreTest {
         schemaTester.TestRandomSettingValueInArray();
     }
 
-    internal virtual void TestPropertySetterSimple(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
+    [Theory]
+    [MemberData(nameof(TestPropertySetterSimpleData))]
+    public void TestPropertySetterSimple(string fieldName, Types.Types type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -104,7 +105,9 @@ public class DublinCoreTest {
         schemaTester.TestPropertySetterSimple();
     }
 
-    internal virtual void TestRandomPropertySetterSimple(
+    [Theory]
+    [MemberData(nameof(TestRandomPropertySetterSimpleData))]
+    public void TestRandomPropertySetterSimple(
         string fieldName,
         Types.Types type,
         Cardinality card
@@ -119,11 +122,9 @@ public class DublinCoreTest {
         schemaTester.TestRandomPropertySetterSimple();
     }
 
-    internal virtual void TestPropertySetterInArray(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
+    [Theory]
+    [MemberData(nameof(TestPropertySetterInArrayData))]
+    public void TestPropertySetterInArray(string fieldName, Types.Types type, Cardinality card) {
         var schemaTester = new SchemaTester(
             this.metadata,
             this.schemaClass,
@@ -134,7 +135,9 @@ public class DublinCoreTest {
         schemaTester.TestPropertySetterInArray();
     }
 
-    internal virtual void TestRandomPropertySetterInArray(
+    [Theory]
+    [MemberData(nameof(TestRandomPropertySetterInArrayData))]
+    public void TestRandomPropertySetterInArray(
         string fieldName,
         Types.Types type,
         Cardinality card
@@ -166,7 +169,7 @@ public class DublinCoreTest {
         );
     }
 
-    public static IEnumerable<object[]> __Data_ce1065a850bee249() {
+    public static IEnumerable<object[]> TestInitializedToNullData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -177,7 +180,7 @@ public class DublinCoreTest {
         }
     }
 
-    public static IEnumerable<object[]> __Data_637b6d8e5cb4dc96() {
+    public static IEnumerable<object[]> TestPropertySetterInArrayData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -188,7 +191,7 @@ public class DublinCoreTest {
         }
     }
 
-    public static IEnumerable<object[]> __Data_49c7d3f332bbe36a() {
+    public static IEnumerable<object[]> TestPropertySetterSimpleData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -199,7 +202,7 @@ public class DublinCoreTest {
         }
     }
 
-    public static IEnumerable<object[]> __Data_2c764b6be486823f() {
+    public static IEnumerable<object[]> TestRandomPropertySetterInArrayData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -210,7 +213,7 @@ public class DublinCoreTest {
         }
     }
 
-    public static IEnumerable<object[]> __Data_78e6764673cac450() {
+    public static IEnumerable<object[]> TestRandomPropertySetterSimpleData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -221,7 +224,7 @@ public class DublinCoreTest {
         }
     }
 
-    public static IEnumerable<object[]> __Data_293f79197f9ec8d8() {
+    public static IEnumerable<object[]> TestRandomSettingValueData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -232,7 +235,7 @@ public class DublinCoreTest {
         }
     }
 
-    public static IEnumerable<object[]> __Data_2215ff7584759bde() {
+    public static IEnumerable<object[]> TestRandomSettingValueInArrayData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -243,7 +246,7 @@ public class DublinCoreTest {
         }
     }
 
-    public static IEnumerable<object[]> __Data_25a468f1982c262d() {
+    public static IEnumerable<object[]> TestSettingValueData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -254,7 +257,7 @@ public class DublinCoreTest {
         }
     }
 
-    public static IEnumerable<object[]> __Data_b49e6697abc8de71() {
+    public static IEnumerable<object[]> TestSettingValueInArrayData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -263,122 +266,5 @@ public class DublinCoreTest {
                 Support.TheoryArgument<Cardinality>(row[2]),
             };
         }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_ce1065a850bee249))]
-    public void __Upstream_3540789284_daea56c35d5632bd(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
-        InitMetadata();
-        try {
-            TestInitializedToNull(fieldName, type, card);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_637b6d8e5cb4dc96))]
-    public void __Upstream_0974183790_bdb3937a5bc7c8ba(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
-        InitMetadata();
-        try {
-            TestPropertySetterInArray(fieldName, type, card);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_49c7d3f332bbe36a))]
-    public void __Upstream_3916638520_c6c36ef31e05b9b5(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
-        InitMetadata();
-        try {
-            TestPropertySetterSimple(fieldName, type, card);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_2c764b6be486823f))]
-    public void __Upstream_3372502507_80f3519a373e93c2(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
-        InitMetadata();
-        try {
-            TestRandomPropertySetterInArray(fieldName, type, card);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_78e6764673cac450))]
-    public void __Upstream_3024172315_c5c2d7db7c057bd3(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
-        InitMetadata();
-        try {
-            TestRandomPropertySetterSimple(fieldName, type, card);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_293f79197f9ec8d8))]
-    public void __Upstream_3730436502_b0c678e5e4229a7b(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
-        InitMetadata();
-        try {
-            TestRandomSettingValue(fieldName, type, card);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_2215ff7584759bde))]
-    public void __Upstream_2849682878_ce49da0e24eb50e6(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
-        InitMetadata();
-        try {
-            TestRandomSettingValueInArray(fieldName, type, card);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_25a468f1982c262d))]
-    public void __Upstream_3686552243_3128b46ef0ef5411(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
-        InitMetadata();
-        try {
-            TestSettingValue(fieldName, type, card);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_b49e6697abc8de71))]
-    public void __Upstream_1354451457_2fe6d3fb732620f5(
-        string fieldName,
-        Types.Types type,
-        Cardinality card
-    ) {
-        InitMetadata();
-        try {
-            TestSettingValueInArray(fieldName, type, card);
-        } finally { }
     }
 }

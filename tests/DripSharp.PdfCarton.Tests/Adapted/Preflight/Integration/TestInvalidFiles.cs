@@ -7,10 +7,11 @@ using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Preflight.Integration;
 
-public class TestInvalidFiles {
+public class TestInvalidFiles : System.IDisposable {
     const string RESULTS_FILE = "results.file";
 
     const string EXPECTED_ERRORS = "invalid.errors";
@@ -20,6 +21,14 @@ public class TestInvalidFiles {
     protected internal static readonly ILogger Log = NullLogger.Instance;
 
     static InvalidFileTester tester = null;
+
+    public TestInvalidFiles() {
+        Setup();
+    }
+
+    public void Dispose() {
+        CloseDown();
+    }
 
     internal static void Setup() {
         tester = new InvalidFileTester(Support.TestPath("preflight", RESULTS_FILE));
@@ -92,7 +101,7 @@ public class TestInvalidFiles {
         return data;
     }
 
-    public static IEnumerable<object[]> __Data_4f8e2d78f7005180() {
+    public static IEnumerable<object[]> ValidateData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -102,14 +111,10 @@ public class TestInvalidFiles {
         }
     }
 
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_4f8e2d78f7005180))]
-    public void __Upstream_0726210838_5070e690d0a93f98(object path, string expectedError) {
-        Setup();
-        try {
-            Validate(Support.ToJavaFile(path), expectedError);
-        } finally {
-            CloseDown();
-        }
-    }
+    [Theory]
+    [MemberData(nameof(ValidateData))]
+    public void ValidatePath(
+        object path,
+        string expectedError
+    ) { Validate(Support.ToJavaFile(path), expectedError); }
 }

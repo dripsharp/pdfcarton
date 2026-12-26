@@ -37,7 +37,10 @@ public class COSStream : COSDictionary, IDisposable {
         this.streamCache = streamCache;
     }
 
-    public COSStream(IRandomAccessStreamCache streamCache, RandomAccessReadView randomAccessReadView)
+    public COSStream(
+        IRandomAccessStreamCache streamCache,
+        RandomAccessReadView randomAccessReadView
+    )
         : this(streamCache) {
         this.randomAccessReadView = randomAccessReadView;
         SetInt(COSName.Length, (int)randomAccessReadView.Length);

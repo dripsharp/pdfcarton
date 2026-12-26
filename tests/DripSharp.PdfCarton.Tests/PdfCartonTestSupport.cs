@@ -19,7 +19,7 @@ using Xunit.v3;
 
 namespace DripSharp.PdfCarton.Tests;
 
-sealed class UpstreamTestCaseOrderer : ITestCaseOrderer {
+sealed class NameOrderer : ITestCaseOrderer {
     public IReadOnlyCollection<TTestCase> OrderTestCases<TTestCase>(
         IReadOnlyCollection<TTestCase> testCases
     )

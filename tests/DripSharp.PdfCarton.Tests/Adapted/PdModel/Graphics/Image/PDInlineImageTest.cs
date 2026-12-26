@@ -9,6 +9,7 @@ using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
@@ -19,7 +20,8 @@ public class PDInlineImageTest {
         Support.Mkdirs(TESTRESULTSDIR);
     }
 
-    internal virtual void TestInlineImage() {
+    [Fact]
+    public void TestInlineImage() {
         var dict = new COSDictionary();
         dict.SetBoolean(COSName.Im, true);
         int width = 31;
@@ -182,7 +184,8 @@ public class PDInlineImageTest {
         }
     }
 
-    internal virtual void TestShortCCITT1() {
+    [Fact]
+    public void TestShortCCITT1() {
         var ba = new byte[] {
             (byte)8,
             (byte)16,
@@ -206,7 +209,8 @@ public class PDInlineImageTest {
         DoInlineCcittImage(23, 10, ba);
     }
 
-    internal virtual void TestShortCCITT2() {
+    [Fact]
+    public void TestShortCCITT2() {
         var ba = new byte[] {
             (byte)8,
             (byte)16,
@@ -228,7 +232,8 @@ public class PDInlineImageTest {
         DoInlineCcittImage(23, 7, ba);
     }
 
-    internal virtual void TestShortCCITT3() {
+    [Fact]
+    public void TestShortCCITT3() {
         var ba = new byte[] {
             (byte)103,
             (byte)44,
@@ -292,7 +297,8 @@ public class PDInlineImageTest {
         }
     }
 
-    internal virtual void TestGetDecodeWithInvalidType() {
+    [Fact]
+    public void TestGetDecodeWithInvalidType() {
         var dict = new COSDictionary();
         dict.SetBoolean(COSName.Im, true);
         dict.SetInt(COSName.W, 1);
@@ -332,66 +338,9 @@ public class PDInlineImageTest {
         );
     }
 
-    [Xunit.Fact]
-    public void __Upstream_2701292121_2d1dba1ceccccd6c() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestGetDecodeWithInvalidType();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4123394640_d94a1c9e7d3f221a() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestInlineImage();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1940895922_4bcf937853fb99bc() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestShortCCITT1();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1940895923_00255b1a3ffe4d7a() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestShortCCITT2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1940895924_7e96819c067b281b() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestShortCCITT3();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static PDInlineImageTest() {
         TESTRESULTSDIR =
             Support.TestFile(Support.TestPath("pdfbox", "target/test-output/graphics"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }
