@@ -251,8 +251,8 @@ public sealed class PDFontFactory {
     return (((int)(header[0]) == 37) && ((int)(header[1]) == 33));
   }
 
-  private static bool IsPfbFile(byte[] header) {
-    return (((int)((sbyte)(header[0])) == 128) && (((int)(header[1]) == 1) || ((int)(header[1]) == 2)));
+  internal static bool IsPfbFile(byte[] header) {
+    return ((header[0] == 0x80) && (((int)(header[1]) == 1) || ((int)(header[1]) == 2)));
   }
 
   private static bool IsCFFFile(byte[] header) {

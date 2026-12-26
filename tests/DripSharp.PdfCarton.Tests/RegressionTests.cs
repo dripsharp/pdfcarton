@@ -8,6 +8,8 @@ using DripSharp.PdfCarton.Fonts.Ttf;
 using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.PdModel.Font;
+using DripSharp.PdfCarton.Preflight.Process;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using DripSharp.Runtime.Codecs.Jbig2;
@@ -24,7 +26,24 @@ namespace DripSharp.PdfCarton.Tests;
 /// </summary>
 public sealed class RegressionTests
 {
-    // .NET cannot catch a stack overflow: it ends the process, and this test run.
+    // Bytes from 0x80 up were compared as Java's signed bytes, so nothing ever matched.
+  [Theory]
+  [InlineData(new byte[] { 0x80, 0x01, 0, 0 }, true)]
+  [InlineData(new byte[] { 0x80, 0x02, 0, 0 }, true)]
+  [InlineData(new byte[] { 0x80, 0x03, 0, 0 }, false)]
+  [InlineData(new byte[] { 0x25, 0x21, 0, 0 }, false)]
+  public void PfbFontsAreRecognised(byte[] header, bool expected) =>
+    Assert.Equal(expected, PDFontFactory.IsPfbFile(header));
+
+  [Theory]
+  [InlineData(new byte[] { 0xFF, 0xD8, 0, 0xFF, 0xD9 }, true)]
+  [InlineData(new byte[] { 0xFF, 0xD8, 0, 0xFF, 0xD8 }, false)]
+  [InlineData(new byte[] { 0x89, 0x50, 0x4E, 0x47 }, false)]
+  [InlineData(new byte[] { 0xFF, 0xD8 }, false)]
+  public void JpegThumbnailsAreRecognised(byte[] image, bool expected) =>
+    Assert.Equal(expected, MetadataValidationProcess.HasJpegMagicNumber(image));
+
+  // .NET cannot catch a stack overflow: it ends the process, and this test run.
     [Fact]
     public void EndlesslyNestedType3GlyphsDoNotEndTheProcess()
     {

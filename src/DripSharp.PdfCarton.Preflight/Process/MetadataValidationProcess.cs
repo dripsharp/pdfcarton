@@ -152,7 +152,7 @@ public class MetadataValidationProcess
         "xapGImg:image is not correct base64 encoding"));
       return;
     }
-    if (!(this.HasJpegMagicNumber(binImage))) {
+    if (!(HasJpegMagicNumber(binImage))) {
       this.AddValidationError(ctx,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataFormat,
         "xapGImg:image decoded base64 content is not in JPEG format"));
@@ -187,13 +187,13 @@ public class MetadataValidationProcess
     }
   }
 
-  private bool HasJpegMagicNumber(byte[] binImage) {
+  internal static bool HasJpegMagicNumber(byte[] binImage) {
     if ((binImage.Length < 4)) {
       return false;
     }
-    return (((((int)((sbyte)(binImage[0])) == 255) && ((int)((sbyte)(binImage[1])) == 216))
-      && ((int)((sbyte)(binImage[unchecked((binImage.Length - 2))])) == 255))
-      && ((int)((sbyte)(binImage[unchecked((binImage.Length - 1))])) == 217));
+    return ((((binImage[0] == 0xFF) && (binImage[1] == 0xD8))
+      && (binImage[unchecked((binImage.Length - 2))] == 0xFF))
+      && (binImage[unchecked((binImage.Length - 1))] == 0xD9));
   }
 
   private global::System.IO.Stream GetXpacket(global::DripSharp.PdfCarton.PdModel.PDDocument document,
