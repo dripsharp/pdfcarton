@@ -640,7 +640,49 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     return base.Document.CreateCOSStream(dic, streamStartPosition, streamLength);
   }
 
+  // The last search for the end of a stream: from where, where the contents end, and
+  // where it left the source. Every stream that starts in between ends there too.
+  private long endSearchStart = -1;
+
+  private long endSearchContentEnd = -1;
+
+  private long endSearchPosition;
+
   private long readUntilEndStream(global::DripSharp.PdfCarton.Pdfparser.EndstreamFilterStream @out) {
+    long start = base.Source.GetPosition();
+    if ((((this.endSearchStart >= 0) && (start >= this.endSearchStart))
+      && ((start + (4 * STRMBUFLEN)) < this.endSearchContentEnd))) {
+      // Whether the end of the contents is a line end to leave out depends on the
+      // first bytes and the last ones only.
+      this.readFully(STRMBUFLEN);
+      @out.Filter(this.strmBuf, 0, STRMBUFLEN);
+      @out.Skip((this.endSearchContentEnd - start) - (2 * STRMBUFLEN));
+      base.Source.Seek((this.endSearchContentEnd - STRMBUFLEN));
+      this.readFully(STRMBUFLEN);
+      @out.Filter(this.strmBuf, 0, STRMBUFLEN);
+      base.Source.Seek(this.endSearchPosition);
+      return @out.CalculateLength();
+    }
+    long contentLength = this.searchEndStream(@out);
+    this.endSearchStart = start;
+    this.endSearchContentEnd = (start + contentLength);
+    this.endSearchPosition = base.Source.GetPosition();
+    return @out.CalculateLength();
+  }
+
+  private void readFully(int length) {
+    for (int offset = 0; (offset < length); ) {
+      int count = base.Source.Read(this.strmBuf, offset, (length - offset));
+      if ((count <= 0)) {
+        throw new global::System.IO.EndOfStreamException();
+      }
+      offset += count;
+    }
+  }
+
+  // Passes the bytes before the next endstream or endobj, or all that are left, to out.
+  private long searchEndStream(global::DripSharp.PdfCarton.Pdfparser.EndstreamFilterStream @out) {
+    long contentLength = 0;
     int bufSize;
     int charMatchCount = 0;
     sbyte[] keyw = global::DripSharp.PdfCarton.Pdfparser.COSParser.ENDSTREAM;
@@ -683,6 +725,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
       int contentBytes = global::System.Math.Max(0, unchecked((bIdx - charMatchCount)));
       if ((contentBytes > 0)) {
         @out.Filter(this.strmBuf, 0, contentBytes);
+        contentLength += contentBytes;
       }
       if ((charMatchCount == keyw.Length)) {
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Rewind(unchecked((bufSize
@@ -692,7 +735,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
         global::DripSharp.Runtime.JavaCompat.ArrayCopy(keyw, 0, this.strmBuf, 0, charMatchCount);
       }
     }
-    return @out.CalculateLength();
+    return contentLength;
   }
 
   private bool validateStreamLength(long streamLength) {

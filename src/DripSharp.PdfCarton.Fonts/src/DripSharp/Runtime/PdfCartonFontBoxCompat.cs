@@ -9303,6 +9303,7 @@ internal static class PdfCartonAntialiasedFill
         int nextEdge = 0, activeCount = 0;
         for (var bandTop = 0; bandTop < height;)
         {
+            global::DripSharp.PdfCarton.PageBudget.Check();
             // Rows [bandTop, bandBottom) whose crossings fit the budget.
             var bandTotal = RowCrossings(perSample, bandTop);
             var bandBottom = bandTop + 1;

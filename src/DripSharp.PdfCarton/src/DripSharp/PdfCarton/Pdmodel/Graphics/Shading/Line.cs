@@ -21,9 +21,6 @@ public class Line {
 
   private readonly float[] color1 = null!;
 
-  // The points of the line, by Bresenham's algorithm, each once.
-  internal readonly (int X, int Y)[] LinePoints = null!;
-
   // The colours are kept, not copied.
   internal Line(int x0, int y0, int x1, int y1, float[] c0, float[] c1) {
     this.x0 = x0;
@@ -32,38 +29,79 @@ public class Line {
     this.y1 = y1;
     this.color0 = c0;
     this.color1 = c1;
-    this.LinePoints = calcLine(x0, y0, x1, y1);
   }
 
-  private static (int X, int Y)[] calcLine(int x0, int y0, int x1, int y1) {
-    int dx = global::System.Math.Abs(unchecked((x1 - x0)));
-    int dy = global::System.Math.Abs(unchecked((y1 - y0)));
-    (int X, int Y)[] points = new (int X, int Y)[global::System.Math.Max(16, global::System.Math.Min(4096, unchecked((global::System.Math.Max(dx,
-      dy) + 1))))];
-    int count = 0;
-    int sx = ((x0 < x1) ? 1 : unchecked(-1));
-    int sy = ((y0 < y1) ? 1 : unchecked(-1));
-    int err = unchecked((dx - dy));
-    while (true) {
-      if ((count == points.Length)) {
-        global::System.Array.Resize(ref points, (count * 2));
+  /// <summary>The points of the line, by Bresenham's algorithm, each once.</summary>
+  internal PointSequence Points => new PointSequence(this);
+
+  // Not a list: a line can be billions of pixels long. The differences are longs because
+  // they can be larger than an int.
+  internal struct PointSequence {
+    private readonly int x1;
+
+    private readonly int y1;
+
+    private readonly int sx;
+
+    private readonly int sy;
+
+    private readonly long dx;
+
+    private readonly long dy;
+
+    private int x;
+
+    private int y;
+
+    private long err;
+
+    private bool started;
+
+    internal PointSequence(global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Line line) {
+      this.x = line.x0;
+      this.y = line.y0;
+      this.x1 = line.x1;
+      this.y1 = line.y1;
+      this.dx = global::System.Math.Abs(((long)line.x1 - line.x0));
+      this.dy = global::System.Math.Abs(((long)line.y1 - line.y0));
+      this.sx = ((line.x0 < line.x1) ? 1 : -1);
+      this.sy = ((line.y0 < line.y1) ? 1 : -1);
+      this.err = (this.dx - this.dy);
+      this.started = false;
+    }
+
+    public readonly PointSequence GetEnumerator() => this;
+
+    public readonly (int X, int Y) Current => (this.x, this.y);
+
+    public bool MoveNext() {
+      if (!(this.started)) {
+        this.started = true;
+        return true;
       }
-      points[count++] = (x0, y0);
-      if (((x0 == x1) && (y0 == y1))) {
-        break;
+      if (((this.x == this.x1) && (this.y == this.y1))) {
+        return false;
       }
-      int e2 = unchecked((2 * err));
-      if ((e2 > unchecked(-dy))) {
-        err -= dy;
-        x0 += sx;
+      long e2 = (2 * this.err);
+      if ((e2 > -(this.dy))) {
+        this.err -= this.dy;
+        this.x += this.sx;
       }
-      if ((e2 < dx)) {
-        err += dx;
-        y0 += sy;
+      if ((e2 < this.dx)) {
+        this.err += this.dx;
+        this.y += this.sy;
+      }
+      return true;
+    }
+  }
+
+  internal bool contains(int x, int y) {
+    foreach ((int X, int Y) point in this.Points) {
+      if (((point.X == x) && (point.Y == y))) {
+        return true;
       }
     }
-    global::System.Array.Resize(ref points, count);
-    return points;
+    return false;
   }
 
   protected internal virtual float[] CalcColor(global::DripSharp.Runtime.JavaPoint p) {

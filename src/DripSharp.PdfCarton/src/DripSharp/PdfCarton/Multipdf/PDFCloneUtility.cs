@@ -51,7 +51,15 @@ public class PDFCloneUtility {
   private global::DripSharp.PdfCarton.Cos.COSBase cloneCOSBaseForNewDocument(global::DripSharp.PdfCarton.Cos.COSBase @base) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((@base is global::DripSharp.PdfCarton.Cos.COSObject)) {
-      return this.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSBase>(((global::DripSharp.PdfCarton.Cos.COSObject)(@base!)).GetObject());
+      global::DripSharp.PdfCarton.Cos.COSBase clone
+        = this.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSBase>(((global::DripSharp.PdfCarton.Cos.COSObject)(@base!)).GetObject());
+      if (((clone is global::DripSharp.PdfCarton.Cos.COSArray clonedArray)
+        && containsArray(clonedArray))) {
+        // It was an object of its own, so others may refer to it as well. Writing it out
+        // for each of them could double the size at every level of such arrays.
+        clonedArray.SetDirect(false);
+      }
+      return clone;
     }
     if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
       return this.cloneCOSArray((global::DripSharp.PdfCarton.Cos.COSArray)(@base!));
@@ -65,9 +73,20 @@ public class PDFCloneUtility {
     return @base;
   }
 
+  private static bool containsArray(global::DripSharp.PdfCarton.Cos.COSArray array) {
+    for (int i = 0; (i < array.Size()); i++) {
+      if ((array.Get(i) is global::DripSharp.PdfCarton.Cos.COSArray)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   private global::DripSharp.PdfCarton.Cos.COSArray cloneCOSArray(global::DripSharp.PdfCarton.Cos.COSArray array) {
     global::DripSharp.PdfCarton.Cos.COSArray newArray
       = new global::DripSharp.PdfCarton.Cos.COSArray();
+    // First, because an array can contain itself further down.
+    global::DripSharp.Runtime.JavaCompat.MapPut(this.clonedVersion, array, newArray);
     for (int i = 0; (i < array.Size()); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase value = array.Get(i);
       if (this.hasSelfReference(array, value)) {

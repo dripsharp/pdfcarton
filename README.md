@@ -51,14 +51,25 @@ PdfCartonSettings.LoggerFactory = loggerFactory; // Microsoft.Extensions.Logging
 PdfCartonSettings.MaxImagePixels = 180_000_000;        // width x height of an image in a PDF
 PdfCartonSettings.MaxPagePixels = 180_000_000;         // width x height of a rendered page
 PdfCartonSettings.MaxDecodedStreamBytes = 100_000_000; // a compressed stream, once decoded
+PdfCartonSettings.MaxPageTime = TimeSpan.FromMinutes(2); // rendering a page, or extracting its text
+PdfCartonSettings.MaxPageCharacters = 1_000_000;       // text extraction from a page
 ```
 
-A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge image or page or with data that decompresses to thousands of times its size. Java PDFBox mostly allows this; PdfCarton does not:
+A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge image or page or with data that decompresses to thousands of times its size. It can also ask for years of work, with forms that each draw the next one ten times. Java PDFBox mostly allows this; PdfCarton does not:
 
 - Rendering leaves out images and page contents that are over a limit, logs a warning and draws the rest. Reading one directly, or rendering a page that is too large, throws an `IOException` that names the setting.
 - A stream may always decode to 20 times its compressed size, so large attachments still open. An image may also decode to what its width and height need.
+- A page that takes too long, or has too many characters, ends with an `IOException` that names the setting. The next page starts with the full time again.
+- A file that nests too deeply, or without end, throws an `InsufficientExecutionStackException`. A stack overflow would end the whole process.
 
-With the default limits, a single page can still take 2 to 3 GB. If memory is short, set lower ones. They do not limit time, or the total for a file with many pages or images.
+What the limits do not cover:
+
+- They are for each page, not for the whole file. A file can have any number of pages, so limit how many you read.
+- The time is checked between steps. One step, such as filling a path with millions of points, can run several seconds over.
+- There is no time limit on loading, saving, merging or splitting a file.
+- With the default limits, a single page can still take up to about 4 GB. If memory is short, set lower ones.
+
+For files from strangers, the safest place is still a separate process with a memory limit, which you can end when it takes too long.
 
 ## Many threads
 

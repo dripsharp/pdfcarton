@@ -32,16 +32,21 @@ public class PDPageLabels : global::DripSharp.PdfCarton.Pdmodel.Common.COSObject
     global::DripSharp.PdfCarton.Pdmodel.Common.PDNumberTreeNode root
       = new global::DripSharp.PdfCarton.Pdmodel.Common.PDNumberTreeNode(dict,
       typeof(global::DripSharp.PdfCarton.Pdmodel.Common.PDPageLabelRange));
-    this.findLabels(root);
+    this.findLabels(root,
+      new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSBase>());
   }
 
-  private void findLabels(global::DripSharp.PdfCarton.Pdmodel.Common.PDNumberTreeNode node) {
+  private void findLabels(global::DripSharp.PdfCarton.Pdmodel.Common.PDNumberTreeNode node,
+    global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSBase> visited) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
+    if (!visited.Add(node.GetCOSObject())) {
+      return;
+    }
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdmodel.Common.PDNumberTreeNode> kids
       = node.GetKids();
     if ((kids != default!)) {
       foreach (global::DripSharp.PdfCarton.Pdmodel.Common.PDNumberTreeNode kid in kids) {
-        this.findLabels(kid);
+        this.findLabels(kid, visited);
       }
     } else {
       global::System.Collections.Generic.IDictionary<int,
@@ -147,7 +152,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.Pdmodel.Common.COSObject
       global::DripSharp.PdfCarton.Pdmodel.Common.PDPageLabels.LabelGenerator gen__271_28
         = new global::DripSharp.PdfCarton.Pdmodel.Common.PDPageLabels.LabelGenerator(lastEntry.Value,
         numPages);
-      while (gen__271_28.HasNext()) {
+      while (((pageIndex < numberOfPages) && gen__271_28.HasNext())) {
         handler.NewLabel(pageIndex, gen__271_28.Next());
         pageIndex++;
       }
@@ -156,7 +161,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.Pdmodel.Common.COSObject
     global::DripSharp.PdfCarton.Pdmodel.Common.PDPageLabels.LabelGenerator gen__280_24
       = new global::DripSharp.PdfCarton.Pdmodel.Common.PDPageLabels.LabelGenerator(lastEntry.Value,
       unchecked((numberOfPages - lastEntry.Key)));
-    while (gen__280_24.HasNext()) {
+    while (((pageIndex < numberOfPages) && gen__280_24.HasNext())) {
       handler.NewLabel(pageIndex, gen__280_24.Next());
       pageIndex++;
     }
@@ -202,8 +207,11 @@ public class PDPageLabels : global::DripSharp.PdfCarton.Pdmodel.Common.COSObject
       return buf.ToString();
     }
 
+    // Letters and thousands are repeated, so a label could have any length.
+    private const int maxRepeatedNumber = 1000000;
+
     internal string getNumber(int pageIndex, string style) {
-      if ((style != default!)) {
+      if (((style != default!) && (pageIndex <= maxRepeatedNumber))) {
         switch (style) {
           case var __case_349_26_0 when global::System.Object.Equals(__case_349_26_0,
               global::DripSharp.PdfCarton.Pdmodel.Common.PDPageLabelRange.StyleDecimal):

@@ -161,11 +161,9 @@ public class COSWriterCompressionPool {
       }
       return (@object != default!);
     } else {
-      if (element is global::DripSharp.PdfCarton.Cos.COSArray) {
-        this.allDirectObjects.Add(element);
-        return true;
-      }
-      if (element is global::DripSharp.PdfCarton.Cos.COSDictionary) {
+      // Once each: an array can contain itself.
+      if (((element is global::DripSharp.PdfCarton.Cos.COSArray)
+        || (element is global::DripSharp.PdfCarton.Cos.COSDictionary))) {
         return this.allDirectObjects.Add(element);
       }
     }

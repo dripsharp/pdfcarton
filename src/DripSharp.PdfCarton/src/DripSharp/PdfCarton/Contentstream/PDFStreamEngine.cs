@@ -60,12 +60,18 @@ public abstract class PDFStreamEngine {
   }
 
   public virtual void ProcessPage(global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
+    using global::DripSharp.PdfCarton.PageBudget.Scope budget
+      = global::DripSharp.PdfCarton.PageBudget.Begin();
     this.initPage(page);
     if (page.HasContents()) {
       this.isProcessingPage = true;
-      this.processStream(page);
-      this.isProcessingPage = false;
+      try {
+        this.processStream(page);
+      } finally {
+        this.isProcessingPage = false;
+      }
     }
+    budget.Complete();
   }
 
   public virtual void ShowTransparencyGroup(global::DripSharp.PdfCarton.Pdmodel.Graphics.Form.PDTransparencyGroup form) {
@@ -298,6 +304,7 @@ public abstract class PDFStreamEngine {
             this.shouldProcessColorOperators = false;
           }
           isFirstOperator = false;
+          global::DripSharp.PdfCarton.PageBudget.Check();
           this.ProcessOperator((global::DripSharp.PdfCarton.Contentstream.@Operator.Operator)(token!),
             arguments);
           arguments.Clear();
@@ -424,6 +431,7 @@ public abstract class PDFStreamEngine {
       : global::DripSharp.Runtime.JavaCompat.NewMemoryStream(@string));
     int position = 0;
     while ((position < @string.Length)) {
+      global::DripSharp.PdfCarton.PageBudget.Check();
       int code;
       int codeLength;
       if ((@in == null)) {
@@ -532,6 +540,9 @@ public abstract class PDFStreamEngine {
   protected internal virtual void OperatorException(global::DripSharp.PdfCarton.Contentstream.@Operator.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands,
     global::System.IO.IOException exception) {
+    if ((exception is global::DripSharp.PdfCarton.PageLimitException)) {
+      throw exception;
+    }
     if ((((exception is global::DripSharp.PdfCarton.Contentstream.@Operator.MissingOperandException)
       || (exception is global::DripSharp.PdfCarton.Pdmodel.MissingResourceException))
       || (exception is global::DripSharp.PdfCarton.Filter.MissingImageReaderException))) {

@@ -268,6 +268,8 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
   protected internal virtual void EndDocument(global::DripSharp.PdfCarton.Pdmodel.PDDocument document) {}
 
   public override void ProcessPage(global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
+    using global::DripSharp.PdfCarton.PageBudget.Scope budget
+      = global::DripSharp.PdfCarton.PageBudget.Begin();
     if (((((this.currentPageNo >= this.__field_startPage) && (this.currentPageNo
       <= this.__field_endPage)) && ((this.startBookmarkPageNumber == unchecked(-1))
       || (this.currentPageNo >= this.startBookmarkPageNumber))) && ((this.endBookmarkPageNumber
@@ -308,6 +310,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       this.WritePage();
       this.EndPage(page);
       page.RemovePageResourceFromCache();
+      budget.Complete();
     }
   }
 
@@ -642,6 +645,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     if ((this.actualText != default!)) {
       if (this.firstActualTextPosition) {
         text.setUnicode(this.actualText);
+        this.countCharacters(this.actualText.Length);
         this.firstActualTextPosition = false;
       } else {
         text.setUnicode("");

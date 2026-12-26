@@ -112,6 +112,7 @@ public class AxialShadingContext
     int[] data = new int[unchecked((unchecked((w * h)) * 4))];
     float[] values = new float[2];
     for (int j = 0; (j < h); j++) {
+      global::DripSharp.PdfCarton.PageBudget.Check();
       for (int i = 0; (i < w); i++) {
         useBackground = false;
         values[0] = unchecked((x + i));

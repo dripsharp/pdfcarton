@@ -1388,7 +1388,11 @@ public sealed class JavaImageReader : IDisposable
         if (PdfCartonImageCodecs.Supports(formatName))
             return PdfCartonImageCodecs.Decode(formatName, RequireInput().Bytes);
         if (ReadHeaderSize() is { } size)
+        {
             global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(size.Width, size.Height);
+            if (string.Equals(formatName, "JPEG", StringComparison.OrdinalIgnoreCase))
+                PdfCartonJpegSamples.CheckScans(RequireInput().Bytes, size.Width, size.Height);
+        }
         using var stream = new MemoryStream(
             RequireInput().Bytes,
             writable: false);
@@ -9303,6 +9307,7 @@ internal static class PdfCartonAntialiasedFill
         int nextEdge = 0, activeCount = 0;
         for (var bandTop = 0; bandTop < height;)
         {
+            global::DripSharp.PdfCarton.PageBudget.Check();
             // Rows [bandTop, bandBottom) whose crossings fit the budget.
             var bandTotal = RowCrossings(perSample, bandTop);
             var bandBottom = bandTop + 1;

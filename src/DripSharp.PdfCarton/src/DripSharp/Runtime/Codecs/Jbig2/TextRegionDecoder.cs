@@ -81,6 +81,7 @@ internal sealed class TextRegionDecoder(Jbig2Reader reader, ArithmeticDecoder? a
             var s = firstS;
             while (true)
             {
+                global::DripSharp.PdfCarton.PageBudget.Check();
                 if (instance++ >= Instances)
                     throw new IOException("JBIG2 text region has more symbols than it says.");
                 var t = stripT + (LogStripSize == 0 ? 0

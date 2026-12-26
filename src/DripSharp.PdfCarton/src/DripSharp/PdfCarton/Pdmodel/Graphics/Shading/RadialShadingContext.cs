@@ -120,6 +120,7 @@ public class RadialShadingContext
     int[] data = new int[unchecked((unchecked((w * h)) * 4))];
     float[] values = new float[2];
     for (int j = 0; (j < h); j++) {
+      global::DripSharp.PdfCarton.PageBudget.Check();
       for (int i = 0; (i < w); i++) {
         values[0] = unchecked((x + i));
         values[1] = unchecked((y + j));

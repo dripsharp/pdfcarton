@@ -99,7 +99,16 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
     this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.ShowTextLineAndSpace(this));
   }
 
+  // Characters found on this page.
+  private long characters;
+
+  private protected void countCharacters(int count) {
+    this.characters += count;
+    global::DripSharp.PdfCarton.PdfCartonSettings.CheckPageCharacters(this.characters);
+  }
+
   public override void ProcessPage(global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
+    this.characters = 0;
     this.pageRotation = page.GetRotation();
     this.pageSize = page.GetCropBox();
     if (((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.pageSize.GetLowerLeftX(),
@@ -185,6 +194,7 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
         return;
       }
     }
+    this.countCharacters(global::System.Math.Max(1, unicode.Length));
     global::DripSharp.PdfCarton.Util.Matrix translatedTextRenderingMatrix;
     if ((this.translateMatrix == default!)) {
       translatedTextRenderingMatrix = textRenderingMatrix;

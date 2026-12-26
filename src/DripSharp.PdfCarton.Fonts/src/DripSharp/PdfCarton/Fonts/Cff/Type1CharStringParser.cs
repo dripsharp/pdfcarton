@@ -23,6 +23,11 @@ public class Type1CharStringParser {
 
   private string currentGlyph = null!;
 
+  // Subroutines that call others twice can double the work at every level.
+  internal const int MaxSteps = 1000000;
+
+  private int steps;
+
   public Type1CharStringParser(string fontName) {
     this.fontName = fontName;
   }
@@ -30,6 +35,7 @@ public class Type1CharStringParser {
   public virtual global::System.Collections.Generic.IList<object> Parse(sbyte[] bytes,
     global::System.Collections.Generic.IList<sbyte[]> subrs, string glyphName) {
     this.currentGlyph = glyphName;
+    this.steps = 0;
     return this.parse(bytes, subrs, new global::System.Collections.Generic.List<object>());
   }
 
@@ -40,6 +46,9 @@ public class Type1CharStringParser {
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput input
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(bytes);
     while (input.HasRemaining()) {
+      if ((++this.steps > MaxSteps)) {
+        throw new global::System.IO.IOException("Charstring is too long");
+      }
       int b0 = input.ReadUnsignedByte();
       if ((b0 == global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.CALLSUBR)) {
         this.processCallSubr(subrs, sequence);

@@ -508,17 +508,18 @@ public class JavaPath2D
     }
 
     // Before a segment is added: a transformed shape takes arrays of its own,
-    // and the arrays grow as Path2D's do.
+    // and the arrays grow by doubling, where Path2D adds at most 10,000 at a time, which
+    // is quadratic in the length of the path.
     private void Append(byte type, int coordinateLength, bool allowEmpty)
     {
         if (!allowEmpty && typeCount == 0)
             throw new InvalidOperationException("missing initial moveto in path definition");
         Detach();
         if (typeCount == types.Length)
-            Array.Resize(ref types, Math.Max(DefaultCapacity, types.Length + Math.Min(types.Length, 10_000)));
+            Array.Resize(ref types, Math.Max(DefaultCapacity, types.Length * 2));
         if (coordinateCount + coordinateLength > coordinates.Length)
             Array.Resize(ref coordinates, Math.Max(coordinateCount + coordinateLength,
-                coordinates.Length + Math.Max(coordinateLength, Math.Min(coordinates.Length, 20_000))));
+                coordinates.Length * 2));
         types[typeCount++] = type;
     }
 

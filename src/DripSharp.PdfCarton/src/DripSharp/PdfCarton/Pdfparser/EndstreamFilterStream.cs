@@ -62,6 +62,19 @@ internal class EndstreamFilterStream {
     this.pos += len;
   }
 
+  // The same as filtering count bytes, whatever they are, with more to come.
+  internal void Skip(long count) {
+    if (this.hasCR) {
+      this.length++;
+    }
+    if (this.hasLF) {
+      this.length++;
+    }
+    this.hasCR = false;
+    this.hasLF = false;
+    this.length += count;
+  }
+
   public virtual long CalculateLength() {
     if ((this.hasCR && !(this.hasLF))) {
       this.length++;

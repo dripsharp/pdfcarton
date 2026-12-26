@@ -41,6 +41,7 @@ internal abstract class TriangleBasedShadingContext
   protected internal virtual int[][] CalcPixelTable(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.ShadedTriangle> triangleList,
     int[][] array, global::SkiaSharp.SKRectI deviceBounds) {
     foreach (global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.ShadedTriangle tri in triangleList) {
+      global::DripSharp.PdfCarton.PageBudget.Check();
       int degree = tri.GetDeg();
       if ((degree == 2)) {
         this.addLinePoints(tri.GetLine(), array);
@@ -53,6 +54,7 @@ internal abstract class TriangleBasedShadingContext
         boundary[3] = global::System.Math.Min(boundary[3], unchecked((deviceBounds.Top
           + deviceBounds.Height)));
         for (int x = boundary[0]; (x <= boundary[1]); x++) {
+          global::DripSharp.PdfCarton.PageBudget.Check();
           for (int y = boundary[2]; (y <= boundary[3]); y++) {
             if (tri.contains(x, y)) {
               this.addValueToArray(x, y, this.evalFunctionAndConvertToRGB(tri.calcColor(x, y)), array);
@@ -69,7 +71,15 @@ internal abstract class TriangleBasedShadingContext
 
   private void addLinePoints(global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Line line,
     int[][] array) {
-    foreach ((int x, int y) in line.LinePoints) {
+    int count = 0;
+    foreach ((int x, int y) in line.Points) {
+      // A corner can be billions of pixels away.
+      if (((++count & 0xFFFF) == 0)) {
+        global::DripSharp.PdfCarton.PageBudget.Check();
+      }
+      if (!(this.isInArray(x, y, array))) {
+        continue;
+      }
       this.addValueToArray(x, y, this.evalFunctionAndConvertToRGB(line.calcColor(x, y)), array);
     }
   }
@@ -82,6 +92,13 @@ internal abstract class TriangleBasedShadingContext
       return;
     }
     array[xIndex][yIndex] = value;
+  }
+
+  private bool isInArray(int x, int y, int[][] array) {
+    int xIndex = unchecked((x + this.xOffset));
+    int yIndex = unchecked((y + this.yOffset));
+    return ((((xIndex >= 0) && (yIndex >= 0)) && (xIndex < array.Length))
+      && (yIndex < array[0].Length));
   }
 
   private int getValueFromArray(int x, int y) {

@@ -576,17 +576,25 @@ public sealed class FastPathTests
         {
             var (x0, y0, x1, y1) = (random.Next(-9, 9), random.Next(-9, 9), random.Next(-90, 90), random.Next(-90, 90));
             var line = new Line(x0, y0, x1, y1, from, to);
+            var points = Points(line);
 
-            Assert.Equal(Math.Max(Math.Abs(x1 - x0), Math.Abs(y1 - y0)) + 1, line.LinePoints.Length);
-            Assert.Equal(((x0, y0), (x1, y1)), (line.LinePoints[0], line.LinePoints[^1]));
-            foreach (var (a, b) in line.LinePoints.Zip(line.LinePoints.Skip(1)))
+            Assert.Equal(Math.Max(Math.Abs(x1 - x0), Math.Abs(y1 - y0)) + 1, points.Count);
+            Assert.Equal(((x0, y0), (x1, y1)), (points[0], points[^1]));
+            foreach (var (a, b) in points.Zip(points.Skip(1)))
                 Assert.Equal(1, Math.Max(Math.Abs(a.X - b.X), Math.Abs(a.Y - b.Y)));
             Assert.Equal(from, line.calcColor(x0, y0));
         }
-        Assert.Equal(5001, new Line(0, 0, 5000, -7, from, to).LinePoints.Length);
+        Assert.Equal(5001, Points(new Line(0, 0, 5000, -7, from, to)).Count);
         // Whoever asks for a colour may change it.
         new Line(1, 1, 1, 1, from, to).calcColor(1, 1)[0] = 5;
         Assert.Equal(0, from[0]);
+
+        static List<(int X, int Y)> Points(Line line)
+        {
+            var points = new List<(int X, int Y)>();
+            foreach (var point in line.Points) points.Add(point);
+            return points;
+        }
     }
 
     [Theory]

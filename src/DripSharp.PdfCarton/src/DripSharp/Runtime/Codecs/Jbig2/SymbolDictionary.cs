@@ -104,6 +104,7 @@ internal sealed class SymbolDictionary
             var before = symbols.Count;
             while (Number(widthTable, widthContexts) is { } widthChange)
             {
+                global::DripSharp.PdfCarton.PageBudget.Check();
                 if (symbols.Count + widths.Count >= total)
                     throw new IOException("JBIG2 symbol dictionary has more symbols than it says.");
                 width = checked(width + widthChange);

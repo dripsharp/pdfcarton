@@ -44,7 +44,9 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.Pdfparser.BasePar
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Incorrect /W array in XRef: ",
         global::DripSharp.Runtime.JavaCompat.ArrayToString(this.w)));
     }
-    if ((unchecked((unchecked((this.w[0] + this.w[1])) + this.w[2])) > 20)) {
+    // Entries of no bytes would never use up the data.
+    int entryLength = unchecked((unchecked((this.w[0] + this.w[1])) + this.w[2]));
+    if (((entryLength > 20) || (entryLength == 0))) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Incorrect /W array in XRef: ",
         global::DripSharp.Runtime.JavaCompat.ArrayToString(this.w)));
     }

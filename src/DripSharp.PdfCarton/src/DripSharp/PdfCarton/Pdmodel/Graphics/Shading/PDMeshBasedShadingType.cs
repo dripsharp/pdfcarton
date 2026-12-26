@@ -32,6 +32,10 @@ public abstract class PDMeshBasedShadingType
       return global::System.Array.Empty<global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Patch>();
     }
     int bitsPerFlag = this.GetBitsPerFlag();
+    // Without any bits the end of the data is never reached.
+    if (((this.GetBitsPerCoordinate() <= 0) || (this.GetBitsPerComponent() <= 0))) {
+      throw new global::System.IO.IOException("nothing to read, check bitsPerCoordinate and bitsPerColorComponent");
+    }
     global::DripSharp.PdfCarton.Pdmodel.Common.PDRange[] colRange
       = new global::DripSharp.PdfCarton.Pdmodel.Common.PDRange[this.GetNumberOfColorComponents()];
     for (int i = 0; (i < colRange.Length); ++i) {
@@ -70,6 +74,7 @@ public abstract class PDMeshBasedShadingType
             }
             bool eof = false;
             while (!eof) {
+              global::DripSharp.PdfCarton.PageBudget.Check();
               try {
                 bool isFree = ((int)flag == 0);
                 global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Patch current

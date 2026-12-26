@@ -30,6 +30,100 @@ public sealed class SettingsTests : IDisposable
         PdfCartonSettings.MaxImagePixels = PdfCartonSettings.DefaultMaxImagePixels;
         PdfCartonSettings.MaxPagePixels = PdfCartonSettings.DefaultMaxPagePixels;
         PdfCartonSettings.MaxDecodedStreamBytes = PdfCartonSettings.DefaultMaxDecodedStreamBytes;
+        PdfCartonSettings.MaxPageTime = PdfCartonSettings.DefaultMaxPageTime;
+        PdfCartonSettings.MaxPageCharacters = PdfCartonSettings.DefaultMaxPageCharacters;
+    }
+
+    // HostileFileTests covers what these two do.
+    [Fact]
+    public void ThePageTimeAndCharactersHaveDefaultsAndCanBeUnlimited()
+    {
+        Assert.Equal(TimeSpan.FromMinutes(2), PdfCartonSettings.MaxPageTime);
+        Assert.Equal(1_000_000, PdfCartonSettings.MaxPageCharacters);
+        PdfCartonSettings.MaxPageTime = TimeSpan.MaxValue;
+        PdfCartonSettings.MaxPageTime = null;
+        PdfCartonSettings.MaxPageCharacters = null;
+        Assert.Null(PdfCartonSettings.MaxPageTime);
+        Assert.Null(PdfCartonSettings.MaxPageCharacters);
+        Assert.Throws<ArgumentOutOfRangeException>(() => PdfCartonSettings.MaxPageTime = TimeSpan.Zero);
+        Assert.Throws<ArgumentOutOfRangeException>(() => PdfCartonSettings.MaxPageCharacters = 0);
+    }
+
+    // Each group is drawn on a bitmap of its own, all in memory at the same time.
+    [Theory]
+    [InlineData(3, true)]
+    [InlineData(4, false)]
+    public void GroupsInsideEachOtherAreLimitedTogether(int depth, bool drawn)
+    {
+        PdfCartonSettings.MaxPagePixels = 10_000;
+        using var document = new PDDocument();
+        var page = new PDPage(new PDRectangle(90, 90));
+        document.AddPage(page);
+        COSStream? inner = null;
+        for (var i = 0; i < depth; i++)
+        {
+            var group = Compressed(Encoding.ASCII.GetBytes(inner == null ? "1 0 0 rg 0 0 90 90 re f" : "/X Do"));
+            group.SetItem(COSName.Type, COSName.Xobject);
+            group.SetItem(COSName.Subtype, COSName.Form);
+            group.SetItem(COSName.Bbox, new PDRectangle(90, 90));
+            var transparency = new COSDictionary();
+            transparency.SetItem(COSName.S, COSName.Transparency);
+            group.SetItem(COSName.Group, transparency);
+            group.SetItem(COSName.Resources, XObject(inner));
+            inner = group;
+        }
+        page.GetCOSObject().SetItem(COSName.Resources, XObject(inner));
+        page.GetCOSObject().SetItem(COSName.Contents, Compressed(Encoding.ASCII.GetBytes("/X Do")));
+
+        // Twice, because what a group took is given back.
+        for (var i = 0; i < 2; i++)
+            Assert.Equal(drawn ? SKColors.Red : SKColors.White, Render(document).GetPixel(45, 45));
+
+        Assert.Equal(drawn ? 0 : 2, messages.All.Count(message => message.Contains("Transparency groups inside each other")));
+
+        static COSDictionary XObject(COSStream? stream)
+        {
+            var names = new COSDictionary();
+            names.SetItem(COSName.GetPDFName("X"), stream);
+            var resources = new COSDictionary();
+            resources.SetItem(COSName.Xobject, names);
+            return resources;
+        }
+    }
+
+    // Every scan goes over the whole image, however few bytes it has.
+    [Theory]
+    [InlineData(20, true)]
+    [InlineData(21, false)]
+    public void TheScansOfAJpegAreLimited(int scans, bool allowed)
+    {
+        var jpeg = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ycck-progressive.jpg"));
+        var size = 0;
+        List<byte[]> before = [];
+        byte[]? scan = null;
+        for (var at = 2; scan == null;)
+        {
+            var end = at + 2 + (jpeg[at + 2] << 8 | jpeg[at + 3]);
+            if (jpeg[at + 1] == 0xc2)
+                size = (jpeg[at + 5] << 8 | jpeg[at + 6]) * (jpeg[at + 7] << 8 | jpeg[at + 8]);
+            if (jpeg[at + 1] == 0xda)
+                scan = jpeg[at..end];
+            else
+                before.Add(jpeg[at..end]);
+            at = end;
+        }
+        var data = new MemoryStream(
+            [0xff, 0xd8, .. before.SelectMany(part => part), .. Enumerable.Repeat(scan, scans).SelectMany(part => part), 0xff, 0xd9]);
+        using var parameters = new COSStream();
+        parameters.SetItem(COSName.Filter, COSName.DctDecode);
+        PdfCartonSettings.MaxImagePixels = size;
+
+        var error = Record.Exception(() => FilterFactory.Instance.GetFilter(COSName.DctDecode)
+            .Decode(data, new MemoryStream(), parameters, 0));
+
+        Assert.Equal(!allowed, (error?.InnerException ?? error)?.Message.Contains($"has {scans} scans") ?? false);
+        if (!allowed)
+            Assert.IsAssignableFrom<IOException>(error);
     }
 
     [Fact]
