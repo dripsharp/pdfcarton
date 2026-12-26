@@ -35,13 +35,13 @@ public sealed class JPEGFactory {
         var meta = RetrieveDimensions(byteStream);
         PDColorSpace colorSpace;
         switch (meta.numComponents) {
-            case var __case_107_18_0 when __case_107_18_0 == 1:
+            case 1:
                 colorSpace = PDDeviceGray.Instance;
                 break;
-            case var __case_110_18_0 when __case_110_18_0 == 3:
+            case 3:
                 colorSpace = PDDeviceRGB.Instance;
                 break;
-            case var __case_113_18_0 when __case_113_18_0 == 4:
+            case 4:
                 colorSpace = PDDeviceCMYK.Instance;
                 break;
             default:
@@ -248,11 +248,11 @@ public sealed class JPEGFactory {
             throw new NotSupportedException("ICC color spaces not implemented");
         }
         switch (awtColorSpace.Type) {
-            case var __case_408_18_0 when __case_408_18_0 == ColorSpace.TYPE_RGB:
+            case ColorSpace.TYPE_RGB:
                 return PDDeviceRGB.Instance;
-            case var __case_410_18_0 when __case_410_18_0 == ColorSpace.TYPE_GRAY:
+            case ColorSpace.TYPE_GRAY:
                 return PDDeviceGray.Instance;
-            case var __case_412_18_0 when __case_412_18_0 == ColorSpace.TYPE_CMYK:
+            case ColorSpace.TYPE_CMYK:
                 return PDDeviceCMYK.Instance;
             default:
                 throw new NotSupportedException($"color space not implemented: {awtColorSpace.Type}");

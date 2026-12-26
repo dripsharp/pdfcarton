@@ -431,10 +431,8 @@ public abstract class BaseParser {
                             case '\\':
                                 @out.WriteByte((byte)(int)next);
                                 break;
-                            case var __case_612_26_0
-                                when __case_612_26_0 == unchecked((char)AsciiLf):
-                            case var __case_613_26_0
-                                when __case_613_26_0 == unchecked((char)AsciiCr):
+                            case unchecked((char)AsciiLf):
+                            case unchecked((char)AsciiCr):
                                 c = this.Source.Read();
                                 while (IsEOL(c) && c != -1) {
                                     c = this.Source.Read();
@@ -605,9 +603,9 @@ public abstract class BaseParser {
 
     protected internal virtual bool IsEndOfName(int ch) {
         switch (ch) {
-            case var __case_855_14_0 when __case_855_14_0 == ASCII_SPACE:
-            case var __case_856_14_0 when __case_856_14_0 == AsciiCr:
-            case var __case_857_14_0 when __case_857_14_0 == AsciiLf:
+            case ASCII_SPACE:
+            case AsciiCr:
+            case AsciiLf:
             case 9:
             case '>':
             case '<':
@@ -619,7 +617,7 @@ public abstract class BaseParser {
             case 0:
             case '\f':
             case '%':
-            case var __case_869_14_0 when __case_869_14_0 == -1:
+            case -1:
                 return true;
             default:
                 return false;
@@ -716,7 +714,7 @@ public abstract class BaseParser {
                 case 'R':
                     this.Source.Read();
                     return new COSObject((COSBase)null);
-                case var __case_1010_21_0 when __case_1010_21_0 == unchecked((char)-1):
+                case unchecked((char)-1):
                     return null;
                 default:
                     if (JavaCompat.IsDigit(c)

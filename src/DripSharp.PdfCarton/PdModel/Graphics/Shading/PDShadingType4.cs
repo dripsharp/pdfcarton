@@ -79,7 +79,7 @@ public class PDShadingType4 : PDTriangleBasedShadingType {
                 int lastIndex;
                 try {
                     switch (flag) {
-                        case var __case_150_30_0 when __case_150_30_0 == (byte)0:
+                        case (byte)0:
                             p0 = ReadVertex(
                                 mciis,
                                 maxSrcCoord,
@@ -123,8 +123,8 @@ public class PDShadingType4 : PDTriangleBasedShadingType {
                             list.Add(new ShadedTriangle(ps, cs));
                             flag = (byte)(mciis.ReadBits(bitsPerFlag) & 3);
                             break;
-                        case var __case_172_30_0 when __case_172_30_0 == (byte)1:
-                        case var __case_173_30_0 when __case_173_30_0 == (byte)2:
+                        case (byte)1:
+                        case (byte)2:
                             lastIndex = list.Count - 1;
                             if (lastIndex < 0) {
                                 LOG.LogError("broken data stream: {List}, aborting", list.Count);

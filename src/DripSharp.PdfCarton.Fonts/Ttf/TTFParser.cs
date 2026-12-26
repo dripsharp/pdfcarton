@@ -199,62 +199,52 @@ public class TTFParser {
         TTFTable table;
         var tag = raf.ReadString(4);
         switch (tag) {
-            case var __case_341_18_0 when object.Equals(__case_341_18_0, CmapTable.TableTag):
+            case CmapTable.TableTag:
                 table = new CmapTable();
                 break;
-            case var __case_344_18_0 when object.Equals(__case_344_18_0, GlyphTable.TableTag):
+            case GlyphTable.TableTag:
                 table = new GlyphTable();
                 break;
-            case var __case_347_18_0 when object.Equals(__case_347_18_0, HeaderTable.TableTag):
+            case HeaderTable.TableTag:
                 table = new HeaderTable();
                 break;
-            case var __case_350_18_0
-                when object.Equals(__case_350_18_0, HorizontalHeaderTable.TableTag):
+            case HorizontalHeaderTable.TableTag:
                 table = new HorizontalHeaderTable();
                 break;
-            case var __case_353_18_0
-                when object.Equals(__case_353_18_0, HorizontalMetricsTable.TableTag):
+            case HorizontalMetricsTable.TableTag:
                 table = new HorizontalMetricsTable();
                 break;
-            case var __case_356_18_0
-                when object.Equals(__case_356_18_0, IndexToLocationTable.TableTag):
+            case IndexToLocationTable.TableTag:
                 table = new IndexToLocationTable();
                 break;
-            case var __case_359_18_0
-                when object.Equals(__case_359_18_0, MaximumProfileTable.TableTag):
+            case MaximumProfileTable.TableTag:
                 table = new MaximumProfileTable();
                 break;
-            case var __case_362_18_0 when object.Equals(__case_362_18_0, NamingTable.TableTag):
+            case NamingTable.TableTag:
                 table = new NamingTable();
                 break;
-            case var __case_365_18_0
-                when object.Equals(__case_365_18_0, OS2WindowsMetricsTable.TableTag):
+            case OS2WindowsMetricsTable.TableTag:
                 table = new OS2WindowsMetricsTable();
                 break;
-            case var __case_368_18_0 when object.Equals(__case_368_18_0, PostScriptTable.TableTag):
+            case PostScriptTable.TableTag:
                 table = new PostScriptTable();
                 break;
-            case var __case_371_18_0
-                when object.Equals(__case_371_18_0, DigitalSignatureTable.TableTag):
+            case DigitalSignatureTable.TableTag:
                 table = new DigitalSignatureTable();
                 break;
-            case var __case_374_18_0 when object.Equals(__case_374_18_0, KerningTable.TableTag):
+            case KerningTable.TableTag:
                 table = new KerningTable();
                 break;
-            case var __case_377_18_0
-                when object.Equals(__case_377_18_0, VerticalHeaderTable.TableTag):
+            case VerticalHeaderTable.TableTag:
                 table = new VerticalHeaderTable();
                 break;
-            case var __case_380_18_0
-                when object.Equals(__case_380_18_0, VerticalMetricsTable.TableTag):
+            case VerticalMetricsTable.TableTag:
                 table = new VerticalMetricsTable();
                 break;
-            case var __case_383_18_0
-                when object.Equals(__case_383_18_0, VerticalOriginTable.TableTag):
+            case VerticalOriginTable.TableTag:
                 table = new VerticalOriginTable();
                 break;
-            case var __case_386_18_0
-                when object.Equals(__case_386_18_0, GlyphSubstitutionTable.TableTag):
+            case GlyphSubstitutionTable.TableTag:
                 table = new GlyphSubstitutionTable();
                 break;
             default:

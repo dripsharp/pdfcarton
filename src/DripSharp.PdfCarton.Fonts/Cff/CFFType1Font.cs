@@ -39,8 +39,8 @@ public class CFFType1Font : CFFFont, EncodedFont {
 
         readonly CFFType1Font outer;
 
-        internal PrivateType1CharStringReader(CFFType1Font __outer) {
-            this.outer = __outer;
+        internal PrivateType1CharStringReader(CFFType1Font outer) {
+            this.outer = outer;
         }
     }
 

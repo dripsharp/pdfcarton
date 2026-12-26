@@ -21,35 +21,23 @@ public abstract class PDAttributeObject : PDDictionaryWrapper {
         var owner = dictionary.GetNameAsString(COSName.O);
         if (owner != null) {
             switch (owner) {
-                case var __case_70_22_0
-                    when object.Equals(__case_70_22_0, PDUserAttributeObject.OwnerUserProperties):
+                case PDUserAttributeObject.OwnerUserProperties:
                     return new PDUserAttributeObject(dictionary);
-                case var __case_72_22_0
-                    when object.Equals(__case_72_22_0, PDListAttributeObject.OwnerList):
+                case PDListAttributeObject.OwnerList:
                     return new PDListAttributeObject(dictionary);
-                case var __case_74_22_0
-                    when object.Equals(__case_74_22_0, PDPrintFieldAttributeObject.OwnerPrintField):
+                case PDPrintFieldAttributeObject.OwnerPrintField:
                     return new PDPrintFieldAttributeObject(dictionary);
-                case var __case_76_22_0
-                    when object.Equals(__case_76_22_0, PDTableAttributeObject.OwnerTable):
+                case PDTableAttributeObject.OwnerTable:
                     return new PDTableAttributeObject(dictionary);
-                case var __case_78_22_0
-                    when object.Equals(__case_78_22_0, PDLayoutAttributeObject.OwnerLayout):
+                case PDLayoutAttributeObject.OwnerLayout:
                     return new PDLayoutAttributeObject(dictionary);
-                case var __case_80_22_0
-                    when object.Equals(__case_80_22_0, PDExportFormatAttributeObject.OwnerXml100):
-                case var __case_81_22_0
-                    when object.Equals(__case_81_22_0, PDExportFormatAttributeObject.OwnerHtml320):
-                case var __case_82_22_0
-                    when object.Equals(__case_82_22_0, PDExportFormatAttributeObject.OwnerHtml401):
-                case var __case_83_22_0
-                    when object.Equals(__case_83_22_0, PDExportFormatAttributeObject.OwnerOeb100):
-                case var __case_84_22_0
-                    when object.Equals(__case_84_22_0, PDExportFormatAttributeObject.OwnerRtf105):
-                case var __case_85_22_0
-                    when object.Equals(__case_85_22_0, PDExportFormatAttributeObject.OwnerCss100):
-                case var __case_86_22_0
-                    when object.Equals(__case_86_22_0, PDExportFormatAttributeObject.OwnerCss200):
+                case PDExportFormatAttributeObject.OwnerXml100:
+                case PDExportFormatAttributeObject.OwnerHtml320:
+                case PDExportFormatAttributeObject.OwnerHtml401:
+                case PDExportFormatAttributeObject.OwnerOeb100:
+                case PDExportFormatAttributeObject.OwnerRtf105:
+                case PDExportFormatAttributeObject.OwnerCss100:
+                case PDExportFormatAttributeObject.OwnerCss200:
                     return new PDExportFormatAttributeObject(dictionary);
                 default:
                     break;

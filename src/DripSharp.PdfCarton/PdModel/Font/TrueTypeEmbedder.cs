@@ -150,20 +150,14 @@ abstract class TrueTypeEmbedder : Subsetter {
         var fsSelection = os2.FsSelection;
         fd.IsItalic = (fsSelection & (ITALIC | OBLIQUE)) != 0;
         switch (os2.FamilyClass) {
-            case var __case_218_18_0
-                when __case_218_18_0 == OS2WindowsMetricsTable.FamilyClassClaredonSerifs:
-            case var __case_219_18_0
-                when __case_219_18_0 == OS2WindowsMetricsTable.FamilyClassFreeformSerifs:
-            case var __case_220_18_0
-                when __case_220_18_0 == OS2WindowsMetricsTable.FamilyClassModernSerifs:
-            case var __case_221_18_0
-                when __case_221_18_0 == OS2WindowsMetricsTable.FamilyClassOldstyleSerifs:
-            case var __case_222_18_0
-                when __case_222_18_0 == OS2WindowsMetricsTable.FamilyClassSlabSerifs:
+            case OS2WindowsMetricsTable.FamilyClassClaredonSerifs:
+            case OS2WindowsMetricsTable.FamilyClassFreeformSerifs:
+            case OS2WindowsMetricsTable.FamilyClassModernSerifs:
+            case OS2WindowsMetricsTable.FamilyClassOldstyleSerifs:
+            case OS2WindowsMetricsTable.FamilyClassSlabSerifs:
                 fd.IsSerif = true;
                 break;
-            case var __case_225_18_0
-                when __case_225_18_0 == OS2WindowsMetricsTable.FamilyClassScripts:
+            case OS2WindowsMetricsTable.FamilyClassScripts:
                 fd.IsScript = true;
                 break;
             default:

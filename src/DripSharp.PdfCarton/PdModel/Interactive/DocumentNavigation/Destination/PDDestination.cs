@@ -23,30 +23,22 @@ public abstract class PDDestination : PDDestinationOrAction {
                 var type = (COSName)array.GetObject(1);
                 var typeString = type.Value;
                 switch (typeString) {
-                    case var __case_62_22_0
-                        when object.Equals(__case_62_22_0, PDPageFitDestination.Type):
-                    case var __case_63_22_0
-                        when object.Equals(__case_63_22_0, PDPageFitDestination.TypeBounded):
+                    case PDPageFitDestination.Type:
+                    case PDPageFitDestination.TypeBounded:
                         retval = new PDPageFitDestination(array);
                         break;
-                    case var __case_66_22_0
-                        when object.Equals(__case_66_22_0, PDPageFitHeightDestination.Type):
-                    case var __case_67_22_0
-                        when object.Equals(__case_67_22_0, PDPageFitHeightDestination.TypeBounded):
+                    case PDPageFitHeightDestination.Type:
+                    case PDPageFitHeightDestination.TypeBounded:
                         retval = new PDPageFitHeightDestination(array);
                         break;
-                    case var __case_70_22_0
-                        when object.Equals(__case_70_22_0, PDPageFitRectangleDestination.Type):
+                    case PDPageFitRectangleDestination.Type:
                         retval = new PDPageFitRectangleDestination(array);
                         break;
-                    case var __case_73_22_0
-                        when object.Equals(__case_73_22_0, PDPageFitWidthDestination.Type):
-                    case var __case_74_22_0
-                        when object.Equals(__case_74_22_0, PDPageFitWidthDestination.TypeBounded):
+                    case PDPageFitWidthDestination.Type:
+                    case PDPageFitWidthDestination.TypeBounded:
                         retval = new PDPageFitWidthDestination(array);
                         break;
-                    case var __case_77_22_0
-                        when object.Equals(__case_77_22_0, PDPageXYZDestination.Type):
+                    case PDPageXYZDestination.Type:
                         retval = new PDPageXYZDestination(array);
                         break;
                     default:

@@ -355,8 +355,8 @@ public class CFFParserTest {
     internal class PathRunner {
         internal readonly CountdownEvent latch = null;
 
-        internal PathRunner(CountdownEvent latch, CFFParserTest __outer) {
-            this.outer = __outer;
+        internal PathRunner(CountdownEvent latch, CFFParserTest outer) {
+            this.outer = outer;
 
             this.latch = latch;
         }

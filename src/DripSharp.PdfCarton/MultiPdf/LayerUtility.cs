@@ -105,7 +105,7 @@ public class LayerUtility {
             mediaBox.LowerLeftY - viewBox.LowerLeftY
         );
         switch (rotation) {
-            case var __case_195_14_0 when __case_195_14_0 == 90:
+            case 90:
                 DrawingHelpers.ScaleInPlace(
                     ref at,
                     viewBox.Width / viewBox.Height,
@@ -114,11 +114,11 @@ public class LayerUtility {
                 DrawingHelpers.TranslateInPlace(ref at, 0, viewBox.Width);
                 DrawingHelpers.QuadrantRotateInPlace(ref at, 3);
                 break;
-            case var __case_200_14_0 when __case_200_14_0 == 180:
+            case 180:
                 DrawingHelpers.TranslateInPlace(ref at, viewBox.Width, viewBox.Height);
                 DrawingHelpers.QuadrantRotateInPlace(ref at, 2);
                 break;
-            case var __case_204_14_0 when __case_204_14_0 == 270:
+            case 270:
                 DrawingHelpers.ScaleInPlace(
                     ref at,
                     viewBox.Width / viewBox.Height,

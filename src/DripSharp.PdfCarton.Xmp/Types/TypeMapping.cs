@@ -471,25 +471,25 @@ public sealed class TypeMapping {
     }
 
     sealed class Anonymous_531_16 : PropertyType {
-        readonly Types __capture_0;
+        readonly Types capture;
 
-        readonly Cardinality __capture_1;
+        readonly Cardinality capture2;
 
-        public Anonymous_531_16(Types __capture_0, Cardinality __capture_1) {
-            this.__capture_0 = __capture_0;
-            this.__capture_1 = __capture_1;
+        public Anonymous_531_16(Types capture, Cardinality capture2) {
+            this.capture = capture;
+            this.capture2 = capture2;
         }
 
         public Type AnnotationType => null;
 
-        public Types Type => this.__capture_0;
+        public Types Type => this.capture;
 
         public Cardinality Card() {
-            return this.__capture_1;
+            return this.capture2;
         }
 
         public override string ToString() {
-            return $"{{type: {this.__capture_0}, card: {this.__capture_1}}}";
+            return $"{{type: {this.capture}, card: {this.capture2}}}";
         }
     }
 }

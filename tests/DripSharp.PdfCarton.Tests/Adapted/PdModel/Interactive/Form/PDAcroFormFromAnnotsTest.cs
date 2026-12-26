@@ -275,9 +275,9 @@ public class PDAcroFormFromAnnotsTest {
     }
 
     internal class CreateFieldsFixup : AbstractFixup {
-        internal CreateFieldsFixup(PDDocument document, PDAcroFormFromAnnotsTest __outer)
+        internal CreateFieldsFixup(PDDocument document, PDAcroFormFromAnnotsTest outer)
             : base(document) {
-            this.outer = __outer;
+            this.outer = outer;
         }
 
         public override void Apply() {

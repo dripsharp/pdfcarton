@@ -169,13 +169,13 @@ public sealed class CCITTFactory {
                 var count = Readlong(endianess, reader);
                 int val;
                 switch (type) {
-                    case var __case_313_26_0 when __case_313_26_0 == 1:
+                    case 1:
                         val = reader.Read();
                         reader.Read();
                         reader.Read();
                         reader.Read();
                         break;
-                    case var __case_319_26_0 when __case_319_26_0 == 3:
+                    case 3:
                         val = Readshort(endianess, reader);
                         reader.Read();
                         reader.Read();
@@ -185,15 +185,15 @@ public sealed class CCITTFactory {
                         break;
                 }
                 switch (tag) {
-                    case var __case_330_26_0 when __case_330_26_0 == 256: {
+                    case 256: {
                         @params.SetInt(COSName.Columns, val);
                         break;
                     }
-                    case var __case_335_26_0 when __case_335_26_0 == 257: {
+                    case 257: {
                         @params.SetInt(COSName.Rows, val);
                         break;
                     }
-                    case var __case_340_26_0 when __case_340_26_0 == 259: {
+                    case 259: {
                         if (val == 4) {
                             k = -1;
                         }
@@ -202,38 +202,38 @@ public sealed class CCITTFactory {
                         }
                         break;
                     }
-                    case var __case_352_26_0 when __case_352_26_0 == 262: {
+                    case 262: {
                         if (val == 1) {
                             @params.SetBoolean(COSName.BlackIs1, true);
                         }
                         break;
                     }
-                    case var __case_360_26_0 when __case_360_26_0 == 266: {
+                    case 266: {
                         if (val != 1 && val != 2) {
                             throw new IOException($"FillOrder {val} is not supported");
                         }
                         fillorder = val;
                         break;
                     }
-                    case var __case_370_26_0 when __case_370_26_0 == 273: {
+                    case 273: {
                         if (count == 1) {
                             dataoffset = val;
                         }
                         break;
                     }
-                    case var __case_378_26_0 when __case_378_26_0 == 274: {
+                    case 274: {
                         if (val != 1) {
                             throw new IOException($"Orientation {val} is not supported");
                         }
                         break;
                     }
-                    case var __case_387_26_0 when __case_387_26_0 == 279: {
+                    case 279: {
                         if (count == 1) {
                             datalength = val;
                         }
                         break;
                     }
-                    case var __case_395_26_0 when __case_395_26_0 == 292: {
+                    case 292: {
                         if ((val & 1) != 0) {
                             k = 50;
                         }
@@ -245,13 +245,13 @@ public sealed class CCITTFactory {
                         }
                         break;
                     }
-                    case var __case_413_26_0 when __case_413_26_0 == 324: {
+                    case 324: {
                         if (count == 1) {
                             dataoffset = val;
                         }
                         break;
                     }
-                    case var __case_421_26_0 when __case_421_26_0 == 325: {
+                    case 325: {
                         if (count == 1) {
                             datalength = val;
                         }

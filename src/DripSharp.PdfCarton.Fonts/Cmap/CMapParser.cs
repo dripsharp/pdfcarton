@@ -113,21 +113,21 @@ public class CMapParser {
 
     void ParseLiteralName(LiteralName literal, RandomAccessRead randomAccessRead, CMap result) {
         switch (literal.name) {
-            case var __case_154_18_0 when object.Equals(__case_154_18_0, "WMode"): {
+            case "WMode": {
                 var next = ParseNextToken(randomAccessRead);
                 if (next is int) {
                     result.WMode = ((int?)next).Value;
                 }
                 break;
             }
-            case var __case_163_18_0 when object.Equals(__case_163_18_0, "CMapName"): {
+            case "CMapName": {
                 var next = ParseNextToken(randomAccessRead);
                 if (next is LiteralName) {
                     result.Name = ((LiteralName)next).name;
                 }
                 break;
             }
-            case var __case_172_18_0 when object.Equals(__case_172_18_0, "CMapVersion"): {
+            case "CMapVersion": {
                 var next = ParseNextToken(randomAccessRead);
                 if (next is IConvertible) {
                     result.Version = JavaCompat.StringValueOf(next);
@@ -138,28 +138,28 @@ public class CMapParser {
                 }
                 break;
             }
-            case var __case_185_18_0 when object.Equals(__case_185_18_0, "CMapType"): {
+            case "CMapType": {
                 var next = ParseNextToken(randomAccessRead);
                 if (next is int) {
                     result.Type = ((int?)next).Value;
                 }
                 break;
             }
-            case var __case_194_18_0 when object.Equals(__case_194_18_0, "Registry"): {
+            case "Registry": {
                 var next = ParseNextToken(randomAccessRead);
                 if (next is string) {
                     result.Registry = (string)next;
                 }
                 break;
             }
-            case var __case_203_18_0 when object.Equals(__case_203_18_0, "Ordering"): {
+            case "Ordering": {
                 var next = ParseNextToken(randomAccessRead);
                 if (next is string) {
                     result.Ordering = (string)next;
                 }
                 break;
             }
-            case var __case_212_18_0 when object.Equals(__case_212_18_0, "Supplement"): {
+            case "Supplement": {
                 var next = ParseNextToken(randomAccessRead);
                 if (next is int) {
                     result.Supplement = ((int?)next).Value;
@@ -371,37 +371,37 @@ public class CMapParser {
             nextByte = randomAccessRead.Read();
         }
         switch (nextByte) {
-            case var __case_496_14_0 when __case_496_14_0 == '%':
+            case '%':
                 return ReadLine(randomAccessRead, nextByte);
-            case var __case_498_14_0 when __case_498_14_0 == '(':
+            case '(':
                 return ReadString(randomAccessRead);
-            case var __case_500_14_0 when __case_500_14_0 == '>':
+            case '>':
                 if (randomAccessRead.Read() == (int)'>') {
                     return MARK_END_OF_DICTIONARY;
                 } else {
                     throw new IOException("Error: expected the end of a dictionary.");
                 }
-            case var __case_509_14_0 when __case_509_14_0 == ']':
+            case ']':
                 return MARK_END_OF_ARRAY;
-            case var __case_511_14_0 when __case_511_14_0 == '[':
+            case '[':
                 return ReadArray(randomAccessRead);
-            case var __case_513_14_0 when __case_513_14_0 == '<':
+            case '<':
                 return ReadDictionary(randomAccessRead);
-            case var __case_515_14_0 when __case_515_14_0 == '/':
+            case '/':
                 return ReadLiteralName(randomAccessRead);
-            case var __case_517_14_0 when __case_517_14_0 == -1: {
+            case -1: {
                 break;
             }
-            case var __case_522_14_0 when __case_522_14_0 == '0':
-            case var __case_523_14_0 when __case_523_14_0 == '1':
-            case var __case_524_14_0 when __case_524_14_0 == '2':
-            case var __case_525_14_0 when __case_525_14_0 == '3':
-            case var __case_526_14_0 when __case_526_14_0 == '4':
-            case var __case_527_14_0 when __case_527_14_0 == '5':
-            case var __case_528_14_0 when __case_528_14_0 == '6':
-            case var __case_529_14_0 when __case_529_14_0 == '7':
-            case var __case_530_14_0 when __case_530_14_0 == '8':
-            case var __case_531_14_0 when __case_531_14_0 == '9':
+            case '0':
+            case '1':
+            case '2':
+            case '3':
+            case '4':
+            case '5':
+            case '6':
+            case '7':
+            case '8':
+            case '9':
                 return ReadNumber(randomAccessRead, nextByte);
             default:
                 return ReadOperator(randomAccessRead, nextByte);
@@ -563,7 +563,7 @@ public class CMapParser {
                 }
                 JavaCompat.CompoundAssign(
                     ref this.tokenParserByteBuffer[bufferIndex],
-                    __dripsharpValue_743_17_0 => (byte)(__dripsharpValue_743_17_0 + intValue)
+                    value2 => (byte)(value2 + intValue)
                 );
                 theNextByte = randomAccessRead.Read();
             }
@@ -583,10 +583,10 @@ public class CMapParser {
 
     static bool IsWhitespaceOrEOF(int aByte) {
         switch (aByte) {
-            case var __case_767_14_0 when __case_767_14_0 == -1:
-            case var __case_768_14_0 when __case_768_14_0 == 32:
-            case var __case_769_14_0 when __case_769_14_0 == 13:
-            case var __case_770_14_0 when __case_770_14_0 == 10:
+            case -1:
+            case 32:
+            case 13:
+            case 10:
                 return true;
             default:
                 return false;
@@ -595,16 +595,16 @@ public class CMapParser {
 
     static bool IsDelimiter(int aByte) {
         switch (aByte) {
-            case var __case_782_18_0 when __case_782_18_0 == '(':
-            case var __case_783_18_0 when __case_783_18_0 == ')':
-            case var __case_784_18_0 when __case_784_18_0 == '<':
-            case var __case_785_18_0 when __case_785_18_0 == '>':
-            case var __case_786_18_0 when __case_786_18_0 == '[':
-            case var __case_787_18_0 when __case_787_18_0 == ']':
-            case var __case_788_18_0 when __case_788_18_0 == '{':
-            case var __case_789_18_0 when __case_789_18_0 == '}':
-            case var __case_790_18_0 when __case_790_18_0 == '/':
-            case var __case_791_18_0 when __case_791_18_0 == '%':
+            case '(':
+            case ')':
+            case '<':
+            case '>':
+            case '[':
+            case ']':
+            case '{':
+            case '}':
+            case '/':
+            case '%':
                 return true;
             default:
                 return false;

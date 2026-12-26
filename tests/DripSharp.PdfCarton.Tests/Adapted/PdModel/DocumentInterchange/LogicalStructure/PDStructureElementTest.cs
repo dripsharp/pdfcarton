@@ -96,8 +96,8 @@ public class PDStructureElementTest {
         ISet<string> classSet
     ) {
         if (@base is COSArray) {
-            foreach (var __foreachValue_base2 in (COSArray)@base) {
-                var base2 = __foreachValue_base2;
+            foreach (var baseValue in (COSArray)@base) {
+                var base2 = baseValue;
                 {
                     if (base2 is COSObject) {
                         base2 = ((COSObject)base2).GetObject();

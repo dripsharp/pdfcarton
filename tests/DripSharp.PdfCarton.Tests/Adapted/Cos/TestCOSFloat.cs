@@ -59,8 +59,8 @@ public class TestCOSFloat : TestCOSNumber {
 
         readonly TestCOSFloat outer;
 
-        internal BaseTester(TestCOSFloat __outer) {
-            this.outer = __outer;
+        internal BaseTester(TestCOSFloat outer) {
+            this.outer = outer;
         }
     }
 
@@ -71,8 +71,8 @@ public class TestCOSFloat : TestCOSNumber {
     sealed class Anonymous_107_9 : BaseTester {
         readonly TestCOSFloat outer;
 
-        public Anonymous_107_9(TestCOSFloat __outer) : base(__outer) {
-            this.outer = __outer;
+        public Anonymous_107_9(TestCOSFloat outer) : base(outer) {
+            this.outer = outer;
         }
 
         internal override void RunTest(float num) {
@@ -114,8 +114,8 @@ public class TestCOSFloat : TestCOSNumber {
 
         readonly TestCOSFloat outer;
 
-        internal HashCodeTester(TestCOSFloat __outer) : base(__outer) {
-            this.outer = __outer;
+        internal HashCodeTester(TestCOSFloat outer) : base(outer) {
+            this.outer = outer;
         }
     }
 
@@ -142,8 +142,8 @@ public class TestCOSFloat : TestCOSNumber {
 
         readonly TestCOSFloat outer;
 
-        internal FloatValueTester(TestCOSFloat __outer) : base(__outer) {
-            this.outer = __outer;
+        internal FloatValueTester(TestCOSFloat outer) : base(outer) {
+            this.outer = outer;
         }
     }
 
@@ -170,8 +170,8 @@ public class TestCOSFloat : TestCOSNumber {
 
         readonly TestCOSFloat outer;
 
-        internal IntValueTester(TestCOSFloat __outer) : base(__outer) {
-            this.outer = __outer;
+        internal IntValueTester(TestCOSFloat outer) : base(outer) {
+            this.outer = outer;
         }
     }
 
@@ -198,8 +198,8 @@ public class TestCOSFloat : TestCOSNumber {
 
         readonly TestCOSFloat outer;
 
-        internal LongValueTester(TestCOSFloat __outer) : base(__outer) {
-            this.outer = __outer;
+        internal LongValueTester(TestCOSFloat outer) : base(outer) {
+            this.outer = outer;
         }
     }
 
@@ -247,8 +247,8 @@ public class TestCOSFloat : TestCOSNumber {
 
         readonly TestCOSFloat outer;
 
-        internal AcceptTester(TestCOSFloat __outer) : base(__outer) {
-            this.outer = __outer;
+        internal AcceptTester(TestCOSFloat outer) : base(outer) {
+            this.outer = outer;
             this.outStream = new JavaByteArrayOutputStream();
             this.visitor = new COSWriter(this.outStream);
         }
@@ -261,8 +261,8 @@ public class TestCOSFloat : TestCOSNumber {
     internal class WritePDFTester : BaseTester {
         internal readonly JavaByteArrayOutputStream outStream;
 
-        internal WritePDFTester(TestCOSFloat __outer) : base(__outer) {
-            this.outer = __outer;
+        internal WritePDFTester(TestCOSFloat outer) : base(outer) {
+            this.outer = outer;
             this.outStream = new JavaByteArrayOutputStream();
 
             SetLoop(-1000, 3000, 200);

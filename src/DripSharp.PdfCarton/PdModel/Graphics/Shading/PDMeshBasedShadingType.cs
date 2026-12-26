@@ -89,17 +89,17 @@ public abstract class PDMeshBasedShadingType : PDShadingType4 {
                     list.Add(current);
                     flag = (byte)(mciis.ReadBits(bitsPerFlag) & 3);
                     switch (flag) {
-                        case var __case_128_30_0 when __case_128_30_0 == (byte)0:
+                        case (byte)0:
                             break;
-                        case var __case_130_30_0 when __case_130_30_0 == (byte)1:
+                        case (byte)1:
                             implicitEdge = current.GetFlag1Edge();
                             implicitCornerColor = current.GetFlag1Color();
                             break;
-                        case var __case_134_30_0 when __case_134_30_0 == (byte)2:
+                        case (byte)2:
                             implicitEdge = current.GetFlag2Edge();
                             implicitCornerColor = current.GetFlag2Color();
                             break;
-                        case var __case_138_30_0 when __case_138_30_0 == (byte)3:
+                        case (byte)3:
                             implicitEdge = current.GetFlag3Edge();
                             implicitCornerColor = current.GetFlag3Color();
                             break;

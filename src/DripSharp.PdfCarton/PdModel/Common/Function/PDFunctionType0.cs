@@ -124,13 +124,8 @@ public class PDFunctionType0 : PDFunction {
 
         internal readonly int numberOfOutputValues;
 
-        internal Rinterpol(
-            float[] input,
-            int[] inputPrev,
-            int[] inputNext,
-            PDFunctionType0 __outer
-        ) {
-            this.outer = __outer;
+        internal Rinterpol(float[] input, int[] inputPrev, int[] inputNext, PDFunctionType0 outer) {
+            this.outer = outer;
             this.numberOfOutputValues = this.outer.NumberOfOutputParameters;
 
             this.@in = input;
@@ -199,8 +194,7 @@ public class PDFunctionType0 : PDFunction {
             for (int i = dimension - 2; i >= 0; --i) {
                 JavaCompat.CompoundAssign(
                     ref sizeProduct,
-                    __dripsharpValue_361_17_0 =>
-                        JavaCompat.MultiplyAssign(ref __dripsharpValue_361_17_0, sizeValues[i])
+                    value2 => JavaCompat.MultiplyAssign(ref value2, sizeValues[i])
                 );
             }
             for (int i = dimension - 1; i >= 0; --i) {
@@ -208,10 +202,7 @@ public class PDFunctionType0 : PDFunction {
                 if (i - 1 >= 0) {
                     JavaCompat.CompoundAssign(
                         ref sizeProduct,
-                        __dripsharpValue_368_21_0 => JavaCompat.DivideAssign(
-                            ref __dripsharpValue_368_21_0,
-                            sizeValues[i - 1]
-                        )
+                        value3 => JavaCompat.DivideAssign(ref value3, sizeValues[i - 1])
                     );
                 }
             }

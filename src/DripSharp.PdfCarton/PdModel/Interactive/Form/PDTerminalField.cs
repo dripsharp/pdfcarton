@@ -68,10 +68,7 @@ public abstract class PDTerminalField : PDField {
                 var clrF = fdfField.ClearWidgetFieldFlags;
                 if (clrF != null) {
                     var clrFValue = JavaCompat.UnboxObject<int>(clrF);
-                    JavaCompat.CompoundAssign(
-                        ref clrFValue,
-                        __dripsharpValue_133_21_0 => (int)(__dripsharpValue_133_21_0 ^ 4294967295L)
-                    );
+                    JavaCompat.CompoundAssign(ref clrFValue, value => (int)(value ^ 4294967295L));
                     annotFlags = annotFlags & clrFValue;
                     widget.AnnotationFlags = annotFlags;
                 }

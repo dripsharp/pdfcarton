@@ -50,62 +50,43 @@ public abstract class PDAnnotation : COSObjectable {
                 return new PDAnnotationUnknown(annotDic);
             }
             switch (subtype) {
-                case var __case_119_22_0
-                    when object.Equals(__case_119_22_0, PDAnnotationFileAttachment.SubType):
+                case PDAnnotationFileAttachment.SubType:
                     return new PDAnnotationFileAttachment(annotDic);
-                case var __case_121_22_0
-                    when object.Equals(__case_121_22_0, PDAnnotationLine.SubType):
+                case PDAnnotationLine.SubType:
                     return new PDAnnotationLine(annotDic);
-                case var __case_123_22_0
-                    when object.Equals(__case_123_22_0, PDAnnotationLink.SubType):
+                case PDAnnotationLink.SubType:
                     return new PDAnnotationLink(annotDic);
-                case var __case_125_22_0
-                    when object.Equals(__case_125_22_0, PDAnnotationPopup.SubType):
+                case PDAnnotationPopup.SubType:
                     return new PDAnnotationPopup(annotDic);
-                case var __case_127_22_0
-                    when object.Equals(__case_127_22_0, PDAnnotationRubberStamp.SubType):
+                case PDAnnotationRubberStamp.SubType:
                     return new PDAnnotationRubberStamp(annotDic);
-                case var __case_129_22_0
-                    when object.Equals(__case_129_22_0, PDAnnotationSquare.SubType):
+                case PDAnnotationSquare.SubType:
                     return new PDAnnotationSquare(annotDic);
-                case var __case_131_22_0
-                    when object.Equals(__case_131_22_0, PDAnnotationCircle.SubType):
+                case PDAnnotationCircle.SubType:
                     return new PDAnnotationCircle(annotDic);
-                case var __case_133_22_0
-                    when object.Equals(__case_133_22_0, PDAnnotationPolygon.SubType):
+                case PDAnnotationPolygon.SubType:
                     return new PDAnnotationPolygon(annotDic);
-                case var __case_135_22_0
-                    when object.Equals(__case_135_22_0, PDAnnotationPolyline.SubType):
+                case PDAnnotationPolyline.SubType:
                     return new PDAnnotationPolyline(annotDic);
-                case var __case_137_22_0
-                    when object.Equals(__case_137_22_0, PDAnnotationInk.SubType):
+                case PDAnnotationInk.SubType:
                     return new PDAnnotationInk(annotDic);
-                case var __case_139_22_0
-                    when object.Equals(__case_139_22_0, PDAnnotationText.SubType):
+                case PDAnnotationText.SubType:
                     return new PDAnnotationText(annotDic);
-                case var __case_141_22_0
-                    when object.Equals(__case_141_22_0, PDAnnotationHighlight.SubType):
+                case PDAnnotationHighlight.SubType:
                     return new PDAnnotationHighlight(annotDic);
-                case var __case_143_22_0
-                    when object.Equals(__case_143_22_0, PDAnnotationUnderline.SubType):
+                case PDAnnotationUnderline.SubType:
                     return new PDAnnotationUnderline(annotDic);
-                case var __case_145_22_0
-                    when object.Equals(__case_145_22_0, PDAnnotationStrikeout.SubType):
+                case PDAnnotationStrikeout.SubType:
                     return new PDAnnotationStrikeout(annotDic);
-                case var __case_147_22_0
-                    when object.Equals(__case_147_22_0, PDAnnotationSquiggly.SubType):
+                case PDAnnotationSquiggly.SubType:
                     return new PDAnnotationSquiggly(annotDic);
-                case var __case_149_22_0
-                    when object.Equals(__case_149_22_0, PDAnnotationWidget.SubType):
+                case PDAnnotationWidget.SubType:
                     return new PDAnnotationWidget(annotDic);
-                case var __case_151_22_0
-                    when object.Equals(__case_151_22_0, PDAnnotationFreeText.SubType):
+                case PDAnnotationFreeText.SubType:
                     return new PDAnnotationFreeText(annotDic);
-                case var __case_153_22_0
-                    when object.Equals(__case_153_22_0, PDAnnotationCaret.SubType):
+                case PDAnnotationCaret.SubType:
                     return new PDAnnotationCaret(annotDic);
-                case var __case_155_22_0
-                    when object.Equals(__case_155_22_0, PDAnnotationSound.SubType):
+                case PDAnnotationSound.SubType:
                     return new PDAnnotationSound(annotDic);
                 default:
                     LOG.LogDebug("Unknown or unsupported annotation subtype {Subtype}", subtype);
@@ -337,13 +318,13 @@ public abstract class PDAnnotation : COSObjectable {
         if (cs != null) {
             PDColorSpace colorSpace = null;
             switch (cs.Count) {
-                case var __case_819_18_0 when __case_819_18_0 == 1:
+                case 1:
                     colorSpace = PDDeviceGray.Instance;
                     break;
-                case var __case_822_18_0 when __case_822_18_0 == 3:
+                case 3:
                     colorSpace = PDDeviceRGB.Instance;
                     break;
-                case var __case_825_18_0 when __case_825_18_0 == 4:
+                case 4:
                     colorSpace = PDDeviceCMYK.Instance;
                     break;
                 default:

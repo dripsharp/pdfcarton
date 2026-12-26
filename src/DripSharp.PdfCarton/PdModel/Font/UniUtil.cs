@@ -15,11 +15,11 @@ sealed class UniUtil {
     internal static string GetUniNameOfCodePoint(int codePoint) {
         var hex = JavaCompat.ToStringRadix(codePoint, 16).ToUpperInvariant();
         switch (hex.Length) {
-            case var __case_37_18_0 when __case_37_18_0 == 1:
+            case 1:
                 return $"uni000{hex}";
-            case var __case_39_18_0 when __case_39_18_0 == 2:
+            case 2:
                 return $"uni00{hex}";
-            case var __case_41_18_0 when __case_41_18_0 == 3:
+            case 3:
                 return $"uni0{hex}";
             default:
                 return $"uni{hex}";

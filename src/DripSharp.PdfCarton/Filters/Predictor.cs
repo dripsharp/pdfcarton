@@ -31,7 +31,7 @@ public sealed class Predictor {
         var bytesPerPixel = (bitsPerPixel + 7) / 8;
         var rowlength = actline.Length;
         switch (predictor) {
-            case var __case_61_18_0 when __case_61_18_0 == 2:
+            case 2:
                 if (bitsPerComponent == 8) {
                     for (int p = bytesPerPixel; p < rowlength; p++) {
                         var sub = (int)actline[p];
@@ -65,14 +65,12 @@ public sealed class Predictor {
                             if ((sub + left & 1) == 0) {
                                 JavaCompat.CompoundAssign(
                                     ref actline[p],
-                                    __dripsharpValue_115_33_0 =>
-                                        (byte)((sbyte)__dripsharpValue_115_33_0 & ~(1 << bit))
+                                    value2 => (byte)((sbyte)value2 & ~(1 << bit))
                                 );
                             } else {
                                 JavaCompat.CompoundAssign(
                                     ref actline[p],
-                                    __dripsharpValue_120_33_0 =>
-                                        (byte)(__dripsharpValue_120_33_0 | (1 << bit))
+                                    value3 => (byte)(value3 | (1 << bit))
                                 );
                             }
                         }
@@ -95,23 +93,23 @@ public sealed class Predictor {
                     );
                 }
                 break;
-            case var __case_140_18_0 when __case_140_18_0 == 10:
+            case 10:
                 break;
-            case var __case_144_18_0 when __case_144_18_0 == 11:
+            case 11:
                 for (int p = bytesPerPixel; p < rowlength; p++) {
                     int sub = (sbyte)actline[p];
                     int left = (sbyte)actline[p - bytesPerPixel];
                     actline[p] = (byte)(sub + left);
                 }
                 break;
-            case var __case_153_18_0 when __case_153_18_0 == 12:
+            case 12:
                 for (int p = 0; p < rowlength; p++) {
                     var up = (int)actline[p];
                     var prior = (int)lastline[p];
                     actline[p] = (byte)(up + prior & 255);
                 }
                 break;
-            case var __case_162_18_0 when __case_162_18_0 == 13:
+            case 13:
                 for (int p = 0; p < rowlength; p++) {
                     var avg = (int)actline[p];
                     int left = p - bytesPerPixel >= 0 ? (int)actline[p - bytesPerPixel] : 0;
@@ -119,7 +117,7 @@ public sealed class Predictor {
                     actline[p] = (byte)(avg + (left + up) / 2 & 255);
                 }
                 break;
-            case var __case_172_18_0 when __case_172_18_0 == 14:
+            case 14:
                 for (int p = 0; p < rowlength; p++) {
                     var paeth = (int)actline[p];
                     int a = p - bytesPerPixel >= 0 ? (int)actline[p - bytesPerPixel] : 0;

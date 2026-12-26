@@ -27,27 +27,27 @@ public abstract class FontInfo {
         get {
             var usWeightClass = WeightClass;
             switch (usWeightClass) {
-                case var __case_82_18_0 when __case_82_18_0 == -1:
+                case -1:
                     return 0;
-                case var __case_83_18_0 when __case_83_18_0 == 0:
+                case 0:
                     return 0;
-                case var __case_84_18_0 when __case_84_18_0 == 100:
+                case 100:
                     return 2;
-                case var __case_85_18_0 when __case_85_18_0 == 200:
+                case 200:
                     return 3;
-                case var __case_86_18_0 when __case_86_18_0 == 300:
+                case 300:
                     return 4;
-                case var __case_87_18_0 when __case_87_18_0 == 400:
+                case 400:
                     return 5;
-                case var __case_88_18_0 when __case_88_18_0 == 500:
+                case 500:
                     return 6;
-                case var __case_89_18_0 when __case_89_18_0 == 600:
+                case 600:
                     return 7;
-                case var __case_90_18_0 when __case_90_18_0 == 700:
+                case 700:
                     return 8;
-                case var __case_91_18_0 when __case_91_18_0 == 800:
+                case 800:
                     return 9;
-                case var __case_92_18_0 when __case_92_18_0 == 900:
+                case 900:
                     return 10;
                 default:
                     return 0;

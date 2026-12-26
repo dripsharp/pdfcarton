@@ -38,13 +38,13 @@ public class PDFileAttachmentAppearanceHandler : PDAbstractAppearanceHandler {
                 annotation.GetNormalAppearanceStream().BBox = new PDRectangle(size, size);
                 var attachmentName = annotation.AttachmentName;
                 switch (attachmentName) {
-                    case var __case_72_22_0 when object.Equals(__case_72_22_0, "Paperclip"):
+                    case "Paperclip":
                         DrawPaperclip(contentStream);
                         break;
-                    case var __case_75_22_0 when object.Equals(__case_75_22_0, "Graph"):
+                    case "Graph":
                         DrawGraph(contentStream);
                         break;
-                    case var __case_78_22_0 when object.Equals(__case_78_22_0, "Tag"):
+                    case "Tag":
                         DrawTag(contentStream);
                         break;
                     default:

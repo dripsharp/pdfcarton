@@ -122,17 +122,17 @@ public sealed class Parser {
         internal State NextState() {
             var ch = CurrentChar();
             switch (ch) {
-                case var __case_178_18_0 when __case_178_18_0 == CR:
-                case var __case_179_18_0 when __case_179_18_0 == LF:
-                case var __case_180_18_0 when __case_180_18_0 == FF:
+                case CR:
+                case LF:
+                case FF:
                     this.state = State.Newline;
                     break;
-                case var __case_183_18_0 when __case_183_18_0 == NUL:
-                case var __case_184_18_0 when __case_184_18_0 == TAB:
-                case var __case_185_18_0 when __case_185_18_0 == SPACE:
+                case NUL:
+                case TAB:
+                case SPACE:
                     this.state = State.Whitespace;
                     break;
-                case var __case_188_18_0 when __case_188_18_0 == '%':
+                case '%':
                     this.state = State.Comment;
                     break;
                 default:
@@ -180,16 +180,16 @@ public sealed class Parser {
             while (HasMore) {
                 var ch = NextChar();
                 switch (ch) {
-                    case var __case_244_22_0 when __case_244_22_0 == NUL:
-                    case var __case_245_22_0 when __case_245_22_0 == TAB:
-                    case var __case_246_22_0 when __case_246_22_0 == SPACE:
+                    case NUL:
+                    case TAB:
+                    case SPACE:
                         this.buffer.Append(ch);
                         break;
                     default:
-                        goto __java_break_0;
+                        goto done;
                 }
             }
-            __java_break_0:
+            done:
             ;
             this.handler.Whitespace(this.buffer.ToString());
         }
@@ -200,16 +200,16 @@ public sealed class Parser {
             while (HasMore) {
                 var ch = NextChar();
                 switch (ch) {
-                    case var __case_266_22_0 when __case_266_22_0 == CR:
-                    case var __case_267_22_0 when __case_267_22_0 == LF:
-                    case var __case_268_22_0 when __case_268_22_0 == FF:
-                        goto __java_break_0;
+                    case CR:
+                    case LF:
+                    case FF:
+                        goto done;
                     default:
                         this.buffer.Append(ch);
                         break;
                 }
             }
-            __java_break_0:
+            done:
             ;
             this.handler.Comment(this.buffer.ToString());
         }
@@ -219,8 +219,8 @@ public sealed class Parser {
             var ch = CurrentChar();
             this.buffer.Append(ch);
             switch (ch) {
-                case var __case_285_18_0 when __case_285_18_0 == '{':
-                case var __case_286_18_0 when __case_286_18_0 == '}':
+                case '{':
+                case '}':
                     this.handler.Token(this.buffer.ToString());
                     NextChar();
                     return;
@@ -230,22 +230,22 @@ public sealed class Parser {
             while (HasMore) {
                 ch = NextChar();
                 switch (ch) {
-                    case var __case_299_22_0 when __case_299_22_0 == NUL:
-                    case var __case_300_22_0 when __case_300_22_0 == TAB:
-                    case var __case_301_22_0 when __case_301_22_0 == SPACE:
-                    case var __case_302_22_0 when __case_302_22_0 == CR:
-                    case var __case_303_22_0 when __case_303_22_0 == LF:
-                    case var __case_304_22_0 when __case_304_22_0 == FF:
-                    case var __case_305_22_0 when __case_305_22_0 == EOT:
-                    case var __case_306_22_0 when __case_306_22_0 == '{':
-                    case var __case_307_22_0 when __case_307_22_0 == '}':
-                        goto __java_break_0;
+                    case NUL:
+                    case TAB:
+                    case SPACE:
+                    case CR:
+                    case LF:
+                    case FF:
+                    case EOT:
+                    case '{':
+                    case '}':
+                        goto done;
                     default:
                         this.buffer.Append(ch);
                         break;
                 }
             }
-            __java_break_0:
+            done:
             ;
             this.handler.Token(this.buffer.ToString());
         }

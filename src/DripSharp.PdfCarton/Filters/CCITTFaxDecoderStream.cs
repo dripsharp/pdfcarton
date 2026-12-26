@@ -59,22 +59,19 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
         this.changesReferenceRow = new int[(columns + 2)];
         this.changesCurrentRow = new int[(columns + 2)];
         switch (type) {
-            case var __case_102_18_0
-                when __case_102_18_0 == TIFFExtensionStatics.CompressionCcittModifiedHuffmanRle:
+            case TIFFExtensionStatics.CompressionCcittModifiedHuffmanRle:
                 this.optionByteAligned = byteAligned;
                 this.optionG32D = false;
                 this.optionG3Fill = false;
                 this.optionUncompressed = false;
                 break;
-            case var __case_108_18_0
-                when __case_108_18_0 == TIFFExtensionStatics.CompressionCcittT4:
+            case TIFFExtensionStatics.CompressionCcittT4:
                 this.optionByteAligned = byteAligned;
                 this.optionG32D = (options & TIFFExtensionStatics.Group3opt2dencoding) != 0;
                 this.optionG3Fill = (options & TIFFExtensionStatics.Group3optFillbits) != 0;
                 this.optionUncompressed = (options & TIFFExtensionStatics.Group3optUncompressed) != 0;
                 break;
-            case var __case_114_18_0
-                when __case_114_18_0 == TIFFExtensionStatics.CompressionCcittT6:
+            case TIFFExtensionStatics.CompressionCcittT6:
                 this.optionByteAligned = byteAligned;
                 this.optionG32D = false;
                 this.optionG3Fill = false;
@@ -132,11 +129,11 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
             while (true) {
                 n = n.Walk(ReadBit());
                 if (n == null) {
-                    goto __java_continue_0;
+                    goto next2;
                 } else {
                     if (n.isLeaf) {
                         switch (n.value) {
-                            case var __case_197_30_0 when __case_197_30_0 == VALUE_HMODE:
+                            case VALUE_HMODE:
                                 int runLength;
                                 runLength = DecodeRun(white ? whiteRunTree : blackRunTree);
                                 index += runLength;
@@ -145,7 +142,7 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
                                 index += runLength;
                                 this.changesCurrentRow[this.changesCurrentRowCount++] = index;
                                 break;
-                            case var __case_208_30_0 when __case_208_30_0 == VALUE_PASSMODE:
+                            case VALUE_PASSMODE:
                                 var pChangingElement = GetNextChangingElement(index, white) + 1;
                                 if (pChangingElement >= this.changesReferenceRowCount) {
                                     index = this.columns;
@@ -167,11 +164,11 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
                                 white = !white;
                                 break;
                         }
-                        goto __java_continue_0;
+                        goto next2;
                     }
                 }
             }
-            __java_continue_0:
+            next2:
             ;
         }
     }
@@ -209,16 +206,16 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
             while (true) {
                 n = n.Walk(ReadBit());
                 if (n == null) {
-                    goto __java_continue_0;
+                    goto next2;
                 }
                 if (n.isLeaf) {
-                    goto __java_break_0;
+                    goto done;
                 }
             }
-            __java_continue_0:
+            next2:
             ;
         }
-        __java_break_0:
+        done:
         ;
         if (!this.optionG32D || ReadBit()) {
             Decode1D();
@@ -236,16 +233,13 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
 
     void DecodeRow() {
         switch (this.type) {
-            case var __case_309_18_0
-                when __case_309_18_0 == TIFFExtensionStatics.CompressionCcittModifiedHuffmanRle:
+            case TIFFExtensionStatics.CompressionCcittModifiedHuffmanRle:
                 DecodeRowType2();
                 break;
-            case var __case_312_18_0
-                when __case_312_18_0 == TIFFExtensionStatics.CompressionCcittT4:
+            case TIFFExtensionStatics.CompressionCcittT4:
                 DecodeRowType4();
                 break;
-            case var __case_315_18_0
-                when __case_315_18_0 == TIFFExtensionStatics.CompressionCcittT6:
+            case TIFFExtensionStatics.CompressionCcittT6:
                 DecodeRowType6();
                 break;
             default:
@@ -266,8 +260,7 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
             while ((index % 8) != 0 && nextChange - index > 0) {
                 JavaCompat.CompoundAssign(
                     ref this.decodedRow[byteIndex],
-                    __dripsharpValue_340_17_0 =>
-                        (byte)(__dripsharpValue_340_17_0 | (white ? 0 : 1 << (7 - (index % 8))))
+                    value2 => (byte)(value2 | (white ? 0 : 1 << (7 - (index % 8))))
                 );
                 index++;
             }
@@ -286,8 +279,7 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
                 }
                 JavaCompat.CompoundAssign(
                     ref this.decodedRow[byteIndex],
-                    __dripsharpValue_360_17_0 =>
-                        (byte)(__dripsharpValue_360_17_0 | (white ? 0 : 1 << (7 - (index % 8))))
+                    value3 => (byte)(value3 | (white ? 0 : 1 << (7 - (index % 8))))
                 );
                 index++;
             }

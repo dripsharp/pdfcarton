@@ -241,8 +241,8 @@ public class Splitter {
     internal class KCloner {
         internal PDPageTree dstPageTree = null;
 
-        internal KCloner(PDPageTree dstPageTree, Splitter __outer) {
-            this.outer = __outer;
+        internal KCloner(PDPageTree dstPageTree, Splitter outer) {
+            this.outer = outer;
 
             this.dstPageTree = dstPageTree;
         }

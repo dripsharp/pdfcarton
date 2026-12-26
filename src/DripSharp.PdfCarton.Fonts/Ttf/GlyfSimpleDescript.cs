@@ -78,22 +78,19 @@ public class GlyfSimpleDescript : GlyfDescript {
                 if ((this.flags[i] & GlyfDescript.XShortVector) != 0) {
                     JavaCompat.CompoundAssign(
                         ref x,
-                        __dripsharpValue_163_21_0 =>
-                            (short)(__dripsharpValue_163_21_0 + (short)bais.ReadUnsignedByte())
+                        value => (short)(value + (short)bais.ReadUnsignedByte())
                     );
                 }
             } else {
                 if ((this.flags[i] & GlyfDescript.XShortVector) != 0) {
                     JavaCompat.CompoundAssign(
                         ref x,
-                        __dripsharpValue_170_21_0 =>
-                            (short)(__dripsharpValue_170_21_0 - (short)bais.ReadUnsignedByte())
+                        value2 => (short)(value2 - (short)bais.ReadUnsignedByte())
                     );
                 } else {
                     JavaCompat.CompoundAssign(
                         ref x,
-                        __dripsharpValue_174_21_0 =>
-                            (short)(__dripsharpValue_174_21_0 + bais.ReadSignedShort())
+                        value3 => (short)(value3 + bais.ReadSignedShort())
                     );
                 }
             }
@@ -104,22 +101,19 @@ public class GlyfSimpleDescript : GlyfDescript {
                 if ((this.flags[i] & GlyfDescript.YShortVector) != 0) {
                     JavaCompat.CompoundAssign(
                         ref y,
-                        __dripsharpValue_186_21_0 =>
-                            (short)(__dripsharpValue_186_21_0 + (short)bais.ReadUnsignedByte())
+                        value4 => (short)(value4 + (short)bais.ReadUnsignedByte())
                     );
                 }
             } else {
                 if ((this.flags[i] & GlyfDescript.YShortVector) != 0) {
                     JavaCompat.CompoundAssign(
                         ref y,
-                        __dripsharpValue_193_21_0 =>
-                            (short)(__dripsharpValue_193_21_0 - (short)bais.ReadUnsignedByte())
+                        value5 => (short)(value5 - (short)bais.ReadUnsignedByte())
                     );
                 } else {
                     JavaCompat.CompoundAssign(
                         ref y,
-                        __dripsharpValue_197_21_0 =>
-                            (short)(__dripsharpValue_197_21_0 + bais.ReadSignedShort())
+                        value6 => (short)(value6 + bais.ReadSignedShort())
                     );
                 }
             }

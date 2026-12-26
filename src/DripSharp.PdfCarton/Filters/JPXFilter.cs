@@ -28,18 +28,18 @@ public sealed class JPXFilter : Filter {
         var image = ReadJPX(encoded, options, result);
         var raster = DrawingHelpers.GetRaster(image);
         switch (raster.DataBuffer.DataType) {
-            case var __case_72_18_0 when __case_72_18_0 == DrawingHelpers.DATA_BUFFER_TYPE_BYTE:
+            case DrawingHelpers.DATA_BUFFER_TYPE_BYTE:
                 var byteBuffer = (DataBufferByte)raster.DataBuffer;
                 decoded.Write(byteBuffer.Data, 0, byteBuffer.Data.Length);
                 return result;
-            case var __case_77_18_0 when __case_77_18_0 == DrawingHelpers.DATA_BUFFER_TYPE_USHORT:
+            case DrawingHelpers.DATA_BUFFER_TYPE_USHORT:
                 var wordBuffer = (DataBufferUShort)raster.DataBuffer;
                 foreach (var w in wordBuffer.Data) {
                     decoded.WriteByte((byte)(w >> 8));
                     decoded.WriteByte((byte)(int)w);
                 }
                 return result;
-            case var __case_86_18_0 when __case_86_18_0 == DrawingHelpers.DATA_BUFFER_TYPE_INT:
+            case DrawingHelpers.DATA_BUFFER_TYPE_INT:
                 var ar = new int[raster.NumberOfBands];
                 for (int y = 0; y < DrawingHelpers.GetImageHeight(image); ++y) {
                     for (int x = 0; x < DrawingHelpers.GetImageWidth(image); ++x) {

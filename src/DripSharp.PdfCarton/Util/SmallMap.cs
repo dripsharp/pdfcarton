@@ -171,8 +171,8 @@ public class SmallMap<K, V> : IDictionary<K, V> {
     internal class SmallMapEntry : JavaMapEntry<K, V> {
         internal readonly int keyIdx = default;
 
-        internal SmallMapEntry(int keyInMapIdx, SmallMap<K, V> __outer) {
-            this.outer = __outer;
+        internal SmallMapEntry(int keyInMapIdx, SmallMap<K, V> outer) {
+            this.outer = outer;
 
             this.keyIdx = keyInMapIdx;
         }

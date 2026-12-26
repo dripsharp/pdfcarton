@@ -141,7 +141,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                     continue;
                 }
                 switch (childTagName.ToUpper()) {
-                    case var __case_213_26_0 when object.Equals(__case_213_26_0, "INT"):
+                    case "INT":
                         if ("Length" != childAttrKey) {
                             stream.SetInt(
                                 COSName.GetPDFName(childAttrKey),
@@ -155,7 +155,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                             );
                         }
                         break;
-                    case var __case_220_26_0 when object.Equals(__case_220_26_0, "FIXED"):
+                    case "FIXED":
                         stream.SetFloat(
                             COSName.GetPDFName(childAttrKey),
                             JavaCompat.ParseFloat(childAttrVal)
@@ -167,7 +167,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                             childAttrVal
                         );
                         break;
-                    case var __case_224_26_0 when object.Equals(__case_224_26_0, "NAME"):
+                    case "NAME":
                         stream.SetName(COSName.GetPDFName(childAttrKey), childAttrVal);
                         LOG.LogDebug(
                             "{ParentAttrKey} => Set {ChildAttrKey}: {ChildAttrVal}",
@@ -176,7 +176,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                             childAttrVal
                         );
                         break;
-                    case var __case_228_26_0 when object.Equals(__case_228_26_0, "BOOL"):
+                    case "BOOL":
                         stream.SetBoolean(
                             COSName.GetPDFName(childAttrKey),
                             JavaCompat.ParseBoolean(childAttrVal)
@@ -187,7 +187,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                             childAttrVal
                         );
                         break;
-                    case var __case_232_26_0 when object.Equals(__case_232_26_0, "ARRAY"):
+                    case "ARRAY":
                         stream.SetItem(COSName.GetPDFName(childAttrKey), ParseArrayElement(child));
                         LOG.LogDebug(
                             "{ParentAttrKey} => Set {ChildAttrKey}",
@@ -195,7 +195,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                             childAttrKey
                         );
                         break;
-                    case var __case_236_26_0 when object.Equals(__case_236_26_0, "DICT"):
+                    case "DICT":
                         stream.SetItem(COSName.GetPDFName(childAttrKey), ParseDictElement(child));
                         LOG.LogDebug(
                             "{ParentAttrKey} => Set {ChildAttrKey}",
@@ -203,7 +203,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                             childAttrKey
                         );
                         break;
-                    case var __case_240_26_0 when object.Equals(__case_240_26_0, "STREAM"):
+                    case "STREAM":
                         stream.SetItem(COSName.GetPDFName(childAttrKey), ParseStreamElement(child));
                         LOG.LogDebug(
                             "{ParentAttrKey} => Set {ChildAttrKey}",
@@ -211,7 +211,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                             childAttrKey
                         );
                         break;
-                    case var __case_244_26_0 when object.Equals(__case_244_26_0, "DATA"):
+                    case "DATA":
                         var childEncodingAttr = child.GetAttribute("ENCODING");
                         LOG.LogDebug(
                             "{ParentAttrKey} => Handling DATA with encoding: {ChildEncodingAttr}",
@@ -300,8 +300,8 @@ public class FDFAnnotationStamp : FDFAnnotation {
                     continue;
                 }
                 switch (childTagName.ToUpper()) {
-                    case var __case_325_26_0 when object.Equals(__case_325_26_0, "INT"):
-                    case var __case_326_26_0 when object.Equals(__case_326_26_0, "FIXED"):
+                    case "INT":
+                    case "FIXED":
                         LOG.LogDebug(
                             "{ParentAttrKey} value({I}): {ChildAttrVal}",
                             parentAttrKey,
@@ -310,7 +310,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                         );
                         array.Add(COSNumber.Get(childAttrVal));
                         break;
-                    case var __case_330_26_0 when object.Equals(__case_330_26_0, "NAME"):
+                    case "NAME":
                         LOG.LogDebug(
                             "{ParentAttrKey} value({I}): {ChildAttrVal}",
                             parentAttrKey,
@@ -319,7 +319,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                         );
                         array.Add(COSName.GetPDFName(childAttrVal));
                         break;
-                    case var __case_334_26_0 when object.Equals(__case_334_26_0, "BOOL"):
+                    case "BOOL":
                         LOG.LogDebug(
                             "{ParentAttrKey} value({I}): {ChildAttrVal}",
                             parentAttrKey,
@@ -328,7 +328,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                         );
                         array.Add(COSBoolean.GetBoolean(JavaCompat.ParseBoolean(childAttrVal)));
                         break;
-                    case var __case_338_26_0 when object.Equals(__case_338_26_0, "DICT"):
+                    case "DICT":
                         LOG.LogDebug(
                             "{ParentAttrKey} value({I}): {ChildAttrVal}",
                             parentAttrKey,
@@ -337,7 +337,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                         );
                         array.Add(ParseDictElement(child));
                         break;
-                    case var __case_342_26_0 when object.Equals(__case_342_26_0, "STREAM"):
+                    case "STREAM":
                         LOG.LogDebug(
                             "{ParentAttrKey} value({I}): {ChildAttrVal}",
                             parentAttrKey,
@@ -346,7 +346,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                         );
                         array.Add(ParseStreamElement(child));
                         break;
-                    case var __case_346_26_0 when object.Equals(__case_346_26_0, "ARRAY"):
+                    case "ARRAY":
                         LOG.LogDebug(
                             "{ParentAttrKey} value({I}): {ChildAttrVal}",
                             parentAttrKey,
@@ -389,7 +389,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                     continue;
                 }
                 switch (childTagName) {
-                    case var __case_385_26_0 when object.Equals(__case_385_26_0, "DICT"):
+                    case "DICT":
                         LOG.LogDebug(
                             "{ParentAttrKey} => Handling DICT element with key: {ChildAttrKey}",
                             parentAttrKey,
@@ -402,7 +402,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                             childAttrKey
                         );
                         break;
-                    case var __case_390_26_0 when object.Equals(__case_390_26_0, "STREAM"):
+                    case "STREAM":
                         LOG.LogDebug(
                             "{ParentAttrKey} => Handling STREAM element with key: {ChildAttrKey}",
                             parentAttrKey,
@@ -410,7 +410,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                         );
                         dict.SetItem(COSName.GetPDFName(childAttrKey), ParseStreamElement(child));
                         break;
-                    case var __case_394_26_0 when object.Equals(__case_394_26_0, "NAME"):
+                    case "NAME":
                         LOG.LogDebug(
                             "{ParentAttrKey} => Handling NAME element with key: {ChildAttrKey}",
                             parentAttrKey,
@@ -424,7 +424,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                             childAttrVal
                         );
                         break;
-                    case var __case_399_26_0 when object.Equals(__case_399_26_0, "INT"):
+                    case "INT":
                         dict.SetInt(
                             COSName.GetPDFName(childAttrKey),
                             JavaCompat.ParseInt(childAttrVal, 10)
@@ -436,7 +436,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                             childAttrVal
                         );
                         break;
-                    case var __case_403_26_0 when object.Equals(__case_403_26_0, "FIXED"):
+                    case "FIXED":
                         dict.SetFloat(
                             COSName.GetPDFName(childAttrKey),
                             JavaCompat.ParseFloat(childAttrVal)
@@ -448,7 +448,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                             childAttrVal
                         );
                         break;
-                    case var __case_407_26_0 when object.Equals(__case_407_26_0, "BOOL"):
+                    case "BOOL":
                         dict.SetBoolean(
                             COSName.GetPDFName(childAttrKey),
                             JavaCompat.ParseBoolean(childAttrVal)
@@ -459,7 +459,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
                             childAttrVal
                         );
                         break;
-                    case var __case_411_26_0 when object.Equals(__case_411_26_0, "ARRAY"):
+                    case "ARRAY":
                         dict.SetItem(COSName.GetPDFName(childAttrKey), ParseArrayElement(child));
                         LOG.LogDebug(
                             "{ParentAttrKey} => Set {ChildAttrKey}",

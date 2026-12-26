@@ -607,10 +607,10 @@ public class TestFontEmbedding {
             COSDictionary dict,
             TrueTypeFont ttf,
             bool embedSubset,
-            TestFontEmbedding __outer
+            TestFontEmbedding outer
         )
             : base(document, dict, ttf, embedSubset) {
-            this.outer = __outer;
+            this.outer = outer;
         }
 
         protected internal override void BuildSubset(

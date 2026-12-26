@@ -1080,9 +1080,9 @@ public class COSWriter : ICOSVisitor {
             output.WriteByte((byte)(int)'(');
             foreach (var b in bytes) {
                 switch (b) {
-                    case var __case_1686_26_0 when __case_1686_26_0 == unchecked((byte)'('):
-                    case var __case_1687_26_0 when __case_1687_26_0 == unchecked((byte)')'):
-                    case var __case_1688_26_0 when __case_1688_26_0 == unchecked((byte)'\\'):
+                    case unchecked((byte)'('):
+                    case unchecked((byte)')'):
+                    case unchecked((byte)'\\'):
                         output.WriteByte((byte)(int)'\\');
                         output.WriteByte((byte)(int)b);
                         break;

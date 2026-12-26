@@ -338,40 +338,40 @@ class Type1Lexer {
         while (this.buffer.Remaining > 0) {
             var c = GetChar();
             switch (c) {
-                case var __case_444_22_0 when __case_444_22_0 == '(':
+                case '(':
                     this.openParens++;
                     sb.Append('(');
                     break;
-                case var __case_448_22_0 when __case_448_22_0 == ')':
+                case ')':
                     if (this.openParens == 0) {
                         return new Token(sb.ToString(), Token.STRING);
                     }
                     sb.Append(')');
                     this.openParens--;
                     break;
-                case var __case_457_22_0 when __case_457_22_0 == '\\':
+                case '\\':
                     var c1 = GetChar();
                     switch (c1) {
-                        case var __case_462_30_0 when __case_462_30_0 == 'n':
-                        case var __case_463_30_0 when __case_463_30_0 == 'r':
+                        case 'n':
+                        case 'r':
                             sb.Append('\n');
                             break;
-                        case var __case_464_30_0 when __case_464_30_0 == 't':
+                        case 't':
                             sb.Append('\t');
                             break;
-                        case var __case_465_30_0 when __case_465_30_0 == 'b':
+                        case 'b':
                             sb.Append('\b');
                             break;
-                        case var __case_466_30_0 when __case_466_30_0 == 'f':
+                        case 'f':
                             sb.Append('\f');
                             break;
-                        case var __case_467_30_0 when __case_467_30_0 == '\\':
+                        case '\\':
                             sb.Append('\\');
                             break;
-                        case var __case_468_30_0 when __case_468_30_0 == '(':
+                        case '(':
                             sb.Append('(');
                             break;
-                        case var __case_469_30_0 when __case_469_30_0 == ')':
+                        case ')':
                             sb.Append(')');
                             break;
                         default:
@@ -387,8 +387,8 @@ class Type1Lexer {
                         }
                     }
                     break;
-                case var __case_488_22_0 when __case_488_22_0 == '\r':
-                case var __case_489_22_0 when __case_489_22_0 == '\n':
+                case '\r':
+                case '\n':
                     sb.Append('\n');
                     break;
                 default:

@@ -64,13 +64,13 @@ public abstract class PDFunction : COSObjectable {
         var functionDictionary = (COSDictionary)@base;
         var functionType = functionDictionary.GetInt(COSName.FunctionType);
         switch (functionType) {
-            case var __case_136_18_0 when __case_136_18_0 == 0:
+            case 0:
                 return new PDFunctionType0(functionDictionary);
-            case var __case_138_18_0 when __case_138_18_0 == 2:
+            case 2:
                 return new PDFunctionType2(functionDictionary);
-            case var __case_140_18_0 when __case_140_18_0 == 3:
+            case 3:
                 return new PDFunctionType3(functionDictionary);
-            case var __case_142_18_0 when __case_142_18_0 == 4:
+            case 4:
                 return new PDFunctionType4(functionDictionary);
             default:
                 throw new IOException($"Error: Unknown function type {functionType}");

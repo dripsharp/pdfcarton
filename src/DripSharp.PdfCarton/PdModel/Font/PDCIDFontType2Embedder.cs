@@ -208,10 +208,7 @@ sealed class PDCIDFontType2Embedder : TrueTypeEmbedder {
         var bytes = new byte[(cidMax / 8 + 1)];
         for (int cid = 0; cid <= cidMax; cid++) {
             var mask = 1 << (7 - (cid % 8));
-            JavaCompat.CompoundAssign(
-                ref bytes[cid / 8],
-                __dripsharpValue_327_13_0 => (byte)(__dripsharpValue_327_13_0 | mask)
-            );
+            JavaCompat.CompoundAssign(ref bytes[cid / 8], value2 => (byte)(value2 | mask));
         }
         Stream input = JavaCompat.NewMemoryStream(bytes);
         var stream = new PDStream(this.document, input, COSName.FlateDecode);

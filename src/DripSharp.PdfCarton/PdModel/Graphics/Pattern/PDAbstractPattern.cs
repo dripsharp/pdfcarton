@@ -23,10 +23,10 @@ public abstract class PDAbstractPattern : COSObjectable {
         PDAbstractPattern pattern;
         var patternType = dictionary.GetInt(COSName.PatternType, 0);
         switch (patternType) {
-            case var __case_54_18_0 when __case_54_18_0 == TypeTilingPattern:
+            case TypeTilingPattern:
                 pattern = new PDTilingPattern(dictionary, resourceCache);
                 break;
-            case var __case_57_18_0 when __case_57_18_0 == TypeShadingPattern:
+            case TypeShadingPattern:
                 pattern = new PDShadingPattern(dictionary);
                 break;
             default:

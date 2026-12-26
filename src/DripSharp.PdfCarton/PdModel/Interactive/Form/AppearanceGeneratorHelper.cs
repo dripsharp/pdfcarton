@@ -441,14 +441,14 @@ class AppearanceGeneratorHelper {
         float tx = 0;
         float ty = 0;
         switch (rotation) {
-            case var __case_664_18_0 when __case_664_18_0 == 90:
+            case 90:
                 tx = bbox.UpperRightY;
                 break;
-            case var __case_667_18_0 when __case_667_18_0 == 180:
+            case 180:
                 tx = bbox.UpperRightY;
                 ty = bbox.UpperRightX;
                 break;
-            case var __case_671_18_0 when __case_671_18_0 == 270:
+            case 270:
                 ty = bbox.UpperRightX;
                 break;
             default:

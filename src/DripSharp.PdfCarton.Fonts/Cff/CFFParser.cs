@@ -91,12 +91,12 @@ public class CFFParser {
     DataInput SkipHeader(DataInput input) {
         var firstTag = ReadTagName(input);
         switch (firstTag) {
-            case var __case_170_18_0 when object.Equals(__case_170_18_0, TAG_OTTO):
+            case TAG_OTTO:
                 input = CreateTaggedCFFDataInput(input);
                 break;
-            case var __case_173_18_0 when object.Equals(__case_173_18_0, TAG_TTCF):
+            case TAG_TTCF:
                 throw new IOException("True Type Collection fonts are not supported.");
-            case var __case_175_18_0 when object.Equals(__case_175_18_0, TAG_TTFONLY):
+            case TAG_TTFONLY:
                 throw new IOException("OpenType fonts containing a true type font are not supported.");
             default:
                 input.Position = 0;
@@ -318,23 +318,23 @@ public class CFFParser {
             nibbles[1] = b % 16;
             foreach (var nibble in nibbles) {
                 switch (nibble) {
-                    case var __case_457_22_0 when __case_457_22_0 == 0:
-                    case var __case_458_22_0 when __case_458_22_0 == 1:
-                    case var __case_459_22_0 when __case_459_22_0 == 2:
-                    case var __case_460_22_0 when __case_460_22_0 == 3:
-                    case var __case_461_22_0 when __case_461_22_0 == 4:
-                    case var __case_462_22_0 when __case_462_22_0 == 5:
-                    case var __case_463_22_0 when __case_463_22_0 == 6:
-                    case var __case_464_22_0 when __case_464_22_0 == 7:
-                    case var __case_465_22_0 when __case_465_22_0 == 8:
-                    case var __case_466_22_0 when __case_466_22_0 == 9:
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 8:
+                    case 9:
                         sb.Append(nibble);
                         exponentMissing = false;
                         break;
-                    case var __case_470_22_0 when __case_470_22_0 == 10:
+                    case 10:
                         sb.Append('.');
                         break;
-                    case var __case_473_22_0 when __case_473_22_0 == 11:
+                    case 11:
                         if (hasExponent) {
                             LOG.LogWarning("duplicate 'E' ignored after {Sb}", sb);
                             break;
@@ -343,7 +343,7 @@ public class CFFParser {
                         exponentMissing = true;
                         hasExponent = true;
                         break;
-                    case var __case_483_22_0 when __case_483_22_0 == 12:
+                    case 12:
                         if (hasExponent) {
                             LOG.LogWarning("duplicate 'E-' ignored after {Sb}", sb);
                             break;
@@ -352,12 +352,12 @@ public class CFFParser {
                         exponentMissing = true;
                         hasExponent = true;
                         break;
-                    case var __case_493_22_0 when __case_493_22_0 == 13:
+                    case 13:
                         break;
-                    case var __case_495_22_0 when __case_495_22_0 == 14:
+                    case 14:
                         sb.Append('-');
                         break;
-                    case var __case_498_22_0 when __case_498_22_0 == 15:
+                    case 15:
                         done = true;
                         break;
                     default:
@@ -629,10 +629,10 @@ public class CFFParser {
             ? JavaCompat.NumberIntValue(encodingEntry.GetNumber(0))
             : 0;
         switch (encodingId) {
-            case var __case_873_18_0 when __case_873_18_0 == 0:
+            case 0:
                 encoding = CFFStandardEncoding.Instance;
                 break;
-            case var __case_876_18_0 when __case_876_18_0 == 1:
+            case 1:
                 encoding = CFFExpertEncoding.Instance;
                 break;
             default:
@@ -681,9 +681,9 @@ public class CFFParser {
         var format = dataInput.ReadUnsignedByte();
         var baseFormat = format & 127;
         switch (baseFormat) {
-            case var __case_940_18_0 when __case_940_18_0 == 0:
+            case 0:
                 return ReadFormat0Encoding(dataInput, charset, format);
-            case var __case_942_18_0 when __case_942_18_0 == 1:
+            case 1:
                 return ReadFormat1Encoding(dataInput, charset, format);
             default:
                 throw new IOException($"Invalid encoding base format {baseFormat}");
@@ -738,9 +738,9 @@ public class CFFParser {
     static FDSelect ReadFDSelect(DataInput dataInput, int nGlyphs) {
         var format = dataInput.ReadUnsignedByte();
         switch (format) {
-            case var __case_1019_18_0 when __case_1019_18_0 == 0:
+            case 0:
                 return ReadFormat0FDSelect(dataInput, nGlyphs);
-            case var __case_1021_18_0 when __case_1021_18_0 == 3:
+            case 3:
                 return ReadFormat3FDSelect(dataInput);
             default:
                 throw new ArgumentException();
@@ -837,11 +837,11 @@ public class CFFParser {
     CFFCharset ReadCharset(DataInput dataInput, int nGlyphs, bool isCIDFont) {
         var format = dataInput.ReadUnsignedByte();
         switch (format) {
-            case var __case_1173_18_0 when __case_1173_18_0 == 0:
+            case 0:
                 return ReadFormat0Charset(dataInput, nGlyphs, isCIDFont);
-            case var __case_1175_18_0 when __case_1175_18_0 == 1:
+            case 1:
                 return ReadFormat1Charset(dataInput, nGlyphs, isCIDFont);
-            case var __case_1177_18_0 when __case_1177_18_0 == 2:
+            case 2:
                 return ReadFormat2Charset(dataInput, nGlyphs, isCIDFont);
             default:
                 throw new IOException($"Incorrect charset format {format}");
@@ -997,9 +997,9 @@ public class CFFParser {
                 var operand = this.operands[index];
                 if (operand is int) {
                     switch (JavaCompat.NumberIntValue(operand)) {
-                        case var __case_1383_30_0 when __case_1383_30_0 == 0:
+                        case 0:
                             return false;
-                        case var __case_1385_30_0 when __case_1385_30_0 == 1:
+                        case 1:
                             return true;
                         default:
                             break;

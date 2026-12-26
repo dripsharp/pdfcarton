@@ -84,12 +84,12 @@ class SoftMask : IPaint {
 
         int[] gray = new int[0];
 
-        internal SoftPaintContext(IPaintContext context, SoftMask __outer) {
-            this.outer = __outer;
+        internal SoftPaintContext(IPaintContext context, SoftMask outer) {
+            this.outer = outer;
 
             this.context = context;
             for (int g = 0; g < this.factors.Length; g++) {
-                this.factors[g] = __outer.transferFunction != null ? float.NaN : g / 255.0F;
+                this.factors[g] = outer.transferFunction != null ? float.NaN : g / 255.0F;
             }
         }
 

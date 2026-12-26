@@ -92,10 +92,10 @@ public class NamingTable : TTFTable {
             } else {
                 if (platform == NameRecord.PlatformIso) {
                     switch (encoding) {
-                        case var __case_127_22_0 when __case_127_22_0 == 0:
+                        case 0:
                             charset = JavaStandardCharsets.USASCII;
                             break;
-                        case var __case_130_22_0 when __case_130_22_0 == 1:
+                        case 1:
                             charset = JavaStandardCharsets.UTF16BE;
                             break;
                         default:

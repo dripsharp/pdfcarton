@@ -130,8 +130,8 @@ public class PDPageTree : IEnumerable<PDPage>, COSObjectable {
 
         readonly long allowed;
 
-        internal PageIterator(COSDictionary node, PDPageTree __outer, long allowed) {
-            this.outer = __outer;
+        internal PageIterator(COSDictionary node, PDPageTree outer, long allowed) {
+            this.outer = outer;
             this.allowed = allowed;
 
             EnqueueKids(node);

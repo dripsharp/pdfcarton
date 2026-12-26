@@ -274,13 +274,13 @@ public sealed class PDICCBased : PDCIEBasedColorSpace {
                 var numComponents = NumberOfComponents;
                 COSName csName;
                 switch (numComponents) {
-                    case var __case_399_22_0 when __case_399_22_0 == 1:
+                    case 1:
                         csName = COSName.Devicegray;
                         break;
-                    case var __case_402_22_0 when __case_402_22_0 == 3:
+                    case 3:
                         csName = COSName.Devicergb;
                         break;
-                    case var __case_405_22_0 when __case_405_22_0 == 4:
+                    case 4:
                         csName = COSName.Devicecmyk;
                         break;
                     default:
@@ -325,11 +325,11 @@ public sealed class PDICCBased : PDCIEBasedColorSpace {
                 return this.iccProfile.ColorSpaceType;
             }
             switch (this.alternateColorSpace.NumberOfComponents) {
-                case var __case_478_18_0 when __case_478_18_0 == 1:
+                case 1:
                     return ColorSpace.TYPE_GRAY;
-                case var __case_480_18_0 when __case_480_18_0 == 3:
+                case 3:
                     return ColorSpace.TYPE_RGB;
-                case var __case_482_18_0 when __case_482_18_0 == 4:
+                case 4:
                     return ColorSpace.TYPE_CMYK;
                 default:
                     return -1;

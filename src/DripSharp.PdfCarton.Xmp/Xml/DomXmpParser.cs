@@ -796,16 +796,16 @@ public class DomXmpParser {
             }
             var value = JavaCompat.StringSubstring(token, pos + 2, token.Length - 1);
             switch (name) {
-                case var __case_901_22_0 when object.Equals(__case_901_22_0, "id"):
+                case "id":
                     id = value;
                     break;
-                case var __case_904_22_0 when object.Equals(__case_904_22_0, "begin"):
+                case "begin":
                     begin = value;
                     break;
-                case var __case_907_22_0 when object.Equals(__case_907_22_0, "bytes"):
+                case "bytes":
                     bytes = value;
                     break;
-                case var __case_910_22_0 when object.Equals(__case_910_22_0, "encoding"):
+                case "encoding":
                     encoding = value;
                     break;
                 default:

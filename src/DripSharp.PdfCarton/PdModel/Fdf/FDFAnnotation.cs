@@ -72,31 +72,31 @@ public abstract class FDFAnnotation : COSObjectable {
             var flagTokens = JavaCompat.StringSplit(flags, ",", 0);
             foreach (var flagToken in flagTokens) {
                 switch (flagToken) {
-                    case var __case_158_26_0 when object.Equals(__case_158_26_0, "invisible"):
+                    case "invisible":
                         IsInvisible = true;
                         break;
-                    case var __case_161_26_0 when object.Equals(__case_161_26_0, "hidden"):
+                    case "hidden":
                         IsHidden = true;
                         break;
-                    case var __case_164_26_0 when object.Equals(__case_164_26_0, "print"):
+                    case "print":
                         IsPrinted = true;
                         break;
-                    case var __case_167_26_0 when object.Equals(__case_167_26_0, "nozoom"):
+                    case "nozoom":
                         IsNoZoom = true;
                         break;
-                    case var __case_170_26_0 when object.Equals(__case_170_26_0, "norotate"):
+                    case "norotate":
                         IsNoRotate = true;
                         break;
-                    case var __case_173_26_0 when object.Equals(__case_173_26_0, "noview"):
+                    case "noview":
                         IsNoView = true;
                         break;
-                    case var __case_176_26_0 when object.Equals(__case_176_26_0, "readonly"):
+                    case "readonly":
                         IsReadOnly = true;
                         break;
-                    case var __case_179_26_0 when object.Equals(__case_179_26_0, "locked"):
+                    case "locked":
                         IsLocked = true;
                         break;
-                    case var __case_182_26_0 when object.Equals(__case_182_26_0, "togglenoview"):
+                    case "togglenoview":
                         IsToggleNoView = true;
                         break;
                     default:
@@ -153,19 +153,19 @@ public abstract class FDFAnnotation : COSObjectable {
             var style = element.GetAttribute("style");
             if (style != null && style.Length != 0) {
                 switch (style) {
-                    case var __case_266_26_0 when object.Equals(__case_266_26_0, "dash"):
+                    case "dash":
                         borderStyle.Style = PDBorderStyleDictionary.StyleDashed;
                         break;
-                    case var __case_269_26_0 when object.Equals(__case_269_26_0, "bevelled"):
+                    case "bevelled":
                         borderStyle.Style = PDBorderStyleDictionary.StyleBeveled;
                         break;
-                    case var __case_272_26_0 when object.Equals(__case_272_26_0, "inset"):
+                    case "inset":
                         borderStyle.Style = PDBorderStyleDictionary.StyleInset;
                         break;
-                    case var __case_275_26_0 when object.Equals(__case_275_26_0, "underline"):
+                    case "underline":
                         borderStyle.Style = PDBorderStyleDictionary.StyleSolid;
                         break;
-                    case var __case_278_26_0 when object.Equals(__case_278_26_0, "cloudy"):
+                    case "cloudy":
                         borderStyle.Style = PDBorderStyleDictionary.StyleSolid;
                         var borderEffect = new PDBorderEffectDictionary();
                         borderEffect.Style = PDBorderEffectDictionary.StyleCloudy;

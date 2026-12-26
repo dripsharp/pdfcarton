@@ -288,13 +288,13 @@ public sealed class PdfaExtensionHelper {
         if (pos > 0) {
             var scard = valueType.Substring(0, pos).ToLowerInvariant();
             switch (scard) {
-                case var __case_300_22_0 when object.Equals(__case_300_22_0, "seq"):
+                case "seq":
                     card = Cardinality.Seq;
                     break;
-                case var __case_303_22_0 when object.Equals(__case_303_22_0, "bag"):
+                case "bag":
                     card = Cardinality.Bag;
                     break;
-                case var __case_306_22_0 when object.Equals(__case_306_22_0, "alt"):
+                case "alt":
                     card = Cardinality.Alt;
                     break;
                 default:

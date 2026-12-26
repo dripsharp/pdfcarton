@@ -53,31 +53,31 @@ public class CmapSubtable : CmapLookup {
             version = data.ReadUnsignedInt();
         }
         switch (subtableFormat) {
-            case var __case_93_14_0 when __case_93_14_0 == 0:
+            case 0:
                 ProcessSubtype0(data);
                 break;
-            case var __case_96_14_0 when __case_96_14_0 == 2:
+            case 2:
                 ProcessSubtype2(data, numGlyphs);
                 break;
-            case var __case_99_14_0 when __case_99_14_0 == 4:
+            case 4:
                 ProcessSubtype4(data, numGlyphs);
                 break;
-            case var __case_102_14_0 when __case_102_14_0 == 6:
+            case 6:
                 ProcessSubtype6(data, numGlyphs);
                 break;
-            case var __case_105_14_0 when __case_105_14_0 == 8:
+            case 8:
                 ProcessSubtype8(data, numGlyphs);
                 break;
-            case var __case_108_14_0 when __case_108_14_0 == 10:
+            case 10:
                 ProcessSubtype10(data, numGlyphs);
                 break;
-            case var __case_111_14_0 when __case_111_14_0 == 12:
+            case 12:
                 ProcessSubtype12(data, numGlyphs);
                 break;
-            case var __case_114_14_0 when __case_114_14_0 == 13:
+            case 13:
                 ProcessSubtype13(data, numGlyphs);
                 break;
-            case var __case_117_14_0 when __case_117_14_0 == 14:
+            case 14:
                 ProcessSubtype14(data, numGlyphs);
                 break;
             default:

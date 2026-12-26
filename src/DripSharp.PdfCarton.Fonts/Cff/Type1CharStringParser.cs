@@ -114,18 +114,18 @@ public class Type1CharStringParser {
         var numArgs = ((int?)JavaCompat.ListRemove(sequence, sequence.Count - 1)).Value;
         var results = new JavaDeque<int>();
         switch (othersubrNum) {
-            case var __case_155_14_0 when object.Equals(__case_155_14_0, 0):
+            case 0:
                 JavaCompat.DequePush(results, RemoveInteger(sequence).Value);
                 JavaCompat.DequePush(results, RemoveInteger(sequence).Value);
                 JavaCompat.ListRemove(sequence, sequence.Count - 1);
                 sequence.Add(0);
                 sequence.Add(CharStringCommand.CommandCallothersubr);
                 break;
-            case var __case_163_14_0 when object.Equals(__case_163_14_0, 1):
+            case 1:
                 sequence.Add(1);
                 sequence.Add(CharStringCommand.CommandCallothersubr);
                 break;
-            case var __case_168_14_0 when object.Equals(__case_168_14_0, 3):
+            case 3:
                 JavaCompat.DequePush(results, RemoveInteger(sequence).Value);
                 break;
             default:

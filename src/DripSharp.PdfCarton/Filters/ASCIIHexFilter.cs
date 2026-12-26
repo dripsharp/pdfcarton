@@ -320,12 +320,12 @@ sealed class ASCIIHexFilter : Filter {
 
     static bool IsWhitespace(int c) {
         switch (c) {
-            case var __case_118_14_0 when __case_118_14_0 == 0:
-            case var __case_119_14_0 when __case_119_14_0 == 9:
-            case var __case_120_14_0 when __case_120_14_0 == 10:
-            case var __case_121_14_0 when __case_121_14_0 == 12:
-            case var __case_122_14_0 when __case_122_14_0 == 13:
-            case var __case_123_14_0 when __case_123_14_0 == 32:
+            case 0:
+            case 9:
+            case 10:
+            case 12:
+            case 13:
+            case 32:
                 return true;
             default:
                 return false;

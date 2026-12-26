@@ -59,12 +59,8 @@ public class GlyphArraySplitterRegexImpl : GlyphArraySplitter {
 
     IList<int> ConvertGlyphIdsToList(string glyphIdsAsString) {
         IList<int> gsubProcessedGlyphsIds = new List<int>();
-        foreach (var __foreachValue_glyphId in JavaCompat.StringSplit(
-            glyphIdsAsString,
-            GLYPH_ID_SEPARATOR,
-            0
-        )) {
-            var glyphId = __foreachValue_glyphId;
+        foreach (var glyphId2 in JavaCompat.StringSplit(glyphIdsAsString, GLYPH_ID_SEPARATOR, 0)) {
+            var glyphId = glyphId2;
             {
                 glyphId = JavaCompat.StringTrim(glyphId);
                 if (glyphId.Length == 0) {

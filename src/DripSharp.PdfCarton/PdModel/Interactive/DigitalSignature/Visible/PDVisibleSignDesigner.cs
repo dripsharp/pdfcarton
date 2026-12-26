@@ -99,7 +99,7 @@ public class PDVisibleSignDesigner {
 
     public virtual PDVisibleSignDesigner AdjustForRotation() {
         switch (this.rotation) {
-            case var __case_220_18_0 when __case_220_18_0 == 90:
+            case 90:
                 var temp = this.yAxis;
                 this.yAxis = this.pageHeight - this.xAxis - this.imageWidth.Value;
                 this.xAxis = temp;
@@ -115,7 +115,7 @@ public class PDVisibleSignDesigner {
                 this.imageHeight = this.imageWidth;
                 this.imageWidth = temp;
                 break;
-            case var __case_234_18_0 when __case_234_18_0 == 180:
+            case 180:
                 var newX = this.pageWidth - this.xAxis - this.imageWidth.Value;
                 var newY = this.pageHeight - this.yAxis - this.imageHeight.Value;
                 this.xAxis = newX;
@@ -129,7 +129,7 @@ public class PDVisibleSignDesigner {
                     this.imageHeight.Value
                 );
                 break;
-            case var __case_243_18_0 when __case_243_18_0 == 270:
+            case 270:
                 temp = this.xAxis;
                 this.xAxis = this.pageWidth - this.yAxis - this.imageHeight.Value;
                 this.yAxis = temp;
@@ -145,7 +145,7 @@ public class PDVisibleSignDesigner {
                 this.imageHeight = this.imageWidth;
                 this.imageWidth = temp;
                 break;
-            case var __case_256_18_0 when __case_256_18_0 == 0:
+            case 0:
             default:
                 break;
         }

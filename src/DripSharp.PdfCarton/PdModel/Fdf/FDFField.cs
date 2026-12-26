@@ -43,13 +43,13 @@ public class FDFField : COSObjectable {
             if (node is XmlElement) {
                 var child = (XmlElement)node;
                 switch (child.Name) {
-                    case var __case_89_26_0 when object.Equals(__case_89_26_0, "value"):
+                    case "value":
                         Value = XMLUtil.GetNodeValue(child);
                         break;
-                    case var __case_92_26_0 when object.Equals(__case_92_26_0, "value-richtext"):
+                    case "value-richtext":
                         SetRichText(new COSString(XMLUtil.GetNodeValue(child)));
                         break;
-                    case var __case_95_26_0 when object.Equals(__case_95_26_0, "field"):
+                    case "field":
                         kids.Add(new FDFField(child));
                         break;
                     default:
@@ -403,19 +403,19 @@ public class FDFField : COSObjectable {
         for (int i = 0; i < input.Length; i++) {
             var c = input[i];
             switch (c) {
-                case var __case_795_18_0 when __case_795_18_0 == '<':
+                case '<':
                     escapedXML.Append("&lt;");
                     break;
-                case var __case_798_18_0 when __case_798_18_0 == '>':
+                case '>':
                     escapedXML.Append("&gt;");
                     break;
-                case var __case_801_18_0 when __case_801_18_0 == '"':
+                case '"':
                     escapedXML.Append("&quot;");
                     break;
-                case var __case_804_18_0 when __case_804_18_0 == '&':
+                case '&':
                     escapedXML.Append("&amp;");
                     break;
-                case var __case_807_18_0 when __case_807_18_0 == '\'':
+                case '\'':
                     escapedXML.Append("&apos;");
                     break;
                 default:

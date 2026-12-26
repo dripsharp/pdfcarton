@@ -215,13 +215,11 @@ public abstract class PDStructureNode : COSObjectable {
             return new PDStructureElement(kidDic);
         }
         switch (type) {
-            case var __case_405_18_0
-                when object.Equals(__case_405_18_0, PDStructureElement.TypeValue):
+            case PDStructureElement.TypeValue:
                 return new PDStructureElement(kidDic);
-            case var __case_408_18_0 when object.Equals(__case_408_18_0, PDObjectReference.Type):
+            case PDObjectReference.Type:
                 return new PDObjectReference(kidDic);
-            case var __case_411_18_0
-                when object.Equals(__case_411_18_0, PDMarkedContentReference.Type):
+            case PDMarkedContentReference.Type:
                 return new PDMarkedContentReference(kidDic);
             default:
                 return null;

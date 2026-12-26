@@ -68,14 +68,14 @@ sealed class Type1Parser {
             }
             var key = Read(Token.LITERAL).Text;
             switch (key) {
-                case var __case_134_22_0 when object.Equals(__case_134_22_0, "FontInfo"):
-                case var __case_135_22_0 when object.Equals(__case_135_22_0, "Fontinfo"):
+                case "FontInfo":
+                case "Fontinfo":
                     ReadFontInfo(ReadSimpleDict());
                     break;
-                case var __case_138_22_0 when object.Equals(__case_138_22_0, "Metrics"):
+                case "Metrics":
                     ReadSimpleDict();
                     break;
-                case var __case_141_22_0 when object.Equals(__case_141_22_0, "Encoding"):
+                case "Encoding":
                     ReadEncoding();
                     break;
                 default:
@@ -92,28 +92,28 @@ sealed class Type1Parser {
     void ReadSimpleValue(string key) {
         var value = ReadDictValue();
         switch (key) {
-            case var __case_163_18_0 when object.Equals(__case_163_18_0, "FontName"):
+            case "FontName":
                 this.font.fontName = value[0].Text;
                 break;
-            case var __case_166_18_0 when object.Equals(__case_166_18_0, "PaintType"):
+            case "PaintType":
                 this.font.paintType = value[0].IntValue;
                 break;
-            case var __case_169_18_0 when object.Equals(__case_169_18_0, "FontType"):
+            case "FontType":
                 this.font.fontType = value[0].IntValue;
                 break;
-            case var __case_172_18_0 when object.Equals(__case_172_18_0, "FontMatrix"):
+            case "FontMatrix":
                 this.font.fontMatrix = ArrayToNumbers(value);
                 break;
-            case var __case_175_18_0 when object.Equals(__case_175_18_0, "FontBBox"):
+            case "FontBBox":
                 this.font.fontBBox = ArrayToNumbers(value);
                 break;
-            case var __case_178_18_0 when object.Equals(__case_178_18_0, "UniqueID"):
+            case "UniqueID":
                 this.font.uniqueID = value[0].IntValue;
                 break;
-            case var __case_181_18_0 when object.Equals(__case_181_18_0, "StrokeWidth"):
+            case "StrokeWidth":
                 this.font.strokeWidth = value[0].FloatValue;
                 break;
-            case var __case_184_18_0 when object.Equals(__case_184_18_0, "FID"):
+            case "FID":
                 this.font.fontID = value[0].Text;
                 break;
             default:
@@ -182,31 +182,31 @@ sealed class Type1Parser {
             var key = entry.Key;
             var value = entry.Value;
             switch (key) {
-                case var __case_282_22_0 when object.Equals(__case_282_22_0, "version"):
+                case "version":
                     this.font.version = value[0].Text;
                     break;
-                case var __case_285_22_0 when object.Equals(__case_285_22_0, "Notice"):
+                case "Notice":
                     this.font.notice = value[0].Text;
                     break;
-                case var __case_288_22_0 when object.Equals(__case_288_22_0, "FullName"):
+                case "FullName":
                     this.font.fullName = value[0].Text;
                     break;
-                case var __case_291_22_0 when object.Equals(__case_291_22_0, "FamilyName"):
+                case "FamilyName":
                     this.font.familyName = value[0].Text;
                     break;
-                case var __case_294_22_0 when object.Equals(__case_294_22_0, "Weight"):
+                case "Weight":
                     this.font.weight = value[0].Text;
                     break;
-                case var __case_297_22_0 when object.Equals(__case_297_22_0, "ItalicAngle"):
+                case "ItalicAngle":
                     this.font.italicAngle = value[0].FloatValue;
                     break;
-                case var __case_300_22_0 when object.Equals(__case_300_22_0, "isFixedPitch"):
+                case "isFixedPitch":
                     this.font.isFixedPitch = value[0].BooleanValue;
                     break;
-                case var __case_303_22_0 when object.Equals(__case_303_22_0, "UnderlinePosition"):
+                case "UnderlinePosition":
                     this.font.underlinePosition = value[0].FloatValue;
                     break;
-                case var __case_306_22_0 when object.Equals(__case_306_22_0, "UnderlineThickness"):
+                case "UnderlineThickness":
                     this.font.underlineThickness = value[0].FloatValue;
                     break;
                 default:
@@ -389,16 +389,16 @@ sealed class Type1Parser {
             }
             var key = Read(Token.LITERAL).Text;
             switch (key) {
-                case var __case_597_22_0 when object.Equals(__case_597_22_0, "Subrs"):
+                case "Subrs":
                     ReadSubrs(lenIV);
                     break;
-                case var __case_600_22_0 when object.Equals(__case_600_22_0, "OtherSubrs"):
+                case "OtherSubrs":
                     ReadOtherSubrs();
                     break;
-                case var __case_603_22_0 when object.Equals(__case_603_22_0, "lenIV"):
+                case "lenIV":
                     lenIV = ReadDictValue()[0].IntValue;
                     break;
-                case var __case_606_22_0 when object.Equals(__case_606_22_0, "ND"):
+                case "ND":
                     Read(Token.START_PROC);
                     ReadMaybe(Token.NAME, "noaccess");
                     Read(Token.NAME, "def");
@@ -407,7 +407,7 @@ sealed class Type1Parser {
                     ReadMaybe(Token.NAME, "readonly");
                     Read(Token.NAME, "def");
                     break;
-                case var __case_616_22_0 when object.Equals(__case_616_22_0, "NP"):
+                case "NP":
                     Read(Token.START_PROC);
                     ReadMaybe(Token.NAME, "noaccess");
                     Read(Token.NAME);
@@ -416,7 +416,7 @@ sealed class Type1Parser {
                     ReadMaybe(Token.NAME, "readonly");
                     Read(Token.NAME, "def");
                     break;
-                case var __case_625_22_0 when object.Equals(__case_625_22_0, "RD"):
+                case "RD":
                     Read(Token.START_PROC);
                     ReadProcVoid();
                     ReadMaybe(Token.NAME, "bind");
@@ -440,43 +440,43 @@ sealed class Type1Parser {
 
     void ReadPrivate(string key, IList<Token> value) {
         switch (key) {
-            case var __case_664_18_0 when object.Equals(__case_664_18_0, "BlueValues"):
+            case "BlueValues":
                 this.font.blueValues = ArrayToNumbers(value);
                 break;
-            case var __case_667_18_0 when object.Equals(__case_667_18_0, "OtherBlues"):
+            case "OtherBlues":
                 this.font.otherBlues = ArrayToNumbers(value);
                 break;
-            case var __case_670_18_0 when object.Equals(__case_670_18_0, "FamilyBlues"):
+            case "FamilyBlues":
                 this.font.familyBlues = ArrayToNumbers(value);
                 break;
-            case var __case_673_18_0 when object.Equals(__case_673_18_0, "FamilyOtherBlues"):
+            case "FamilyOtherBlues":
                 this.font.familyOtherBlues = ArrayToNumbers(value);
                 break;
-            case var __case_676_18_0 when object.Equals(__case_676_18_0, "BlueScale"):
+            case "BlueScale":
                 this.font.blueScale = value[0].FloatValue;
                 break;
-            case var __case_679_18_0 when object.Equals(__case_679_18_0, "BlueShift"):
+            case "BlueShift":
                 this.font.blueShift = value[0].IntValue;
                 break;
-            case var __case_682_18_0 when object.Equals(__case_682_18_0, "BlueFuzz"):
+            case "BlueFuzz":
                 this.font.blueFuzz = value[0].IntValue;
                 break;
-            case var __case_685_18_0 when object.Equals(__case_685_18_0, "StdHW"):
+            case "StdHW":
                 this.font.stdHW = ArrayToNumbers(value);
                 break;
-            case var __case_688_18_0 when object.Equals(__case_688_18_0, "StdVW"):
+            case "StdVW":
                 this.font.stdVW = ArrayToNumbers(value);
                 break;
-            case var __case_691_18_0 when object.Equals(__case_691_18_0, "StemSnapH"):
+            case "StemSnapH":
                 this.font.stemSnapH = ArrayToNumbers(value);
                 break;
-            case var __case_694_18_0 when object.Equals(__case_694_18_0, "StemSnapV"):
+            case "StemSnapV":
                 this.font.stemSnapV = ArrayToNumbers(value);
                 break;
-            case var __case_697_18_0 when object.Equals(__case_697_18_0, "ForceBold"):
+            case "ForceBold":
                 this.font.forceBold = value[0].BooleanValue;
                 break;
-            case var __case_700_18_0 when object.Equals(__case_700_18_0, "LanguageGroup"):
+            case "LanguageGroup":
                 this.font.languageGroup = value[0].IntValue;
                 break;
             default:
@@ -556,10 +556,10 @@ sealed class Type1Parser {
         ReadMaybe(Token.NAME, "noaccess");
         var token = Read(Token.NAME);
         switch (token.Text) {
-            case var __case_832_18_0 when object.Equals(__case_832_18_0, "ND"):
-            case var __case_833_18_0 when object.Equals(__case_833_18_0, "|-"):
+            case "ND":
+            case "|-":
                 return;
-            case var __case_835_18_0 when object.Equals(__case_835_18_0, "noaccess"):
+            case "noaccess":
                 token = Read(Token.NAME);
                 break;
             default:
@@ -575,10 +575,10 @@ sealed class Type1Parser {
         ReadMaybe(Token.NAME, "readonly");
         var token = Read(Token.NAME);
         switch (token.Text) {
-            case var __case_859_18_0 when object.Equals(__case_859_18_0, "NP"):
-            case var __case_860_18_0 when object.Equals(__case_860_18_0, "|"):
+            case "NP":
+            case "|":
                 return;
-            case var __case_862_18_0 when object.Equals(__case_862_18_0, "noaccess"):
+            case "noaccess":
                 token = Read(Token.NAME);
                 break;
             default:

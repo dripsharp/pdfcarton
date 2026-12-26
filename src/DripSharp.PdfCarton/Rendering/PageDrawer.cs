@@ -592,7 +592,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         var ys = new int[4];
         while (!iter.IsDone) {
             switch (iter.CurrentSegment(coords)) {
-                case var __case_904_22_0 when __case_904_22_0 == PathIterator.SEG_MOVETO:
+                case PathIterator.SEG_MOVETO:
                     if (count == 0) {
                         xs[count] = JavaCompat.NumberIntValue(Math.Floor(coords[0]));
                         ys[count] = JavaCompat.NumberIntValue(Math.Floor(coords[1]));
@@ -601,7 +601,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                     }
                     count++;
                     break;
-                case var __case_917_22_0 when __case_917_22_0 == PathIterator.SEG_LINETO:
+                case PathIterator.SEG_LINETO:
                     if (count < 4) {
                         xs[count] = JavaCompat.NumberIntValue(Math.Floor(coords[0]));
                         ys[count] = JavaCompat.NumberIntValue(Math.Floor(coords[1]));
@@ -610,7 +610,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                     }
                     count++;
                     break;
-                case var __case_930_22_0 when __case_930_22_0 == PathIterator.SEG_CUBICTO:
+                case PathIterator.SEG_CUBICTO:
                     return false;
                 default:
                     break;
@@ -1287,9 +1287,9 @@ public class PageDrawer : PDFGraphicsStreamEngine {
             bool isSoftMask,
             Matrix ctm,
             PDColor backdropColor,
-            PageDrawer __outer
+            PageDrawer outer
         ) {
-            this.outer = __outer;
+            this.outer = outer;
 
             var savedGraphics = this.outer.graphics;
             var savedLastClips = this.outer.lastClips;
@@ -1635,11 +1635,11 @@ public class PageDrawer : PDFGraphicsStreamEngine {
             return false;
         }
         switch (op) {
-            case var __case_2220_18_0 when object.Equals(__case_2220_18_0, "And"):
+            case "And":
                 return IsHiddenAndVisibilityExpression(veArray);
-            case var __case_2222_18_0 when object.Equals(__case_2222_18_0, "Or"):
+            case "Or":
                 return IsHiddenOrVisibilityExpression(veArray);
-            case var __case_2224_18_0 when object.Equals(__case_2224_18_0, "Not"):
+            case "Not":
                 return IsHiddenNotVisibilityExpression(veArray);
             default:
                 return false;

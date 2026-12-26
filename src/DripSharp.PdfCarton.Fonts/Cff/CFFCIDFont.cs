@@ -165,8 +165,8 @@ public class CFFCIDFont : CFFFont {
 
         readonly CFFCIDFont outer;
 
-        internal PrivateType1CharStringReader(CFFCIDFont __outer) {
-            this.outer = __outer;
+        internal PrivateType1CharStringReader(CFFCIDFont outer) {
+            this.outer = outer;
         }
     }
 

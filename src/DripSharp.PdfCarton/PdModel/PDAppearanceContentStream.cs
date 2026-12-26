@@ -43,13 +43,13 @@ public sealed class PDAppearanceContentStream : PDAbstractContentStream, IDispos
         }
         var numComponents = components.Length;
         switch (numComponents) {
-            case var __case_120_14_0 when __case_120_14_0 == 1:
+            case 1:
                 WriteOperator(OperatorName.StrokingColorGray);
                 break;
-            case var __case_123_14_0 when __case_123_14_0 == 3:
+            case 3:
                 WriteOperator(OperatorName.StrokingColorRgb);
                 break;
-            case var __case_126_14_0 when __case_126_14_0 == 4:
+            case 4:
                 WriteOperator(OperatorName.StrokingColorCmyk);
                 break;
             default:
@@ -74,13 +74,13 @@ public sealed class PDAppearanceContentStream : PDAbstractContentStream, IDispos
         }
         var numComponents = components.Length;
         switch (numComponents) {
-            case var __case_180_14_0 when __case_180_14_0 == 1:
+            case 1:
                 WriteOperator(OperatorName.NonStrokingGray);
                 break;
-            case var __case_183_14_0 when __case_183_14_0 == 3:
+            case 3:
                 WriteOperator(OperatorName.NonStrokingRgb);
                 break;
-            case var __case_186_14_0 when __case_186_14_0 == 4:
+            case 4:
                 WriteOperator(OperatorName.NonStrokingCmyk);
                 break;
             default:

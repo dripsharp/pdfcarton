@@ -184,20 +184,15 @@ public class PDPageLabels : COSObjectable {
         internal string GetNumber(int pageIndex, string style) {
             if (style != null && pageIndex <= maxRepeatedNumber) {
                 switch (style) {
-                    case var __case_349_26_0
-                        when object.Equals(__case_349_26_0, PDPageLabelRange.StyleDecimal):
+                    case PDPageLabelRange.StyleDecimal:
                         return JavaCompat.StringValueOf(pageIndex);
-                    case var __case_351_26_0
-                        when object.Equals(__case_351_26_0, PDPageLabelRange.StyleLettersLower):
+                    case PDPageLabelRange.StyleLettersLower:
                         return MakeLetterLabel(pageIndex);
-                    case var __case_353_26_0
-                        when object.Equals(__case_353_26_0, PDPageLabelRange.StyleLettersUpper):
+                    case PDPageLabelRange.StyleLettersUpper:
                         return MakeLetterLabel(pageIndex).ToUpper();
-                    case var __case_355_26_0
-                        when object.Equals(__case_355_26_0, PDPageLabelRange.StyleRomanLower):
+                    case PDPageLabelRange.StyleRomanLower:
                         return MakeRomanLabel(pageIndex);
-                    case var __case_357_26_0
-                        when object.Equals(__case_357_26_0, PDPageLabelRange.StyleRomanUpper):
+                    case PDPageLabelRange.StyleRomanUpper:
                         return MakeRomanLabel(pageIndex).ToUpper();
                     default:
                         break;
@@ -217,10 +212,7 @@ public class PDPageLabels : COSObjectable {
             int power = 0;
             while (power < 3 && pageIndex > 0) {
                 buf.Insert(0, ROMANS[power][pageIndex % 10]);
-                JavaCompat.CompoundAssign(
-                    ref pageIndex,
-                    __dripsharpValue_383_17_0 => __dripsharpValue_383_17_0 / 10
-                );
+                JavaCompat.CompoundAssign(ref pageIndex, value2 => value2 / 10);
                 power++;
             }
             for (int i = 0; i < pageIndex; i++) {

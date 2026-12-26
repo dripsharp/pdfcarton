@@ -130,15 +130,15 @@ public class Type2CharStringParser {
 
     CharStringCommand ReadCommand(int b0, DataInput input, GlyphData glyphData) {
         switch (b0) {
-            case var __case_171_14_0 when __case_171_14_0 == 1:
-            case var __case_172_14_0 when __case_172_14_0 == 18:
+            case 1:
+            case 18:
                 glyphData.hstemCount += CountNumbers(glyphData.sequence) / 2;
                 return CharStringCommand.GetInstance(b0);
-            case var __case_175_14_0 when __case_175_14_0 == 3:
-            case var __case_176_14_0 when __case_176_14_0 == 23:
+            case 3:
+            case 23:
                 glyphData.vstemCount += CountNumbers(glyphData.sequence) / 2;
                 return CharStringCommand.GetInstance(b0);
-            case var __case_179_14_0 when __case_179_14_0 == 12:
+            case 12:
                 return CharStringCommand.GetInstance(b0, input.ReadUnsignedByte());
             default:
                 return CharStringCommand.GetInstance(b0);
@@ -201,8 +201,8 @@ public class Type2CharStringParser {
 
         internal int steps = 0;
 
-        internal GlyphData(Type2CharStringParser __outer) {
-            this.outer = __outer;
+        internal GlyphData(Type2CharStringParser outer) {
+            this.outer = outer;
         }
 
         readonly Type2CharStringParser outer;

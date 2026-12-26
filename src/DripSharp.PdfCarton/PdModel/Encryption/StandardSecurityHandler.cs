@@ -493,9 +493,9 @@ public sealed class StandardSecurityHandler : SecurityHandler<StandardProtection
         bool encryptMetadata
     ) {
         switch (encRevision) {
-            case var __case_598_14_0 when __case_598_14_0 == REVISION_2:
-            case var __case_599_14_0 when __case_599_14_0 == REVISION_3:
-            case var __case_600_14_0 when __case_600_14_0 == REVISION_4:
+            case REVISION_2:
+            case REVISION_3:
+            case REVISION_4:
                 return IsOwnerPassword234(
                     ownerPassword,
                     user,
@@ -506,8 +506,8 @@ public sealed class StandardSecurityHandler : SecurityHandler<StandardProtection
                     keyLengthInBytes,
                     encryptMetadata
                 );
-            case var __case_603_14_0 when __case_603_14_0 == REVISION_5:
-            case var __case_604_14_0 when __case_604_14_0 == REVISION_6:
+            case REVISION_5:
+            case REVISION_6:
                 return IsOwnerPassword56(ownerPassword, user, owner, encRevision);
             default:
                 throw new IOException($"Unknown Encryption Revision {encRevision}");
@@ -823,9 +823,9 @@ public sealed class StandardSecurityHandler : SecurityHandler<StandardProtection
         bool encryptMetadata
     ) {
         switch (encRevision) {
-            case var __case_1019_14_0 when __case_1019_14_0 == REVISION_2:
-            case var __case_1020_14_0 when __case_1020_14_0 == REVISION_3:
-            case var __case_1021_14_0 when __case_1021_14_0 == REVISION_4:
+            case REVISION_2:
+            case REVISION_3:
+            case REVISION_4:
                 return IsUserPassword234(
                     password,
                     user,
@@ -836,8 +836,8 @@ public sealed class StandardSecurityHandler : SecurityHandler<StandardProtection
                     keyLengthInBytes,
                     encryptMetadata
                 );
-            case var __case_1024_14_0 when __case_1024_14_0 == REVISION_5:
-            case var __case_1025_14_0 when __case_1025_14_0 == REVISION_6:
+            case REVISION_5:
+            case REVISION_6:
                 return IsUserPassword56(password, user, encRevision);
             default:
                 throw new IOException($"Unknown Encryption Revision {encRevision}");

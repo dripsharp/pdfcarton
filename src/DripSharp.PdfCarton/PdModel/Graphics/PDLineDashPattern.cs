@@ -33,8 +33,8 @@ public sealed class PDLineDashPattern : COSObjectable {
             if (sum2 > 0) {
                 JavaCompat.CompoundAssign(
                     ref phase,
-                    __dripsharpValue_68_17_0 => JavaCompat.AddAssign(
-                        ref __dripsharpValue_68_17_0,
+                    value => JavaCompat.AddAssign(
+                        ref value,
                         -phase < sum2 ? sum2 : (Math.Floor(-phase / sum2) + 1) * sum2
                     )
                 );

@@ -166,19 +166,19 @@ public class AFMParser {
         bool charMetricsRead = false;
         while (EndFontMetrics != (nextCommand = ReadString())) {
             switch (nextCommand) {
-                case var __case_354_18_0 when object.Equals(__case_354_18_0, FontName):
+                case FontName:
                     fontMetrics.FontName = ReadLine();
                     break;
-                case var __case_357_18_0 when object.Equals(__case_357_18_0, FullName):
+                case FullName:
                     fontMetrics.FullName = ReadLine();
                     break;
-                case var __case_360_18_0 when object.Equals(__case_360_18_0, FamilyName):
+                case FamilyName:
                     fontMetrics.FamilyName = ReadLine();
                     break;
-                case var __case_363_18_0 when object.Equals(__case_363_18_0, Weight):
+                case Weight:
                     fontMetrics.Weight = ReadLine();
                     break;
-                case var __case_366_18_0 when object.Equals(__case_366_18_0, FontBbox):
+                case FontBbox:
                     var bBox = new BoundingBox();
                     bBox.LowerLeftX = ReadFloat();
                     bBox.LowerLeftY = ReadFloat();
@@ -186,87 +186,87 @@ public class AFMParser {
                     bBox.UpperRightY = ReadFloat();
                     fontMetrics.FontBBox = bBox;
                     break;
-                case var __case_374_18_0 when object.Equals(__case_374_18_0, Version):
+                case Version:
                     fontMetrics.FontVersion = ReadLine();
                     break;
-                case var __case_377_18_0 when object.Equals(__case_377_18_0, Notice):
+                case Notice:
                     fontMetrics.Notice = ReadLine();
                     break;
-                case var __case_380_18_0 when object.Equals(__case_380_18_0, EncodingScheme):
+                case EncodingScheme:
                     fontMetrics.EncodingScheme = ReadLine();
                     break;
-                case var __case_383_18_0 when object.Equals(__case_383_18_0, MappingScheme):
+                case MappingScheme:
                     fontMetrics.MappingScheme = ReadInt();
                     break;
-                case var __case_386_18_0 when object.Equals(__case_386_18_0, EscChar):
+                case EscChar:
                     fontMetrics.EscChar = ReadInt();
                     break;
-                case var __case_389_18_0 when object.Equals(__case_389_18_0, CharacterSet):
+                case CharacterSet:
                     fontMetrics.CharacterSet = ReadLine();
                     break;
-                case var __case_392_18_0 when object.Equals(__case_392_18_0, Characters):
+                case Characters:
                     fontMetrics.Characters = ReadInt();
                     break;
-                case var __case_395_18_0 when object.Equals(__case_395_18_0, IsBaseFont):
+                case IsBaseFont:
                     fontMetrics.IsBaseFont = ReadBoolean();
                     break;
-                case var __case_398_18_0 when object.Equals(__case_398_18_0, VVector):
+                case VVector:
                     var vector = new float[2];
                     vector[0] = ReadFloat();
                     vector[1] = ReadFloat();
                     fontMetrics.VVector = vector;
                     break;
-                case var __case_404_18_0 when object.Equals(__case_404_18_0, IsFixedV):
+                case IsFixedV:
                     fontMetrics.IsFixedV = ReadBoolean();
                     break;
-                case var __case_407_18_0 when object.Equals(__case_407_18_0, CapHeight):
+                case CapHeight:
                     fontMetrics.CapHeight = ReadFloat();
                     break;
-                case var __case_410_18_0 when object.Equals(__case_410_18_0, XHeight):
+                case XHeight:
                     fontMetrics.XHeight = ReadFloat();
                     break;
-                case var __case_413_18_0 when object.Equals(__case_413_18_0, Ascender):
+                case Ascender:
                     fontMetrics.Ascender = ReadFloat();
                     break;
-                case var __case_416_18_0 when object.Equals(__case_416_18_0, Descender):
+                case Descender:
                     fontMetrics.Descender = ReadFloat();
                     break;
-                case var __case_419_18_0 when object.Equals(__case_419_18_0, StdHw):
+                case StdHw:
                     fontMetrics.StandardHorizontalWidth = ReadFloat();
                     break;
-                case var __case_422_18_0 when object.Equals(__case_422_18_0, StdVw):
+                case StdVw:
                     fontMetrics.StandardVerticalWidth = ReadFloat();
                     break;
-                case var __case_425_18_0 when object.Equals(__case_425_18_0, Comment):
+                case Comment:
                     fontMetrics.AddComment(ReadLine());
                     break;
-                case var __case_428_18_0 when object.Equals(__case_428_18_0, UnderlinePosition):
+                case UnderlinePosition:
                     fontMetrics.UnderlinePosition = ReadFloat();
                     break;
-                case var __case_431_18_0 when object.Equals(__case_431_18_0, UnderlineThickness):
+                case UnderlineThickness:
                     fontMetrics.UnderlineThickness = ReadFloat();
                     break;
-                case var __case_434_18_0 when object.Equals(__case_434_18_0, ItalicAngle):
+                case ItalicAngle:
                     fontMetrics.ItalicAngle = ReadFloat();
                     break;
-                case var __case_437_18_0 when object.Equals(__case_437_18_0, CharWidth):
+                case CharWidth:
                     var widths = new float[2];
                     widths[0] = ReadFloat();
                     widths[1] = ReadFloat();
                     fontMetrics.CharWidth = widths;
                     break;
-                case var __case_443_18_0 when object.Equals(__case_443_18_0, IsFixedPitch):
+                case IsFixedPitch:
                     fontMetrics.SetFixedPitch(ReadBoolean());
                     break;
-                case var __case_446_18_0 when object.Equals(__case_446_18_0, StartCharMetrics):
+                case StartCharMetrics:
                     charMetricsRead = ParseCharMetrics(fontMetrics);
                     break;
-                case var __case_449_18_0 when object.Equals(__case_449_18_0, StartKernData):
+                case StartKernData:
                     if (!reducedDataset) {
                         ParseKernData(fontMetrics);
                     }
                     break;
-                case var __case_455_18_0 when object.Equals(__case_455_18_0, StartComposites):
+                case StartComposites:
                     if (!reducedDataset) {
                         ParseComposites(fontMetrics);
                     }
@@ -285,7 +285,7 @@ public class AFMParser {
         string nextCommand;
         while ((nextCommand = ReadString()) != EndKernData) {
             switch (nextCommand) {
-                case var __case_485_18_0 when object.Equals(__case_485_18_0, StartTrackKern):
+                case StartTrackKern:
                     var countTrackKern = ReadInt();
                     for (int i = 0; i < countTrackKern; i++) {
                         fontMetrics.AddTrackKern(
@@ -300,13 +300,13 @@ public class AFMParser {
                     }
                     ReadCommand(EndTrackKern);
                     break;
-                case var __case_494_18_0 when object.Equals(__case_494_18_0, StartKernPairs):
+                case StartKernPairs:
                     ParseKernPairs(fontMetrics);
                     break;
-                case var __case_497_18_0 when object.Equals(__case_497_18_0, StartKernPairs0):
+                case StartKernPairs0:
                     ParseKernPairs0(fontMetrics);
                     break;
-                case var __case_500_18_0 when object.Equals(__case_500_18_0, StartKernPairs1):
+                case StartKernPairs1:
                     ParseKernPairs1(fontMetrics);
                     break;
                 default:
@@ -342,18 +342,18 @@ public class AFMParser {
     KernPair ParseKernPair() {
         var cmd = ReadString();
         switch (cmd) {
-            case var __case_551_14_0 when object.Equals(__case_551_14_0, KernPairKp):
+            case KernPairKp:
                 return new KernPair(ReadString(), ReadString(), ReadFloat(), ReadFloat());
-            case var __case_554_14_0 when object.Equals(__case_554_14_0, KernPairKph):
+            case KernPairKph:
                 return new KernPair(
                     HexToString(ReadString()),
                     HexToString(ReadString()),
                     ReadFloat(),
                     ReadFloat()
                 );
-            case var __case_557_14_0 when object.Equals(__case_557_14_0, KernPairKpx):
+            case KernPairKpx:
                 return new KernPair(ReadString(), ReadString(), ReadFloat(), 0);
-            case var __case_560_14_0 when object.Equals(__case_560_14_0, KernPairKpy):
+            case KernPairKpy:
                 return new KernPair(ReadString(), ReadString(), 0, ReadFloat());
             default:
                 throw new IOException($"Error expected kern pair command actual='{cmd}'");
@@ -423,20 +423,20 @@ public class AFMParser {
         while (metricsTokenizer.hasMoreTokens()) {
             var nextCommand = metricsTokenizer.nextToken();
             switch (nextCommand) {
-                case var __case_674_18_0 when object.Equals(__case_674_18_0, CharmetricsC):
+                case CharmetricsC:
                     var charCodeC = metricsTokenizer.nextToken();
                     charMetric.CharacterCode = ParseInt(charCodeC);
                     VerifySemicolon(metricsTokenizer);
                     break;
-                case var __case_679_18_0 when object.Equals(__case_679_18_0, CharmetricsWx):
+                case CharmetricsWx:
                     charMetric.Wx = ParseFloat(metricsTokenizer.nextToken());
                     VerifySemicolon(metricsTokenizer);
                     break;
-                case var __case_683_18_0 when object.Equals(__case_683_18_0, CharmetricsN):
+                case CharmetricsN:
                     charMetric.Name = metricsTokenizer.nextToken();
                     VerifySemicolon(metricsTokenizer);
                     break;
-                case var __case_687_18_0 when object.Equals(__case_687_18_0, CharmetricsB):
+                case CharmetricsB:
                     var box = new BoundingBox();
                     box.LowerLeftX = ParseFloat(metricsTokenizer.nextToken());
                     box.LowerLeftY = ParseFloat(metricsTokenizer.nextToken());
@@ -445,59 +445,59 @@ public class AFMParser {
                     charMetric.BoundingBox = box;
                     VerifySemicolon(metricsTokenizer);
                     break;
-                case var __case_696_18_0 when object.Equals(__case_696_18_0, CharmetricsL):
+                case CharmetricsL:
                     var lig =
                         new Ligature(metricsTokenizer.nextToken(), metricsTokenizer.nextToken());
                     charMetric.AddLigature(lig);
                     VerifySemicolon(metricsTokenizer);
                     break;
-                case var __case_702_18_0 when object.Equals(__case_702_18_0, CharmetricsCh):
+                case CharmetricsCh:
                     var charCodeCH = metricsTokenizer.nextToken();
                     charMetric.CharacterCode = ParseInt(charCodeCH, BITS_IN_HEX);
                     VerifySemicolon(metricsTokenizer);
                     break;
-                case var __case_709_18_0 when object.Equals(__case_709_18_0, CharmetricsW0x):
+                case CharmetricsW0x:
                     charMetric.W0x = ParseFloat(metricsTokenizer.nextToken());
                     VerifySemicolon(metricsTokenizer);
                     break;
-                case var __case_713_18_0 when object.Equals(__case_713_18_0, CharmetricsW1x):
+                case CharmetricsW1x:
                     charMetric.W1x = ParseFloat(metricsTokenizer.nextToken());
                     VerifySemicolon(metricsTokenizer);
                     break;
-                case var __case_717_18_0 when object.Equals(__case_717_18_0, CharmetricsWy):
+                case CharmetricsWy:
                     charMetric.Wy = ParseFloat(metricsTokenizer.nextToken());
                     VerifySemicolon(metricsTokenizer);
                     break;
-                case var __case_721_18_0 when object.Equals(__case_721_18_0, CharmetricsW0y):
+                case CharmetricsW0y:
                     charMetric.W0y = ParseFloat(metricsTokenizer.nextToken());
                     VerifySemicolon(metricsTokenizer);
                     break;
-                case var __case_725_18_0 when object.Equals(__case_725_18_0, CharmetricsW1y):
+                case CharmetricsW1y:
                     charMetric.W1y = ParseFloat(metricsTokenizer.nextToken());
                     VerifySemicolon(metricsTokenizer);
                     break;
-                case var __case_729_18_0 when object.Equals(__case_729_18_0, CharmetricsW):
+                case CharmetricsW:
                     var w = new float[2];
                     w[0] = ParseFloat(metricsTokenizer.nextToken());
                     w[1] = ParseFloat(metricsTokenizer.nextToken());
                     charMetric.W = w;
                     VerifySemicolon(metricsTokenizer);
                     break;
-                case var __case_736_18_0 when object.Equals(__case_736_18_0, CharmetricsW0):
+                case CharmetricsW0:
                     var w0 = new float[2];
                     w0[0] = ParseFloat(metricsTokenizer.nextToken());
                     w0[1] = ParseFloat(metricsTokenizer.nextToken());
                     charMetric.W0 = w0;
                     VerifySemicolon(metricsTokenizer);
                     break;
-                case var __case_743_18_0 when object.Equals(__case_743_18_0, CharmetricsW1):
+                case CharmetricsW1:
                     var w1 = new float[2];
                     w1[0] = ParseFloat(metricsTokenizer.nextToken());
                     w1[1] = ParseFloat(metricsTokenizer.nextToken());
                     charMetric.W1 = w1;
                     VerifySemicolon(metricsTokenizer);
                     break;
-                case var __case_750_18_0 when object.Equals(__case_750_18_0, CharmetricsVv):
+                case CharmetricsVv:
                     var vv = new float[2];
                     vv[0] = ParseFloat(metricsTokenizer.nextToken());
                     vv[1] = ParseFloat(metricsTokenizer.nextToken());
@@ -597,10 +597,10 @@ public class AFMParser {
 
     static bool IsWhitespace(int character) {
         switch (character) {
-            case var __case_942_14_0 when __case_942_14_0 == ' ':
-            case var __case_943_14_0 when __case_943_14_0 == '\t':
-            case var __case_944_14_0 when __case_944_14_0 == 13:
-            case var __case_945_14_0 when __case_945_14_0 == 10:
+            case ' ':
+            case '\t':
+            case 13:
+            case 10:
                 return true;
             default:
                 return false;

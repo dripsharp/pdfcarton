@@ -37,12 +37,12 @@ public class FDFDictionary : COSObjectable {
             if (node is XmlElement) {
                 var child = (XmlElement)node;
                 switch (child.Name) {
-                    case var __case_86_26_0 when object.Equals(__case_86_26_0, "f"):
+                    case "f":
                         var fs = new PDSimpleFileSpecification();
                         fs.File = child.GetAttribute("href");
                         File = fs;
                         break;
-                    case var __case_91_26_0 when object.Equals(__case_91_26_0, "ids"):
+                    case "ids":
                         var ids = new COSArray();
                         var original = child.GetAttribute("original");
                         var modified = child.GetAttribute("modified");
@@ -66,7 +66,7 @@ public class FDFDictionary : COSObjectable {
                         }
                         ID = ids;
                         break;
-                    case var __case_115_26_0 when object.Equals(__case_115_26_0, "fields"):
+                    case "fields":
                         var fields = child.ChildNodes;
                         IList<FDFField> fieldList = new List<FDFField>();
                         for (int f = 0; f < fields.Count; f++) {
@@ -85,7 +85,7 @@ public class FDFDictionary : COSObjectable {
                         }
                         Fields = fieldList;
                         break;
-                    case var __case_137_26_0 when object.Equals(__case_137_26_0, "annots"):
+                    case "annots":
                         var annots = child.ChildNodes;
                         IList<FDFAnnotation> annotList = new List<FDFAnnotation>();
                         for (int j = 0; j < annots.Count; j++) {
@@ -95,72 +95,55 @@ public class FDFDictionary : COSObjectable {
                                 var annotationName = annot.Name;
                                 try {
                                     switch (annotationName) {
-                                        case var __case_152_46_0
-                                            when object.Equals(__case_152_46_0, "text"):
+                                        case "text":
                                             annotList.Add(new FDFAnnotationText(annot));
                                             break;
-                                        case var __case_155_46_0
-                                            when object.Equals(__case_155_46_0, "caret"):
+                                        case "caret":
                                             annotList.Add(new FDFAnnotationCaret(annot));
                                             break;
-                                        case var __case_158_46_0
-                                            when object.Equals(__case_158_46_0, "freetext"):
+                                        case "freetext":
                                             annotList.Add(new FDFAnnotationFreeText(annot));
                                             break;
-                                        case var __case_161_46_0
-                                            when object.Equals(__case_161_46_0, "fileattachment"):
+                                        case "fileattachment":
                                             annotList.Add(new FDFAnnotationFileAttachment(annot));
                                             break;
-                                        case var __case_164_46_0
-                                            when object.Equals(__case_164_46_0, "highlight"):
+                                        case "highlight":
                                             annotList.Add(new FDFAnnotationHighlight(annot));
                                             break;
-                                        case var __case_167_46_0
-                                            when object.Equals(__case_167_46_0, "ink"):
+                                        case "ink":
                                             annotList.Add(new FDFAnnotationInk(annot));
                                             break;
-                                        case var __case_170_46_0
-                                            when object.Equals(__case_170_46_0, "line"):
+                                        case "line":
                                             annotList.Add(new FDFAnnotationLine(annot));
                                             break;
-                                        case var __case_173_46_0
-                                            when object.Equals(__case_173_46_0, "link"):
+                                        case "link":
                                             annotList.Add(new FDFAnnotationLink(annot));
                                             break;
-                                        case var __case_176_46_0
-                                            when object.Equals(__case_176_46_0, "circle"):
+                                        case "circle":
                                             annotList.Add(new FDFAnnotationCircle(annot));
                                             break;
-                                        case var __case_179_46_0
-                                            when object.Equals(__case_179_46_0, "square"):
+                                        case "square":
                                             annotList.Add(new FDFAnnotationSquare(annot));
                                             break;
-                                        case var __case_182_46_0
-                                            when object.Equals(__case_182_46_0, "polygon"):
+                                        case "polygon":
                                             annotList.Add(new FDFAnnotationPolygon(annot));
                                             break;
-                                        case var __case_185_46_0
-                                            when object.Equals(__case_185_46_0, "polyline"):
+                                        case "polyline":
                                             annotList.Add(new FDFAnnotationPolyline(annot));
                                             break;
-                                        case var __case_188_46_0
-                                            when object.Equals(__case_188_46_0, "sound"):
+                                        case "sound":
                                             annotList.Add(new FDFAnnotationSound(annot));
                                             break;
-                                        case var __case_191_46_0
-                                            when object.Equals(__case_191_46_0, "squiggly"):
+                                        case "squiggly":
                                             annotList.Add(new FDFAnnotationSquiggly(annot));
                                             break;
-                                        case var __case_194_46_0
-                                            when object.Equals(__case_194_46_0, "stamp"):
+                                        case "stamp":
                                             annotList.Add(new FDFAnnotationStamp(annot));
                                             break;
-                                        case var __case_197_46_0
-                                            when object.Equals(__case_197_46_0, "strikeout"):
+                                        case "strikeout":
                                             annotList.Add(new FDFAnnotationStrikeOut(annot));
                                             break;
-                                        case var __case_200_46_0
-                                            when object.Equals(__case_200_46_0, "underline"):
+                                        case "underline":
                                             annotList.Add(new FDFAnnotationUnderline(annot));
                                             break;
                                         default:

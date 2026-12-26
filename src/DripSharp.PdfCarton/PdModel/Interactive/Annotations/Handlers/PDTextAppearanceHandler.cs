@@ -68,68 +68,52 @@ public class PDTextAppearanceHandler : PDAbstractAppearanceHandler {
                 }
                 SetOpacity(contentStream, annotation.ConstantOpacity);
                 switch (annotation.Name) {
-                    case var __case_108_22_0
-                        when object.Equals(__case_108_22_0, PDAnnotationText.NameNote):
+                    case PDAnnotationText.NameNote:
                         DrawNote(annotation, contentStream);
                         break;
-                    case var __case_111_22_0
-                        when object.Equals(__case_111_22_0, PDAnnotationText.NameCross):
+                    case PDAnnotationText.NameCross:
                         DrawZapf(annotation, contentStream, 19, 0, "a22");
                         break;
-                    case var __case_114_22_0
-                        when object.Equals(__case_114_22_0, PDAnnotationText.NameCircle):
+                    case PDAnnotationText.NameCircle:
                         DrawCircles(annotation, contentStream);
                         break;
-                    case var __case_117_22_0
-                        when object.Equals(__case_117_22_0, PDAnnotationText.NameInsert):
+                    case PDAnnotationText.NameInsert:
                         DrawInsert(annotation, contentStream);
                         break;
-                    case var __case_120_22_0
-                        when object.Equals(__case_120_22_0, PDAnnotationText.NameHelp):
+                    case PDAnnotationText.NameHelp:
                         DrawHelp(annotation, contentStream);
                         break;
-                    case var __case_123_22_0
-                        when object.Equals(__case_123_22_0, PDAnnotationText.NameParagraph):
+                    case PDAnnotationText.NameParagraph:
                         DrawParagraph(annotation, contentStream);
                         break;
-                    case var __case_126_22_0
-                        when object.Equals(__case_126_22_0, PDAnnotationText.NameNewParagraph):
+                    case PDAnnotationText.NameNewParagraph:
                         DrawNewParagraph(annotation, contentStream);
                         break;
-                    case var __case_129_22_0
-                        when object.Equals(__case_129_22_0, PDAnnotationText.NameStar):
+                    case PDAnnotationText.NameStar:
                         DrawZapf(annotation, contentStream, 19, 0, "a35");
                         break;
-                    case var __case_132_22_0
-                        when object.Equals(__case_132_22_0, PDAnnotationText.NameCheck):
+                    case PDAnnotationText.NameCheck:
                         DrawZapf(annotation, contentStream, 19, 50, "a20");
                         break;
-                    case var __case_135_22_0
-                        when object.Equals(__case_135_22_0, PDAnnotationText.NameRightArrow):
+                    case PDAnnotationText.NameRightArrow:
                         DrawRightArrow(annotation, contentStream);
                         break;
-                    case var __case_138_22_0
-                        when object.Equals(__case_138_22_0, PDAnnotationText.NameRightPointer):
+                    case PDAnnotationText.NameRightPointer:
                         DrawZapf(annotation, contentStream, 17, 50, "a174");
                         break;
-                    case var __case_141_22_0
-                        when object.Equals(__case_141_22_0, PDAnnotationText.NameCrossHairs):
+                    case PDAnnotationText.NameCrossHairs:
                         DrawCrossHairs(annotation, contentStream);
                         break;
-                    case var __case_144_22_0
-                        when object.Equals(__case_144_22_0, PDAnnotationText.NameUpArrow):
+                    case PDAnnotationText.NameUpArrow:
                         DrawUpArrow(annotation, contentStream);
                         break;
-                    case var __case_147_22_0
-                        when object.Equals(__case_147_22_0, PDAnnotationText.NameUpLeftArrow):
+                    case PDAnnotationText.NameUpLeftArrow:
                         DrawUpLeftArrow(annotation, contentStream);
                         break;
-                    case var __case_150_22_0
-                        when object.Equals(__case_150_22_0, PDAnnotationText.NameComment):
+                    case PDAnnotationText.NameComment:
                         DrawComment(annotation, contentStream);
                         break;
-                    case var __case_153_22_0
-                        when object.Equals(__case_153_22_0, PDAnnotationText.NameKey):
+                    case PDAnnotationText.NameKey:
                         DrawKey(annotation, contentStream);
                         break;
                     default:
@@ -497,10 +481,10 @@ public class PDTextAppearanceHandler : PDAbstractAppearanceHandler {
         while (!it.IsDone) {
             var type = it.CurrentSegment(coords);
             switch (type) {
-                case var __case_628_22_0 when __case_628_22_0 == PathIterator.SEG_CLOSE:
+                case PathIterator.SEG_CLOSE:
                     contentStream.ClosePath();
                     break;
-                case var __case_631_22_0 when __case_631_22_0 == PathIterator.SEG_CUBICTO:
+                case PathIterator.SEG_CUBICTO:
                     contentStream.CurveTo(
                         (float)coords[0],
                         (float)coords[1],
@@ -512,7 +496,7 @@ public class PDTextAppearanceHandler : PDAbstractAppearanceHandler {
                     curX = coords[4];
                     curY = coords[5];
                     break;
-                case var __case_637_22_0 when __case_637_22_0 == PathIterator.SEG_QUADTO:
+                case PathIterator.SEG_QUADTO:
                     var cp1x = curX + 2.0D / 3.0D * (coords[0] - curX);
                     var cp1y = curY + 2.0D / 3.0D * (coords[1] - curY);
                     var cp2x = coords[2] + 2.0D / 3.0D * (coords[0] - coords[2]);
@@ -528,12 +512,12 @@ public class PDTextAppearanceHandler : PDAbstractAppearanceHandler {
                     curX = coords[2];
                     curY = coords[3];
                     break;
-                case var __case_652_22_0 when __case_652_22_0 == PathIterator.SEG_LINETO:
+                case PathIterator.SEG_LINETO:
                     contentStream.LineTo((float)coords[0], (float)coords[1]);
                     curX = coords[0];
                     curY = coords[1];
                     break;
-                case var __case_657_22_0 when __case_657_22_0 == PathIterator.SEG_MOVETO:
+                case PathIterator.SEG_MOVETO:
                     contentStream.MoveTo((float)coords[0], (float)coords[1]);
                     curX = coords[0];
                     curY = coords[1];

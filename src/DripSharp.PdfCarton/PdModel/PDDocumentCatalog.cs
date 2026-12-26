@@ -213,8 +213,8 @@ public class PDDocumentCatalog : COSObjectable {
             var array = this.root.GetCOSArray(COSName.OutputIntents);
             if (array != null) {
                 retval = new List<PDOutputIntent>(array.Count);
-                foreach (var __foreachValue_cosBase in array) {
-                    var cosBase = __foreachValue_cosBase;
+                foreach (var cosBase2 in array) {
+                    var cosBase = cosBase2;
                     {
                         if (cosBase is COSObject) {
                             cosBase = ((COSObject)cosBase).GetObject();

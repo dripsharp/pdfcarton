@@ -221,10 +221,10 @@ public class RandomAccessReadBufferedFile : RandomAccessRead {
             int baseArgument0,
             float baseArgument1,
             bool baseArgument2,
-            RandomAccessReadBufferedFile __outer
+            RandomAccessReadBufferedFile outer
         )
             : base(baseArgument0, baseArgument1, baseArgument2) {
-            this.outer = __outer;
+            this.outer = outer;
         }
 
         internal const long serialVersionUID = -6302488539257741101L;

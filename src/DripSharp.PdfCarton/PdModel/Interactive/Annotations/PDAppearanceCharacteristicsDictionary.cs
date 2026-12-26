@@ -77,13 +77,13 @@ public class PDAppearanceCharacteristicsDictionary : COSObjectable {
         if (cs != null) {
             PDColorSpace colorSpace;
             switch (cs.Count) {
-                case var __case_222_18_0 when __case_222_18_0 == 1:
+                case 1:
                     colorSpace = PDDeviceGray.Instance;
                     break;
-                case var __case_225_18_0 when __case_225_18_0 == 3:
+                case 3:
                     colorSpace = PDDeviceRGB.Instance;
                     break;
-                case var __case_228_18_0 when __case_228_18_0 == 4:
+                case 4:
                     colorSpace = PDDeviceCMYK.Instance;
                     break;
                 default:

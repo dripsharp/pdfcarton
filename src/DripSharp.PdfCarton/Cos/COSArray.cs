@@ -387,8 +387,8 @@ public class COSArray : COSBase, IEnumerable<COSBase>, COSUpdateInfo {
             }
             indirectObjects.Add(key);
         }
-        foreach (var __foreachValue_cosBase in this.objects) {
-            var cosBase = __foreachValue_cosBase;
+        foreach (var cosBase2 in this.objects) {
+            var cosBase = cosBase2;
             {
                 if (cosBase == null) {
                     continue;
@@ -430,8 +430,8 @@ public class COSArray : COSBase, IEnumerable<COSBase>, COSUpdateInfo {
             indirectObjects.Add(key);
             Key = (COSObjectKey)null;
         }
-        foreach (var __foreachValue_cosBase in this.objects) {
-            var cosBase = __foreachValue_cosBase;
+        foreach (var cosBase2 in this.objects) {
+            var cosBase = cosBase2;
             {
                 if (cosBase == null) {
                     continue;

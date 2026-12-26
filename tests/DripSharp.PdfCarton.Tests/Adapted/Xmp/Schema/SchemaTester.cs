@@ -25,9 +25,9 @@ class SchemaTester : AbstractTypeTester {
 
     internal virtual XMPSchema GetSchema() {
         switch (this.schemaClass.Name) {
-            case var __case_55_18_0 when object.Equals(__case_55_18_0, "DublinCoreSchema"):
+            case "DublinCoreSchema":
                 return this.metadata.CreateAndAddDublinCoreSchema();
-            case var __case_57_18_0 when object.Equals(__case_57_18_0, "PhotoshopSchema"):
+            case "PhotoshopSchema":
                 return this.metadata.CreateAndAddPhotoshopSchema();
             default:
                 return this.metadata.CreateAndAddXMPBasicSchema();

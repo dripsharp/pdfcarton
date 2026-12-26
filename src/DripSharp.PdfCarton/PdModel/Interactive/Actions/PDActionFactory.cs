@@ -18,60 +18,46 @@ public sealed class PDActionFactory {
             var type = action.GetNameAsString(COSName.S);
             if (type != null) {
                 switch (type) {
-                    case var __case_56_26_0
-                        when object.Equals(__case_56_26_0, PDActionJavaScript.SubTypeValue):
+                    case PDActionJavaScript.SubTypeValue:
                         retval = new PDActionJavaScript(action);
                         break;
-                    case var __case_59_26_0
-                        when object.Equals(__case_59_26_0, PDActionGoTo.SubTypeValue):
+                    case PDActionGoTo.SubTypeValue:
                         retval = new PDActionGoTo(action);
                         break;
-                    case var __case_62_26_0
-                        when object.Equals(__case_62_26_0, PDActionLaunch.SubTypeValue):
+                    case PDActionLaunch.SubTypeValue:
                         retval = new PDActionLaunch(action);
                         break;
-                    case var __case_65_26_0
-                        when object.Equals(__case_65_26_0, PDActionRemoteGoTo.SubTypeValue):
+                    case PDActionRemoteGoTo.SubTypeValue:
                         retval = new PDActionRemoteGoTo(action);
                         break;
-                    case var __case_68_26_0
-                        when object.Equals(__case_68_26_0, PDActionURI.SubTypeValue):
+                    case PDActionURI.SubTypeValue:
                         retval = new PDActionURI(action);
                         break;
-                    case var __case_71_26_0
-                        when object.Equals(__case_71_26_0, PDActionNamed.SubTypeValue):
+                    case PDActionNamed.SubTypeValue:
                         retval = new PDActionNamed(action);
                         break;
-                    case var __case_74_26_0
-                        when object.Equals(__case_74_26_0, PDActionSound.SubTypeValue):
+                    case PDActionSound.SubTypeValue:
                         retval = new PDActionSound(action);
                         break;
-                    case var __case_77_26_0
-                        when object.Equals(__case_77_26_0, PDActionMovie.SubTypeValue):
+                    case PDActionMovie.SubTypeValue:
                         retval = new PDActionMovie(action);
                         break;
-                    case var __case_80_26_0
-                        when object.Equals(__case_80_26_0, PDActionImportData.SubTypeValue):
+                    case PDActionImportData.SubTypeValue:
                         retval = new PDActionImportData(action);
                         break;
-                    case var __case_83_26_0
-                        when object.Equals(__case_83_26_0, PDActionResetForm.SubTypeValue):
+                    case PDActionResetForm.SubTypeValue:
                         retval = new PDActionResetForm(action);
                         break;
-                    case var __case_86_26_0
-                        when object.Equals(__case_86_26_0, PDActionHide.SubTypeValue):
+                    case PDActionHide.SubTypeValue:
                         retval = new PDActionHide(action);
                         break;
-                    case var __case_89_26_0
-                        when object.Equals(__case_89_26_0, PDActionSubmitForm.SubTypeValue):
+                    case PDActionSubmitForm.SubTypeValue:
                         retval = new PDActionSubmitForm(action);
                         break;
-                    case var __case_92_26_0
-                        when object.Equals(__case_92_26_0, PDActionThread.SubTypeValue):
+                    case PDActionThread.SubTypeValue:
                         retval = new PDActionThread(action);
                         break;
-                    case var __case_95_26_0
-                        when object.Equals(__case_95_26_0, PDActionEmbeddedGoTo.SubTypeValue):
+                    case PDActionEmbeddedGoTo.SubTypeValue:
                         retval = new PDActionEmbeddedGoTo(action);
                         break;
                     default:

@@ -119,8 +119,7 @@ public sealed class LosslessFactory {
                 if (transparency == Transparency.BITMASK) {
                     JavaCompat.CompoundAssign(
                         ref alphaImageData[alphaByteIdx],
-                        __dripsharpValue_199_21_0 =>
-                            (byte)(__dripsharpValue_199_21_0 | (((pixel >> 24) & 1) << alphaBitPos))
+                        value => (byte)(value | (((pixel >> 24) & 1) << alphaBitPos))
                     );
                     if (--alphaBitPos < 0) {
                         alphaBitPos = 7;
@@ -268,16 +267,14 @@ public sealed class LosslessFactory {
             object prevRow;
             object transferRow;
             switch (this.imageType) {
-                case var __case_355_22_0 when __case_355_22_0 == DrawingHelpers.TYPE_CUSTOM:
+                case DrawingHelpers.TYPE_CUSTOM:
                     switch (imageRaster.TransferType) {
-                        case var __case_358_30_0
-                            when __case_358_30_0 == DrawingHelpers.DATA_BUFFER_TYPE_USHORT:
+                        case DrawingHelpers.DATA_BUFFER_TYPE_USHORT:
                             elementsInRowPerPixel = this.componentsPerPixel;
                             prevRow = new short[(this.width * elementsInRowPerPixel)];
                             transferRow = new short[(this.width * elementsInRowPerPixel)];
                             break;
-                        case var __case_363_30_0
-                            when __case_363_30_0 == DrawingHelpers.DATA_BUFFER_TYPE_BYTE:
+                        case DrawingHelpers.DATA_BUFFER_TYPE_BYTE:
                             elementsInRowPerPixel = this.componentsPerPixel;
                             prevRow = new byte[(this.width * elementsInRowPerPixel)];
                             transferRow = new byte[(this.width * elementsInRowPerPixel)];
@@ -286,15 +283,15 @@ public sealed class LosslessFactory {
                             return null;
                     }
                     break;
-                case var __case_373_22_0 when __case_373_22_0 == DrawingHelpers.TYPE_3BYTE_BGR:
-                case var __case_374_22_0 when __case_374_22_0 == DrawingHelpers.TYPE_4BYTE_ABGR:
+                case DrawingHelpers.TYPE_3BYTE_BGR:
+                case DrawingHelpers.TYPE_4BYTE_ABGR:
                     elementsInRowPerPixel = this.componentsPerPixel;
                     prevRow = new byte[(this.width * elementsInRowPerPixel)];
                     transferRow = new byte[(this.width * elementsInRowPerPixel)];
                     break;
-                case var __case_380_22_0 when __case_380_22_0 == DrawingHelpers.TYPE_INT_BGR:
-                case var __case_381_22_0 when __case_381_22_0 == DrawingHelpers.TYPE_INT_ARGB:
-                case var __case_382_22_0 when __case_382_22_0 == DrawingHelpers.TYPE_INT_RGB:
+                case DrawingHelpers.TYPE_INT_BGR:
+                case DrawingHelpers.TYPE_INT_ARGB:
+                case DrawingHelpers.TYPE_INT_RGB:
                     elementsInRowPerPixel = 1;
                     prevRow = new int[(this.width * elementsInRowPerPixel)];
                     transferRow = new int[(this.width * elementsInRowPerPixel)];
@@ -428,12 +425,12 @@ public sealed class LosslessFactory {
             var b1 = (byte)((val >> 8) & 255);
             var b2 = (byte)((val >> 16) & 255);
             switch (this.imageType) {
-                case var __case_512_22_0 when __case_512_22_0 == DrawingHelpers.TYPE_INT_BGR:
+                case DrawingHelpers.TYPE_INT_BGR:
                     targetValues[0] = b0;
                     targetValues[1] = b1;
                     targetValues[2] = b2;
                     break;
-                case var __case_518_22_0 when __case_518_22_0 == DrawingHelpers.TYPE_INT_ARGB:
+                case DrawingHelpers.TYPE_INT_ARGB:
                     targetValues[0] = b2;
                     targetValues[1] = b1;
                     targetValues[2] = b0;
@@ -442,7 +439,7 @@ public sealed class LosslessFactory {
                         alphaImageData[alphaPtr] = b3;
                     }
                     break;
-                case var __case_528_22_0 when __case_528_22_0 == DrawingHelpers.TYPE_INT_RGB:
+                case DrawingHelpers.TYPE_INT_RGB:
                     targetValues[0] = b2;
                     targetValues[1] = b1;
                     targetValues[2] = b0;

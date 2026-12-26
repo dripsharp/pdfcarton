@@ -125,25 +125,25 @@ public abstract class PDShading : COSObjectable {
         PDShading shading = null;
         var shadingType = shadingDictionary.GetInt(COSName.ShadingType, 0);
         switch (shadingType) {
-            case var __case_280_18_0 when __case_280_18_0 == ShadingType1:
+            case ShadingType1:
                 shading = new PDShadingType1(shadingDictionary);
                 break;
-            case var __case_283_18_0 when __case_283_18_0 == ShadingType2:
+            case ShadingType2:
                 shading = new PDShadingType2(shadingDictionary);
                 break;
-            case var __case_286_18_0 when __case_286_18_0 == ShadingType3:
+            case ShadingType3:
                 shading = new PDShadingType3(shadingDictionary);
                 break;
-            case var __case_289_18_0 when __case_289_18_0 == ShadingType4:
+            case ShadingType4:
                 shading = new PDShadingType4(shadingDictionary);
                 break;
-            case var __case_292_18_0 when __case_292_18_0 == ShadingType5:
+            case ShadingType5:
                 shading = new PDShadingType5(shadingDictionary);
                 break;
-            case var __case_295_18_0 when __case_295_18_0 == ShadingType6:
+            case ShadingType6:
                 shading = new PDShadingType6(shadingDictionary);
                 break;
-            case var __case_298_18_0 when __case_298_18_0 == ShadingType7:
+            case ShadingType7:
                 shading = new PDShadingType7(shadingDictionary);
                 break;
             default:

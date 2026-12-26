@@ -168,22 +168,22 @@ public class PDFreeTextAppearanceHandler : PDAbstractAppearanceHandler {
                 }
                 float yDelta = 0.7896F;
                 switch (rotation) {
-                    case var __case_266_22_0 when __case_266_22_0 == 180:
+                    case 180:
                         xOffset = -borderBox.UpperRightX + ab.width * 2;
                         yOffset = -borderBox.LowerLeftY - ab.width * 2 - yDelta * this.fontSize;
                         clipY = -borderBox.UpperRightY + ab.width * 2;
                         break;
-                    case var __case_271_22_0 when __case_271_22_0 == 90:
+                    case 90:
                         xOffset = borderBox.LowerLeftY + ab.width * 2;
                         yOffset = -borderBox.LowerLeftX - ab.width * 2 - yDelta * this.fontSize;
                         clipY = -borderBox.UpperRightX + ab.width * 2;
                         break;
-                    case var __case_276_22_0 when __case_276_22_0 == 270:
+                    case 270:
                         xOffset = -borderBox.UpperRightY + ab.width * 2;
                         yOffset = borderBox.UpperRightX - ab.width * 2 - yDelta * this.fontSize;
                         clipY = borderBox.LowerLeftX + ab.width * 2;
                         break;
-                    case var __case_281_22_0 when __case_281_22_0 == 0:
+                    case 0:
                     default:
                         xOffset = borderBox.LowerLeftX + ab.width * 2;
                         yOffset = borderBox.UpperRightY - ab.width * 2 - yDelta * this.fontSize;
@@ -273,16 +273,13 @@ public class PDFreeTextAppearanceHandler : PDAbstractAppearanceHandler {
             }
             if (graphicOp != null) {
                 switch (graphicOp.Name) {
-                    case var __case_412_26_0
-                        when object.Equals(__case_412_26_0, OperatorName.NonStrokingGray):
+                    case OperatorName.NonStrokingGray:
                         strokingColor = new PDColor(colors, PDDeviceGray.Instance);
                         break;
-                    case var __case_415_26_0
-                        when object.Equals(__case_415_26_0, OperatorName.NonStrokingRgb):
+                    case OperatorName.NonStrokingRgb:
                         strokingColor = new PDColor(colors, PDDeviceRGB.Instance);
                         break;
-                    case var __case_418_26_0
-                        when object.Equals(__case_418_26_0, OperatorName.NonStrokingCmyk):
+                    case OperatorName.NonStrokingCmyk:
                         strokingColor = new PDColor(colors, PDDeviceCMYK.Instance);
                         break;
                     default:

@@ -21,8 +21,8 @@ public class PlainText {
     public PlainText(string textValue) {
         var parts = JavaCompat.StringSplit(textValue.Replace('\t', ' '), "\\R", 0);
         this.paragraphs = new List<Paragraph>(parts.Length);
-        foreach (var __foreachValue_part in parts) {
-            var part = __foreachValue_part;
+        foreach (var part2 in parts) {
+            var part = part2;
             {
                 if (part.Length == 0) {
                     part = " ";

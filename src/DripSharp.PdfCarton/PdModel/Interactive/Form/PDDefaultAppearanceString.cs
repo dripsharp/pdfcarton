@@ -59,16 +59,12 @@ class PDDefaultAppearanceString {
 
     void ProcessOperator(Operator @operator, IList<COSBase> operands) {
         switch (@operator.Name) {
-            case var __case_127_18_0
-                when object.Equals(__case_127_18_0, OperatorName.SetFontAndSize):
+            case OperatorName.SetFontAndSize:
                 ProcessSetFont(operands);
                 break;
-            case var __case_130_18_0
-                when object.Equals(__case_130_18_0, OperatorName.NonStrokingGray):
-            case var __case_131_18_0
-                when object.Equals(__case_131_18_0, OperatorName.NonStrokingRgb):
-            case var __case_132_18_0
-                when object.Equals(__case_132_18_0, OperatorName.NonStrokingCmyk):
+            case OperatorName.NonStrokingGray:
+            case OperatorName.NonStrokingRgb:
+            case OperatorName.NonStrokingCmyk:
                 ProcessSetFontColor(operands);
                 break;
             default:
@@ -104,13 +100,13 @@ class PDDefaultAppearanceString {
     void ProcessSetFontColor(IList<COSBase> operands) {
         PDColorSpace colorSpace;
         switch (operands.Count) {
-            case var __case_192_18_0 when __case_192_18_0 == 1:
+            case 1:
                 colorSpace = PDDeviceGray.Instance;
                 break;
-            case var __case_195_18_0 when __case_195_18_0 == 3:
+            case 3:
                 colorSpace = PDDeviceRGB.Instance;
                 break;
-            case var __case_198_18_0 when __case_198_18_0 == 4:
+            case 4:
                 colorSpace = PDDeviceCMYK.Instance;
                 break;
             default:

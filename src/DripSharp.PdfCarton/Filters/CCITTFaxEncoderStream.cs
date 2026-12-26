@@ -159,25 +159,25 @@ sealed class CCITTFaxEncoderStream : OutputStream {
                     index = nextChanges[1];
                 } else {
                     switch (difference) {
-                        case var __case_195_26_0 when __case_195_26_0 == 0:
+                        case 0:
                             Write(1, 1);
                             break;
-                        case var __case_198_26_0 when __case_198_26_0 == 1:
+                        case 1:
                             Write(3, 3);
                             break;
-                        case var __case_201_26_0 when __case_201_26_0 == 2:
+                        case 2:
                             Write(3, 6);
                             break;
-                        case var __case_204_26_0 when __case_204_26_0 == 3:
+                        case 3:
                             Write(3, 7);
                             break;
-                        case var __case_207_26_0 when __case_207_26_0 == -1:
+                        case -1:
                             Write(2, 3);
                             break;
-                        case var __case_210_26_0 when __case_210_26_0 == -2:
+                        case -2:
                             Write(2, 6);
                             break;
-                        case var __case_213_26_0 when __case_213_26_0 == -3:
+                        case -3:
                             Write(2, 7);
                             break;
                         default:
@@ -210,16 +210,12 @@ sealed class CCITTFaxEncoderStream : OutputStream {
             if (this.fillOrder == TIFFExtensionStatics.FillLeftToRight) {
                 JavaCompat.CompoundAssign(
                     ref this.outputBuffer,
-                    __dripsharpValue_244_17_0 => (byte)(__dripsharpValue_244_17_0
-                            | (codeBit ? 1 << (7 - (this.outputBufferBitLength % 8)) : 0)
-                        )
+                    value => (byte)(value | (codeBit ? 1 << (7 - (this.outputBufferBitLength % 8)) : 0))
                 );
             } else {
                 JavaCompat.CompoundAssign(
                     ref this.outputBuffer,
-                    __dripsharpValue_247_17_0 => (byte)(__dripsharpValue_247_17_0
-                            | (codeBit ? 1 << (this.outputBufferBitLength % 8) : 0)
-                        )
+                    value3 => (byte)(value3 | (codeBit ? 1 << (this.outputBufferBitLength % 8) : 0))
                 );
             }
             this.outputBufferBitLength++;

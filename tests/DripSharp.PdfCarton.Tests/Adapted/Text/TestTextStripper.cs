@@ -445,8 +445,8 @@ public class TestTextStripper {
     }
 
     internal class PDFTabulaTextStripper : PDFTextStripper {
-        internal PDFTabulaTextStripper(TestTextStripper __outer) {
-            this.outer = __outer;
+        internal PDFTabulaTextStripper(TestTextStripper outer) {
+            this.outer = outer;
         }
 
         protected internal override float ComputeFontHeight(PDFont font) {

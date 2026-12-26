@@ -148,8 +148,8 @@ public class COSStream : COSDictionary, IDisposable {
     sealed class Anonymous_237_16 : FilterOutputStream {
         readonly COSStream outer;
 
-        public Anonymous_237_16(Stream baseArgument0, COSStream __outer) : base(baseArgument0) {
-            this.outer = __outer;
+        public Anonymous_237_16(Stream baseArgument0, COSStream outer) : base(baseArgument0) {
+            this.outer = outer;
         }
 
         public override void Write(byte[] b, int off, int len) {
@@ -181,8 +181,8 @@ public class COSStream : COSDictionary, IDisposable {
     sealed class Anonymous_274_16 : FilterOutputStream {
         readonly COSStream outer;
 
-        public Anonymous_274_16(Stream baseArgument0, COSStream __outer) : base(baseArgument0) {
-            this.outer = __outer;
+        public Anonymous_274_16(Stream baseArgument0, COSStream outer) : base(baseArgument0) {
+            this.outer = outer;
         }
 
         public override void Write(byte[] b, int off, int len) {

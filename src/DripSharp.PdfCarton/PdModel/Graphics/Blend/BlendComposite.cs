@@ -60,9 +60,9 @@ sealed class BlendComposite : IComposite {
         internal BlendCompositeContext(
             ColorModel srcColorModel,
             ColorModel dstColorModel,
-            BlendComposite __outer
+            BlendComposite outer
         ) {
-            this.outer = __outer;
+            this.outer = outer;
 
             this.srcColorModel = srcColorModel;
             this.dstColorModel = dstColorModel;

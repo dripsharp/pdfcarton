@@ -157,33 +157,28 @@ public abstract class PDAbstractAppearanceHandler : PDAppearanceHandler {
     ) {
         int sign = ending ? -1 : 1;
         switch (style) {
-            case var __case_306_18_0
-                when object.Equals(__case_306_18_0, PDAnnotationLine.LeOpenArrow):
-            case var __case_307_18_0
-                when object.Equals(__case_307_18_0, PDAnnotationLine.LeClosedArrow):
+            case PDAnnotationLine.LeOpenArrow:
+            case PDAnnotationLine.LeClosedArrow:
                 DrawArrow(cs, x + sign * width, y, sign * width * 9);
                 break;
-            case var __case_310_18_0 when object.Equals(__case_310_18_0, PDAnnotationLine.LeButt):
+            case PDAnnotationLine.LeButt:
                 cs.MoveTo(x, y - width * 3);
                 cs.LineTo(x, y + width * 3);
                 break;
-            case var __case_314_18_0
-                when object.Equals(__case_314_18_0, PDAnnotationLine.LeDiamond):
+            case PDAnnotationLine.LeDiamond:
                 DrawDiamond(cs, x, y, width * 3);
                 break;
-            case var __case_317_18_0 when object.Equals(__case_317_18_0, PDAnnotationLine.LeSquare):
+            case PDAnnotationLine.LeSquare:
                 cs.AddRect(x - width * 3, y - width * 3, width * 6, width * 6);
                 break;
-            case var __case_320_18_0 when object.Equals(__case_320_18_0, PDAnnotationLine.LeCircle):
+            case PDAnnotationLine.LeCircle:
                 DrawCircle(cs, x, y, width * 3);
                 break;
-            case var __case_323_18_0
-                when object.Equals(__case_323_18_0, PDAnnotationLine.LeROpenArrow):
-            case var __case_324_18_0
-                when object.Equals(__case_324_18_0, PDAnnotationLine.LeRClosedArrow):
+            case PDAnnotationLine.LeROpenArrow:
+            case PDAnnotationLine.LeRClosedArrow:
                 DrawArrow(cs, x + -sign * width, y, -sign * width * 9);
                 break;
-            case var __case_327_18_0 when object.Equals(__case_327_18_0, PDAnnotationLine.LeSlash):
+            case PDAnnotationLine.LeSlash:
                 var width9 = width * 9;
                 cs.MoveTo(
                     x + (float)(Math.Cos(JavaCompat.ToRadians(60)) * width9),

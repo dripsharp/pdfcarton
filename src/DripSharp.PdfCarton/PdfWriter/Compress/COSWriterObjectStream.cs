@@ -248,8 +248,8 @@ public class COSWriterObjectStream {
 
         readonly COSWriterObjectStream outer;
 
-        internal DirectAccessByteArrayOutputStream(COSWriterObjectStream __outer) {
-            this.outer = __outer;
+        internal DirectAccessByteArrayOutputStream(COSWriterObjectStream outer) {
+            this.outer = outer;
         }
     }
 }

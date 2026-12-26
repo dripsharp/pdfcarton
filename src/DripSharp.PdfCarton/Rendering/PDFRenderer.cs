@@ -243,13 +243,13 @@ public class PDFRenderer {
             float translateX = 0;
             float translateY = 0;
             switch (rotationAngle) {
-                case var __case_492_22_0 when __case_492_22_0 == 90:
+                case 90:
                     translateX = cropBox.Height;
                     break;
-                case var __case_495_22_0 when __case_495_22_0 == 270:
+                case 270:
                     translateY = cropBox.Width;
                     break;
-                case var __case_498_22_0 when __case_498_22_0 == 180:
+                case 180:
                     translateX = cropBox.Width;
                     translateY = cropBox.Height;
                     break;

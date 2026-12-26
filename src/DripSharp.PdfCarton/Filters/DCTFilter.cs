@@ -62,12 +62,12 @@ sealed class DCTFilter : Filter {
                         colorTransform = GetAdobeTransformByBruteForce(iis);
                     }
                     switch (colorTransform) {
-                        case var __case_101_26_0 when __case_101_26_0 == 0:
+                        case 0:
                             break;
-                        case var __case_104_26_0 when __case_104_26_0 == 1:
+                        case 1:
                             LOG.LogWarning("There is no 4 channel YCbCr, using YCCK");
                             break;
-                        case var __case_107_26_0 when __case_107_26_0 == 2:
+                        case 2:
                             raster = FromYCCKtoCMYK(raster);
                             break;
                         default:

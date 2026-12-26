@@ -229,12 +229,12 @@ public sealed class PublicKeySecurityHandler : SecurityHandler<PublicKeyProtecti
             }
             byte[] mdResult;
             switch (version) {
-                case var __case_390_22_0 when __case_390_22_0 == 4:
+                case 4:
                     dictionary.SubFilter = SUBFILTER5;
                     mdResult = MessageDigests.GetSHA1().Digest(shaInput);
                     PrepareEncryptionDictAES(dictionary, COSName.Aesv2, recipientsFields);
                     break;
-                case var __case_395_22_0 when __case_395_22_0 == 5:
+                case 5:
                     dictionary.SubFilter = SUBFILTER5;
                     mdResult = MessageDigests.GetSHA256().Digest(shaInput);
                     PrepareEncryptionDictAES(dictionary, COSName.Aesv3, recipientsFields);

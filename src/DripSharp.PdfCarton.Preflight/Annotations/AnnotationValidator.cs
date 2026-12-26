@@ -141,8 +141,8 @@ public abstract class AnnotationValidator {
                                 );
                                 return false;
                             }
-                            foreach (var __foreachValue_val in ((COSDictionary)apn).Values) {
-                                var val = __foreachValue_val;
+                            foreach (var val2 in ((COSDictionary)apn).Values) {
+                                var val = val2;
                                 {
                                     if (val is COSObject) {
                                         val = ((COSObject)val).GetObject();

@@ -125,23 +125,23 @@ sealed class PNGConverter {
         state.height = height;
         state.bitsPerComponent = bitDepth;
         switch (colorType) {
-            case var __case_177_14_0 when __case_177_14_0 == 0:
+            case 0:
                 LOG.LogDebug("Can't handle grayscale yet.");
                 return null;
-            case var __case_181_14_0 when __case_181_14_0 == 2:
+            case 2:
                 if (state.tRNS != null) {
                     LOG.LogDebug("Can't handle images with transparent colors.");
                     return null;
                 }
                 return BuildImageObject(doc, state);
-            case var __case_189_14_0 when __case_189_14_0 == 3:
+            case 3:
                 return BuildIndexImage(doc, state);
-            case var __case_192_14_0 when __case_192_14_0 == 4:
+            case 4:
                 LOG.LogDebug(
                     "Can't handle grayscale with alpha, would need to separate alpha from image data"
                 );
                 return null;
-            case var __case_197_14_0 when __case_197_14_0 == 6:
+            case 6:
                 LOG.LogDebug(
                     "Can't handle truecolor with alpha, would need to separate alpha from image data"
                 );
@@ -461,16 +461,16 @@ sealed class PNGConverter {
     internal static COSName MapPNGRenderIntent(int renderIntent) {
         COSName value;
         switch (renderIntent) {
-            case var __case_567_14_0 when __case_567_14_0 == 0:
+            case 0:
                 value = COSName.Perceptual;
                 break;
-            case var __case_570_14_0 when __case_570_14_0 == 1:
+            case 1:
                 value = COSName.RelativeColorimetric;
                 break;
-            case var __case_573_14_0 when __case_573_14_0 == 2:
+            case 2:
                 value = COSName.Saturation;
                 break;
-            case var __case_576_14_0 when __case_576_14_0 == 3:
+            case 3:
                 value = COSName.AbsoluteColorimetric;
                 break;
             default:
@@ -637,60 +637,60 @@ sealed class PNGConverter {
             chunk.start = ptr;
             chunk.length = chunkLength;
             switch (chunkType) {
-                case var __case_805_18_0 when __case_805_18_0 == CHUNK_IHDR:
+                case CHUNK_IHDR:
                     if (state.IHDR != null) {
                         LOG.LogError("Two IHDR chunks? There is something wrong.");
                         return null;
                     }
                     state.IHDR = chunk;
                     break;
-                case var __case_813_18_0 when __case_813_18_0 == CHUNK_IDAT:
+                case CHUNK_IDAT:
                     state.IDATs.Add(chunk);
                     break;
-                case var __case_817_18_0 when __case_817_18_0 == CHUNK_PLTE:
+                case CHUNK_PLTE:
                     if (state.PLTE != null) {
                         LOG.LogError("Two PLTE chunks? There is something wrong.");
                         return null;
                     }
                     state.PLTE = chunk;
                     break;
-                case var __case_826_18_0 when __case_826_18_0 == CHUNK_IEND:
+                case CHUNK_IEND:
                     return state;
-                case var __case_829_18_0 when __case_829_18_0 == CHUNK_TRNS:
+                case CHUNK_TRNS:
                     if (state.tRNS != null) {
                         LOG.LogError("Two tRNS chunks? There is something wrong.");
                         return null;
                     }
                     state.tRNS = chunk;
                     break;
-                case var __case_838_18_0 when __case_838_18_0 == CHUNK_GAMA:
+                case CHUNK_GAMA:
                     state.gAMA = chunk;
                     break;
-                case var __case_842_18_0 when __case_842_18_0 == CHUNK_CHRM:
+                case CHUNK_CHRM:
                     state.cHRM = chunk;
                     break;
-                case var __case_846_18_0 when __case_846_18_0 == CHUNK_ICCP:
+                case CHUNK_ICCP:
                     state.iCCP = chunk;
                     break;
-                case var __case_850_18_0 when __case_850_18_0 == CHUNK_SBIT:
+                case CHUNK_SBIT:
                     LOG.LogDebug("Can't convert PNGs with sBIT chunk.");
                     break;
-                case var __case_853_18_0 when __case_853_18_0 == CHUNK_SRGB:
+                case CHUNK_SRGB:
                     state.sRGB = chunk;
                     break;
-                case var __case_857_18_0 when __case_857_18_0 == CHUNK_TEXT:
-                case var __case_858_18_0 when __case_858_18_0 == CHUNK_ZTXT:
-                case var __case_859_18_0 when __case_859_18_0 == CHUNK_ITXT:
+                case CHUNK_TEXT:
+                case CHUNK_ZTXT:
+                case CHUNK_ITXT:
                     break;
-                case var __case_862_18_0 when __case_862_18_0 == CHUNK_KBKG:
+                case CHUNK_KBKG:
                     break;
-                case var __case_865_18_0 when __case_865_18_0 == CHUNK_HIST:
+                case CHUNK_HIST:
                     break;
-                case var __case_868_18_0 when __case_868_18_0 == CHUNK_PHYS:
+                case CHUNK_PHYS:
                     break;
-                case var __case_873_18_0 when __case_873_18_0 == CHUNK_SPLT:
+                case CHUNK_SPLT:
                     break;
-                case var __case_876_18_0 when __case_876_18_0 == CHUNK_TIME:
+                case CHUNK_TIME:
                     break;
                 default:
                     LOG.LogDebug(

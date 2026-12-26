@@ -429,11 +429,11 @@ public class Overlay : IDisposable {
         xobjForm.BBox = layoutPage.overlayMediaBox.CreateRetranslatedRectangle();
         var at = DrawingHelpers.Identity();
         switch (layoutPage.overlayRotation) {
-            case var __case_549_18_0 when __case_549_18_0 == 90:
+            case 90:
                 DrawingHelpers.TranslateInPlace(ref at, 0, layoutPage.overlayMediaBox.Width);
                 DrawingHelpers.QuadrantRotateInPlace(ref at, 3);
                 break;
-            case var __case_553_18_0 when __case_553_18_0 == 180:
+            case 180:
                 DrawingHelpers.TranslateInPlace(
                     ref at,
                     layoutPage.overlayMediaBox.Width,
@@ -441,7 +441,7 @@ public class Overlay : IDisposable {
                 );
                 DrawingHelpers.QuadrantRotateInPlace(ref at, 2);
                 break;
-            case var __case_557_18_0 when __case_557_18_0 == 270:
+            case 270:
                 DrawingHelpers.TranslateInPlace(ref at, layoutPage.overlayMediaBox.Height, 0);
                 DrawingHelpers.QuadrantRotateInPlace(ref at, 1);
                 break;

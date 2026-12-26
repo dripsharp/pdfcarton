@@ -251,13 +251,13 @@ public class GlyphSubstitutionTable : TTFTable {
 
     LookupSubTable ReadLookupSubtable(TTFDataStream data, long offset, int lookupType) {
         switch (lookupType) {
-            case var __case_313_18_0 when __case_313_18_0 == 1:
+            case 1:
                 return ReadSingleLookupSubTable(data, offset);
-            case var __case_317_18_0 when __case_317_18_0 == 2:
+            case 2:
                 return ReadMultipleSubstitutionSubtable(data, offset);
-            case var __case_321_18_0 when __case_321_18_0 == 3:
+            case 3:
                 return ReadAlternateSubstitutionSubtable(data, offset);
-            case var __case_325_18_0 when __case_325_18_0 == 4:
+            case 4:
                 return ReadLigatureSubstitutionSubtable(data, offset);
             default:
                 LOG.LogDebug(
@@ -301,16 +301,16 @@ public class GlyphSubstitutionTable : TTFTable {
         }
         var subTables = new LookupSubTable[subTableCount];
         switch (lookupType) {
-            case var __case_381_14_0 when __case_381_14_0 == 1:
-            case var __case_382_14_0 when __case_382_14_0 == 2:
-            case var __case_383_14_0 when __case_383_14_0 == 3:
-            case var __case_384_14_0 when __case_384_14_0 == 4:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
                 for (int i = 0; i < subTableCount; i++) {
                     subTables[i] =
                         ReadLookupSubtable(data, offset + subTableOffsets[i], lookupType);
                 }
                 break;
-            case var __case_390_14_0 when __case_390_14_0 == 7:
+            case 7:
                 for (int i = 0; i < subTableCount; i++) {
                     data.Seek(offset + subTableOffsets[i]);
                     var substFormat = data.ReadUnsignedShort();
@@ -353,13 +353,13 @@ public class GlyphSubstitutionTable : TTFTable {
         data.Seek(offset);
         var substFormat = data.ReadUnsignedShort();
         switch (substFormat) {
-            case var __case_432_14_0 when __case_432_14_0 == 1: {
+            case 1: {
                 var coverageOffset = data.ReadUnsignedShort();
                 var deltaGlyphID = data.ReadSignedShort();
                 var coverageTable = ReadCoverageTable(data, offset + coverageOffset);
                 return new LookupTypeSingleSubstFormat1(substFormat, coverageTable, deltaGlyphID);
             }
-            case var __case_441_14_0 when __case_441_14_0 == 2: {
+            case 2: {
                 var coverageOffset = data.ReadUnsignedShort();
                 var glyphCount = data.ReadUnsignedShort();
                 var substituteGlyphIDs = new int[glyphCount];
@@ -521,7 +521,7 @@ public class GlyphSubstitutionTable : TTFTable {
         data.Seek(offset);
         var coverageFormat = data.ReadUnsignedShort();
         switch (coverageFormat) {
-            case var __case_650_14_0 when __case_650_14_0 == 1: {
+            case 1: {
                 var glyphCount = data.ReadUnsignedShort();
                 var glyphArray = new int[glyphCount];
                 for (int i = 0; i < glyphCount; i++) {
@@ -529,7 +529,7 @@ public class GlyphSubstitutionTable : TTFTable {
                 }
                 return new CoverageTableFormat1(coverageFormat, glyphArray);
             }
-            case var __case_660_14_0 when __case_660_14_0 == 2: {
+            case 2: {
                 var rangeCount = data.ReadUnsignedShort();
                 var rangeRecords = new RangeRecord[rangeCount];
                 for (int i = 0; i < rangeCount; i++) {

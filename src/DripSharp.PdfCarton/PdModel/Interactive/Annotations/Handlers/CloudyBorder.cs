@@ -542,8 +542,8 @@ class CloudyBorder {
         var points = new List<Point2D>();
         while (!iterator.IsDone) {
             switch (iterator.CurrentSegment(coords)) {
-                case var __case_718_22_0 when __case_718_22_0 == PathIterator.SEG_MOVETO:
-                case var __case_719_22_0 when __case_719_22_0 == PathIterator.SEG_LINETO:
+                case PathIterator.SEG_MOVETO:
+                case PathIterator.SEG_LINETO:
                     points.Add(new Point2D(coords[0], coords[1]));
                     break;
                 default:
