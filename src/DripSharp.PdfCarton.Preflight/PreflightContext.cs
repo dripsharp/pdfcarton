@@ -1,0 +1,127 @@
+// Mechanically translated from: org/apache/pdfbox/preflight/PreflightContext.java
+// Upstream repository: https://github.com/apache/pdfbox.git
+// Upstream revision: 9286e47d89d6877005c9d2d0f2fd38793a62519a
+// Translator: DripSharp 0.1.0
+// IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
+// Applicable upstream notices: see NOTICE.txt.
+#nullable disable
+using System;
+using System.Collections.Generic;
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.PdfParser;
+using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.Preflight.Font.Container;
+using DripSharp.PdfCarton.Preflight.Graphic;
+using DripSharp.PdfCarton.Xmp;
+using DripSharp.Runtime;
+
+namespace DripSharp.PdfCarton.Preflight;
+
+public class PreflightContext : IDisposable {
+    readonly IDictionary<COSBase, IFontContainer> fontContainers =
+        JavaCompat.NewJavaDictionary<COSBase, IFontContainer>();
+
+    PreflightDocument document = null;
+
+    XrefTrailerResolver xrefTrailerResolver = null;
+
+    ICCProfileWrapper iccProfileWrapper = null;
+
+    bool iccProfileAlreadySearched = false;
+
+    XMPMetadata metadata = null;
+
+    PreflightConfiguration config = null;
+
+    PreflightPath validationPath = new PreflightPath();
+
+    readonly ISet<ICOSObjectable> processedSet = new HashSet<ICOSObjectable>();
+
+    int? currentPageNumber = null;
+
+    long fileLen = default;
+
+    public PreflightContext() {
+        this.config = null;
+    }
+
+    public PreflightContext(PreflightConfiguration configuration) {
+        this.config = configuration;
+    }
+
+    public virtual XMPMetadata Metadata {
+        get => this.metadata;
+        set => this.metadata = value;
+    }
+
+    public virtual PreflightDocument Document {
+        get => this.document;
+        set => this.document = value;
+    }
+
+    public virtual XrefTrailerResolver XrefTrailerResolver {
+        get => this.xrefTrailerResolver;
+        set => this.xrefTrailerResolver = value;
+    }
+
+    public virtual void AddFontContainer(COSBase cBase, IFontContainer fc) {
+        this.fontContainers[cBase] = fc;
+    }
+
+    public virtual IFontContainer GetFontContainer(COSBase cBase) {
+        return JavaCompat.MapGet(this.fontContainers, cBase);
+    }
+
+    public virtual ICCProfileWrapper IccProfileWrapper {
+        get => this.iccProfileWrapper;
+        set => this.iccProfileWrapper = value;
+    }
+
+    public virtual PreflightConfiguration Config {
+        get => this.config;
+        set => this.config = value;
+    }
+
+    public virtual void Dispose() {
+        IOUtils.CloseQuietly(this.document);
+    }
+
+    public virtual void AddValidationError(ValidationResult.ValidationError error) {
+        var pfDoc = this.document;
+        error.PageNumber = this.currentPageNumber;
+        pfDoc.AddValidationError(error);
+    }
+
+    public virtual void AddValidationErrors(IList<ValidationResult.ValidationError> errors) {
+        JavaCompat.ForEach(errors, this.document.AddValidationError);
+    }
+
+    public virtual PreflightPath ValidationPath {
+        get => this.validationPath;
+        set => this.validationPath = value;
+    }
+
+    public virtual bool IsIccProfileAlreadySearched {
+        get => this.iccProfileAlreadySearched;
+        set => this.iccProfileAlreadySearched = value;
+    }
+
+    public virtual int? CurrentPageNumber {
+        get => this.currentPageNumber;
+        set => this.currentPageNumber = value;
+    }
+
+    public virtual long FileLen {
+        get => this.fileLen;
+        set => this.fileLen = value;
+    }
+
+    public virtual void AddToProcessedSet(ICOSObjectable cos) {
+        this.processedSet.Add(cos);
+    }
+
+    public virtual bool IsInProcessedSet(ICOSObjectable cos) {
+        return this.processedSet.Contains(cos);
+    }
+}

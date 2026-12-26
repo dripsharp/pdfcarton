@@ -1,0 +1,55 @@
+// SPDX-FileCopyrightText: Apache PDFBox contributors
+// SPDX-License-Identifier: Apache-2.0
+
+#nullable disable
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+using Xunit;
+
+namespace DripSharp.PdfCarton.PdModel.Fdf;
+
+public class FDFAnnotationTest {
+    [Fact]
+    public void LoadXFDFAnnotations() {
+        var f = JavaCompat.NewJavaFile(
+            Support.ResourceUri(
+                typeof(FDFAnnotationTest),
+                Support.TestPath("pdfbox", "xfdf-test-document-annotations.xml")
+            )
+        );
+        using (var fdfDoc = Loader.LoadXFDF(f)) {
+            var fdfAnnots = fdfDoc.Catalog.FDF.Annotations;
+            JavaAssertions.Equal(18, fdfAnnots.Count, null);
+            bool testedPDFBox4345andPDFBox3646 = false;
+            foreach (var ann in fdfAnnots) {
+                if (ann is FDFAnnotationFreeText) {
+                    var annotationFreeText = (FDFAnnotationFreeText)ann;
+                    if ("P&1 P&2 P&3" == annotationFreeText.Contents) {
+                        testedPDFBox4345andPDFBox3646 = true;
+                        JavaAssertions.Equal(
+                            "<body style=\"font:12pt Helvetica; color:#D66C00;\" xfa:APIVersion=\"Acrobat:7.0.8\" xfa:spec=\"2.0.2\" xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:xfa=\"http://www.xfa.org/schema/xfa-data/1.0/\">\n          <p dir=\"ltr\">P&amp;1 <span style=\"text-decoration:word;font-family:Helvetica\">P&amp;2</span> P&amp;3</p>\n        </body>",
+                            JavaCompat.StringTrim(annotationFreeText.RichContents),
+                            null
+                        );
+                    }
+                }
+            }
+            JavaAssertions.True(testedPDFBox4345andPDFBox3646, null);
+        }
+    }
+
+    [Fact]
+    public void TestAnnotationWidth() {
+        var xfdf = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><xfdf xmlns=\"http://ns.adobe.com/xfdf/\" xml:space=\"preserve\"><annots><freetext width=\"0.00\" justification=\"left\" page=\"0\" date=\"D:20251124141013+01'00'\" flags=\"print\" name=\"b525be7e-4735-4598-ab7f-163cd0c7e48b\" rect=\"372.339325,722.633545,531.075317,736.673523\" title=\"Username\" BBox=\"372.339325,722.633545,531.075317,736.673523\" Matrix=\"1.000000,0.000000,0.000000,1.000000,0.000000,0.000000\" creationdate=\"D:20251124141003+01'00'\" opacity=\"1\" subject=\"Texteingabe\" intent=\"FreeTextTypewriter\" IT=\"FreeTextTypewriter\"><defaultappearance>&#x20;/Helv 12 Tf 0.415686 0.756863 0.690196 rg</defaultappearance><defaultstyle>font: &apos;Helvetica&apos; ,sans-serif 12.00pt;color:#3049D1</defaultstyle><contents>Your text is here.</contents></freetext></annots><f href=\".xfdf\"/></xfdf>";
+        var inputStream =
+            JavaCompat.NewMemoryStream(JavaCompat.StringGetBytes(xfdf, JavaStandardCharsets.UTF8));
+        using (var fdfDoc = Loader.LoadXFDF(inputStream)) {
+            var fdfAnnots = fdfDoc.Catalog.FDF.Annotations;
+            JavaAssertions.Equal(1, fdfAnnots.Count, null);
+            var annot = fdfAnnots[0];
+            JavaAssertions.NotNull(annot.BorderStyle, null);
+            JavaAssertions.Equal(0.0F, annot.BorderStyle.Width, null, 0.01F);
+        }
+    }
+}

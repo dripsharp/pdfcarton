@@ -1,0 +1,255 @@
+// SPDX-FileCopyrightText: Apache PDFBox contributors
+// SPDX-License-Identifier: Apache-2.0
+
+#nullable disable
+using DripSharp.PdfCarton.PdModel.Fixup;
+using DripSharp.PdfCarton.Rendering;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+using Xunit;
+
+namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
+
+public class PDAcroFormFlattenTest {
+    static readonly JavaFile IN_DIR;
+
+    static readonly JavaFile OUT_DIR;
+
+    internal static void SetUp() {
+        Support.Mkdirs(IN_DIR);
+        Support.Mkdirs(OUT_DIR);
+    }
+
+    [Theory]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12682897/FormI-9-English.pdf",
+        "FormI-9-English.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12689788/test.pdf",
+        "test-2586.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12792007/hidden_fields.pdf",
+        "hidden_fields.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12816014/Signed-Document-1.pdf",
+        "Signed-Document-1.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12816016/Signed-Document-2.pdf",
+        "Signed-Document-2.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12821307/Signed-Document-3.pdf",
+        "Signed-Document-3.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12821308/Signed-Document-4.pdf",
+        "Signed-Document-4.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12986337/stenotypeTest-3_rotate_no_flatten.pdf",
+        "PDFBOX-4693-filled.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/12994791/flatten.pdf",
+        "PDFBOX-4788.pdf"
+    )]
+    [InlineData(
+        "https://issues.apache.org/jira/secure/attachment/13011410/PDFBOX-4955.pdf",
+        "PDFBOX-4955.pdf"
+    )]
+    public void TestFlatten(string sourceUrl, string targetFileName) {
+        FlattenAndCompare(
+            Support.TestPath("pdfbox", sourceUrl),
+            Support.TestPath("pdfbox", targetFileName)
+        );
+    }
+
+    [Fact]
+    public void FlattenSingleField() {
+        string filename =
+            "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form/MultilineFields.pdf";
+        var document = Loader.LoadPDF(Support.TestFile(Support.TestPath("pdfbox", filename)));
+        var acroForm = document.DocumentCatalog.AcroForm;
+        var numFieldsBefore = acroForm.Fields.Count;
+        IList<PDField> toBeFlattened = new List<PDField>();
+        var field = (PDTextField)acroForm.GetField("AlignLeft-Filled");
+        toBeFlattened.Add(field);
+        acroForm.Flatten(toBeFlattened, false);
+        JavaAssertions.Equal(
+            numFieldsBefore,
+            acroForm.Fields.Count + 1,
+            "the number of form fields shall be reduced by one"
+        );
+        JavaAssertions.Null(
+            acroForm.GetField("AlignLeft-Filled"),
+            "the flattened field shall no longer exist"
+        );
+    }
+
+    [Fact]
+    public void FlattenTestPDFBOX5254() {
+        string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13005793/f1040sb%20test.pdf";
+        string targetFileName = "PDFBOX-4889-5254.pdf";
+        GenerateSamples(
+            Support.TestPath("pdfbox", sourceUrl),
+            Support.TestPath("pdfbox", targetFileName)
+        );
+        var inputFile = JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", targetFileName));
+        var outputFile =
+            JavaCompat.NewJavaFile(OUT_DIR, Support.TestPath("pdfbox", targetFileName));
+        using (var testPdf = Loader.LoadPDF(inputFile)) {
+            testPdf.DocumentCatalog.AcroForm.Flatten();
+            testPdf.IsAllSecurityToBeRemoved = true;
+            testPdf.Save(outputFile);
+            JavaAssertions.True(
+                testPdf.DocumentCatalog.GetAcroForm((IPDDocumentFixup)null).Fields.Count == 0,
+                null
+            );
+            JavaAssertions.Equal(72, testPdf.GetPage(0).Annotations.Count, null);
+        }
+        if (!TestPDFToImage.DoTestFile(
+            outputFile,
+            Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(IN_DIR)),
+            Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(OUT_DIR))
+        )) {
+            JavaAssertions.Fail("Assertion failed.");
+        } else {
+            RemoveAllRenditions(inputFile);
+            JavaCompat.FileDelete(inputFile);
+            JavaCompat.FileDelete(outputFile);
+        }
+    }
+
+    [Fact]
+    public void FlattenTestPDFBOX5225() {
+        string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13027311/SourceFailure.pdf";
+        string targetFileName = "PDFBOX-5225.pdf";
+        GenerateSamples(
+            Support.TestPath("pdfbox", sourceUrl),
+            Support.TestPath("pdfbox", targetFileName)
+        );
+        var inputFile = JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", targetFileName));
+        var outputFile =
+            JavaCompat.NewJavaFile(OUT_DIR, Support.TestPath("pdfbox", targetFileName));
+        using (var testPdf = Loader.LoadPDF(inputFile)) {
+            var acroForm = testPdf.DocumentCatalog.AcroForm;
+            IList<PDField> list = new List<PDField>();
+            list.Add(acroForm.GetField("VN_NAME"));
+            acroForm.Flatten(list, false);
+            testPdf.IsAllSecurityToBeRemoved = true;
+            testPdf.Save(outputFile);
+            int count = 0;
+            var iterator = acroForm.FieldTree.Iterator();
+            while (iterator.HasNext) {
+                iterator.Next();
+                ++count;
+            }
+            JavaAssertions.Equal(76, count, null);
+            JavaAssertions.Equal(59, testPdf.GetPage(0).Annotations.Count, null);
+        }
+        if (!TestPDFToImage.DoTestFile(
+            outputFile,
+            Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(IN_DIR)),
+            Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(OUT_DIR))
+        )) {
+            Support.ErrorStream.WriteLine(
+                Support.TestPath(
+                    "pdfbox",
+                    $"Rendering of {JavaCompat.StringValueOf(outputFile)} failed or is not identical to expected rendering in {JavaCompat.StringValueOf(IN_DIR)} directory"
+                )
+            );
+        } else {
+            RemoveAllRenditions(inputFile);
+            JavaCompat.FileDelete(inputFile);
+            JavaCompat.FileDelete(outputFile);
+        }
+    }
+
+    static void FlattenAndCompare(string sourceUrl, string targetFileName) {
+        GenerateSamples(
+            Support.TestPath("pdfbox", sourceUrl),
+            Support.TestPath("pdfbox", targetFileName)
+        );
+        var inputFile = JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", targetFileName));
+        var outputFile =
+            JavaCompat.NewJavaFile(OUT_DIR, Support.TestPath("pdfbox", targetFileName));
+        using (var testPdf = Loader.LoadPDF(inputFile)) {
+            testPdf.DocumentCatalog.AcroForm.Flatten();
+            testPdf.IsAllSecurityToBeRemoved = true;
+            JavaAssertions.True(testPdf.DocumentCatalog.AcroForm.Fields.Count == 0, null);
+            testPdf.Save(outputFile);
+        }
+        if (!TestPDFToImage.DoTestFile(
+            outputFile,
+            Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(IN_DIR)),
+            Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(OUT_DIR))
+        )) {
+            JavaAssertions.Fail("Assertion failed.");
+        } else {
+            RemoveAllRenditions(inputFile);
+            JavaCompat.FileDelete(inputFile);
+            JavaCompat.FileDelete(outputFile);
+        }
+    }
+
+    static void GenerateSamples(string sourceUrl, string targetFile) {
+        GetFromUrl(Support.TestPath("pdfbox", sourceUrl), Support.TestPath("pdfbox", targetFile));
+        var file = JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", targetFile));
+        using (var document = Loader.LoadPDF(file, (string)null)) {
+            var outputPrefix = $"{JavaCompat.FileGetAbsolutePath(IN_DIR)}/{file.Name}-";
+            var numPages = document.NumberOfPages;
+            var renderer = new PDFRenderer(document);
+            for (int i = 0; i < numPages; i++) {
+                var fileName = $"{outputPrefix}{i + 1}.png";
+                var image = renderer.RenderImageWithDPI(i, 96);
+                Support.WriteImage(
+                    image,
+                    "PNG",
+                    Support.TestFile(Support.TestPath("pdfbox", fileName))
+                );
+            }
+        }
+    }
+
+    static void GetFromUrl(string sourceUrl, string targetFile) {
+        using (var @is =
+            JavaCompat.OpenUrlStream(JavaCompat.NewUri(Support.TestPath("pdfbox", sourceUrl)))
+        ) {
+            JavaCompat.Copy(
+                @is,
+                JavaCompat.FileToPath(
+                    JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", targetFile))
+                ),
+                new object()
+            );
+        }
+    }
+
+    static void RemoveAllRenditions(JavaFile inputFile) {
+        var testFiles = Support.ListFiles(
+            Support.ParentFile(inputFile),
+            (dir, name) => name.StartsWith(
+                    Support.TestPath("pdfbox", inputFile.Name),
+                    StringComparison.Ordinal
+                )
+                && name
+                    .ToLowerInvariant()
+                    .EndsWith(Support.TestPath("pdfbox", ".png"), StringComparison.Ordinal)
+        );
+        JavaCompat.ForEach(
+            JavaCompat.StreamOf(testFiles),
+            (value0) => { JavaCompat.FileDelete(value0); }
+        );
+    }
+
+    static PDAcroFormFlattenTest() {
+        IN_DIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output/flatten/in"));
+        OUT_DIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output/flatten/out"));
+        SetUp();
+    }
+}

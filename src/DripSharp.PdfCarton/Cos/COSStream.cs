@@ -1,0 +1,285 @@
+// Mechanically translated from: org/apache/pdfbox/cos/COSStream.java
+// Upstream repository: https://github.com/apache/pdfbox.git
+// Upstream revision: 9286e47d89d6877005c9d2d0f2fd38793a62519a
+// Translator: DripSharp 0.1.0
+// IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
+// Applicable upstream notices: see NOTICE.txt.
+#nullable disable
+using System;
+using System.Collections.Generic;
+using System.IO;
+using DripSharp.PdfCarton.Filters;
+using DripSharp.PdfCarton.IO;
+using DripSharp.Runtime;
+using Microsoft.Extensions.Logging;
+
+namespace DripSharp.PdfCarton.Cos;
+
+public class COSStream : COSDictionary, IDisposable {
+    IRandomAccess randomAccess = null;
+
+    IRandomAccessStreamCache streamCache = null;
+
+    bool closeStreamCache;
+
+    bool isWriting = default;
+
+    RandomAccessReadView randomAccessReadView = null;
+
+    static readonly ILogger LOG = PdfCartonLogger.For(typeof(COSStream));
+
+    public COSStream() : this((IRandomAccessStreamCache)null) { }
+
+    public COSStream(IRandomAccessStreamCache streamCache) {
+        this.closeStreamCache = false;
+
+        SetInt(COSName.Length, 0);
+        this.streamCache = streamCache;
+    }
+
+    public COSStream(
+        IRandomAccessStreamCache streamCache,
+        RandomAccessReadView randomAccessReadView
+    )
+        : this(streamCache) {
+        this.randomAccessReadView = randomAccessReadView;
+        SetInt(COSName.Length, (int)randomAccessReadView.Length);
+    }
+
+    void CheckClosed() {
+        if (this.randomAccess != null && this.randomAccess.IsClosed) {
+            throw new IOException(
+                "COSStream has been closed and cannot be read. Perhaps its enclosing PDDocument has been closed?"
+            );
+        }
+    }
+
+    IRandomAccessStreamCache StreamCache {
+        get {
+            if (this.streamCache == null) {
+                this.streamCache = IOUtils.CreateMemoryOnlyStreamCache()();
+                this.closeStreamCache = true;
+            }
+            return this.streamCache;
+        }
+    }
+
+    public virtual Stream CreateRawInputStream() {
+        CheckClosed();
+        if (this.isWriting) {
+            throw new InvalidOperationException("Cannot read while there is an open stream writer");
+        }
+        if (this.randomAccess == null) {
+            if (this.randomAccessReadView != null) {
+                this.randomAccessReadView.Seek(0);
+                return new RandomAccessInputStream(this.randomAccessReadView);
+            } else {
+                throw new IOException(
+                    "Create InputStream called without data being written before to stream."
+                );
+            }
+        } else {
+            return new RandomAccessInputStream(this.randomAccess);
+        }
+    }
+
+    public virtual COSInputStream CreateInputStream() {
+        return CreateInputStream(DecodeOptions.Default);
+    }
+
+    public virtual COSInputStream CreateInputStream(DecodeOptions options) {
+        var input = CreateRawInputStream();
+        return COSInputStream.Create(GetFilterList(), this, input, options);
+    }
+
+    /// <summary>Decodes an image, whose samples may need more than MaxDecodedStreamBytes.</summary>
+    internal COSInputStream CreateImageInputStream(DecodeOptions options) {
+        return COSInputStream.Create(
+            GetFilterList(),
+            this,
+            CreateRawInputStream(),
+            options,
+            DecodeLimit.ImageBytes(this)
+        );
+    }
+
+    public virtual IRandomAccessRead CreateView() {
+        var filterList = GetFilterList();
+        if (filterList.Count == 0) {
+            if (this.randomAccess == null && this.randomAccessReadView != null) {
+                return new RandomAccessReadView(
+                    this.randomAccessReadView,
+                    0,
+                    this.randomAccessReadView.Length
+                );
+            } else {
+                return new RandomAccessReadBuffer(CreateRawInputStream());
+            }
+        }
+        return Filter.Decode(
+            CreateRawInputStream(),
+            filterList,
+            this,
+            DecodeOptions.Default,
+            (IList<DecodeResult>)null
+        );
+    }
+
+    public virtual Stream CreateOutputStream() {
+        return CreateOutputStream((COSBase)null);
+    }
+
+    public virtual Stream CreateOutputStream(COSBase filters) {
+        CheckClosed();
+        if (this.isWriting) {
+            throw new InvalidOperationException("Cannot have more than one open stream writer.");
+        }
+        if (filters != null) {
+            SetItem(COSName.Filter, filters);
+        }
+        if (this.randomAccess != null) {
+            this.randomAccess.Clear();
+        } else {
+            this.randomAccess = StreamCache.CreateBuffer();
+        }
+        Stream randomOut = new RandomAccessOutputStream(this.randomAccess);
+        Stream cosOut = new COSOutputStream(GetFilterList(), this, randomOut, StreamCache);
+        this.isWriting = true;
+        return new Anonymous_237_16(cosOut, this);
+    }
+
+    sealed class Anonymous_237_16 : FilterOutputStream {
+        readonly COSStream outer;
+
+        public Anonymous_237_16(Stream baseArgument0, COSStream outer) : base(baseArgument0) {
+            this.outer = outer;
+        }
+
+        public override void Write(byte[] b, int off, int len) {
+            @out.Write(b, off, len);
+        }
+
+        public override void Dispose() {
+            base.Dispose();
+            this.outer.SetInt(COSName.Length, (int)this.outer.randomAccess.Length);
+            this.outer.isWriting = false;
+        }
+    }
+
+    public virtual Stream CreateRawOutputStream() {
+        CheckClosed();
+        if (this.isWriting) {
+            throw new InvalidOperationException("Cannot have more than one open stream writer.");
+        }
+        if (this.randomAccess != null) {
+            this.randomAccess.Clear();
+        } else {
+            this.randomAccess = StreamCache.CreateBuffer();
+        }
+        Stream @out = new RandomAccessOutputStream(this.randomAccess);
+        this.isWriting = true;
+        return new Anonymous_274_16(@out, this);
+    }
+
+    sealed class Anonymous_274_16 : FilterOutputStream {
+        readonly COSStream outer;
+
+        public Anonymous_274_16(Stream baseArgument0, COSStream outer) : base(baseArgument0) {
+            this.outer = outer;
+        }
+
+        public override void Write(byte[] b, int off, int len) {
+            @out.Write(b, off, len);
+        }
+
+        public override void Dispose() {
+            base.Dispose();
+            this.outer.SetInt(COSName.Length, (int)this.outer.randomAccess.Length);
+            this.outer.isWriting = false;
+        }
+    }
+
+    IList<Filter> GetFilterList() {
+        IList<Filter> filterList;
+        var filters = Filters;
+        if (filters is COSName) {
+            filterList = new List<Filter>(1);
+            filterList.Add(FilterFactory.Instance.GetFilter((COSName)filters));
+        } else {
+            if (filters is COSArray) {
+                var filterArray = (COSArray)filters;
+                filterList = new List<Filter>(filterArray.Count);
+                for (int i = 0; i < filterArray.Count; i++) {
+                    var @base = filterArray.Get(i);
+                    if (@base is not COSName) {
+                        throw new IOException(
+                            $"Forbidden type in filter array: {(@base == null
+              ? "null" : JavaCompat.ClassName(((object)@base).GetType(),
+              "DripSharp.PdfCarton", "org.apache.pdfbox"))}"
+                        );
+                    }
+                    filterList.Add(FilterFactory.Instance.GetFilter((COSName)@base));
+                }
+            } else {
+                filterList = new List<Filter>();
+            }
+        }
+        return filterList;
+    }
+
+    public virtual long Length {
+        get {
+            if (this.isWriting) {
+                throw new InvalidOperationException(
+                    "There is an open OutputStream associated with this COSStream. It must be closed before querying the length of this COSStream."
+                );
+            }
+            return GetInt(COSName.Length, 0);
+        }
+    }
+
+    public virtual COSBase Filters => GetDictionaryObject(COSName.Filter);
+
+    public virtual string ToTextString() {
+        try {
+            using (Stream input = CreateInputStream()) {
+                var array = IOUtils.ToByteArray(input);
+                var @string = new COSString(array);
+                return @string.String;
+            }
+        } catch (IOException e) {
+            LOG.LogDebug(
+                e,
+                "An exception occurred trying to get the content - returning empty string instead"
+            );
+            return "";
+        }
+    }
+
+    public override void Accept(ICOSVisitor visitor) {
+        visitor.VisitFromStream(this);
+    }
+
+    public virtual void Dispose() {
+        try {
+            if (this.closeStreamCache && this.streamCache != null) {
+                this.streamCache.Dispose();
+                this.streamCache = null;
+            }
+        } finally {
+            try {
+                if (this.randomAccess != null) {
+                    this.randomAccess.Dispose();
+                    this.randomAccess = null;
+                }
+            } finally {
+                if (this.randomAccessReadView != null) {
+                    this.randomAccessReadView.Dispose();
+                    this.randomAccessReadView = null;
+                }
+            }
+        }
+    }
+
+    public virtual bool HasData => this.randomAccess != null || this.randomAccessReadView != null;
+}

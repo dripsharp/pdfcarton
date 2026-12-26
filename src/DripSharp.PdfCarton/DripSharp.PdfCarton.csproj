@@ -1,84 +1,60 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
-    <LangVersion>latest</LangVersion>
-    <Nullable>disable</Nullable>
-    <ImplicitUsings>disable</ImplicitUsings>
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <AssemblyName>DripSharp.PdfCarton</AssemblyName>
-    <RootNamespace>DripSharp.PdfCarton</RootNamespace>
-    <Deterministic>true</Deterministic>
-    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
-    <DebugType>portable</DebugType>
-    <DebugSymbols>true</DebugSymbols>
-    <IncludeSymbols>true</IncludeSymbols>
-    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <PublishRepositoryUrl>true</PublishRepositoryUrl>
-    <EmbedUntrackedSources>false</EmbedUntrackedSources>
-    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
-    <PackageId>DripSharp.PdfCarton</PackageId>
-    <Version>3.0.8-alpha.8</Version>
     <Title>PdfCarton</Title>
-    <Description>Apache PDFBox document, parsing, rendering, and manipulation APIs for .NET, mechanically translated by DripSharp. This package is an independent translation and is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation.</Description>
-    <Authors>Isak Sky</Authors>
-    <Copyright>Portions Copyright The Apache Software Foundation and other upstream contributors; see NOTICE.txt.</Copyright>
+    <Description>Apache PDFBox document, parsing, rendering, and manipulation APIs for .NET, derived from the Java original. This package is independent and is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation.</Description>
     <PackageTags>pdf pdfbox documents rendering parsing dotnet pdfcarton</PackageTags>
-    <PackageProjectUrl>https://github.com/dripsharp/pdfcarton</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/dripsharp/pdfcarton.git</RepositoryUrl>
-    <RepositoryType>git</RepositoryType>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <DefineConstants>$(DefineConstants);DRIPSHARP_PDFBOX_CRYPTO;DRIPSHARP_SHARED_JAVA_FILE</DefineConstants>
-    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
-    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
-    <IsPackable>true</IsPackable>
   </PropertyGroup>
+
   <ItemGroup>
-    <Compile Include="src/**/*.cs" />
-    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
-    <PackageReference Include="SkiaSharp" Version="4.150.1" />
-    <PackageReference Include="System.Memory" Version="4.6.3" />
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
-    <PackageReference Include="System.Text.Encoding.CodePages" Version="10.0.0" />
-    <SourceRoot Include="$(MSBuildProjectDirectory)/" RepositoryUrl="https://github.com/dripsharp/pdfcarton.git" SourceControl="git" RevisionId="$(RepositoryCommit)" SourceLinkUrl="https://raw.githubusercontent.com/dripsharp/pdfcarton/$(RepositoryCommit)/src/DripSharp.PdfCarton/*" />
     <ProjectReference Include="../DripSharp.PdfCarton.Fonts/DripSharp.PdfCarton.Fonts.csproj" />
     <ProjectReference Include="../DripSharp.PdfCarton.IO/DripSharp.PdfCarton.IO.csproj" />
-    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
-      <_Parameter1>DripSharp.PdfCarton.Preflight</_Parameter1>
-    </AssemblyAttribute>
-    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
-      <_Parameter1>DripSharp.PdfCarton.Tests</_Parameter1>
-    </AssemblyAttribute>
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/Courier-Bold.afm" LogicalName="org.apache.pdfbox.resources.afm.Courier-Bold.afm" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/Courier-BoldOblique.afm" LogicalName="org.apache.pdfbox.resources.afm.Courier-BoldOblique.afm" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/Courier-Oblique.afm" LogicalName="org.apache.pdfbox.resources.afm.Courier-Oblique.afm" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/Courier.afm" LogicalName="org.apache.pdfbox.resources.afm.Courier.afm" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/Helvetica-Bold.afm" LogicalName="org.apache.pdfbox.resources.afm.Helvetica-Bold.afm" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/Helvetica-BoldOblique.afm" LogicalName="org.apache.pdfbox.resources.afm.Helvetica-BoldOblique.afm" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/Helvetica-Oblique.afm" LogicalName="org.apache.pdfbox.resources.afm.Helvetica-Oblique.afm" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/Helvetica.afm" LogicalName="org.apache.pdfbox.resources.afm.Helvetica.afm" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/MustRead.html" LogicalName="org.apache.pdfbox.resources.afm.MustRead.html" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/Symbol.afm" LogicalName="org.apache.pdfbox.resources.afm.Symbol.afm" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/Times-Bold.afm" LogicalName="org.apache.pdfbox.resources.afm.Times-Bold.afm" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/Times-BoldItalic.afm" LogicalName="org.apache.pdfbox.resources.afm.Times-BoldItalic.afm" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/Times-Italic.afm" LogicalName="org.apache.pdfbox.resources.afm.Times-Italic.afm" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/Times-Roman.afm" LogicalName="org.apache.pdfbox.resources.afm.Times-Roman.afm" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/afm/ZapfDingbats.afm" LogicalName="org.apache.pdfbox.resources.afm.ZapfDingbats.afm" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/glyphlist/additional.txt" LogicalName="org.apache.pdfbox.resources.glyphlist.additional.txt" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/glyphlist/glyphlist.txt" LogicalName="org.apache.pdfbox.resources.glyphlist.glyphlist.txt" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/glyphlist/zapfdingbats.txt" LogicalName="org.apache.pdfbox.resources.glyphlist.zapfdingbats.txt" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/icc/CGATS001Compat-v2-micro.icc" LogicalName="org.apache.pdfbox.resources.icc.CGATS001Compat-v2-micro.icc" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/text/BidiMirroring.txt" LogicalName="org.apache.pdfbox.resources.text.BidiMirroring.txt" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/ttf/LiberationSans-Regular.ttf" LogicalName="org.apache.pdfbox.resources.ttf.LiberationSans-Regular.ttf" />
-    <EmbeddedResource Include="resources/org/apache/pdfbox/resources/version.properties" LogicalName="org.apache.pdfbox.resources.version.properties" />
-    <None Include="../../README.md" Pack="true" PackagePath="/" />
-    <None Include="src/Legal/LICENSE.txt" Pack="true" PackagePath="LICENSE.txt" />
-    <None Include="src/Legal/NOTICE.txt" Pack="true" PackagePath="NOTICE.txt" />
-    <None Include="src/Legal/COPYRIGHT-JJ2000-5.1.txt" Pack="true" PackagePath="THIRD-PARTY/COPYRIGHT-JJ2000-5.1.txt" />
-    <None Include="src/Legal/THIRD-PARTY-COREJ2K-LICENSE.txt" Pack="true" PackagePath="THIRD-PARTY/COREJ2K-LICENSE.txt" />
-    <None Include="src/Legal/THIRD-PARTY-LIBJPEG-TURBO-LICENSE.md.txt" Pack="true" PackagePath="THIRD-PARTY/LIBJPEG-TURBO-LICENSE.md.txt" />
-    <None Include="src/Legal/THIRD-PARTY-LIBJPEG-TURBO-NOTICE.txt" Pack="true" PackagePath="THIRD-PARTY/LIBJPEG-TURBO-NOTICE.txt" />
-    <None Include="src/Legal/THIRD-PARTY-LIBJPEG-TURBO-README.ijg.txt" Pack="true" PackagePath="THIRD-PARTY/LIBJPEG-TURBO-README.ijg.txt" />
+    <PackageReference Include="SkiaSharp" Version="4.150.1" />
+    <PackageReference Include="System.Formats.Asn1" Version="10.0.13" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DripSharp.PdfCarton.Preflight" />
+    <InternalsVisibleTo Include="DripSharp.PdfCarton.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource
+      Include="Resources/**/*"
+      LogicalName="org.apache.pdfbox.resources.$([System.String]::Copy('%(RecursiveDir)').Replace('\', '.').Replace('/', '.'))%(Filename)%(Extension)"
+    />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None
+      Include="../Legal/COPYRIGHT-JJ2000-5.1.txt"
+      Pack="true"
+      PackagePath="THIRD-PARTY/COPYRIGHT-JJ2000-5.1.txt"
+      Visible="false"
+    />
+    <None
+      Include="../Legal/THIRD-PARTY-COREJ2K-LICENSE.txt"
+      Pack="true"
+      PackagePath="THIRD-PARTY/COREJ2K-LICENSE.txt"
+      Visible="false"
+    />
+    <None
+      Include="../Legal/THIRD-PARTY-LIBJPEG-TURBO-LICENSE.md.txt"
+      Pack="true"
+      PackagePath="THIRD-PARTY/LIBJPEG-TURBO-LICENSE.md.txt"
+      Visible="false"
+    />
+    <None
+      Include="../Legal/THIRD-PARTY-LIBJPEG-TURBO-NOTICE.txt"
+      Pack="true"
+      PackagePath="THIRD-PARTY/LIBJPEG-TURBO-NOTICE.txt"
+      Visible="false"
+    />
+    <None
+      Include="../Legal/THIRD-PARTY-LIBJPEG-TURBO-README.ijg.txt"
+      Pack="true"
+      PackagePath="THIRD-PARTY/LIBJPEG-TURBO-README.ijg.txt"
+      Visible="false"
+    />
   </ItemGroup>
 </Project>

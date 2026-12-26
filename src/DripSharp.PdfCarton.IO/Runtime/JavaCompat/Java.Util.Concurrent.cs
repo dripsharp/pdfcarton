@@ -1,0 +1,52 @@
+// SPDX-FileCopyrightText: 2026 Isak Sky
+// SPDX-License-Identifier: Apache-2.0
+
+// Behaves like the Java library where .NET has no direct counterpart.
+#nullable enable
+
+using System;
+using System.Collections.Generic;
+using System.Threading;
+
+namespace DripSharp.Runtime;
+
+// JDK compatibility area: Java.Util.Concurrent
+
+static class JavaCancellation {
+    sealed record Binding(object Owner, CancellationToken Token);
+
+    static readonly AsyncLocal<IReadOnlyList<Binding>?> Bindings = new();
+
+    internal static CancellationToken CurrentToken =>
+        Bindings.Value is { Count: > 0 } bindings ? bindings[^1].Token : CancellationToken.None;
+}
+
+sealed class JavaThread {
+    readonly Thread thread;
+
+    internal JavaThread(Action runnable) => thread = new Thread(() => runnable());
+
+    JavaThread(Thread thread) => this.thread = thread;
+
+    internal static JavaThread CurrentThread() => new(Thread.CurrentThread);
+
+    internal void Start() => thread.Start();
+
+    internal long getId() => thread.ManagedThreadId;
+}
+
+sealed class JavaAtomicBoolean {
+    int value;
+
+    internal JavaAtomicBoolean(bool value = false) => this.value = value ? 1 : 0;
+
+    internal bool Get() => Volatile.Read(ref value) != 0;
+
+    internal void Set(bool replacement) => Volatile.Write(ref value, replacement ? 1 : 0);
+
+    internal bool CompareAndSet(bool expected, bool replacement) => Interlocked.CompareExchange(
+            ref value,
+            replacement ? 1 : 0,
+            expected ? 1 : 0
+        ) == (expected ? 1 : 0);
+}

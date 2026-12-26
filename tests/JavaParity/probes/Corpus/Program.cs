@@ -10,7 +10,7 @@ using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using System.Threading;
 using DripSharp.PdfCarton;
-using DripSharp.PdfCarton.Pdmodel;
+using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using SkiaSharp;
@@ -21,97 +21,113 @@ using SkiaSharp;
 /// path, id of the PDF whose Java page to compare with), rows to write, folder with
 /// Java's pages, seconds allowed for each PDF, folder for pictures of differing pages.
 /// </summary>
-internal static class Program
-{
+static class Program {
     // A pixel counts as clearly different when any channel is off by more than this.
-    private const int ClearlyDifferent = 48;
+    const int ClearlyDifferent = 48;
 
-    private static readonly object Gate = new();
-    private static StreamWriter rows = null!;
-    private static string current = "";
-    private static long deadline;
+    static readonly object Gate = new();
+    static StreamWriter rows = null!;
+    static string current = "";
+    static long deadline;
 
-    private static int Main(string[] args)
-    {
+    static int Main(string[] args) {
         rows = new StreamWriter(args[1]) { AutoFlush = true };
         var allowed = long.Parse(args[3], CultureInfo.InvariantCulture) * Stopwatch.Frequency;
         deadline = Stopwatch.GetTimestamp() + allowed;
         new Thread(StopWhenLate) { IsBackground = true }.Start();
-        foreach (var line in File.ReadAllLines(args[0]))
-        {
+        foreach (var line in File.ReadAllLines(args[0])) {
             var fields = line.Split('\t');
             Volatile.Write(ref deadline, Stopwatch.GetTimestamp() + allowed);
             current = fields[0];
             Row("start", "");
-            Check(fields[1], Path.Combine(args[2], fields[2] + ".png"),
-                Path.Combine(args[4], fields[0] + ".png"));
+            Check(
+                fields[1],
+                Path.Combine(args[2], fields[2] + ".png"),
+                Path.Combine(args[4], fields[0] + ".png")
+            );
             Row("end", "");
         }
         return 0;
     }
 
-    private static void StopWhenLate()
-    {
-        while (Stopwatch.GetTimestamp() < Volatile.Read(ref deadline))
+    static void StopWhenLate() {
+        while (Stopwatch.GetTimestamp() < Volatile.Read(ref deadline)) {
             Thread.Sleep(200);
+        }
         Row("timeout", "");
         Process.GetCurrentProcess().Kill();
     }
 
-    private static void Check(string file, string javaPicture, string picture)
-    {
+    static void Check(string file, string javaPicture, string picture) {
         PDDocument? loaded = null;
-        Attempt("load", () =>
-        {
-            loaded = Loader.LoadPDF(new FileInfo(file));
-            return "ok";
-        });
-        if (loaded == null)
+        Attempt(
+            "load",
+            () => {
+                loaded = Loader.LoadPDF(new FileInfo(file));
+                return "ok";
+            }
+        );
+        if (loaded == null) {
             return;
-        try
-        {
-            using var document = loaded;
-            Attempt("info", () =>
-            {
-                var info = document.GetDocumentInformation();
-                var form = document.GetDocumentCatalog().GetAcroForm(null!);
-                var fields = 0;
-                if (form != null)
-                {
-                    foreach (var _ in form.GetFieldTree())
-                        fields++;
-                }
-                return document.GetNumberOfPages() + " pages, version "
-                    + document.GetVersion().ToString("F1", CultureInfo.InvariantCulture)
-                    + (document.IsEncrypted() ? ", encrypted, " : ", ") + fields + " fields, "
-                    + Hash((info.GetTitle() ?? "null") + "\n" + (info.GetAuthor() ?? "null") + "\n"
-                        + (info.GetProducer() ?? "null"));
-            });
-            Attempt("text", () =>
-            {
-                var stripper = new PDFTextStripper();
-                stripper.SetLineSeparator("\n");
-                stripper.SetPageEnd("\n");
-                stripper.SetEndPage(50);
-                var text = stripper.GetText(document);
-                return text.Length + " chars, " + Hash(text);
-            });
-            Attempt("render", () =>
-            {
-                using var image = new PDFRenderer(document).RenderImageWithDPI(0, 72).ToSKBitmap();
-                ComparePages(image, javaPicture, picture);
-                return image.Width + "x" + image.Height;
-            });
-            Attempt("save", () =>
-            {
-                var saved = new MemoryStream();
-                document.Save(saved);
-                using var again = Loader.LoadPDF((sbyte[])(Array)saved.ToArray());
-                return again.GetNumberOfPages() + " pages";
-            });
         }
-        catch (Exception)
-        {
+        try {
+            using var document = loaded;
+            Attempt(
+                "info",
+                () => {
+                    var info = document.DocumentInformation;
+                    var form = document.DocumentCatalog.GetAcroForm(null!);
+                    var fields = 0;
+                    if (form != null) {
+                        foreach (var _ in form.FieldTree) {
+                            fields++;
+                        }
+                    }
+                    return document.NumberOfPages
+                        + " pages, version "
+                        + document.Version.ToString("F1", CultureInfo.InvariantCulture)
+                        + (document.IsEncrypted ? ", encrypted, " : ", ")
+                        + fields
+                        + " fields, "
+                        + Hash(
+                            (info.Title ?? "null")
+                                + "\n"
+                                + (info.Author ?? "null")
+                                + "\n"
+                                + (info.Producer ?? "null")
+                        );
+                }
+            );
+            Attempt(
+                "text",
+                () => {
+                    var stripper = new PDFTextStripper();
+                    stripper.LineSeparator = "\n";
+                    stripper.PageEnd = "\n";
+                    stripper.EndPage = 50;
+                    var text = stripper.GetText(document);
+                    return text.Length + " chars, " + Hash(text);
+                }
+            );
+            Attempt(
+                "render",
+                () => {
+                    using var image =
+                        new PDFRenderer(document).RenderImageWithDPI(0, 72).ToSKBitmap();
+                    ComparePages(image, javaPicture, picture);
+                    return image.Width + "x" + image.Height;
+                }
+            );
+            Attempt(
+                "save",
+                () => {
+                    var saved = new MemoryStream();
+                    document.Save(saved);
+                    using var again = Loader.LoadPDF(saved.ToArray());
+                    return again.NumberOfPages + " pages";
+                }
+            );
+        } catch (Exception) {
             Row("close", "error");
         }
     }
@@ -120,41 +136,44 @@ internal static class Program
     /// Writes the share of clearly different pixels, and for pages with more than
     /// a few a picture: Java, .NET, and where they differ.
     /// </summary>
-    private static void ComparePages(SKBitmap dotnet, string javaPicture, string picture)
-    {
-        if (!File.Exists(javaPicture))
+    static void ComparePages(SKBitmap dotnet, string javaPicture, string picture) {
+        if (!File.Exists(javaPicture)) {
             return;
+        }
         using var java = SKBitmap.Decode(javaPicture);
-        if (java.Width != dotnet.Width || java.Height != dotnet.Height)
+        if (java.Width != dotnet.Width || java.Height != dotnet.Height) {
             return;
+        }
         int width = java.Width, height = java.Height;
         SKColor[] expected = java.Pixels, actual = dotnet.Pixels;
         var different = 0;
         var errors = new byte[expected.Length];
-        for (var i = 0; i < expected.Length; i++)
-        {
+        for (var i = 0; i < expected.Length; i++) {
             SKColor a = expected[i], b = actual[i];
-            errors[i] = (byte)Math.Max(Math.Abs(a.Red - b.Red),
-                Math.Max(Math.Abs(a.Green - b.Green), Math.Abs(a.Blue - b.Blue)));
-            if (errors[i] > ClearlyDifferent)
+            errors[i] = (byte)
+                Math.Max(
+                    Math.Abs(a.Red - b.Red),
+                    Math.Max(Math.Abs(a.Green - b.Green), Math.Abs(a.Blue - b.Blue))
+                );
+            if (errors[i] > ClearlyDifferent) {
                 different++;
+            }
         }
         var share = different / (double)expected.Length;
         Row("pixels", share.ToString("F5", CultureInfo.InvariantCulture));
-        if (share < 0.005)
+        if (share < 0.005) {
             return;
+        }
         Directory.CreateDirectory(Path.GetDirectoryName(picture)!);
         using var difference = new SKBitmap(new SKImageInfo(width, height, SKColorType.Bgra8888));
         var colors = new SKColor[errors.Length];
-        for (var i = 0; i < errors.Length; i++)
-        {
+        for (var i = 0; i < errors.Length; i++) {
             var light = (byte)(255 - Math.Min(255, errors[i] * 4));
             colors[i] = new SKColor(255, light, light);
         }
         difference.Pixels = colors;
         using var all = new SKBitmap(new SKImageInfo(width * 3, height, SKColorType.Bgra8888));
-        using (var canvas = new SKCanvas(all))
-        {
+        using (var canvas = new SKCanvas(all)) {
             canvas.DrawBitmap(java, 0, 0, SKSamplingOptions.Default);
             canvas.DrawBitmap(dotnet, width, 0, SKSamplingOptions.Default);
             canvas.DrawBitmap(difference, 2 * width, 0, SKSamplingOptions.Default);
@@ -163,30 +182,27 @@ internal static class Program
         all.Encode(output, SKEncodedImageFormat.Png, 100);
     }
 
-    private static void Attempt(string operation, Func<string> action)
-    {
+    static void Attempt(string operation, Func<string> action) {
         string value;
-        try
-        {
+        try {
             value = action();
-        }
-        catch (Exception error)
-        {
+        } catch (Exception error) {
             value = "error";
             var at = Regex.Match(error.StackTrace ?? "", @"at (?!System\.)\S+").Value;
-            Row(operation + "-error",
-                Regex.Replace(error.GetType().Name + ": " + error.Message + " " + at, @"\s+", " "));
+            Row(
+                operation + "-error",
+                Regex.Replace(error.GetType().Name + ": " + error.Message + " " + at, @"\s+", " ")
+            );
         }
         Row(operation, value);
     }
 
     // UTF-16, so unpaired surrogates count too.
-    private static string Hash(string text) =>
-        Convert.ToHexString(SHA256.HashData(MemoryMarshal.AsBytes(text.AsSpan())), 0, 8)
-            .ToLowerInvariant();
+    static string Hash(string text) => Convert
+        .ToHexString(SHA256.HashData(MemoryMarshal.AsBytes(text.AsSpan())), 0, 8)
+        .ToLowerInvariant();
 
-    private static void Row(string operation, string value)
-    {
+    static void Row(string operation, string value) {
         lock (Gate)
             rows.WriteLine(current + "\t" + operation + "\t" + value);
     }

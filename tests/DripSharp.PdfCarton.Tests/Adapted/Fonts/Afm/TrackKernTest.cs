@@ -1,0 +1,20 @@
+// SPDX-FileCopyrightText: Apache PDFBox contributors
+// SPDX-License-Identifier: Apache-2.0
+
+#nullable disable
+using DripSharp.Testing;
+using Xunit;
+
+namespace DripSharp.PdfCarton.Fonts.Afm;
+
+public class TrackKernTest {
+    [Fact]
+    public void TestTrackKern() {
+        var trackKern = new TrackKern(0, 1.0F, 1.0F, 10.0F, 10.0F);
+        JavaAssertions.Equal(0, trackKern.Degree, null);
+        JavaAssertions.Equal(1.0F, trackKern.MinPointSize, null, 0.0F);
+        JavaAssertions.Equal(1.0F, trackKern.MinKern, null, 0.0F);
+        JavaAssertions.Equal(10.0F, trackKern.MaxPointSize, null, 0.0F);
+        JavaAssertions.Equal(10.0F, trackKern.MaxKern, null, 0.0F);
+    }
+}
