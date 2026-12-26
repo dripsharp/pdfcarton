@@ -4485,7 +4485,11 @@ static partial class JavaCompat {
         throw new ArgumentException("Unsupported Java HashMap constructor arguments.");
     }
 
-    internal static SortedSet<T> NewSortedSet<T>() => new(Comparer<T>.Create(JavaCompare));
+    internal static SortedSet<T> NewSortedSet<T>() => new(
+        typeof(T) == typeof(int) || typeof(T) == typeof(long)
+            ? Comparer<T>.Default
+            : Comparer<T>.Create(JavaCompare)
+    );
 
     static int JavaCompare<T>(T? left, T? right) {
         if (ReferenceEquals(left, right)) {
