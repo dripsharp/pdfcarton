@@ -8,6 +8,7 @@ using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 using DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
@@ -16,12 +17,17 @@ public class PDSignatureFieldTest {
 
     PDAcroForm acroForm = null;
 
+    public PDSignatureFieldTest() {
+        SetUp();
+    }
+
     internal virtual void SetUp() {
         this.document = new PDDocument();
         this.acroForm = new PDAcroForm(this.document);
     }
 
-    internal virtual void CreateDefaultSignatureField() {
+    [Fact]
+    public void CreateDefaultSignatureField() {
         var sigField = new PDSignatureField(this.acroForm);
         sigField.PartialName = "SignatureField";
         JavaAssertions.Equal(
@@ -42,7 +48,8 @@ public class PDSignatureFieldTest {
         JavaAssertions.NotNull(this.acroForm.GetField("SignatureField"), null);
     }
 
-    internal virtual void SetValueForAbstractedSignatureField() {
+    [Fact]
+    public void SetValueForAbstractedSignatureField() {
         var sigField = new PDSignatureField(this.acroForm);
         sigField.PartialName = "SignatureField";
         JavaAssertions.Throws<NotSupportedException>(
@@ -53,7 +60,8 @@ public class PDSignatureFieldTest {
         );
     }
 
-    internal virtual void TestGetContents() {
+    [Fact]
+    public void TestGetContents() {
         var signature = new PDSignature();
         signature.ByteRange = new int[] { 0, 10, 30, 10 };
         var by = JavaCompat.StringGetBytes(
@@ -73,29 +81,5 @@ public class PDSignatureFieldTest {
             ),
             null
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1380863015_3aa10957eec38a19() {
-        SetUp();
-        try {
-            CreateDefaultSignatureField();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3823494141_d152ac57efbdbe62() {
-        SetUp();
-        try {
-            SetValueForAbstractedSignatureField();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2998586526_aa13422f0b91c9c0() {
-        SetUp();
-        try {
-            TestGetContents();
-        } finally { }
     }
 }

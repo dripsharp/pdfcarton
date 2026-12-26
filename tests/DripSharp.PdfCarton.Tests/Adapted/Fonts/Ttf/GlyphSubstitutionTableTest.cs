@@ -7,6 +7,7 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
@@ -28,7 +29,8 @@ public class GlyphSubstitutionTableTest {
         "vatu"
     );
 
-    internal virtual void TestGetGsubData() {
+    [Fact]
+    public void TestGetGsubData() {
         using (var @is = Support.ResourceStream(
             typeof(GSUBTableDebugger),
             Support.TestPath("fontbox", "/ttf/Lohit-Bengali.ttf")
@@ -65,7 +67,7 @@ public class GlyphSubstitutionTableTest {
                         )
                     )
                 );
-                ScriptFeature scriptFeature = new MapBackedScriptFeature(
+                IScriptFeature scriptFeature = new MapBackedScriptFeature(
                     Support.TestPath("fontbox", featureName),
                     expectedGsubTableRawData
                 );
@@ -112,12 +114,5 @@ public class GlyphSubstitutionTableTest {
             }
         }
         return gsubData;
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0817725767_85885688e65ce532() {
-        try {
-            TestGetGsubData();
-        } finally { }
     }
 }

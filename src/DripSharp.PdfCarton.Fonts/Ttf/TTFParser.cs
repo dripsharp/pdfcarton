@@ -24,7 +24,7 @@ public class TTFParser {
         this.isEmbedded = isEmbedded;
     }
 
-    public virtual TrueTypeFont Parse(RandomAccessRead randomAccessRead) {
+    public virtual TrueTypeFont Parse(IRandomAccessRead randomAccessRead) {
         var dataStream = new RandomAccessReadDataStream(randomAccessRead);
         try {
             return Parse(dataStream);
@@ -49,7 +49,7 @@ public class TTFParser {
         }
     }
 
-    public virtual FontHeaders ParseTableHeaders(RandomAccessRead randomAccessRead) {
+    public virtual FontHeaders ParseTableHeaders(IRandomAccessRead randomAccessRead) {
         using (TTFDataStream dataStream = new RandomAccessReadUnbufferedDataStream(randomAccessRead)) {
             return ParseTableHeaders(dataStream);
         }

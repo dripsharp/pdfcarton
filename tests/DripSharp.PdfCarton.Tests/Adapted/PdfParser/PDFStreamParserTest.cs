@@ -7,11 +7,13 @@ using DripSharp.PdfCarton.ContentStream.Operators;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdfParser;
 
 public class PDFStreamParserTest {
-    internal virtual void TestInlineImages() {
+    [Fact]
+    public void TestInlineImages() {
         TestInlineImage2ops("ID\n12345EI Q", "12345", "Q");
         TestInlineImage2ops("ID\n12345EI EMC", "12345", "EMC");
         TestInlineImage2ops("ID\n12345EI Q ", "12345", "Q");
@@ -51,7 +53,8 @@ public class PDFStreamParserTest {
         TestInlineImage2ops("ID\n12EI5EI          Q   ", "12EI5", "Q");
     }
 
-    internal virtual void TestNestedBI() {
+    [Fact]
+    public void TestNestedBI() {
         var ex = JavaAssertions.Throws<IOException>(
             () => TestInlineImage2ops(Support.TestPath("pdfbox", "BI/IB/IB BI/ BI"), "", ""),
             null
@@ -91,19 +94,5 @@ public class PDFStreamParserTest {
     IList<object> ParseTokenString(string s) {
         var pdfStreamParser = new PDFStreamParser(JavaCompat.StringGetBytes(s, Encoding.UTF8));
         return pdfStreamParser.Parse();
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3271182371_e76ea85cd58becda() {
-        try {
-            TestInlineImages();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4143578672_8f2059ed4a4161e4() {
-        try {
-            TestNestedBI();
-        } finally { }
     }
 }

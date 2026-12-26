@@ -7,6 +7,7 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
@@ -18,11 +19,13 @@ public class CFFParserTest {
         testCFFType1Font = (CFFType1Font)fonts[0];
     }
 
-    internal virtual void TestFontname() {
+    [Fact]
+    public void TestFontname() {
         JavaAssertions.Equal("SourceSansPro-Bold", testCFFType1Font.Name, null);
     }
 
-    internal virtual void TestFontBBox() {
+    [Fact]
+    public void TestFontBBox() {
         var fontBBox = testCFFType1Font.FontBBox;
         JavaAssertions.NotNull(fontBBox, "FontBBox must not be null");
         JavaAssertions.Equal(-231.0F, fontBBox.LowerLeftX, null);
@@ -31,7 +34,8 @@ public class CFFParserTest {
         JavaAssertions.Equal(974.0F, fontBBox.UpperRightY, null);
     }
 
-    internal virtual void TestFontMatrix() {
+    [Fact]
+    public void TestFontMatrix() {
         var fontMatrix = testCFFType1Font.FontMatrix;
         JavaAssertions.NotNull(fontMatrix, "FontMatrix must not be null");
         AssertNumberList(
@@ -44,7 +48,8 @@ public class CFFParserTest {
         );
     }
 
-    internal virtual void TestCharset() {
+    [Fact]
+    public void TestCharset() {
         var charset = testCFFType1Font.Charset;
         JavaAssertions.NotNull(charset, "Charset must not be null");
         JavaAssertions.False(charset.IsCIDFont, "isCIDFont has to be false");
@@ -110,7 +115,8 @@ public class CFFParserTest {
         );
     }
 
-    internal virtual void VoidEncoding() {
+    [Fact]
+    public void VoidEncoding() {
         var encoding = testCFFType1Font.Encoding;
         JavaAssertions.NotNull(encoding, "Encoding must not be null");
         JavaAssertions.InstanceOf<CFFStandardEncoding>(
@@ -119,7 +125,8 @@ public class CFFParserTest {
         );
     }
 
-    internal virtual void TestCharStringBytess() {
+    [Fact]
+    public void TestCharStringBytess() {
         var charStringBytes = testCFFType1Font.CharStringBytes;
         JavaAssertions.False(charStringBytes.Count == 0, null);
         JavaAssertions.Equal(824, testCFFType1Font.NumCharStrings, null);
@@ -217,7 +224,8 @@ public class CFFParserTest {
         );
     }
 
-    internal virtual void TestGlobalSubrIndex() {
+    [Fact]
+    public void TestGlobalSubrIndex() {
         var globalSubrIndex = testCFFType1Font.GlobalSubrIndex;
         JavaAssertions.False(globalSubrIndex.Count == 0, null);
         JavaAssertions.Equal(278, globalSubrIndex.Count, null);
@@ -267,7 +275,8 @@ public class CFFParserTest {
         );
     }
 
-    internal virtual void TestDeltaLists() {
+    [Fact]
+    public void TestDeltaLists() {
         var blues = JavaCompat.CastList<IConvertible>(
             JavaCompat.MapGet(testCFFType1Font.PrivateDict, "BlueValues")
         );
@@ -336,7 +345,8 @@ public class CFFParserTest {
         );
     }
 
-    internal virtual void TestMultiThreadParse() {
+    [Fact]
+    public void TestMultiThreadParse() {
         var latch = new CountdownEvent(2);
         var pathRunner1 = new PathRunner(latch, this);
         var pathRunner2 = new PathRunner(latch, this);
@@ -348,7 +358,7 @@ public class CFFParserTest {
         thread2.SetUncaughtExceptionHandler(handler);
         thread1.Start();
         thread2.Start();
-        latch.Wait();
+        latch.Wait(TestContext.Current.CancellationToken);
         JavaAssertions.False(wasCalled.Get(), null);
     }
 
@@ -375,15 +385,8 @@ public class CFFParserTest {
             }
         }
 
-        static readonly bool __UpstreamBeforeAll;
-
-        static bool __RunUpstreamBeforeAll() {
-            LoadCFFFont();
-            return true;
-        }
-
         static PathRunner() {
-            __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+            LoadCFFFont();
         }
 
         readonly CFFParserTest outer;
@@ -420,104 +423,7 @@ public class CFFParserTest {
         }
     }
 
-    [Xunit.Fact]
-    public void __Upstream_3148039169_303f35b729c0b2b9() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCharStringBytess();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2493959258_5013422966d26fc9() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCharset();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3059309807_da20e5a42b2a4b1b() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestDeltaLists();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3226880426_2f65c3054345b261() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestFontBBox();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0409398050_1118604bd73d1422() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestFontMatrix();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3228220940_44e9aa51960c16be() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestFontname();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1342619243_281f007625ced089() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestGlobalSubrIndex();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3098147970_14f1e8aaea120f1b() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestMultiThreadParse();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0566234887_f0329ea70beebbbe() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            VoidEncoding();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        LoadCFFFont();
-        return true;
-    }
-
     static CFFParserTest() {
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        LoadCFFFont();
     }
 }

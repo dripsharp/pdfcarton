@@ -5,11 +5,13 @@
 using DripSharp.PdfCarton.Fonts.Util;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Afm;
 
 public class CharMetricTest {
-    internal virtual void TestCharMetricSimpleValues() {
+    [Fact]
+    public void TestCharMetricSimpleValues() {
         var charMetric = new CharMetric();
         charMetric.CharacterCode = 0;
         charMetric.Name = "name";
@@ -29,7 +31,8 @@ public class CharMetricTest {
         JavaAssertions.Equal(60.0F, charMetric.W1y, null, 0.0F);
     }
 
-    internal virtual void TestCharMetricArrayValues() {
+    [Fact]
+    public void TestCharMetricArrayValues() {
         var charMetric = new CharMetric();
         charMetric.W = new float[] { 10.0F, 20.0F };
         charMetric.W0 = new float[] { 30.0F, 40.0F };
@@ -45,7 +48,8 @@ public class CharMetricTest {
         JavaAssertions.Equal(80.0F, charMetric.Vv[1], null, 0.0F);
     }
 
-    internal virtual void TestCharMetricComplexValues() {
+    [Fact]
+    public void TestCharMetricComplexValues() {
         var charMetric = new CharMetric();
         charMetric.BoundingBox = new BoundingBox(10, 20, 30, 40);
         JavaAssertions.Equal((float)10, charMetric.BoundingBox.LowerLeftX, null, (float)0);
@@ -62,26 +66,5 @@ public class CharMetricTest {
             () => JavaCompat.Add(ligatures, ligature),
             null
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3852490467_bf305022eacf506c() {
-        try {
-            TestCharMetricArrayValues();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1433635322_15a5afa63702ce07() {
-        try {
-            TestCharMetricComplexValues();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3340446828_43ad86195fa4915a() {
-        try {
-            TestCharMetricSimpleValues();
-        } finally { }
     }
 }

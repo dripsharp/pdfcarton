@@ -44,6 +44,6 @@ public class ObjectStreamXReference : AbstractXReference {
     public override long ThirdColumnValue => ObjectStreamIndex;
 
     public override string ToString() {
-        return $"ObjectStreamEntry{{ key={this.key}, type={Type.NumericValue}, objectStreamIndex={this.objectStreamIndex}, parent={this.parentKey} }}";
+        return $"ObjectStreamEntry{{ key={this.key}, type={(int)Type}, objectStreamIndex={this.objectStreamIndex}, parent={this.parentKey} }}";
     }
 }

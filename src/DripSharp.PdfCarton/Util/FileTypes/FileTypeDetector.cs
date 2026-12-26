@@ -11,10 +11,11 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Util.FileTypes;
 
 public sealed class FileTypeDetector {
-    static readonly ByteTrie<FileType> root = null;
+    // Nullable, because the trie tells nodes without a value by null.
+    static readonly ByteTrie<FileType?> root = null;
 
     static FileTypeDetector() {
-        root = new ByteTrie<FileType>();
+        root = new ByteTrie<FileType?>();
         root.SetDefaultValue(FileType.Unknown);
         var iiBytes = JavaCompat.StringGetBytes("II", JavaStandardCharsets.ISO88591);
         var mmBytes = JavaCompat.StringGetBytes("MM", JavaStandardCharsets.ISO88591);
@@ -120,10 +121,10 @@ public sealed class FileTypeDetector {
             throw new IOException("Stream ended before file's magic number could be determined.");
         }
         JavaCompat.InputStreamReset(inputStream);
-        return root.Find(bytes);
+        return root.Find(bytes).Value;
     }
 
     public static FileType DetectFileType(byte[] fileBytes) {
-        return root.Find(fileBytes);
+        return root.Find(fileBytes).Value;
     }
 }

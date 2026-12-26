@@ -10,7 +10,7 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
 public class GSUBTablePrintUtil {
-    public virtual void PrintCharacterToGlyph(GsubData gsubData, CmapLookup cmap) {
+    public virtual void PrintCharacterToGlyph(IGsubData gsubData, ICmapLookup cmap) {
         Support.ErrorStream.WriteLine(
             Support.TestPath(
                 "fontbox",
@@ -49,7 +49,7 @@ public class GSUBTablePrintUtil {
 
     string GetUnicodeChar(
         IDictionary<int, IList<int>> rawGSubTableData,
-        CmapLookup cmap,
+        ICmapLookup cmap,
         int? glyphId
     ) {
         var keyChars = cmap.GetCharCodes(glyphId.Value);
@@ -73,7 +73,7 @@ public class GSUBTablePrintUtil {
 
     string GetUnicodeString(
         IDictionary<int, IList<int>> rawGSubTableData,
-        CmapLookup cmap,
+        ICmapLookup cmap,
         IList<int> glyphIDs
     ) {
         var sb = new StringBuilder();

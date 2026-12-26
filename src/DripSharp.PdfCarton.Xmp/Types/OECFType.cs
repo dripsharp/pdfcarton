@@ -9,16 +9,16 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 
 [StructuredType("http://ns.adobe.com/exif/1.0/", "exif")]
 public class OECFType : AbstractStructuredType {
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string ColumnsKey = "Columns";
 
-    [PropertyType("Text", "Seq")]
+    [PropertyType(XmpType.Text, Cardinality.Seq)]
     public const string NamesKey = "Names";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string RowsKey = "Rows";
 
-    [PropertyType("Real", "Seq")]
+    [PropertyType(XmpType.Real, Cardinality.Seq)]
     public const string ValuesKey = "Values";
 
     public OECFType(XMPMetadata metadata) : base(metadata) { }

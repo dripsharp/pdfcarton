@@ -15,11 +15,11 @@ namespace DripSharp.PdfCarton.Fonts.Util.Autodetect;
 public class FontFileFinder {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(FontFileFinder));
 
-    FontDirFinder fontDirFinder = null;
+    IFontDirFinder fontDirFinder = null;
 
     public FontFileFinder() { }
 
-    FontDirFinder DetermineDirFinder() {
+    IFontDirFinder DetermineDirFinder() {
         var osName = JavaCompat.GetProperty("os.name");
         if (osName.StartsWith("Windows", StringComparison.Ordinal)) {
             return new WindowsFontDirFinder();

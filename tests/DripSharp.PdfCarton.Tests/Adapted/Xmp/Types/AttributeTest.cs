@@ -4,11 +4,13 @@
 #nullable disable
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Types;
 
 public class AttributeTest {
-    internal virtual void TestAtt() {
+    [Fact]
+    public void TestAtt() {
         string nsUri = "nsUri";
         string localName = "localName";
         string value = "value";
@@ -31,7 +33,8 @@ public class AttributeTest {
         JavaAssertions.Equal(value2, att.Value, null);
     }
 
-    internal virtual void TestAttWithoutPrefix() {
+    [Fact]
+    public void TestAttWithoutPrefix() {
         string nsUri = "nsUri";
         string localName = "localName";
         string value = "value";
@@ -49,19 +52,5 @@ public class AttributeTest {
         );
         JavaAssertions.Equal(nsUri, att.Namespace, null);
         JavaAssertions.Equal(localName, att.Name, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0724999343_b1545e70abfaba50() {
-        try {
-            TestAtt();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0012636427_c04ccbdbc793b4d0() {
-        try {
-            TestAttWithoutPrefix();
-        } finally { }
     }
 }

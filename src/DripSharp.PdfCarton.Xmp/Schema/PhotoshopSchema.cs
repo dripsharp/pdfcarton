@@ -17,66 +17,66 @@ public class PhotoshopSchema : XMPSchema {
 
     public PhotoshopSchema(XMPMetadata metadata, string ownPrefix) : base(metadata, ownPrefix) { }
 
-    [PropertyType("URI", "Simple")]
+    [PropertyType(XmpType.URI, Cardinality.Simple)]
     public const string AncestoridKey = "AncestorID";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string AuthorsPositionKey = "AuthorsPosition";
 
-    [PropertyType("ProperName", "Simple")]
+    [PropertyType(XmpType.ProperName, Cardinality.Simple)]
     public const string CaptionWriterKey = "CaptionWriter";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string CategoryKey = "Category";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string CityKey = "City";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string ColorModeKey = "ColorMode";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string CountryKey = "Country";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string CreditKey = "Credit";
 
-    [PropertyType("Date", "Simple")]
+    [PropertyType(XmpType.Date, Cardinality.Simple)]
     public const string DateCreatedKey = "DateCreated";
 
-    [PropertyType("Text", "Bag")]
+    [PropertyType(XmpType.Text, Cardinality.Bag)]
     public const string DocumentAncestorsKey = "DocumentAncestors";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string HeadlineKey = "Headline";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string HistoryKey = "History";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string IccProfileKey = "ICCProfile";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string InstructionsKey = "Instructions";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string SourceKey = "Source";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string StateKey = "State";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string SupplementalCategoriesKey = "SupplementalCategories";
 
-    [PropertyType("Layer", "Seq")]
+    [PropertyType(XmpType.Layer, Cardinality.Seq)]
     public const string TextLayersKey = "TextLayers";
 
     ArrayProperty seqLayer = null;
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string TransmissionReferenceKey = "TransmissionReference";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string UrgencyKey = "Urgency";
 
     public virtual URIType AncestorIDProperty {

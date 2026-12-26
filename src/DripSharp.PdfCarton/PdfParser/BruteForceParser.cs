@@ -37,7 +37,7 @@ public class BruteForceParser : COSParser {
 
     bool bfSearchTriggered;
 
-    public BruteForceParser(RandomAccessRead source, COSDocument document) : base(source) {
+    public BruteForceParser(IRandomAccessRead source, COSDocument document) : base(source) {
         this.bfSearchCOSObjectKeyOffsets = JavaCompat.NewJavaDictionary<COSObjectKey, long>();
         this.bfSearchTriggered = false;
 

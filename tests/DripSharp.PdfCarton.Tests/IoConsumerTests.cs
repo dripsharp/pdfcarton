@@ -12,7 +12,7 @@ public sealed class IoConsumerTests {
         input.Seek(1);
         Assert.Equal(254, input.Read());
 
-        using RandomAccessRead view = input.CreateView(2, 2);
+        using IRandomAccessRead view = input.CreateView(2, 2);
         Assert.Equal(3, view.Read());
         Assert.Equal(4, view.Read());
         Assert.Equal(-1, view.Read());
@@ -193,7 +193,7 @@ public sealed class IoConsumerTests {
             throw new NotSupportedException();
     }
 
-    sealed class CountingWrite : RandomAccessWrite {
+    sealed class CountingWrite : IRandomAccessWrite {
         internal long Count;
 
         public void Write(int b) => Count++;

@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination;
 
-public abstract class PDDestination : PDDestinationOrAction {
+public abstract class PDDestination : IPDDestinationOrAction {
     public static PDDestination Create(COSBase @base) {
         PDDestination retval = null;
         if (@base == null) { } else {

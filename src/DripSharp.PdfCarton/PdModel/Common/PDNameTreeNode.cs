@@ -14,8 +14,8 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Common;
 
-public abstract class PDNameTreeNode<T> : COSObjectable
-    where T : COSObjectable {
+public abstract class PDNameTreeNode<T> : ICOSObjectable
+    where T : ICOSObjectable {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDNameTreeNode<>));
 
     readonly COSDictionary node = null;
@@ -54,7 +54,7 @@ public abstract class PDNameTreeNode<T> : COSObjectable
                     if (@base is COSDictionary) {
                         childNode = CreateChildNode((COSDictionary)@base);
                     } else {
-                        PDNameTreeNode<COSObjectable>.LOG.LogWarning(
+                        PDNameTreeNode<ICOSObjectable>.LOG.LogWarning(
                             "Bad child node at position {I}",
                             i
                         );
@@ -109,7 +109,7 @@ public abstract class PDNameTreeNode<T> : COSObjectable
                     }
                 } catch (IOException exception) {
                     this.node.SetItem(COSName.Limits, (COSBase)null);
-                    PDNameTreeNode<COSObjectable>.LOG.LogError(
+                    PDNameTreeNode<ICOSObjectable>.LOG.LogError(
                         exception,
                         "Error while calculating the Limits of a PageNameTreeNode:"
                     );
@@ -141,7 +141,7 @@ public abstract class PDNameTreeNode<T> : COSObjectable
                 }
             }
         } else {
-            PDNameTreeNode<COSObjectable>.LOG.LogWarning(
+            PDNameTreeNode<ICOSObjectable>.LOG.LogWarning(
                 "NameTreeNode does not have \"names\" nor \"kids\" objects."
             );
         }
@@ -155,7 +155,7 @@ public abstract class PDNameTreeNode<T> : COSObjectable
                 var size = namesArray.Count;
                 IDictionary<string, T> names = new JavaLinkedHashMap<string, T>(size);
                 if ((namesArray.Count % 2) != 0) {
-                    PDNameTreeNode<COSObjectable>.LOG.LogWarning(
+                    PDNameTreeNode<ICOSObjectable>.LOG.LogWarning(
                         "Names array has odd size: {Size}",
                         size
                     );
@@ -176,8 +176,8 @@ public abstract class PDNameTreeNode<T> : COSObjectable
         }
         set {
             if (value == null) {
-                this.node.SetItem(COSName.Names, (COSObjectable)null);
-                this.node.SetItem(COSName.Limits, (COSObjectable)null);
+                this.node.SetItem(COSName.Names, (ICOSObjectable)null);
+                this.node.SetItem(COSName.Limits, (ICOSObjectable)null);
             } else {
                 var array = new COSArray();
                 IList<string> keys = new List<string>(JavaCompat.MapKeySet(value));
@@ -238,5 +238,5 @@ public abstract class PDNameTreeNode<T> : COSObjectable
         }
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

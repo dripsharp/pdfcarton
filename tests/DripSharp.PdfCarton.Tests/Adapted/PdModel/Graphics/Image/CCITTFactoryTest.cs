@@ -11,6 +11,7 @@ using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
 using SkiaSharp;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
@@ -21,7 +22,8 @@ public class CCITTFactoryTest {
         Support.Mkdirs(TESTRESULTSDIR);
     }
 
-    internal virtual void TestCreateFromRandomAccessSingle() {
+    [Fact]
+    public void TestCreateFromRandomAccessSingle() {
         string tiffG3Path = "src/test/resources/org/apache/pdfbox/pdmodel/graphics/image/ccittg3.tif";
         string tiffG4Path = "src/test/resources/org/apache/pdfbox/pdmodel/graphics/image/ccittg4.tif";
         using (var document = new PDDocument()) {
@@ -90,7 +92,8 @@ public class CCITTFactoryTest {
         }
     }
 
-    internal virtual void TestCreateFromRandomAccessMulti() {
+    [Fact]
+    public void TestCreateFromRandomAccessMulti() {
         string tiffPath = "src/test/resources/org/apache/pdfbox/pdmodel/graphics/image/ccittg4multi.tif";
         using (var @is = ImageIO.CreateImageInputStream(
             Support.TestFile(Support.TestPath("pdfbox", tiffPath))
@@ -163,7 +166,8 @@ public class CCITTFactoryTest {
         }
     }
 
-    internal virtual void TestCreateFromBufferedImage() {
+    [Fact]
+    public void TestCreateFromBufferedImage() {
         string tiffG4Path = "src/test/resources/org/apache/pdfbox/pdmodel/graphics/image/ccittg4.tif";
         using (var document = new PDDocument()) {
             var bim =
@@ -206,7 +210,8 @@ public class CCITTFactoryTest {
         }
     }
 
-    internal virtual void TestCreateFromBufferedChessImage() {
+    [Fact]
+    public void TestCreateFromBufferedChessImage() {
         using (var document = new PDDocument()) {
             var bim = DrawingHelpers.CreateBitmap(343, 287, DrawingHelpers.TYPE_BYTE_BINARY);
             JavaAssertions.NotEqual(
@@ -259,7 +264,8 @@ public class CCITTFactoryTest {
         }
     }
 
-    internal virtual void TestCreateFromFileLock() {
+    [Fact]
+    public void TestCreateFromFileLock() {
         string tiffG3Path = "src/test/resources/org/apache/pdfbox/pdmodel/graphics/image/ccittg3.tif";
         var copiedTiffFile =
             JavaCompat.NewJavaFile(TESTRESULTSDIR, Support.TestPath("pdfbox", "ccittg3.tif"));
@@ -275,7 +281,8 @@ public class CCITTFactoryTest {
         }
     }
 
-    internal virtual void TestCreateFromFileNumberLock() {
+    [Fact]
+    public void TestCreateFromFileNumberLock() {
         string tiffG3Path = "src/test/resources/org/apache/pdfbox/pdmodel/graphics/image/ccittg3.tif";
         var copiedTiffFile =
             JavaCompat.NewJavaFile(TESTRESULTSDIR, Support.TestPath("pdfbox", "ccittg3n.tif"));
@@ -291,7 +298,8 @@ public class CCITTFactoryTest {
         }
     }
 
-    internal virtual void TestByteShortPaddedWithGarbage() {
+    [Fact]
+    public void TestByteShortPaddedWithGarbage() {
         using (var document = new PDDocument()) {
             string basePath =
                 "src/test/resources/org/apache/pdfbox/pdmodel/graphics/image/ccittg3-garbage-padded-fields";
@@ -313,7 +321,8 @@ public class CCITTFactoryTest {
         }
     }
 
-    internal virtual void TestFillOrder2() {
+    [Fact]
+    public void TestFillOrder2() {
         byte[] ba;
         using (var @is = JavaCompat.OpenUrlStream(
             JavaCompat.NewUri(
@@ -360,96 +369,9 @@ public class CCITTFactoryTest {
         }
     }
 
-    [Xunit.Fact]
-    public void __Upstream_0572429341_1a918159080b6c24() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestByteShortPaddedWithGarbage();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0634069906_995902b8f541e403() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateFromBufferedChessImage();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0807533988_483fe0cd55761e44() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateFromBufferedImage();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3555876319_6bf012f34ea5d4d7() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateFromFileLock();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2519435720_38df7086024016f3() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateFromFileNumberLock();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2246514522_a3755f696ba6fb9f() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateFromRandomAccessMulti();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1083213383_c246e3748e1133a7() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateFromRandomAccessSingle();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0740943929_bf61196617e2b3dc() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestFillOrder2();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static CCITTFactoryTest() {
         TESTRESULTSDIR =
             Support.TestFile(Support.TestPath("pdfbox", "target/test-output/graphics"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

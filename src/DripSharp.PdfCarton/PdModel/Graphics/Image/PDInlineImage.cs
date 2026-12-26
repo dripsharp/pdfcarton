@@ -18,7 +18,7 @@ using SkiaSharp;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
-public sealed class PDInlineImage : PDImage {
+public sealed class PDInlineImage : IPDImage {
     readonly COSDictionary parameters = null;
 
     readonly PDResources resources = null;
@@ -247,5 +247,5 @@ public sealed class PDInlineImage : PDImage {
         }
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

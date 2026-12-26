@@ -7,11 +7,13 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
 public class PDImageXObjectTest {
-    internal virtual void TestCreateFromFileByExtension() {
+    [Fact]
+    public void TestCreateFromFileByExtension() {
         TestCompareCreatedFileByExtensionWithCreatedByCCITTFactory(
             Support.TestPath("pdfbox", "ccittg4.tif")
         );
@@ -38,7 +40,8 @@ public class PDImageXObjectTest {
         );
     }
 
-    internal virtual void TestCreateFromFile() {
+    [Fact]
+    public void TestCreateFromFile() {
         TestCompareCreatedFileWithCreatedByCCITTFactory(Support.TestPath("pdfbox", "ccittg4.tif"));
         TestCompareCreatedFileWithCreatedByJPEGFactory(Support.TestPath("pdfbox", "jpeg.jpg"));
         TestCompareCreatedFileWithCreatedByJPEGFactory(Support.TestPath("pdfbox", "jpegcmyk.jpg"));
@@ -53,7 +56,8 @@ public class PDImageXObjectTest {
         TestCompareCreatedFileWithCreatedByLosslessFactory(Support.TestPath("pdfbox", "lzw.tif"));
     }
 
-    internal virtual void TestCreateFromFileByContent() {
+    [Fact]
+    public void TestCreateFromFileByContent() {
         TestCompareCreateByContentWithCreatedByCCITTFactory(
             Support.TestPath("pdfbox", "ccittg4.tif")
         );
@@ -78,7 +82,8 @@ public class PDImageXObjectTest {
         );
     }
 
-    internal virtual void TestCreateFromByteArray() {
+    [Fact]
+    public void TestCreateFromByteArray() {
         TestCompareCreatedFromByteArrayWithCreatedByCCITTFactory(
             Support.TestPath("pdfbox", "ccittg4.tif")
         );
@@ -105,7 +110,8 @@ public class PDImageXObjectTest {
         );
     }
 
-    internal virtual void TestCreateFromByteArrayWithCustomFactory() {
+    [Fact]
+    public void TestCreateFromByteArrayWithCustomFactory() {
         TestCompareCreatedFromByteArrayWithCreatedByCustomFactory(
             Support.TestPath("pdfbox", "gif.gif")
         );
@@ -394,40 +400,5 @@ public class PDImageXObjectTest {
         g.DrawImage(bim, 0, 0, (object)null);
         g.Dispose();
         return JPEGFactory.CreateFromImage(document, flattened);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2113068057_a7a5fa15a4429c2c() {
-        try {
-            TestCreateFromByteArray();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0136517146_c9f83d829632aab8() {
-        try {
-            TestCreateFromByteArrayWithCustomFactory();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0572493460_b323f1a5fc8526da() {
-        try {
-            TestCreateFromFile();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3069720558_4bda8b8f5f50d7fe() {
-        try {
-            TestCreateFromFileByContent();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3448444532_463c31aa5f3b341b() {
-        try {
-            TestCreateFromFileByExtension();
-        } finally { }
     }
 }

@@ -10,6 +10,7 @@ using DripSharp.PdfCarton.PdModel.Graphics.Color;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 
@@ -30,7 +31,8 @@ public class PDSquareAnnotationTest {
         rectangle.UpperRightY = 757.078F;
     }
 
-    internal virtual void CreateDefaultSquareAnnotation() {
+    [Fact]
+    public void CreateDefaultSquareAnnotation() {
         PDAnnotation annotation = new PDAnnotationSquare();
         JavaAssertions.Equal(COSName.Annot, annotation.COSObject.GetItem(COSName.Type), null);
         JavaAssertions.Equal(
@@ -40,7 +42,8 @@ public class PDSquareAnnotationTest {
         );
     }
 
-    internal virtual void CreateWithAppearance() {
+    [Fact]
+    public void CreateWithAppearance() {
         int borderWidth = 1;
         using (var document = new PDDocument()) {
             var page = new PDPage();
@@ -59,7 +62,8 @@ public class PDSquareAnnotationTest {
         }
     }
 
-    internal virtual void ValidateAppearance() {
+    [Fact]
+    public void ValidateAppearance() {
         int borderWidth = 1;
         var file = JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF));
 
@@ -153,43 +157,6 @@ public class PDSquareAnnotationTest {
         }
     }
 
-    [Xunit.Fact]
-    public void __Upstream_0268727281_2cb08fba66d90746() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            CreateDefaultSquareAnnotation();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3799551462_b36d4f901a1a057a() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            CreateWithAppearance();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1729023514_fbce2361ab583093() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            ValidateAppearance();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static PDSquareAnnotationTest() {
         IN_DIR = Support.TestFile(
             Support.TestPath(
@@ -197,6 +164,6 @@ public class PDSquareAnnotationTest {
                 "src/test/resources/org/apache/pdfbox/pdmodel/interactive/annotation"
             )
         );
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

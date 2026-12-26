@@ -30,7 +30,7 @@ public sealed class PDFPrintable : IPrintable {
 
     readonly bool showPageBorder = default;
 
-    readonly Scaling scaling = null;
+    readonly Scaling scaling;
 
     readonly float dpi = default;
 

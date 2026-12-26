@@ -4,11 +4,13 @@
 #nullable disable
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.IO;
 
 public class RandomAccessInputStreamTest {
-    internal virtual void TestPositionSkip() {
+    [Fact]
+    public void TestPositionSkip() {
         var inputValues = new byte[] {
             (byte)0,
             (byte)1,
@@ -33,7 +35,8 @@ public class RandomAccessInputStreamTest {
         }
     }
 
-    internal virtual void TestPositionRead() {
+    [Fact]
+    public void TestPositionRead() {
         var inputValues = new byte[] {
             (byte)0,
             (byte)1,
@@ -58,7 +61,8 @@ public class RandomAccessInputStreamTest {
         }
     }
 
-    internal virtual void TestSeekEOF() {
+    [Fact]
+    public void TestSeekEOF() {
         var inputValues = new byte[] {
             (byte)0,
             (byte)1,
@@ -86,7 +90,8 @@ public class RandomAccessInputStreamTest {
         }
     }
 
-    internal virtual void TestPositionReadBytes() {
+    [Fact]
+    public void TestPositionReadBytes() {
         var inputValues = new byte[] {
             (byte)0,
             (byte)1,
@@ -118,7 +123,8 @@ public class RandomAccessInputStreamTest {
         }
     }
 
-    internal virtual void TestEmptyBuffer() {
+    [Fact]
+    public void TestEmptyBuffer() {
         using (var randomAccessInputStream = new RandomAccessInputStream(
             new RandomAccessReadBuffer(new JavaByteArrayOutputStream().ToArray())
         )) {
@@ -130,40 +136,5 @@ public class RandomAccessInputStreamTest {
             );
             JavaAssertions.Equal(0, randomAccessInputStream.Available(), null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2184989691_3bca7954d48bf27c() {
-        try {
-            TestEmptyBuffer();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3212572689_3f41c3b988087afd() {
-        try {
-            TestPositionRead();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0136067802_43d3462c7661f2ca() {
-        try {
-            TestPositionReadBytes();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3212608506_1dec748414831e55() {
-        try {
-            TestPositionSkip();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3726669426_83bdc945d1189352() {
-        try {
-            TestSeekEOF();
-        } finally { }
     }
 }

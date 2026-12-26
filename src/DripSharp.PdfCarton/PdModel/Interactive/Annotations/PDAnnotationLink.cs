@@ -23,7 +23,7 @@ public class PDAnnotationLink : PDAnnotation {
 
     public const string SubType = "Link";
 
-    PDAppearanceHandler customAppearanceHandler = null;
+    IPDAppearanceHandler customAppearanceHandler = null;
 
     public PDAnnotationLink() {
         COSObject.SetName(COSName.Subtype, SubType);
@@ -77,7 +77,7 @@ public class PDAnnotationLink : PDAnnotation {
         }
     }
 
-    public virtual void SetCustomAppearanceHandler(PDAppearanceHandler appearanceHandler) {
+    public virtual void SetCustomAppearanceHandler(IPDAppearanceHandler appearanceHandler) {
         this.customAppearanceHandler = appearanceHandler;
     }
 
@@ -88,7 +88,7 @@ public class PDAnnotationLink : PDAnnotation {
     public override void ConstructAppearances(PDDocument document) {
         if (this.customAppearanceHandler == null) {
             var appearanceHandler = new PDLinkAppearanceHandler(this, document);
-            ((PDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
+            ((IPDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
         } else {
             this.customAppearanceHandler.GenerateAppearanceStreams();
         }

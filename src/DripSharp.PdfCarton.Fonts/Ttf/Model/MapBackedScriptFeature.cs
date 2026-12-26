@@ -11,7 +11,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf.Model;
 
-public class MapBackedScriptFeature : ScriptFeature {
+public class MapBackedScriptFeature : IScriptFeature {
     readonly string name = null;
 
     readonly IDictionary<IList<int>, int> featureMap = null;

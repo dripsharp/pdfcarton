@@ -8,11 +8,13 @@ using DripSharp.Runtime;
 using DripSharp.Testing;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using Xunit;
 
 namespace DripSharp.PdfCarton.IO;
 
 public class TestIOUtils {
-    internal virtual void TestPopulateBuffer() {
+    [Fact]
+    public void TestPopulateBuffer() {
         var data = JavaCompat.StringGetBytes("Hello World!", Encoding.UTF8);
         var buffer = new byte[data.Length];
         var count = IOUtils.PopulateBuffer(JavaCompat.NewMemoryStream(data), buffer);
@@ -30,14 +32,16 @@ public class TestIOUtils {
         JavaAssertions.Equal(-1, JavaCompat.InputStreamRead(@in), null);
     }
 
-    internal virtual void TestPopulateBufferEmpty() {
+    [Fact]
+    public void TestPopulateBufferEmpty() {
         var buffer = new byte[10];
         Stream @in = JavaCompat.NewMemoryStream(new byte[0]);
         var count = IOUtils.PopulateBuffer(@in, buffer);
         JavaAssertions.Equal((long)0, count, null);
     }
 
-    internal virtual void TestToByteArray() {
+    [Fact]
+    public void TestToByteArray() {
         var data = JavaCompat.StringGetBytes("Test Data", Encoding.UTF8);
         var result = IOUtils.ToByteArray(JavaCompat.NewMemoryStream(data));
         JavaAssertions.Equal(data.Length, result.Length, null);
@@ -48,12 +52,14 @@ public class TestIOUtils {
         );
     }
 
-    internal virtual void TestToByteArrayEmpty() {
+    [Fact]
+    public void TestToByteArrayEmpty() {
         var result = IOUtils.ToByteArray(JavaCompat.NewMemoryStream(new byte[0]));
         JavaAssertions.Equal(0, result.Length, null);
     }
 
-    internal virtual void TestToByteArrayLarge() {
+    [Fact]
+    public void TestToByteArrayLarge() {
         var data = new byte[10000];
         for (int i = 0; i < data.Length; i++) {
             data[i] = (byte)(i % 256);
@@ -62,7 +68,8 @@ public class TestIOUtils {
         JavaAssertions.Equal(data.Length, result.Length, null);
     }
 
-    internal virtual void TestCopy() {
+    [Fact]
+    public void TestCopy() {
         var data = JavaCompat.StringGetBytes("Copy Test Content", Encoding.UTF8);
         Stream input = JavaCompat.NewMemoryStream(data);
         var output = new JavaByteArrayOutputStream();
@@ -75,7 +82,8 @@ public class TestIOUtils {
         );
     }
 
-    internal virtual void TestCopyEmpty() {
+    [Fact]
+    public void TestCopyEmpty() {
         Stream input = JavaCompat.NewMemoryStream(new byte[0]);
         var output = new JavaByteArrayOutputStream();
         var copied = IOUtils.Copy(input, output);
@@ -83,7 +91,8 @@ public class TestIOUtils {
         JavaAssertions.Equal(0, checked((int)output.Length), null);
     }
 
-    internal virtual void TestCopyLarge() {
+    [Fact]
+    public void TestCopyLarge() {
         var data = new byte[50000];
         for (int i = 0; i < data.Length; i++) {
             data[i] = (byte)(i % 256);
@@ -95,16 +104,19 @@ public class TestIOUtils {
         JavaAssertions.Equal(data.Length, checked((int)output.Length), null);
     }
 
-    internal virtual void TestCloseQuietlyNull() {
+    [Fact]
+    public void TestCloseQuietlyNull() {
         JavaAssertions.DoesNotThrow(() => IOUtils.CloseQuietly((IDisposable)null), null);
     }
 
-    internal virtual void TestCloseQuietly() {
+    [Fact]
+    public void TestCloseQuietly() {
         var stream = JavaCompat.NewMemoryStream(new byte[10]);
         JavaAssertions.DoesNotThrow(() => IOUtils.CloseQuietly(stream), null);
     }
 
-    internal virtual void TestCloseQuietlySuppressesException() {
+    [Fact]
+    public void TestCloseQuietlySuppressesException() {
         JavaAssertions.DoesNotThrow(
             () => {
                 IDisposable failingCloseable = new JavaCloseableAdapter(() => {
@@ -116,7 +128,8 @@ public class TestIOUtils {
         );
     }
 
-    internal virtual void TestCloseAndLogExceptionSuccess() {
+    [Fact]
+    public void TestCloseAndLogExceptionSuccess() {
         ILogger logger = NullLogger.Instance;
         var stream = JavaCompat.NewMemoryStream(new byte[10]);
         var result =
@@ -124,7 +137,8 @@ public class TestIOUtils {
         JavaAssertions.Null(result, null);
     }
 
-    internal virtual void TestCloseAndLogExceptionCloseThrows() {
+    [Fact]
+    public void TestCloseAndLogExceptionCloseThrows() {
         ILogger logger = NullLogger.Instance;
         var closeException = new IOException("Close error");
         IDisposable failingCloseable = new JavaCloseableAdapter(() => {
@@ -139,7 +153,8 @@ public class TestIOUtils {
         JavaAssertions.Equal(closeException, result, null);
     }
 
-    internal virtual void TestCloseAndLogExceptionPreservesInitialException() {
+    [Fact]
+    public void TestCloseAndLogExceptionPreservesInitialException() {
         ILogger logger = NullLogger.Instance;
         var initialException = new IOException("Initial error");
         IDisposable failingCloseable = new JavaCloseableAdapter(() => {
@@ -154,26 +169,31 @@ public class TestIOUtils {
         JavaAssertions.Equal(initialException, result, null);
     }
 
-    internal virtual void TestUnmapNull() {
+    [Fact]
+    public void TestUnmapNull() {
         JavaAssertions.DoesNotThrow(() => IOUtils.Unmap((JavaByteBuffer)null), null);
     }
 
-    internal virtual void TestUnmapHeapBuffer() {
+    [Fact]
+    public void TestUnmapHeapBuffer() {
         var buffer = JavaByteBuffer.allocate(1024);
         JavaAssertions.DoesNotThrow(() => IOUtils.Unmap(buffer), null);
     }
 
-    internal virtual void TestCreateMemoryOnlyStreamCache() {
+    [Fact]
+    public void TestCreateMemoryOnlyStreamCache() {
         var function = IOUtils.CreateMemoryOnlyStreamCache();
         JavaAssertions.NotNull(function, null);
     }
 
-    internal virtual void TestCreateTempFileOnlyStreamCache() {
+    [Fact]
+    public void TestCreateTempFileOnlyStreamCache() {
         var function = IOUtils.CreateTempFileOnlyStreamCache();
         JavaAssertions.NotNull(function, null);
     }
 
-    internal virtual void TestCreateProtectedTempDir() {
+    [Fact]
+    public void TestCreateProtectedTempDir() {
         var tempDir = IOUtils.CreateProtectedTempDir();
         try {
             JavaAssertions.True(JavaCompat.Exists(tempDir), "Temporary directory should exist");
@@ -191,7 +211,8 @@ public class TestIOUtils {
         }
     }
 
-    internal virtual void TestCreateProtectedTempDirPermissions() {
+    [Fact]
+    public void TestCreateProtectedTempDirPermissions() {
         var tempDir = IOUtils.CreateProtectedTempDir();
         try {
             if (Support.SupportsFileAttributeView(Support.FileStore(tempDir), "posix")) {
@@ -213,7 +234,8 @@ public class TestIOUtils {
         }
     }
 
-    internal virtual void TestCreateProtectedTempDirMultiple() {
+    [Fact]
+    public void TestCreateProtectedTempDirMultiple() {
         var tempDir1 = IOUtils.CreateProtectedTempDir();
         var tempDir2 = IOUtils.CreateProtectedTempDir();
         try {
@@ -230,7 +252,8 @@ public class TestIOUtils {
         }
     }
 
-    internal virtual void TestCreateProtectedTempFileDefaultDir() {
+    [Fact]
+    public void TestCreateProtectedTempFileDefaultDir() {
         var tempFile =
             IOUtils.CreateProtectedTempFile((JavaPath)null, "test", Support.TestPath("io", ".tmp"));
         try {
@@ -253,7 +276,8 @@ public class TestIOUtils {
         }
     }
 
-    internal virtual void TestCreateProtectedTempFileSpecifiedDir() {
+    [Fact]
+    public void TestCreateProtectedTempFileSpecifiedDir() {
         var tempDir = IOUtils.CreateProtectedTempDir();
         try {
             var tempFile =
@@ -293,7 +317,8 @@ public class TestIOUtils {
         }
     }
 
-    internal virtual void TestCreateProtectedTempFilePermissions() {
+    [Fact]
+    public void TestCreateProtectedTempFilePermissions() {
         var tempFile = IOUtils.CreateProtectedTempFile(
             (JavaPath)null,
             "perm",
@@ -319,7 +344,8 @@ public class TestIOUtils {
         }
     }
 
-    internal virtual void TestCreateProtectedTempFileMultiple() {
+    [Fact]
+    public void TestCreateProtectedTempFileMultiple() {
         var tempFile1 = IOUtils.CreateProtectedTempFile(
             (JavaPath)null,
             "test1",
@@ -344,7 +370,8 @@ public class TestIOUtils {
         }
     }
 
-    internal virtual void TestCreateProtectedTempFileNullSuffix() {
+    [Fact]
+    public void TestCreateProtectedTempFileNullSuffix() {
         var tempFile = IOUtils.CreateProtectedTempFile((JavaPath)null, "test", (string)null);
         try {
             JavaAssertions.True(JavaCompat.Exists(tempFile), "Temporary file should exist");
@@ -356,7 +383,8 @@ public class TestIOUtils {
         }
     }
 
-    internal virtual void TestCreateProtectedTempFileWriteable() {
+    [Fact]
+    public void TestCreateProtectedTempFileWriteable() {
         var tempFile = IOUtils.CreateProtectedTempFile(
             (JavaPath)null,
             "writable",
@@ -377,194 +405,5 @@ public class TestIOUtils {
                 JavaCompat.DeleteIfExists(tempFile);
             }
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4003882313_f4391127d310a4a7() {
-        try {
-            TestCloseAndLogExceptionCloseThrows();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3352401686_72a83b4d18574cb9() {
-        try {
-            TestCloseAndLogExceptionPreservesInitialException();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2396721383_c0bc7415dabbe92c() {
-        try {
-            TestCloseAndLogExceptionSuccess();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2491897691_9d8b80106727861c() {
-        try {
-            TestCloseQuietly();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3358288770_66e64306f3d9e923() {
-        try {
-            TestCloseQuietlyNull();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3529511441_0a70595b6181f22e() {
-        try {
-            TestCloseQuietlySuppressesException();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1000197927_e9ea241370edac44() {
-        try {
-            TestCopy();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0003679846_6d95e4398b7f01c5() {
-        try {
-            TestCopyEmpty();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0009788500_1b5697ce452277b5() {
-        try {
-            TestCopyLarge();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1668045255_cb082bd728295291() {
-        try {
-            TestCreateMemoryOnlyStreamCache();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1258969305_a87db13149db0bb6() {
-        try {
-            TestCreateProtectedTempDir();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0000489993_e8103791d77d7fc5() {
-        try {
-            TestCreateProtectedTempDirMultiple();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2283827691_cbaffac0453caad0() {
-        try {
-            TestCreateProtectedTempDirPermissions();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3560238428_73ed6f0e442f1a44() {
-        try {
-            TestCreateProtectedTempFileDefaultDir();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3503752416_9f1bde4e353e4abb() {
-        try {
-            TestCreateProtectedTempFileMultiple();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0519705224_fc6810b393fb7d3a() {
-        try {
-            TestCreateProtectedTempFileNullSuffix();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0269378484_94df9d1da6e7a68e() {
-        try {
-            TestCreateProtectedTempFilePermissions();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2067801997_a67139cdd3b36906() {
-        try {
-            TestCreateProtectedTempFileSpecifiedDir();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1042309353_0f1b91d54543ff14() {
-        try {
-            TestCreateProtectedTempFileWriteable();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1914606328_ad1d10fd7b93b952() {
-        try {
-            TestCreateTempFileOnlyStreamCache();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2155264764_50616d0e829ed092() {
-        try {
-            TestPopulateBuffer();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1890736049_49b4cdd65269cdba() {
-        try {
-            TestPopulateBufferEmpty();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3081954820_06b64a0db61ef32a() {
-        try {
-            TestToByteArray();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3439317417_e03f60c562d13a25() {
-        try {
-            TestToByteArrayEmpty();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3445426071_fc9ba39d9930386b() {
-        try {
-            TestToByteArrayLarge();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1550605021_f4824e70a8f0231a() {
-        try {
-            TestUnmapHeapBuffer();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1070576600_65e8eab50b1f5f74() {
-        try {
-            TestUnmapNull();
-        } finally { }
     }
 }

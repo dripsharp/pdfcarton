@@ -46,7 +46,7 @@ public class Type1CharStringParser {
 
     IList<object> Parse(byte[] bytes, IList<byte[]> subrs, IList<object> sequence) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
-        DataInput input = new DataInputByteArray(bytes);
+        IDataInput input = new DataInputByteArray(bytes);
         while (input.HasRemaining) {
             if (++this.steps > MaxSteps) {
                 throw new IOException("Charstring is too long");
@@ -108,7 +108,7 @@ public class Type1CharStringParser {
         }
     }
 
-    void ProcessCallOtherSubr(DataInput input, IList<object> sequence) {
+    void ProcessCallOtherSubr(IDataInput input, IList<object> sequence) {
         input.ReadByte();
         var othersubrNum = ((int?)JavaCompat.ListRemove(sequence, sequence.Count - 1)).Value;
         var numArgs = ((int?)JavaCompat.ListRemove(sequence, sequence.Count - 1)).Value;
@@ -162,7 +162,7 @@ public class Type1CharStringParser {
         throw new IOException($"Unexpected char string command: {command.Type1KeyWord}");
     }
 
-    CharStringCommand ReadCommand(DataInput input, int b0) {
+    CharStringCommand ReadCommand(IDataInput input, int b0) {
         if (b0 == 12) {
             var b1 = input.ReadUnsignedByte();
             return CharStringCommand.GetInstance(b0, b1);
@@ -170,7 +170,7 @@ public class Type1CharStringParser {
         return CharStringCommand.GetInstance(b0);
     }
 
-    int? ReadNumber(DataInput input, int b0) {
+    int? ReadNumber(IDataInput input, int b0) {
         if (b0 >= 32 && b0 <= 246) {
             return b0 - 139;
         } else {

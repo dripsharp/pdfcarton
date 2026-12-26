@@ -23,7 +23,7 @@ public sealed class TTFSubsetter {
 
     readonly TrueTypeFont ttf = null;
 
-    readonly CmapLookup unicodeCmap = null;
+    readonly ICmapLookup unicodeCmap = null;
 
     readonly IDictionary<int, int> uniToGID = null;
 

@@ -6,6 +6,7 @@ using DripSharp.PdfCarton.Preflight.Parser;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Preflight;
 
@@ -70,18 +71,14 @@ public class TestValidDirectory {
         }
     }
 
-    public static IEnumerable<object[]> __Data_13c6df9127953619() {
+    public static IEnumerable<object[]> ValidateData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] { Support.TheoryArgument<object>(row[0]) };
         }
     }
 
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_13c6df9127953619))]
-    public void __Upstream_0726210838_504f43fe4d81f900(object target) {
-        try {
-            Validate(Support.ToJavaFile(target));
-        } finally { }
-    }
+    [Theory]
+    [MemberData(nameof(ValidateData))]
+    public void ValidatePath(object target) { Validate(Support.ToJavaFile(target)); }
 }

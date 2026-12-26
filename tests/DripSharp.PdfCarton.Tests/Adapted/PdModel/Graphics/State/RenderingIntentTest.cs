@@ -2,100 +2,48 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
-using DripSharp.PdfCarton.Tests;
-using DripSharp.Testing;
+using DripSharp.PdfCarton.Cos;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.State;
 
 public class RenderingIntentTest {
-    internal virtual void FromStringInputNotNullOutputNotNull() {
-        string value = "AbsoluteColorimetric";
-        var retval = RenderingIntent.FromString(Support.TestPath("pdfbox", value));
-        JavaAssertions.Equal(RenderingIntent.AbsoluteColorimetric, retval, null);
+    [Theory]
+    [InlineData("AbsoluteColorimetric", RenderingIntent.AbsoluteColorimetric)]
+    [InlineData("RelativeColorimetric", RenderingIntent.RelativeColorimetric)]
+    [InlineData("Perceptual", RenderingIntent.Perceptual)]
+    [InlineData("Saturation", RenderingIntent.Saturation)]
+    [InlineData("", RenderingIntent.RelativeColorimetric)]
+    [InlineData("0", RenderingIntent.RelativeColorimetric)]
+    [InlineData("saturation", RenderingIntent.RelativeColorimetric)]
+    public void ReadsNames(string name, RenderingIntent expected) {
+        var dictionary = new COSDictionary();
+        dictionary.SetName(COSName.Ri, name);
+        Assert.Equal(expected, new PDExtendedGraphicsState(dictionary).RenderingIntent);
     }
 
-    internal virtual void FromStringInputNotNullOutputNotNull2() {
-        string value = "RelativeColorimetric";
-        var retval = RenderingIntent.FromString(Support.TestPath("pdfbox", value));
-        JavaAssertions.Equal(RenderingIntent.RelativeColorimetric, retval, null);
+    [Fact]
+    public void IsNullWithoutEntry() {
+        var state = new PDExtendedGraphicsState();
+        Assert.Null(state.RenderingIntent);
+        state.RenderingIntent = RenderingIntent.Saturation;
+        Assert.Equal("Saturation", state.COSObject.GetNameAsString(COSName.Ri));
+        state.RenderingIntent = null;
+        Assert.False(state.COSObject.ContainsKey(COSName.Ri));
     }
 
-    internal virtual void FromStringInputNotNullOutputNotNull3() {
-        string value = "Perceptual";
-        var retval = RenderingIntent.FromString(Support.TestPath("pdfbox", value));
-        JavaAssertions.Equal(RenderingIntent.Perceptual, retval, null);
-    }
-
-    internal virtual void FromStringInputNotNullOutputNotNull4() {
-        string value = "Saturation";
-        var retval = RenderingIntent.FromString(Support.TestPath("pdfbox", value));
-        JavaAssertions.Equal(RenderingIntent.Saturation, retval, null);
-    }
-
-    internal virtual void FromStringInputNotNullOutputNotNull5() {
-        string value = "";
-        var retval = RenderingIntent.FromString(Support.TestPath("pdfbox", value));
-        JavaAssertions.Equal(RenderingIntent.RelativeColorimetric, retval, null);
-    }
-
-    internal virtual void StringValueOutputNotNull() {
-        var objectUnderTest = RenderingIntent.AbsoluteColorimetric;
-        var retval = objectUnderTest.StringValue;
-        JavaAssertions.Equal("AbsoluteColorimetric", retval, null);
-    }
-
-    internal virtual void TestIsFill() {
-        var objectUnderTest = RenderingMode.Fill;
-        var retval = objectUnderTest.IsFill;
-        JavaAssertions.Equal(true, retval, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1578538158_9287c60369a464ad() {
-        try {
-            FromStringInputNotNullOutputNotNull();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1690042692_8b6387d1846108a3() {
-        try {
-            FromStringInputNotNullOutputNotNull2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1690042693_f7e36bdaa5700ffe() {
-        try {
-            FromStringInputNotNullOutputNotNull3();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1690042694_79d7dfa48cd2866a() {
-        try {
-            FromStringInputNotNullOutputNotNull4();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1690042695_12ba5d49324c4c73() {
-        try {
-            FromStringInputNotNullOutputNotNull5();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3406276281_3a41629263629a8f() {
-        try {
-            StringValueOutputNotNull();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3586706687_333dcf9199905de7() {
-        try {
-            TestIsFill();
-        } finally { }
+    [Theory]
+    [InlineData(RenderingMode.Fill, true, false, false)]
+    [InlineData(RenderingMode.Stroke, false, true, false)]
+    [InlineData(RenderingMode.FillStroke, true, true, false)]
+    [InlineData(RenderingMode.Neither, false, false, false)]
+    [InlineData(RenderingMode.FillClip, true, false, true)]
+    [InlineData(RenderingMode.StrokeClip, false, true, true)]
+    [InlineData(RenderingMode.FillStrokeClip, true, true, true)]
+    [InlineData(RenderingMode.NeitherClip, false, false, true)]
+    public void RenderingModes(RenderingMode mode, bool fill, bool stroke, bool clip) {
+        Assert.Equal(fill, mode.IsFill());
+        Assert.Equal(stroke, mode.IsStroke());
+        Assert.Equal(clip, mode.IsClip());
     }
 }

@@ -14,11 +14,11 @@ namespace DripSharp.PdfCarton.IO;
 public class RandomAccessInputStream : InputStream {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(RandomAccessInputStream));
 
-    readonly RandomAccessRead input = null;
+    readonly IRandomAccessRead input = null;
 
     long position = default;
 
-    public RandomAccessInputStream(RandomAccessRead randomAccessRead) {
+    public RandomAccessInputStream(IRandomAccessRead randomAccessRead) {
         this.input = randomAccessRead;
         this.position = 0;
     }

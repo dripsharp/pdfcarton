@@ -13,6 +13,7 @@ using DripSharp.PdfCarton.Text;
 using DripSharp.Runtime;
 using DripSharp.Testing;
 using SkiaSharp;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.OptionalContent;
 
@@ -23,7 +24,8 @@ public class TestOptionalContentGroups {
         Support.Mkdirs(testResultsDir);
     }
 
-    internal virtual void TestOCGGeneration() {
+    [Fact]
+    public void TestOCGGeneration() {
         using (var doc = new PDDocument()) {
             var page = new PDPage();
             doc.AddPage(page);
@@ -109,7 +111,8 @@ public class TestOptionalContentGroups {
         }
     }
 
-    internal virtual void TestOCGConsumption() {
+    [Fact]
+    public void TestOCGConsumption() {
         var pdfFile = JavaCompat.NewJavaFile(
             testResultsDir,
             Support.TestPath("pdfbox", "ocg-generation.pdf")
@@ -187,7 +190,8 @@ public class TestOptionalContentGroups {
         return sb.ToString();
     }
 
-    internal virtual void TestOCGsWithSameNameCanHaveDifferentVisibility() {
+    [Fact]
+    public void TestOCGsWithSameNameCanHaveDifferentVisibility() {
         using (var doc = new PDDocument()) {
             var page = new PDPage();
             doc.AddPage(page);
@@ -252,7 +256,8 @@ public class TestOptionalContentGroups {
         }
     }
 
-    internal virtual void TestOCGGenerationSameNameCanHaveSameVisibilityOff() {
+    [Fact]
+    public void TestOCGGenerationSameNameCanHaveSameVisibilityOff() {
         Bitmap expectedImage;
         Bitmap actualImage;
         using (var doc = new PDDocument()) {
@@ -399,55 +404,8 @@ public class TestOptionalContentGroups {
         JavaAssertions.Equal(expectedData.Data, actualData.Data, null);
     }
 
-    [Xunit.Fact]
-    public void __Upstream_3824042426_05ceb840624b8f57() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestOCGConsumption();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0872061721_1e0a7799788ee367() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestOCGGeneration();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2991684649_e8b7323ade9fb096() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestOCGGenerationSameNameCanHaveSameVisibilityOff();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3631810588_6ad26276726376ff() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestOCGsWithSameNameCanHaveDifferentVisibility();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static TestOptionalContentGroups() {
         testResultsDir = Support.TestFile(Support.TestPath("pdfbox", "target/test-output"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

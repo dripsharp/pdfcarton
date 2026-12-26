@@ -129,7 +129,7 @@ public class PDFCloneUtility {
         return newDictionary;
     }
 
-    internal virtual void CloneMerge(COSObjectable @base, COSObjectable target) {
+    internal virtual void CloneMerge(ICOSObjectable @base, ICOSObjectable target) {
         if (@base == null || @base == target) {
             return;
         }

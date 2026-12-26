@@ -5,15 +5,18 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Types;
 
 public class TestStructuredType : AbstractTypeTester {
-    internal virtual void TestInitializedToNull(
+    [Theory]
+    [MemberData(nameof(TestInitializedToNullData))]
+    public void TestInitializedToNull(
         AbstractStructuredType structured,
         Type clz,
         string fieldName,
-        Types type
+        XmpType _
     ) {
         JavaAssertions.Null(structured.GetProperty(Support.TestPath("xmpbox", fieldName)), null);
         var get = Support.ReflectMethod(
@@ -24,20 +27,24 @@ public class TestStructuredType : AbstractTypeTester {
         JavaAssertions.Null(result, null);
     }
 
-    internal virtual void TestSettingValue(
+    [Theory]
+    [MemberData(nameof(TestSettingValueData))]
+    public void TestSettingValue(
         AbstractStructuredType structured,
         Type clz,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         InternalTestSettingValue(structured, clz, Support.TestPath("xmpbox", fieldName), type);
     }
 
-    internal virtual void TestRandomSettingValue(
+    [Theory]
+    [MemberData(nameof(TestRandomSettingValueData))]
+    public void TestRandomSettingValue(
         AbstractStructuredType structured,
         Type clz,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         InitializeSeed(new Tests.JavaRandom());
         for (int i = 0; i < AbstractTypeTester.RandLoopCount; i++) {
@@ -49,7 +56,7 @@ public class TestStructuredType : AbstractTypeTester {
         AbstractStructuredType structured,
         Type clz,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         var value = GetJavaValue(type);
         structured.AddSimpleProperty(Support.TestPath("xmpbox", fieldName), value);
@@ -63,20 +70,24 @@ public class TestStructuredType : AbstractTypeTester {
         }
     }
 
-    internal virtual void TestPropertyType(
+    [Theory]
+    [MemberData(nameof(TestPropertyTypeData))]
+    public void TestPropertyType(
         AbstractStructuredType structured,
-        Type clz,
+        Type _,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         InternalTestPropertyType(structured, Support.TestPath("xmpbox", fieldName), type);
     }
 
-    internal virtual void TestRandomPropertyType(
+    [Theory]
+    [MemberData(nameof(TestRandomPropertyTypeData))]
+    public void TestRandomPropertyType(
         AbstractStructuredType structured,
-        Type clz,
+        Type _,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         InitializeSeed(new Tests.JavaRandom());
         for (int i = 0; i < AbstractTypeTester.RandLoopCount; i++) {
@@ -84,29 +95,37 @@ public class TestStructuredType : AbstractTypeTester {
         }
     }
 
-    void InternalTestPropertyType(AbstractStructuredType structured, string fieldName, Types type) {
+    void InternalTestPropertyType(
+        AbstractStructuredType structured,
+        string fieldName,
+        XmpType type
+    ) {
         var value = GetJavaValue(type);
         structured.AddSimpleProperty(Support.TestPath("xmpbox", fieldName), value);
         JavaAssertions.NotNull(structured.GetProperty(Support.TestPath("xmpbox", fieldName)), null);
         var asp =
             (AbstractSimpleProperty)structured.GetProperty(Support.TestPath("xmpbox", fieldName));
-        JavaAssertions.Equal(type.ImplementingClass, ((object)asp).GetType(), null);
+        JavaAssertions.Equal(type.GetImplementingClass(), ((object)asp).GetType(), null);
     }
 
-    internal virtual void TestSetter(
+    [Theory]
+    [MemberData(nameof(TestSetterData))]
+    public void TestSetter(
         AbstractStructuredType structured,
         Type clz,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         InternalTestSetter(structured, clz, Support.TestPath("xmpbox", fieldName), type);
     }
 
-    internal virtual void TestRandomSetter(
+    [Theory]
+    [MemberData(nameof(TestRandomSetterData))]
+    public void TestRandomSetter(
         AbstractStructuredType structured,
         Type clz,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         InitializeSeed(new Tests.JavaRandom());
         for (int i = 0; i < AbstractTypeTester.RandLoopCount; i++) {
@@ -118,7 +137,7 @@ public class TestStructuredType : AbstractTypeTester {
         AbstractStructuredType structured,
         Type clz,
         string fieldName,
-        Types type
+        XmpType type
     ) {
         var setter = CalculateSimpleSetter(Support.TestPath("xmpbox", fieldName));
         var value = GetJavaValue(type);
@@ -142,317 +161,246 @@ public class TestStructuredType : AbstractTypeTester {
     static IEnumerable<object[]> InitializeParameters() {
         var xmp = XMPMetadata.CreateXMPMetadata();
         return JavaCompat.StreamOf(
-            new object[] { new JobType(xmp, "job"), typeof(JobType), "id", Types.Text },
-            new object[] { new JobType(xmp, "job"), typeof(JobType), "name", Types.Text },
-            new object[] { new JobType(xmp, "job"), typeof(JobType), "url", Types.Url },
-            new object[] { new LayerType(xmp), typeof(LayerType), "LayerName", Types.Text },
-            new object[] { new LayerType(xmp), typeof(LayerType), "LayerText", Types.Text },
+            new object[] { new JobType(xmp, "job"), typeof(JobType), "id", XmpType.Text },
+            new object[] { new JobType(xmp, "job"), typeof(JobType), "name", XmpType.Text },
+            new object[] { new JobType(xmp, "job"), typeof(JobType), "url", XmpType.URL },
+            new object[] { new LayerType(xmp), typeof(LayerType), "LayerName", XmpType.Text },
+            new object[] { new LayerType(xmp), typeof(LayerType), "LayerText", XmpType.Text },
             new object[] {
                 new ResourceEventType(xmp),
                 typeof(ResourceEventType),
                 "action",
-                Types.Choice,
+                XmpType.Choice,
             },
             new object[] {
                 new ResourceEventType(xmp),
                 typeof(ResourceEventType),
                 "changed",
-                Types.Text,
+                XmpType.Text,
             },
             new object[] {
                 new ResourceEventType(xmp),
                 typeof(ResourceEventType),
                 "instanceID",
-                Types.Guid,
+                XmpType.GUID,
             },
             new object[] {
                 new ResourceEventType(xmp),
                 typeof(ResourceEventType),
                 "parameters",
-                Types.Text,
+                XmpType.Text,
             },
             new object[] {
                 new ResourceEventType(xmp),
                 typeof(ResourceEventType),
                 "softwareAgent",
-                Types.AgentName,
+                XmpType.AgentName,
             },
             new object[] {
                 new ResourceEventType(xmp),
                 typeof(ResourceEventType),
                 "when",
-                Types.Date,
+                XmpType.Date,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "documentID",
-                Types.Uri,
+                XmpType.URI,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "filePath",
-                Types.Uri,
+                XmpType.URI,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "fromPart",
-                Types.Part,
+                XmpType.Part,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "instanceID",
-                Types.Uri,
+                XmpType.URI,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "lastModifyDate",
-                Types.Date,
+                XmpType.Date,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "manager",
-                Types.AgentName,
+                XmpType.AgentName,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "managerVariant",
-                Types.Text,
+                XmpType.Text,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "manageTo",
-                Types.Uri,
+                XmpType.URI,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "manageUI",
-                Types.Uri,
+                XmpType.URI,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "maskMarkers",
-                Types.Choice,
+                XmpType.Choice,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "partMapping",
-                Types.Text,
+                XmpType.Text,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "renditionClass",
-                Types.RenditionClass,
+                XmpType.RenditionClass,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "renditionParams",
-                Types.Text,
+                XmpType.Text,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "toPart",
-                Types.Part,
+                XmpType.Part,
             },
             new object[] {
                 new ResourceRefType(xmp),
                 typeof(ResourceRefType),
                 "versionID",
-                Types.Text,
+                XmpType.Text,
             },
-            new object[] { new ThumbnailType(xmp), typeof(ThumbnailType), "format", Types.Choice },
-            new object[] { new ThumbnailType(xmp), typeof(ThumbnailType), "height", Types.Integer },
-            new object[] { new ThumbnailType(xmp), typeof(ThumbnailType), "width", Types.Integer },
-            new object[] { new ThumbnailType(xmp), typeof(ThumbnailType), "image", Types.Text },
-            new object[] { new VersionType(xmp), typeof(VersionType), "modifier", Types.ProperName }
+            new object[] {
+                new ThumbnailType(xmp),
+                typeof(ThumbnailType),
+                "format",
+                XmpType.Choice,
+            },
+            new object[] {
+                new ThumbnailType(xmp),
+                typeof(ThumbnailType),
+                "height",
+                XmpType.Integer,
+            },
+            new object[] {
+                new ThumbnailType(xmp),
+                typeof(ThumbnailType),
+                "width",
+                XmpType.Integer,
+            },
+            new object[] { new ThumbnailType(xmp), typeof(ThumbnailType), "image", XmpType.Text },
+            new object[] {
+                new VersionType(xmp),
+                typeof(VersionType),
+                "modifier",
+                XmpType.ProperName,
+            }
         );
     }
 
-    public static IEnumerable<object[]> __Data_1d2320ae7fcd3d71() {
+    public static IEnumerable<object[]> TestInitializedToNullData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<AbstractStructuredType>(row[0]),
                 Support.TheoryArgument<Type>(row[1]),
                 Support.TheoryArgument<string>(row[2]),
-                Support.TheoryArgument<Types>(row[3]),
+                Support.TheoryArgument<XmpType>(row[3]),
             };
         }
     }
 
-    public static IEnumerable<object[]> __Data_71dfff13b59f5e62() {
+    public static IEnumerable<object[]> TestPropertyTypeData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<AbstractStructuredType>(row[0]),
                 Support.TheoryArgument<Type>(row[1]),
                 Support.TheoryArgument<string>(row[2]),
-                Support.TheoryArgument<Types>(row[3]),
+                Support.TheoryArgument<XmpType>(row[3]),
             };
         }
     }
 
-    public static IEnumerable<object[]> __Data_22e55d0e2cf77c21() {
+    public static IEnumerable<object[]> TestRandomPropertyTypeData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<AbstractStructuredType>(row[0]),
                 Support.TheoryArgument<Type>(row[1]),
                 Support.TheoryArgument<string>(row[2]),
-                Support.TheoryArgument<Types>(row[3]),
+                Support.TheoryArgument<XmpType>(row[3]),
             };
         }
     }
 
-    public static IEnumerable<object[]> __Data_4f3ba6f314009ff6() {
+    public static IEnumerable<object[]> TestRandomSetterData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<AbstractStructuredType>(row[0]),
                 Support.TheoryArgument<Type>(row[1]),
                 Support.TheoryArgument<string>(row[2]),
-                Support.TheoryArgument<Types>(row[3]),
+                Support.TheoryArgument<XmpType>(row[3]),
             };
         }
     }
 
-    public static IEnumerable<object[]> __Data_44d7df9c053689e1() {
+    public static IEnumerable<object[]> TestRandomSettingValueData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<AbstractStructuredType>(row[0]),
                 Support.TheoryArgument<Type>(row[1]),
                 Support.TheoryArgument<string>(row[2]),
-                Support.TheoryArgument<Types>(row[3]),
+                Support.TheoryArgument<XmpType>(row[3]),
             };
         }
     }
 
-    public static IEnumerable<object[]> __Data_2acbceaa4cadee2c() {
+    public static IEnumerable<object[]> TestSetterData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<AbstractStructuredType>(row[0]),
                 Support.TheoryArgument<Type>(row[1]),
                 Support.TheoryArgument<string>(row[2]),
-                Support.TheoryArgument<Types>(row[3]),
+                Support.TheoryArgument<XmpType>(row[3]),
             };
         }
     }
 
-    public static IEnumerable<object[]> __Data_573fbae239eb371b() {
+    public static IEnumerable<object[]> TestSettingValueData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<AbstractStructuredType>(row[0]),
                 Support.TheoryArgument<Type>(row[1]),
                 Support.TheoryArgument<string>(row[2]),
-                Support.TheoryArgument<Types>(row[3]),
+                Support.TheoryArgument<XmpType>(row[3]),
             };
         }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_1d2320ae7fcd3d71))]
-    public void __Upstream_3540789284_14955959c3eb494b(
-        AbstractStructuredType structured,
-        Type clz,
-        string fieldName,
-        Types type
-    ) {
-        try {
-            TestInitializedToNull(structured, clz, fieldName, type);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_71dfff13b59f5e62))]
-    public void __Upstream_2314091617_239795c7690ff50c(
-        AbstractStructuredType structured,
-        Type clz,
-        string fieldName,
-        Types type
-    ) {
-        try {
-            TestPropertyType(structured, clz, fieldName, type);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_22e55d0e2cf77c21))]
-    public void __Upstream_2357975876_db4c82ff530764af(
-        AbstractStructuredType structured,
-        Type clz,
-        string fieldName,
-        Types type
-    ) {
-        try {
-            TestRandomPropertyType(structured, clz, fieldName, type);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_4f3ba6f314009ff6))]
-    public void __Upstream_2610188500_dbb8c6ca69991d40(
-        AbstractStructuredType structured,
-        Type clz,
-        string fieldName,
-        Types type
-    ) {
-        try {
-            TestRandomSetter(structured, clz, fieldName, type);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_44d7df9c053689e1))]
-    public void __Upstream_3730436502_5a7aee327895a655(
-        AbstractStructuredType structured,
-        Type clz,
-        string fieldName,
-        Types type
-    ) {
-        try {
-            TestRandomSettingValue(structured, clz, fieldName, type);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_2acbceaa4cadee2c))]
-    public void __Upstream_3861449649_3af26391d5dc9794(
-        AbstractStructuredType structured,
-        Type clz,
-        string fieldName,
-        Types type
-    ) {
-        try {
-            TestSetter(structured, clz, fieldName, type);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_573fbae239eb371b))]
-    public void __Upstream_3686552243_be800700ce8db1fa(
-        AbstractStructuredType structured,
-        Type clz,
-        string fieldName,
-        Types type
-    ) {
-        try {
-            TestSettingValue(structured, clz, fieldName, type);
-        } finally { }
     }
 }

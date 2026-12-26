@@ -10,6 +10,7 @@ using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdfWriter;
 
@@ -27,7 +28,8 @@ public class ContentStreamWriterTest {
         csXYZ.ToRgb(new float[] { 0, 0, 0 });
     }
 
-    internal virtual void TestPDFBox4750() {
+    [Fact]
+    public void TestPDFBox4750() {
         string filename = "PDFBOX-4750.pdf";
         var file = JavaCompat.NewJavaFile(
             Support.TestPath("pdfbox", "target/pdfs"),
@@ -65,28 +67,11 @@ public class ContentStreamWriterTest {
         }
     }
 
-    [Xunit.Fact]
-    public void __Upstream_1724580233_1070300929464e2e() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestPDFBox4750();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static ContentStreamWriterTest() {
         TESTDIRIN =
             Support.TestFile(Support.TestPath("pdfbox", "target/test-output/contentstream/in"));
         TESTDIROUT =
             Support.TestFile(Support.TestPath("pdfbox", "target/test-output/contentstream/out"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

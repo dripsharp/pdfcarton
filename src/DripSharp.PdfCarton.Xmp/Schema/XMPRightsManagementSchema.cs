@@ -12,19 +12,19 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
 
 [StructuredType("http://ns.adobe.com/xap/1.0/rights/", "xmpRights")]
 public class XMPRightsManagementSchema : XMPSchema {
-    [PropertyType("URL", "Simple")]
+    [PropertyType(XmpType.URL, Cardinality.Simple)]
     public const string CertificateKey = "Certificate";
 
-    [PropertyType("Boolean", "Simple")]
+    [PropertyType(XmpType.Boolean, Cardinality.Simple)]
     public const string MarkedKey = "Marked";
 
-    [PropertyType("ProperName", "Bag")]
+    [PropertyType(XmpType.ProperName, Cardinality.Bag)]
     public const string OwnerKey = "Owner";
 
-    [PropertyType("LangAlt", "Simple")]
+    [PropertyType(XmpType.LangAlt, Cardinality.Simple)]
     public const string UsagetermsKey = "UsageTerms";
 
-    [PropertyType("URL", "Simple")]
+    [PropertyType(XmpType.URL, Cardinality.Simple)]
     public const string WebstatementKey = "WebStatement";
 
     public XMPRightsManagementSchema(XMPMetadata metadata) : base(metadata) { }

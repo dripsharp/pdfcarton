@@ -38,7 +38,7 @@ class Token {
 
     byte[] data = null;
 
-    readonly TokenKind kind = null;
+    readonly TokenKind kind;
 
     internal Token(string text, TokenKind type) {
         this.text = text;
@@ -76,64 +76,18 @@ class Token {
     }
 }
 
-sealed class TokenKind {
-    [JavaEnumName("NONE")]
-    [JavaEnumOrdinal(0)]
-    public static readonly TokenKind None = new TokenKind();
-
-    [JavaEnumName("STRING")]
-    [JavaEnumOrdinal(1)]
-    public static readonly TokenKind String = new TokenKind();
-
-    [JavaEnumName("NAME")]
-    [JavaEnumOrdinal(2)]
-    public static readonly TokenKind Name = new TokenKind();
-
-    [JavaEnumName("LITERAL")]
-    [JavaEnumOrdinal(3)]
-    public static readonly TokenKind Literal = new TokenKind();
-
-    [JavaEnumName("REAL")]
-    [JavaEnumOrdinal(4)]
-    public static readonly TokenKind Real = new TokenKind();
-
-    [JavaEnumName("INTEGER")]
-    [JavaEnumOrdinal(5)]
-    public static readonly TokenKind Integer = new TokenKind();
-
-    [JavaEnumName("START_ARRAY")]
-    [JavaEnumOrdinal(6)]
-    public static readonly TokenKind StartArray = new TokenKind();
-
-    [JavaEnumName("END_ARRAY")]
-    [JavaEnumOrdinal(7)]
-    public static readonly TokenKind EndArray = new TokenKind();
-
-    [JavaEnumName("START_PROC")]
-    [JavaEnumOrdinal(8)]
-    public static readonly TokenKind StartProc = new TokenKind();
-
-    [JavaEnumName("END_PROC")]
-    [JavaEnumOrdinal(9)]
-    public static readonly TokenKind EndProc = new TokenKind();
-
-    [JavaEnumName("START_DICT")]
-    [JavaEnumOrdinal(10)]
-    public static readonly TokenKind StartDict = new TokenKind();
-
-    [JavaEnumName("END_DICT")]
-    [JavaEnumOrdinal(11)]
-    public static readonly TokenKind EndDict = new TokenKind();
-
-    [JavaEnumName("CHARSTRING")]
-    [JavaEnumOrdinal(12)]
-    public static readonly TokenKind Charstring = new TokenKind();
-
-    TokenKind() { }
-
-    public static TokenKind[] Values() => JavaCompat.EnumValues<TokenKind>();
-
-    public static TokenKind ValueOf(string name) => JavaCompat.EnumValueOf<TokenKind>(name);
-
-    public override string ToString() => JavaCompat.EnumName(this);
+enum TokenKind {
+    None,
+    String,
+    Name,
+    Literal,
+    Real,
+    Integer,
+    StartArray,
+    EndArray,
+    StartProc,
+    EndProc,
+    StartDict,
+    EndDict,
+    Charstring,
 }

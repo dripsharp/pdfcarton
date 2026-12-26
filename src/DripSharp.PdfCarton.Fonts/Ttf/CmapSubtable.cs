@@ -13,7 +13,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
-public class CmapSubtable : CmapLookup {
+public class CmapSubtable : ICmapLookup {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(CmapSubtable));
 
     const long LEAD_OFFSET = unchecked(55296L - (65536 >> 10));

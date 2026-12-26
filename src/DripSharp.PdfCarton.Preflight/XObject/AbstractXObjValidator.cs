@@ -9,7 +9,7 @@ using DripSharp.PdfCarton.Cos;
 
 namespace DripSharp.PdfCarton.Preflight.XObject;
 
-public abstract class AbstractXObjValidator : XObjectValidator {
+public abstract class AbstractXObjValidator : IXObjectValidator {
     protected internal COSStream Xobject = null;
 
     protected internal PreflightContext Context = null;

@@ -9,10 +9,11 @@ using DripSharp.Runtime;
 using DripSharp.Testing;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Preflight.Integration;
 
-public class TestValidFiles {
+public class TestValidFiles : System.IDisposable {
     const string RESULTS_FILE = "results.file";
 
     const string ISARTOR_FILES = "valid.files";
@@ -24,6 +25,14 @@ public class TestValidFiles {
     protected internal static readonly ILogger Log = NullLogger.Instance;
 
     protected internal ILogger Logger = null;
+
+    public TestValidFiles() {
+        BeforeClass();
+    }
+
+    public void Dispose() {
+        AfterClass();
+    }
 
     protected internal static ICollection<FileInfo> StopIfExpected() {
         IList<FileInfo> ret = new List<FileInfo>();
@@ -90,21 +99,14 @@ public class TestValidFiles {
         }
     }
 
-    public static IEnumerable<object[]> __Data_a1b936598aca9989() {
+    public static IEnumerable<object[]> ValidateData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] { Support.TheoryArgument<object>(row[0]) };
         }
     }
 
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_a1b936598aca9989))]
-    public void __Upstream_0726210838_8958b464d557b2cc(object path) {
-        BeforeClass();
-        try {
-            Validate(Support.ToJavaFile(path));
-        } finally {
-            AfterClass();
-        }
-    }
+    [Theory]
+    [MemberData(nameof(ValidateData))]
+    public void ValidatePath(object path) { Validate(Support.ToJavaFile(path)); }
 }

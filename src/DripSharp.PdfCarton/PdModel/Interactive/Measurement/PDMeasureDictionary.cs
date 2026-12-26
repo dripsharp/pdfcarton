@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Measurement;
 
-public class PDMeasureDictionary : COSObjectable {
+public class PDMeasureDictionary : ICOSObjectable {
     public const string TypeValue = "Measure";
 
     readonly COSDictionary measureDictionary = null;
@@ -34,5 +34,5 @@ public class PDMeasureDictionary : COSObjectable {
         protected internal set => COSObject.SetName(COSName.Subtype, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

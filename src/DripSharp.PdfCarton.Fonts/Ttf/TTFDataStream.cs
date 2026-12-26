@@ -132,7 +132,7 @@ abstract class TTFDataStream : IDisposable {
 
     public abstract int Read(byte[] b, int off, int len);
 
-    public virtual RandomAccessRead CreateSubView(long length) {
+    public virtual IRandomAccessRead CreateSubView(long length) {
         return null;
     }
 

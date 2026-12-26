@@ -22,7 +22,7 @@ using SkiaSharp;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
-public class PDType1CFont : PDSimpleFont, PDVectorFont {
+public class PDType1CFont : PDSimpleFont, IPDVectorFont {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDType1CFont));
 
     readonly IDictionary<string, float> glyphHeights;
@@ -31,7 +31,7 @@ public class PDType1CFont : PDSimpleFont, PDVectorFont {
 
     readonly CFFType1Font cffFont = null;
 
-    readonly FontBoxFont genericFont = null;
+    readonly IFontBoxFont genericFont = null;
 
     readonly bool isEmbedded = default;
 
@@ -100,7 +100,7 @@ public class PDType1CFont : PDSimpleFont, PDVectorFont {
         DrawingHelpers.ScaleInPlace(ref this.fontMatrixTransform, 1000, 1000);
     }
 
-    public override FontBoxFont FontBoxFont => this.genericFont;
+    public override IFontBoxFont FontBoxFont => this.genericFont;
 
     public string BaseFont => base.Dict.GetNameAsString(COSName.BaseFont);
 
@@ -205,8 +205,8 @@ public class PDType1CFont : PDSimpleFont, PDVectorFont {
         if (!IsEmbedded && Standard14AFM != null) {
             return new Type1Encoding(Standard14AFM);
         } else {
-            if (this.genericFont is EncodedFont) {
-                return Type1Encoding.FromFontBox(((EncodedFont)this.genericFont).Encoding);
+            if (this.genericFont is IEncodedFont) {
+                return Type1Encoding.FromFontBox(((IEncodedFont)this.genericFont).Encoding);
             } else {
                 return StandardEncoding.Instance;
             }

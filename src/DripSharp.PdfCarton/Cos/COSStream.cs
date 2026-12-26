@@ -16,9 +16,9 @@ using Microsoft.Extensions.Logging;
 namespace DripSharp.PdfCarton.Cos;
 
 public class COSStream : COSDictionary, IDisposable {
-    RandomAccess randomAccess = null;
+    IRandomAccess randomAccess = null;
 
-    RandomAccessStreamCache streamCache = null;
+    IRandomAccessStreamCache streamCache = null;
 
     bool closeStreamCache;
 
@@ -28,16 +28,19 @@ public class COSStream : COSDictionary, IDisposable {
 
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(COSStream));
 
-    public COSStream() : this((RandomAccessStreamCache)null) { }
+    public COSStream() : this((IRandomAccessStreamCache)null) { }
 
-    public COSStream(RandomAccessStreamCache streamCache) {
+    public COSStream(IRandomAccessStreamCache streamCache) {
         this.closeStreamCache = false;
 
         SetInt(COSName.Length, 0);
         this.streamCache = streamCache;
     }
 
-    public COSStream(RandomAccessStreamCache streamCache, RandomAccessReadView randomAccessReadView)
+    public COSStream(
+        IRandomAccessStreamCache streamCache,
+        RandomAccessReadView randomAccessReadView
+    )
         : this(streamCache) {
         this.randomAccessReadView = randomAccessReadView;
         SetInt(COSName.Length, (int)randomAccessReadView.Length);
@@ -51,7 +54,7 @@ public class COSStream : COSDictionary, IDisposable {
         }
     }
 
-    RandomAccessStreamCache StreamCache {
+    IRandomAccessStreamCache StreamCache {
         get {
             if (this.streamCache == null) {
                 this.streamCache = IOUtils.CreateMemoryOnlyStreamCache()();
@@ -100,7 +103,7 @@ public class COSStream : COSDictionary, IDisposable {
         );
     }
 
-    public virtual RandomAccessRead CreateView() {
+    public virtual IRandomAccessRead CreateView() {
         var filterList = GetFilterList();
         if (filterList.Count == 0) {
             if (this.randomAccess == null && this.randomAccessReadView != null) {

@@ -3,11 +3,13 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Cmap;
 
 public class TestCodespaceRange {
-    internal virtual void TestCodeLength() {
+    [Fact]
+    public void TestCodeLength() {
         var startBytes1 = new byte[] { (byte)0 };
         var endBytes1 = new byte[] { (byte)32 };
         var range1 = new CodespaceRange(startBytes1, endBytes1);
@@ -18,7 +20,8 @@ public class TestCodespaceRange {
         JavaAssertions.Equal(2, range2.CodeLength, null);
     }
 
-    internal virtual void TestConstructor() {
+    [Fact]
+    public void TestConstructor() {
         var startBytes1 = new byte[] { (byte)0 };
         var endBytes2 = new byte[] { (byte)0xFF, (byte)0xFF };
         new CodespaceRange(startBytes1, endBytes2);
@@ -30,7 +33,8 @@ public class TestCodespaceRange {
         );
     }
 
-    internal virtual void TestMatches() {
+    [Fact]
+    public void TestMatches() {
         var startBytes1 = new byte[] { (byte)0 };
         var endBytes1 = new byte[] { (byte)0xA0 };
         var range1 = new CodespaceRange(startBytes1, endBytes1);
@@ -55,26 +59,5 @@ public class TestCodespaceRange {
         JavaAssertions.False(range2.Matches(new byte[] { (byte)16, (byte)64 }), null);
         JavaAssertions.False(range2.Matches(new byte[] { (byte)0x82, (byte)32 }), null);
         JavaAssertions.False(range2.Matches(new byte[] { (byte)0 }), null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0297927013_11b313f19262d04c() {
-        try {
-            TestCodeLength();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4194569224_b5761cb612b0f651() {
-        try {
-            TestConstructor();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2595746881_ae057b5348642a96() {
-        try {
-            TestMatches();
-        } finally { }
     }
 }

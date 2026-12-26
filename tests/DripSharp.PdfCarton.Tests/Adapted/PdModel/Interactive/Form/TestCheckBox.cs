@@ -8,11 +8,13 @@ using DripSharp.PdfCarton.PdModel.Graphics.Color;
 using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
 public class TestCheckBox {
-    internal virtual void TestCheckboxPDModel() {
+    [Fact]
+    public void TestCheckboxPDModel() {
         using (var doc = new PDDocument()) {
             var form = new PDAcroForm(doc);
             var checkBox = new PDCheckBox(form);
@@ -35,7 +37,8 @@ public class TestCheckBox {
         }
     }
 
-    internal virtual void TestCheckBoxNoAppearance() {
+    [Fact]
+    public void TestCheckBoxNoAppearance() {
         using (var doc = new PDDocument()) {
             var page = new PDPage();
             doc.AddPage(page);
@@ -65,7 +68,8 @@ public class TestCheckBox {
         }
     }
 
-    internal virtual void TestPDFBox6207() {
+    [Fact]
+    public void TestPDFBox6207() {
         var pdfFile = Support.TestFile(Support.TestPath("pdfbox", "target/pdfs/PDFBOX-6207.pdf"));
         if (!File.Exists(pdfFile.FullName)) {
             return;
@@ -83,26 +87,5 @@ public class TestCheckBox {
                 )
             );
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4258021370_6f1ea82aa9357073() {
-        try {
-            TestCheckBoxNoAppearance();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3329182080_90a5ca4c24a5fb2c() {
-        try {
-            TestCheckboxPDModel();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724634862_3f1577c1309cd020() {
-        try {
-            TestPDFBox6207();
-        } finally { }
     }
 }

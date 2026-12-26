@@ -21,19 +21,19 @@ public class PreflightDocument : PDDocument {
 
     PreflightContext context = null;
 
-    readonly Format specification = null;
+    readonly Format specification;
 
     public PreflightDocument(COSDocument doc, Format format)
-        : this(doc, format, (PreflightConfiguration)null, (RandomAccessRead)null) { }
+        : this(doc, format, (PreflightConfiguration)null, (IRandomAccessRead)null) { }
 
     public PreflightDocument(COSDocument doc, Format format, PreflightConfiguration config)
-        : this(doc, format, config, (RandomAccessRead)null) { }
+        : this(doc, format, config, (IRandomAccessRead)null) { }
 
     public PreflightDocument(
         COSDocument doc,
         Format format,
         PreflightConfiguration config,
-        RandomAccessRead source
+        IRandomAccessRead source
     )
         : base(doc, source) {
         this.result = new ValidationResult(true);

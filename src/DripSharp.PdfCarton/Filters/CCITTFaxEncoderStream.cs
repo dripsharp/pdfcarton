@@ -207,7 +207,7 @@ sealed class CCITTFaxEncoderStream : OutputStream {
     void Write(int code, int codeLength) {
         for (int i = 0; i < codeLength; i++) {
             var codeBit = ((code >> (codeLength - i - 1)) & 1) == 1;
-            if (this.fillOrder == TIFFExtensionStatics.FillLeftToRight) {
+            if (this.fillOrder == TIFFExtension.FillLeftToRight) {
                 JavaCompat.CompoundAssign(
                     ref this.outputBuffer,
                     value => (byte)(value | (codeBit ? 1 << (7 - (this.outputBufferBitLength % 8)) : 0))

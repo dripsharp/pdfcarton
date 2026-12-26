@@ -93,7 +93,7 @@ public abstract class PDFGraphicsStreamEngine : PDFStreamEngine {
 
     public abstract void AppendRectangle(Point2D p0, Point2D p1, Point2D p2, Point2D p3);
 
-    public abstract void DrawImage(PDImage pdImage);
+    public abstract void DrawImage(IPDImage pdImage);
 
     public abstract void Clip(int windingRule);
 

@@ -113,7 +113,7 @@ public class PreflightConfiguration {
 
     public virtual ICollection<string> ProcessNames => JavaCompat.MapKeySet(this.processes);
 
-    public virtual ValidationProcess GetInstanceOfProcess(string processName) {
+    public virtual IValidationProcess GetInstanceOfProcess(string processName) {
         Type clazz = null;
         if (JavaCompat.MapContainsKey(this.processes, processName)) {
             clazz = JavaCompat.MapGet(this.processes, processName);
@@ -129,7 +129,7 @@ public class PreflightConfiguration {
             }
         }
         try {
-            return JavaCompat.ConstructorInvoke<ValidationProcess>(
+            return JavaCompat.ConstructorInvoke<IValidationProcess>(
                 JavaCompat.ClassGetDeclaredConstructor(clazz)
             );
         } catch (Exception e)

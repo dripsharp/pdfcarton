@@ -157,7 +157,7 @@ static class Program {
         parents.Add(paragraph);
         parents.Add(section);
         var parentTree = new PDNumberTreeNode(typeof(PDParentTreeValue));
-        parentTree.Numbers = new Dictionary<int, COSObjectable> { [7] = new PDParentTreeValue(parents) };
+        parentTree.Numbers = new Dictionary<int, ICOSObjectable> { [7] = new PDParentTreeValue(parents) };
         root.ParentTree = parentTree;
 
         var font = new PDType1Font(Standard14Fonts.FontName.Helvetica);
@@ -389,7 +389,7 @@ static class Program {
         Observe(
             "optional-model",
             "base-and-overrides",
-            $"{properties.BaseState}|{properties.IsGroupEnabled(enabled)}|{properties.IsGroupEnabled(disabled)}|{firstDisable}|{secondDisable}"
+            $"{properties.BaseState.ToString().ToUpperInvariant()}|{properties.IsGroupEnabled(enabled)}|{properties.IsGroupEnabled(disabled)}|{firstDisable}|{secondDisable}"
         );
 
         properties.BaseState = OptionalContentBaseState.Off;
@@ -397,7 +397,7 @@ static class Program {
         Observe(
             "optional-model",
             "off-base",
-            $"{properties.BaseState}|{properties.IsGroupEnabled(enabled)}|{properties.IsGroupEnabled(disabled)}"
+            $"{properties.BaseState.ToString().ToUpperInvariant()}|{properties.IsGroupEnabled(enabled)}|{properties.IsGroupEnabled(disabled)}"
         );
 
         var usage = new COSDictionary();
@@ -414,7 +414,7 @@ static class Program {
         Observe(
             "optional-model",
             "usage-applications",
-            $"{enabled.GetRenderState(RenderDestination.View)}|{enabled.GetRenderState(RenderDestination.Print)}|{enabled.GetRenderState(RenderDestination.Export)}"
+            $"{enabled.GetRenderState(RenderDestination.View)?.ToString().ToUpperInvariant()}|{enabled.GetRenderState(RenderDestination.Print)?.ToString().ToUpperInvariant()}|{enabled.GetRenderState(RenderDestination.Export)?.ToString().ToUpperInvariant()}"
         );
 
         var membership = Membership(enabled, disabled, COSName.AllOn);

@@ -6,6 +6,7 @@ using System.Reflection;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Types;
 
@@ -23,6 +24,10 @@ public class TestDerivedType {
     protected internal Type Clz = null;
 
     protected internal ConstructorInfo Constructor = null;
+
+    public TestDerivedType() {
+        Before();
+    }
 
     internal virtual void Before() {
         this.Xmp = XMPMetadata.CreateXMPMetadata();
@@ -55,7 +60,9 @@ public class TestDerivedType {
         return JavaCompat.ConstructorInvoke<TextType>(this.Constructor, initargs);
     }
 
-    internal virtual void Test1(Type clz, string type) {
+    [Theory]
+    [MemberData(nameof(Test1Data))]
+    public void Test1(Type clz, string _) {
         this.Constructor = JavaCompat.ClassGetDeclaredConstructor(
             clz,
             typeof(XMPMetadata),
@@ -76,7 +83,7 @@ public class TestDerivedType {
         JavaAssertions.Equal(Value, element.Value, null);
     }
 
-    public static IEnumerable<object[]> __Data_a6844f8ada0a8b25() {
+    public static IEnumerable<object[]> Test1Data() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -84,14 +91,5 @@ public class TestDerivedType {
                 Support.TheoryArgument<string>(row[1]),
             };
         }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_a6844f8ada0a8b25))]
-    public void __Upstream_2257735135_beb035c8195efe61(Type clz, string type) {
-        Before();
-        try {
-            Test1(clz, type);
-        } finally { }
     }
 }

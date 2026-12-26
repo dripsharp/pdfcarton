@@ -22,19 +22,19 @@ public class PDFAIdentificationValidation {
             ve.Add(
                 new ValidationResult.ValidationError(
                     PreflightConstants.ErrorMetadataPdfaIdMissing,
-                    $"PDF/A identification schema {JavaCompat.ClassGetAnnotation<StructuredType>(typeof(PDFAIdentificationSchema),
-        typeof(StructuredType)).@Namespace()} is missing"
+                    $"PDF/A identification schema {JavaCompat.ClassGetAnnotation<IStructuredType>(typeof(PDFAIdentificationSchema),
+        typeof(IStructuredType)).@Namespace()} is missing"
                 )
             );
             return ve;
         }
-        var stBasic = JavaCompat.ClassGetAnnotation<StructuredType>(
+        var stBasic = JavaCompat.ClassGetAnnotation<IStructuredType>(
             typeof(XMPBasicSchema),
-            typeof(StructuredType)
+            typeof(IStructuredType)
         );
-        var stPdfaIdent = JavaCompat.ClassGetAnnotation<StructuredType>(
+        var stPdfaIdent = JavaCompat.ClassGetAnnotation<IStructuredType>(
             typeof(PDFAIdentificationSchema),
-            typeof(StructuredType)
+            typeof(IStructuredType)
         );
         if (id.Prefix != stPdfaIdent.PreferredPrefix) {
             if (metadata.GetSchema(stPdfaIdent.PreferredPrefix, stBasic.@Namespace()) == null) {

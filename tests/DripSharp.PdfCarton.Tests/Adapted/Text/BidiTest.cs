@@ -8,10 +8,11 @@ using DripSharp.Runtime;
 using DripSharp.Testing;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Text;
 
-public class BidiTest {
+public class BidiTest : System.IDisposable {
     static readonly ILogger LOG = NullLogger.Instance;
 
     static readonly JavaFile IN_DIR =
@@ -28,6 +29,14 @@ public class BidiTest {
 
     PDFTextStripper stripper = null;
 
+    public BidiTest() {
+        SetUp();
+    }
+
+    public void Dispose() {
+        TearDown();
+    }
+
     internal virtual void SetUp() {
         JavaCompat.CreateDirectories(JavaCompat.FileToPath(OUT_DIR));
         this.document =
@@ -36,12 +45,14 @@ public class BidiTest {
         this.stripper.LineSeparator = "\n";
     }
 
-    internal virtual void TestSorted() {
+    [Fact]
+    public void TestSorted() {
         var testFile = JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF));
         DoTestFile(testFile, OUT_DIR, false, true);
     }
 
-    internal virtual void TestNotSorted() {
+    [Fact]
+    public void TestNotSorted() {
         var testFile = JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF));
         DoTestFile(testFile, OUT_DIR, false, false);
     }
@@ -188,25 +199,5 @@ public class BidiTest {
             index--;
         }
         return index;
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4097564414_9fd6dec80f016149() {
-        SetUp();
-        try {
-            TestNotSorted();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3870625263_2da028b332e062ae() {
-        SetUp();
-        try {
-            TestSorted();
-        } finally {
-            TearDown();
-        }
     }
 }

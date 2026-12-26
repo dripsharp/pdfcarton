@@ -6,7 +6,6 @@
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
 using System.Collections.Generic;
-using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Preflight.Utils;
 
@@ -36,8 +35,8 @@ public sealed class FilterHelper {
 
     public static void IsAuthorizedFilter(PreflightContext context, string filter) {
         var preflightDocument = context.Document;
-        switch (JavaCompat.EnumOrdinal(preflightDocument.Specification)) {
-            case 1:
+        switch (preflightDocument.Specification) {
+            case Format.PdfA1a:
                 IsAuthorizedFilterInPDFA(context, filter);
                 break;
             default:

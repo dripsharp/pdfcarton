@@ -7,11 +7,11 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
-class EmbeddedCharset : CFFCharset {
-    readonly CFFCharset charset = null;
+class EmbeddedCharset : ICFFCharset {
+    readonly ICFFCharset charset = null;
 
     internal EmbeddedCharset(bool isCIDFont) {
-        this.charset = isCIDFont ? (CFFCharset)new CFFCharsetCID() : (CFFCharset)new CFFCharsetType1();
+        this.charset = isCIDFont ? (ICFFCharset)new CFFCharsetCID() : (ICFFCharset)new CFFCharsetType1();
     }
 
     public virtual int GetCIDForGID(int gid) {

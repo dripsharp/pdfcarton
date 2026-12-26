@@ -5,68 +5,34 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
-using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.State;
 
-public sealed class RenderingMode {
-    [JavaEnumName("FILL")]
-    [JavaEnumOrdinal(0)]
-    public static readonly RenderingMode Fill = new RenderingMode(0);
+public enum RenderingMode {
+    Fill = 0,
+    Stroke = 1,
+    FillStroke = 2,
+    Neither = 3,
+    FillClip = 4,
+    StrokeClip = 5,
+    FillStrokeClip = 6,
+    NeitherClip = 7,
+}
 
-    [JavaEnumName("STROKE")]
-    [JavaEnumOrdinal(1)]
-    public static readonly RenderingMode Stroke = new RenderingMode(1);
+public static class RenderingModeExtensions {
+    public static bool IsFill(this RenderingMode mode) =>
+        mode
+            is RenderingMode.Fill
+                or RenderingMode.FillStroke
+                or RenderingMode.FillClip
+                or RenderingMode.FillStrokeClip;
 
-    [JavaEnumName("FILL_STROKE")]
-    [JavaEnumOrdinal(2)]
-    public static readonly RenderingMode FillStroke = new RenderingMode(2);
+    public static bool IsStroke(this RenderingMode mode) =>
+        mode
+            is RenderingMode.Stroke
+                or RenderingMode.FillStroke
+                or RenderingMode.StrokeClip
+                or RenderingMode.FillStrokeClip;
 
-    [JavaEnumName("NEITHER")]
-    [JavaEnumOrdinal(3)]
-    public static readonly RenderingMode Neither = new RenderingMode(3);
-
-    [JavaEnumName("FILL_CLIP")]
-    [JavaEnumOrdinal(4)]
-    public static readonly RenderingMode FillClip = new RenderingMode(4);
-
-    [JavaEnumName("STROKE_CLIP")]
-    [JavaEnumOrdinal(5)]
-    public static readonly RenderingMode StrokeClip = new RenderingMode(5);
-
-    [JavaEnumName("FILL_STROKE_CLIP")]
-    [JavaEnumOrdinal(6)]
-    public static readonly RenderingMode FillStrokeClip = new RenderingMode(6);
-
-    [JavaEnumName("NEITHER_CLIP")]
-    [JavaEnumOrdinal(7)]
-    public static readonly RenderingMode NeitherClip = new RenderingMode(7);
-
-    static readonly RenderingMode[] VALUES = Values();
-
-    public static RenderingMode FromInt(int value) {
-        return VALUES[value];
-    }
-
-    readonly int value = default;
-
-    RenderingMode(int value) {
-        this.value = value;
-    }
-
-    public int IntValue => this.value;
-
-    public bool IsFill => this == Fill || this == FillStroke || this == FillClip || this == FillStrokeClip;
-
-    public bool IsStroke =>
-        this == Stroke || this == FillStroke || this == StrokeClip || this == FillStrokeClip;
-
-    public bool IsClip =>
-        this == FillClip || this == StrokeClip || this == FillStrokeClip || this == NeitherClip;
-
-    public static RenderingMode[] Values() => JavaCompat.EnumValues<RenderingMode>();
-
-    public static RenderingMode ValueOf(string name) => JavaCompat.EnumValueOf<RenderingMode>(name);
-
-    public override string ToString() => JavaCompat.EnumName(this);
+    public static bool IsClip(this RenderingMode mode) => mode >= RenderingMode.FillClip;
 }

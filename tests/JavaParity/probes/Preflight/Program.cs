@@ -46,12 +46,12 @@ static class Program {
         Observe(
             "format",
             "values",
-            Format.PdfA1b.ToString(),
-            Format.PdfA1b.Fname,
-            Format.PdfA1a.ToString(),
-            Format.PdfA1a.Fname,
-            Format.Values().Length,
-            ReferenceEquals(Format.PdfA1b, Format.ValueOf("PDF_A1B"))
+            "PDF_A1B",
+            Format.PdfA1b.GetName(),
+            "PDF_A1A",
+            Format.PdfA1a.GetName(),
+            Enum.GetValues<Format>().Length,
+            Enum.Parse<Format>("PdfA1b") == Format.PdfA1b
         );
         Observe(
             "error-code",
@@ -354,7 +354,7 @@ static class Program {
         Observe(
             "document",
             "specification-context-and-result-cache",
-            ReferenceEquals(Format.PdfA1b, emptyDocument.Specification),
+            emptyDocument.Specification == Format.PdfA1b,
             ReferenceEquals(emptyDocument, emptyDocument.Context.Document),
             ReferenceEquals(first, second),
             first.ErrorsList.Count
@@ -741,7 +741,7 @@ static class Program {
             .Replace("\n", "\\n", StringComparison.Ordinal);
     }
 
-    public sealed class FirstProcess : ValidationProcess {
+    public sealed class FirstProcess : IValidationProcess {
         public void Validate(PreflightContext context) {
             ProcessTrace.Add("first");
             context.CurrentPageNumber = 4;
@@ -751,20 +751,20 @@ static class Program {
         }
     }
 
-    public sealed class SecondProcess : ValidationProcess {
+    public sealed class SecondProcess : IValidationProcess {
         public void Validate(PreflightContext context) {
             ProcessTrace.Add("second");
             context.AddValidationError(new ValidationResult.ValidationError("9.2", "second"));
         }
     }
 
-    public sealed class ReplacementProcess : ValidationProcess {
+    public sealed class ReplacementProcess : IValidationProcess {
         public void Validate(PreflightContext context) {
             ProcessTrace.Add("replacement");
         }
     }
 
-    public sealed class LazyProcess : ValidationProcess {
+    public sealed class LazyProcess : IValidationProcess {
         public void Validate(PreflightContext context) {
             var error = new ValidationResult.ValidationError("9.3", "lazy");
             error.IsWarning = context.Config.IsLazyValidation;
@@ -772,7 +772,7 @@ static class Program {
         }
     }
 
-    public sealed class NoDefaultConstructorProcess : ValidationProcess {
+    public sealed class NoDefaultConstructorProcess : IValidationProcess {
         public NoDefaultConstructorProcess(string value) {
             _ = value;
         }

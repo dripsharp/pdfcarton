@@ -8,6 +8,7 @@ using DripSharp.PdfCarton.PdModel.Interactive.Form;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.MultiPdf;
 
@@ -22,7 +23,8 @@ public class MergeAcroFormsTest {
         Support.Mkdirs(OUT_DIR);
     }
 
-    internal virtual void TestLegacyModeMerge() {
+    [Fact]
+    public void TestLegacyModeMerge() {
         var merger = new PDFMergerUtility();
         var toBeMerged =
             JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", "AcroFormForMerge.pdf"));
@@ -124,7 +126,8 @@ public class MergeAcroFormsTest {
         }
     }
 
-    internal virtual void TestAnnotsEntry() {
+    [Fact]
+    public void TestAnnotsEntry() {
         var merger = new PDFMergerUtility();
         var f1 =
             JavaCompat.NewJavaFile(TARGET_PDF_DIR, Support.TestPath("pdfbox", "PDFBOX-1031-1.pdf"));
@@ -161,7 +164,8 @@ public class MergeAcroFormsTest {
         }
     }
 
-    internal virtual void TestAPEntry() {
+    [Fact]
+    public void TestAPEntry() {
         var file1 =
             JavaCompat.NewJavaFile(TARGET_PDF_DIR, Support.TestPath("pdfbox", "PDFBOX-1100-1.pdf"));
         var file2 =
@@ -199,49 +203,12 @@ public class MergeAcroFormsTest {
         }
     }
 
-    [Xunit.Fact]
-    public void __Upstream_0005875889_566906976e946e79() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestAPEntry();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0998372051_d0fdbebce2f160a8() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestAnnotsEntry();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1693049754_1e950b594dd7968c() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestLegacyModeMerge();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static MergeAcroFormsTest() {
         IN_DIR = Support.TestFile(
             Support.TestPath("pdfbox", "src/test/resources/org/apache/pdfbox/multipdf")
         );
         OUT_DIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output/merge/"));
         TARGET_PDF_DIR = Support.TestFile(Support.TestPath("pdfbox", "target/pdfs"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

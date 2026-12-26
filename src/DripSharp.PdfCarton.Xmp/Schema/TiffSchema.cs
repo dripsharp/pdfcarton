@@ -12,79 +12,79 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
 
 [StructuredType("http://ns.adobe.com/tiff/1.0/", "tiff")]
 public class TiffSchema : XMPSchema {
-    [PropertyType("LangAlt", "Simple")]
+    [PropertyType(XmpType.LangAlt, Cardinality.Simple)]
     public const string ImageDescriptionKey = "ImageDescription";
 
-    [PropertyType("LangAlt", "Simple")]
+    [PropertyType(XmpType.LangAlt, Cardinality.Simple)]
     public const string CopyrightKey = "Copyright";
 
-    [PropertyType("ProperName", "Simple")]
+    [PropertyType(XmpType.ProperName, Cardinality.Simple)]
     public const string ArtistKey = "Artist";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string ImageWidthKey = "ImageWidth";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string ImageLengthKey = "ImageLength";
 
-    [PropertyType("Integer", "Seq")]
+    [PropertyType(XmpType.Integer, Cardinality.Seq)]
     public const string BitsPerSampleKey = "BitsPerSample";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string CompressionKey = "Compression";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string PhotometricInterpretationKey = "PhotometricInterpretation";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string OrientationKey = "Orientation";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string SamplesPerPixelKey = "SamplesPerPixel";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string PlanarConfigurationKey = "PlanarConfiguration";
 
-    [PropertyType("Integer", "Seq")]
+    [PropertyType(XmpType.Integer, Cardinality.Seq)]
     public const string YcbCrSubSamplingKey = "YCbCrSubSampling";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string YcbCrPositioningKey = "YCbCrPositioning";
 
-    [PropertyType("Rational", "Simple")]
+    [PropertyType(XmpType.Rational, Cardinality.Simple)]
     public const string XresolutionKey = "XResolution";
 
-    [PropertyType("Rational", "Simple")]
+    [PropertyType(XmpType.Rational, Cardinality.Simple)]
     public const string YresolutionKey = "YResolution";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string ResolutionUnitKey = "ResolutionUnit";
 
-    [PropertyType("Integer", "Seq")]
+    [PropertyType(XmpType.Integer, Cardinality.Seq)]
     public const string TransferFunctionKey = "TransferFunction";
 
-    [PropertyType("Rational", "Seq")]
+    [PropertyType(XmpType.Rational, Cardinality.Seq)]
     public const string WhitePointKey = "WhitePoint";
 
-    [PropertyType("Rational", "Seq")]
+    [PropertyType(XmpType.Rational, Cardinality.Seq)]
     public const string PrimaryChromaticitiesKey = "PrimaryChromaticities";
 
-    [PropertyType("Rational", "Seq")]
+    [PropertyType(XmpType.Rational, Cardinality.Seq)]
     public const string YcbCrCoefficientsKey = "YCbCrCoefficients";
 
-    [PropertyType("Rational", "Seq")]
+    [PropertyType(XmpType.Rational, Cardinality.Seq)]
     public const string ReferenceBlackWhiteKey = "ReferenceBlackWhite";
 
-    [PropertyType("Date", "Simple")]
+    [PropertyType(XmpType.Date, Cardinality.Simple)]
     public const string DateTimeKey = "DateTime";
 
-    [PropertyType("AgentName", "Simple")]
+    [PropertyType(XmpType.AgentName, Cardinality.Simple)]
     public const string SoftwareKey = "Software";
 
-    [PropertyType("ProperName", "Simple")]
+    [PropertyType(XmpType.ProperName, Cardinality.Simple)]
     public const string MakeKey = "Make";
 
-    [PropertyType("ProperName", "Simple")]
+    [PropertyType(XmpType.ProperName, Cardinality.Simple)]
     public const string ModelKey = "Model";
 
     public TiffSchema(XMPMetadata metadata) : base(metadata) { }

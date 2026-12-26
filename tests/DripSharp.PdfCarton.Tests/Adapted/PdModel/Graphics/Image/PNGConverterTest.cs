@@ -11,6 +11,7 @@ using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
 using SkiaSharp;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
@@ -68,51 +69,63 @@ public class PNGConverterTest {
         }
     }
 
-    internal virtual void TestImageConversionRGB() {
+    [Fact]
+    public void TestImageConversionRGB() {
         CheckImageConvert(Support.TestPath("pdfbox", "png.png"));
     }
 
-    internal virtual void TestImageConversionRGBGamma() {
+    [Fact]
+    public void TestImageConversionRGBGamma() {
         CheckImageConvert(Support.TestPath("pdfbox", "png_rgb_gamma.png"));
     }
 
-    internal virtual void TestImageConversionRGB16BitICC() {
+    [Fact]
+    public void TestImageConversionRGB16BitICC() {
         CheckImageConvert(Support.TestPath("pdfbox", "png_rgb_romm_16bit.png"));
     }
 
-    internal virtual void TestImageConversionRGBIndexed() {
+    [Fact]
+    public void TestImageConversionRGBIndexed() {
         CheckImageConvert(Support.TestPath("pdfbox", "png_indexed.png"));
     }
 
-    internal virtual void TestImageConversionRGBIndexedAlpha1Bit() {
+    [Fact]
+    public void TestImageConversionRGBIndexedAlpha1Bit() {
         CheckImageConvert(Support.TestPath("pdfbox", "png_indexed_1bit_alpha.png"));
     }
 
-    internal virtual void TestImageConversionRGBIndexedAlpha2Bit() {
+    [Fact]
+    public void TestImageConversionRGBIndexedAlpha2Bit() {
         CheckImageConvert(Support.TestPath("pdfbox", "png_indexed_2bit_alpha.png"));
     }
 
-    internal virtual void TestImageConversionRGBIndexedAlpha4Bit() {
+    [Fact]
+    public void TestImageConversionRGBIndexedAlpha4Bit() {
         CheckImageConvert(Support.TestPath("pdfbox", "png_indexed_4bit_alpha.png"));
     }
 
-    internal virtual void TestImageConversionRGBIndexedAlpha8Bit() {
+    [Fact]
+    public void TestImageConversionRGBIndexedAlpha8Bit() {
         CheckImageConvert(Support.TestPath("pdfbox", "png_indexed_8bit_alpha.png"));
     }
 
-    internal virtual void TestImageConversionRGBAlpha() {
+    [Fact]
+    public void TestImageConversionRGBAlpha() {
         CheckImageConvertFail(Support.TestPath("pdfbox", "png_alpha_rgb.png"));
     }
 
-    internal virtual void TestImageConversionGrayAlpha() {
+    [Fact]
+    public void TestImageConversionGrayAlpha() {
         CheckImageConvertFail(Support.TestPath("pdfbox", "png_alpha_gray.png"));
     }
 
-    internal virtual void TestImageConversionGray() {
+    [Fact]
+    public void TestImageConversionGray() {
         CheckImageConvertFail(Support.TestPath("pdfbox", "png_gray.png"));
     }
 
-    internal virtual void TestImageConversionGrayGamma() {
+    [Fact]
+    public void TestImageConversionGrayGamma() {
         CheckImageConvertFail(Support.TestPath("pdfbox", "png_gray_with_gama.png"));
     }
 
@@ -204,7 +217,8 @@ public class PNGConverterTest {
         );
     }
 
-    internal virtual void TestCheckConverterState() {
+    [Fact]
+    public void TestCheckConverterState() {
         JavaAssertions.False(
             PNGConverter.CheckConverterState((PNGConverter.PNGConverterState)null),
             null
@@ -258,7 +272,8 @@ public class PNGConverterTest {
         JavaAssertions.False(PNGConverter.CheckConverterState(state), null);
     }
 
-    internal virtual void TestChunkSane() {
+    [Fact]
+    public void TestChunkSane() {
         var chunk = new PNGConverter.Chunk();
         JavaAssertions.True(PNGConverter.CheckChunkSane((PNGConverter.Chunk)null), null);
         chunk.bytes =
@@ -286,13 +301,15 @@ public class PNGConverterTest {
         JavaAssertions.False(PNGConverter.CheckChunkSane(chunk), null);
     }
 
-    internal virtual void TestCRCImpl() {
+    [Fact]
+    public void TestCRCImpl() {
         var b1 = JavaCompat.StringGetBytes("Hello World!", Encoding.UTF8);
         JavaAssertions.Equal(472456355, PNGConverter.Crc(b1, 0, b1.Length), null);
         JavaAssertions.Equal(-632335482, PNGConverter.Crc(b1, 2, b1.Length - 4), null);
     }
 
-    internal virtual void TestMapPNGRenderIntent() {
+    [Fact]
+    public void TestMapPNGRenderIntent() {
         JavaAssertions.Equal(COSName.Perceptual, PNGConverter.MapPNGRenderIntent(0), null);
         JavaAssertions.Equal(
             COSName.RelativeColorimetric,
@@ -309,7 +326,8 @@ public class PNGConverterTest {
         JavaAssertions.Null(PNGConverter.MapPNGRenderIntent(4), null);
     }
 
-    internal virtual void TestImageConversionIntentIndexed() {
+    [Fact]
+    public void TestImageConversionIntentIndexed() {
         CheckImageConvert(Support.TestPath("pdfbox", "929316.png"));
         using (var doc = new PDDocument())
         using (var @is = Support.ResourceStream(
@@ -331,186 +349,9 @@ public class PNGConverterTest {
         }
     }
 
-    [Xunit.Fact]
-    public void __Upstream_1835185442_a15c53644bb77887() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCRCImpl();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2994853895_fbd3bb1255bf0e7d() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCheckConverterState();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0550844448_1188407c271f96a2() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestChunkSane();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3956705506_a97516ac8eaffc77() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestImageConversionGray();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2725016988_ab936f493850d64e() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestImageConversionGrayAlpha();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2730227685_7bde87eab1695ddb() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestImageConversionGrayGamma();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0097592086_8ecd9203c0b12e4a() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestImageConversionIntentIndexed();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1651665518_a8d69b17ac66565c() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestImageConversionRGB();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1561822511_75f7fa8786ba43fa() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestImageConversionRGB16BitICC();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4126911376_b865066f2888b6ef() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestImageConversionRGBAlpha();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4132122073_6a7e6354e4f82e7f() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestImageConversionRGBGamma();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0263224995_d4f48d83befca5c9() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestImageConversionRGBIndexed();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2596242967_3d68d64d78fed7d9() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestImageConversionRGBIndexedAlpha1Bit();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2596272758_b842b4f0c7074889() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestImageConversionRGBIndexedAlpha2Bit();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2596332340_19d1aa7915ec0ae2() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestImageConversionRGBIndexedAlpha4Bit();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2596451504_3b621d3db7129fe8() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestImageConversionRGBIndexedAlpha8Bit();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1023563729_986c378992c0ca3d() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestMapPNGRenderIntent();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        Setup();
-        return true;
-    }
-
     static PNGConverterTest() {
         PARENTDIR =
             Support.TestFile(Support.TestPath("pdfbox", "target/test-output/graphics/graphics"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        Setup();
     }
 }

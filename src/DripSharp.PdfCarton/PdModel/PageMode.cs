@@ -10,51 +10,25 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel;
 
-public sealed class PageMode {
-    [JavaEnumName("USE_NONE")]
-    [JavaEnumOrdinal(0)]
-    public static readonly PageMode UseNone = new PageMode("UseNone");
+public enum PageMode {
+    UseNone,
+    UseOutlines,
+    UseThumbs,
+    FullScreen,
+    UseOptionalContent,
+    UseAttachments,
+}
 
-    [JavaEnumName("USE_OUTLINES")]
-    [JavaEnumOrdinal(1)]
-    public static readonly PageMode UseOutlines = new PageMode("UseOutlines");
+static class PageModeExtensions {
+    // The name in the file, which is that of the member except for one.
+    internal static string ToPdfName(this PageMode mode) =>
+        mode == PageMode.UseOptionalContent ? "UseOC" : mode.ToString();
 
-    [JavaEnumName("USE_THUMBS")]
-    [JavaEnumOrdinal(2)]
-    public static readonly PageMode UseThumbs = new PageMode("UseThumbs");
-
-    [JavaEnumName("FULL_SCREEN")]
-    [JavaEnumOrdinal(3)]
-    public static readonly PageMode FullScreen = new PageMode("FullScreen");
-
-    [JavaEnumName("USE_OPTIONAL_CONTENT")]
-    [JavaEnumOrdinal(4)]
-    public static readonly PageMode UseOptionalContent = new PageMode("UseOC");
-
-    [JavaEnumName("USE_ATTACHMENTS")]
-    [JavaEnumOrdinal(5)]
-    public static readonly PageMode UseAttachments = new PageMode("UseAttachments");
-
-    public static PageMode FromString(string value) {
-        foreach (var instance in Values()) {
-            if (instance.value == value) {
-                return instance;
-            }
+    internal static bool TryParse(string name, out PageMode mode) {
+        if (name == "UseOC") {
+            mode = PageMode.UseOptionalContent;
+            return true;
         }
-        throw new ArgumentException(value);
+        return EnumNames.TryParse(name, out mode) && mode != PageMode.UseOptionalContent;
     }
-
-    readonly string value = null;
-
-    PageMode(string value) {
-        this.value = value;
-    }
-
-    public string StringValue => this.value;
-
-    public static PageMode[] Values() => JavaCompat.EnumValues<PageMode>();
-
-    public static PageMode ValueOf(string name) => JavaCompat.EnumValueOf<PageMode>(name);
-
-    public override string ToString() => JavaCompat.EnumName(this);
 }

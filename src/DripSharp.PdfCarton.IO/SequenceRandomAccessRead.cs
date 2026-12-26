@@ -12,8 +12,8 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.IO;
 
-public class SequenceRandomAccessRead : RandomAccessRead {
-    readonly IList<RandomAccessRead> readerList = null;
+public class SequenceRandomAccessRead : IRandomAccessRead {
+    readonly IList<IRandomAccessRead> readerList = null;
 
     readonly long[] startPositions = null;
 
@@ -29,9 +29,9 @@ public class SequenceRandomAccessRead : RandomAccessRead {
 
     bool isClosed = false;
 
-    RandomAccessRead currentRandomAccessRead = null;
+    IRandomAccessRead currentRandomAccessRead = null;
 
-    public SequenceRandomAccessRead(IList<RandomAccessRead> randomAccessReadList) {
+    public SequenceRandomAccessRead(IList<IRandomAccessRead> randomAccessReadList) {
         if (randomAccessReadList == null) {
             throw new ArgumentException("Missing input parameter");
         }
@@ -74,7 +74,7 @@ public class SequenceRandomAccessRead : RandomAccessRead {
         this.isClosed = true;
     }
 
-    RandomAccessRead CurrentReader {
+    IRandomAccessRead CurrentReader {
         get {
             if (this.currentRandomAccessRead.IsEOF && this.currentIndex < this.numberOfReader - 1) {
                 this.currentIndex++;
@@ -100,7 +100,7 @@ public class SequenceRandomAccessRead : RandomAccessRead {
         if (length == 0) {
             return 0;
         }
-        var maxAvailBytes = Math.Min(((RandomAccessRead)this).Available(), length);
+        var maxAvailBytes = Math.Min(((IRandomAccessRead)this).Available(), length);
         if (maxAvailBytes == 0) {
             return -1;
         }
@@ -179,7 +179,7 @@ public class SequenceRandomAccessRead : RandomAccessRead {
     public virtual int Peek() {
         var result = Read();
         if (result != -1) {
-            ((RandomAccessRead)this).Rewind(1);
+            ((IRandomAccessRead)this).Rewind(1);
         }
         return result;
     }
@@ -189,7 +189,7 @@ public class SequenceRandomAccessRead : RandomAccessRead {
     }
 
     public virtual void ReadFully(byte[] b) {
-        ((RandomAccessRead)this).ReadFully(b, 0, b.Length);
+        ((IRandomAccessRead)this).ReadFully(b, 0, b.Length);
     }
 
     public virtual void ReadFully(byte[] b, int offset, int length) {

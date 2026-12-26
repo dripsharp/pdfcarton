@@ -45,7 +45,7 @@ public class PDGraphicsState {
 
     PDLineDashPattern lineDashPattern = new PDLineDashPattern();
 
-    RenderingIntent renderingIntent = null;
+    RenderingIntent renderingIntent = RenderingIntent.RelativeColorimetric;
 
     bool strokeAdjustment = false;
 

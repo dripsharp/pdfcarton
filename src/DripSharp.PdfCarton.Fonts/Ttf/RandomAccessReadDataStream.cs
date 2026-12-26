@@ -22,7 +22,7 @@ class RandomAccessReadDataStream : TTFDataStream {
 
     int currentPosition;
 
-    internal RandomAccessReadDataStream(RandomAccessRead randomAccessRead) {
+    internal RandomAccessReadDataStream(IRandomAccessRead randomAccessRead) {
         this.currentPosition = 0;
 
         this.length = randomAccessRead.Length;
@@ -97,7 +97,7 @@ class RandomAccessReadDataStream : TTFDataStream {
         return bytesToRead;
     }
 
-    public override RandomAccessRead CreateSubView(long length) {
+    public override IRandomAccessRead CreateSubView(long length) {
         try {
             var buffer = new RandomAccessReadBuffer(this.data);
             return buffer.CreateView(this.currentPosition, length);

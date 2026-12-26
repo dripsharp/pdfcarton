@@ -7,6 +7,7 @@ using DripSharp.PdfCarton.PdModel.Font;
 using DripSharp.PdfCarton.PdModel.Graphics.Color;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
@@ -17,13 +18,18 @@ public class PDDefaultAppearanceStringTest {
 
     PDType1Font helvetica = null;
 
+    public PDDefaultAppearanceStringTest() {
+        SetUp();
+    }
+
     internal virtual void SetUp() {
         this.resources = new PDResources();
         this.helvetica = new PDType1Font(Standard14Fonts.FontName.Helvetica);
         this.fontResourceName = this.resources.Add(this.helvetica);
     }
 
-    internal virtual void TestParseDAString() {
+    [Fact]
+    public void TestParseDAString() {
         var sampleString = new COSString(
             Support.TestPath("pdfbox", $"/{this.fontResourceName.Value} 12 Tf 0.019 0.305 0.627 rg")
         );
@@ -55,7 +61,8 @@ public class PDDefaultAppearanceStringTest {
         );
     }
 
-    internal virtual void TestFontResourceUnavailable() {
+    [Fact]
+    public void TestFontResourceUnavailable() {
         var sampleString =
             new COSString(Support.TestPath("pdfbox", "/Helvetica 12 Tf 0.019 0.305 0.627 rg"));
         JavaAssertions.Throws<IOException>(
@@ -66,7 +73,8 @@ public class PDDefaultAppearanceStringTest {
         );
     }
 
-    internal virtual void TestWrongNumberOfColorArguments() {
+    [Fact]
+    public void TestWrongNumberOfColorArguments() {
         var sampleString =
             new COSString(Support.TestPath("pdfbox", "/Helvetica 12 Tf 0.305 0.627 rg"));
         JavaAssertions.Throws<IOException>(
@@ -75,29 +83,5 @@ public class PDDefaultAppearanceStringTest {
             },
             null
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1656175009_8e14b987e6278a50() {
-        SetUp();
-        try {
-            TestFontResourceUnavailable();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1496015663_f3620e6c1aef4044() {
-        SetUp();
-        try {
-            TestParseDAString();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3310358126_5797e154c6302317() {
-        SetUp();
-        try {
-            TestWrongNumberOfColorArguments();
-        } finally { }
     }
 }

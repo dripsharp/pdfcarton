@@ -15,7 +15,7 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Preflight.Font.Container;
 
 public abstract class FontContainer<T> : IFontContainer
-    where T : PDFontLike {
+    where T : IPDFontLike {
     protected internal readonly IList<ValidationResult.ValidationError> ErrorBuffer =
         new List<ValidationResult.ValidationError>();
 

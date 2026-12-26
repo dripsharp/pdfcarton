@@ -4,11 +4,13 @@
 #nullable disable
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class CFFCharsetTest {
-    internal virtual void TestEmbeddedCharset() {
+    [Fact]
+    public void TestEmbeddedCharset() {
         var embeddedCharsetCID = new EmbeddedCharset(true);
         JavaAssertions.True(embeddedCharsetCID.IsCIDFont, null);
         embeddedCharsetCID.AddCID(10, 20);
@@ -58,7 +60,8 @@ public class CFFCharsetTest {
         );
     }
 
-    internal virtual void TestCFFCharsetCID() {
+    [Fact]
+    public void TestCFFCharsetCID() {
         var cffCharsetCID = new CFFCharsetCID();
         JavaAssertions.True(cffCharsetCID.IsCIDFont, null);
         cffCharsetCID.AddCID(10, 20);
@@ -79,7 +82,8 @@ public class CFFCharsetTest {
         );
     }
 
-    internal virtual void TestCFFCharsetType1() {
+    [Fact]
+    public void TestCFFCharsetType1() {
         var cffCharsetType1 = new CFFCharsetType1();
         JavaAssertions.False(cffCharsetType1.IsCIDFont, null);
         cffCharsetType1.AddSID(10, 20, "test");
@@ -99,7 +103,8 @@ public class CFFCharsetTest {
         JavaAssertions.Throws<InvalidOperationException>(() => cffCharsetType1.AddCID(0, 0), null);
     }
 
-    internal virtual void TestCFFExpertCharset() {
+    [Fact]
+    public void TestCFFExpertCharset() {
         var cffExpertCharset = CFFExpertCharset.Instance;
         JavaAssertions.Equal(0, cffExpertCharset.GetSIDForGID(0), null);
         JavaAssertions.Equal(
@@ -119,7 +124,8 @@ public class CFFCharsetTest {
         JavaAssertions.Equal("Agravesmall", cffExpertCharset.GetNameForGID(134), null);
     }
 
-    internal virtual void TestCFFExpertSubsetCharset() {
+    [Fact]
+    public void TestCFFExpertSubsetCharset() {
         var cffExpertSubsetCharset = CFFExpertSubsetCharset.Instance;
         JavaAssertions.Equal(0, cffExpertSubsetCharset.GetSIDForGID(0), null);
         JavaAssertions.Equal(
@@ -139,7 +145,8 @@ public class CFFCharsetTest {
         JavaAssertions.Equal("periodinferior", cffExpertSubsetCharset.GetNameForGID(85), null);
     }
 
-    internal virtual void TestCFFISOAdobeCharset() {
+    [Fact]
+    public void TestCFFISOAdobeCharset() {
         var cffISOAdobeCharset = CFFISOAdobeCharset.Instance;
         JavaAssertions.Equal(0, cffISOAdobeCharset.GetSIDForGID(0), null);
         JavaAssertions.Equal(
@@ -157,47 +164,5 @@ public class CFFCharsetTest {
         JavaAssertions.Equal(218, cffISOAdobeCharset.GetSIDForGID(218), null);
         JavaAssertions.Equal(218, cffISOAdobeCharset.GetSID("odieresis"), null);
         JavaAssertions.Equal("odieresis", cffISOAdobeCharset.GetNameForGID(218), null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3738988835_deb7980cdf212583() {
-        try {
-            TestCFFCharsetCID();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2592786268_1d1583f99f32ee64() {
-        try {
-            TestCFFCharsetType1();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3813013713_1906543b1dce6dea() {
-        try {
-            TestCFFExpertCharset();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1001191567_954d464dc5fd630f() {
-        try {
-            TestCFFExpertSubsetCharset();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2782742225_f9b47569bef9b317() {
-        try {
-            TestCFFISOAdobeCharset();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2755415152_6555473ed2bb70b3() {
-        try {
-            TestEmbeddedCharset();
-        } finally { }
     }
 }

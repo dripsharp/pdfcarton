@@ -12,7 +12,7 @@ namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 class BitwiseOperators {
     BitwiseOperators() { }
 
-    internal abstract class AbstractLogicalOperator : Operator {
+    internal abstract class AbstractLogicalOperator : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             var op2 = stack.Pop();
@@ -51,7 +51,7 @@ class BitwiseOperators {
         }
     }
 
-    internal class Bitshift : Operator {
+    internal class Bitshift : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             var shift = stack.Pop().Integer;
@@ -66,14 +66,14 @@ class BitwiseOperators {
         }
     }
 
-    internal class False : Operator {
+    internal class False : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             stack.Push(false);
         }
     }
 
-    internal class Not : Operator {
+    internal class Not : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             var op1 = stack.Pop();
@@ -103,7 +103,7 @@ class BitwiseOperators {
         }
     }
 
-    internal class True : Operator {
+    internal class True : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             stack.Push(true);

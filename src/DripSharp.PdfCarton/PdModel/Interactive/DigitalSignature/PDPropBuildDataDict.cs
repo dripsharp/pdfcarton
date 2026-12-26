@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature;
 
-public class PDPropBuildDataDict : COSObjectable {
+public class PDPropBuildDataDict : ICOSObjectable {
     readonly COSDictionary dictionary = null;
 
     public PDPropBuildDataDict() {
@@ -85,5 +85,5 @@ public class PDPropBuildDataDict : COSObjectable {
         set => this.dictionary.SetBoolean(COSName.TrustedMode, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

@@ -7,11 +7,13 @@ using DripSharp.PdfCarton.PdModel.Interactive.Form;
 using DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestPDPage {
-    internal virtual void TestAddingPageAfterCreatingAnnotation() {
+    [Fact]
+    public void TestAddingPageAfterCreatingAnnotation() {
         using (var document = new PDDocument()) {
             var page = new PDPage(PDRectangle.A4);
             var acroForm = new PDAcroForm(document);
@@ -29,7 +31,8 @@ public class TestPDPage {
         }
     }
 
-    internal virtual void TestNullThreadBeads() {
+    [Fact]
+    public void TestNullThreadBeads() {
         using (var document = new PDDocument()) {
             var page = new PDPage();
             JavaAssertions.Equal(0, page.ThreadBeads.Count, null);
@@ -38,19 +41,5 @@ public class TestPDPage {
             page.ThreadBeads = (IList<PDThreadBead>)null;
             JavaAssertions.Equal(0, page.ThreadBeads.Count, null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2741754722_cce5ba33a3fb4bd3() {
-        try {
-            TestAddingPageAfterCreatingAnnotation();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4286385834_fb3042ee298a6d3a() {
-        try {
-            TestNullThreadBeads();
-        } finally { }
     }
 }

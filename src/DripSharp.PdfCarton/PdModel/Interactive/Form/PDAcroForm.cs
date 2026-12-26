@@ -20,7 +20,7 @@ using SkiaSharp;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
-public sealed class PDAcroForm : COSObjectable {
+public sealed class PDAcroForm : ICOSObjectable {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDAcroForm));
 
     const int FLAG_SIGNATURES_EXIST = 1;
@@ -33,7 +33,7 @@ public sealed class PDAcroForm : COSObjectable {
 
     IDictionary<string, PDField> fieldCache = null;
 
-    ScriptingHandler scriptingHandler = null;
+    IScriptingHandler scriptingHandler = null;
 
     readonly IDictionary<COSName, JavaSoftReference<PDFont>> directFontCache =
         JavaCompat.NewJavaDictionary<COSName, JavaSoftReference<PDFont>>();
@@ -207,7 +207,7 @@ public sealed class PDAcroForm : COSObjectable {
         set => this.dictionary.SetItem(COSName.Fields, new COSArray(value));
     }
 
-    internal JavaIterator<PDField> FieldIterator => new PDFieldTree(this).Iterator();
+    internal IJavaIterator<PDField> FieldIterator => new PDFieldTree(this).Iterator();
 
     public PDFieldTree FieldTree => new PDFieldTree(this);
 
@@ -284,7 +284,7 @@ public sealed class PDAcroForm : COSObjectable {
         set => this.dictionary.SetFlag(COSName.SigFlags, FLAG_APPEND_ONLY, value);
     }
 
-    public ScriptingHandler ScriptingHandler {
+    public IScriptingHandler ScriptingHandler {
         get => this.scriptingHandler;
         set => this.scriptingHandler = value;
     }
@@ -419,5 +419,5 @@ public sealed class PDAcroForm : COSObjectable {
         }
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

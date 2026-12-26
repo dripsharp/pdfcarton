@@ -796,7 +796,7 @@ static class Program {
         var parentValues = new COSArray();
         parentValues.Add(element);
         var parentTree = new PDNumberTreeNode(typeof(PDParentTreeValue));
-        parentTree.Numbers = new Dictionary<int, COSObjectable> {
+        parentTree.Numbers = new Dictionary<int, ICOSObjectable> {
             [0] = new PDParentTreeValue(parentValues),
         };
         root.ParentTree = parentTree;

@@ -8,7 +8,6 @@
 using System;
 using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.PdModel;
-using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Printing;
 
@@ -23,7 +22,7 @@ public sealed class PDFPageable : Book {
 
     readonly bool center = default;
 
-    readonly Orientation orientation = null;
+    readonly Orientation orientation;
 
     bool subsamplingAllowed;
 
@@ -98,17 +97,17 @@ public sealed class PDFPageable : Book {
         }
         var format = new PageFormat();
         format.Paper = paper;
-        switch (JavaCompat.EnumOrdinal(this.orientation)) {
-            case 0:
+        switch (this.orientation) {
+            case Orientation.Auto:
                 format.Orientation = isLandscape ? PageFormat.LANDSCAPE : PageFormat.PORTRAIT;
                 break;
-            case 1:
+            case Orientation.Landscape:
                 format.Orientation = PageFormat.LANDSCAPE;
                 break;
-            case 3:
+            case Orientation.ReverseLandscape:
                 format.Orientation = PageFormat.REVERSE_LANDSCAPE;
                 break;
-            case 2:
+            case Orientation.Portrait:
                 format.Orientation = PageFormat.PORTRAIT;
                 break;
             default:

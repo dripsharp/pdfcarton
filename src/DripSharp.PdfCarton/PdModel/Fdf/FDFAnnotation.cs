@@ -21,7 +21,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Fdf;
 
-public abstract class FDFAnnotation : COSObjectable {
+public abstract class FDFAnnotation : ICOSObjectable {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(FDFAnnotation));
 
     const int FLAG_INVISIBLE = 1;
@@ -545,5 +545,5 @@ public abstract class FDFAnnotation : COSObjectable {
         return JavaCompat.JavaStringFormat("<%s%s>%s</%s>", node.Name, builder, sb, node.Name);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

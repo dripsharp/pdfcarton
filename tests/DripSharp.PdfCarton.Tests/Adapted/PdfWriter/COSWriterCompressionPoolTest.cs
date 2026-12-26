@@ -6,11 +6,13 @@ using DripSharp.PdfCarton.PdfWriter.Compress;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdfWriter;
 
 public class COSWriterCompressionPoolTest {
-    internal virtual void TestPDFBox6036() {
+    [Fact]
+    public void TestPDFBox6036() {
         for (int i = 1; i <= 222222; i *= 2) {
             using (var document = new PDDocument()) {
                 var outline = new PDDocumentOutline();
@@ -27,12 +29,5 @@ public class COSWriterCompressionPoolTest {
                 );
             }
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724633032_663bbf64b3343b68() {
-        try {
-            TestPDFBox6036();
-        } finally { }
     }
 }

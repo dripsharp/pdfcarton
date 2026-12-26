@@ -11,7 +11,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.IO;
 
-public class RandomAccessReadMemoryMappedFile : RandomAccessRead {
+public class RandomAccessReadMemoryMappedFile : IRandomAccessRead {
     JavaByteBuffer mappedByteBuffer = null;
 
     readonly long size = default;
@@ -133,7 +133,7 @@ public class RandomAccessReadMemoryMappedFile : RandomAccessRead {
     public virtual int Peek() {
         var result = Read();
         if (result != -1) {
-            ((RandomAccessRead)this).Rewind(1);
+            ((IRandomAccessRead)this).Rewind(1);
         }
         return result;
     }
@@ -143,7 +143,7 @@ public class RandomAccessReadMemoryMappedFile : RandomAccessRead {
     }
 
     public virtual void ReadFully(byte[] b) {
-        ((RandomAccessRead)this).ReadFully(b, 0, b.Length);
+        ((IRandomAccessRead)this).ReadFully(b, 0, b.Length);
     }
 
     public virtual void ReadFully(byte[] b, int offset, int length) {

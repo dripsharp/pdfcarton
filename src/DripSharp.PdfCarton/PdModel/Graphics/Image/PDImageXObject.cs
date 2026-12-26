@@ -22,7 +22,7 @@ using SkiaSharp;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
-public sealed class PDImageXObject : PDXObject, PDImage {
+public sealed class PDImageXObject : PDXObject, IPDImage {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDImageXObject));
 
     JavaSoftReference<Bitmap> cachedImage = null;
@@ -123,16 +123,13 @@ public sealed class PDImageXObject : PDXObject, PDImage {
     }
 
     public static PDImageXObject CreateFromFileByContent(FileInfo file, PDDocument doc) {
-        FileType fileType = null;
+        FileType fileType;
         try {
             using (var bufferedInputStream = new BufferedStream(JavaCompat.OpenFileInput(file))) {
                 fileType = FileTypeDetector.DetectFileType(bufferedInputStream);
             }
         } catch (IOException e) {
             throw new IOException($"Could not determine file type: {file.Name}", e);
-        }
-        if (fileType == null) {
-            throw new ArgumentException($"Image type not supported: {file.Name}");
         }
         if (fileType == FileType.Jpeg) {
             using (var fis = JavaCompat.OpenFileInput(file)) {
@@ -169,9 +166,6 @@ public sealed class PDImageXObject : PDXObject, PDImage {
         CustomFactory customFactory
     ) {
         var fileType = FileTypeDetector.DetectFileType(byteArray);
-        if (fileType == null) {
-            throw new ArgumentException($"Image type not supported: {name}");
-        }
         if (fileType == FileType.Jpeg) {
             return JPEGFactory.CreateFromByteArray(document, byteArray);
         }
@@ -620,7 +614,7 @@ public sealed class PDImageXObject : PDXObject, PDImage {
         set => COSObject.SetItem(COSName.Oc, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 
-    COSDictionary PDImage.COSObject => COSObject;
+    COSDictionary IPDImage.COSObject => COSObject;
 }

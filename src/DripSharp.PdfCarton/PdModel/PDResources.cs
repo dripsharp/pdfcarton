@@ -23,10 +23,10 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel;
 
-public sealed class PDResources : COSObjectable {
+public sealed class PDResources : ICOSObjectable {
     readonly COSDictionary resources = null;
 
-    readonly ResourceCache cache = null;
+    readonly IResourceCache cache = null;
 
     readonly IDictionary<COSName, JavaSoftReference<PDFont>> directFontCache = null;
 
@@ -45,7 +45,7 @@ public sealed class PDResources : COSObjectable {
         this.directFontCache = JavaCompat.NewJavaDictionary<COSName, JavaSoftReference<PDFont>>();
     }
 
-    public PDResources(COSDictionary resourceDictionary, ResourceCache resourceCache) {
+    public PDResources(COSDictionary resourceDictionary, IResourceCache resourceCache) {
         if (resourceDictionary == null) {
             throw new ArgumentException("resourceDictionary is null");
         }
@@ -56,7 +56,7 @@ public sealed class PDResources : COSObjectable {
 
     internal PDResources(
         COSDictionary resourceDictionary,
-        ResourceCache resourceCache,
+        IResourceCache resourceCache,
         IDictionary<COSName, JavaSoftReference<PDFont>> directFontCache
     ) {
         if (resourceDictionary == null) {
@@ -350,7 +350,7 @@ public sealed class PDResources : COSObjectable {
         return Add(COSName.Xobject, prefix, xobject);
     }
 
-    COSName Add(COSName kind, string prefix, COSObjectable @object) {
+    COSName Add(COSName kind, string prefix, ICOSObjectable @object) {
         var dict = this.resources.GetCOSDictionary(kind);
         if (dict != null && dict.ContainsValue(@object.COSObject)) {
             return dict.GetKeyForValue(@object.COSObject);
@@ -383,7 +383,7 @@ public sealed class PDResources : COSObjectable {
         return COSName.GetPDFName(key);
     }
 
-    void Put(COSName kind, COSName name, COSObjectable @object) {
+    void Put(COSName kind, COSName name, ICOSObjectable @object) {
         var dict = this.resources.GetCOSDictionary(kind);
         if (dict == null) {
             dict = new COSDictionary();
@@ -420,7 +420,7 @@ public sealed class PDResources : COSObjectable {
         Put(COSName.Xobject, name, xobject);
     }
 
-    public ResourceCache ResourceCache => this.cache;
+    public IResourceCache ResourceCache => this.cache;
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

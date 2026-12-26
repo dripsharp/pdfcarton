@@ -21,16 +21,16 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
-public class PDType0Font : PDFont, PDVectorFont {
+public class PDType0Font : PDFont, IPDVectorFont {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDType0Font));
 
     readonly PDCIDFont descendantFont = null;
 
     readonly ISet<int> noUnicode;
 
-    readonly GsubData gsubData = null;
+    readonly IGsubData gsubData = null;
 
-    readonly CmapLookup cmapLookup = null;
+    readonly ICmapLookup cmapLookup = null;
 
     CMap cMap = null;
 
@@ -112,7 +112,7 @@ public class PDType0Font : PDFont, PDVectorFont {
 
     public static PDType0Font Load(
         PDDocument doc,
-        RandomAccessRead randomAccessRead,
+        IRandomAccessRead randomAccessRead,
         bool embedSubset,
         bool vertical
     ) {
@@ -377,11 +377,11 @@ public class PDType0Font : PDFont, PDVectorFont {
         return this.descendantFont.HasGlyph(code);
     }
 
-    public virtual GsubData GsubData => this.gsubData;
+    public virtual IGsubData GsubData => this.gsubData;
 
     public virtual byte[] EncodeGlyphId(int glyphId) {
         return this.descendantFont.EncodeGlyphId(glyphId);
     }
 
-    public virtual CmapLookup CmapLookup => this.cmapLookup;
+    public virtual ICmapLookup CmapLookup => this.cmapLookup;
 }

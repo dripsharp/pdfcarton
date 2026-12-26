@@ -13,6 +13,7 @@ using DripSharp.PdfCarton.Util;
 using DripSharp.Runtime;
 using DripSharp.Testing;
 using SkiaSharp;
+using Xunit;
 
 namespace DripSharp.PdfCarton.MultiPdf;
 
@@ -23,7 +24,8 @@ public class TestLayerUtility {
         Support.Mkdirs(TESTRESULTSDIR);
     }
 
-    internal virtual void TestLayerImport() {
+    [Fact]
+    public void TestLayerImport() {
         var mainPDF = CreateMainPDF();
         var overlay1 = CreateOverlay1();
         var targetFile = JavaCompat.NewJavaFile(
@@ -153,25 +155,8 @@ public class TestLayerUtility {
         return targetFile;
     }
 
-    [Xunit.Fact]
-    public void __Upstream_3665586276_399ccdae18e81742() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestLayerImport();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static TestLayerUtility() {
         TESTRESULTSDIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

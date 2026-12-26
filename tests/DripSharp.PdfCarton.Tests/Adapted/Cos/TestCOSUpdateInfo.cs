@@ -3,14 +3,16 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Cos;
 
 public class TestCOSUpdateInfo {
-    internal virtual void TestIsSetNeedToBeUpdate() {
+    [Fact]
+    public void TestIsSetNeedToBeUpdate() {
         var origin = new COSDocumentState();
         origin.SetParsing(false);
-        COSUpdateInfo testCOSDictionary = new COSDictionary();
+        ICOSUpdateInfo testCOSDictionary = new COSDictionary();
         testCOSDictionary.IsNeedToBeUpdated = true;
         JavaAssertions.False(testCOSDictionary.IsNeedToBeUpdated, null);
         testCOSDictionary.UpdateState.OriginDocumentState = origin;
@@ -18,7 +20,7 @@ public class TestCOSUpdateInfo {
         JavaAssertions.True(testCOSDictionary.IsNeedToBeUpdated, null);
         testCOSDictionary.IsNeedToBeUpdated = false;
         JavaAssertions.False(testCOSDictionary.IsNeedToBeUpdated, null);
-        COSUpdateInfo testCOSObject;
+        ICOSUpdateInfo testCOSObject;
         testCOSObject = new COSObject((COSBase)null);
         testCOSObject.IsNeedToBeUpdated = true;
         JavaAssertions.False(testCOSObject.IsNeedToBeUpdated, null);
@@ -27,12 +29,5 @@ public class TestCOSUpdateInfo {
         JavaAssertions.True(testCOSObject.IsNeedToBeUpdated, null);
         testCOSObject.IsNeedToBeUpdated = false;
         JavaAssertions.False(testCOSObject.IsNeedToBeUpdated, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1831862979_adf12c40ece81a9a() {
-        try {
-            TestIsSetNeedToBeUpdate();
-        } finally { }
     }
 }

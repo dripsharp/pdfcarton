@@ -11,22 +11,22 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 
 [StructuredType("http://ns.adobe.com/xap/1.0/sType/ResourceEvent#", "stEvt")]
 public class ResourceEventType : AbstractStructuredType {
-    [PropertyType("Choice", "Simple")]
+    [PropertyType(XmpType.Choice, Cardinality.Simple)]
     public const string ActionKey = "action";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string ChangedKey = "changed";
 
-    [PropertyType("GUID", "Simple")]
+    [PropertyType(XmpType.GUID, Cardinality.Simple)]
     public const string InstanceIdKey = "instanceID";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string ParametersKey = "parameters";
 
-    [PropertyType("AgentName", "Simple")]
+    [PropertyType(XmpType.AgentName, Cardinality.Simple)]
     public const string SoftwareAgentKey = "softwareAgent";
 
-    [PropertyType("Date", "Simple")]
+    [PropertyType(XmpType.Date, Cardinality.Simple)]
     public const string WhenKey = "when";
 
     public ResourceEventType(XMPMetadata metadata) : base(metadata) {

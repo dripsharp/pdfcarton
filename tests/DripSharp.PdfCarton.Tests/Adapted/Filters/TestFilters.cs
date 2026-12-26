@@ -7,11 +7,13 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Filters;
 
 public class TestFilters {
-    internal virtual void testFilters() {
+    [Fact]
+    public void RoundTrips() {
         int COUNT = 10;
         var rd = new Tests.JavaRandom(123456);
         for (int iter = 0; iter < COUNT * 2; iter++) {
@@ -63,7 +65,8 @@ public class TestFilters {
         }
     }
 
-    internal virtual void TestPDFBOX4517() {
+    [Fact]
+    public void TestPDFBOX4517() {
         using (var doc = Loader.LoadPDF(
             Support.TestFile(
                 Support.TestPath("pdfbox", "target/pdfs/PDFBOX-4517-cryptfilter.pdf")
@@ -74,7 +77,8 @@ public class TestFilters {
         }
     }
 
-    internal virtual void TestPDFBOX1977() {
+    [Fact]
+    public void TestPDFBOX1977() {
         using (var @is = Support.ResourceStream(
             ((object)this).GetType(),
             Support.TestPath("pdfbox", "PDFBOX-1977.bin")
@@ -85,7 +89,8 @@ public class TestFilters {
         }
     }
 
-    internal virtual void TestRLE() {
+    [Fact]
+    public void TestRLE() {
         var rleFilter = FilterFactory.Instance.GetFilter(COSName.RunLengthDecode);
         var input0 = new byte[0];
         CheckEncodeDecode(rleFilter, input0);
@@ -117,7 +122,8 @@ public class TestFilters {
         CheckEncodeDecode(rleFilter, input8);
     }
 
-    internal virtual void TestEmptyFilterList() {
+    [Fact]
+    public void TestEmptyFilterList() {
         JavaAssertions.Throws<ArgumentException>(
             () => {
                 Filter.Decode(
@@ -150,40 +156,5 @@ public class TestFilters {
                 $"Data that is encoded and then decoded through {JavaCompat.StringValueOf(((object)filter).GetType())} does not match the original data"
             )
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1692587633_2f3c54a8f7853bed() {
-        try {
-            TestEmptyFilterList();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0900337417_76ae6214d87d2aa3() {
-        try {
-            testFilters();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0778807347_143680755b477192() {
-        try {
-            TestPDFBOX1977();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0778892690_85f31f5eabfe618a() {
-        try {
-            TestPDFBOX4517();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0725014393_e83bc42416bf19a8() {
-        try {
-            TestRLE();
-        } finally { }
     }
 }

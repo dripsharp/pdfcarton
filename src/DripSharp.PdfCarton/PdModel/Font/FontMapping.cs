@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.Fonts;
 namespace DripSharp.PdfCarton.PdModel.Font;
 
 public class FontMapping<T>
-    where T : FontBoxFont {
+    where T : IFontBoxFont {
     readonly T font = default;
 
     readonly bool isFallback = default;

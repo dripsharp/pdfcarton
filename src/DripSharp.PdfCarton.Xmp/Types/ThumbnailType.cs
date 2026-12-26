@@ -9,16 +9,16 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 
 [StructuredType("http://ns.adobe.com/xap/1.0/g/img/", "xmpGImg")]
 public class ThumbnailType : AbstractStructuredType {
-    [PropertyType("Choice", "Simple")]
+    [PropertyType(XmpType.Choice, Cardinality.Simple)]
     public const string FormatKey = "format";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string HeightKey = "height";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string WidthKey = "width";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string ImageKey = "image";
 
     public ThumbnailType(XMPMetadata metadata) : base(metadata) {

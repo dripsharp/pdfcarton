@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Fdf;
 
-public class FDFOptionElement : COSObjectable {
+public class FDFOptionElement : ICOSObjectable {
     readonly COSArray option = null;
 
     public FDFOptionElement() {

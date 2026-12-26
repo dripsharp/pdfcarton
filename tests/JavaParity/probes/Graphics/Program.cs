@@ -236,7 +236,7 @@ static class Program {
             state.MiterLimit,
             Numbers(state.LineDashPattern.DashArray),
             state.LineDashPattern.Phase,
-            state.RenderingIntent.StringValue,
+            state.RenderingIntent,
             state.IsOverprint,
             state.IsNonStrokingOverprint,
             state.OverprintMode,
@@ -438,7 +438,7 @@ static class Program {
         state.LineJoinStyle = 1;
         state.MiterLimit = 8f;
         state.LineDashPattern = new PDLineDashPattern(Floats(3, 2), -1);
-        state.SetRenderingIntent("AbsoluteColorimetric");
+        state.RenderingIntent = RenderingIntent.AbsoluteColorimetric;
         state.StrokingOverprintControl = true;
         state.NonStrokingOverprintControl = false;
         state.OverprintMode = 1;
@@ -528,7 +528,7 @@ static class Program {
                     Number(text.HorizontalScaling),
                     Number(text.Leading),
                     Number(text.FontSize),
-                    text.RenderingMode.IntValue,
+                    (int)text.RenderingMode,
                     Number(text.Rise),
                     Value(text.KnockoutFlag)
                 ),
@@ -716,7 +716,7 @@ static class Program {
             Emit("path", "rectangle", Point(p0), Point(p1), Point(p2), Point(p3));
         }
 
-        public override void DrawImage(PDImage pdImage) {
+        public override void DrawImage(IPDImage pdImage) {
             Emit(
                 "operator-dispatch",
                 "image",

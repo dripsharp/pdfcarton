@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
-public class PDDocumentCatalogAdditionalActions : COSObjectable {
+public class PDDocumentCatalogAdditionalActions : ICOSObjectable {
     readonly COSDictionary actions = null;
 
     public PDDocumentCatalogAdditionalActions() {
@@ -63,5 +63,5 @@ public class PDDocumentCatalogAdditionalActions : COSObjectable {
         set => this.actions.SetItem(COSName.Dp, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

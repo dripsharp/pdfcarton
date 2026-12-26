@@ -6,11 +6,13 @@ using DripSharp.PdfCarton.Preflight.Parser;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Preflight.Metadata;
 
 public class TestMetadataFiles {
-    internal virtual void Validate() {
+    [Fact]
+    public void Validate() {
         string testfileDirectory = "src/test/resources/org/apache/pdfbox/preflight/metadata/";
         var validFile = Support.TestFile(
             Support.TestPath(
@@ -95,12 +97,5 @@ public class TestMetadataFiles {
             JavaAssertions.Fail("Assertion failed.");
         }
         return testResult;
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0726210838_3966aa54e178caab() {
-        try {
-            Validate();
-        } finally { }
     }
 }

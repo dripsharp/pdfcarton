@@ -16,30 +16,10 @@ using Microsoft.Extensions.Logging;
 namespace DripSharp.PdfCarton.PdModel;
 
 public sealed class PDPageContentStream : PDAbstractContentStream, IDisposable {
-    public sealed class AppendMode {
-        [JavaEnumName("OVERWRITE")]
-        [JavaEnumOrdinal(0)]
-        public static readonly AppendMode Overwrite = new AppendMode();
-
-        [JavaEnumName("APPEND")]
-        [JavaEnumOrdinal(1)]
-        public static readonly AppendMode Append = new AppendMode();
-
-        [JavaEnumName("PREPEND")]
-        [JavaEnumOrdinal(2)]
-        public static readonly AppendMode Prepend = new AppendMode();
-
-        public bool IsOverwrite => this == Overwrite;
-
-        public bool IsPrepend => this == Prepend;
-
-        AppendMode() { }
-
-        public static AppendMode[] Values() => JavaCompat.EnumValues<AppendMode>();
-
-        public static AppendMode ValueOf(string name) => JavaCompat.EnumValueOf<AppendMode>(name);
-
-        public override string ToString() => JavaCompat.EnumName(this);
+    public enum AppendMode {
+        Overwrite,
+        Append,
+        Prepend,
     }
 
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDPageContentStream));
@@ -95,7 +75,7 @@ public sealed class PDPageContentStream : PDAbstractContentStream, IDisposable {
         if (sourcePage.Resources == null) {
             sourcePage.Resources = resources;
         }
-        if (!appendContent.IsOverwrite && sourcePage.HasContents) {
+        if (appendContent != AppendMode.Overwrite && sourcePage.HasContents) {
             var contents = sourcePage.COSObject.GetDictionaryObject(COSName.Contents);
             COSArray array;
             if (contents is COSArray) {
@@ -104,7 +84,7 @@ public sealed class PDPageContentStream : PDAbstractContentStream, IDisposable {
                 array = new COSArray();
                 array.Add(contents);
             }
-            if (appendContent.IsPrepend) {
+            if (appendContent == AppendMode.Prepend) {
                 array.Add(0, stream.COSObject);
             } else {
                 array.Add(stream);

@@ -6,13 +6,15 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
 public class GsubWorkerForAaltTest {
-    internal virtual void TestFoglihtenNo07() {
-        CmapLookup cmapLookup;
-        GsubWorker gsubWorkerForAlt;
+    [Fact]
+    public void TestFoglihtenNo07() {
+        ICmapLookup cmapLookup;
+        IGsubWorker gsubWorkerForAlt;
         using (TrueTypeFont ttf = new OTFParser().Parse(
             new RandomAccessReadBufferedFile(
                 Support.TestPath("fontbox", "src/test/resources/otf/FoglihtenNo07.otf")
@@ -28,7 +30,7 @@ public class GsubWorkerForAaltTest {
         );
     }
 
-    IList<int> GetGlyphIds(string word, CmapLookup cmapLookup) {
+    IList<int> GetGlyphIds(string word, ICmapLookup cmapLookup) {
         IList<int> originalGlyphIds = new List<int>();
         foreach (var unicodeChar in word.ToCharArray()) {
             var glyphId = cmapLookup.GetGlyphId((int)unicodeChar);
@@ -36,12 +38,5 @@ public class GsubWorkerForAaltTest {
             originalGlyphIds.Add(glyphId);
         }
         return originalGlyphIds;
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4107968550_cd26e3f76985e407() {
-        try {
-            TestFoglihtenNo07();
-        } finally { }
     }
 }

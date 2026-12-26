@@ -4,11 +4,13 @@
 #nullable disable
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline;
 
 public class PDDocumentOutlineTest {
-    internal virtual void OutlinesCountShouldNotBeNegative() {
+    [Fact]
+    public void OutlinesCountShouldNotBeNegative() {
         var outline = new PDDocumentOutline();
         var firstLevelChild = new PDOutlineItem();
         outline.AddLast(firstLevelChild);
@@ -22,7 +24,8 @@ public class PDDocumentOutlineTest {
         );
     }
 
-    internal virtual void OutlinesCount() {
+    [Fact]
+    public void OutlinesCount() {
         var outline = new PDDocumentOutline();
         var root = new PDOutlineItem();
         outline.AddLast(root);
@@ -36,19 +39,5 @@ public class PDDocumentOutlineTest {
         root.OpenNode();
         JavaAssertions.Equal(2, root.OpenCount, null);
         JavaAssertions.Equal(3, outline.OpenCount, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0258408222_d079344bdb0e9aea() {
-        try {
-            OutlinesCount();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1084531162_52d2f24cc3f98843() {
-        try {
-            OutlinesCountShouldNotBeNegative();
-        } finally { }
     }
 }

@@ -17,6 +17,7 @@ using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Graphics.Color;
+using DripSharp.PdfCarton.PdModel.Graphics.State;
 using DripSharp.PdfCarton.Preflight.Exceptions;
 using DripSharp.PdfCarton.Preflight.Graphic;
 using DripSharp.PdfCarton.Preflight.Utils;
@@ -25,26 +26,10 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Preflight.Content;
 
 public abstract class PreflightStreamEngine : PDFStreamEngine {
-    internal sealed class ColorSpaceType {
-        [JavaEnumName("RGB")]
-        [JavaEnumOrdinal(0)]
-        public static readonly ColorSpaceType Rgb = new ColorSpaceType();
-
-        [JavaEnumName("CMYK")]
-        [JavaEnumOrdinal(1)]
-        public static readonly ColorSpaceType Cmyk = new ColorSpaceType();
-
-        [JavaEnumName("ALL")]
-        [JavaEnumOrdinal(2)]
-        public static readonly ColorSpaceType All = new ColorSpaceType();
-
-        ColorSpaceType() { }
-
-        public static ColorSpaceType[] Values() => JavaCompat.EnumValues<ColorSpaceType>();
-
-        public static ColorSpaceType ValueOf(string name) => JavaCompat.EnumValueOf<ColorSpaceType>(name);
-
-        public override string ToString() => JavaCompat.EnumName(this);
+    internal enum ColorSpaceType {
+        Rgb,
+        Cmyk,
+        All,
     }
 
     protected internal PreflightContext Context;
@@ -171,26 +156,21 @@ public abstract class PreflightStreamEngine : PDFStreamEngine {
     protected internal virtual void ValidateInlineImageColorSpace(Operator @operator) {
         var dict = @operator.ImageParameters;
         var csInlinedBase = dict.GetDictionaryObject(COSName.Cs, COSName.Colorspace);
-        ColorSpaceHelper csHelper = null;
+        IColorSpaceHelper csHelper = null;
         if (csInlinedBase != null) {
             if (csInlinedBase is COSName) {
                 var colorSpace = ((COSName)csInlinedBase).Value;
-                ColorSpaces cs = null;
-                try {
-                    cs = ColorSpaces.ValueOf(colorSpace);
-                } catch (ArgumentException) {
+                if (!EnumNames.TryParse(colorSpace, out ColorSpaces _)) {
                     var pdCS = Resources.GetColorSpace(COSName.GetPDFName(colorSpace));
-                    if (pdCS != null) {
-                        cs = ColorSpaces.ValueOf(pdCS.Name);
-                        csHelper = GetColorSpaceHelper(pdCS);
+                    if (pdCS == null) {
+                        RegisterError(
+                            $"The ColorSpace {colorSpace} is unknown",
+                            PreflightConstants.ErrorGraphicUnexpectedValueForKey
+                        );
+                        return;
                     }
-                }
-                if (cs == null) {
-                    RegisterError(
-                        $"The ColorSpace {colorSpace} is unknown",
-                        PreflightConstants.ErrorGraphicUnexpectedValueForKey
-                    );
-                    return;
+                    EnumNames.Parse<ColorSpaces>(pdCS.Name);
+                    csHelper = GetColorSpaceHelper(pdCS);
                 }
             }
             if (csHelper == null) {
@@ -213,7 +193,7 @@ public abstract class PreflightStreamEngine : PDFStreamEngine {
         }
     }
 
-    ColorSpaceHelper GetColorSpaceHelper(PDColorSpace pdCS) {
+    IColorSpaceHelper GetColorSpaceHelper(PDColorSpace pdCS) {
         var cfg = this.Context.Config;
         var csFact = cfg.ColorSpaceHelperFact;
         return csFact.GetColorSpaceHelper(
@@ -284,10 +264,10 @@ public abstract class PreflightStreamEngine : PDFStreamEngine {
             || OperatorName.ShowTextLineAndSpace == op
         ) {
             var rm = GraphicsState.TextState.RenderingMode;
-            if (rm.IsFill && GraphicsState.NonStrokingColor.ColorSpace is PDDeviceGray) {
+            if (rm.IsFill() && GraphicsState.NonStrokingColor.ColorSpace is PDDeviceGray) {
                 v = true;
             }
-            if (rm.IsStroke && GraphicsState.StrokingColor.ColorSpace is PDDeviceGray) {
+            if (rm.IsStroke() && GraphicsState.StrokingColor.ColorSpace is PDDeviceGray) {
                 v = true;
             }
         }
@@ -337,10 +317,10 @@ public abstract class PreflightStreamEngine : PDFStreamEngine {
             if (profileWrapper == null) {
                 return false;
             }
-            switch (JavaCompat.EnumOrdinal(expectedType)) {
-                case 0:
+            switch (expectedType) {
+                case ColorSpaceType.Rgb:
                     return profileWrapper.IsRGBColorSpace;
-                case 1:
+                case ColorSpaceType.Cmyk:
                     return profileWrapper.IsCMYKColorSpace;
                 default:
                     return true;
@@ -354,10 +334,10 @@ public abstract class PreflightStreamEngine : PDFStreamEngine {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         if (cs is PDICCBased) {
             var type = ((PDICCBased)cs).ColorSpaceType;
-            switch (JavaCompat.EnumOrdinal(expectedIccType)) {
-                case 0:
+            switch (expectedIccType) {
+                case ColorSpaceType.Rgb:
                     return type == ColorSpace.TYPE_RGB;
-                case 1:
+                case ColorSpaceType.Cmyk:
                     return type == ColorSpace.TYPE_CMYK;
                 default:
                     return true;
@@ -411,29 +391,24 @@ public abstract class PreflightStreamEngine : PDFStreamEngine {
                 return;
             }
         }
-        ColorSpaceHelper csHelper = null;
-        ColorSpaces cs = null;
-        try {
-            cs = ColorSpaces.ValueOf(colorSpaceName);
-        } catch (ArgumentException) {
+        IColorSpaceHelper csHelper = null;
+        if (!EnumNames.TryParse(colorSpaceName, out ColorSpaces _)) {
             var pdCS = Resources.GetColorSpace(COSName.GetPDFName(colorSpaceName));
-            if (pdCS != null) {
-                cs = ColorSpaces.ValueOf(pdCS.Name);
-                var cfg = this.Context.Config;
-                var csFact = cfg.ColorSpaceHelperFact;
-                csHelper = csFact.GetColorSpaceHelper(
-                    this.Context,
-                    pdCS,
-                    ColorSpaceHelperFactory.ColorSpaceRestriction.NoRestriction
+            if (pdCS == null) {
+                RegisterError(
+                    $"The ColorSpace {colorSpaceName} is unknown",
+                    PreflightConstants.ErrorGraphicUnexpectedValueForKey
                 );
+                return;
             }
-        }
-        if (cs == null) {
-            RegisterError(
-                $"The ColorSpace {colorSpaceName} is unknown",
-                PreflightConstants.ErrorGraphicUnexpectedValueForKey
+            EnumNames.Parse<ColorSpaces>(pdCS.Name);
+            var cfg = this.Context.Config;
+            var csFact = cfg.ColorSpaceHelperFact;
+            csHelper = csFact.GetColorSpaceHelper(
+                this.Context,
+                pdCS,
+                ColorSpaceHelperFactory.ColorSpaceRestriction.NoRestriction
             );
-            return;
         }
         if (csHelper == null) {
             var pdCS = PDColorSpace.Create(COSName.GetPDFName(colorSpaceName));

@@ -309,26 +309,10 @@ sealed class PDCIDFontType2Embedder : TrueTypeEmbedder {
         cidFont.SetItem(COSName.W, GetWidths(gidwidths));
     }
 
-    internal sealed class State {
-        [JavaEnumName("FIRST")]
-        [JavaEnumOrdinal(0)]
-        public static readonly State First = new State();
-
-        [JavaEnumName("BRACKET")]
-        [JavaEnumOrdinal(1)]
-        public static readonly State Bracket = new State();
-
-        [JavaEnumName("SERIAL")]
-        [JavaEnumOrdinal(2)]
-        public static readonly State Serial = new State();
-
-        State() { }
-
-        public static State[] Values() => JavaCompat.EnumValues<State>();
-
-        public static State ValueOf(string name) => JavaCompat.EnumValueOf<State>(name);
-
-        public override string ToString() => JavaCompat.EnumName(this);
+    internal enum State {
+        First,
+        Bracket,
+        Serial,
     }
 
     COSArray GetWidths(int[] widths) {
@@ -345,8 +329,8 @@ sealed class PDCIDFontType2Embedder : TrueTypeEmbedder {
         for (int i = 2; i < widths.Length - 1; i += 2) {
             long cid = widths[i];
             long value = JavaCompat.MathRoundFloat(widths[i + 1] * scaling);
-            switch (JavaCompat.EnumOrdinal(state)) {
-                case 0:
+            switch (state) {
+                case State.First:
                     if (cid == lastCid + 1 && value == lastValue) {
                         state = State.Serial;
                     } else {
@@ -362,7 +346,7 @@ sealed class PDCIDFontType2Embedder : TrueTypeEmbedder {
                         }
                     }
                     break;
-                case 1:
+                case State.Bracket:
                     if (cid == lastCid + 1 && value == lastValue) {
                         state = State.Serial;
                         outer.Add(inner);
@@ -378,7 +362,7 @@ sealed class PDCIDFontType2Embedder : TrueTypeEmbedder {
                         }
                     }
                     break;
-                case 2:
+                case State.Serial:
                     if (cid != lastCid + 1 || value != lastValue) {
                         outer.Add(COSInteger.Get(lastCid));
                         outer.Add(COSInteger.Get(lastValue));
@@ -390,17 +374,17 @@ sealed class PDCIDFontType2Embedder : TrueTypeEmbedder {
             lastValue = value;
             lastCid = cid;
         }
-        switch (JavaCompat.EnumOrdinal(state)) {
-            case 0:
+        switch (state) {
+            case State.First:
                 inner = new COSArray();
                 inner.Add(COSInteger.Get(lastValue));
                 outer.Add(inner);
                 break;
-            case 1:
+            case State.Bracket:
                 inner.Add(COSInteger.Get(lastValue));
                 outer.Add(inner);
                 break;
-            case 2:
+            case State.Serial:
                 outer.Add(COSInteger.Get(lastCid));
                 outer.Add(COSInteger.Get(lastValue));
                 break;
@@ -452,8 +436,8 @@ sealed class PDCIDFontType2Embedder : TrueTypeEmbedder {
             long w1Value = JavaCompat.MathRoundFloat(-values[i + 1] * scaling);
             long vxValue = JavaCompat.MathRoundFloat(values[i + 2] * scaling / 2);
             long vyValue = JavaCompat.MathRoundFloat(values[i + 3] * scaling);
-            switch (JavaCompat.EnumOrdinal(state)) {
-                case 0:
+            switch (state) {
+                case State.First:
                     if (cid == lastCid + 1
                         && w1Value == lastW1Value
                         && vxValue == lastVxValue
@@ -477,7 +461,7 @@ sealed class PDCIDFontType2Embedder : TrueTypeEmbedder {
                         }
                     }
                     break;
-                case 1:
+                case State.Bracket:
                     if (cid == lastCid + 1
                         && w1Value == lastW1Value
                         && vxValue == lastVxValue
@@ -501,7 +485,7 @@ sealed class PDCIDFontType2Embedder : TrueTypeEmbedder {
                         }
                     }
                     break;
-                case 2:
+                case State.Serial:
                     if (cid != lastCid + 1
                         || w1Value != lastW1Value
                         || vxValue != lastVxValue
@@ -521,21 +505,21 @@ sealed class PDCIDFontType2Embedder : TrueTypeEmbedder {
             lastVyValue = vyValue;
             lastCid = cid;
         }
-        switch (JavaCompat.EnumOrdinal(state)) {
-            case 0:
+        switch (state) {
+            case State.First:
                 inner = new COSArray();
                 inner.Add(COSInteger.Get(lastW1Value));
                 inner.Add(COSInteger.Get(lastVxValue));
                 inner.Add(COSInteger.Get(lastVyValue));
                 outer.Add(inner);
                 break;
-            case 1:
+            case State.Bracket:
                 inner.Add(COSInteger.Get(lastW1Value));
                 inner.Add(COSInteger.Get(lastVxValue));
                 inner.Add(COSInteger.Get(lastVyValue));
                 outer.Add(inner);
                 break;
-            case 2:
+            case State.Serial:
                 outer.Add(COSInteger.Get(lastCid));
                 outer.Add(COSInteger.Get(lastW1Value));
                 outer.Add(COSInteger.Get(lastVxValue));

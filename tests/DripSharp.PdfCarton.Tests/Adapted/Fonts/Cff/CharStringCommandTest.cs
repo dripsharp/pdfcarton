@@ -3,39 +3,34 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class CharStringCommandTest {
-    internal virtual void TestKey() {
-        JavaAssertions.Equal(
-            CharStringCommand.Key.ValueOfKey(1),
-            CharStringCommand.Key.Hstem,
-            null
-        );
-        JavaAssertions.Equal(
-            CharStringCommand.Key.ValueOfKey(12),
-            CharStringCommand.Key.Escape,
-            null
-        );
-        JavaAssertions.Equal(
-            CharStringCommand.Key.ValueOfKey(12, 0),
-            CharStringCommand.Key.Dotsection,
-            null
-        );
-        JavaAssertions.Equal(
-            CharStringCommand.Key.ValueOfKey(12, 3),
-            CharStringCommand.Key.And,
-            null
-        );
-        JavaAssertions.Equal(
-            CharStringCommand.Key.ValueOfKey(13),
-            CharStringCommand.Key.Hsbw,
-            null
-        );
-    }
+    [Theory]
+    [InlineData(1, "HSTEM|")]
+    [InlineData(12, "ESCAPE|")]
+    [InlineData(13, "HSBW|")]
+    [InlineData(31, "HVCURVETO|")]
+    [InlineData(0, "unknown command|")]
+    [InlineData(-1, "unknown command|")]
+    [InlineData(255, "unknown command|")]
+    public void OneByteCommands(int b0, string expected) =>
+        Assert.Equal(expected, CharStringCommand.GetInstance(b0).ToString());
 
-    internal virtual void TestCharStringCommand() {
+    [Theory]
+    [InlineData(0, "DOTSECTION|")]
+    [InlineData(3, "AND|")]
+    [InlineData(37, "FLEX1|")]
+    [InlineData(8, "unknown command|")]
+    [InlineData(38, "unknown command|")]
+    [InlineData(255, "unknown command|")]
+    public void TwoByteCommands(int b1, string expected) =>
+        Assert.Equal(expected, CharStringCommand.GetInstance(12, b1).ToString());
+
+    [Fact]
+    public void TestCharStringCommand() {
         var charStringCommand1 = CharStringCommand.GetInstance(1);
         JavaAssertions.Equal(Type1KeyWord.Hstem, charStringCommand1.Type1KeyWord, null);
         JavaAssertions.Equal(Type2KeyWord.Hstem, charStringCommand1.Type2KeyWord, null);
@@ -51,29 +46,9 @@ public class CharStringCommandTest {
         JavaAssertions.Equal("AND|", charStringCommand12_3.ToString(), null);
     }
 
-    internal virtual void TestUnknownCharStringCommand() {
+    [Fact]
+    public void TestUnknownCharStringCommand() {
         var charStringCommandUnknown = CharStringCommand.GetInstance(99);
         JavaAssertions.Equal("unknown command|", charStringCommandUnknown.ToString(), null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3694902226_c978f53db34a75af() {
-        try {
-            TestCharStringCommand();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0725008493_c5dff1c37c4f0119() {
-        try {
-            TestKey();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1982205388_6b55f81aa3fd295d() {
-        try {
-            TestUnknownCharStringCommand();
-        } finally { }
     }
 }

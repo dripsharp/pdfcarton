@@ -14,40 +14,40 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
 
 [StructuredType("http://ns.adobe.com/xap/1.0/", "xmp")]
 public class XMPBasicSchema : XMPSchema {
-    [PropertyType("XPath", "Bag")]
+    [PropertyType(XmpType.XPath, Cardinality.Bag)]
     public const string AdvisoryKey = "Advisory";
 
-    [PropertyType("URL", "Simple")]
+    [PropertyType(XmpType.URL, Cardinality.Simple)]
     public const string BaseurlKey = "BaseURL";
 
-    [PropertyType("Date", "Simple")]
+    [PropertyType(XmpType.Date, Cardinality.Simple)]
     public const string CreatedateKey = "CreateDate";
 
-    [PropertyType("AgentName", "Simple")]
+    [PropertyType(XmpType.AgentName, Cardinality.Simple)]
     public const string CreatortoolKey = "CreatorTool";
 
-    [PropertyType("Text", "Bag")]
+    [PropertyType(XmpType.Text, Cardinality.Bag)]
     public const string IdentifierKey = "Identifier";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string LabelKey = "Label";
 
-    [PropertyType("Date", "Simple")]
+    [PropertyType(XmpType.Date, Cardinality.Simple)]
     public const string MetadatadateKey = "MetadataDate";
 
-    [PropertyType("Date", "Simple")]
+    [PropertyType(XmpType.Date, Cardinality.Simple)]
     public const string ModifydateKey = "ModifyDate";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string NicknameKey = "Nickname";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string RatingKey = "Rating";
 
-    [PropertyType("Thumbnail", "Alt")]
+    [PropertyType(XmpType.Thumbnail, Cardinality.Alt)]
     public const string ThumbnailsKey = "Thumbnails";
 
-    [PropertyType("Date", "Simple")]
+    [PropertyType(XmpType.Date, Cardinality.Simple)]
     public const string ModifierDateKey = "ModifierDate";
 
     ArrayProperty altThumbs = null;

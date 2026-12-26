@@ -120,7 +120,7 @@ public class Splitter {
         dstStructureTreeRoot.K = k2;
         var srcParentTree = srcStructureTreeRoot.ParentTree;
         var srcNumberTreeAsMap = PDFMergerUtility.GetNumberTreeAsMap(srcParentTree);
-        IDictionary<int, COSObjectable> dstNumberTreeAsMap = new JavaLinkedHashMap<int, COSObjectable>();
+        IDictionary<int, ICOSObjectable> dstNumberTreeAsMap = new JavaLinkedHashMap<int, ICOSObjectable>();
         var dstPageTreeCount = dstPageTree.Count;
         for (int p = 0; p < dstPageTreeCount; ++p) {
             var page = dstPageTree.Get(p);
@@ -151,7 +151,7 @@ public class Splitter {
             );
         }
         var dstNumberTreeNode = new PDNumberTreeNode(typeof(PDParentTreeValue));
-        dstNumberTreeNode.Numbers = JavaCompat.CastDictionary<int, COSObjectable>(dstNumberTreeAsMap);
+        dstNumberTreeNode.Numbers = JavaCompat.CastDictionary<int, ICOSObjectable>(dstNumberTreeAsMap);
         dstStructureTreeRoot.ParentTree = dstNumberTreeNode;
         var upperLimit = dstNumberTreeNode.UpperLimit;
         if (upperLimit != null) {
@@ -203,12 +203,12 @@ public class Splitter {
     }
 
     void CloneTreeElement(
-        IDictionary<int, COSObjectable> srcNumberTreeAsMap,
-        IDictionary<int, COSObjectable> dstNumberTreeAsMap,
+        IDictionary<int, ICOSObjectable> srcNumberTreeAsMap,
+        IDictionary<int, ICOSObjectable> dstNumberTreeAsMap,
         int sp
     ) {
         var srcObj = JavaCompat.MapGet(srcNumberTreeAsMap, sp);
-        COSObjectable dstObj = null;
+        ICOSObjectable dstObj = null;
         if (srcObj != null) {
             var actualSrcObj = srcObj.COSObject;
             if (actualSrcObj is COSArray) {
@@ -415,8 +415,8 @@ public class Splitter {
 
     void ProcessResources(
         PDResources res,
-        IDictionary<int, COSObjectable> srcNumberTreeAsMap,
-        IDictionary<int, COSObjectable> dstNumberTreeAsMap,
+        IDictionary<int, ICOSObjectable> srcNumberTreeAsMap,
+        IDictionary<int, ICOSObjectable> dstNumberTreeAsMap,
         ISet<COSDictionary> visited
     ) {
         RuntimeHelpers.EnsureSufficientExecutionStack();

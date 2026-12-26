@@ -9,6 +9,7 @@ using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
 using SkiaSharp;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
@@ -19,7 +20,8 @@ public class LosslessFactoryTest {
         Support.Mkdirs(TESTRESULTSDIR);
     }
 
-    internal virtual void TestCreateLosslessFromImageRGB() {
+    [Fact]
+    public void TestCreateLosslessFromImageRGB() {
         var document = new PDDocument();
         var image = Support.ReadImage(
             Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
@@ -88,7 +90,8 @@ public class LosslessFactoryTest {
         document.Dispose();
     }
 
-    internal virtual void TestCreateLosslessFromImageINT_ARGB() {
+    [Fact]
+    public void TestCreateLosslessFromImageINT_ARGB() {
         var document = new PDDocument();
         var image = Support.ReadImage(
             Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
@@ -142,21 +145,24 @@ public class LosslessFactoryTest {
         );
     }
 
-    internal virtual void TestCreateLosslessFromImageBITMASK_INT_ARGB() {
+    [Fact]
+    public void TestCreateLosslessFromImageBITMASK_INT_ARGB() {
         DoBitmaskTransparencyTest(
             DrawingHelpers.TYPE_INT_ARGB,
             Support.TestPath("pdfbox", "bitmaskintargb.pdf")
         );
     }
 
-    internal virtual void TestCreateLosslessFromImageBITMASK4BYTE_ABGR() {
+    [Fact]
+    public void TestCreateLosslessFromImageBITMASK4BYTE_ABGR() {
         DoBitmaskTransparencyTest(
             DrawingHelpers.TYPE_4BYTE_ABGR,
             Support.TestPath("pdfbox", "bitmask4babgr.pdf")
         );
     }
 
-    internal virtual void TestCreateLosslessFromImage4BYTE_ABGR() {
+    [Fact]
+    public void TestCreateLosslessFromImage4BYTE_ABGR() {
         var document = new PDDocument();
         var image = Support.ReadImage(
             Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
@@ -219,7 +225,8 @@ public class LosslessFactoryTest {
         );
     }
 
-    internal virtual void TestCreateLosslessFromImageUSHORT_555_RGB() {
+    [Fact]
+    public void TestCreateLosslessFromImageUSHORT_555_RGB() {
         var document = new PDDocument();
         var image = Support.ReadImage(
             Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
@@ -260,7 +267,8 @@ public class LosslessFactoryTest {
         );
     }
 
-    internal virtual void TestCreateLosslessFromTransparentGIF() {
+    [Fact]
+    public void TestCreateLosslessFromTransparentGIF() {
         var document = new PDDocument();
         var image = Support.ReadImage(
             Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "gif.gif"))
@@ -301,7 +309,8 @@ public class LosslessFactoryTest {
         );
     }
 
-    internal virtual void TestCreateLosslessFromTransparent1BitGIF() {
+    [Fact]
+    public void TestCreateLosslessFromTransparent1BitGIF() {
         var document = new PDDocument();
         var image = Support.ReadImage(
             Support.ResourceUri(
@@ -350,7 +359,8 @@ public class LosslessFactoryTest {
         );
     }
 
-    internal virtual void TestCreateLosslessFromGovdocs032163() {
+    [Fact]
+    public void TestCreateLosslessFromGovdocs032163() {
         var document = new PDDocument();
         var image = DrawingHelpers.ReadImage(
             JavaCompat.NewJavaFile(
@@ -580,7 +590,8 @@ public class LosslessFactoryTest {
         }
     }
 
-    internal virtual void TestCreateLosslessFromImageCMYK() {
+    [Fact]
+    public void TestCreateLosslessFromImageCMYK() {
         var document = new PDDocument();
         var image = Support.ReadImage(
             Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
@@ -614,7 +625,8 @@ public class LosslessFactoryTest {
         );
     }
 
-    internal virtual void TestCreateLosslessFrom16Bit() {
+    [Fact]
+    public void TestCreateLosslessFrom16Bit() {
         var document = new PDDocument();
         var image = Support.ReadImage(
             Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
@@ -661,7 +673,8 @@ public class LosslessFactoryTest {
         );
     }
 
-    internal virtual void TestCreateLosslessFromImageINT_BGR() {
+    [Fact]
+    public void TestCreateLosslessFromImageINT_BGR() {
         using (var document = new PDDocument()) {
             var image = Support.ReadImage(
                 Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
@@ -686,7 +699,8 @@ public class LosslessFactoryTest {
         }
     }
 
-    internal virtual void TestCreateLosslessFromImageINT_RGB() {
+    [Fact]
+    public void TestCreateLosslessFromImageINT_RGB() {
         using (var document = new PDDocument()) {
             var image = Support.ReadImage(
                 Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
@@ -711,7 +725,8 @@ public class LosslessFactoryTest {
         }
     }
 
-    internal virtual void TestCreateLosslessFromImageBYTE_3BGR() {
+    [Fact]
+    public void TestCreateLosslessFromImageBYTE_3BGR() {
         using (var document = new PDDocument()) {
             var image = Support.ReadImage(
                 Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
@@ -736,7 +751,8 @@ public class LosslessFactoryTest {
         }
     }
 
-    internal virtual void TestCreateLosslessFrom16BitPNG() {
+    [Fact]
+    public void TestCreateLosslessFrom16BitPNG() {
         var document = new PDDocument();
         var image = DrawingHelpers.ReadImage(
             JavaCompat.NewJavaFile(
@@ -788,166 +804,9 @@ public class LosslessFactoryTest {
         );
     }
 
-    [Xunit.Fact]
-    public void __Upstream_3932773588_65c5cd0397443493() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFrom16Bit();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3140139189_48e483f893889969() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFrom16BitPNG();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3754448596_d5c45c022190d4fb() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFromGovdocs032163();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0294780054_e146743b4ad828cb() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFromImage4BYTE_ABGR();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2354612097_0226ad34b297f38b() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFromImageBITMASK4BYTE_ABGR();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0739617481_55d0337256a064a0() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFromImageBITMASK_INT_ARGB();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2048332522_206d9bbc2da664a8() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFromImageBYTE_3BGR();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1167432419_bf96615ecbf96cf2() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFromImageCMYK();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2526354851_bc028f31cae2beb3() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFromImageINT_ARGB();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3683726582_4e98f32e797506c1() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFromImageINT_BGR();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3683741942_60caf46929579bac() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFromImageINT_RGB();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0176220646_f9a944b75716b20a() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFromImageRGB();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3067442450_3c58a0708254834d() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFromImageUSHORT_555_RGB();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0281058538_a9f175f491264ad9() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFromTransparent1BitGIF();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2471448198_2b52e34291b5d239() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCreateLosslessFromTransparentGIF();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static LosslessFactoryTest() {
         TESTRESULTSDIR =
             Support.TestFile(Support.TestPath("pdfbox", "target/test-output/graphics"));
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

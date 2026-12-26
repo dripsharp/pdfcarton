@@ -6,15 +6,17 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class GlyfCompositeDescriptTest {
-    internal virtual void GetComponentsView() {
+    [Fact(DisplayName = "getComponents() method returns read-only list of all glyph components")]
+    public void GetComponentsView() {
         var otfParser = new OTFParser();
         string fontPath = "src/test/resources/ttf/LiberationSans-Regular.ttf";
         OpenTypeFont font;
-        using (RandomAccessRead fontFile =
+        using (IRandomAccessRead fontFile =
             new RandomAccessReadBufferedFile(Support.TestPath("fontbox", fontPath))
         ) {
             font = otfParser.Parse(fontFile);
@@ -30,12 +32,5 @@ public class GlyfCompositeDescriptTest {
             () => JavaCompat.ListRemove(componentsView, 0),
             null
         );
-    }
-
-    [Xunit.Fact(DisplayName = "getComponents() method returns read-only list of all glyph components")]
-    public void __Upstream_3243344849_82d315ac85c9595f() {
-        try {
-            GetComponentsView();
-        } finally { }
     }
 }

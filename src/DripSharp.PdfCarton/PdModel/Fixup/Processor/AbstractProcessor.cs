@@ -7,7 +7,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.PdModel.Fixup.Processor;
 
-public abstract class AbstractProcessor : PDDocumentProcessor {
+public abstract class AbstractProcessor : IPDDocumentProcessor {
     protected internal readonly PDDocument Document = null;
 
     protected internal AbstractProcessor(PDDocument document) {

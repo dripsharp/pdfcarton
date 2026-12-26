@@ -32,7 +32,7 @@ public class PDFStreamParser : BaseParser {
 
     long inlineOffset;
 
-    public PDFStreamParser(PDContentStream pdContentstream)
+    public PDFStreamParser(IPDContentStream pdContentstream)
         : base(pdContentstream.GetContentsForStreamParsing()) {
         this.RecentFloats = Array.Empty<COSFloat>();
         this.binCharTestArr = new byte[MAX_BIN_CHAR_TEST_LENGTH];

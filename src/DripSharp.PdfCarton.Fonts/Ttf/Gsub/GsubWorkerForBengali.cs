@@ -12,7 +12,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
-public class GsubWorkerForBengali : GsubWorker {
+public class GsubWorkerForBengali : IGsubWorker {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(GsubWorkerForBengali));
 
     const string INIT_FEATURE = "init";
@@ -43,15 +43,15 @@ public class GsubWorkerForBengali : GsubWorker {
         new BeforeAndAfterSpanComponent('\u09CC', '\u09C7', '\u09D7'),
     };
 
-    readonly CmapLookup cmapLookup = null;
+    readonly ICmapLookup cmapLookup = null;
 
-    readonly GsubData gsubData = null;
+    readonly IGsubData gsubData = null;
 
     readonly IList<int> beforeHalfGlyphIds = null;
 
     readonly IDictionary<int, BeforeAndAfterSpanComponent> beforeAndAfterSpanGlyphIds = null;
 
-    internal GsubWorkerForBengali(CmapLookup cmapLookup, GsubData gsubData) {
+    internal GsubWorkerForBengali(ICmapLookup cmapLookup, IGsubData gsubData) {
         this.cmapLookup = cmapLookup;
         this.gsubData = gsubData;
         this.beforeHalfGlyphIds = GetBeforeHalfGlyphIds();
@@ -112,7 +112,7 @@ public class GsubWorkerForBengali : GsubWorker {
         return repositionedGlyphIds;
     }
 
-    IList<int> ApplyGsubFeature(ScriptFeature scriptFeature, IList<int> originalGlyphs) {
+    IList<int> ApplyGsubFeature(IScriptFeature scriptFeature, IList<int> originalGlyphs) {
         var allGlyphIdsForSubstitution = scriptFeature.AllGlyphIdsForSubstitution;
         if (allGlyphIdsForSubstitution.Count == 0) {
             LOG.LogDebug(
@@ -121,7 +121,7 @@ public class GsubWorkerForBengali : GsubWorker {
             );
             return originalGlyphs;
         }
-        GlyphArraySplitter glyphArraySplitter =
+        IGlyphArraySplitter glyphArraySplitter =
             new GlyphArraySplitterRegexImpl(allGlyphIdsForSubstitution);
         var tokens = glyphArraySplitter.Split(originalGlyphs);
         IList<int> gsubProcessedGlyphs = new List<int>(tokens.Count);

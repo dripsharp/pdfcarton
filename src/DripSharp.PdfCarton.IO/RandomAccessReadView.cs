@@ -11,8 +11,8 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.IO;
 
-public class RandomAccessReadView : RandomAccessRead {
-    RandomAccessRead randomAccessRead = null;
+public class RandomAccessReadView : IRandomAccessRead {
+    IRandomAccessRead randomAccessRead = null;
 
     readonly long startPosition = default;
 
@@ -23,14 +23,14 @@ public class RandomAccessReadView : RandomAccessRead {
     long currentPosition = 0;
 
     public RandomAccessReadView(
-        RandomAccessRead randomAccessRead,
+        IRandomAccessRead randomAccessRead,
         long startPosition,
         long streamLength
     )
         : this(randomAccessRead, startPosition, streamLength, false) { }
 
     public RandomAccessReadView(
-        RandomAccessRead randomAccessRead,
+        IRandomAccessRead randomAccessRead,
         long startPosition,
         long streamLength,
         bool closeInput
@@ -74,8 +74,11 @@ public class RandomAccessReadView : RandomAccessRead {
             return -1;
         }
         RestorePosition();
-        var readBytes =
-            this.randomAccessRead.Read(b, off, Math.Min(len, ((RandomAccessRead)this).Available()));
+        var readBytes = this.randomAccessRead.Read(
+            b,
+            off,
+            Math.Min(len, ((IRandomAccessRead)this).Available())
+        );
         this.currentPosition += readBytes;
         return readBytes;
     }
@@ -134,7 +137,7 @@ public class RandomAccessReadView : RandomAccessRead {
     public virtual int Peek() {
         var result = Read();
         if (result != -1) {
-            ((RandomAccessRead)this).Rewind(1);
+            ((IRandomAccessRead)this).Rewind(1);
         }
         return result;
     }
@@ -144,7 +147,7 @@ public class RandomAccessReadView : RandomAccessRead {
     }
 
     public virtual void ReadFully(byte[] b) {
-        ((RandomAccessRead)this).ReadFully(b, 0, b.Length);
+        ((IRandomAccessRead)this).ReadFully(b, 0, b.Length);
     }
 
     public virtual void ReadFully(byte[] b, int offset, int length) {

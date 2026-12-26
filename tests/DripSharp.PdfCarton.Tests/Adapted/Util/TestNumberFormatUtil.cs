@@ -5,13 +5,15 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Util;
 
 public class TestNumberFormatUtil {
     readonly byte[] buffer = new byte[64];
 
-    internal virtual void TestFormatOfIntegerValues() {
+    [Fact]
+    public void TestFormatOfIntegerValues() {
         JavaAssertions.Equal(2, NumberFormatUtil.FormatFloatFast(51, 5, this.buffer), null);
         JavaAssertions.Equal(
             new byte[] { unchecked((byte)'5'), unchecked((byte)'1') },
@@ -105,7 +107,8 @@ public class TestNumberFormatUtil {
         );
     }
 
-    internal virtual void TestFormatOfRealValues() {
+    [Fact]
+    public void TestFormatOfRealValues() {
         JavaAssertions.Equal(3, NumberFormatUtil.FormatFloatFast(0.7F, 5, this.buffer), null);
         JavaAssertions.Equal(
             new byte[] { unchecked((byte)'0'), unchecked((byte)'.'), unchecked((byte)'7') },
@@ -150,7 +153,8 @@ public class TestNumberFormatUtil {
         );
     }
 
-    internal virtual void TestFormatOfRealValuesReturnsMinusOneIfItCannotBeFormatted() {
+    [Fact]
+    public void TestFormatOfRealValuesReturnsMinusOneIfItCannotBeFormatted() {
         JavaAssertions.Equal(
             -1,
             NumberFormatUtil.FormatFloatFast(float.NaN, 5, this.buffer),
@@ -178,7 +182,8 @@ public class TestNumberFormatUtil {
         );
     }
 
-    internal virtual void TestRoundingUp() {
+    [Fact]
+    public void TestRoundingUp() {
         JavaAssertions.Equal(1, NumberFormatUtil.FormatFloatFast(0.999999F, 5, this.buffer), null);
         JavaAssertions.Equal(
             new byte[] { unchecked((byte)'1') },
@@ -204,7 +209,8 @@ public class TestNumberFormatUtil {
         );
     }
 
-    internal virtual void TestRoundingDown() {
+    [Fact]
+    public void TestRoundingDown() {
         JavaAssertions.Equal(4, NumberFormatUtil.FormatFloatFast(0.994F, 2, this.buffer), null);
         JavaAssertions.Equal(
             new byte[] {
@@ -218,7 +224,8 @@ public class TestNumberFormatUtil {
         );
     }
 
-    internal virtual void TestFormattingInRange() {
+    [Fact]
+    public void TestFormattingInRange() {
         var minVal = JavaCompat.JavaBigDecimalParse("-10");
         var maxVal = JavaCompat.JavaBigDecimalParse("10");
         var maxDelta = JavaCompat.JavaBigDecimalZero();
@@ -263,47 +270,5 @@ public class TestNumberFormatUtil {
                 }
             }
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3093506304_120fd52411c0f850() {
-        try {
-            TestFormatOfIntegerValues();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2053263200_2938ed684c0496b1() {
-        try {
-            TestFormatOfRealValues();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3160067893_14fdd4f848ef3c70() {
-        try {
-            TestFormatOfRealValuesReturnsMinusOneIfItCannotBeFormatted();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4137030017_d0239b95ce1d9647() {
-        try {
-            TestFormattingInRange();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0479711240_17a36766aaa96515() {
-        try {
-            TestRoundingDown();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1296587649_11d8f0cc95022676() {
-        try {
-            TestRoundingUp();
-        } finally { }
     }
 }

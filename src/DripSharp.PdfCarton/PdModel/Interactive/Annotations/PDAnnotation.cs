@@ -16,7 +16,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 
-public abstract class PDAnnotation : COSObjectable {
+public abstract class PDAnnotation : ICOSObjectable {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDAnnotation));
 
     const int FLAG_INVISIBLE = 1 << 0;
@@ -347,5 +347,5 @@ public abstract class PDAnnotation : COSObjectable {
 
     public virtual void ConstructAppearances() { }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

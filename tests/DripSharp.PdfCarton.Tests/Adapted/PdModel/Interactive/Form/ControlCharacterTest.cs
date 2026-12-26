@@ -5,10 +5,11 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
-public class ControlCharacterTest {
+public class ControlCharacterTest : System.IDisposable {
     static readonly JavaFile IN_DIR = Support.TestFile(
         Support.TestPath("pdfbox", "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form")
     );
@@ -19,18 +20,28 @@ public class ControlCharacterTest {
 
     PDAcroForm acroForm = null;
 
+    public ControlCharacterTest() {
+        SetUp();
+    }
+
+    public void Dispose() {
+        TearDown();
+    }
+
     internal virtual void SetUp() {
         this.document =
             Loader.LoadPDF(JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF)));
         this.acroForm = this.document.DocumentCatalog.AcroForm;
     }
 
-    internal virtual void CharacterNUL() {
+    [Fact]
+    public void CharacterNUL() {
         var field = this.acroForm.GetField("pdfbox-nul");
         JavaAssertions.Throws<ArgumentException>(() => field.SetValue("NUL\u0000NUL"), null);
     }
 
-    internal virtual void CharacterTAB() {
+    [Fact]
+    public void CharacterTAB() {
         var field = this.acroForm.GetField("pdfbox-tab");
         field.SetValue("TAB\tTAB");
         var pdfboxValues = TestUtils.GetStringsFromStream(field);
@@ -49,7 +60,9 @@ public class ControlCharacterTest {
         );
     }
 
-    internal virtual void TestCharacter(string nameSuffix, string value) {
+    [Theory]
+    [MemberData(nameof(TestCharacterData))]
+    public void TestCharacter(string nameSuffix, string value) {
         var field = this.acroForm.GetField(Support.TestPath("pdfbox", $"pdfbox-{nameSuffix}"));
         field.SetValue(Support.TestPath("pdfbox", value));
         var pdfboxValues = TestUtils.GetStringsFromStream(field);
@@ -63,44 +76,13 @@ public class ControlCharacterTest {
         this.document.Dispose();
     }
 
-    public static IEnumerable<object[]> __Data_8f5dc964ef4a6e4b() {
+    public static IEnumerable<object[]> TestCharacterData() {
         foreach (var value in ProvideParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
                 Support.TheoryArgument<string>(row[1]),
             };
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0704264092_884f30feca53a082() {
-        SetUp();
-        try {
-            CharacterNUL();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0704269228_e1fe5b9d0751e775() {
-        SetUp();
-        try {
-            CharacterTAB();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_8f5dc964ef4a6e4b))]
-    public void __Upstream_0086416055_4f58d71ca02252d6(string nameSuffix, string value) {
-        SetUp();
-        try {
-            TestCharacter(nameSuffix, value);
-        } finally {
-            TearDown();
         }
     }
 }

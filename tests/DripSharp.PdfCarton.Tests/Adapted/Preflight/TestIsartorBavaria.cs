@@ -8,15 +8,24 @@ using DripSharp.PdfCarton.Preflight.Parser;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Preflight;
 
-public class TestIsartorBavaria {
+public class TestIsartorBavaria : System.IDisposable {
     const string FILTER_FILE = "isartor.filter";
 
     const string SKIP_BAVARIA = "skip-bavaria";
 
     static Stream isartorResultFile = null;
+
+    public TestIsartorBavaria() {
+        BeforeClass();
+    }
+
+    public void Dispose() {
+        AfterClass();
+    }
 
     public static ICollection<object[]> InitializeParameters() {
         var filter = JavaCompat.GetProperty(Support.TestPath("preflight", FILTER_FILE));
@@ -203,7 +212,7 @@ public class TestIsartorBavaria {
         }
     }
 
-    public static IEnumerable<object[]> __Data_9c788505e29ff02f() {
+    public static IEnumerable<object[]> ValidateData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -213,14 +222,10 @@ public class TestIsartorBavaria {
         }
     }
 
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_9c788505e29ff02f))]
-    public void __Upstream_0726210838_e963237d370e4404(object file, ISet<string> expectedErrorSet) {
-        BeforeClass();
-        try {
-            Validate(Support.ToJavaFile(file), expectedErrorSet);
-        } finally {
-            AfterClass();
-        }
-    }
+    [Theory]
+    [MemberData(nameof(ValidateData))]
+    public void ValidatePath(
+        object file,
+        ISet<string> expectedErrorSet
+    ) { Validate(Support.ToJavaFile(file), expectedErrorSet); }
 }

@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
 
-public class PDThread : COSObjectable {
+public class PDThread : ICOSObjectable {
     readonly COSDictionary thread = null;
 
     public PDThread(COSDictionary t) {
@@ -45,5 +45,5 @@ public class PDThread : COSObjectable {
         }
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

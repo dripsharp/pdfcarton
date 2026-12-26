@@ -133,7 +133,7 @@ static class Program {
                 array.Get(0) is COSObject,
                 ReferenceEquals(array.GetObject(0), indirect),
                 array.IndexOfObject(indirect),
-                ((COSUpdateInfo)array).IsNeedToBeUpdated
+                ((ICOSUpdateInfo)array).IsNeedToBeUpdated
             )
         );
 
@@ -151,7 +151,7 @@ static class Program {
                 dictionary.ContainsKey(COSName.Count),
                 ReferenceEquals((COSDictionary)dictionary.GetObjectFromPath("A/\\[0\\]"), indirect),
                 dictionary.GetString(COSName.Title),
-                ((COSUpdateInfo)dictionary).IsNeedToBeUpdated
+                ((ICOSUpdateInfo)dictionary).IsNeedToBeUpdated
             )
         );
 
@@ -506,7 +506,7 @@ static class Program {
         var incremental = Path.Combine(exchange, implementation + "-incremental.pdf");
         using (var document = Loader.LoadPDF(new FileInfo(full))) {
             document.DocumentInformation.Title = "incremental";
-            ((COSUpdateInfo)document.DocumentInformation.COSObject).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)document.DocumentInformation.COSObject).IsNeedToBeUpdated = true;
             using var output = File.Create(incremental);
             document.SaveIncremental(output);
         }

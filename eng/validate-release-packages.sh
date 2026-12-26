@@ -109,7 +109,7 @@ using (var input = new RandomAccessReadBuffer(new byte[] { 1, 254, 3, 4 }))
     Require(input.Read() == 1, "IO initial read behavior failed.");
     Require(input.Read() == 254, "IO unsigned read behavior failed.");
     input.Seek(2);
-    using RandomAccessRead view = input.CreateView(2, 2);
+    using IRandomAccessRead view = input.CreateView(2, 2);
     Require(view.Read() == 3 && view.Read() == 4, "IO view behavior failed.");
 }
 

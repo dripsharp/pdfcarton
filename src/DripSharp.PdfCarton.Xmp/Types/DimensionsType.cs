@@ -11,13 +11,13 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 
 [StructuredType("http://ns.adobe.com/xap/1.0/sType/Dimensions#", "stDim")]
 public class DimensionsType : AbstractStructuredType {
-    [PropertyType("Real", "Simple")]
+    [PropertyType(XmpType.Real, Cardinality.Simple)]
     public const string HKey = "h";
 
-    [PropertyType("Real", "Simple")]
+    [PropertyType(XmpType.Real, Cardinality.Simple)]
     public const string WKey = "w";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string UnitKey = "unit";
 
     public DimensionsType(XMPMetadata metadata) : base(metadata) { }

@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Fdf;
 
-public class FDFTemplate : COSObjectable {
+public class FDFTemplate : ICOSObjectable {
     readonly COSDictionary template = null;
 
     public FDFTemplate() {
@@ -52,5 +52,5 @@ public class FDFTemplate : COSObjectable {
         set => this.template.SetBoolean(COSName.Rename, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

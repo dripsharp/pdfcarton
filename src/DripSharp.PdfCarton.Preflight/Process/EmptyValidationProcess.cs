@@ -7,6 +7,6 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Preflight.Process;
 
-public class EmptyValidationProcess : ValidationProcess {
+public class EmptyValidationProcess : IValidationProcess {
     public virtual void Validate(PreflightContext context) { }
 }

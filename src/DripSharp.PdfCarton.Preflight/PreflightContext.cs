@@ -36,7 +36,7 @@ public class PreflightContext : IDisposable {
 
     PreflightPath validationPath = new PreflightPath();
 
-    readonly ISet<COSObjectable> processedSet = new HashSet<COSObjectable>();
+    readonly ISet<ICOSObjectable> processedSet = new HashSet<ICOSObjectable>();
 
     int? currentPageNumber = null;
 
@@ -117,11 +117,11 @@ public class PreflightContext : IDisposable {
         set => this.fileLen = value;
     }
 
-    public virtual void AddToProcessedSet(COSObjectable cos) {
+    public virtual void AddToProcessedSet(ICOSObjectable cos) {
         this.processedSet.Add(cos);
     }
 
-    public virtual bool IsInProcessedSet(COSObjectable cos) {
+    public virtual bool IsInProcessedSet(ICOSObjectable cos) {
         return this.processedSet.Contains(cos);
     }
 }

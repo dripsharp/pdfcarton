@@ -27,7 +27,7 @@ public class PDVisibleSigProperties {
     PDVisibleSignDesigner pdVisibleSignature = null;
 
     public virtual void BuildSignature() {
-        PDFTemplateBuilder builder = new PDVisibleSigBuilder();
+        IPDFTemplateBuilder builder = new PDVisibleSigBuilder();
         var creator = new PDFTemplateCreator(builder);
         VisibleSignature = creator.BuildPDF(PdVisibleSignature);
     }

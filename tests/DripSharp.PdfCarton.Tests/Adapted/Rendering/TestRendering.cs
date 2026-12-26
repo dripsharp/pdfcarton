@@ -5,6 +5,7 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Rendering;
 
@@ -47,7 +48,9 @@ public class TestRendering {
         );
     }
 
-    internal virtual void Render(string fileName) {
+    [Theory]
+    [MemberData(nameof(RenderData))]
+    public void Render(string fileName) {
         var file = JavaCompat.NewJavaFile(
             Support.TestPath("pdfbox", INPUT_DIR),
             Support.TestPath("pdfbox", fileName)
@@ -72,18 +75,10 @@ public class TestRendering {
         }
     }
 
-    public static IEnumerable<object[]> __Data_7d79ca178630efaa() {
+    public static IEnumerable<object[]> RenderData() {
         foreach (var value in DataSubset()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] { Support.TheoryArgument<string>(row[0]) };
         }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_7d79ca178630efaa))]
-    public void __Upstream_1212891542_5147fad8ad619184(string fileName) {
-        try {
-            Render(fileName);
-        } finally { }
     }
 }

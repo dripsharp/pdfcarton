@@ -249,16 +249,6 @@ sealed class JavaWeakReference<T> : JavaReference<T>
     }
 }
 
-[AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
-sealed class JavaEnumNameAttribute(string name) : Attribute {
-    internal string Name { get; } = name;
-}
-
-[AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
-sealed class JavaEnumOrdinalAttribute(int ordinal) : Attribute {
-    internal int Ordinal { get; } = ordinal;
-}
-
 sealed class JavaRuntime {
     static readonly JavaRuntime Instance = new();
 
@@ -1030,111 +1020,6 @@ static partial class JavaCompat {
             result = digits.Insert(decimalPosition, ".");
         }
         return negative ? "-" + result : result;
-    }
-
-    internal static string EnumName(object value) {
-        var field = EnumConstantField(value, out _);
-        if (field is not null) {
-            return field.GetCustomAttribute<JavaEnumNameAttribute>()?.Name ?? field.Name;
-        }
-        // A translated enum's ToString calls EnumName, so only values that are
-        // not translated enum constants may fall back to ToString.
-        if (!IsTranslatedEnum(value.GetType())) {
-            return value.ToString() ?? string.Empty;
-        }
-        throw new InvalidOperationException(
-            $"{value.GetType().FullName} is not a declared enum constant yet; its enum is still initializing."
-        );
-    }
-
-    internal static int EnumOrdinal(object value) {
-        var type = value.GetType();
-        if (type.IsEnum) {
-            return Convert.ToInt32(value, CultureInfo.InvariantCulture);
-        }
-        if (EnumOrdinals.TryGetValue(value, out var known)) {
-            return known.Value;
-        }
-        var field = EnumConstantField(value, out var constants);
-        if (field is null) {
-            throw new ArgumentException("Value is not a declared enum constant", nameof(value));
-        }
-        var ordinal = field.GetCustomAttribute<JavaEnumOrdinalAttribute>()?.Ordinal
-            ?? Array.IndexOf(constants, field);
-        EnumOrdinals.GetValue(value, _ => new StrongBox<int>(ordinal));
-        return ordinal;
-    }
-
-    // Ordinals of the constants asked about so far (keyed by reference):
-    // finding one takes reflection, and char strings ask for every operator.
-    static readonly ConditionalWeakTable<object, StrongBox<int>> EnumOrdinals = new();
-
-    // A constant with a body is an instance of a nested subclass that declares
-    // no constants, so the declaring enum is the nearest type in the value's
-    // base chain with a public static field holding the value.
-    static FieldInfo? EnumConstantField(object value, out FieldInfo[] constants) {
-        const BindingFlags flags = BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly;
-        for (
-            var type = value.GetType();
-            type is not null && type != typeof(object);
-            type = type.BaseType
-        ) {
-            var declaring = type;
-            constants = declaring
-                .GetFields(flags)
-                .Where(field => declaring.IsAssignableFrom(field.FieldType))
-                .OrderBy(field => field.MetadataToken)
-                .ToArray();
-            foreach (var field in constants) {
-                if (ReferenceEquals(field.GetValue(null), value)) {
-                    return field;
-                }
-            }
-        }
-        constants = Array.Empty<FieldInfo>();
-        return null;
-    }
-
-    static bool IsTranslatedEnum(Type type) {
-        const BindingFlags flags = BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly;
-        for (
-            var current = type;
-            current is not null && current != typeof(object);
-            current = current.BaseType
-        ) {
-            if (current.GetFields(flags).Any(field => field.IsDefined(typeof(JavaEnumNameAttribute), false))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    internal static T EnumValueOf<T>(string name) {
-        const BindingFlags flags = BindingFlags.Public | BindingFlags.Static;
-        var field = typeof(T)
-            .GetFields(flags)
-            .Where(candidate => typeof(T).IsAssignableFrom(candidate.FieldType))
-            .FirstOrDefault(candidate => string.Equals(
-                candidate.GetCustomAttribute<JavaEnumNameAttribute>()?.Name ?? candidate.Name,
-                name,
-                StringComparison.Ordinal
-            ));
-        return field?.GetValue(null) is T value
-            ? value
-            : throw new ArgumentException(
-                $"No enum constant {typeof(T).FullName}.{name}",
-                nameof(name)
-            );
-    }
-
-    internal static T[] EnumValues<T>() {
-        const BindingFlags flags = BindingFlags.Public | BindingFlags.Static;
-        return typeof(T)
-            .GetFields(flags)
-            .Where(field => typeof(T).IsAssignableFrom(field.FieldType))
-            .OrderBy(field => field.MetadataToken)
-            .Select(field => (T)field.GetValue(null)!)
-            .ToArray();
     }
 
     internal static int ReflectionFieldModifiers(FieldInfo field) {

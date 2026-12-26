@@ -8,6 +8,7 @@ using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
@@ -19,7 +20,8 @@ public class TestRadioButtons {
         )
     );
 
-    internal virtual void TestRadioButtonPDModel() {
+    [Fact]
+    public void TestRadioButtonPDModel() {
         using (var doc = new PDDocument()) {
             var form = new PDAcroForm(doc);
             var radioButton = new PDRadioButton(form);
@@ -78,7 +80,8 @@ public class TestRadioButtons {
         }
     }
 
-    internal virtual void TestPDFBox3656NotInUnison() {
+    [Fact]
+    public void TestPDFBox3656NotInUnison() {
         using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
             var acroForm = testPdf.DocumentCatalog.AcroForm;
             var field =
@@ -90,7 +93,8 @@ public class TestRadioButtons {
         }
     }
 
-    internal virtual void TestPDFBox3656ByValidExportValue() {
+    [Fact]
+    public void TestPDFBox3656ByValidExportValue() {
         using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
             var acroForm = testPdf.DocumentCatalog.AcroForm;
             var field =
@@ -109,7 +113,8 @@ public class TestRadioButtons {
         }
     }
 
-    internal virtual void TestPDFBox3656ByInvalidExportValue() {
+    [Fact]
+    public void TestPDFBox3656ByInvalidExportValue() {
         using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
             var acroForm = testPdf.DocumentCatalog.AcroForm;
             var field =
@@ -137,7 +142,8 @@ public class TestRadioButtons {
         }
     }
 
-    internal virtual void TestPDFBox3656ByValidIndex() {
+    [Fact]
+    public void TestPDFBox3656ByValidIndex() {
         using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
             var acroForm = testPdf.DocumentCatalog.AcroForm;
             var field =
@@ -156,7 +162,8 @@ public class TestRadioButtons {
         }
     }
 
-    internal virtual void TestPDFBox3656ByInvalidIndex() {
+    [Fact]
+    public void TestPDFBox3656ByInvalidIndex() {
         using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
             var acroForm = testPdf.DocumentCatalog.AcroForm;
             var field =
@@ -184,7 +191,8 @@ public class TestRadioButtons {
         }
     }
 
-    internal virtual void TestPDFBox4617IndexNoneSelected() {
+    [Fact]
+    public void TestPDFBox4617IndexNoneSelected() {
         using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
             var acroForm = testPdf.DocumentCatalog.AcroForm;
             var field =
@@ -197,7 +205,8 @@ public class TestRadioButtons {
         }
     }
 
-    internal virtual void TestPDFBox4617IndexForSetByOption() {
+    [Fact]
+    public void TestPDFBox4617IndexForSetByOption() {
         using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
             var acroForm = testPdf.DocumentCatalog.AcroForm;
             var field =
@@ -211,7 +220,8 @@ public class TestRadioButtons {
         }
     }
 
-    internal virtual void TestPDFBox4617IndexForSetByIndex() {
+    [Fact]
+    public void TestPDFBox4617IndexForSetByIndex() {
         using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
             var acroForm = testPdf.DocumentCatalog.AcroForm;
             var field =
@@ -230,7 +240,8 @@ public class TestRadioButtons {
         }
     }
 
-    internal virtual void TestPDFBox5831NumericValueForOpt() {
+    [Fact]
+    public void TestPDFBox5831NumericValueForOpt() {
         string sourceUrl =
             "https://issues.apache.org/jira/secure/attachment/13069137/AU_Erklaerung_final.pdf";
         using (var testPdf = Loader.LoadPDF(
@@ -280,7 +291,8 @@ public class TestRadioButtons {
         }
     }
 
-    internal virtual void TestPDFBox6178NonAsciiRadioButtonValue() {
+    [Fact]
+    public void TestPDFBox6178NonAsciiRadioButtonValue() {
         var pdfFile = Support.TestFile(Support.TestPath("pdfbox", "target/pdfs/PDFBOX-6178.pdf"));
         if (!File.Exists(pdfFile.FullName)) {
             return;
@@ -363,82 +375,5 @@ public class TestRadioButtons {
             }
         }
         return false;
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0493884524_ff5bd98cb58440ad() {
-        try {
-            TestPDFBox3656ByInvalidExportValue();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1046816353_a898c4854f2a4da0() {
-        try {
-            TestPDFBox3656ByInvalidIndex();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0155085511_1c9c1985e24833b7() {
-        try {
-            TestPDFBox3656ByValidExportValue();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3755875580_a4c6b239851da2d8() {
-        try {
-            TestPDFBox3656ByValidIndex();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0678697771_31bb2a0be5c0cdac() {
-        try {
-            TestPDFBox3656NotInUnison();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1456745635_5812cd1d82dbfd9d() {
-        try {
-            TestPDFBox4617IndexForSetByIndex();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2383544004_11d481556295ee60() {
-        try {
-            TestPDFBox4617IndexForSetByOption();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1202868946_82e0027eca3232c7() {
-        try {
-            TestPDFBox4617IndexNoneSelected();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1361097530_e81376033bb53d2f() {
-        try {
-            TestPDFBox5831NumericValueForOpt();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4270431791_6b384de466bb11f0() {
-        try {
-            TestPDFBox6178NonAsciiRadioButtonValue();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0835666458_f8f5b910bfda3331() {
-        try {
-            TestRadioButtonPDModel();
-        } finally { }
     }
 }

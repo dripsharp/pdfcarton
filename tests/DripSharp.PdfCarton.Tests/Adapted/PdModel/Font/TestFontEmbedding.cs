@@ -11,6 +11,7 @@ using DripSharp.PdfCarton.Tests;
 using DripSharp.PdfCarton.Text;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
@@ -23,15 +24,18 @@ public class TestFontEmbedding {
         Support.Mkdirs(OUT_DIR);
     }
 
-    internal virtual void TestCIDFontType2() {
+    [Fact]
+    public void TestCIDFontType2() {
         ValidateCIDFontType2(false);
     }
 
-    internal virtual void TestCIDFontType2Subset() {
+    [Fact]
+    public void TestCIDFontType2Subset() {
         ValidateCIDFontType2(true);
     }
 
-    internal virtual void TestCIDFontType2VerticalSubsetMonospace() {
+    [Fact]
+    public void TestCIDFontType2VerticalSubsetMonospace() {
         string text = "\u300CABC\u300D";
         string expectedExtractedtext = "\u300C\nA\nB\nC\n\u300D";
         var pdf = JavaCompat.NewJavaFile(OUT_DIR, Support.TestPath("pdfbox", "CIDFontType2VM.pdf"));
@@ -74,7 +78,8 @@ public class TestFontEmbedding {
         );
     }
 
-    internal virtual void TestCIDFontType2VerticalSubsetProportional() {
+    [Fact]
+    public void TestCIDFontType2VerticalSubsetProportional() {
         string text = "\u300CABC\u300D";
         string expectedExtractedtext = "\u300C\nA\nB\nC\n\u300D";
         var pdf = JavaCompat.NewJavaFile(OUT_DIR, Support.TestPath("pdfbox", "CIDFontType2VP.pdf"));
@@ -123,7 +128,8 @@ public class TestFontEmbedding {
         );
     }
 
-    internal virtual void TestBengali() {
+    [Fact]
+    public void TestBengali() {
         string BANGLA_TEXT_1 =
             "\u0986\u09AE\u09BF \u0995\u09CB\u09A8 \u09AA\u09A5\u09C7 \u0995\u09CD\u09B7\u09C0\u09B0\u09C7\u09B0 \u09B2\u0995\u09CD\u09B7\u09CD\u09AE\u09C0 \u09B7\u09A8\u09CD\u09A1 \u09AA\u09C1\u09A4\u09C1\u09B2 \u09B0\u09C1\u09AA\u09CB \u0997\u0999\u09CD\u0997\u09BE \u098B\u09B7\u09BF";
         string BANGLA_TEXT_2 =
@@ -170,7 +176,8 @@ public class TestFontEmbedding {
         var extracted = GetUnicodeText(pdf);
     }
 
-    internal virtual void TestDevanagari() {
+    [Fact]
+    public void TestDevanagari() {
         string DEVANAGARI_TEXT_0 =
             "\u092A\u094D\u0930\u0926\u0947\u0936 \u0917\u094D\u0930\u093E\u092E\u0940\u0923 \u0935\u094D\u092F\u0935\u0938\u093E\u092F\u093F\u0915, \u0932\u0915\u094D\u0937\u094D\u092E\u093F\u092A\u0924\u093F, \u0932\u0915\u094D\u0937\u093F\u0924, \u092E\u0915\u094D\u0916\u093F \u0909\u092A\u0932\u092C\u094D\u0927\u093F, \u092A\u094D\u0930\u0938\u093F\u0926\u094D\u0927\u093F";
         string DEVANAGARI_TEXT_1 =
@@ -222,7 +229,8 @@ public class TestFontEmbedding {
         var extracted = GetUnicodeText(pdf);
     }
 
-    internal virtual void TestDevanagari2() {
+    [Fact]
+    public void TestDevanagari2() {
         var pdf = JavaCompat.NewJavaFile(OUT_DIR, Support.TestPath("pdfbox", "Devanagari2.pdf"));
         using (var doc = new PDDocument()) {
             var page = new PDPage(PDRectangle.A4);
@@ -328,7 +336,8 @@ public class TestFontEmbedding {
         }
     }
 
-    internal virtual void TestGujarati() {
+    [Fact]
+    public void TestGujarati() {
         string GUJARATI_TEXT_0 =
             "\u0AA6\u0AB0\u0AC7\u0A95 \u0AB5\u0ACD\u0AAF\u0A95\u0ACD\u0AA4\u0ABF\u0AA8\u0AC7 \u0AB6\u0ABF\u0A95\u0ACD\u0AB7\u0AA3\u0AA8\u0ACB \u0A85\u0AA7\u0ABF\u0A95\u0ABE\u0AB0 \u0A9B\u0AC7";
         string GUJARATI_TEXT_1 =
@@ -380,7 +389,8 @@ public class TestFontEmbedding {
         var extracted = GetUnicodeText(pdf);
     }
 
-    internal virtual void TestMaxEntries() {
+    [Fact]
+    public void TestMaxEntries() {
         JavaFile file;
         string text;
         text = "\u3042\u3044\u3046\u3048\u304A\u304B\u304D\u304F\u3051\u3053\u3055\u3057\u3059\u305B\u305D\u305F\u3061\u3064\u3066\u3068\u306A\u306B\u306C\u306D\u306E\u306F\u3072\u3075\u3078\u307B\u307E\u307F\u3080\u3081\u3082\u3084\u3086\u3088\u3089\u308A\u308B\u308C\u308D\u308F\u3092\u3093\u30A2\u30A4\u30A6\u30A8\u30AA\u30AB\u30AD\u30AF\u30B1\u30B3\u30B5\u30B7\u30B9\u30BB\u30BD\u30BF\u30C1\u30C4\u30C6\u30C8\u30CA\u30CB\u30CC\u30CD\u30CE\u30CF\u30D2\u30D5\u30D8\u30DB\u30DE\u30DF\u30E0\u30E1\u30E2\u30E4\u30E6\u30E8\u30E9\u30EA\u30EB\u30EC\u30ED\u30EF\u30F2\u30F3\uFF11\uFF12\uFF13\uFF14\uFF15\uFF16\uFF17\uFF18";
@@ -412,7 +422,8 @@ public class TestFontEmbedding {
         JavaAssertions.Equal(text, JavaCompat.StringTrim(extracted), null);
     }
 
-    internal virtual void TestToUnicodePrefersUsedCodePoint() {
+    [Fact]
+    public void TestToUnicodePrefersUsedCodePoint() {
         int lowCp = -1;
         int highCp = -1;
         using (var ttf = new TTFParser().Parse(new RandomAccessReadBuffer(GetNotoCjk()))) {
@@ -460,7 +471,8 @@ public class TestFontEmbedding {
         );
     }
 
-    internal virtual void TestToUnicodeCjkAndRadicalLookAlike() {
+    [Fact]
+    public void TestToUnicodeCjkAndRadicalLookAlike() {
         int ideograph = 39135;
         int radical = 11997;
         using (var ttf = new TTFParser().Parse(new RandomAccessReadBuffer(GetNotoCjk()))) {
@@ -550,7 +562,8 @@ public class TestFontEmbedding {
         }
     }
 
-    internal virtual void TestReuseEmbeddedSubsettedFont() {
+    [Fact]
+    public void TestReuseEmbeddedSubsettedFont() {
         string text1 = "The quick brown fox";
         string text2 = "xof nworb kciuq ehT";
         var baos = new JavaByteArrayOutputStream();
@@ -619,21 +632,15 @@ public class TestFontEmbedding {
             IDictionary<int, int> gidToCid
         ) { }
 
-        static readonly bool __UpstreamBeforeAll;
-
-        static bool __RunUpstreamBeforeAll() {
-            SetUp();
-            return true;
-        }
-
         static TrueTypeEmbedderTester() {
-            __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+            SetUp();
         }
 
         readonly TestFontEmbedding outer;
     }
 
-    internal virtual void TestIsEmbeddingPermittedMultipleVersions() {
+    [Fact]
+    public void TestIsEmbeddingPermittedMultipleVersions() {
         using (var doc = new PDDocument()) {
             var cosDictionary = new COSDictionary();
             var input = Support.ResourceStream(
@@ -676,7 +683,8 @@ public class TestFontEmbedding {
         }
     }
 
-    internal virtual void TestSurrogatePairCharacter() {
+    [Fact]
+    public void TestSurrogatePairCharacter() {
         string message = "\uD867\uDE3D\uD867\uDE3D";
         var pdf = JavaCompat.NewJavaFile(OUT_DIR, Support.TestPath("pdfbox", "PDFBOX-5812.pdf"));
         JavaByteArrayOutputStream baos;
@@ -719,7 +727,8 @@ public class TestFontEmbedding {
         }
     }
 
-    internal virtual void TestSurrogatePairCharacterExceptionIsBmpCodePoint() {
+    [Fact]
+    public void TestSurrogatePairCharacterExceptionIsBmpCodePoint() {
         string message = "\u3042";
         using (var doc = new PDDocument()) {
             var page = new PDPage();
@@ -752,7 +761,8 @@ public class TestFontEmbedding {
         }
     }
 
-    internal virtual void TestSurrogatePairCharacterExceptionIsValidCodePoint() {
+    [Fact]
+    public void TestSurrogatePairCharacterExceptionIsValidCodePoint() {
         string message = "\uD867\uDE3D";
         using (var doc = new PDDocument()) {
             var page = new PDPage();
@@ -785,7 +795,8 @@ public class TestFontEmbedding {
         }
     }
 
-    internal virtual void TestEmbeddedFontWithZeroWidthChars() {
+    [Fact]
+    public void TestEmbeddedFontWithZeroWidthChars() {
         string text = "AAA\u200CBBB";
         var baos = new JavaByteArrayOutputStream();
         using (var document = new PDDocument()) {
@@ -829,188 +840,11 @@ public class TestFontEmbedding {
         }
     }
 
-    [Xunit.Fact]
-    public void __Upstream_1532229104_0dd5eb93453ec45f() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestBengali();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0720509885_6bd734d69b36b58e() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCIDFontType2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2548882495_14f8b2f96e45ad51() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCIDFontType2Subset();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0925378862_f07d1c778a55fcb6() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCIDFontType2VerticalSubsetMonospace();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4092567866_b44ec43e5e462d75() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCIDFontType2VerticalSubsetProportional();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4016339170_80a66211233c0d54() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestDevanagari();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4247430032_098837e102a1201d() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestDevanagari2();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4239234032_b56d5bad87cd21f7() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestEmbeddedFontWithZeroWidthChars();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1574174651_2a9630d6fb16af11() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestGujarati();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1498832360_3d1d750d682418a3() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestIsEmbeddingPermittedMultipleVersions();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1015836862_ddf0fdc8901b8040() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestMaxEntries();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4291873876_62ad8efed964bf9e() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestReuseEmbeddedSubsettedFont();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2317728937_2f187268d3077870() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSurrogatePairCharacter();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1022144814_6aff46a338444f7a() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSurrogatePairCharacterExceptionIsBmpCodePoint();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2839433367_47844f72da4cdd08() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSurrogatePairCharacterExceptionIsValidCodePoint();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0075874530_89899f68ad06b4e6() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestToUnicodeCjkAndRadicalLookAlike();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1132192851_01ac89a410e73405() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestToUnicodePrefersUsedCodePoint();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        SetUp();
-        return true;
-    }
-
     static TestFontEmbedding() {
         OUT_DIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output"));
         IN_DIR = Support.TestFile(
             Support.TestPath("pdfbox", "src/test/resources/org/apache/pdfbox/ttf")
         );
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        SetUp();
     }
 }

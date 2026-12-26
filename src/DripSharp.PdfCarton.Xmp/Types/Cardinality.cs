@@ -5,38 +5,16 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
-using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Xmp.Types;
 
-public sealed class Cardinality {
-    [JavaEnumName("Simple")]
-    [JavaEnumOrdinal(0)]
-    public static readonly Cardinality Simple = new Cardinality(false);
+public enum Cardinality {
+    Simple,
+    Bag,
+    Seq,
+    Alt,
+}
 
-    [JavaEnumName("Bag")]
-    [JavaEnumOrdinal(1)]
-    public static readonly Cardinality Bag = new Cardinality(true);
-
-    [JavaEnumName("Seq")]
-    [JavaEnumOrdinal(2)]
-    public static readonly Cardinality Seq = new Cardinality(true);
-
-    [JavaEnumName("Alt")]
-    [JavaEnumOrdinal(3)]
-    public static readonly Cardinality Alt = new Cardinality(true);
-
-    readonly bool array = default;
-
-    Cardinality(bool a) {
-        this.array = a;
-    }
-
-    public bool IsArray => this.array;
-
-    public static Cardinality[] Values() => JavaCompat.EnumValues<Cardinality>();
-
-    public static Cardinality ValueOf(string name) => JavaCompat.EnumValueOf<Cardinality>(name);
-
-    public override string ToString() => JavaCompat.EnumName(this);
+public static class CardinalityExtensions {
+    public static bool IsArray(this Cardinality cardinality) => cardinality != Cardinality.Simple;
 }

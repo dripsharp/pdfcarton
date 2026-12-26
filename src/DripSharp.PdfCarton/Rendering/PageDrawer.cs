@@ -78,7 +78,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
 
     int nestedHiddenOCGCount = default;
 
-    readonly RenderDestination destination = null;
+    readonly RenderDestination destination;
 
     readonly RenderingHints renderingHints = null;
 
@@ -264,7 +264,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
     void EndTextClip() {
         var state = GraphicsState;
         var renderingMode = state.TextState.RenderingMode;
-        if (renderingMode.IsClip && this.textClippings.Count > 0) {
+        if (renderingMode.IsClip() && this.textClippings.Count > 0) {
             var path = PathHelpers.CreatePath(PathIterator.WIND_NON_ZERO, this.textClippings.Count);
             JavaCompat.ForEach(
                 this.textClippings,
@@ -284,7 +284,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
     ) {
         var at = textRenderingMatrix.CreateAffineTransform();
         DrawingHelpers.ConcatenateInPlace(ref at, font.FontMatrix.CreateAffineTransform());
-        var vectorFont = (PDVectorFont)font;
+        var vectorFont = (IPDVectorFont)font;
         var cache = JavaCompat.MapGet(this.glyphCaches, font);
         if (cache == null) {
             cache = new GlyphCache(vectorFont);
@@ -314,13 +314,13 @@ public class PageDrawer : PDFGraphicsStreamEngine {
             }
             object glyph = PathHelpers.CreateTransformedShape(at, path);
             if (IsContentRendered) {
-                if (renderingMode.IsFill) {
+                if (renderingMode.IsFill()) {
                     this.graphics.Composite = state.NonStrokingJavaComposite;
                     this.graphics.Paint = NonStrokingPaint;
                     SetClip();
                     this.graphics.Fill(glyph);
                 }
-                if (renderingMode.IsStroke) {
+                if (renderingMode.IsStroke()) {
                     this.graphics.Composite = state.StrokingJavaComposite;
                     this.graphics.Paint = StrokingPaint;
                     this.graphics.Stroke = Stroke;
@@ -328,7 +328,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                     this.graphics.Draw(glyph);
                 }
             }
-            if (renderingMode.IsClip) {
+            if (renderingMode.IsClip()) {
                 this.textClippings.Add(glyph);
             }
         }
@@ -705,7 +705,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         return linePath;
     }
 
-    public override void DrawImage(PDImage pdImage) {
+    public override void DrawImage(IPDImage pdImage) {
         if (pdImage is PDImageXObject && IsHiddenOCG(((PDImageXObject)pdImage).OptionalContent)) {
             return;
         }
@@ -845,7 +845,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         }
     }
 
-    protected internal virtual int GetSubsampling(PDImage pdImage, SKMatrix at) {
+    protected internal virtual int GetSubsampling(IPDImage pdImage, SKMatrix at) {
         var scale =
             Math.Abs(DrawingHelpers.Determinant(at) * DrawingHelpers.Determinant(this.xform));
         var imageWidth = pdImage.Width;
@@ -880,7 +880,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         return this.scaledImage;
     }
 
-    void DrawBufferedImage(PDImage pdImage, Bitmap image, SKMatrix at) {
+    void DrawBufferedImage(IPDImage pdImage, Bitmap image, SKMatrix at) {
         var originalTransform = this.graphics.Transform;
         var imageTransform = at;
         var width = DrawingHelpers.GetImageWidth(image);

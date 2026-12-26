@@ -12,7 +12,7 @@ namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 class RelationalOperators {
     RelationalOperators() { }
 
-    internal class Eq : Operator {
+    internal class Eq : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             var op2 = stack.Pop();
@@ -29,7 +29,7 @@ class RelationalOperators {
         }
     }
 
-    internal abstract class AbstractNumberComparisonOperator : Operator {
+    internal abstract class AbstractNumberComparisonOperator : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             var num2 = stack.Pop();

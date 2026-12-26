@@ -8,9 +8,9 @@
 namespace DripSharp.PdfCarton.IO;
 
 public class RandomAccessOutputStream : OutputStream {
-    readonly RandomAccessWrite writer = null;
+    readonly IRandomAccessWrite writer = null;
 
-    public RandomAccessOutputStream(RandomAccessWrite writer) {
+    public RandomAccessOutputStream(IRandomAccessWrite writer) {
         this.writer = writer;
     }
 

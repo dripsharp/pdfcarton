@@ -16,7 +16,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
-public sealed class PDXFAResource : COSObjectable {
+public sealed class PDXFAResource : ICOSObjectable {
     readonly COSBase xfa = null;
 
     public PDXFAResource(COSBase xfaBase) {

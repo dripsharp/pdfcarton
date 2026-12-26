@@ -186,7 +186,7 @@ public sealed class JPEGFactory {
         );
         var awtAlphaImage = GetAlphaImage(image);
         if (awtAlphaImage != null) {
-            PDImage xAlpha = CreateFromImage(document, awtAlphaImage, quality);
+            IPDImage xAlpha = CreateFromImage(document, awtAlphaImage, quality);
             pdImage.COSObject.SetItem(COSName.Smask, xAlpha);
         }
         return pdImage;

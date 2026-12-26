@@ -10,13 +10,13 @@ using System.Collections.Generic;
 namespace DripSharp.PdfCarton.Cos;
 
 public class COSUpdateState {
-    readonly COSUpdateInfo updateInfo = null;
+    readonly ICOSUpdateInfo updateInfo = null;
 
     COSDocumentState originDocumentState = null;
 
     bool updated = false;
 
-    public COSUpdateState(COSUpdateInfo updateInfo) {
+    public COSUpdateState(ICOSUpdateInfo updateInfo) {
         this.updateInfo = updateInfo;
     }
 
@@ -31,7 +31,7 @@ public class COSUpdateState {
         if (this.updateInfo is COSDictionary) {
             var dictionary = (COSDictionary)this.updateInfo;
             foreach (var entry in dictionary.Items) {
-                if (entry.Value is COSUpdateInfo child) {
+                if (entry.Value is ICOSUpdateInfo child) {
                     child.UpdateState.SetOriginDocumentState(originDocumentState, dereferencing);
                 }
             }
@@ -39,7 +39,7 @@ public class COSUpdateState {
             if (this.updateInfo is COSArray) {
                 var array = (COSArray)this.updateInfo;
                 for (int i = 0; i < array.Count; i++) {
-                    if (array.Get(i) is COSUpdateInfo child) {
+                    if (array.Get(i) is ICOSUpdateInfo child) {
                         child.UpdateState.SetOriginDocumentState(
                             originDocumentState,
                             dereferencing
@@ -51,8 +51,8 @@ public class COSUpdateState {
                     var @object = (COSObject)this.updateInfo;
                     if (@object.IsDereferenced) {
                         var reference = @object.GetObject();
-                        if (reference is COSUpdateInfo) {
-                            ((COSUpdateInfo)reference).UpdateState.SetOriginDocumentState(
+                        if (reference is ICOSUpdateInfo) {
+                            ((ICOSUpdateInfo)reference).UpdateState.SetOriginDocumentState(
                                 originDocumentState,
                                 dereferencing
                             );
@@ -85,8 +85,8 @@ public class COSUpdateState {
 
     internal virtual void Update(COSBase child) {
         Update();
-        if (child is COSUpdateInfo) {
-            ((COSUpdateInfo)child).UpdateState.OriginDocumentState = this.originDocumentState;
+        if (child is ICOSUpdateInfo) {
+            ((ICOSUpdateInfo)child).UpdateState.OriginDocumentState = this.originDocumentState;
         }
     }
 
@@ -100,15 +100,15 @@ public class COSUpdateState {
             return;
         }
         foreach (var child in children) {
-            if (child is COSUpdateInfo) {
-                ((COSUpdateInfo)child).UpdateState.OriginDocumentState = this.originDocumentState;
+            if (child is ICOSUpdateInfo) {
+                ((ICOSUpdateInfo)child).UpdateState.OriginDocumentState = this.originDocumentState;
             }
         }
     }
 
     internal virtual void DereferenceChild(COSBase child) {
-        if (child is COSUpdateInfo) {
-            ((COSUpdateInfo)child).UpdateState.SetOriginDocumentState(
+        if (child is ICOSUpdateInfo) {
+            ((ICOSUpdateInfo)child).UpdateState.SetOriginDocumentState(
                 this.originDocumentState,
                 true
             );

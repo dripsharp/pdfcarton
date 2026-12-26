@@ -6,11 +6,13 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdfParser;
 
 public class EndstreamFilterStreamTest {
-    internal virtual void TestEndstreamFilterStream() {
+    [Fact]
+    public void TestEndstreamFilterStream() {
         var feos = new EndstreamFilterStream();
         var tab1 = new byte[] { (byte)1, (byte)2, (byte)3, (byte)4 };
         var tab2 = new byte[] {
@@ -151,7 +153,8 @@ public class EndstreamFilterStreamTest {
         JavaAssertions.Equal((long)expectedResult5.Length, feos.CalculateLength(), null);
     }
 
-    internal virtual void TestPDFBox2079EmbeddedFile() {
+    [Fact]
+    public void TestPDFBox2079EmbeddedFile() {
         using (var doc = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
                 Support.TestPath("pdfbox", "src/test/resources/org/apache/pdfbox/pdfparser"),
@@ -174,19 +177,5 @@ public class EndstreamFilterStreamTest {
             }
             JavaAssertions.Equal((long)17660, f.Length, null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3414365025_6f7e1572ca709527() {
-        try {
-            TestEndstreamFilterStream();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0249735569_9bbaa4ee5f9e2a89() {
-        try {
-            TestPDFBox2079EmbeddedFile();
-        } finally { }
     }
 }

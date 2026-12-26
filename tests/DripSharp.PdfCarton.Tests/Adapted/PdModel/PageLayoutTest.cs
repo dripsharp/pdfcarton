@@ -2,40 +2,36 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
-using DripSharp.PdfCarton.Tests;
-using DripSharp.Runtime;
-using DripSharp.Testing;
+using DripSharp.PdfCarton.Cos;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel;
 
 public class PageLayoutTest {
-    internal virtual void TestValues() {
-        var pageLayoutSet = JavaCompat.EnumSetNoneOf<PageLayout>(typeof(PageLayout));
-        ISet<string> stringSet = new HashSet<string>();
-        foreach (var pl in PageLayout.Values()) {
-            var s = pl.StringValue;
-            stringSet.Add(s);
-            pageLayoutSet.Add(PageLayout.FromString(Support.TestPath("pdfbox", s)));
-        }
-        JavaAssertions.Equal(PageLayout.Values().Length, pageLayoutSet.Count, null);
-        JavaAssertions.Equal(PageLayout.Values().Length, stringSet.Count, null);
+    [Theory]
+    [InlineData("SinglePage", PageLayout.SinglePage)]
+    [InlineData("OneColumn", PageLayout.OneColumn)]
+    [InlineData("TwoColumnLeft", PageLayout.TwoColumnLeft)]
+    [InlineData("TwoColumnRight", PageLayout.TwoColumnRight)]
+    [InlineData("TwoPageLeft", PageLayout.TwoPageLeft)]
+    [InlineData("TwoPageRight", PageLayout.TwoPageRight)]
+    public void ReadsAndWritesNames(string name, PageLayout layout) {
+        using var document = new PDDocument();
+        var catalog = document.DocumentCatalog;
+        catalog.PageLayout = layout;
+        Assert.Equal(name, catalog.COSObject.GetNameAsString(COSName.PageLayout));
+        Assert.Equal(layout, catalog.PageLayout);
     }
 
-    internal virtual void FromStringInputNotNullOutputIllegalArgumentException() {
-        JavaAssertions.Throws<ArgumentException>(() => PageLayout.FromString("SinglePag"), null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3325848072_c122ab2b2aee7668() {
-        try {
-            FromStringInputNotNullOutputIllegalArgumentException();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3943405652_2ee212001a38e9c3() {
-        try {
-            TestValues();
-        } finally { }
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("SinglePag")]
+    [InlineData("2")]
+    public void OtherNamesAreSinglePage(string name) {
+        using var document = new PDDocument();
+        var catalog = document.DocumentCatalog;
+        catalog.COSObject.SetName(COSName.PageLayout, name);
+        Assert.Equal(PageLayout.SinglePage, catalog.PageLayout);
     }
 }

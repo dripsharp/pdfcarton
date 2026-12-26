@@ -7,6 +7,7 @@ using DripSharp.PdfCarton.Tests;
 using DripSharp.PdfCarton.Xmp.Types;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp;
 
@@ -33,7 +34,9 @@ public class TestValidatePermitedMetadata {
         return @params;
     }
 
-    internal virtual void CheckExistence(string @namespace, string preferred, string fieldname) {
+    [Theory]
+    [MemberData(nameof(CheckExistenceData))]
+    public void CheckExistence(string @namespace, string preferred, string fieldname) {
         var xmpmd = new XMPMetadata();
         var mapping = new TypeMapping(xmpmd);
         var factory = mapping.GetSchemaFactory(Support.TestPath("xmpbox", @namespace));
@@ -52,7 +55,7 @@ public class TestValidatePermitedMetadata {
                 | BindingFlags.NonPublic
                 | BindingFlags.DeclaredOnly
         )) {
-            var ptype = JavaCompat.FieldGetAnnotation<PropertyType>(dfield, typeof(PropertyType));
+            var ptype = JavaCompat.FieldGetAnnotation<IPropertyType>(dfield, typeof(IPropertyType));
             if (ptype != null) {
                 if (JavaCompat.Equals(typeof(string), dfield.FieldType)) {
                     var value = (string)dfield.GetValue(clz);
@@ -76,7 +79,7 @@ public class TestValidatePermitedMetadata {
         JavaAssertions.True(found, Support.TestPath("xmpbox", msg));
     }
 
-    public static IEnumerable<object[]> __Data_071c0541a8bc3d8a() {
+    public static IEnumerable<object[]> CheckExistenceData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -85,17 +88,5 @@ public class TestValidatePermitedMetadata {
                 Support.TheoryArgument<string>(row[2]),
             };
         }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_071c0541a8bc3d8a))]
-    public void __Upstream_2608205338_b66d1360c0f4a5ea(
-        string @namespace,
-        string preferred,
-        string fieldname
-    ) {
-        try {
-            CheckExistence(@namespace, preferred, fieldname);
-        } finally { }
     }
 }

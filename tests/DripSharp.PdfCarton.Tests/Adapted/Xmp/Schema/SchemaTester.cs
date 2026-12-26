@@ -17,9 +17,9 @@ class SchemaTester : AbstractTypeTester {
 
     readonly string fieldName = null;
 
-    readonly Types.Types type = null;
+    readonly XmpType type;
 
-    readonly Cardinality cardinality = null;
+    readonly Cardinality cardinality;
 
     readonly TypeMapping typeMapping = null;
 
@@ -38,7 +38,7 @@ class SchemaTester : AbstractTypeTester {
         XMPMetadata metadata,
         Type schemaClass,
         string fieldName,
-        Types.Types type,
+        XmpType type,
         Cardinality card
     ) {
         this.metadata = metadata;
@@ -118,22 +118,19 @@ class SchemaTester : AbstractTypeTester {
         var schema = GetSchema();
         var value = GetJavaValue(this.type);
         var property = schema.InstanciateSimple(Support.TestPath("xmpbox", this.fieldName), value);
-        switch (JavaCompat.EnumOrdinal(this.cardinality)) {
-            case 2:
+        switch (this.cardinality) {
+            case Cardinality.Seq:
                 schema.AddUnqualifiedSequenceValue(
                     Support.TestPath("xmpbox", property.PropertyName),
                     property
                 );
                 break;
-            case 1:
+            case Cardinality.Bag:
                 schema.AddBagValue(Support.TestPath("xmpbox", property.PropertyName), property);
                 break;
             default:
                 throw new Exception(
-                    Support.TestPath(
-                        "xmpbox",
-                        $"Unexpected case in test : {JavaCompat.EnumName(this.cardinality)}"
-                    )
+                    Support.TestPath("xmpbox", $"Unexpected case in test : {this.cardinality}")
                 );
         }
         var qn = GetPropertyQualifiedName(Support.TestPath("xmpbox", this.fieldName));
@@ -188,7 +185,7 @@ class SchemaTester : AbstractTypeTester {
         var set = Support.ReflectMethod(
             this.schemaClass,
             Support.TestPath("xmpbox", setter),
-            this.type.ImplementingClass
+            this.type.GetImplementingClass()
         );
         set.Invoke(schema, new object?[] { asp });
         var stored =
@@ -198,7 +195,10 @@ class SchemaTester : AbstractTypeTester {
       this.fieldName))}Property";
         var get = Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getter));
         var result = get.Invoke(schema, new object?[] { });
-        JavaAssertions.True(this.type.ImplementingClass.IsAssignableFrom(result.GetType()), null);
+        JavaAssertions.True(
+            this.type.GetImplementingClass().IsAssignableFrom(result.GetType()),
+            null
+        );
         JavaAssertions.Equal(asp, result, null);
     }
 

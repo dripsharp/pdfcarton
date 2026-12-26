@@ -114,7 +114,7 @@ public abstract class Filter {
         return Math.Max(-1, Math.Min(JavaDeflater.BEST_COMPRESSION, compressionLevel));
     }
 
-    public static RandomAccessRead Decode(
+    public static IRandomAccessRead Decode(
         Stream encoded,
         IList<Filter> filterList,
         COSDictionary parameters,
@@ -125,7 +125,7 @@ public abstract class Filter {
     }
 
     /// <summary>Decodes an image, whose samples may need imageBytes more than other data.</summary>
-    internal static RandomAccessRead Decode(
+    internal static IRandomAccessRead Decode(
         Stream encoded,
         IList<Filter> filterList,
         COSDictionary parameters,

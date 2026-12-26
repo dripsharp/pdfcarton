@@ -15,7 +15,7 @@ public class InstructionSequence {
     // Either the name of an operator, or a value to push.
     readonly struct Instruction {
         internal readonly string Name;
-        internal readonly Operator Command;
+        internal readonly IOperator Command;
         internal readonly StackValue Value;
 
         internal Instruction(StackValue value) {
@@ -24,7 +24,7 @@ public class InstructionSequence {
             this.Value = value;
         }
 
-        internal Instruction(string name, Operator command) {
+        internal Instruction(string name, IOperator command) {
             this.Name = name;
             this.Command = command;
             this.Value = default;

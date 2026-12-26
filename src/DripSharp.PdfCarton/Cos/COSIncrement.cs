@@ -19,11 +19,11 @@ public class COSIncrement : IEnumerable<COSBase> {
 
     readonly ISet<COSObject> processedObjects = new HashSet<COSObject>();
 
-    readonly COSUpdateInfo incrementOrigin = null;
+    readonly ICOSUpdateInfo incrementOrigin = null;
 
     bool initialized = false;
 
-    public COSIncrement(COSUpdateInfo incrementOrigin) {
+    public COSIncrement(ICOSUpdateInfo incrementOrigin) {
         this.incrementOrigin = incrementOrigin;
     }
 
@@ -56,10 +56,10 @@ public class COSIncrement : IEnumerable<COSBase> {
         bool childDemandsParentUpdate = false;
         foreach (var item in dictionary.Items) {
             var entry = item.Value;
-            if (entry is not COSUpdateInfo || Contains(entry)) {
+            if (entry is not ICOSUpdateInfo || Contains(entry)) {
                 continue;
             }
-            var updatableEntry = (COSUpdateInfo)entry;
+            var updatableEntry = (ICOSUpdateInfo)entry;
             var entryUpdateState = updatableEntry.UpdateState;
             UpdateDifferentOrigin(entryUpdateState);
             if (updatableEntry.IsNeedToBeUpdated
@@ -85,10 +85,10 @@ public class COSIncrement : IEnumerable<COSBase> {
         var updateState = array.UpdateState;
         var childDemandsParentUpdate = updateState.IsUpdated;
         foreach (var entry in array) {
-            if (entry is not COSUpdateInfo || Contains(entry)) {
+            if (entry is not ICOSUpdateInfo || Contains(entry)) {
                 continue;
             }
-            var entryUpdateState = ((COSUpdateInfo)entry).UpdateState;
+            var entryUpdateState = ((ICOSUpdateInfo)entry).UpdateState;
             UpdateDifferentOrigin(entryUpdateState);
             childDemandsParentUpdate = Collect(entry) || childDemandsParentUpdate;
         }
@@ -103,11 +103,11 @@ public class COSIncrement : IEnumerable<COSBase> {
         AddProcessedObject(@object);
         var updateState = @object.UpdateState;
         UpdateDifferentOrigin(updateState);
-        COSUpdateInfo actual = null;
+        ICOSUpdateInfo actual = null;
         if (updateState.IsUpdated || @object.IsDereferenced) {
             var @base = @object.GetObject();
-            if (@base is COSUpdateInfo) {
-                actual = (COSUpdateInfo)@base;
+            if (@base is ICOSUpdateInfo) {
+                actual = (ICOSUpdateInfo)@base;
             }
         }
         if (actual == null || Contains(actual.COSObject)) {
@@ -173,7 +173,7 @@ public class COSIncrement : IEnumerable<COSBase> {
         }
     }
 
-    internal virtual JavaIterator<COSBase> Iterator() {
+    internal virtual IJavaIterator<COSBase> Iterator() {
         return JavaCompat.Iterator(Objects);
     }
 

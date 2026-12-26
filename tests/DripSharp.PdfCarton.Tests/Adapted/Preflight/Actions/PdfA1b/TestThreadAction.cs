@@ -4,6 +4,7 @@
 #nullable disable
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Tests;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Preflight.Actions.PdfA1b;
 
@@ -16,12 +17,14 @@ public class TestThreadAction : AbstractTestAction {
         return action;
     }
 
-    internal virtual void Test() {
+    [Fact]
+    public void Test() {
         var action = CreateSubmitAction();
         Valid(action, true);
     }
 
-    internal virtual void TestMissingD() {
+    [Fact]
+    public void TestMissingD() {
         var action = CreateSubmitAction();
         action.RemoveItem(COSName.D);
         Valid(
@@ -31,7 +34,8 @@ public class TestThreadAction : AbstractTestAction {
         );
     }
 
-    internal virtual void TestInvalidD() {
+    [Fact]
+    public void TestInvalidD() {
         var action = CreateSubmitAction();
         action.SetBoolean(COSName.D, false);
         Valid(
@@ -39,26 +43,5 @@ public class TestThreadAction : AbstractTestAction {
             false,
             Support.TestPath("preflight", PreflightConstants.ErrorActionInvalidType)
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2151040146_2552b6493113b56f() {
-        try {
-            Test();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3485615071_d5be491943a1c826() {
-        try {
-            TestInvalidD();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1655022160_70e3e7047379f645() {
-        try {
-            TestMissingD();
-        } finally { }
     }
 }

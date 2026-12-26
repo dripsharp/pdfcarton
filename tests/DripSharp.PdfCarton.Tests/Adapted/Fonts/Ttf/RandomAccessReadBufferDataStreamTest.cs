@@ -7,11 +7,13 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class RandomAccessReadBufferDataStreamTest {
-    internal virtual void TestEOF() {
+    [Fact]
+    public void TestEOF() {
         var byteArray = new byte[10];
         var randomAccessReadBuffer = new RandomAccessReadBuffer(byteArray);
         using (var dataStream = new RandomAccessReadDataStream(randomAccessReadBuffer)) {
@@ -24,7 +26,8 @@ public class RandomAccessReadBufferDataStreamTest {
         }
     }
 
-    internal virtual void TestEOFUnsignedShort() {
+    [Fact]
+    public void TestEOFUnsignedShort() {
         var byteArray = new byte[3];
         var randomAccessReadBuffer = new RandomAccessReadBuffer(byteArray);
         using (var dataStream = new RandomAccessReadDataStream(randomAccessReadBuffer)) {
@@ -36,7 +39,8 @@ public class RandomAccessReadBufferDataStreamTest {
         }
     }
 
-    internal virtual void TestEOFUnsignedInt() {
+    [Fact]
+    public void TestEOFUnsignedInt() {
         var byteArray = new byte[5];
         var randomAccessReadBuffer = new RandomAccessReadBuffer(byteArray);
         using (var dataStream = new RandomAccessReadDataStream(randomAccessReadBuffer)) {
@@ -48,7 +52,8 @@ public class RandomAccessReadBufferDataStreamTest {
         }
     }
 
-    internal virtual void TestEOFUnsignedByte() {
+    [Fact]
+    public void TestEOFUnsignedByte() {
         var byteArray = new byte[2];
         var randomAccessReadBuffer = new RandomAccessReadBuffer(byteArray);
         using (var dataStream = new RandomAccessReadDataStream(randomAccessReadBuffer)) {
@@ -61,8 +66,9 @@ public class RandomAccessReadBufferDataStreamTest {
         }
     }
 
-    internal virtual void TestDoubleClose() {
-        RandomAccessRead randomAccessRead = new RandomAccessReadBufferedFile(
+    [Fact]
+    public void TestDoubleClose() {
+        IRandomAccessRead randomAccessRead = new RandomAccessReadBufferedFile(
             Support.TestPath("fontbox", "src/test/resources/ttf/LiberationSans-Regular.ttf")
         );
         var randomAccessReadDataStream = new RandomAccessReadDataStream(randomAccessRead);
@@ -70,7 +76,8 @@ public class RandomAccessReadBufferDataStreamTest {
         JavaAssertions.DoesNotThrow(randomAccessReadDataStream.Dispose, null);
     }
 
-    internal virtual void EnsureReadFinishes() {
+    [Fact]
+    public void EnsureReadFinishes() {
         JavaPath path =
             JavaCompat.createTempFile("apache-pdfbox", Support.TestPath("fontbox", ".dat"));
         using (Stream outputStream = new BufferedStream(JavaCompat.NewOutputStream(path))) {
@@ -82,7 +89,8 @@ public class RandomAccessReadBufferDataStreamTest {
             outputStream.Flush();
         }
         var readBuffer = new byte[2];
-        RandomAccessRead randomAccessRead = new RandomAccessReadBufferedFile(JavaCompat.NewJavaFile(path));
+        IRandomAccessRead randomAccessRead =
+            new RandomAccessReadBufferedFile(JavaCompat.NewJavaFile(path));
 
         using (var randomAccessReadDataStream = new RandomAccessReadDataStream(randomAccessRead)) {
             int amountRead;
@@ -95,7 +103,8 @@ public class RandomAccessReadBufferDataStreamTest {
         JavaCompat.DeleteIfExists(path);
     }
 
-    internal virtual void TestReadBuffer() {
+    [Fact]
+    public void TestReadBuffer() {
         JavaPath path =
             JavaCompat.createTempFile("apache-pdfbox", Support.TestPath("fontbox", ".dat"));
         using (Stream outputStream = new BufferedStream(JavaCompat.NewOutputStream(path))) {
@@ -106,7 +115,8 @@ public class RandomAccessReadBufferDataStreamTest {
             );
             outputStream.Flush();
         }
-        RandomAccessRead randomAccessRead = new RandomAccessReadBufferedFile(JavaCompat.NewJavaFile(path));
+        IRandomAccessRead randomAccessRead =
+            new RandomAccessReadBufferedFile(JavaCompat.NewJavaFile(path));
         var readBuffer = new byte[40];
         using (var randomAccessReadDataStream = new RandomAccessReadDataStream(randomAccessRead)) {
             int count = 4;
@@ -202,54 +212,5 @@ public class RandomAccessReadBufferDataStreamTest {
             );
         }
         JavaCompat.DeleteIfExists(path);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1446185877_199165a55921b3e2() {
-        try {
-            EnsureReadFinishes();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4139147445_f40005b9d69344d3() {
-        try {
-            TestDoubleClose();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0725001994_11c58d0a82f1ba4e() {
-        try {
-            TestEOF();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0576943559_cdcadb0649e61e9e() {
-        try {
-            TestEOFUnsignedByte();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2928111440_536128569874f648() {
-        try {
-            TestEOFUnsignedInt();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0720570269_534cbb6baace8b2a() {
-        try {
-            TestEOFUnsignedShort();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0447144872_061b5a01bc5c4e1c() {
-        try {
-            TestReadBuffer();
-        } finally { }
     }
 }

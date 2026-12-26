@@ -6,6 +6,7 @@ using DripSharp.PdfCarton.Tests;
 using DripSharp.PdfCarton.Xmp.Xml;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp;
 
@@ -21,12 +22,9 @@ public class TestXMPWithUndefinedSchemas {
         );
     }
 
-    internal virtual void Main(
-        string path,
-        string @namespace,
-        string propertyName,
-        string propertyValue
-    ) {
+    [Theory]
+    [MemberData(nameof(MainData))]
+    public void Main(string path, string @namespace, string propertyName, string propertyValue) {
         var builder = new DomXmpParser();
         builder.IsStrictParsing = false;
         XMPMetadata rxmp;
@@ -69,7 +67,7 @@ public class TestXMPWithUndefinedSchemas {
         );
     }
 
-    public static IEnumerable<object[]> __Data_0027e67377d2e607() {
+    public static IEnumerable<object[]> MainData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -79,18 +77,5 @@ public class TestXMPWithUndefinedSchemas {
                 Support.TheoryArgument<string>(row[3]),
             };
         }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_0027e67377d2e607))]
-    public void __Upstream_2150827449_b12f06de62e0acfb(
-        string path,
-        string @namespace,
-        string propertyName,
-        string propertyValue
-    ) {
-        try {
-            Main(path, @namespace, propertyName, propertyValue);
-        } finally { }
     }
 }

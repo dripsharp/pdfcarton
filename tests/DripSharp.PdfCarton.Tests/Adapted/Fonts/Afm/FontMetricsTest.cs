@@ -5,11 +5,13 @@
 using DripSharp.PdfCarton.Fonts.Util;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Afm;
 
 public class FontMetricsTest {
-    internal virtual void TestFontMetricsNames() {
+    [Fact]
+    public void TestFontMetricsNames() {
         var fontMetrics = new FontMetrics();
         fontMetrics.FontName = "fontName";
         fontMetrics.FamilyName = "familyName";
@@ -31,7 +33,8 @@ public class FontMetricsTest {
         );
     }
 
-    internal virtual void TestFontMetricsSimpleValues() {
+    [Fact]
+    public void TestFontMetricsSimpleValues() {
         var fontMetrics = new FontMetrics();
         fontMetrics.AFMVersion = 4.3F;
         fontMetrics.Weight = "weight";
@@ -73,7 +76,8 @@ public class FontMetricsTest {
         JavaAssertions.True(fontMetrics.IsFixedPitch, null);
     }
 
-    internal virtual void TestFontMetricsComplexValues() {
+    [Fact]
+    public void TestFontMetricsComplexValues() {
         var fontMetrics = new FontMetrics();
         fontMetrics.FontBBox = new BoundingBox(10, 20, 30, 40);
         fontMetrics.VVector = new float[] { 10, 20 };
@@ -88,7 +92,8 @@ public class FontMetricsTest {
         JavaAssertions.Equal((float)40, fontMetrics.CharWidth[1], null, (float)0);
     }
 
-    internal virtual void TestMetricSets() {
+    [Fact]
+    public void TestMetricSets() {
         var fontMetrics = new FontMetrics();
         fontMetrics.MetricSets = 1;
         JavaAssertions.Equal(1, fontMetrics.MetricSets, null);
@@ -96,7 +101,8 @@ public class FontMetricsTest {
         JavaAssertions.Throws<ArgumentException>(() => fontMetrics.MetricSets = 3, null);
     }
 
-    internal virtual void TestCharMetrics() {
+    [Fact]
+    public void TestCharMetrics() {
         var fontMetrics = new FontMetrics();
         JavaAssertions.Equal(0, fontMetrics.CharMetrics.Count, null);
         var charMetric = new CharMetric();
@@ -109,7 +115,8 @@ public class FontMetricsTest {
         );
     }
 
-    internal virtual void TestComposites() {
+    [Fact]
+    public void TestComposites() {
         var fontMetrics = new FontMetrics();
         JavaAssertions.Equal(0, fontMetrics.Composites.Count, null);
         var composite = new Composite("name");
@@ -122,7 +129,8 @@ public class FontMetricsTest {
         );
     }
 
-    internal virtual void TestKernData() {
+    [Fact]
+    public void TestKernData() {
         var fontMetrics = new FontMetrics();
         JavaAssertions.Equal(0, fontMetrics.KernPairs.Count, null);
         var kernPair = new KernPair("first", "second", 10, 20);
@@ -160,7 +168,8 @@ public class FontMetricsTest {
         );
     }
 
-    internal virtual void TestCharMetricDimensions() {
+    [Fact]
+    public void TestCharMetricDimensions() {
         var fontMetrics = new FontMetrics();
         JavaAssertions.Equal((float)0, fontMetrics.AverageCharacterWidth, null, 0.0F);
         var charMetric10 = new CharMetric();
@@ -190,61 +199,5 @@ public class FontMetricsTest {
         JavaAssertions.Equal(80.0F, fontMetrics.GetCharacterHeight("forty"), null, 0.0F);
         JavaAssertions.Equal(0.0F, fontMetrics.GetCharacterHeight("unknown"), null, 0.0F);
         JavaAssertions.Equal((float)25, fontMetrics.AverageCharacterWidth, null, 0.0F);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3561069765_1bfbda74ba98f3e7() {
-        try {
-            TestCharMetricDimensions();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0928885915_13ac2f8fcce28f88() {
-        try {
-            TestCharMetrics();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0990769406_0d05b82250443ad7() {
-        try {
-            TestComposites();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0178127760_ce555ae51da17a4e() {
-        try {
-            TestFontMetricsComplexValues();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3628379878_732f01d4d2f2e286() {
-        try {
-            TestFontMetricsNames();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1083189270_1652522fd5de55ab() {
-        try {
-            TestFontMetricsSimpleValues();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3174960274_20cb2d14231b918d() {
-        try {
-            TestKernData();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0822867027_811752a1741f29fd() {
-        try {
-            TestMetricSets();
-        } finally { }
     }
 }

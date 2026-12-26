@@ -5,17 +5,19 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Cos;
 
 public abstract class TestCOSNumber : TestCOSBase {
-    internal abstract void TestFloatValue();
+    public abstract void TestFloatValue();
 
-    internal abstract void TestIntValue();
+    public abstract void TestIntValue();
 
-    internal abstract void TestLongValue();
+    public abstract void TestLongValue();
 
-    internal virtual void TestGet() {
+    [Fact]
+    public void TestGet() {
         JavaAssertions.Equal(COSInteger.Zero, COSNumber.Get("0"), null);
         JavaAssertions.Equal(COSInteger.Zero, COSNumber.Get("-"), null);
         JavaAssertions.Equal(COSInteger.Zero, COSNumber.Get(Support.TestPath("pdfbox", ".")), null);
@@ -47,7 +49,8 @@ public abstract class TestCOSNumber : TestCOSBase {
         JavaAssertions.Throws<IOException>(() => COSNumber.Get("a"), null);
     }
 
-    internal virtual void TestLargeNumber() {
+    [Fact]
+    public void TestLargeNumber() {
         var cosNumber =
             COSNumber.Get(Support.TestPath("pdfbox", JavaCompat.StringValueOf(long.MaxValue)));
         JavaAssertions.True(cosNumber is COSInteger, null);
@@ -68,7 +71,8 @@ public abstract class TestCOSNumber : TestCOSBase {
         JavaAssertions.False(cosInteger.IsValid, null);
     }
 
-    internal virtual void TestInvalidNumber() {
+    [Fact]
+    public void TestInvalidNumber() {
         JavaAssertions.Throws<IOException>(() => COSNumber.Get("18446744073307F448448"), null);
     }
 

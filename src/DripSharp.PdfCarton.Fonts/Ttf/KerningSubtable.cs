@@ -37,7 +37,7 @@ public class KerningSubtable {
 
     bool crossStream = default;
 
-    PairData pairs = null;
+    IPairData pairs = null;
 
     internal KerningSubtable() { }
 
@@ -168,13 +168,13 @@ public class KerningSubtable {
         return (bits & mask) >> shift;
     }
 
-    internal interface PairData {
+    internal interface IPairData {
         public void Read(TTFDataStream data);
 
         public int GetKerning(int l, int r);
     }
 
-    internal class PairData0Format0 : IComparer<int[]>, PairData {
+    internal class PairData0Format0 : IComparer<int[]>, IPairData {
         internal int[][] pairs = null;
 
         public virtual void Read(TTFDataStream data) {

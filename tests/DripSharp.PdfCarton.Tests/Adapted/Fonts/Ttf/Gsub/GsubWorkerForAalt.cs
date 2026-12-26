@@ -10,14 +10,14 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
-public class GsubWorkerForAalt : GsubWorker {
+public class GsubWorkerForAalt : IGsubWorker {
     static readonly ILogger LOG = NullLogger.Instance;
 
     static readonly IList<string> FEATURES_IN_ORDER = JavaCompat.AsList("aalt");
 
-    readonly GsubData gsubData = null;
+    readonly IGsubData gsubData = null;
 
-    internal GsubWorkerForAalt(GsubData gsubData) {
+    internal GsubWorkerForAalt(IGsubData gsubData) {
         this.gsubData = gsubData;
     }
 
@@ -36,7 +36,7 @@ public class GsubWorkerForAalt : GsubWorker {
         return JavaCompat.UnmodifiableList(intermediateGlyphsFromGsub);
     }
 
-    IList<int> ApplyGsubFeature(ScriptFeature scriptFeature, IList<int> originalGlyphs) {
+    IList<int> ApplyGsubFeature(IScriptFeature scriptFeature, IList<int> originalGlyphs) {
         if (scriptFeature.AllGlyphIdsForSubstitution.Count == 0) {
             LOG.LogDebug(
                 "getAllGlyphIdsForSubstitution() for {ScriptFeatureName} is empty",
@@ -44,7 +44,7 @@ public class GsubWorkerForAalt : GsubWorker {
             );
             return originalGlyphs;
         }
-        GlyphArraySplitter glyphArraySplitter =
+        IGlyphArraySplitter glyphArraySplitter =
             new GlyphArraySplitterRegexImpl(scriptFeature.AllGlyphIdsForSubstitution);
         var tokens = glyphArraySplitter.Split(originalGlyphs);
         IList<int> gsubProcessedGlyphs = new List<int>();

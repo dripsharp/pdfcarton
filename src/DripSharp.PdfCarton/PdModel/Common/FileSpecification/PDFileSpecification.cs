@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.Cos;
 
 namespace DripSharp.PdfCarton.PdModel.Common.FileSpecification;
 
-public abstract class PDFileSpecification : COSObjectable {
+public abstract class PDFileSpecification : ICOSObjectable {
     public static PDFileSpecification CreateFS(COSBase @base) {
         PDFileSpecification retval = null;
         if (@base == null) { } else {

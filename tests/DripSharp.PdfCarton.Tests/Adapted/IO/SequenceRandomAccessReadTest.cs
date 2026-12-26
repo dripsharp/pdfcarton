@@ -5,11 +5,13 @@
 using System.Text;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.IO;
 
 public class SequenceRandomAccessReadTest {
-    internal virtual void TestCreateAndRead() {
+    [Fact]
+    public void TestCreateAndRead() {
         string input1 = "This is a test string number 1";
         var randomAccessReadBuffer1 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input1, Encoding.UTF8));
@@ -17,7 +19,7 @@ public class SequenceRandomAccessReadTest {
         var randomAccessReadBuffer2 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input2, Encoding.UTF8));
         var inputList =
-            JavaCompat.AsList<RandomAccessRead>(randomAccessReadBuffer1, randomAccessReadBuffer2);
+            JavaCompat.AsList<IRandomAccessRead>(randomAccessReadBuffer1, randomAccessReadBuffer2);
         using (var sequenceRandomAccessRead = new SequenceRandomAccessRead(inputList)) {
             JavaAssertions.Throws<NotSupportedException>(
                 () => sequenceRandomAccessRead.CreateView(0, 10),
@@ -28,7 +30,7 @@ public class SequenceRandomAccessReadTest {
             var bytesRead = new byte[overallLength];
             JavaAssertions.Equal(
                 overallLength,
-                ((RandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
+                ((IRandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
                 null
             );
             JavaAssertions.Equal(
@@ -38,10 +40,10 @@ public class SequenceRandomAccessReadTest {
             );
         }
         JavaAssertions.Throws<ArgumentException>(
-            () => new SequenceRandomAccessRead((IList<RandomAccessRead>)null),
+            () => new SequenceRandomAccessRead((IList<IRandomAccessRead>)null),
             null
         );
-        IList<RandomAccessRead> emptyList = Array.Empty<RandomAccessRead>();
+        IList<IRandomAccessRead> emptyList = Array.Empty<IRandomAccessRead>();
         JavaAssertions.Throws<ArgumentException>(
             () => new SequenceRandomAccessRead(emptyList),
             null
@@ -52,7 +54,8 @@ public class SequenceRandomAccessReadTest {
         );
     }
 
-    internal virtual void TestSeekPeekAndRewind() {
+    [Fact]
+    public void TestSeekPeekAndRewind() {
         string input1 = "01234567890123456789";
         var randomAccessReadBuffer1 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input1, Encoding.UTF8));
@@ -60,18 +63,18 @@ public class SequenceRandomAccessReadTest {
         var randomAccessReadBuffer2 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input2, Encoding.UTF8));
         var inputList =
-            JavaCompat.AsList<RandomAccessRead>(randomAccessReadBuffer1, randomAccessReadBuffer2);
+            JavaCompat.AsList<IRandomAccessRead>(randomAccessReadBuffer1, randomAccessReadBuffer2);
         using (var sequenceRandomAccessRead = new SequenceRandomAccessRead(inputList)) {
             sequenceRandomAccessRead.Seek(4);
             JavaAssertions.Equal((long)4, sequenceRandomAccessRead.Position, null);
             JavaAssertions.Equal((int)'4', sequenceRandomAccessRead.Read(), null);
             JavaAssertions.Equal((long)5, sequenceRandomAccessRead.Position, null);
-            ((RandomAccessRead)sequenceRandomAccessRead).Rewind(1);
+            ((IRandomAccessRead)sequenceRandomAccessRead).Rewind(1);
             JavaAssertions.Equal((long)4, sequenceRandomAccessRead.Position, null);
             JavaAssertions.Equal((int)'4', sequenceRandomAccessRead.Read(), null);
             JavaAssertions.Equal(
                 (int)'5',
-                ((RandomAccessRead)sequenceRandomAccessRead).Peek(),
+                ((IRandomAccessRead)sequenceRandomAccessRead).Peek(),
                 null
             );
             JavaAssertions.Equal((long)5, sequenceRandomAccessRead.Position, null);
@@ -80,11 +83,11 @@ public class SequenceRandomAccessReadTest {
             sequenceRandomAccessRead.Seek(24);
             JavaAssertions.Equal((long)24, sequenceRandomAccessRead.Position, null);
             JavaAssertions.Equal((int)'e', sequenceRandomAccessRead.Read(), null);
-            ((RandomAccessRead)sequenceRandomAccessRead).Rewind(1);
+            ((IRandomAccessRead)sequenceRandomAccessRead).Rewind(1);
             JavaAssertions.Equal((int)'e', sequenceRandomAccessRead.Read(), null);
             JavaAssertions.Equal(
                 (int)'f',
-                ((RandomAccessRead)sequenceRandomAccessRead).Peek(),
+                ((IRandomAccessRead)sequenceRandomAccessRead).Peek(),
                 null
             );
             JavaAssertions.Equal((int)'f', sequenceRandomAccessRead.Read(), null);
@@ -92,7 +95,8 @@ public class SequenceRandomAccessReadTest {
         }
     }
 
-    internal virtual void TestBorderCases() {
+    [Fact]
+    public void TestBorderCases() {
         string input1 = "01234567890123456789";
         var randomAccessReadBuffer1 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input1, Encoding.UTF8));
@@ -100,15 +104,15 @@ public class SequenceRandomAccessReadTest {
         var randomAccessReadBuffer2 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input2, Encoding.UTF8));
         var inputList =
-            JavaCompat.AsList<RandomAccessRead>(randomAccessReadBuffer1, randomAccessReadBuffer2);
+            JavaCompat.AsList<IRandomAccessRead>(randomAccessReadBuffer1, randomAccessReadBuffer2);
         using (var sequenceRandomAccessRead = new SequenceRandomAccessRead(inputList)) {
             sequenceRandomAccessRead.Seek(19);
             JavaAssertions.Equal((int)'9', sequenceRandomAccessRead.Read(), null);
-            ((RandomAccessRead)sequenceRandomAccessRead).Rewind(1);
+            ((IRandomAccessRead)sequenceRandomAccessRead).Rewind(1);
             JavaAssertions.Equal((int)'9', sequenceRandomAccessRead.Read(), null);
             JavaAssertions.Equal(
                 (int)'a',
-                ((RandomAccessRead)sequenceRandomAccessRead).Peek(),
+                ((IRandomAccessRead)sequenceRandomAccessRead).Peek(),
                 null
             );
             JavaAssertions.Equal((int)'a', sequenceRandomAccessRead.Read(), null);
@@ -116,17 +120,17 @@ public class SequenceRandomAccessReadTest {
             var bytesRead = new byte[6];
             JavaAssertions.Equal(
                 6,
-                ((RandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
+                ((IRandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
                 null
             );
             JavaAssertions.Equal("789abc", JavaCompat.NewString(bytesRead, Encoding.UTF8), null);
             JavaAssertions.Equal((long)23, sequenceRandomAccessRead.Position, null);
-            ((RandomAccessRead)sequenceRandomAccessRead).Rewind(6);
+            ((IRandomAccessRead)sequenceRandomAccessRead).Rewind(6);
             JavaAssertions.Equal((long)17, sequenceRandomAccessRead.Position, null);
             bytesRead = new byte[6];
             JavaAssertions.Equal(
                 6,
-                ((RandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
+                ((IRandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
                 null
             );
             JavaAssertions.Equal("789abc", JavaCompat.NewString(bytesRead, Encoding.UTF8), null);
@@ -134,14 +138,15 @@ public class SequenceRandomAccessReadTest {
             bytesRead = new byte[6];
             JavaAssertions.Equal(
                 6,
-                ((RandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
+                ((IRandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
                 null
             );
             JavaAssertions.Equal("012345", JavaCompat.NewString(bytesRead, Encoding.UTF8), null);
         }
     }
 
-    internal virtual void TestEOF() {
+    [Fact]
+    public void TestEOF() {
         string input1 = "01234567890123456789";
         var randomAccessReadBuffer1 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input1, Encoding.UTF8));
@@ -149,21 +154,25 @@ public class SequenceRandomAccessReadTest {
         var randomAccessReadBuffer2 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input2, Encoding.UTF8));
         var inputList =
-            JavaCompat.AsList<RandomAccessRead>(randomAccessReadBuffer1, randomAccessReadBuffer2);
+            JavaCompat.AsList<IRandomAccessRead>(randomAccessReadBuffer1, randomAccessReadBuffer2);
         var sequenceRandomAccessRead = new SequenceRandomAccessRead(inputList);
         var overallLength = input1.Length + input2.Length;
         sequenceRandomAccessRead.Seek(overallLength - 1);
         JavaAssertions.False(sequenceRandomAccessRead.IsEOF, null);
-        JavaAssertions.Equal((int)'t', ((RandomAccessRead)sequenceRandomAccessRead).Peek(), null);
+        JavaAssertions.Equal((int)'t', ((IRandomAccessRead)sequenceRandomAccessRead).Peek(), null);
         JavaAssertions.False(sequenceRandomAccessRead.IsEOF, null);
         JavaAssertions.Equal((int)'t', sequenceRandomAccessRead.Read(), null);
         JavaAssertions.True(sequenceRandomAccessRead.IsEOF, null);
         JavaAssertions.Equal(-1, sequenceRandomAccessRead.Read(), null);
         JavaAssertions.Equal(-1, sequenceRandomAccessRead.Read(new byte[1], 0, 1), null);
-        ((RandomAccessRead)sequenceRandomAccessRead).Rewind(5);
+        ((IRandomAccessRead)sequenceRandomAccessRead).Rewind(5);
         JavaAssertions.False(sequenceRandomAccessRead.IsEOF, null);
         var bytesRead = new byte[5];
-        JavaAssertions.Equal(5, ((RandomAccessRead)sequenceRandomAccessRead).Read(bytesRead), null);
+        JavaAssertions.Equal(
+            5,
+            ((IRandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
+            null
+        );
         JavaAssertions.Equal("pqrst", JavaCompat.NewString(bytesRead, Encoding.UTF8), null);
         JavaAssertions.True(sequenceRandomAccessRead.IsEOF, null);
         sequenceRandomAccessRead.Seek(overallLength + 10);
@@ -179,7 +188,8 @@ public class SequenceRandomAccessReadTest {
         );
     }
 
-    internal virtual void TestEmptyStream() {
+    [Fact]
+    public void TestEmptyStream() {
         string input1 = "01234567890123456789";
         var randomAccessReadBuffer1 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input1, Encoding.UTF8));
@@ -187,7 +197,7 @@ public class SequenceRandomAccessReadTest {
         var randomAccessReadBuffer2 =
             new RandomAccessReadBuffer(JavaCompat.StringGetBytes(input2, Encoding.UTF8));
         var emptyBuffer = new RandomAccessReadBuffer(JavaCompat.StringGetBytes("", Encoding.UTF8));
-        var inputList = JavaCompat.AsList<RandomAccessRead>(
+        var inputList = JavaCompat.AsList<IRandomAccessRead>(
             randomAccessReadBuffer1,
             emptyBuffer,
             randomAccessReadBuffer2
@@ -202,7 +212,7 @@ public class SequenceRandomAccessReadTest {
             sequenceRandomAccessRead.Seek(15);
             JavaAssertions.Equal(
                 10,
-                ((RandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
+                ((IRandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
                 null
             );
             JavaAssertions.Equal(
@@ -210,11 +220,11 @@ public class SequenceRandomAccessReadTest {
                 JavaCompat.NewString(bytesRead, Encoding.UTF8),
                 null
             );
-            ((RandomAccessRead)sequenceRandomAccessRead).Rewind(15);
+            ((IRandomAccessRead)sequenceRandomAccessRead).Rewind(15);
             bytesRead = new byte[5];
             JavaAssertions.Equal(
                 5,
-                ((RandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
+                ((IRandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
                 null
             );
             JavaAssertions.Equal("01234", JavaCompat.NewString(bytesRead, Encoding.UTF8), null);
@@ -222,7 +232,7 @@ public class SequenceRandomAccessReadTest {
             sequenceRandomAccessRead.Seek(38);
             JavaAssertions.Equal(
                 2,
-                ((RandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
+                ((IRandomAccessRead)sequenceRandomAccessRead).Read(bytesRead),
                 null
             );
             JavaAssertions.Equal("st", JavaCompat.NewString(bytesRead, 0, 2, Encoding.UTF8), null);
@@ -231,7 +241,8 @@ public class SequenceRandomAccessReadTest {
         }
     }
 
-    internal virtual void TestPDFBox5981() {
+    [Fact]
+    public void TestPDFBox5981() {
         var r1 = new RandomAccessReadBuffer(new byte[2448]);
         var r2 = new RandomAccessReadBuffer(new byte[2412]);
         var r3 = new RandomAccessReadBuffer(new byte[2417]);
@@ -240,7 +251,7 @@ public class SequenceRandomAccessReadTest {
         var r6 = new RandomAccessReadBuffer(new byte[2416]);
         var r7 = new RandomAccessReadBuffer(new byte[2417]);
         var r8 = new RandomAccessReadBuffer(new byte[2266]);
-        IList<RandomAccessRead> list = new List<RandomAccessRead>();
+        IList<IRandomAccessRead> list = new List<IRandomAccessRead>();
         list.Add(r1);
         list.Add(r2);
         list.Add(r3);
@@ -257,47 +268,5 @@ public class SequenceRandomAccessReadTest {
             JavaAssertions.Equal(19241, result.Length, null);
             JavaAssertions.Equal(srar.Length, (long)result.Length, null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1213410917_9d7703f2632a7514() {
-        try {
-            TestBorderCases();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0779702239_ceb9ff07b59b9a98() {
-        try {
-            TestCreateAndRead();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2389655274_d5c528f64993e42a() {
-        try {
-            TestEOF();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1674100507_3683de722d46a458() {
-        try {
-            TestEmptyStream();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1783382061_4d8087f66491d537() {
-        try {
-            TestSeekPeekAndRewind();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724612040_12b239978312ff80() {
-        try {
-            TestPDFBox5981();
-        } finally { }
     }
 }

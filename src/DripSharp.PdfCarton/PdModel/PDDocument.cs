@@ -65,7 +65,7 @@ public class PDDocument : IDisposable {
 
     long? documentId = null;
 
-    readonly RandomAccessRead pdfSource = null;
+    readonly IRandomAccessRead pdfSource = null;
 
     AccessPermission accessPermission = null;
 
@@ -73,11 +73,11 @@ public class PDDocument : IDisposable {
 
     readonly ISet<TrueTypeFont> fontsToClose = new HashSet<TrueTypeFont>();
 
-    SignatureInterface signInterface = null;
+    ISignatureInterface signInterface = null;
 
     SigningSupport signingSupport = null;
 
-    ResourceCache resourceCache = ResourceCacheFactory.CreateResourceCache();
+    IResourceCache resourceCache = ResourceCacheFactory.CreateResourceCache();
 
     bool signatureAdded = false;
 
@@ -101,12 +101,12 @@ public class PDDocument : IDisposable {
         pages.SetItem(COSName.Count, COSInteger.Zero);
     }
 
-    public PDDocument(COSDocument doc) : this(doc, (RandomAccessRead)null) { }
+    public PDDocument(COSDocument doc) : this(doc, (IRandomAccessRead)null) { }
 
-    public PDDocument(COSDocument doc, RandomAccessRead source)
+    public PDDocument(COSDocument doc, IRandomAccessRead source)
         : this(doc, source, (AccessPermission)null) { }
 
-    public PDDocument(COSDocument doc, RandomAccessRead source, AccessPermission permission) {
+    public PDDocument(COSDocument doc, IRandomAccessRead source, AccessPermission permission) {
         this.document = doc;
         this.document.DocumentState.SetParsing(false);
         this.pdfSource = source;
@@ -122,16 +122,19 @@ public class PDDocument : IDisposable {
     }
 
     public virtual void AddSignature(PDSignature sigObject, SignatureOptions options) {
-        AddSignature(sigObject, (SignatureInterface)null, options);
+        AddSignature(sigObject, (ISignatureInterface)null, options);
     }
 
-    public virtual void AddSignature(PDSignature sigObject, SignatureInterface signatureInterface) {
+    public virtual void AddSignature(
+        PDSignature sigObject,
+        ISignatureInterface signatureInterface
+    ) {
         AddSignature(sigObject, signatureInterface, new SignatureOptions());
     }
 
     public virtual void AddSignature(
         PDSignature sigObject,
-        SignatureInterface signatureInterface,
+        ISignatureInterface signatureInterface,
         SignatureOptions options
     ) {
         if (this.signatureAdded) {
@@ -152,18 +155,18 @@ public class PDDocument : IDisposable {
             throw new InvalidOperationException("Cannot sign an empty document");
         }
         var catalog = DocumentCatalog;
-        var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
-        ((COSUpdateInfo)catalog.COSObject).IsNeedToBeUpdated = true;
+        var acroForm = catalog.GetAcroForm((IPDDocumentFixup)null);
+        ((ICOSUpdateInfo)catalog.COSObject).IsNeedToBeUpdated = true;
         if (acroForm == null) {
             acroForm = new PDAcroForm(this);
             catalog.AcroForm = acroForm;
         } else {
-            ((COSUpdateInfo)acroForm.COSObject).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)acroForm.COSObject).IsNeedToBeUpdated = true;
         }
         PDSignatureField signatureField = null;
         var fieldArray = acroForm.COSObject.GetCOSArray(COSName.Fields);
         if (fieldArray != null) {
-            ((COSUpdateInfo)fieldArray).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)fieldArray).IsNeedToBeUpdated = true;
             signatureField = FindSignatureField(acroForm.FieldIterator, sigObject);
         } else {
             acroForm.COSObject.SetItem(COSName.Fields, new COSArray());
@@ -179,7 +182,7 @@ public class PDDocument : IDisposable {
             firstWidget.Page = page;
         } else {
             firstWidget = signatureField.Widgets[0];
-            ((COSUpdateInfo)sigObject.COSObject).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)sigObject.COSObject).IsNeedToBeUpdated = true;
             page = null;
         }
         firstWidget.IsPrinted = true;
@@ -189,7 +192,7 @@ public class PDDocument : IDisposable {
         acroForm.IsAppendOnly = true;
         var checkFields = CheckSignatureField(acroForm.FieldIterator, signatureField);
         if (checkFields) {
-            ((COSUpdateInfo)signatureField.COSObject).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)signatureField.COSObject).IsNeedToBeUpdated = true;
         } else {
             acroFormFields.Add(signatureField);
         }
@@ -210,18 +213,18 @@ public class PDDocument : IDisposable {
                 )
             )) {
                 if (CheckSignatureAnnotation(annotations, firstWidget)) {
-                    ((COSUpdateInfo)firstWidget.COSObject).IsNeedToBeUpdated = true;
+                    ((ICOSUpdateInfo)firstWidget.COSObject).IsNeedToBeUpdated = true;
                 } else {
                     annotations.Add(firstWidget);
                 }
             }
             page.Annotations = annotations;
-            ((COSUpdateInfo)page.COSObject).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)page.COSObject).IsNeedToBeUpdated = true;
         }
     }
 
     PDSignatureField FindSignatureField(
-        JavaIterator<PDField> fieldIterator,
+        IJavaIterator<PDField> fieldIterator,
         PDSignature sigObject
     ) {
         PDSignatureField signatureField = null;
@@ -238,7 +241,10 @@ public class PDDocument : IDisposable {
         return signatureField;
     }
 
-    bool CheckSignatureField(JavaIterator<PDField> fieldIterator, PDSignatureField signatureField) {
+    bool CheckSignatureField(
+        IJavaIterator<PDField> fieldIterator,
+        PDSignatureField signatureField
+    ) {
         while (fieldIterator.HasNext) {
             var field = fieldIterator.Next();
             if (field is PDSignatureField && object.Equals(field.COSObject, signatureField.COSObject)) {
@@ -328,14 +334,14 @@ public class PDDocument : IDisposable {
             if (defaultResources == null) {
                 acroForm.COSObject.SetItem(COSName.Dr, newDR);
                 newDR.IsDirect = true;
-                ((COSUpdateInfo)newDR).IsNeedToBeUpdated = true;
+                ((ICOSUpdateInfo)newDR).IsNeedToBeUpdated = true;
             } else {
                 var oldDR = defaultResources.COSObject;
                 var newXObject = newDR.GetCOSDictionary(COSName.Xobject);
                 var oldXObject = oldDR.GetCOSDictionary(COSName.Xobject);
                 if (newXObject != null && oldXObject != null) {
                     oldXObject.AddAll(newXObject);
-                    ((COSUpdateInfo)oldDR).IsNeedToBeUpdated = true;
+                    ((ICOSUpdateInfo)oldDR).IsNeedToBeUpdated = true;
                 }
             }
         }
@@ -430,7 +436,7 @@ public class PDDocument : IDisposable {
 
     public virtual IList<PDSignatureField> GetSignatureFields() {
         IList<PDSignatureField> fields = new List<PDSignatureField>();
-        var acroForm = DocumentCatalog.GetAcroForm((PDDocumentFixup)null);
+        var acroForm = DocumentCatalog.GetAcroForm((IPDDocumentFixup)null);
         if (acroForm != null) {
             foreach (var field in acroForm.FieldTree) {
                 if (field is PDSignatureField) {
@@ -522,7 +528,7 @@ public class PDDocument : IDisposable {
         writer.Write(this, this.signInterface);
     }
 
-    public virtual ExternalSigningSupport SaveIncrementalForExternalSigning(Stream output) {
+    public virtual IExternalSigningSupport SaveIncrementalForExternalSigning(Stream output) {
         SubsetDesignatedFonts();
         if (this.pdfSource == null) {
             throw new InvalidOperationException("document was not loaded from a file or a stream");
@@ -530,7 +536,7 @@ public class PDDocument : IDisposable {
         PDSignature foundSignature = null;
         foreach (var sig in GetSignatureDictionaries()) {
             foundSignature = sig;
-            if (((COSUpdateInfo)sig.COSObject).IsNeedToBeUpdated) {
+            if (((ICOSUpdateInfo)sig.COSObject).IsNeedToBeUpdated) {
                 break;
             }
         }
@@ -662,7 +668,7 @@ public class PDDocument : IDisposable {
         }
     }
 
-    public virtual ResourceCache ResourceCache {
+    public virtual IResourceCache ResourceCache {
         get => this.resourceCache;
         set => this.resourceCache = value;
     }

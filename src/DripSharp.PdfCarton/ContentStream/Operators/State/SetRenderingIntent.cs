@@ -22,7 +22,7 @@ public class SetRenderingIntent : OperatorProcessor {
         if (@base is not COSName) {
             return;
         }
-        Context.GraphicsState.RenderingIntent = RenderingIntent.FromString(((COSName)@base).Value);
+        Context.GraphicsState.RenderingIntent = RenderingIntentExtensions.Parse(((COSName)@base).Value);
     }
 
     public override string Name => OperatorName.SetRenderingintent;

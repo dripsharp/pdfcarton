@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
-public abstract class PDAction : PDDestinationOrAction {
+public abstract class PDAction : IPDDestinationOrAction {
     public const string TypeValue = "Action";
 
     protected internal readonly COSDictionary action = null;
@@ -61,5 +61,5 @@ public abstract class PDAction : PDDestinationOrAction {
         set => this.action.SetItem(COSName.Next, new COSArray(value));
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

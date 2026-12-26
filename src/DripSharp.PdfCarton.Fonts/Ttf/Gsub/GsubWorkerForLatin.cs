@@ -12,14 +12,14 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
-public class GsubWorkerForLatin : GsubWorker {
+public class GsubWorkerForLatin : IGsubWorker {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(GsubWorkerForLatin));
 
     static readonly IList<string> FEATURES_IN_ORDER = JavaCompat.AsList("ccmp", "liga", "clig");
 
-    readonly GsubData gsubData = null;
+    readonly IGsubData gsubData = null;
 
-    internal GsubWorkerForLatin(GsubData gsubData) {
+    internal GsubWorkerForLatin(IGsubData gsubData) {
         this.gsubData = gsubData;
     }
 
@@ -38,7 +38,7 @@ public class GsubWorkerForLatin : GsubWorker {
         return JavaCompat.UnmodifiableList(intermediateGlyphsFromGsub);
     }
 
-    IList<int> ApplyGsubFeature(ScriptFeature scriptFeature, IList<int> originalGlyphs) {
+    IList<int> ApplyGsubFeature(IScriptFeature scriptFeature, IList<int> originalGlyphs) {
         if (scriptFeature.AllGlyphIdsForSubstitution.Count == 0) {
             LOG.LogDebug(
                 "getAllGlyphIdsForSubstitution() for {ScriptFeatureName} is empty",
@@ -46,7 +46,7 @@ public class GsubWorkerForLatin : GsubWorker {
             );
             return originalGlyphs;
         }
-        GlyphArraySplitter glyphArraySplitter =
+        IGlyphArraySplitter glyphArraySplitter =
             new GlyphArraySplitterRegexImpl(scriptFeature.AllGlyphIdsForSubstitution);
         var tokens = glyphArraySplitter.Split(originalGlyphs);
         IList<int> gsubProcessedGlyphs = new List<int>();

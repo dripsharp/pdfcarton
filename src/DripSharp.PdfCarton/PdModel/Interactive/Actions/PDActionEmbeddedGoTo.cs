@@ -9,7 +9,6 @@ using System;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdModel.Common.FileSpecification;
 using DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination;
-using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
@@ -54,18 +53,14 @@ public class PDActionEmbeddedGoTo : PDAction {
             return OpenMode.UserPreference;
         }
         set {
-            if (null == value) {
-                COSObject.RemoveItem(COSName.NewWindow);
-                return;
-            }
-            switch (JavaCompat.EnumOrdinal(value)) {
-                case 0:
+            switch (value) {
+                case OpenMode.UserPreference:
                     COSObject.RemoveItem(COSName.NewWindow);
                     break;
-                case 1:
+                case OpenMode.SameWindow:
                     COSObject.SetBoolean(COSName.NewWindow, false);
                     break;
-                case 2:
+                case OpenMode.NewWindow:
                     COSObject.SetBoolean(COSName.NewWindow, true);
                     break;
                 default:

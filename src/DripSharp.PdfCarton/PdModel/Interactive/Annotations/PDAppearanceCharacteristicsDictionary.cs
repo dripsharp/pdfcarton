@@ -12,7 +12,7 @@ using DripSharp.PdfCarton.PdModel.Graphics.Form;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 
-public class PDAppearanceCharacteristicsDictionary : COSObjectable {
+public class PDAppearanceCharacteristicsDictionary : ICOSObjectable {
     readonly COSDictionary dictionary = null;
 
     public PDAppearanceCharacteristicsDictionary(COSDictionary dict) {
@@ -94,5 +94,5 @@ public class PDAppearanceCharacteristicsDictionary : COSObjectable {
         return null;
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

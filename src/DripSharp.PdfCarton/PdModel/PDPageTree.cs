@@ -16,7 +16,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel;
 
-public class PDPageTree : IEnumerable<PDPage>, COSObjectable {
+public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDPageTree));
 
     readonly COSDictionary root = null;
@@ -81,7 +81,7 @@ public class PDPageTree : IEnumerable<PDPage>, COSObjectable {
         return null;
     }
 
-    internal virtual JavaIterator<PDPage> Iterator() {
+    internal virtual IJavaIterator<PDPage> Iterator() {
         // A file with more pages than allowed is refused when it is loaded, unless its count was too
         // low. Pages added since then are in the count.
         return new PageIterator(this.root, this, Math.Max(PdfCartonSettings.AllowedPages, Count));
@@ -123,7 +123,7 @@ public class PDPageTree : IEnumerable<PDPage>, COSObjectable {
         }
     }
 
-    internal sealed class PageIterator : JavaIterator<PDPage> {
+    internal sealed class PageIterator : IJavaIterator<PDPage> {
         internal readonly JavaDeque<COSDictionary> queue = new JavaDeque<COSDictionary>();
 
         internal ISet<COSDictionary> set = new HashSet<COSDictionary>();
@@ -175,9 +175,9 @@ public class PDPageTree : IEnumerable<PDPage>, COSObjectable {
             }
             var next = this.queue.Poll();
             SanitizeType(next);
-            ResourceCache resourceCache = this.outer.document != null
+            IResourceCache resourceCache = this.outer.document != null
                 ? this.outer.document.ResourceCache
-                : (ResourceCache)null;
+                : (IResourceCache)null;
             return new PDPage(next, resourceCache);
         }
 
@@ -192,8 +192,8 @@ public class PDPageTree : IEnumerable<PDPage>, COSObjectable {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         var dict = Get(index + 1, this.root, 0);
         SanitizeType(dict);
-        ResourceCache resourceCache =
-            this.document != null ? this.document.ResourceCache : (ResourceCache)null;
+        IResourceCache resourceCache =
+            this.document != null ? this.document.ResourceCache : (IResourceCache)null;
         return new PDPage(dict, resourceCache);
     }
 
@@ -387,7 +387,7 @@ public class PDPageTree : IEnumerable<PDPage>, COSObjectable {
         } while (parentDict != null);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 
     IEnumerator<PDPage> IEnumerable<PDPage>.GetEnumerator() {
         return JavaCompat.AsEnumerator(Iterator());

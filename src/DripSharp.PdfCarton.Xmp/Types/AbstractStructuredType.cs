@@ -24,9 +24,9 @@ public abstract class AbstractStructuredType : AbstractComplexProperty {
 
     public AbstractStructuredType(XMPMetadata metadata, string namespaceURI)
         : this(metadata, namespaceURI, (string)null, (string)null) {
-        var st = JavaCompat.ClassGetAnnotation<StructuredType>(
+        var st = JavaCompat.ClassGetAnnotation<IStructuredType>(
             ((object)this).GetType(),
-            typeof(StructuredType)
+            typeof(IStructuredType)
         );
         if (st != null) {
             this.@namespace = st.@Namespace();
@@ -44,9 +44,9 @@ public abstract class AbstractStructuredType : AbstractComplexProperty {
         string propertyName
     )
         : base(metadata, propertyName) {
-        var st = JavaCompat.ClassGetAnnotation<StructuredType>(
+        var st = JavaCompat.ClassGetAnnotation<IStructuredType>(
             ((object)this).GetType(),
-            typeof(StructuredType)
+            typeof(IStructuredType)
         );
         if (st != null) {
             this.@namespace = st.@Namespace();

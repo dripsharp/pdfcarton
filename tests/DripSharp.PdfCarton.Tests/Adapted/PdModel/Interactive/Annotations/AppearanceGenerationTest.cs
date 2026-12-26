@@ -12,10 +12,11 @@ using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 
-public class AppearanceGenerationTest {
+public class AppearanceGenerationTest : System.IDisposable {
     const float DELTA = 0.003F;
 
     PDDocument document = null;
@@ -33,13 +34,22 @@ public class AppearanceGenerationTest {
 
     const string NAME_OF_PDF = "AnnotationTypes.pdf";
 
+    public AppearanceGenerationTest() {
+        SetUp();
+    }
+
+    public void Dispose() {
+        TearDown();
+    }
+
     internal virtual void SetUp() {
         this.document =
             Loader.LoadPDF(JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF)));
         Support.Mkdirs(OUT_DIR);
     }
 
-    internal virtual void RectangleFullStrokeNoFill() {
+    [Fact]
+    public void RectangleFullStrokeNoFill() {
         var page = this.document.GetPage(0);
         var annotation = page.Annotations[0];
         var appearanceContentStream = annotation.GetNormalAppearanceStream();
@@ -98,7 +108,8 @@ public class AppearanceGenerationTest {
         this.document.Save(file);
     }
 
-    internal virtual void RenderTest() {
+    [Fact]
+    public void RenderTest() {
         var file = JavaCompat.NewJavaFile(OUT_DIR, Support.TestPath("pdfbox", NAME_OF_PDF));
         this.document.Save(file);
         if (!TestPDFToImage.DoTestFile(
@@ -115,7 +126,8 @@ public class AppearanceGenerationTest {
         }
     }
 
-    internal virtual void TestTinyHorizontalFieldWith0FontSize() {
+    [Fact]
+    public void TestTinyHorizontalFieldWith0FontSize() {
         using (var document = new PDDocument()) {
             var page = new PDPage(PDRectangle.A4);
             document.AddPage(page);
@@ -142,35 +154,5 @@ public class AppearanceGenerationTest {
 
     internal virtual void TearDown() {
         this.document.Dispose();
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3278492410_a209327a5eab48ee() {
-        SetUp();
-        try {
-            RectangleFullStrokeNoFill();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3341565768_e8add650e465fa30() {
-        SetUp();
-        try {
-            RenderTest();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0131565430_0595f4d4b81c696b() {
-        SetUp();
-        try {
-            TestTinyHorizontalFieldWith0FontSize();
-        } finally {
-            TearDown();
-        }
     }
 }

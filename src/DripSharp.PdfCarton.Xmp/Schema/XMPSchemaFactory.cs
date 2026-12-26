@@ -26,7 +26,7 @@ public class XMPSchemaFactory {
 
     public virtual string Namespace => this.@namespace;
 
-    public virtual PropertyType GetPropertyType(string name) {
+    public virtual IPropertyType GetPropertyType(string name) {
         return this.propDef.GetPropertyType(name);
     }
 

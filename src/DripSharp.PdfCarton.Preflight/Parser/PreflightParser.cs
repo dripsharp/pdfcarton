@@ -28,15 +28,9 @@ public class PreflightParser : PDFParser {
 
     ValidationResult validationResult = null;
 
-    public PreflightParser(FileInfo file) : base(new RandomAccessReadBufferedFile(file)) {
-        this.format = null;
-        this.config = null;
-    }
+    public PreflightParser(FileInfo file) : base(new RandomAccessReadBufferedFile(file)) { }
 
-    public PreflightParser(RandomAccessRead rar) : base(rar) {
-        this.format = null;
-        this.config = null;
-    }
+    public PreflightParser(IRandomAccessRead rar) : base(rar) { }
 
     public PreflightParser(string filename) : this(JavaCompat.NewJavaFile(filename)) { }
 
@@ -53,7 +47,7 @@ public class PreflightParser : PDFParser {
     }
 
     public virtual PDDocument Parse(Format format, PreflightConfiguration config) {
-        this.format = format == null ? Format.PdfA1b : format;
+        this.format = format;
         this.config = config;
         this.validationResult = new ValidationResult(true);
         PDDocument pdDocument = null;

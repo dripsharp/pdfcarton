@@ -15,7 +15,7 @@ public class AcroFormDefaultsProcessor : AbstractProcessor {
     public AcroFormDefaultsProcessor(PDDocument document) : base(document) { }
 
     public override void Process() {
-        var acroForm = base.Document.DocumentCatalog.GetAcroForm((PDDocumentFixup)null);
+        var acroForm = base.Document.DocumentCatalog.GetAcroForm((IPDDocumentFixup)null);
         if (acroForm != null) {
             VerifyOrCreateDefaults(acroForm);
         }
@@ -25,13 +25,13 @@ public class AcroFormDefaultsProcessor : AbstractProcessor {
         string adobeDefaultAppearanceString = "/Helv 0 Tf 0 g ";
         if (acroForm.DefaultAppearance.Length == 0) {
             acroForm.DefaultAppearance = adobeDefaultAppearanceString;
-            ((COSUpdateInfo)acroForm.COSObject).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)acroForm.COSObject).IsNeedToBeUpdated = true;
         }
         var defaultResources = acroForm.DefaultResources;
         if (defaultResources == null) {
             defaultResources = new PDResources();
             acroForm.DefaultResources = defaultResources;
-            ((COSUpdateInfo)acroForm.COSObject).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)acroForm.COSObject).IsNeedToBeUpdated = true;
         }
         var fontDict = defaultResources.COSObject.GetCOSDictionary(COSName.Font);
         if (fontDict == null) {
@@ -40,16 +40,16 @@ public class AcroFormDefaultsProcessor : AbstractProcessor {
         }
         if (!fontDict.ContainsKey(COSName.Helv)) {
             defaultResources.Put(COSName.Helv, new PDType1Font(Standard14Fonts.FontName.Helvetica));
-            ((COSUpdateInfo)defaultResources.COSObject).IsNeedToBeUpdated = true;
-            ((COSUpdateInfo)fontDict).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)defaultResources.COSObject).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)fontDict).IsNeedToBeUpdated = true;
         }
         if (!fontDict.ContainsKey(COSName.ZaDb)) {
             defaultResources.Put(
                 COSName.ZaDb,
                 new PDType1Font(Standard14Fonts.FontName.ZapfDingbats)
             );
-            ((COSUpdateInfo)defaultResources.COSObject).IsNeedToBeUpdated = true;
-            ((COSUpdateInfo)fontDict).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)defaultResources.COSObject).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)fontDict).IsNeedToBeUpdated = true;
         }
     }
 }

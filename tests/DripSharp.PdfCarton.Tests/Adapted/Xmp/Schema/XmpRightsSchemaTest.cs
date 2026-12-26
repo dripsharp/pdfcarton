@@ -5,6 +5,7 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.PdfCarton.Xmp.Types;
 using DripSharp.Runtime;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
@@ -15,13 +16,19 @@ public class XmpRightsSchemaTest {
 
     Type schemaClass = null;
 
+    public XmpRightsSchemaTest() {
+        InitMetadata();
+    }
+
     internal virtual void InitMetadata() {
         this.metadata = XMPMetadata.CreateXMPMetadata();
         this.schema = this.metadata.CreateAndAddXMPRightsManagementSchema();
         this.schemaClass = typeof(XMPRightsManagementSchema);
     }
 
-    internal virtual void TestElementValue(string property, PropertyType type, object value) {
+    [Theory]
+    [MemberData(nameof(TestElementValueData))]
+    public void TestElementValue(string property, IPropertyType type, object value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -33,7 +40,9 @@ public class XmpRightsSchemaTest {
         xmpSchemaTester.TestGetSetValue();
     }
 
-    internal virtual void TestElementProperty(string property, PropertyType type, object value) {
+    [Theory]
+    [MemberData(nameof(TestElementPropertyData))]
+    public void TestElementProperty(string property, IPropertyType type, object value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -52,77 +61,47 @@ public class XmpRightsSchemaTest {
         return JavaCompat.StreamOf(
             new object[] {
                 "Certificate",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Url),
+                XMPSchemaTester.CreatePropertyType(XmpType.URL),
                 "http://une.url.vers.un.certificat/moncert.cer",
             },
-            new object[] {
-                "Marked",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Boolean),
-                true,
-            },
+            new object[] { "Marked", XMPSchemaTester.CreatePropertyType(XmpType.Boolean), true },
             new object[] {
                 "Owner",
-                XMPSchemaTester.CreatePropertyType(Types.Types.ProperName, Cardinality.Bag),
+                XMPSchemaTester.CreatePropertyType(XmpType.ProperName, Cardinality.Bag),
                 new string[] { "OwnerName" },
             },
             new object[] {
                 "UsageTerms",
-                XMPSchemaTester.CreatePropertyType(Types.Types.LangAlt),
+                XMPSchemaTester.CreatePropertyType(XmpType.LangAlt),
                 desc,
             },
             new object[] {
                 "WebStatement",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Url),
+                XMPSchemaTester.CreatePropertyType(XmpType.URL),
                 "http://une.url.vers.une.page.fr/",
             }
         );
     }
 
-    public static IEnumerable<object[]> __Data_efe91ac87041e7de() {
+    public static IEnumerable<object[]> TestElementPropertyData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<PropertyType>(row[1]),
+                Support.TheoryArgument<IPropertyType>(row[1]),
                 Support.TheoryArgument<object>(row[2]),
             };
         }
     }
 
-    public static IEnumerable<object[]> __Data_bba5eb3d2243a28f() {
+    public static IEnumerable<object[]> TestElementValueData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<PropertyType>(row[1]),
+                Support.TheoryArgument<IPropertyType>(row[1]),
                 Support.TheoryArgument<object>(row[2]),
             };
         }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_efe91ac87041e7de))]
-    public void __Upstream_1084695039_77550cf2d1113370(
-        string property,
-        PropertyType type,
-        object value
-    ) {
-        InitMetadata();
-        try {
-            TestElementProperty(property, type, value);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_bba5eb3d2243a28f))]
-    public void __Upstream_2596523399_b3337c5388fb2449(
-        string property,
-        PropertyType type,
-        object value
-    ) {
-        InitMetadata();
-        try {
-            TestElementValue(property, type, value);
-        } finally { }
     }
 }

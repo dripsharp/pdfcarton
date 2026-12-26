@@ -20,7 +20,7 @@ public class PDAnnotationFreeText : PDAnnotationMarkup {
 
     public const string ItFreeTextTypeWriter = "FreeTextTypeWriter";
 
-    PDAppearanceHandler customAppearanceHandler = null;
+    IPDAppearanceHandler customAppearanceHandler = null;
 
     public PDAnnotationFreeText() {
         COSObject.SetName(COSName.Subtype, SubType);
@@ -103,7 +103,7 @@ public class PDAnnotationFreeText : PDAnnotationMarkup {
         set => COSObject.SetItem(COSName.Rd, value);
     }
 
-    public virtual void SetCustomAppearanceHandler(PDAppearanceHandler appearanceHandler) {
+    public virtual void SetCustomAppearanceHandler(IPDAppearanceHandler appearanceHandler) {
         this.customAppearanceHandler = appearanceHandler;
     }
 
@@ -114,7 +114,7 @@ public class PDAnnotationFreeText : PDAnnotationMarkup {
     public override void ConstructAppearances(PDDocument document) {
         if (this.customAppearanceHandler == null) {
             var appearanceHandler = new PDFreeTextAppearanceHandler(this, document);
-            ((PDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
+            ((IPDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
         } else {
             this.customAppearanceHandler.GenerateAppearanceStreams();
         }

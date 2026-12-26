@@ -11,10 +11,10 @@ using DripSharp.PdfCarton.PdModel.Graphics.Blend;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.State;
 
-public class PDExtendedGraphicsState : COSObjectable {
+public class PDExtendedGraphicsState : ICOSObjectable {
     readonly COSDictionary dict = null;
 
-    readonly ResourceCache cache = null;
+    readonly IResourceCache cache = null;
 
     public PDExtendedGraphicsState() {
         this.dict = new COSDictionary();
@@ -23,9 +23,9 @@ public class PDExtendedGraphicsState : COSObjectable {
     }
 
     public PDExtendedGraphicsState(COSDictionary dictionary)
-        : this(dictionary, (ResourceCache)null) { }
+        : this(dictionary, (IResourceCache)null) { }
 
-    public PDExtendedGraphicsState(COSDictionary dictionary, ResourceCache resourceCache) {
+    public PDExtendedGraphicsState(COSDictionary dictionary, IResourceCache resourceCache) {
         this.dict = dictionary;
         this.cache = resourceCache;
     }
@@ -48,7 +48,7 @@ public class PDExtendedGraphicsState : COSObjectable {
                                 gs.LineDashPattern = LineDashPattern;
                             } else {
                                 if (key.Equals(COSName.Ri)) {
-                                    gs.RenderingIntent = RenderingIntent;
+                                    gs.RenderingIntent = RenderingIntent ?? gs.RenderingIntent;
                                 } else {
                                     if (key.Equals(COSName.Opm)) {
                                         var overprintMode = OverprintMode;
@@ -201,19 +201,13 @@ public class PDExtendedGraphicsState : COSObjectable {
         set => this.dict.SetItem(COSName.D, value.COSObject);
     }
 
-    public virtual RenderingIntent RenderingIntent {
+    /// <summary>The rendering intent; null if there is none.</summary>
+    public virtual RenderingIntent? RenderingIntent {
         get {
-            var ri = this.dict.GetNameAsString("RI");
-            if (ri != null) {
-                return RenderingIntent.FromString(ri);
-            } else {
-                return null;
-            }
+            var name = this.dict.GetNameAsString(COSName.Ri);
+            return name == null ? null : RenderingIntentExtensions.Parse(name);
         }
-    }
-
-    public virtual void SetRenderingIntent(string ri) {
-        this.dict.SetName("RI", ri);
+        set => this.dict.SetName(COSName.Ri, value?.ToString());
     }
 
     public virtual bool StrokingOverprintControl {
@@ -340,5 +334,5 @@ public class PDExtendedGraphicsState : COSObjectable {
         set => this.dict.SetItem(COSName.Tr2, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

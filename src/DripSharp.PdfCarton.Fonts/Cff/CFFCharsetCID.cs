@@ -11,7 +11,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
-class CFFCharsetCID : CFFCharset {
+class CFFCharsetCID : ICFFCharset {
     const string EXCEPTION_MESSAGE = "Not a Type 1-equivalent font";
 
     readonly IDictionary<int, int> sidOrCidToGid = JavaCompat.NewJavaDictionary<int, int>(250);

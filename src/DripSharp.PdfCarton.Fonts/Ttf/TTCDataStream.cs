@@ -43,7 +43,7 @@ class TTCDataStream : TTFDataStream {
 
     public override long OriginalDataSize => this.stream.OriginalDataSize;
 
-    public override RandomAccessRead CreateSubView(long length) {
+    public override IRandomAccessRead CreateSubView(long length) {
         return this.stream.CreateSubView(length);
     }
 }

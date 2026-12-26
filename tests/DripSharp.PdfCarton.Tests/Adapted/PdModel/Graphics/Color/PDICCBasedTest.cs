@@ -3,21 +3,16 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Color;
 
 public class PDICCBasedTest {
-    internal virtual void TestConstructor() {
+    [Fact]
+    public void TestConstructor() {
         var doc = new PDDocument();
         var iccBased = new PDICCBased(doc);
         JavaAssertions.Equal("ICCBased", iccBased.Name, null);
         JavaAssertions.NotNull(iccBased.PDStream, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4194569224_6eb6955ea3260368() {
-        try {
-            TestConstructor();
-        } finally { }
     }
 }

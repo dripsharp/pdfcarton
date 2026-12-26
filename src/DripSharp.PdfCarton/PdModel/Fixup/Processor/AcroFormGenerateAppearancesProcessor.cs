@@ -18,7 +18,7 @@ public class AcroFormGenerateAppearancesProcessor : AbstractProcessor {
     public AcroFormGenerateAppearancesProcessor(PDDocument document) : base(document) { }
 
     public override void Process() {
-        var acroForm = base.Document.DocumentCatalog.GetAcroForm((PDDocumentFixup)null);
+        var acroForm = base.Document.DocumentCatalog.GetAcroForm((IPDDocumentFixup)null);
         if (acroForm != null) {
             try {
                 LOG.LogDebug(

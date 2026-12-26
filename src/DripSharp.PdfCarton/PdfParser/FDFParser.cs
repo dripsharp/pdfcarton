@@ -13,7 +13,7 @@ using DripSharp.PdfCarton.PdModel.Fdf;
 namespace DripSharp.PdfCarton.PdfParser;
 
 public class FDFParser : COSParser {
-    public FDFParser(RandomAccessRead source) : base(source) { }
+    public FDFParser(IRandomAccessRead source) : base(source) { }
 
     void InitialParse() {
         var trailer = RetrieveTrailer();

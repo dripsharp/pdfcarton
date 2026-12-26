@@ -4,11 +4,13 @@
 #nullable disable
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.IO;
 
 public class RandomAccessReadViewTest {
-    internal virtual void TestPositionSkip() {
+    [Fact]
+    public void TestPositionSkip() {
         var values = new byte[] {
             (byte)0,
             (byte)1,
@@ -35,14 +37,15 @@ public class RandomAccessReadViewTest {
         using (var randomAccessSource = new RandomAccessReadBuffer(JavaCompat.NewMemoryStream(values)))
         using (var randomAccessReadView = new RandomAccessReadView(randomAccessSource, 10, 20)) {
             JavaAssertions.Equal((long)0, randomAccessReadView.Position, null);
-            JavaAssertions.Equal(10, ((RandomAccessRead)randomAccessReadView).Peek(), null);
-            ((RandomAccessRead)randomAccessReadView).Skip(5);
+            JavaAssertions.Equal(10, ((IRandomAccessRead)randomAccessReadView).Peek(), null);
+            ((IRandomAccessRead)randomAccessReadView).Skip(5);
             JavaAssertions.Equal((long)5, randomAccessReadView.Position, null);
-            JavaAssertions.Equal(15, ((RandomAccessRead)randomAccessReadView).Peek(), null);
+            JavaAssertions.Equal(15, ((IRandomAccessRead)randomAccessReadView).Peek(), null);
         }
     }
 
-    internal virtual void TestPositionRead() {
+    [Fact]
+    public void TestPositionRead() {
         var values = new byte[] {
             (byte)0,
             (byte)1,
@@ -80,7 +83,8 @@ public class RandomAccessReadViewTest {
         }
     }
 
-    internal virtual void TestSeekEOF() {
+    [Fact]
+    public void TestSeekEOF() {
         var values = new byte[] {
             (byte)0,
             (byte)1,
@@ -126,7 +130,8 @@ public class RandomAccessReadViewTest {
         );
     }
 
-    internal virtual void TestPositionReadBytes() {
+    [Fact]
+    public void TestPositionReadBytes() {
         var values = new byte[] {
             (byte)0,
             (byte)1,
@@ -154,7 +159,7 @@ public class RandomAccessReadViewTest {
         using (var randomAccessReadView = new RandomAccessReadView(randomAccessSource, 10, 20)) {
             JavaAssertions.Equal((long)0, randomAccessReadView.Position, null);
             var buffer = new byte[4];
-            ((RandomAccessRead)randomAccessReadView).Read(buffer);
+            ((IRandomAccessRead)randomAccessReadView).Read(buffer);
             JavaAssertions.Equal(10, (int)(sbyte)buffer[0], null);
             JavaAssertions.Equal(13, (int)(sbyte)buffer[3], null);
             JavaAssertions.Equal((long)4, randomAccessReadView.Position, null);
@@ -167,7 +172,8 @@ public class RandomAccessReadViewTest {
         }
     }
 
-    internal virtual void TestPositionPeek() {
+    [Fact]
+    public void TestPositionPeek() {
         var values = new byte[] {
             (byte)0,
             (byte)1,
@@ -194,14 +200,15 @@ public class RandomAccessReadViewTest {
         using (var randomAccessSource = new RandomAccessReadBuffer(JavaCompat.NewMemoryStream(values)))
         using (var randomAccessReadView = new RandomAccessReadView(randomAccessSource, 10, 20)) {
             JavaAssertions.Equal((long)0, randomAccessReadView.Position, null);
-            ((RandomAccessRead)randomAccessReadView).Skip(6);
+            ((IRandomAccessRead)randomAccessReadView).Skip(6);
             JavaAssertions.Equal((long)6, randomAccessReadView.Position, null);
-            JavaAssertions.Equal(16, ((RandomAccessRead)randomAccessReadView).Peek(), null);
+            JavaAssertions.Equal(16, ((IRandomAccessRead)randomAccessReadView).Peek(), null);
             JavaAssertions.Equal((long)6, randomAccessReadView.Position, null);
         }
     }
 
-    internal virtual void TestPositionUnreadBytes() {
+    [Fact]
+    public void TestPositionUnreadBytes() {
         var values = new byte[] {
             (byte)0,
             (byte)1,
@@ -233,7 +240,7 @@ public class RandomAccessReadViewTest {
             var readBytes = new byte[6];
             JavaAssertions.Equal(
                 readBytes.Length,
-                ((RandomAccessRead)randomAccessReadView).Read(readBytes),
+                ((IRandomAccessRead)randomAccessReadView).Read(readBytes),
                 null
             );
             JavaAssertions.Equal((long)8, randomAccessReadView.Position, null);
@@ -251,7 +258,8 @@ public class RandomAccessReadViewTest {
         }
     }
 
-    internal virtual void TestCreateView() {
+    [Fact]
+    public void TestCreateView() {
         var values = new byte[] {
             (byte)0,
             (byte)1,
@@ -287,54 +295,5 @@ public class RandomAccessReadViewTest {
                 null
             );
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2802746355_3e86a66c343c2423() {
-        try {
-            TestCreateView();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3212513238_da7978eb92f5914b() {
-        try {
-            TestPositionPeek();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3212572689_85fecde9cabfc554() {
-        try {
-            TestPositionRead();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0136067802_c02fb02f7ae521b2() {
-        try {
-            TestPositionReadBytes();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3212608506_5597e7de1e8d0378() {
-        try {
-            TestPositionSkip();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1224508193_430e9802858a9b33() {
-        try {
-            TestPositionUnreadBytes();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3726669426_0acccf37aac05166() {
-        try {
-            TestSeekEOF();
-        } finally { }
     }
 }

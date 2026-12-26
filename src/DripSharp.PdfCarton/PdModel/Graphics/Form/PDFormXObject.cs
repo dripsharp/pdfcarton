@@ -17,10 +17,10 @@ using SkiaSharp;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Form;
 
-public class PDFormXObject : PDXObject, PDContentStream {
+public class PDFormXObject : PDXObject, IPDContentStream {
     PDTransparencyGroupAttributes group = null;
 
-    readonly ResourceCache cache = null;
+    readonly IResourceCache cache = null;
 
     public PDFormXObject(PDStream stream) : base(stream, COSName.Form) {
         this.cache = null;
@@ -30,7 +30,7 @@ public class PDFormXObject : PDXObject, PDContentStream {
         this.cache = null;
     }
 
-    public PDFormXObject(COSStream stream, ResourceCache cache) : base(stream, COSName.Form) {
+    public PDFormXObject(COSStream stream, IResourceCache cache) : base(stream, COSName.Form) {
         this.cache = cache;
     }
 
@@ -65,7 +65,7 @@ public class PDFormXObject : PDXObject, PDContentStream {
         return new RandomAccessInputStream(GetContentsForRandomAccess());
     }
 
-    public virtual RandomAccessRead GetContentsForRandomAccess() {
+    public virtual IRandomAccessRead GetContentsForRandomAccess() {
         return COSObject.CreateView();
     }
 
@@ -125,7 +125,7 @@ public class PDFormXObject : PDXObject, PDContentStream {
         set => COSObject.SetItem(COSName.Oc, value);
     }
 
-    public virtual RandomAccessRead GetContentsForStreamParsing() {
+    public virtual IRandomAccessRead GetContentsForStreamParsing() {
         return GetContentsForRandomAccess();
     }
 }

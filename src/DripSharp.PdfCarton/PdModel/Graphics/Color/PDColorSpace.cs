@@ -14,7 +14,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Color;
 
-public abstract class PDColorSpace : COSObjectable {
+public abstract class PDColorSpace : ICOSObjectable {
     readonly ColorConvertOp colorConvertOp = new ColorConvertOp();
 
     public static PDColorSpace Create(COSBase colorSpace) {

@@ -17,7 +17,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers;
 
-public abstract class PDAbstractAppearanceHandler : PDAppearanceHandler {
+public abstract class PDAbstractAppearanceHandler : IPDAppearanceHandler {
     readonly PDAnnotation annotation = null;
 
     PDFont defaultFont = null;

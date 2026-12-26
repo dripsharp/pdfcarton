@@ -30,7 +30,7 @@ public sealed class PublicKeyProtectionPolicy : ProtectionPolicy {
 
     public IEnumerable<PublicKeyRecipient> Recipients => this.recipients;
 
-    internal JavaIterator<PublicKeyRecipient> RecipientsIterator => JavaCompat.Iterator(this.recipients);
+    internal IJavaIterator<PublicKeyRecipient> RecipientsIterator => JavaCompat.Iterator(this.recipients);
 
     public X509Certificate2 DecryptionCertificate {
         get => this.decryptionCertificate;

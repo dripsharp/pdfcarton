@@ -17,7 +17,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Common;
 
-public class PDStream : COSObjectable {
+public class PDStream : ICOSObjectable {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDStream));
 
     readonly COSStream stream = null;
@@ -226,5 +226,5 @@ public class PDStream : COSObjectable {
         set => this.stream.SetInt(COSName.Dl, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

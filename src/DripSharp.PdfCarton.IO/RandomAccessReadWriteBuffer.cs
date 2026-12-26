@@ -9,7 +9,7 @@ using System;
 
 namespace DripSharp.PdfCarton.IO;
 
-public class RandomAccessReadWriteBuffer : RandomAccessReadBuffer, RandomAccess {
+public class RandomAccessReadWriteBuffer : RandomAccessReadBuffer, IRandomAccess {
     public RandomAccessReadWriteBuffer() : base() { }
 
     public RandomAccessReadWriteBuffer(int definedChunkSize) : base(definedChunkSize) { }

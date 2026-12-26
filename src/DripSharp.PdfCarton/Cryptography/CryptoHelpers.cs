@@ -51,7 +51,7 @@ static class CryptoHelpers {
     public static int KeyStoreSize(X509Certificate2Collection certificates) =>
         certificates?.Count ?? throw new ArgumentNullException(nameof(certificates));
 
-    public static JavaIterator<string> KeyStoreAliases(X509Certificate2Collection certificates) {
+    public static IJavaIterator<string> KeyStoreAliases(X509Certificate2Collection certificates) {
         ArgumentNullException.ThrowIfNull(certificates);
         return JavaCompat.Iterator(
             Enumerable

@@ -18,7 +18,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
-public abstract class PDField : COSObjectable {
+public abstract class PDField : ICOSObjectable {
     const int FLAG_READ_ONLY = 1;
 
     const int FLAG_REQUIRED = 1 << 1;
@@ -228,5 +228,5 @@ public abstract class PDField : COSObjectable {
         return JavaCompat.Hash(this.dictionary);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

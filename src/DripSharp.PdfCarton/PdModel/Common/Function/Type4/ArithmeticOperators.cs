@@ -13,7 +13,7 @@ namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 class ArithmeticOperators {
     ArithmeticOperators() { }
 
-    internal class Abs : Operator {
+    internal class Abs : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
             if (num.IsInteger) {
@@ -24,7 +24,7 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Add : Operator {
+    internal class Add : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num2 = context.PopNumber();
             var num1 = context.PopNumber();
@@ -42,7 +42,7 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Atan : Operator {
+    internal class Atan : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var den = context.PopReal();
             var num = context.PopReal();
@@ -55,7 +55,7 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Ceiling : Operator {
+    internal class Ceiling : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
             if (num.IsInteger) {
@@ -66,7 +66,7 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Cos : Operator {
+    internal class Cos : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var angle = context.PopReal();
             var cos = (float)Math.Cos(JavaCompat.ToRadians(angle));
@@ -74,21 +74,21 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Cvi : Operator {
+    internal class Cvi : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
             context.Stack.Push(num.ToInt32());
         }
     }
 
-    internal class Cvr : Operator {
+    internal class Cvr : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
             context.Stack.Push(num.ToSingle());
         }
     }
 
-    internal class Div : Operator {
+    internal class Div : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num2 = context.PopNumber();
             var num1 = context.PopNumber();
@@ -96,7 +96,7 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Exp : Operator {
+    internal class Exp : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var exp = context.PopNumber();
             var @base = context.PopNumber();
@@ -105,7 +105,7 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Floor : Operator {
+    internal class Floor : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
             if (num.IsInteger) {
@@ -116,7 +116,7 @@ class ArithmeticOperators {
         }
     }
 
-    internal class IDiv : Operator {
+    internal class IDiv : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num2 = context.PopInt();
             var num1 = context.PopInt();
@@ -124,21 +124,21 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Ln : Operator {
+    internal class Ln : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
             context.Stack.Push((float)Math.Log(num.ToDouble()));
         }
     }
 
-    internal class Log : Operator {
+    internal class Log : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
             context.Stack.Push((float)Math.Log10(num.ToDouble()));
         }
     }
 
-    internal class Mod : Operator {
+    internal class Mod : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var int2 = context.PopInt();
             var int1 = context.PopInt();
@@ -146,7 +146,7 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Mul : Operator {
+    internal class Mul : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num2 = context.PopNumber();
             var num1 = context.PopNumber();
@@ -164,7 +164,7 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Neg : Operator {
+    internal class Neg : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
             if (num.IsInteger) {
@@ -180,7 +180,7 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Round : Operator {
+    internal class Round : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
             if (num.IsInteger) {
@@ -191,7 +191,7 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Sin : Operator {
+    internal class Sin : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var angle = context.PopReal();
             var sin = (float)Math.Sin(JavaCompat.ToRadians(angle));
@@ -199,7 +199,7 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Sqrt : Operator {
+    internal class Sqrt : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopReal();
             if (num < 0) {
@@ -209,7 +209,7 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Sub : Operator {
+    internal class Sub : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             var num2 = context.PopNumber();
@@ -228,7 +228,7 @@ class ArithmeticOperators {
         }
     }
 
-    internal class Truncate : Operator {
+    internal class Truncate : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
             if (num.IsInteger) {

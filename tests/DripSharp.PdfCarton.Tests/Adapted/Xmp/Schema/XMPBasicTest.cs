@@ -5,6 +5,7 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.PdfCarton.Xmp.Types;
 using DripSharp.Runtime;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
@@ -15,13 +16,19 @@ public class XMPBasicTest {
 
     Type schemaClass = null;
 
+    public XMPBasicTest() {
+        InitMetadata();
+    }
+
     internal virtual void InitMetadata() {
         this.metadata = XMPMetadata.CreateXMPMetadata();
         this.schema = this.metadata.CreateAndAddXMPBasicSchema();
         this.schemaClass = typeof(XMPBasicSchema);
     }
 
-    internal virtual void TestElementValue(string property, PropertyType type, object value) {
+    [Theory]
+    [MemberData(nameof(TestElementValueData))]
+    public void TestElementValue(string property, IPropertyType type, object value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -33,7 +40,9 @@ public class XMPBasicTest {
         xmpSchemaTester.TestGetSetValue();
     }
 
-    internal virtual void TestElementProperty(string property, PropertyType type, object value) {
+    [Theory]
+    [MemberData(nameof(TestElementPropertyData))]
+    public void TestElementProperty(string property, IPropertyType type, object value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -49,95 +58,69 @@ public class XMPBasicTest {
         return JavaCompat.StreamOf(
             new object[] {
                 "Advisory",
-                XMPSchemaTester.CreatePropertyType(Types.Types.XPath, Cardinality.Bag),
+                XMPSchemaTester.CreatePropertyType(XmpType.XPath, Cardinality.Bag),
                 new string[] { "xpath1", "xpath2" },
             },
-            new object[] { "BaseURL", XMPSchemaTester.CreatePropertyType(Types.Types.Url), "URL" },
+            new object[] { "BaseURL", XMPSchemaTester.CreatePropertyType(XmpType.URL), "URL" },
             new object[] {
                 "CreateDate",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Date),
+                XMPSchemaTester.CreatePropertyType(XmpType.Date),
                 DateTimeOffset.Now,
             },
             new object[] {
                 "CreatorTool",
-                XMPSchemaTester.CreatePropertyType(Types.Types.AgentName),
+                XMPSchemaTester.CreatePropertyType(XmpType.AgentName),
                 "CreatorTool",
             },
             new object[] {
                 "Identifier",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Text, Cardinality.Bag),
+                XMPSchemaTester.CreatePropertyType(XmpType.Text, Cardinality.Bag),
                 new string[] { "id1", "id2" },
             },
-            new object[] { "Label", XMPSchemaTester.CreatePropertyType(Types.Types.Text), "label" },
+            new object[] { "Label", XMPSchemaTester.CreatePropertyType(XmpType.Text), "label" },
             new object[] {
                 "MetadataDate",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Date),
+                XMPSchemaTester.CreatePropertyType(XmpType.Date),
                 DateTimeOffset.Now,
             },
             new object[] {
                 "ModifyDate",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Date),
+                XMPSchemaTester.CreatePropertyType(XmpType.Date),
                 DateTimeOffset.Now,
             },
             new object[] {
                 "Nickname",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Text),
+                XMPSchemaTester.CreatePropertyType(XmpType.Text),
                 "nick name",
             },
-            new object[] { "Rating", XMPSchemaTester.CreatePropertyType(Types.Types.Integer), 7 },
+            new object[] { "Rating", XMPSchemaTester.CreatePropertyType(XmpType.Integer), 7 },
             new object[] {
                 "Thumbnails",
-                XMPSchemaTester.CreatePropertyType(Types.Types.Thumbnail, Cardinality.Alt),
+                XMPSchemaTester.CreatePropertyType(XmpType.Thumbnail, Cardinality.Alt),
                 (object[])null,
             }
         );
     }
 
-    public static IEnumerable<object[]> __Data_23cfb0a8d7c9b5b0() {
+    public static IEnumerable<object[]> TestElementPropertyData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<PropertyType>(row[1]),
+                Support.TheoryArgument<IPropertyType>(row[1]),
                 Support.TheoryArgument<object>(row[2]),
             };
         }
     }
 
-    public static IEnumerable<object[]> __Data_98ac8efe9808605a() {
+    public static IEnumerable<object[]> TestElementValueData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<PropertyType>(row[1]),
+                Support.TheoryArgument<IPropertyType>(row[1]),
                 Support.TheoryArgument<object>(row[2]),
             };
         }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_23cfb0a8d7c9b5b0))]
-    public void __Upstream_1084695039_5952eda082c3e218(
-        string property,
-        PropertyType type,
-        object value
-    ) {
-        InitMetadata();
-        try {
-            TestElementProperty(property, type, value);
-        } finally { }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_98ac8efe9808605a))]
-    public void __Upstream_2596523399_43f56218c3b8893e(
-        string property,
-        PropertyType type,
-        object value
-    ) {
-        InitMetadata();
-        try {
-            TestElementValue(property, type, value);
-        } finally { }
     }
 }

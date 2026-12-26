@@ -3,11 +3,13 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Cmap;
 
 public class CIDRangeTest {
-    internal virtual void TestCIDRangeOneByte() {
+    [Fact]
+    public void TestCIDRangeOneByte() {
         var cidRange = new CIDRange(0, 20, 65, 1);
         JavaAssertions.Equal(1, cidRange.CodeLength, null);
         JavaAssertions.Equal(65, cidRange.Map(new byte[] { (byte)0 }), null);
@@ -23,7 +25,8 @@ public class CIDRangeTest {
         JavaAssertions.Equal(-1, cidRange.Unmap(100), null);
     }
 
-    internal virtual void TestCIDRangeTwoByte() {
+    [Fact]
+    public void TestCIDRangeTwoByte() {
         var cidRange = new CIDRange(256, 280, 65, 2);
         JavaAssertions.Equal(2, cidRange.CodeLength, null);
         JavaAssertions.Equal(65, cidRange.Map(new byte[] { (byte)1, (byte)0 }), null);
@@ -37,19 +40,5 @@ public class CIDRangeTest {
         JavaAssertions.Equal(256, cidRange.Unmap(65), null);
         JavaAssertions.Equal(266, cidRange.Unmap(75), null);
         JavaAssertions.Equal(-1, cidRange.Unmap(100), null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2307912061_5f923c339630e821() {
-        try {
-            TestCIDRangeOneByte();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2717360739_49347381dae4b763() {
-        try {
-            TestCIDRangeTwoByte();
-        } finally { }
     }
 }

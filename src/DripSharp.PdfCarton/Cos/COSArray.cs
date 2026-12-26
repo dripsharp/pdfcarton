@@ -14,7 +14,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Cos;
 
-public class COSArray : COSBase, IEnumerable<COSBase>, COSUpdateInfo {
+public class COSArray : COSBase, IEnumerable<COSBase>, ICOSUpdateInfo {
     readonly IList<COSBase> objects;
 
     readonly COSUpdateState updateState = null;
@@ -26,7 +26,7 @@ public class COSArray : COSBase, IEnumerable<COSBase>, COSUpdateInfo {
         IsDirect = true;
     }
 
-    public COSArray(IEnumerable<COSObjectable> cosObjectables) {
+    public COSArray(IEnumerable<ICOSObjectable> cosObjectables) {
         this.objects = new List<COSBase>();
 
         if (cosObjectables == null) {
@@ -49,7 +49,7 @@ public class COSArray : COSBase, IEnumerable<COSBase>, COSUpdateInfo {
         UpdateState.Update(objectToAdd);
     }
 
-    public virtual void Add(COSObjectable @object) {
+    public virtual void Add(ICOSObjectable @object) {
         COSBase @base = null;
         if (@object != null) {
             @base = @object.COSObject;
@@ -111,7 +111,7 @@ public class COSArray : COSBase, IEnumerable<COSBase>, COSUpdateInfo {
         UpdateState.Update();
     }
 
-    public virtual void Set(int index, COSObjectable @object) {
+    public virtual void Set(int index, ICOSObjectable @object) {
         COSBase @base = null;
         if (@object != null) {
             @base = @object.COSObject;
@@ -231,7 +231,7 @@ public class COSArray : COSBase, IEnumerable<COSBase>, COSUpdateInfo {
         return $"COSArray{{{JavaCompat.StringValueOf(this.objects)}}}";
     }
 
-    internal virtual JavaIterator<COSBase> Iterator() {
+    internal virtual IJavaIterator<COSBase> Iterator() {
         return JavaCompat.Iterator(this.objects);
     }
 

@@ -9,19 +9,19 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 
 [StructuredType("http://www.aiim.org/pdfa/ns/type#", "pdfaType")]
 public class PDFATypeType : AbstractStructuredType {
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string TypeKey = "type";
 
-    [PropertyType("URI", "Simple")]
+    [PropertyType(XmpType.URI, Cardinality.Simple)]
     public const string NsUriKey = "namespaceURI";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string PrefixKey = "prefix";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string DescriptionKey = "description";
 
-    [PropertyType("PDFAField", "Seq")]
+    [PropertyType(XmpType.PDFAField, Cardinality.Seq)]
     public const string FieldKey = "field";
 
     public PDFATypeType(XMPMetadata metadata) : base(metadata) { }

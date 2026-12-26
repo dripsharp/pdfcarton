@@ -13,7 +13,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Pattern;
 
-public class PDTilingPattern : PDAbstractPattern, PDContentStream {
+public class PDTilingPattern : PDAbstractPattern, IPDContentStream {
     public const int PaintColored = 1;
 
     public const int PaintUncolored = 2;
@@ -24,7 +24,7 @@ public class PDTilingPattern : PDAbstractPattern, PDContentStream {
 
     public const int TilingConstantSpacingFasterTiling = 3;
 
-    readonly ResourceCache resourceCache = null;
+    readonly IResourceCache resourceCache = null;
 
     public PDTilingPattern() : base(new COSStream()) {
         COSObject.SetName(COSName.Type, COSName.Pattern.Value);
@@ -33,9 +33,9 @@ public class PDTilingPattern : PDAbstractPattern, PDContentStream {
         this.resourceCache = null;
     }
 
-    public PDTilingPattern(COSDictionary dictionary) : this(dictionary, (ResourceCache)null) { }
+    public PDTilingPattern(COSDictionary dictionary) : this(dictionary, (IResourceCache)null) { }
 
-    public PDTilingPattern(COSDictionary dictionary, ResourceCache resourceCache)
+    public PDTilingPattern(COSDictionary dictionary, IResourceCache resourceCache)
         : base(dictionary) {
         this.resourceCache = resourceCache;
     }
@@ -72,7 +72,7 @@ public class PDTilingPattern : PDAbstractPattern, PDContentStream {
             : (Stream)null;
     }
 
-    public virtual RandomAccessRead GetContentsForRandomAccess() {
+    public virtual IRandomAccessRead GetContentsForRandomAccess() {
         var dict = COSObject;
         if (dict is COSStream) {
             return ((COSStream)COSObject).CreateView();
@@ -104,7 +104,7 @@ public class PDTilingPattern : PDAbstractPattern, PDContentStream {
         }
     }
 
-    public virtual RandomAccessRead GetContentsForStreamParsing() {
+    public virtual IRandomAccessRead GetContentsForStreamParsing() {
         return GetContentsForRandomAccess();
     }
 }

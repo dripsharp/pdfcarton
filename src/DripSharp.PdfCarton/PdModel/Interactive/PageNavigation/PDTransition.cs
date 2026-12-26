@@ -5,51 +5,55 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
 
+/// <summary>
+/// How a page appears in a presentation. Entries that are missing or unknown read as the default of
+/// the PDF specification.
+/// </summary>
 public sealed class PDTransition : PDDictionaryWrapper {
     public PDTransition() : this(PDTransitionStyle.R) { }
 
     public PDTransition(PDTransitionStyle style) : base() {
         COSObject.SetName(COSName.Type, COSName.Trans.Value);
-        COSObject.SetName(COSName.S, JavaCompat.EnumName(style));
+        COSObject.SetName(COSName.S, style.ToString());
     }
 
     public PDTransition(COSDictionary dictionary) : base(dictionary) { }
 
-    public string Style =>
-        COSObject.GetNameAsString(COSName.S, JavaCompat.EnumName(PDTransitionStyle.R));
-
-    public string Dimension =>
-        COSObject.GetNameAsString(COSName.Dm, JavaCompat.EnumName(PDTransitionDimension.H));
-
-    public void SetDimension(PDTransitionDimension dimension) {
-        COSObject.SetName(COSName.Dm, JavaCompat.EnumName(dimension));
+    public PDTransitionStyle Style {
+        get => Get(COSName.S, PDTransitionStyle.R);
+        set => COSObject.SetName(COSName.S, value.ToString());
     }
 
-    public string Motion =>
-        COSObject.GetNameAsString(COSName.M, JavaCompat.EnumName(PDTransitionMotion.I));
-
-    public void SetMotion(PDTransitionMotion motion) {
-        COSObject.SetName(COSName.M, JavaCompat.EnumName(motion));
+    public PDTransitionDimension Dimension {
+        get => Get(COSName.Dm, PDTransitionDimension.H);
+        set => COSObject.SetName(COSName.Dm, value.ToString());
     }
 
-    public COSBase Direction {
-        get {
-            var item = COSObject.GetItem(COSName.Di);
-            if (item == null) {
-                return COSInteger.Zero;
-            }
-            return item;
-        }
+    public PDTransitionMotion Motion {
+        get => Get(COSName.M, PDTransitionMotion.I);
+        set => COSObject.SetName(COSName.M, value.ToString());
     }
 
-    public void SetDirection(PDTransitionDirection direction) {
-        COSObject.SetItem(COSName.Di, direction.COSBase);
+    public PDTransitionDirection Direction {
+        get => COSObject.GetDictionaryObject(COSName.Di) switch {
+            COSNumber angle
+                when angle.IntValue >= 0
+                    && Enum.IsDefined(typeof(PDTransitionDirection), angle.IntValue) =>
+                (PDTransitionDirection)angle.IntValue,
+            COSName name when name.Equals(COSName.None) => PDTransitionDirection.None,
+            _ => PDTransitionDirection.LeftToRight,
+        };
+        set => COSObject.SetItem(
+            COSName.Di,
+            value == PDTransitionDirection.None ? COSName.None : COSInteger.Get((int)value)
+        );
     }
 
     public float Duration {
@@ -66,4 +70,8 @@ public sealed class PDTransition : PDDictionaryWrapper {
         get => COSObject.GetBoolean(COSName.B, false);
         set => COSObject.SetItem(COSName.B, COSBoolean.GetBoolean(value));
     }
+
+    T Get<T>(COSName key, T defaultValue)
+        where T : struct, Enum =>
+        EnumNames.TryParse(COSObject.GetNameAsString(key), out T value) ? value : defaultValue;
 }

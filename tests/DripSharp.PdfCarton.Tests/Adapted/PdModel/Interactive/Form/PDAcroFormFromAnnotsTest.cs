@@ -9,11 +9,13 @@ using DripSharp.PdfCarton.PdModel.Fixup.Processor;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
 public class PDAcroFormFromAnnotsTest {
-    internal virtual void TestFromAnnots4985DefaultMode() {
+    [Fact]
+    public void TestFromAnnots4985DefaultMode() {
         string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13013354/POPPLER-806.pdf";
         string acrobatSourceUrl =
             "https://issues.apache.org/jira/secure/attachment/13013384/POPPLER-806-acrobat.pdf";
@@ -26,7 +28,7 @@ public class PDAcroFormFromAnnotsTest {
             )
         )) {
             var catalog = testPdf.DocumentCatalog;
-            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            var acroForm = catalog.GetAcroForm((IPDDocumentFixup)null);
             numFormFieldsByAcrobat = acroForm.Fields.Count;
         }
 
@@ -53,7 +55,8 @@ public class PDAcroFormFromAnnotsTest {
         }
     }
 
-    internal virtual void TestFromAnnots4985CorrectionMode() {
+    [Fact]
+    public void TestFromAnnots4985CorrectionMode() {
         string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13013354/POPPLER-806.pdf";
         string acrobatSourceUrl =
             "https://issues.apache.org/jira/secure/attachment/13013384/POPPLER-806-acrobat.pdf";
@@ -66,7 +69,7 @@ public class PDAcroFormFromAnnotsTest {
             )
         )) {
             var catalog = testPdf.DocumentCatalog;
-            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            var acroForm = catalog.GetAcroForm((IPDDocumentFixup)null);
             numFormFieldsByAcrobat = acroForm.Fields.Count;
         }
 
@@ -93,7 +96,8 @@ public class PDAcroFormFromAnnotsTest {
         }
     }
 
-    internal virtual void TestFromAnnots4985WithoutCorrectionMode() {
+    [Fact]
+    public void TestFromAnnots4985WithoutCorrectionMode() {
         string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13013354/POPPLER-806.pdf";
         int numCosFormFields;
         using (var testPdf = Loader.LoadPDF(
@@ -108,7 +112,7 @@ public class PDAcroFormFromAnnotsTest {
             var cosFields = (COSArray)cosAcroForm.GetDictionaryObject(COSName.Fields);
             numCosFormFields = cosFields.Count;
             JavaAssertions.Equal(0, cosFields.Count, "Initially there shall be 0 fields");
-            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            var acroForm = catalog.GetAcroForm((IPDDocumentFixup)null);
             JavaAssertions.Equal(
                 numCosFormFields,
                 acroForm.Fields.Count,
@@ -120,7 +124,8 @@ public class PDAcroFormFromAnnotsTest {
         }
     }
 
-    internal virtual void TestFromAnnots3891DontCreateFields() {
+    [Fact]
+    public void TestFromAnnots3891DontCreateFields() {
         string sourceUrl = "https://issues.apache.org/jira/secure/attachment/12881055/merge-test.pdf";
         using (var testPdf = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
@@ -142,7 +147,8 @@ public class PDAcroFormFromAnnotsTest {
         }
     }
 
-    internal virtual void TestFromAnnots3891CreateFields() {
+    [Fact]
+    public void TestFromAnnots3891CreateFields() {
         string sourceUrl = "https://issues.apache.org/jira/secure/attachment/12881055/merge-test.pdf";
         string acrobatSourceUrl =
             "https://issues.apache.org/jira/secure/attachment/13014447/merge-test-na-acrobat.pdf";
@@ -156,7 +162,7 @@ public class PDAcroFormFromAnnotsTest {
             )
         )) {
             var catalog = testPdf.DocumentCatalog;
-            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            var acroForm = catalog.GetAcroForm((IPDDocumentFixup)null);
             numFormFieldsByAcrobat = acroForm.Fields.Count;
             foreach (var field2 in acroForm.FieldTree) {
                 fieldsByName[field2.FullyQualifiedName] = field2;
@@ -199,7 +205,8 @@ public class PDAcroFormFromAnnotsTest {
         }
     }
 
-    internal virtual void TestFromAnnots3891ValidateFont() {
+    [Fact]
+    public void TestFromAnnots3891ValidateFont() {
         string sourceUrl = "https://issues.apache.org/jira/secure/attachment/12881055/merge-test.pdf";
         string acrobatSourceUrl =
             "https://issues.apache.org/jira/secure/attachment/13014447/merge-test-na-acrobat.pdf";
@@ -212,7 +219,7 @@ public class PDAcroFormFromAnnotsTest {
             )
         )) {
             var catalog = testPdf.DocumentCatalog;
-            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            var acroForm = catalog.GetAcroForm((IPDDocumentFixup)null);
             var acroFormResources = acroForm.DefaultResources;
             if (acroFormResources != null) {
                 JavaCompat.ForEach(
@@ -257,7 +264,8 @@ public class PDAcroFormFromAnnotsTest {
         }
     }
 
-    internal virtual void TestFromAnnots3891NullField() {
+    [Fact]
+    public void TestFromAnnots3891NullField() {
         string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13016993/poppler-14433-0.pdf";
         using (var testPdf = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
@@ -285,54 +293,5 @@ public class PDAcroFormFromAnnotsTest {
         }
 
         readonly PDAcroFormFromAnnotsTest outer;
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3903513051_91654bef70c8a2fd() {
-        try {
-            TestFromAnnots3891CreateFields();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3835335948_084003787f72d6c6() {
-        try {
-            TestFromAnnots3891DontCreateFields();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0832639597_d6adbeae9ee818cd() {
-        try {
-            TestFromAnnots3891NullField();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3831275915_8bf269f44902bfc7() {
-        try {
-            TestFromAnnots3891ValidateFont();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3271512812_75874f0909751387() {
-        try {
-            TestFromAnnots4985CorrectionMode();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1878934169_929f06d2f3273580() {
-        try {
-            TestFromAnnots4985DefaultMode();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2630249950_c196d5e11a159199() {
-        try {
-            TestFromAnnots4985WithoutCorrectionMode();
-        } finally { }
     }
 }

@@ -7,9 +7,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Filters;
 
-interface TIFFExtension { }
-
-static class TIFFExtensionStatics {
+static class TIFFExtension {
     public const int CompressionCcittT4 = 3;
 
     public const int CompressionCcittT6 = 4;

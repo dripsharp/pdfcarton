@@ -17,7 +17,7 @@ public abstract class FontInfo {
 
     public abstract CIDSystemInfo CIDSystemInfo { get; }
 
-    public abstract FontBoxFont Font { get; }
+    public abstract IFontBoxFont Font { get; }
 
     public abstract int FamilyClass { get; }
 

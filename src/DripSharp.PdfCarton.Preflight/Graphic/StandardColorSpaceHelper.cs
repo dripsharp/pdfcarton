@@ -17,7 +17,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Preflight.Graphic;
 
-public class StandardColorSpaceHelper : ColorSpaceHelper {
+public class StandardColorSpaceHelper : IColorSpaceHelper {
     protected internal PreflightContext Context = null;
 
     protected internal ICCProfileWrapper Iccpw = null;
@@ -39,46 +39,46 @@ public class StandardColorSpaceHelper : ColorSpaceHelper {
 
     protected internal void ProcessAllColorSpace(PDColorSpace colorSpace) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
-        var cs = ColorSpaces.ValueOf(colorSpace.Name);
-        switch (JavaCompat.EnumOrdinal(cs)) {
-            case 8:
-            case 9:
+        var cs = EnumNames.Parse<ColorSpaces>(colorSpace.Name);
+        switch (cs) {
+            case ColorSpaces.DeviceRGB:
+            case ColorSpaces.RGB:
                 ProcessRGBColorSpace(colorSpace);
                 break;
-            case 12:
-            case 13:
+            case ColorSpaces.DeviceCMYK:
+            case ColorSpaces.CMYK:
                 ProcessCYMKColorSpace(colorSpace);
                 break;
-            case 1:
-            case 2:
-            case 0:
+            case ColorSpaces.CalRGB:
+            case ColorSpaces.CalGray:
+            case ColorSpaces.Lab:
                 ProcessCalibratedColorSpace(colorSpace);
                 break;
-            case 10:
-            case 11:
+            case ColorSpaces.DeviceGray:
+            case ColorSpaces.G:
                 ProcessGrayColorSpace(colorSpace);
                 break;
-            case 7:
+            case ColorSpaces.ICCBased:
                 ProcessICCBasedColorSpace(colorSpace);
                 break;
-            case 3:
+            case ColorSpaces.DeviceN:
                 ProcessDeviceNColorSpace(colorSpace);
                 break;
-            case 4:
-            case 5:
+            case ColorSpaces.Indexed:
+            case ColorSpaces.I:
                 ProcessIndexedColorSpace(colorSpace);
                 break;
-            case 14:
+            case ColorSpaces.Separation:
                 ProcessSeparationColorSpace(colorSpace);
                 break;
-            case 6:
+            case ColorSpaces.Pattern:
                 ProcessPatternColorSpace(colorSpace);
                 break;
             default:
                 this.Context.AddValidationError(
                     new ValidationResult.ValidationError(
                         PreflightConstants.ErrorGraphicInvalidUnknownColorSpace,
-                        $"{cs.Label} is unknown as ColorSpace"
+                        $"{cs} is unknown as ColorSpace"
                     )
                 );
                 break;
@@ -162,7 +162,7 @@ public class StandardColorSpaceHelper : ColorSpaceHelper {
             }
             var alternateColorSpace = iccBased.AlternateColorSpace;
             if (alternateColorSpace != null) {
-                var altCsId = ColorSpaces.ValueOf(alternateColorSpace.Name);
+                var altCsId = EnumNames.Parse<ColorSpaces>(alternateColorSpace.Name);
                 if (altCsId == ColorSpaces.Pattern) {
                     this.Context.AddValidationError(
                         new ValidationResult.ValidationError(
@@ -257,7 +257,7 @@ public class StandardColorSpaceHelper : ColorSpaceHelper {
     protected internal virtual void ProcessIndexedColorSpace(PDColorSpace colorSpace) {
         var indexed = (PDIndexed)colorSpace;
         var based = indexed.BaseColorSpace;
-        var cs = ColorSpaces.ValueOf(based.Name);
+        var cs = EnumNames.Parse<ColorSpaces>(based.Name);
         if (cs == ColorSpaces.Indexed || cs == ColorSpaces.I) {
             this.Context.AddValidationError(
                 new ValidationResult.ValidationError(
@@ -284,17 +284,17 @@ public class StandardColorSpaceHelper : ColorSpaceHelper {
             var cosAlt = ((COSArray)colorSpace.COSObject).GetObject(2);
             var altCol = PDColorSpace.Create(cosAlt);
             if (altCol != null) {
-                var acs = ColorSpaces.ValueOf(altCol.Name);
-                switch (JavaCompat.EnumOrdinal(acs)) {
-                    case 14:
-                    case 3:
-                    case 6:
-                    case 4:
-                    case 5:
+                var acs = EnumNames.Parse<ColorSpaces>(altCol.Name);
+                switch (acs) {
+                    case ColorSpaces.Separation:
+                    case ColorSpaces.DeviceN:
+                    case ColorSpaces.Pattern:
+                    case ColorSpaces.Indexed:
+                    case ColorSpaces.I:
                         this.Context.AddValidationError(
                             new ValidationResult.ValidationError(
                                 PreflightConstants.ErrorGraphicInvalidColorSpaceAlternate,
-                                $"{acs.Label} color space can't be used as alternate color space"
+                                $"{acs} color space can't be used as alternate color space"
                             )
                         );
                         break;
@@ -321,17 +321,17 @@ public class StandardColorSpaceHelper : ColorSpaceHelper {
         if (resources != null) {
             PDColorSpace defaultCS = null;
             try {
-                if (colorSpace.Name == ColorSpaces.DeviceCMYK.Label
+                if (colorSpace.Name == nameof(ColorSpaces.DeviceCMYK)
                     && resources.HasColorSpace(COSName.DefaultCmyk)
                 ) {
                     defaultCS = resources.GetColorSpace(COSName.DefaultCmyk);
                 } else {
-                    if (colorSpace.Name == ColorSpaces.DeviceRGB.Label
+                    if (colorSpace.Name == nameof(ColorSpaces.DeviceRGB)
                         && resources.HasColorSpace(COSName.DefaultRgb)
                     ) {
                         defaultCS = resources.GetColorSpace(COSName.DefaultRgb);
                     } else {
-                        if (colorSpace.Name == ColorSpaces.DeviceGray.Label
+                        if (colorSpace.Name == nameof(ColorSpaces.DeviceGray)
                             && resources.HasColorSpace(COSName.DefaultGray)
                         ) {
                             defaultCS = resources.GetColorSpace(COSName.DefaultGray);

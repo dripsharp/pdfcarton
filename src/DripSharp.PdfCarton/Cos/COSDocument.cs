@@ -37,7 +37,7 @@ public class COSDocument : COSBase, IDisposable {
 
     bool hasHybridXRef;
 
-    readonly RandomAccessStreamCache streamCache = null;
+    readonly IRandomAccessStreamCache streamCache = null;
 
     long highestXRefObjectNumber = default;
 
@@ -66,7 +66,7 @@ public class COSDocument : COSBase, IDisposable {
         this.parser = parser;
     }
 
-    RandomAccessStreamCache GetStreamCache(StreamCacheCreateFunction streamCacheCreateFunction) {
+    IRandomAccessStreamCache GetStreamCache(StreamCacheCreateFunction streamCacheCreateFunction) {
         if (streamCacheCreateFunction == null) {
             return null;
         }

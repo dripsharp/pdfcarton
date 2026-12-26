@@ -53,8 +53,8 @@ public abstract class PDAbstractContentStream : IDisposable {
 
     readonly byte[] formatBuffer = new byte[32];
 
-    readonly IDictionary<PDType0Font, GsubWorker> gsubWorkers =
-        JavaCompat.NewJavaDictionary<PDType0Font, GsubWorker>();
+    readonly IDictionary<PDType0Font, IGsubWorker> gsubWorkers =
+        JavaCompat.NewJavaDictionary<PDType0Font, IGsubWorker>();
 
     readonly GsubWorkerFactory gsubWorkerFactory = new GsubWorkerFactory();
 
@@ -898,7 +898,7 @@ public abstract class PDAbstractContentStream : IDisposable {
     }
 
     public virtual void SetRenderingMode(RenderingMode rm) {
-        WriteOperand(rm.IntValue);
+        WriteOperand((int)rm);
         WriteOperator(OperatorName.SetTextRenderingmode);
     }
 
@@ -907,7 +907,12 @@ public abstract class PDAbstractContentStream : IDisposable {
         WriteOperator(OperatorName.SetTextRise);
     }
 
-    byte[] EncodeForGsub(GsubWorker gsubWorker, ISet<int> glyphIds, PDType0Font font, string text) {
+    byte[] EncodeForGsub(
+        IGsubWorker gsubWorker,
+        ISet<int> glyphIds,
+        PDType0Font font,
+        string text
+    ) {
         var words = StringUtil.TokenizeOnSpace(text);
         var @out = new JavaByteArrayOutputStream(2 * text.Length);
         foreach (var word in words) {
@@ -924,7 +929,7 @@ public abstract class PDAbstractContentStream : IDisposable {
     }
 
     IList<int> ApplyGSUBRules(
-        GsubWorker gsubWorker,
+        IGsubWorker gsubWorker,
         JavaByteArrayOutputStream @out,
         PDType0Font font,
         string word

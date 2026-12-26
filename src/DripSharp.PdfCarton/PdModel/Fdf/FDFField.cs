@@ -20,7 +20,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Fdf;
 
-public class FDFField : COSObjectable {
+public class FDFField : ICOSObjectable {
     readonly COSDictionary field = null;
 
     public FDFField() {
@@ -152,8 +152,8 @@ public class FDFField : COSObjectable {
                 if (value is string) {
                     cos = new COSString((string)value);
                 } else {
-                    if (value is COSObjectable) {
-                        cos = ((COSObjectable)value).COSObject;
+                    if (value is ICOSObjectable) {
+                        cos = ((ICOSObjectable)value).COSObject;
                     } else {
                         if (value != null) {
                             throw new IOException(
@@ -430,5 +430,5 @@ public class FDFField : COSObjectable {
         return escapedXML.ToString();
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

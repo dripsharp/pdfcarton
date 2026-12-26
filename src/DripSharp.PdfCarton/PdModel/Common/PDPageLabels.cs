@@ -14,7 +14,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Common;
 
-public class PDPageLabels : COSObjectable {
+public class PDPageLabels : ICOSObjectable {
     readonly IDictionary<int, PDPageLabelRange> labels = null;
 
     readonly PDDocument doc = null;
@@ -142,7 +142,7 @@ public class PDPageLabels : COSObjectable {
         }
     }
 
-    internal class LabelGenerator : JavaIterator<string> {
+    internal class LabelGenerator : IJavaIterator<string> {
         internal readonly PDPageLabelRange labelInfo = null;
 
         internal readonly int numPages = default;

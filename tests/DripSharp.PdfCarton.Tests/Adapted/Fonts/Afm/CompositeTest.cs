@@ -4,11 +4,13 @@
 #nullable disable
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Afm;
 
 public class CompositeTest {
-    internal virtual void TestComposite() {
+    [Fact]
+    public void TestComposite() {
         var composite = new Composite("name");
         JavaAssertions.Equal("name", composite.Name, null);
         JavaAssertions.Equal(0, composite.Parts.Count, null);
@@ -21,12 +23,5 @@ public class CompositeTest {
             () => JavaCompat.Add(parts, compositePart),
             null
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1417433621_192ad7027e0e8ffc() {
-        try {
-            TestComposite();
-        } finally { }
     }
 }

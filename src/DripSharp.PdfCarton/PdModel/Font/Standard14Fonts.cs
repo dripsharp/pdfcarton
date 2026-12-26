@@ -16,17 +16,17 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
-public sealed class Standard14Fonts {
+public static class Standard14Fonts {
     static readonly IDictionary<string, FontName> ALIASES;
 
     static readonly IDictionary<FontName, FontMetrics> FONTS;
 
-    static readonly IDictionary<FontName, FontBoxFont> GENERIC_FONTS;
+    static readonly IDictionary<FontName, IFontBoxFont> GENERIC_FONTS;
 
     static Standard14Fonts() {
         ALIASES = JavaCompat.NewJavaDictionary<string, FontName>(38);
         FONTS = new Dictionary<FontName, FontMetrics>();
-        GENERIC_FONTS = new Dictionary<FontName, FontBoxFont>();
+        GENERIC_FONTS = new Dictionary<FontName, IFontBoxFont>();
         {
             MapName(FontName.Courier);
             MapName(FontName.CourierBold);
@@ -69,10 +69,8 @@ public sealed class Standard14Fonts {
         }
     }
 
-    Standard14Fonts() { }
-
     static void LoadMetrics(FontName fontName) {
-        var resourceName = $"/org/apache/pdfbox/resources/afm/{fontName.Name}.afm";
+        var resourceName = $"/org/apache/pdfbox/resources/afm/{fontName.GetName()}.afm";
         var resourceAsStream =
             JavaCompat.ClassGetResourceAsStream(typeof(PDType1Font), resourceName);
         if (resourceAsStream == null) {
@@ -86,7 +84,7 @@ public sealed class Standard14Fonts {
     }
 
     static void MapName(FontName baseName) {
-        ALIASES[baseName.Name] = baseName;
+        ALIASES[baseName.GetName()] = baseName;
     }
 
     static void MapName(string alias, FontName baseName) {
@@ -94,8 +92,7 @@ public sealed class Standard14Fonts {
     }
 
     public static FontMetrics GetAFM(string fontName) {
-        var baseName = JavaCompat.MapGet(ALIASES, fontName);
-        if (baseName == null) {
+        if (GetMappedFontName(fontName) is not { } baseName) {
             return null;
         }
         if (JavaCompat.MapGet(FONTS, baseName) == null) {
@@ -118,11 +115,26 @@ public sealed class Standard14Fonts {
 
     public static ISet<string> Names => JavaCompat.UnmodifiableSet(JavaCompat.MapKeySet(ALIASES));
 
-    public static FontName GetMappedFontName(string fontName) {
-        return JavaCompat.MapGet(ALIASES, fontName);
-    }
+    /// <summary>The standard font that a name stands for; null if it is not one of them.</summary>
+    public static FontName? GetMappedFontName(string fontName) =>
+        JavaCompat.MapGetNullable(ALIASES, fontName);
 
-    static FontBoxFont GetMappedFont(FontName baseName) {
+    /// <summary>The PostScript name of the font, such as "Times-Roman".</summary>
+    public static string GetName(this FontName font) => font switch {
+        FontName.TimesRoman => "Times-Roman",
+        FontName.TimesBold => "Times-Bold",
+        FontName.TimesItalic => "Times-Italic",
+        FontName.TimesBoldItalic => "Times-BoldItalic",
+        FontName.HelveticaBold => "Helvetica-Bold",
+        FontName.HelveticaOblique => "Helvetica-Oblique",
+        FontName.HelveticaBoldOblique => "Helvetica-BoldOblique",
+        FontName.CourierBold => "Courier-Bold",
+        FontName.CourierOblique => "Courier-Oblique",
+        FontName.CourierBoldOblique => "Courier-BoldOblique",
+        _ => font.ToString(),
+    };
+
+    static IFontBoxFont GetMappedFont(FontName baseName) {
         if (!JavaCompat.MapContainsKey(GENERIC_FONTS, baseName)) {
             lock (GENERIC_FONTS) {
                 if (!JavaCompat.MapContainsKey(GENERIC_FONTS, baseName)) {
@@ -170,77 +182,20 @@ public sealed class Standard14Fonts {
             : GlyphList.AdobeGlyphList;
     }
 
-    public sealed class FontName {
-        [JavaEnumName("TIMES_ROMAN")]
-        [JavaEnumOrdinal(0)]
-        public static readonly FontName TimesRoman = new FontName("Times-Roman");
-
-        [JavaEnumName("TIMES_BOLD")]
-        [JavaEnumOrdinal(1)]
-        public static readonly FontName TimesBold = new FontName("Times-Bold");
-
-        [JavaEnumName("TIMES_ITALIC")]
-        [JavaEnumOrdinal(2)]
-        public static readonly FontName TimesItalic = new FontName("Times-Italic");
-
-        [JavaEnumName("TIMES_BOLD_ITALIC")]
-        [JavaEnumOrdinal(3)]
-        public static readonly FontName TimesBoldItalic = new FontName("Times-BoldItalic");
-
-        [JavaEnumName("HELVETICA")]
-        [JavaEnumOrdinal(4)]
-        public static readonly FontName Helvetica = new FontName("Helvetica");
-
-        [JavaEnumName("HELVETICA_BOLD")]
-        [JavaEnumOrdinal(5)]
-        public static readonly FontName HelveticaBold = new FontName("Helvetica-Bold");
-
-        [JavaEnumName("HELVETICA_OBLIQUE")]
-        [JavaEnumOrdinal(6)]
-        public static readonly FontName HelveticaOblique = new FontName("Helvetica-Oblique");
-
-        [JavaEnumName("HELVETICA_BOLD_OBLIQUE")]
-        [JavaEnumOrdinal(7)]
-        public static readonly FontName HelveticaBoldOblique = new FontName("Helvetica-BoldOblique");
-
-        [JavaEnumName("COURIER")]
-        [JavaEnumOrdinal(8)]
-        public static readonly FontName Courier = new FontName("Courier");
-
-        [JavaEnumName("COURIER_BOLD")]
-        [JavaEnumOrdinal(9)]
-        public static readonly FontName CourierBold = new FontName("Courier-Bold");
-
-        [JavaEnumName("COURIER_OBLIQUE")]
-        [JavaEnumOrdinal(10)]
-        public static readonly FontName CourierOblique = new FontName("Courier-Oblique");
-
-        [JavaEnumName("COURIER_BOLD_OBLIQUE")]
-        [JavaEnumOrdinal(11)]
-        public static readonly FontName CourierBoldOblique = new FontName("Courier-BoldOblique");
-
-        [JavaEnumName("SYMBOL")]
-        [JavaEnumOrdinal(12)]
-        public static readonly FontName Symbol = new FontName("Symbol");
-
-        [JavaEnumName("ZAPF_DINGBATS")]
-        [JavaEnumOrdinal(13)]
-        public static readonly FontName ZapfDingbats = new FontName("ZapfDingbats");
-
-        internal readonly string name = null;
-
-        internal FontName(string name) {
-            this.name = name;
-        }
-
-        public string Name => this.name;
-
-        public override string ToString() {
-            return this.name;
-        }
-
-        public static FontName[] Values() => JavaCompat.EnumValues<FontName>();
-
-        public static FontName ValueOf(string name) => JavaCompat.EnumValueOf<FontName>(name);
+    public enum FontName {
+        TimesRoman,
+        TimesBold,
+        TimesItalic,
+        TimesBoldItalic,
+        Helvetica,
+        HelveticaBold,
+        HelveticaOblique,
+        HelveticaBoldOblique,
+        Courier,
+        CourierBold,
+        CourierOblique,
+        CourierBoldOblique,
+        Symbol,
+        ZapfDingbats,
     }
 }

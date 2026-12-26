@@ -47,7 +47,7 @@ static class Program {
 
     static void ObserveBuffersSeekViewsAndEof() {
         var buffer = new RandomAccessReadBuffer(Bytes(10, 20, 30, 255, 50));
-        RandomAccessRead memory = buffer;
+        IRandomAccessRead memory = buffer;
         Observe(
             "buffer",
             "memory-read",
@@ -69,7 +69,7 @@ static class Program {
         memory.Seek(0);
         var view = memory.CreateView(1, 3);
         var selected = new byte[3];
-        ((RandomAccessRead)view).ReadFully(selected);
+        ((IRandomAccessRead)view).ReadFully(selected);
         Observe(
             "views",
             "memory-bounds",
@@ -101,7 +101,7 @@ static class Program {
         readWrite.Write(Bytes(200, 201, 202));
         readWrite.Seek(0);
         var rewritten = new byte[3];
-        ((RandomAccessRead)readWrite).ReadFully(rewritten);
+        ((IRandomAccessRead)readWrite).ReadFully(rewritten);
         Observe("buffer", "clear-and-rewrite", Join(readWrite.Length, Unsigned(rewritten)));
         readWrite.Dispose();
     }
@@ -130,7 +130,7 @@ static class Program {
             Join(source.WasDisposed, input.IsClosed, FailureKind(() => input.Read()))
         );
 
-        var sequence = new SequenceRandomAccessRead(new List<RandomAccessRead> {
+        var sequence = new SequenceRandomAccessRead(new List<IRandomAccessRead> {
             new RandomAccessReadBuffer(Bytes(1, 2)),
             new RandomAccessReadBuffer(Bytes(3, 4, 5)),
         });
@@ -153,7 +153,7 @@ static class Program {
             var second = buffered.Read(boundary, first, boundary.Length - first);
             var view = buffered.CreateView(5000, 4);
             var viewBytes = new byte[4];
-            ((RandomAccessRead)view).ReadFully(viewBytes);
+            ((IRandomAccessRead)view).ReadFully(viewBytes);
             view.Dispose();
             buffered.Seek(0);
             Observe(
@@ -182,7 +182,7 @@ static class Program {
             var mappedCount = mapped.Read(mappedBytes, 0, mappedBytes.Length);
             var mappedView = mapped.CreateView(7000, 3);
             var mappedViewBytes = new byte[3];
-            ((RandomAccessRead)mappedView).ReadFully(mappedViewBytes);
+            ((IRandomAccessRead)mappedView).ReadFully(mappedViewBytes);
             mappedView.Dispose();
             mapped.Seek(9000);
             Observe(

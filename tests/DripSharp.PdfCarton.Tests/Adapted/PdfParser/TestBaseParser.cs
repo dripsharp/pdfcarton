@@ -7,11 +7,13 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdfParser;
 
 public class TestBaseParser {
-    internal virtual void TestCheckForEndOfString() {
+    [Fact]
+    public void TestCheckForEndOfString() {
         var inputBytes = new byte[] {
             (byte)40,
             (byte)84,
@@ -123,7 +125,8 @@ public class TestBaseParser {
         JavaAssertions.Equal(output, cosString.String, null);
     }
 
-    internal virtual void TestBaseParserStackOverflow() {
+    [Fact]
+    public void TestBaseParserStackOverflow() {
         try {
             using (var @is = Support.ResourceStream(
                 typeof(TestBaseParser),
@@ -140,7 +143,8 @@ public class TestBaseParser {
         }
     }
 
-    internal virtual void TestTable4Example_Name1() {
+    [Fact]
+    public void TestTable4Example_Name1() {
         var inputBytes = JavaCompat.StringGetBytes("/Name1 ", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
         var cosParser = new COSParser(buffer);
@@ -148,7 +152,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("Name1", name.Value, null);
     }
 
-    internal virtual void TestTable4Example_ASomewhatLongerName() {
+    [Fact]
+    public void TestTable4Example_ASomewhatLongerName() {
         var inputBytes =
             JavaCompat.StringGetBytes("/ASomewhatLongerName ", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
@@ -157,7 +162,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("ASomewhatLongerName", name.Value, null);
     }
 
-    internal virtual void TestTable4Example_WithSpecialCharacters() {
+    [Fact]
+    public void TestTable4Example_WithSpecialCharacters() {
         var inputBytes = JavaCompat.StringGetBytes(
             "/A;Name_With-Various***Characters? ",
             JavaStandardCharsets.USASCII
@@ -168,7 +174,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("A;Name_With-Various***Characters?", name.Value, null);
     }
 
-    internal virtual void TestTable4Example_Numeric() {
+    [Fact]
+    public void TestTable4Example_Numeric() {
         var inputBytes = JavaCompat.StringGetBytes("/1.2 ", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
         var cosParser = new COSParser(buffer);
@@ -176,7 +183,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("1.2", name.Value, null);
     }
 
-    internal virtual void TestTable4Example_DollarSigns() {
+    [Fact]
+    public void TestTable4Example_DollarSigns() {
         var inputBytes = JavaCompat.StringGetBytes("/$$ ", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
         var cosParser = new COSParser(buffer);
@@ -184,7 +192,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("$$", name.Value, null);
     }
 
-    internal virtual void TestTable4Example_AtPattern() {
+    [Fact]
+    public void TestTable4Example_AtPattern() {
         var inputBytes = JavaCompat.StringGetBytes("/@pattern ", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
         var cosParser = new COSParser(buffer);
@@ -192,7 +201,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("@pattern", name.Value, null);
     }
 
-    internal virtual void TestTable4Example_DotNotdef() {
+    [Fact]
+    public void TestTable4Example_DotNotdef() {
         var inputBytes = JavaCompat.StringGetBytes("/#2Enotdef ", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
         var cosParser = new COSParser(buffer);
@@ -200,7 +210,8 @@ public class TestBaseParser {
         JavaAssertions.Equal(".notdef", name.Value, null);
     }
 
-    internal virtual void TestTable4Example_HexEncodedSpace() {
+    [Fact]
+    public void TestTable4Example_HexEncodedSpace() {
         var inputBytes = JavaCompat.StringGetBytes("/lime#20Green ", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
         var cosParser = new COSParser(buffer);
@@ -208,7 +219,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("lime Green", name.Value, null);
     }
 
-    internal virtual void TestTable4Example_HexEncodedParentheses() {
+    [Fact]
+    public void TestTable4Example_HexEncodedParentheses() {
         var inputBytes =
             JavaCompat.StringGetBytes("/paired#28#29parentheses ", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
@@ -217,7 +229,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("paired()parentheses", name.Value, null);
     }
 
-    internal virtual void TestTable4Example_HexEncodedNumberSign() {
+    [Fact]
+    public void TestTable4Example_HexEncodedNumberSign() {
         var inputBytes =
             JavaCompat.StringGetBytes("/The_Key_of_F#23_Minor ", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
@@ -226,7 +239,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("The_Key_of_F#_Minor", name.Value, null);
     }
 
-    internal virtual void TestTable4Example_HexEncodedLetter() {
+    [Fact]
+    public void TestTable4Example_HexEncodedLetter() {
         var inputBytes = JavaCompat.StringGetBytes("/A#42 ", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
         var cosParser = new COSParser(buffer);
@@ -234,7 +248,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("AB", name.Value, null);
     }
 
-    internal virtual void TestTable4Example_EmptyName() {
+    [Fact]
+    public void TestTable4Example_EmptyName() {
         var inputBytes = JavaCompat.StringGetBytes("/ ", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
         var cosParser = new COSParser(buffer);
@@ -242,7 +257,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("", name.Value, null);
     }
 
-    internal virtual void TestNullCharacterTermination() {
+    [Fact]
+    public void TestNullCharacterTermination() {
         var inputBytes = new byte[] {
             unchecked((byte)'/'),
             unchecked((byte)'N'),
@@ -263,7 +279,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("Name", name.Value, null);
     }
 
-    internal virtual void TestInvalidHexSequence() {
+    [Fact]
+    public void TestInvalidHexSequence() {
         var inputBytes = JavaCompat.StringGetBytes("/Name#GG ", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
         var cosParser = new COSParser(buffer);
@@ -271,7 +288,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("Name#GG", name.Value, null);
     }
 
-    internal virtual void TestHexEscapeLowercase() {
+    [Fact]
+    public void TestHexEscapeLowercase() {
         var inputBytes = JavaCompat.StringGetBytes("/Name#2fTest ", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
         var cosParser = new COSParser(buffer);
@@ -279,7 +297,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("Name/Test", name.Value, null);
     }
 
-    internal virtual void TestHexEscapeUppercase() {
+    [Fact]
+    public void TestHexEscapeUppercase() {
         var inputBytes = JavaCompat.StringGetBytes("/Name#2FTest ", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
         var cosParser = new COSParser(buffer);
@@ -287,7 +306,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("Name/Test", name.Value, null);
     }
 
-    internal virtual void TestNameTerminationByDelimiters() {
+    [Fact]
+    public void TestNameTerminationByDelimiters() {
         var inputBytes = JavaCompat.StringGetBytes("/Name1>", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
         var cosParser = new COSParser(buffer);
@@ -330,7 +350,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("Name8", name.Value, null);
     }
 
-    internal virtual void TestASCIIRegularCharacters() {
+    [Fact]
+    public void TestASCIIRegularCharacters() {
         var inputBytes =
             JavaCompat.StringGetBytes("/!\"$'*+-._:;=@~^`|\\", JavaStandardCharsets.USASCII);
         var buffer = new RandomAccessReadBuffer(inputBytes);
@@ -339,7 +360,8 @@ public class TestBaseParser {
         JavaAssertions.Equal("!\"$'*+-._:;=@~^`|\\", name.Value, null);
     }
 
-    internal virtual void TestUTF8InNames() {
+    [Fact]
+    public void TestUTF8InNames() {
         string nameStr = "Test\u4E2D\u56FD";
         var nameBytes = JavaCompat.StringGetBytes(nameStr, JavaStandardCharsets.UTF8);
         var name = COSName.GetPDFName(nameBytes);
@@ -348,165 +370,12 @@ public class TestBaseParser {
         JavaAssertions.Equal(nameStr, retrievedStr, null);
     }
 
-    internal virtual void TestNameCanonicaliation() {
+    [Fact]
+    public void TestNameCanonicaliation() {
         var bytes1 = JavaCompat.StringGetBytes("TestName", JavaStandardCharsets.USASCII);
         var bytes2 = JavaCompat.StringGetBytes("TestName", JavaStandardCharsets.USASCII);
         var name1 = COSName.GetPDFName(bytes1);
         var name2 = COSName.GetPDFName(bytes2);
         JavaAssertions.Equal(name1, name2, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2950770439_d11dafb18686c48a() {
-        try {
-            TestASCIIRegularCharacters();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3287958856_5935615ab1151d2e() {
-        try {
-            TestBaseParserStackOverflow();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1882667888_54c723f6e6a644da() {
-        try {
-            TestCheckForEndOfString();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0936692167_e9940ce53d5eb656() {
-        try {
-            TestHexEscapeLowercase();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1674723048_5835bda32d5b3b66() {
-        try {
-            TestHexEscapeUppercase();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2620230071_6e685141d44267d5() {
-        try {
-            TestInvalidHexSequence();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0539618851_c3a327e63d19e0df() {
-        try {
-            TestNameCanonicaliation();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1405927722_a8e04503cc8dea16() {
-        try {
-            TestNameTerminationByDelimiters();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1413845748_ff1a26f49d79b6b9() {
-        try {
-            TestNullCharacterTermination();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2260655488_35a81ad478c436bf() {
-        try {
-            TestTable4Example_ASomewhatLongerName();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1316403376_4a33a46b04494175() {
-        try {
-            TestTable4Example_AtPattern();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1100046093_06195ea227b195ef() {
-        try {
-            TestTable4Example_DollarSigns();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1401678798_1dc225ccb6e41a9c() {
-        try {
-            TestTable4Example_DotNotdef();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2244531787_52dbf2b79fa50ff0() {
-        try {
-            TestTable4Example_EmptyName();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3884908358_830256a5a6e3d892() {
-        try {
-            TestTable4Example_HexEncodedLetter();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0461024198_63eac4c8da1f755e() {
-        try {
-            TestTable4Example_HexEncodedNumberSign();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1703484602_d4e272300da3dec2() {
-        try {
-            TestTable4Example_HexEncodedParentheses();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3595776486_449e911c5a8eeefa() {
-        try {
-            TestTable4Example_HexEncodedSpace();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2927757657_81418184070cbea2() {
-        try {
-            TestTable4Example_Name1();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0944178336_e7ad434fbce2d2b0() {
-        try {
-            TestTable4Example_Numeric();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2356712496_6a41750141972ade() {
-        try {
-            TestTable4Example_WithSpecialCharacters();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2803699840_b5fba31cb9aede53() {
-        try {
-            TestUTF8InNames();
-        } finally { }
     }
 }

@@ -7,6 +7,7 @@ using DripSharp.PdfCarton.PdModel.Fixup;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Cos;
 
@@ -14,7 +15,8 @@ public class TestCOSName {
     static readonly JavaFile TARGETPDFDIR =
         Support.TestFile(Support.TestPath("pdfbox", "target/pdfs"));
 
-    internal virtual void PDFBox4076() {
+    [Fact]
+    public void PDFBox4076() {
         string special = "\u4E2D\u56FD\u4F60\u597D!";
         var baos = new JavaByteArrayOutputStream();
         using (var document = new PDDocument()) {
@@ -38,13 +40,14 @@ public class TestCOSName {
         }
     }
 
-    internal virtual void PDFBox6178() {
+    [Fact]
+    public void PDFBox6178() {
         var baos = new JavaByteArrayOutputStream();
         using (var document = Loader.LoadPDF(
             JavaCompat.NewJavaFile(TARGETPDFDIR, Support.TestPath("pdfbox", "PDFBOX-6178.pdf"))
         )) {
             var field =
-                document.DocumentCatalog.GetAcroForm((PDDocumentFixup)null).GetField("Geschlecht");
+                document.DocumentCatalog.GetAcroForm((IPDDocumentFixup)null).GetField("Geschlecht");
             field.SetValue("m\u00E4nnlich");
             JavaCompat.ForEach(
                 field.Widgets[0].Appearance.NormalAppearance.COSObject.KeySet(),
@@ -62,7 +65,8 @@ public class TestCOSName {
         }
     }
 
-    internal virtual void NameWithASCII_NUL() {
+    [Fact]
+    public void NameWithASCII_NUL() {
         var baos = new JavaByteArrayOutputStream();
         using (var document = Loader.LoadPDF(
             JavaCompat.NewJavaFile(
@@ -71,7 +75,7 @@ public class TestCOSName {
             )
         )) {
             var field =
-                document.DocumentCatalog.GetAcroForm((PDDocumentFixup)null).GetField("Geschlecht");
+                document.DocumentCatalog.GetAcroForm((IPDDocumentFixup)null).GetField("Geschlecht");
             JavaCompat.ForEach(
                 field.Widgets[0].Appearance.NormalAppearance.COSObject.KeySet(),
                 (k) => {
@@ -86,26 +90,5 @@ public class TestCOSName {
                 Support.TestPath("pdfbox", "Output should be /m#00nnlich (with 0xE4 as hex escape)")
             );
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2201260646_9b55e498b0b807d3() {
-        try {
-            NameWithASCII_NUL();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0137081204_e2df5f6375fce32a() {
-        try {
-            PDFBox4076();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0137141749_bd4989541d527e82() {
-        try {
-            PDFBox6178();
-        } finally { }
     }
 }

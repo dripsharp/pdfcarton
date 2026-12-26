@@ -6,11 +6,13 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestPDDocumentInformation {
-    internal virtual void TestMetadataExtraction() {
+    [Fact]
+    public void TestMetadataExtraction() {
         using (var doc = Loader.LoadPDF(
             Support.TestFile(Support.TestPath("pdfbox", "src/test/resources/input/hello3.pdf"))
         )) {
@@ -62,7 +64,8 @@ public class TestPDDocumentInformation {
         }
     }
 
-    internal virtual void TestPDFBox3068() {
+    [Fact]
+    public void TestPDFBox3068() {
         using (var doc = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
                 Support.ResourceStream(
@@ -74,19 +77,5 @@ public class TestPDDocumentInformation {
             var documentInformation = doc.DocumentInformation;
             JavaAssertions.Equal("Title", documentInformation.Title, null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0101124264_90f7badaa012a355() {
-        try {
-            TestMetadataExtraction();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724543754_cdd6eefe656f3293() {
-        try {
-            TestPDFBox3068();
-        } finally { }
     }
 }

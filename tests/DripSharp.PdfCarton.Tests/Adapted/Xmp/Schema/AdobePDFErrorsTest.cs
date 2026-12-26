@@ -7,13 +7,15 @@ using DripSharp.PdfCarton.Xmp.Types;
 using DripSharp.PdfCarton.Xmp.Xml;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
 public class AdobePDFErrorsTest {
     readonly XMPMetadata metadata = XMPMetadata.CreateXMPMetadata();
 
-    internal virtual void TestPDFAIdentification() {
+    [Fact]
+    public void TestPDFAIdentification() {
         var schem = this.metadata.CreateAndAddAdobePDFSchema();
         string keywords = "keywords ihih";
         string pdfVersion = "1.4";
@@ -40,7 +42,8 @@ public class AdobePDFErrorsTest {
         JavaAssertions.Equal(producer, schem.Producer, null);
     }
 
-    internal virtual void TestBadPDFAConformanceId() {
+    [Fact]
+    public void TestBadPDFAConformanceId() {
         var pdfaid = this.metadata.CreateAndAddPDFAIdentificationSchema();
         string conformance = "kiohiohiohiohio";
         JavaAssertions.Throws<BadFieldValueException>(
@@ -51,7 +54,8 @@ public class AdobePDFErrorsTest {
         );
     }
 
-    internal virtual void TestBadVersionIdValueType() {
+    [Fact]
+    public void TestBadVersionIdValueType() {
         var pdfaid = this.metadata.CreateAndAddPDFAIdentificationSchema();
         pdfaid.SetPartValueWithString("1");
         JavaAssertions.Throws<ArgumentException>(
@@ -60,26 +64,5 @@ public class AdobePDFErrorsTest {
             },
             null
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1655032942_0ff3716437ef79e2() {
-        try {
-            TestBadPDFAConformanceId();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2869871851_e2dd474b852253d4() {
-        try {
-            TestBadVersionIdValueType();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3790297615_0513ce43d736d0bb() {
-        try {
-            TestPDFAIdentification();
-        } finally { }
     }
 }

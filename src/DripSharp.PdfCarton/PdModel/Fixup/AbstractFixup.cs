@@ -7,7 +7,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.PdModel.Fixup;
 
-public abstract class AbstractFixup : PDDocumentFixup {
+public abstract class AbstractFixup : IPDDocumentFixup {
     protected internal readonly PDDocument Document = null;
 
     protected internal AbstractFixup(PDDocument document) {

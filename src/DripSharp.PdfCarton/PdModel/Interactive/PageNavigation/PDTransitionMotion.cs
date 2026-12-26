@@ -5,25 +5,10 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
-using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
 
-public sealed class PDTransitionMotion {
-    [JavaEnumName("I")]
-    [JavaEnumOrdinal(0)]
-    public static readonly PDTransitionMotion I = new PDTransitionMotion();
-
-    [JavaEnumName("O")]
-    [JavaEnumOrdinal(1)]
-    public static readonly PDTransitionMotion O = new PDTransitionMotion();
-
-    PDTransitionMotion() { }
-
-    public static PDTransitionMotion[] Values() => JavaCompat.EnumValues<PDTransitionMotion>();
-
-    public static PDTransitionMotion ValueOf(string name) =>
-        JavaCompat.EnumValueOf<PDTransitionMotion>(name);
-
-    public override string ToString() => JavaCompat.EnumName(this);
+public enum PDTransitionMotion {
+    I,
+    O,
 }

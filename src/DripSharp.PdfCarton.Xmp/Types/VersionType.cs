@@ -11,19 +11,19 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 
 [StructuredType("http://ns.adobe.com/xap/1.0/sType/Version#", "stVer")]
 public class VersionType : AbstractStructuredType {
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string CommentsKey = "comments";
 
-    [PropertyType("ResourceEvent", "Simple")]
+    [PropertyType(XmpType.ResourceEvent, Cardinality.Simple)]
     public const string EventKey = "event";
 
-    [PropertyType("ProperName", "Simple")]
+    [PropertyType(XmpType.ProperName, Cardinality.Simple)]
     public const string ModifierKey = "modifier";
 
-    [PropertyType("Date", "Simple")]
+    [PropertyType(XmpType.Date, Cardinality.Simple)]
     public const string ModifyDateKey = "modifyDate";
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string VersionKey = "version";
 
     public VersionType(XMPMetadata metadata) : base(metadata) {

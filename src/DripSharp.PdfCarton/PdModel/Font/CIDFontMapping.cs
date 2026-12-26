@@ -11,14 +11,14 @@ using DripSharp.PdfCarton.Fonts.Ttf;
 namespace DripSharp.PdfCarton.PdModel.Font;
 
 public sealed class CIDFontMapping : FontMapping<OpenTypeFont> {
-    readonly FontBoxFont ttf = null;
+    readonly IFontBoxFont ttf = null;
 
-    public CIDFontMapping(OpenTypeFont font, FontBoxFont fontBoxFont, bool isFallback)
+    public CIDFontMapping(OpenTypeFont font, IFontBoxFont fontBoxFont, bool isFallback)
         : base(font, isFallback) {
         this.ttf = fontBoxFont;
     }
 
-    public FontBoxFont TrueTypeFont => this.ttf;
+    public IFontBoxFont TrueTypeFont => this.ttf;
 
     public bool IsCIDFont => Font is not null;
 }

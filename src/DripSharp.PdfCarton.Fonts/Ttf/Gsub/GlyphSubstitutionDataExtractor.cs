@@ -5,6 +5,7 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System;
 using System.Collections.Generic;
 using DripSharp.PdfCarton.Fonts.Ttf.Model;
 using DripSharp.PdfCarton.Fonts.Ttf.Table.Common;
@@ -17,7 +18,7 @@ namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 public class GlyphSubstitutionDataExtractor {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(GlyphSubstitutionDataExtractor));
 
-    public virtual GsubData GetGsubData(
+    public virtual IGsubData GetGsubData(
         IDictionary<string, ScriptTable> scriptList,
         FeatureListTable featureListTable,
         LookupListTable lookupListTable
@@ -29,7 +30,7 @@ public class GlyphSubstitutionDataExtractor {
         return BuildMapBackedGsubData(featureListTable, lookupListTable, scriptTableDetails);
     }
 
-    public virtual GsubData GetGsubData(
+    public virtual IGsubData GetGsubData(
         string scriptName,
         ScriptTable scriptTable,
         FeatureListTable featureListTable,
@@ -67,8 +68,8 @@ public class GlyphSubstitutionDataExtractor {
     }
 
     ScriptTableDetails GetSupportedLanguage(IDictionary<string, ScriptTable> scriptList) {
-        foreach (var lang in Language.Values()) {
-            foreach (var scriptName in lang.ScriptNames) {
+        foreach (var lang in (Language[])Enum.GetValues(typeof(Language))) {
+            foreach (var scriptName in lang.GetScriptNames()) {
                 var value = JavaCompat.MapGet(scriptList, scriptName);
                 if (value != null) {
                     if (LOG.IsEnabled(LogLevel.Debug)) {
@@ -293,7 +294,7 @@ public class GlyphSubstitutionDataExtractor {
     }
 
     internal class ScriptTableDetails {
-        internal readonly Language language = null;
+        internal readonly Language language;
 
         internal readonly string featureName = null;
 

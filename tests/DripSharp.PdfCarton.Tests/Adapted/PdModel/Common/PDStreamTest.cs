@@ -5,11 +5,13 @@
 using DripSharp.PdfCarton.Cos;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Common;
 
 public class PDStreamTest {
-    internal virtual void TestCreateInputStreamNullFilters() {
+    [Fact]
+    public void TestCreateInputStreamNullFilters() {
         using (var doc = new PDDocument()) {
             Stream @is =
                 JavaCompat.NewMemoryStream(new byte[] { (byte)12, (byte)34, (byte)56, (byte)78 });
@@ -27,7 +29,8 @@ public class PDStreamTest {
         }
     }
 
-    internal virtual void TestCreateInputStreamEmptyFilters() {
+    [Fact]
+    public void TestCreateInputStreamEmptyFilters() {
         using (var doc = new PDDocument()) {
             Stream @is =
                 JavaCompat.NewMemoryStream(new byte[] { (byte)12, (byte)34, (byte)56, (byte)78 });
@@ -45,7 +48,8 @@ public class PDStreamTest {
         }
     }
 
-    internal virtual void TestCreateInputStreamNullStopFilters() {
+    [Fact]
+    public void TestCreateInputStreamNullStopFilters() {
         using (var doc = new PDDocument()) {
             Stream @is =
                 JavaCompat.NewMemoryStream(new byte[] { (byte)12, (byte)34, (byte)56, (byte)78 });
@@ -58,26 +62,5 @@ public class PDStreamTest {
             JavaAssertions.Equal(78, JavaCompat.InputStreamRead(@is), null);
             JavaAssertions.Equal(-1, JavaCompat.InputStreamRead(@is), null);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1289279210_1b46c23f1c073fc1() {
-        try {
-            TestCreateInputStreamEmptyFilters();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0877342712_c7479e3a009221c7() {
-        try {
-            TestCreateInputStreamNullFilters();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1869009686_fc3ff4c5c4a0add7() {
-        try {
-            TestCreateInputStreamNullStopFilters();
-        } finally { }
     }
 }

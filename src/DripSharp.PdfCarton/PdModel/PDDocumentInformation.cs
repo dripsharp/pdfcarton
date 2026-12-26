@@ -13,7 +13,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel;
 
-public class PDDocumentInformation : COSObjectable {
+public class PDDocumentInformation : ICOSObjectable {
     readonly COSDictionary info = null;
 
     public PDDocumentInformation() {
@@ -98,5 +98,5 @@ public class PDDocumentInformation : COSObjectable {
         this.info.SetString(fieldName, fieldValue);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

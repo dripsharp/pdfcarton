@@ -16,7 +16,7 @@ public class CIDKeyedType2CharString : Type2CharString {
     readonly int cid = default;
 
     public CIDKeyedType2CharString(
-        Type1CharStringReader font,
+        IType1CharStringReader font,
         string fontName,
         int cid,
         int gid,

@@ -6,15 +6,16 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
 public class GsubWorkerForDfltTest {
     const string JOSEFIN_SANS_TTF = "src/test/resources/ttf/JosefinSans-Italic.ttf";
 
-    static CmapLookup cmapLookup = null;
+    static ICmapLookup cmapLookup = null;
 
-    static GsubWorker gsubWorkerForDflt = null;
+    static IGsubWorker gsubWorkerForDflt = null;
 
     internal static void Init() {
         using (var ttf = new TTFParser().Parse(
@@ -25,7 +26,8 @@ public class GsubWorkerForDfltTest {
         }
     }
 
-    internal virtual void TestCorrectWorkerType() {
+    [Fact]
+    public void TestCorrectWorkerType() {
         JavaAssertions.InstanceOf<GsubWorkerForDflt>(gsubWorkerForDflt, null);
     }
 
@@ -42,17 +44,16 @@ public class GsubWorkerForDfltTest {
         );
     }
 
-    internal virtual void TestApplyTransforms(
-        string input,
-        IList<int> expectedGlyphs,
-        string description
-    ) {
+    [Theory]
+    [MemberData(nameof(TestApplyTransformsData))]
+    public void TestApplyTransforms(string input, IList<int> expectedGlyphs, string _) {
         var result =
             gsubWorkerForDflt.ApplyTransforms(GetGlyphIds(Support.TestPath("fontbox", input)));
         JavaAssertions.Equal(expectedGlyphs, result, null);
     }
 
-    internal virtual void TestApplyTransforms_immutableResult() {
+    [Fact]
+    public void TestApplyTransforms_immutableResult() {
         var result = gsubWorkerForDflt.ApplyTransforms(GetGlyphIds("abc"));
         JavaAssertions.Throws<NotSupportedException>(() => JavaCompat.Add(result, 999), null);
         JavaAssertions.Throws<NotSupportedException>(() => JavaCompat.ListRemove(result, 0), null);
@@ -68,7 +69,7 @@ public class GsubWorkerForDfltTest {
         return originalGlyphIds;
     }
 
-    public static IEnumerable<object[]> __Data_17172efc8d986a19() {
+    public static IEnumerable<object[]> TestApplyTransformsData() {
         foreach (var value in ProvideTransformTestCases()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
@@ -79,49 +80,7 @@ public class GsubWorkerForDfltTest {
         }
     }
 
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_17172efc8d986a19))]
-    public void __Upstream_1529212323_fc2a9684e4629306(
-        string input,
-        IList<int> expectedGlyphs,
-        string description
-    ) {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestApplyTransforms(input, expectedGlyphs, description);
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3935027619_8da1e13420b64b21() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestApplyTransforms_immutableResult();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2078957936_945eef91d467cdb7() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestCorrectWorkerType();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        Init();
-        return true;
-    }
-
     static GsubWorkerForDfltTest() {
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        Init();
     }
 }

@@ -7,6 +7,7 @@ using DripSharp.PdfCarton.PdModel.Graphics.Image;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Rendering;
 
@@ -14,7 +15,8 @@ public class TestQuality {
     static readonly JavaFile TARGET_PDF_DIR =
         Support.TestFile(Support.TestPath("pdfbox", "target/pdfs"));
 
-    internal virtual void TestPDFBox4831() {
+    [Fact]
+    public void TestPDFBox4831() {
         var file =
             JavaCompat.NewJavaFile(TARGET_PDF_DIR, Support.TestPath("pdfbox", "PDFBOX-4831.pdf"));
         using (var doc = Loader.LoadPDF(file)) {
@@ -26,12 +28,5 @@ public class TestQuality {
             var extractedImage = xObjectImage.Image;
             ValidateXImage.CheckIdent(extractedImage, renderedImage);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724581133_37f42bbbe17799db() {
-        try {
-            TestPDFBox4831();
-        } finally { }
     }
 }

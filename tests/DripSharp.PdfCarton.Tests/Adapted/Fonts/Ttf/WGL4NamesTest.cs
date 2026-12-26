@@ -4,17 +4,20 @@
 #nullable disable
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class WGL4NamesTest {
-    internal virtual void TestAllNames() {
+    [Fact]
+    public void TestAllNames() {
         var allNames = WGL4Names.AllNames;
         JavaAssertions.NotNull(allNames, null);
         JavaAssertions.Equal(WGL4Names.NumberOfMacGlyphs, allNames.Length, null);
     }
 
-    internal virtual void TestGetGlyphName() {
+    [Fact]
+    public void TestGetGlyphName() {
         JavaAssertions.Equal(".notdef", WGL4Names.GetGlyphName(0), null);
         JavaAssertions.Equal("equal", WGL4Names.GetGlyphName(32), null);
         JavaAssertions.Equal("h", WGL4Names.GetGlyphName(75), null);
@@ -28,7 +31,8 @@ public class WGL4NamesTest {
         JavaAssertions.Null(WGL4Names.GetGlyphName(-1), null);
     }
 
-    internal virtual void TestGlyphIndices() {
+    [Fact]
+    public void TestGlyphIndices() {
         JavaAssertions.Equal(
             0,
             WGL4Names.GetGlyphIndex(Support.TestPath("fontbox", ".notdef")),
@@ -40,26 +44,5 @@ public class WGL4NamesTest {
         JavaAssertions.Equal(209, WGL4Names.GetGlyphIndex("Ocircumflex"), null);
         JavaAssertions.Equal(256, WGL4Names.GetGlyphIndex("ccaron"), null);
         JavaAssertions.Null(WGL4Names.GetGlyphIndex("INVALID"), null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0348864729_91422c65184d9538() {
-        try {
-            TestAllNames();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4248410323_81b9d0da63b8a10e() {
-        try {
-            TestGetGlyphName();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0093972109_afbd12ee8cb3a69e() {
-        try {
-            TestGlyphIndices();
-        } finally { }
     }
 }

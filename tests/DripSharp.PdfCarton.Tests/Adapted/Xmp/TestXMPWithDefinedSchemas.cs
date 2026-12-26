@@ -6,6 +6,7 @@ using DripSharp.PdfCarton.Tests;
 using DripSharp.PdfCarton.Xmp.Xml;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Xmp;
 
@@ -21,7 +22,9 @@ public class TestXMPWithDefinedSchemas {
         );
     }
 
-    internal virtual void Main(string path) {
+    [Theory]
+    [MemberData(nameof(MainData))]
+    public void Main(string path) {
         using (var @is =
             Support.ResourceStream(((object)this).GetType(), Support.TestPath("xmpbox", path))
         ) {
@@ -31,18 +34,10 @@ public class TestXMPWithDefinedSchemas {
         }
     }
 
-    public static IEnumerable<object[]> __Data_6c42939554f6a5bd() {
+    public static IEnumerable<object[]> MainData() {
         foreach (var value in InitializeParameters()) {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] { Support.TheoryArgument<string>(row[0]) };
         }
-    }
-
-    [Xunit.Theory]
-    [Xunit.MemberData(nameof(__Data_6c42939554f6a5bd))]
-    public void __Upstream_2150827449_f696888c0556024d(string path) {
-        try {
-            Main(path);
-        } finally { }
     }
 }

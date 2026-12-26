@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure;
 
-public class PDMarkedContentReference : COSObjectable {
+public class PDMarkedContentReference : ICOSObjectable {
     public const string Type = "MCR";
 
     readonly COSDictionary dictionary = null;
@@ -49,5 +49,5 @@ public class PDMarkedContentReference : COSObjectable {
         return $"mcid={MCID}";
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

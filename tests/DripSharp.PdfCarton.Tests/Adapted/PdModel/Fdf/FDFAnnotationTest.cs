@@ -5,11 +5,13 @@
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Fdf;
 
 public class FDFAnnotationTest {
-    internal virtual void LoadXFDFAnnotations() {
+    [Fact]
+    public void LoadXFDFAnnotations() {
         var f = JavaCompat.NewJavaFile(
             Support.ResourceUri(
                 typeof(FDFAnnotationTest),
@@ -37,7 +39,8 @@ public class FDFAnnotationTest {
         }
     }
 
-    internal virtual void TestAnnotationWidth() {
+    [Fact]
+    public void TestAnnotationWidth() {
         var xfdf = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><xfdf xmlns=\"http://ns.adobe.com/xfdf/\" xml:space=\"preserve\"><annots><freetext width=\"0.00\" justification=\"left\" page=\"0\" date=\"D:20251124141013+01'00'\" flags=\"print\" name=\"b525be7e-4735-4598-ab7f-163cd0c7e48b\" rect=\"372.339325,722.633545,531.075317,736.673523\" title=\"Username\" BBox=\"372.339325,722.633545,531.075317,736.673523\" Matrix=\"1.000000,0.000000,0.000000,1.000000,0.000000,0.000000\" creationdate=\"D:20251124141003+01'00'\" opacity=\"1\" subject=\"Texteingabe\" intent=\"FreeTextTypewriter\" IT=\"FreeTextTypewriter\"><defaultappearance>&#x20;/Helv 12 Tf 0.415686 0.756863 0.690196 rg</defaultappearance><defaultstyle>font: &apos;Helvetica&apos; ,sans-serif 12.00pt;color:#3049D1</defaultstyle><contents>Your text is here.</contents></freetext></annots><f href=\".xfdf\"/></xfdf>";
         var inputStream =
             JavaCompat.NewMemoryStream(JavaCompat.StringGetBytes(xfdf, JavaStandardCharsets.UTF8));
@@ -48,19 +51,5 @@ public class FDFAnnotationTest {
             JavaAssertions.NotNull(annot.BorderStyle, null);
             JavaAssertions.Equal(0.0F, annot.BorderStyle.Width, null, 0.01F);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1912852334_af5c576ef15bfda8() {
-        try {
-            LoadXFDFAnnotations();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3822482661_667f072da25ea682() {
-        try {
-            TestAnnotationWidth();
-        } finally { }
     }
 }

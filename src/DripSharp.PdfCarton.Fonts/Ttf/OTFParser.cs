@@ -14,7 +14,7 @@ public sealed class OTFParser : TTFParser {
 
     public OTFParser(bool isEmbedded) : base(isEmbedded) { }
 
-    public new OpenTypeFont Parse(RandomAccessRead randomAccessRead) {
+    public new OpenTypeFont Parse(IRandomAccessRead randomAccessRead) {
         return (OpenTypeFont)base.Parse(randomAccessRead);
     }
 

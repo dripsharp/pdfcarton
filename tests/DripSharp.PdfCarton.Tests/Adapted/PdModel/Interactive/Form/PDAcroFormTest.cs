@@ -11,10 +11,11 @@ using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
-public class PDAcroFormTest {
+public class PDAcroFormTest : System.IDisposable {
     PDDocument document = null;
 
     PDAcroForm acroForm = null;
@@ -26,13 +27,22 @@ public class PDAcroFormTest {
         Support.TestPath("pdfbox", "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form")
     );
 
+    public PDAcroFormTest() {
+        SetUp();
+    }
+
+    public void Dispose() {
+        TearDown();
+    }
+
     internal virtual void SetUp() {
         this.document = new PDDocument();
         this.acroForm = new PDAcroForm(this.document);
         this.document.DocumentCatalog.AcroForm = this.acroForm;
     }
 
-    internal virtual void TestFieldsEntry() {
+    [Fact]
+    public void TestFieldsEntry() {
         JavaAssertions.NotNull(this.acroForm.Fields, null);
         JavaAssertions.Equal(0, this.acroForm.Fields.Count, null);
         JavaAssertions.Null(this.acroForm.GetField("foo"), null);
@@ -42,13 +52,15 @@ public class PDAcroFormTest {
         JavaAssertions.Null(this.acroForm.GetField("foo"), null);
     }
 
-    internal virtual void TestAcroFormProperties() {
+    [Fact]
+    public void TestAcroFormProperties() {
         JavaAssertions.True(this.acroForm.DefaultAppearance.Length == 0, null);
         this.acroForm.DefaultAppearance = Support.TestPath("pdfbox", "/Helv 0 Tf 0 g");
         JavaAssertions.Equal("/Helv 0 Tf 0 g", this.acroForm.DefaultAppearance, null);
     }
 
-    internal virtual void TestFlatten() {
+    [Fact]
+    public void TestFlatten() {
         var file = JavaCompat.NewJavaFile(
             OUT_DIR,
             Support.TestPath("pdfbox", "AlignmentTests-flattened.pdf")
@@ -75,7 +87,8 @@ public class PDAcroFormTest {
         }
     }
 
-    internal virtual void TestFlattenWidgetNoRef() {
+    [Fact]
+    public void TestFlattenWidgetNoRef() {
         var file = JavaCompat.NewJavaFile(
             OUT_DIR,
             Support.TestPath("pdfbox", "AlignmentTests-flattened-noRef.pdf")
@@ -109,7 +122,8 @@ public class PDAcroFormTest {
         }
     }
 
-    internal virtual void TestFlattenSpecificFieldsOnly() {
+    [Fact]
+    public void TestFlattenSpecificFieldsOnly() {
         var file = JavaCompat.NewJavaFile(
             OUT_DIR,
             Support.TestPath("pdfbox", "AlignmentTests-flattened-specificFields.pdf")
@@ -143,7 +157,8 @@ public class PDAcroFormTest {
         }
     }
 
-    internal virtual void TestDontAddMissingInformationOnDocumentLoad() {
+    [Fact]
+    public void TestDontAddMissingInformationOnDocumentLoad() {
         try {
             var pdfBytes = CreateAcroFormWithMissingResourceInformation();
             using (var pdfDocument = Loader.LoadPDF(pdfBytes)) {
@@ -162,7 +177,8 @@ public class PDAcroFormTest {
         }
     }
 
-    internal virtual void TestAddMissingInformationOnAcroFormAccess() {
+    [Fact]
+    public void TestAddMissingInformationOnAcroFormAccess() {
         try {
             var pdfBytes = CreateAcroFormWithMissingResourceInformation();
             using (var pdfDocument = Loader.LoadPDF(pdfBytes)) {
@@ -189,7 +205,8 @@ public class PDAcroFormTest {
         }
     }
 
-    internal virtual void TestBadDA() {
+    [Fact]
+    public void TestBadDA() {
         using (var doc = new PDDocument()) {
             var page = new PDPage();
             doc.AddPage(page);
@@ -212,7 +229,8 @@ public class PDAcroFormTest {
         }
     }
 
-    internal virtual void TestAcroFormDefaultFonts() {
+    [Fact]
+    public void TestAcroFormDefaultFonts() {
         var baos = new JavaByteArrayOutputStream();
         using (var doc = new PDDocument()) {
             var page = new PDPage(PDRectangle.A4);
@@ -250,14 +268,15 @@ public class PDAcroFormTest {
             JavaAssertions.InstanceOf<PDType1Font>(zadb, null);
             var helvType1 = (PDType1Font)helv;
             var zadbType1 = (PDType1Font)zadb;
-            JavaAssertions.Equal(Standard14Fonts.FontName.Helvetica.Name, helv.Name, null);
-            JavaAssertions.Equal(Standard14Fonts.FontName.ZapfDingbats.Name, zadb.Name, null);
+            JavaAssertions.Equal(Standard14Fonts.FontName.Helvetica.GetName(), helv.Name, null);
+            JavaAssertions.Equal(Standard14Fonts.FontName.ZapfDingbats.GetName(), zadb.Name, null);
             JavaAssertions.Null(helvType1.Type1Font, null);
             JavaAssertions.Null(zadbType1.Type1Font, null);
         }
     }
 
-    internal virtual void TestIllegalFieldsDefinition() {
+    [Fact]
+    public void TestIllegalFieldsDefinition() {
         string sourceUrl = "https://issues.apache.org/jira/secure/attachment/12866226/D1790B.PDF";
         using (var testPdf = Loader.LoadPDF(
             RandomAccessReadBuffer.CreateBufferFromStream(
@@ -274,7 +293,8 @@ public class PDAcroFormTest {
         }
     }
 
-    internal virtual void TestPDFBox3347() {
+    [Fact]
+    public void TestPDFBox3347() {
         string sourceUrl =
             "https://issues.apache.org/jira/secure/attachment/12968302/KYF%20211%20Best%C3%A4llning%202014.pdf";
 
@@ -307,7 +327,8 @@ public class PDAcroFormTest {
         }
     }
 
-    internal virtual void TestPDFBox5797() {
+    [Fact]
+    public void TestPDFBox5797() {
         using (var doc = Loader.LoadPDF(
             Support.TestFile(
                 Support.TestPath(
@@ -375,125 +396,5 @@ public class PDAcroFormTest {
             } catch (IOException) { }
         }
         return count;
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2642120408_a1c7d05cafb47d84() {
-        SetUp();
-        try {
-            TestAcroFormDefaultFonts();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1866220808_104c4d6cb4fe6b89() {
-        SetUp();
-        try {
-            TestAcroFormProperties();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2294800731_5313730badd3c885() {
-        SetUp();
-        try {
-            TestAddMissingInformationOnAcroFormAccess();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0940010960_262a5840a096fd69() {
-        SetUp();
-        try {
-            TestBadDA();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3571568676_4db49048fd5fafc5() {
-        SetUp();
-        try {
-            TestDontAddMissingInformationOnDocumentLoad();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2719684935_373809b1fcf1742c() {
-        SetUp();
-        try {
-            TestFieldsEntry();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0976080146_77b34c716d884d85() {
-        SetUp();
-        try {
-            TestFlatten();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2515182985_a91e1844a4be5b75() {
-        SetUp();
-        try {
-            TestFlattenSpecificFieldsOnly();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2400234172_2eca8f3053d0da5e() {
-        SetUp();
-        try {
-            TestFlattenWidgetNoRef();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0125007760_0dd12c2ed92c5189() {
-        SetUp();
-        try {
-            TestIllegalFieldsDefinition();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724546574_dc059680ccba31bb() {
-        SetUp();
-        try {
-            TestPDFBox3347();
-        } finally {
-            TearDown();
-        }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1724610155_e5910a96478bc1c2() {
-        SetUp();
-        try {
-            TestPDFBox5797();
-        } finally {
-            TearDown();
-        }
     }
 }

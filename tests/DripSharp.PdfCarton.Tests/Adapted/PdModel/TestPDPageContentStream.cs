@@ -10,11 +10,13 @@ using DripSharp.PdfCarton.PdModel.Graphics.Shading;
 using DripSharp.PdfCarton.PdModel.Graphics.State;
 using DripSharp.PdfCarton.Util;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestPDPageContentStream {
-    internal virtual void TestSetCmykColors() {
+    [Fact]
+    public void TestSetCmykColors() {
         using (var doc = new PDDocument()) {
             var page = new PDPage();
             doc.AddPage(page);
@@ -93,7 +95,8 @@ public class TestPDPageContentStream {
         }
     }
 
-    internal virtual void TestSetRGBandGColors() {
+    [Fact]
+    public void TestSetRGBandGColors() {
         using (var doc = new PDDocument()) {
             var page = new PDPage();
             doc.AddPage(page);
@@ -180,14 +183,16 @@ public class TestPDPageContentStream {
         }
     }
 
-    internal virtual void TestMissingContentStream() {
+    [Fact]
+    public void TestMissingContentStream() {
         var page = new PDPage();
         var parser = new PDFStreamParser(page);
         var tokens = parser.Parse();
         JavaAssertions.Equal(0, tokens.Count, null);
     }
 
-    internal virtual void TestCloseContract() {
+    [Fact]
+    public void TestCloseContract() {
         using (var doc = new PDDocument()) {
             var page = new PDPage();
             doc.AddPage(page);
@@ -198,7 +203,8 @@ public class TestPDPageContentStream {
         }
     }
 
-    internal virtual void TestGeneralGraphicStateOperatorTextMode() {
+    [Fact]
+    public void TestGeneralGraphicStateOperatorTextMode() {
         using (var doc = new PDDocument()) {
             var page = new PDPage();
             doc.AddPage(page);
@@ -275,40 +281,5 @@ public class TestPDPageContentStream {
             contentStream.EndText();
             contentStream.Dispose();
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0436749240_592a10af687a5424() {
-        try {
-            TestCloseContract();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3510148339_985ff1633e8eb4bf() {
-        try {
-            TestGeneralGraphicStateOperatorTextMode();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3348271429_ebc07c9591edc58e() {
-        try {
-            TestMissingContentStream();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1433408540_4083b71cbc2d825f() {
-        try {
-            TestSetCmykColors();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1263292125_559491d984d9f0ef() {
-        try {
-            TestSetRGBandGColors();
-        } finally { }
     }
 }

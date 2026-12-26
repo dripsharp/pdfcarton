@@ -47,7 +47,7 @@ public class TrueTypeCollection : IDisposable {
     }
 
     static TTFDataStream CreateBufferedDataStream(
-        RandomAccessRead randomAccessRead,
+        IRandomAccessRead randomAccessRead,
         bool closeAfterReading
     ) {
         try {
@@ -70,7 +70,7 @@ public class TrueTypeCollection : IDisposable {
         FileInfo ttcFile,
         TrueTypeFontHeadersProcessor trueTypeFontProcessor
     ) {
-        using (RandomAccessRead read = new RandomAccessReadBufferedFile(ttcFile))
+        using (IRandomAccessRead read = new RandomAccessReadBufferedFile(ttcFile))
         using (TTFDataStream stream = new RandomAccessReadUnbufferedDataStream(read))
         using (var ttc = new TrueTypeCollection(stream)) {
             for (int i = 0; i < ttc.numFonts; i++) {

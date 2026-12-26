@@ -5,11 +5,13 @@
 using DripSharp.PdfCarton.Cos;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics;
 
 public class PDLineDashPatternTest {
-    internal virtual void TestGetCOSObject() {
+    [Fact]
+    public void TestGetCOSObject() {
         var ar = new COSArray();
         ar.Add(COSInteger.One);
         ar.Add(COSInteger.Two);
@@ -22,12 +24,5 @@ public class PDLineDashPatternTest {
         JavaAssertions.Equal(new COSFloat(2), dashArray.Get(1), null);
         JavaAssertions.Equal(COSInteger.Three, dashBase.Get(1), null);
         JavaCompat.@out.WriteLine(dash);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3571534498_b133dca356eec558() {
-        try {
-            TestGetCOSObject();
-        } finally { }
     }
 }

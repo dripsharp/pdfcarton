@@ -5,6 +5,7 @@
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.MultiPdf;
 
@@ -17,7 +18,8 @@ public class PageExtractorTest {
         }
     }
 
-    internal virtual void TestExtract() {
+    [Fact]
+    public void TestExtract() {
         PDDocument sourcePdf = null;
         PDDocument result = null;
         try {
@@ -48,12 +50,5 @@ public class PageExtractorTest {
             CloseDoc(sourcePdf);
             CloseDoc(result);
         }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0449595279_9780e89c503afc55() {
-        try {
-            TestExtract();
-        } finally { }
     }
 }

@@ -4,11 +4,13 @@
 #nullable disable
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Cmap;
 
 public class CMapStringsTest {
-    internal virtual void GetNonCachedMappings() {
+    [Fact]
+    public void GetNonCachedMappings() {
         JavaAssertions.Null(CMapStrings.GetMapping(new byte[] { (byte)0, (byte)0, (byte)0 }), null);
         JavaAssertions.Null(
             CMapStrings.GetMapping(new byte[] { (byte)0, (byte)0, (byte)0, (byte)0 }),
@@ -16,7 +18,8 @@ public class CMapStringsTest {
         );
     }
 
-    internal virtual void GetMappingOneByte() {
+    [Fact]
+    public void GetMappingOneByte() {
         var minValueOneByte = new byte[] { (byte)0 };
         var minValueMapping = JavaCompat.NewString(minValueOneByte, JavaStandardCharsets.ISO88591);
         JavaAssertions.Equal(
@@ -58,7 +61,8 @@ public class CMapStringsTest {
         JavaAssertions.Equal(anyValueMapping, CMapStrings.GetMapping(anyValueOneByte), null);
     }
 
-    internal virtual void GetMappingTwoByte() {
+    [Fact]
+    public void GetMappingTwoByte() {
         var minValueTwoByte = new byte[] { (byte)0, (byte)0 };
         var minValueMapping = JavaCompat.NewString(minValueTwoByte, JavaStandardCharsets.UTF16BE);
         JavaAssertions.Equal(
@@ -126,7 +130,8 @@ public class CMapStringsTest {
         JavaAssertions.Equal(anyValueMapping3, CMapStrings.GetMapping(anyValueTwoByte3), null);
     }
 
-    internal virtual void GetByteValuesOneByte() {
+    [Fact]
+    public void GetByteValuesOneByte() {
         var minValueOneByte = new byte[] { (byte)0 };
         JavaAssertions.Equal(
             CMapStrings.GetByteValue(minValueOneByte),
@@ -165,7 +170,8 @@ public class CMapStringsTest {
         JavaAssertions.NotSame(anyValueOneByte, CMapStrings.GetByteValue(anyValueOneByte), null);
     }
 
-    internal virtual void GetByteValuesTwoByte() {
+    [Fact]
+    public void GetByteValuesTwoByte() {
         var minValueTwoByte = new byte[] { (byte)0, (byte)0 };
         JavaAssertions.Equal(
             CMapStrings.GetByteValue(minValueTwoByte),
@@ -228,7 +234,8 @@ public class CMapStringsTest {
         JavaAssertions.NotSame(anyValueTwoByte3, CMapStrings.GetByteValue(anyValueTwoByte3), null);
     }
 
-    internal virtual void GetNonCachedByteValues() {
+    [Fact]
+    public void GetNonCachedByteValues() {
         JavaAssertions.Null(
             CMapStrings.GetByteValue(new byte[] { (byte)0, (byte)0, (byte)0 }),
             null
@@ -239,7 +246,8 @@ public class CMapStringsTest {
         );
     }
 
-    internal virtual void GetIndexValuesOneByte() {
+    [Fact]
+    public void GetIndexValuesOneByte() {
         var minValueOneByte = new byte[] { (byte)0 };
         JavaAssertions.Equal(
             CMapStrings.GetIndexValue(minValueOneByte),
@@ -278,7 +286,8 @@ public class CMapStringsTest {
         JavaAssertions.Equal(98, CMapStrings.GetIndexValue(anyValueOneByte), null);
     }
 
-    internal virtual void GetIndexValuesTwoByte() {
+    [Fact]
+    public void GetIndexValuesTwoByte() {
         var minValueTwoByte = new byte[] { (byte)0, (byte)0 };
         JavaAssertions.Equal(
             CMapStrings.GetIndexValue(minValueTwoByte),
@@ -341,7 +350,8 @@ public class CMapStringsTest {
         JavaAssertions.Equal(14591, CMapStrings.GetIndexValue(anyValueTwoByte3), null);
     }
 
-    internal virtual void GetNonCachedIndexValues() {
+    [Fact]
+    public void GetNonCachedIndexValues() {
         JavaAssertions.Null(
             CMapStrings.GetIndexValue(new byte[] { (byte)0, (byte)0, (byte)0 }),
             null
@@ -350,68 +360,5 @@ public class CMapStringsTest {
             CMapStrings.GetIndexValue(new byte[] { (byte)0, (byte)0, (byte)0, (byte)0 }),
             null
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3826349102_8896a0dbb3dc47ed() {
-        try {
-            GetByteValuesOneByte();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4235797780_50c41bd56bb25c00() {
-        try {
-            GetByteValuesTwoByte();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0178847568_378ab98aa4cdbdb8() {
-        try {
-            GetIndexValuesOneByte();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0588296246_543d51260301b345() {
-        try {
-            GetIndexValuesTwoByte();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1124288726_6bfa56ac8d084558() {
-        try {
-            GetMappingOneByte();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1533737404_b15186f402d1ad99() {
-        try {
-            GetMappingTwoByte();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0969945283_8ffee9c85ed14f52() {
-        try {
-            GetNonCachedByteValues();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1110945595_a0bf1e07ca141703() {
-        try {
-            GetNonCachedIndexValues();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0892074014_41c785078a1aef56() {
-        try {
-            GetNonCachedMappings();
-        } finally { }
     }
 }

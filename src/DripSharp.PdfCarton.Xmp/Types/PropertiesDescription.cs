@@ -11,10 +11,10 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Xmp.Types;
 
 public class PropertiesDescription {
-    readonly IDictionary<string, PropertyType> types = null;
+    readonly IDictionary<string, IPropertyType> types = null;
 
     public PropertiesDescription() {
-        this.types = JavaCompat.NewJavaDictionary<string, PropertyType>();
+        this.types = JavaCompat.NewJavaDictionary<string, IPropertyType>();
     }
 
     public virtual IList<string> PropertiesName => PropertiesNames;
@@ -22,11 +22,11 @@ public class PropertiesDescription {
     public virtual IList<string> PropertiesNames =>
         new List<string>(JavaCompat.MapKeySet(this.types));
 
-    public virtual void AddNewProperty(string name, PropertyType type) {
+    public virtual void AddNewProperty(string name, IPropertyType type) {
         this.types[name] = type;
     }
 
-    public virtual PropertyType GetPropertyType(string name) {
+    public virtual IPropertyType GetPropertyType(string name) {
         return JavaCompat.MapGet(this.types, name);
     }
 

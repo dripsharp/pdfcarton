@@ -16,7 +16,7 @@ using SkiaSharp;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Shading;
 
-public abstract class PDShading : COSObjectable {
+public abstract class PDShading : ICOSObjectable {
     readonly COSDictionary dictionary = null;
 
     COSArray background = null;
@@ -228,5 +228,5 @@ public abstract class PDShading : COSObjectable {
 
     public abstract IPaint ToPaint(Matrix matrix);
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

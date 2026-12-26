@@ -12,7 +12,7 @@ using DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers;
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 
 public class PDAnnotationLine : PDAnnotationMarkup {
-    PDAppearanceHandler customAppearanceHandler = null;
+    IPDAppearanceHandler customAppearanceHandler = null;
 
     public const string ItLineArrow = "LineArrow";
 
@@ -167,7 +167,7 @@ public class PDAnnotationLine : PDAnnotationMarkup {
         }
     }
 
-    public virtual void SetCustomAppearanceHandler(PDAppearanceHandler appearanceHandler) {
+    public virtual void SetCustomAppearanceHandler(IPDAppearanceHandler appearanceHandler) {
         this.customAppearanceHandler = appearanceHandler;
     }
 
@@ -178,7 +178,7 @@ public class PDAnnotationLine : PDAnnotationMarkup {
     public override void ConstructAppearances(PDDocument document) {
         if (this.customAppearanceHandler == null) {
             var appearanceHandler = new PDLineAppearanceHandler(this, document);
-            ((PDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
+            ((IPDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
         } else {
             this.customAppearanceHandler.GenerateAppearanceStreams();
         }

@@ -13,7 +13,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.IO;
 
-public class ScratchFile : RandomAccessStreamCache {
+public class ScratchFile : IRandomAccessStreamCache {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(ScratchFile));
 
     const int ENLARGE_PAGE_COUNT = 16;
@@ -249,7 +249,7 @@ public class ScratchFile : RandomAccessStreamCache {
         }
     }
 
-    public virtual RandomAccess CreateBuffer() {
+    public virtual IRandomAccess CreateBuffer() {
         var newBuffer = new ScratchFileBuffer(this);
         lock (this.buffers) {
             this.buffers.Add(newBuffer);

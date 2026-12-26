@@ -5,11 +5,16 @@
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestPDPageAnnotationsFiltering {
     PDPage page = null;
+
+    public TestPDPageAnnotationsFiltering() {
+        InitMock();
+    }
 
     internal virtual void InitMock() {
         var mockedPageWithAnnotations = new COSDictionary();
@@ -21,7 +26,8 @@ public class TestPDPageAnnotationsFiltering {
         this.page = new PDPage(mockedPageWithAnnotations);
     }
 
-    internal virtual void ValidateNoFiltering() {
+    [Fact]
+    public void ValidateNoFiltering() {
         var annotations = this.page.Annotations;
         JavaAssertions.Equal(3, annotations.Count, null);
         JavaAssertions.True(annotations[0] is PDAnnotationRubberStamp, null);
@@ -29,41 +35,19 @@ public class TestPDPageAnnotationsFiltering {
         JavaAssertions.True(annotations[2] is PDAnnotationLink, null);
     }
 
-    internal virtual void ValidateAllFiltered() {
+    [Fact]
+    public void ValidateAllFiltered() {
         var annotations = this.page.GetAnnotations((annotation) => false);
         JavaAssertions.Equal(0, annotations.Count, null);
     }
 
-    internal virtual void ValidateSelectedFew() {
+    [Fact]
+    public void ValidateSelectedFew() {
         var annotations = this.page.GetAnnotations((annotation) =>
             annotation is PDAnnotationLink || annotation is PDAnnotationSquare
         );
         JavaAssertions.Equal(2, annotations.Count, null);
         JavaAssertions.True(annotations[0] is PDAnnotationSquare, null);
         JavaAssertions.True(annotations[1] is PDAnnotationLink, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1649126370_33237c144795dc10() {
-        InitMock();
-        try {
-            ValidateAllFiltered();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2884737459_c5968a98247348b3() {
-        InitMock();
-        try {
-            ValidateNoFiltering();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2416933895_dedfece20e9a6320() {
-        InitMock();
-        try {
-            ValidateSelectedFew();
-        } finally { }
     }
 }

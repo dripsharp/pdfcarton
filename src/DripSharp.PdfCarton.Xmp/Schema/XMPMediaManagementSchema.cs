@@ -12,13 +12,13 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
 
 [StructuredType("http://ns.adobe.com/xap/1.0/mm/", "xmpMM")]
 public class XMPMediaManagementSchema : XMPSchema {
-    [PropertyType("URL", "Simple")]
+    [PropertyType(XmpType.URL, Cardinality.Simple)]
     public const string LastUrlKey = "LastURL";
 
-    [PropertyType("ResourceRef", "Simple")]
+    [PropertyType(XmpType.ResourceRef, Cardinality.Simple)]
     public const string RenditionOfKey = "RenditionOf";
 
-    [PropertyType("Integer", "Simple")]
+    [PropertyType(XmpType.Integer, Cardinality.Simple)]
     public const string SaveIdKey = "SaveID";
 
     public XMPMediaManagementSchema(XMPMetadata metadata) : base(metadata) { }
@@ -26,7 +26,7 @@ public class XMPMediaManagementSchema : XMPSchema {
     public XMPMediaManagementSchema(XMPMetadata metadata, string ownPrefix)
         : base(metadata, ownPrefix) { }
 
-    [PropertyType("ResourceRef", "Simple")]
+    [PropertyType(XmpType.ResourceRef, Cardinality.Simple)]
     public const string DerivedFromKey = "DerivedFrom";
 
     public virtual ResourceRefType ResourceRefProperty => DerivedFromProperty;
@@ -36,7 +36,7 @@ public class XMPMediaManagementSchema : XMPSchema {
         set => AddProperty(value);
     }
 
-    [PropertyType("URI", "Simple")]
+    [PropertyType(XmpType.URI, Cardinality.Simple)]
     public const string DocumentidKey = "DocumentID";
 
     public virtual void SetDocumentIDProperty(URIType tt) {
@@ -90,7 +90,7 @@ public class XMPMediaManagementSchema : XMPSchema {
         }
     }
 
-    [PropertyType("AgentName", "Simple")]
+    [PropertyType(XmpType.AgentName, Cardinality.Simple)]
     public const string ManagerKey = "Manager";
 
     public virtual void SetManagerProperty(AgentNameType tt) {
@@ -111,7 +111,7 @@ public class XMPMediaManagementSchema : XMPSchema {
         }
     }
 
-    [PropertyType("URI", "Simple")]
+    [PropertyType(XmpType.URI, Cardinality.Simple)]
     public const string ManagetoKey = "ManageTo";
 
     public virtual void SetManageToProperty(URIType tt) {
@@ -132,7 +132,7 @@ public class XMPMediaManagementSchema : XMPSchema {
         }
     }
 
-    [PropertyType("URI", "Simple")]
+    [PropertyType(XmpType.URI, Cardinality.Simple)]
     public const string ManageuiKey = "ManageUI";
 
     public virtual void SetManageUIProperty(URIType tt) {
@@ -153,7 +153,7 @@ public class XMPMediaManagementSchema : XMPSchema {
         }
     }
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string ManagervariantKey = "ManagerVariant";
 
     public virtual TextType ManagerVariantProperty {
@@ -172,7 +172,7 @@ public class XMPMediaManagementSchema : XMPSchema {
         }
     }
 
-    [PropertyType("URI", "Simple")]
+    [PropertyType(XmpType.URI, Cardinality.Simple)]
     public const string InstanceidKey = "InstanceID";
 
     public virtual void SetInstanceIDProperty(URIType tt) {
@@ -193,7 +193,7 @@ public class XMPMediaManagementSchema : XMPSchema {
         }
     }
 
-    [PropertyType("ResourceRef", "Simple")]
+    [PropertyType(XmpType.ResourceRef, Cardinality.Simple)]
     public const string ManagedFromKey = "ManagedFrom";
 
     public virtual ResourceRefType ManagedFromProperty {
@@ -201,7 +201,7 @@ public class XMPMediaManagementSchema : XMPSchema {
         set => AddProperty(value);
     }
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string OriginaldocumentidKey = "OriginalDocumentID";
 
     public virtual TextType OriginalDocumentIDProperty {
@@ -220,7 +220,7 @@ public class XMPMediaManagementSchema : XMPSchema {
         }
     }
 
-    [PropertyType("RenditionClass", "Simple")]
+    [PropertyType(XmpType.RenditionClass, Cardinality.Simple)]
     public const string RenditionclassKey = "RenditionClass";
 
     public virtual void SetRenditionClassProperty(RenditionClassType tt) {
@@ -241,7 +241,7 @@ public class XMPMediaManagementSchema : XMPSchema {
         }
     }
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string RenditionparamsKey = "RenditionParams";
 
     public virtual TextType RenditionParamsProperty {
@@ -260,7 +260,7 @@ public class XMPMediaManagementSchema : XMPSchema {
         }
     }
 
-    [PropertyType("Text", "Simple")]
+    [PropertyType(XmpType.Text, Cardinality.Simple)]
     public const string VersionidKey = "VersionID";
 
     public virtual TextType VersionIDProperty {
@@ -279,7 +279,7 @@ public class XMPMediaManagementSchema : XMPSchema {
         }
     }
 
-    [PropertyType("Version", "Seq")]
+    [PropertyType(XmpType.Version, Cardinality.Seq)]
     public const string VersionsKey = "Versions";
 
     public virtual void AddVersions(string value) {
@@ -291,7 +291,7 @@ public class XMPMediaManagementSchema : XMPSchema {
 
     public virtual IList<string> Versions => GetUnqualifiedBagValueList(VersionsKey);
 
-    [PropertyType("ResourceEvent", "Seq")]
+    [PropertyType(XmpType.ResourceEvent, Cardinality.Seq)]
     public const string HistoryKey = "History";
 
     public virtual void AddHistory(string history) {
@@ -303,7 +303,7 @@ public class XMPMediaManagementSchema : XMPSchema {
 
     public virtual IList<string> History => GetUnqualifiedSequenceValueList(HistoryKey);
 
-    [PropertyType("Text", "Bag")]
+    [PropertyType(XmpType.Text, Cardinality.Bag)]
     public const string IngredientsKey = "Ingredients";
 
     public virtual void AddIngredients(string ingredients) {

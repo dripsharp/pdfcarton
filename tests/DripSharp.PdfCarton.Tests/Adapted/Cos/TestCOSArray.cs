@@ -5,15 +5,17 @@
 using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Cos;
 
 public class TestCOSArray {
-    internal virtual void TestCreate() {
+    [Fact]
+    public void TestCreate() {
         var cosArray = new COSArray();
         JavaAssertions.Equal(0, cosArray.Count, null);
         JavaAssertions.Throws<ArgumentException>(
-            () => new COSArray((IList<COSObjectable>)null),
+            () => new COSArray((IList<ICOSObjectable>)null),
             "Constructor should have thrown an exception"
         );
         cosArray = new COSArray(JavaCompat.AsList(COSName.A, COSName.B, COSName.C));
@@ -23,7 +25,8 @@ public class TestCOSArray {
         JavaAssertions.Equal(COSName.C, cosArray.Get(2), null);
     }
 
-    internal virtual void TestConvertString2COSNameAndBack() {
+    [Fact]
+    public void TestConvertString2COSNameAndBack() {
         var cosArray = COSArray.OfCOSNames(
             JavaCompat.AsList(COSName.A.Value, COSName.B.Value, COSName.C.Value)
         );
@@ -38,7 +41,8 @@ public class TestCOSArray {
         JavaAssertions.Equal(COSName.C.Value, cosNameStringList[2], null);
     }
 
-    internal virtual void TestConvertString2COSStringAndBack() {
+    [Fact]
+    public void TestConvertString2COSStringAndBack() {
         var cosArray = COSArray.OfCOSStrings(JavaCompat.AsList("A", "B", "C"));
         JavaAssertions.Equal(3, cosArray.Count, null);
         JavaAssertions.Equal("A", cosArray.GetString(0), null);
@@ -51,7 +55,8 @@ public class TestCOSArray {
         JavaAssertions.Equal("C", cosStringStringList[2], null);
     }
 
-    internal virtual void TestConvertInteger2COSStringAndBack() {
+    [Fact]
+    public void TestConvertInteger2COSStringAndBack() {
         var cosArray = COSArray.OfCOSIntegers(JavaCompat.AsList(1, 2, 3));
         JavaAssertions.Equal(3, cosArray.Count, null);
         JavaAssertions.Equal(1, cosArray.GetInt(0), null);
@@ -76,7 +81,8 @@ public class TestCOSArray {
         JavaAssertions.Equal(3, (int)cosNumberIntegerList[2], null);
     }
 
-    internal virtual void TestConvertFloat2COSStringAndBack() {
+    [Fact]
+    public void TestConvertFloat2COSStringAndBack() {
         var floatArrayStart = new float[] { 1.0F, 0.1F, 0.02F };
         var cosArray = new COSArray();
         cosArray.SetFloatArray(floatArrayStart);
@@ -109,7 +115,8 @@ public class TestCOSArray {
         JavaAssertions.Equal(new float[] { 1.0F, 0, 0.02F }, floatArrayEnd, null, (float)0);
     }
 
-    internal virtual void TestGetSetName() {
+    [Fact]
+    public void TestGetSetName() {
         var cosArray = new COSArray();
         cosArray.GrowToSize(3);
         cosArray.SetName(0, "A");
@@ -129,7 +136,8 @@ public class TestCOSArray {
         JavaAssertions.Equal("D", cosArray.GetName(1), null);
     }
 
-    internal virtual void TestGetSetInt() {
+    [Fact]
+    public void TestGetSetInt() {
         var cosArray = new COSArray();
         cosArray.GrowToSize(3);
         cosArray.SetInt(0, 0);
@@ -149,7 +157,8 @@ public class TestCOSArray {
         JavaAssertions.Equal(3, cosArray.GetInt(1), null);
     }
 
-    internal virtual void TestGetSetString() {
+    [Fact]
+    public void TestGetSetString() {
         var cosArray = new COSArray();
         cosArray.GrowToSize(3);
         cosArray.SetString(0, "Test1");
@@ -169,7 +178,8 @@ public class TestCOSArray {
         JavaAssertions.Equal("Test4", cosArray.GetString(1), null);
     }
 
-    internal virtual void TestRemove() {
+    [Fact]
+    public void TestRemove() {
         var cosArray = COSArray.OfCOSIntegers(JavaCompat.AsList(1, 2, 3, 4, 5, 6));
         cosArray.Clear();
         JavaAssertions.Equal(0, cosArray.Count, null);
@@ -195,7 +205,8 @@ public class TestCOSArray {
         JavaAssertions.Equal(4, cosArray.GetInt(1), null);
     }
 
-    internal virtual void TestGrowToSize() {
+    [Fact]
+    public void TestGrowToSize() {
         var cosArray = new COSArray();
         JavaAssertions.Equal(0, cosArray.Count, null);
         cosArray.GrowToSize(2);
@@ -211,88 +222,12 @@ public class TestCOSArray {
         JavaAssertions.Equal(1, (int)cosNumberIntegerList[3], null);
     }
 
-    internal virtual void TestToList() {
+    [Fact]
+    public void TestToList() {
         var cosArray = COSArray.OfCOSIntegers(JavaCompat.AsList(0, 1, 2, 3, 4, 5));
         var list = cosArray.ToList();
         JavaAssertions.Equal(6, list.Count, null);
         JavaAssertions.Equal(COSInteger.Get(0), list[0], null);
         JavaAssertions.Equal(COSInteger.Get(5), list[5], null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4043523933_0365d9d4f8a6b064() {
-        try {
-            TestConvertFloat2COSStringAndBack();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2606253179_b3f3b0c150846331() {
-        try {
-            TestConvertInteger2COSStringAndBack();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0701107372_ff564678852ee014() {
-        try {
-            TestConvertString2COSNameAndBack();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0476762662_a94f76204aab27f5() {
-        try {
-            TestConvertString2COSStringAndBack();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3414924334_97b64b3c95cd8d3b() {
-        try {
-            TestCreate();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3607392945_e52927d4734e4487() {
-        try {
-            TestGetSetInt();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0160167945_de3bbfe2669de057() {
-        try {
-            TestGetSetName();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3758388751_90d3c7c65d062a71() {
-        try {
-            TestGetSetString();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3703151937_2a80b89b1a52b8f5() {
-        try {
-            TestGrowToSize();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3832607670_d8efabc17b247e01() {
-        try {
-            TestRemove();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_3898112235_077c57495e0c53db() {
-        try {
-            TestToList();
-        } finally { }
     }
 }

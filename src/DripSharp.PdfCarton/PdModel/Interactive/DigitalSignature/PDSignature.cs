@@ -13,7 +13,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature;
 
-public class PDSignature : COSObjectable {
+public class PDSignature : ICOSObjectable {
     readonly COSDictionary dictionary = null;
 
     public static readonly COSName FilterAdobePpklite = COSName.AdobePpklite;
@@ -188,5 +188,5 @@ public class PDSignature : COSObjectable {
         set => this.dictionary.SetItem(COSName.PropBuild, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

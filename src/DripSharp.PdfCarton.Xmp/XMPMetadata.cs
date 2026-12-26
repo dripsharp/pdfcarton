@@ -92,7 +92,7 @@ public class XMPMetadata {
     }
 
     public virtual XMPSchema GetSchema(Type clz) {
-        var st = JavaCompat.ClassGetAnnotation<StructuredType>(clz, typeof(StructuredType));
+        var st = JavaCompat.ClassGetAnnotation<IStructuredType>(clz, typeof(IStructuredType));
         return GetSchema(st.@Namespace());
     }
 

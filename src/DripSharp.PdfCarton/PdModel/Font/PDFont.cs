@@ -21,7 +21,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
-public abstract class PDFont : COSObjectable, PDFontLike {
+public abstract class PDFont : ICOSObjectable, IPDFontLike {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDFont));
 
     protected internal static readonly Matrix DefaultFontMatrix =
@@ -56,7 +56,7 @@ public abstract class PDFont : COSObjectable, PDFontLike {
         this.Dict = new COSDictionary();
         this.Dict.SetItem(COSName.Type, COSName.Font);
         this.toUnicodeCMap = null;
-        this.afmStandard14 = Standard14Fonts.GetAFM(baseFont.Name);
+        this.afmStandard14 = Standard14Fonts.GetAFM(baseFont.GetName());
         if (this.afmStandard14 == null) {
             throw new ArgumentException($"No AFM for font {baseFont}");
         }
@@ -392,7 +392,7 @@ public abstract class PDFont : COSObjectable, PDFontLike {
 
     public abstract BoundingBox BoundingBox { get; }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 
     public abstract float GetHeight(int code);
 

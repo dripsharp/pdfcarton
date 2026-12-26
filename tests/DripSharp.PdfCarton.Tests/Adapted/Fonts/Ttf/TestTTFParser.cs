@@ -6,11 +6,13 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class TestTTFParser {
-    internal virtual void TestUTCDate() {
+    [Fact]
+    public void TestUTCDate() {
         var testFile = Support.TestFile(
             Support.TestPath("fontbox", "src/test/resources/ttf/LiberationSans-Regular.ttf")
         );
@@ -28,7 +30,8 @@ public class TestTTFParser {
         JavaAssertions.Equal(target, created, null);
     }
 
-    internal virtual void TestPostTable() {
+    [Fact]
+    public void TestPostTable() {
         TrueTypeFont font;
         using (var @is = Support.ResourceStream(
             typeof(TestTTFParser),
@@ -59,19 +62,5 @@ public class TestTTFParser {
         JavaAssertions.Equal("trademark", glyphNames[gid], null);
         gid = cmap.GetGlyphId(8364);
         JavaAssertions.Equal("Euro", glyphNames[gid], null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0514455196_65f592dbc79f212b() {
-        try {
-            TestPostTable();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0687480448_2f5f29809b9b482e() {
-        try {
-            TestUTCDate();
-        } finally { }
     }
 }

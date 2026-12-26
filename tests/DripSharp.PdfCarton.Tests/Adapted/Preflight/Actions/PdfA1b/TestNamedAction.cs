@@ -4,6 +4,7 @@
 #nullable disable
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Tests;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Preflight.Actions.PdfA1b;
 
@@ -15,7 +16,8 @@ public class TestNamedAction : AbstractTestAction {
         return namedAction;
     }
 
-    internal virtual void TestFirstPage() {
+    [Fact]
+    public void TestFirstPage() {
         var namedAction = CreateNamedAction();
         namedAction.SetItem(
             COSName.N,
@@ -29,7 +31,8 @@ public class TestNamedAction : AbstractTestAction {
         Valid(namedAction, true);
     }
 
-    internal virtual void TestLastPage() {
+    [Fact]
+    public void TestLastPage() {
         var namedAction = CreateNamedAction();
         namedAction.SetItem(
             COSName.N,
@@ -43,7 +46,8 @@ public class TestNamedAction : AbstractTestAction {
         Valid(namedAction, true);
     }
 
-    internal virtual void TestNextPage() {
+    [Fact]
+    public void TestNextPage() {
         var namedAction = CreateNamedAction();
         namedAction.SetItem(
             COSName.N,
@@ -57,7 +61,8 @@ public class TestNamedAction : AbstractTestAction {
         Valid(namedAction, true);
     }
 
-    internal virtual void TestPrevPage() {
+    [Fact]
+    public void TestPrevPage() {
         var namedAction = CreateNamedAction();
         namedAction.SetItem(
             COSName.N,
@@ -71,7 +76,8 @@ public class TestNamedAction : AbstractTestAction {
         Valid(namedAction, true);
     }
 
-    internal virtual void TestMissingN() {
+    [Fact]
+    public void TestMissingN() {
         var namedAction = CreateNamedAction();
         Valid(
             namedAction,
@@ -80,7 +86,8 @@ public class TestNamedAction : AbstractTestAction {
         );
     }
 
-    internal virtual void TestForbiddenN() {
+    [Fact]
+    public void TestForbiddenN() {
         var namedAction = CreateNamedAction();
         namedAction.SetItem(COSName.N, COSName.GetPDFName("unknown"));
         Valid(
@@ -88,47 +95,5 @@ public class TestNamedAction : AbstractTestAction {
             false,
             Support.TestPath("preflight", PreflightConstants.ErrorActionForbiddenActionsNamed)
         );
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2950082797_ee791cf609f2c149() {
-        try {
-            TestFirstPage();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0799405479_1159dbe27409bb3b() {
-        try {
-            TestForbiddenN();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1402283255_ba8c199db5be8c42() {
-        try {
-            TestLastPage();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1655022170_1092f4ae962aee7e() {
-        try {
-            TestMissingN();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4286097108_b81128b2f9b1453a() {
-        try {
-            TestNextPage();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1587289620_4e6446d654ec33b5() {
-        try {
-            TestPrevPage();
-        } finally { }
     }
 }

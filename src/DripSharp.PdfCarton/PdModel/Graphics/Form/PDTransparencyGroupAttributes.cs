@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.PdModel.Graphics.Color;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Form;
 
-public sealed class PDTransparencyGroupAttributes : COSObjectable {
+public sealed class PDTransparencyGroupAttributes : ICOSObjectable {
     readonly COSDictionary dictionary = null;
 
     PDColorSpace colorSpace = null;
@@ -41,5 +41,5 @@ public sealed class PDTransparencyGroupAttributes : COSObjectable {
 
     public bool IsKnockout => COSObject.GetBoolean(COSName.K, false);
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

@@ -13,7 +13,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Fdf;
 
-public class FDFJavaScript : COSObjectable {
+public class FDFJavaScript : ICOSObjectable {
     readonly COSDictionary dictionary = null;
 
     public FDFJavaScript() {
@@ -93,5 +93,5 @@ public class FDFJavaScript : COSObjectable {
         }
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

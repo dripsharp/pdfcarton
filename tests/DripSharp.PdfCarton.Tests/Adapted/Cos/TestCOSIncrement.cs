@@ -12,6 +12,7 @@ using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 using DripSharp.PdfCarton.Tests;
 using DripSharp.Runtime;
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.Cos;
 
@@ -20,7 +21,8 @@ public class TestCOSIncrement {
         Support.Mkdirs(Support.TestFile(Support.TestPath("pdfbox", "target/test-output")));
     }
 
-    internal virtual void TestIncrementallyCreateDocument() {
+    [Fact]
+    public void TestIncrementallyCreateDocument() {
         var documentData = new byte[0];
         using (var documentOutput = new JavaByteArrayOutputStream())
         using (var document = JavaAssertions.DoesNotThrow(
@@ -240,7 +242,8 @@ public class TestCOSIncrement {
         }
     }
 
-    internal virtual void TestConcurrentModification() {
+    [Fact]
+    public void TestConcurrentModification() {
         var pdfLocation = JavaCompat.NewUri(
             Support.TestPath(
                 "pdfbox",
@@ -263,7 +266,8 @@ public class TestCOSIncrement {
         );
     }
 
-    internal virtual void TestSubsetting() {
+    [Fact]
+    public void TestSubsetting() {
         var baos = new JavaByteArrayOutputStream();
         using (var document = new PDDocument()) {
             var page = new PDPage(PDRectangle.A4);
@@ -294,10 +298,10 @@ public class TestCOSIncrement {
                 contentStream.EndText();
             }
             var catalog = document.DocumentCatalog.COSObject;
-            ((COSUpdateInfo)catalog).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)catalog).IsNeedToBeUpdated = true;
             var pages = catalog.GetCOSDictionary(COSName.Pages);
-            ((COSUpdateInfo)pages).IsNeedToBeUpdated = true;
-            ((COSUpdateInfo)page.COSObject).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)pages).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)page.COSObject).IsNeedToBeUpdated = true;
             document.SaveIncremental(os);
         }
 
@@ -311,44 +315,7 @@ public class TestCOSIncrement {
         }
     }
 
-    [Xunit.Fact]
-    public void __Upstream_3069478949_b686fcdff344e4e4() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestConcurrentModification();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_4152202508_e23d325484dbe2ae() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestIncrementallyCreateDocument();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0273144386_a624a6b4f6ff1bfd() {
-        if (!__UpstreamBeforeAll) {
-            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
-        }
-        try {
-            TestSubsetting();
-        } finally { }
-    }
-
-    static readonly bool __UpstreamBeforeAll;
-
-    static bool __RunUpstreamBeforeAll() {
-        Init();
-        return true;
-    }
-
     static TestCOSIncrement() {
-        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        Init();
     }
 }

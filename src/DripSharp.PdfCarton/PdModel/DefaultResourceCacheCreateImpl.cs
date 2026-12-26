@@ -7,7 +7,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.PdModel;
 
-public class DefaultResourceCacheCreateImpl : ResourceCacheCreateFunction {
+public class DefaultResourceCacheCreateImpl : IResourceCacheCreateFunction {
     readonly bool stableCacheEnabled = default;
 
     public DefaultResourceCacheCreateImpl() : this(true) { }
@@ -16,7 +16,7 @@ public class DefaultResourceCacheCreateImpl : ResourceCacheCreateFunction {
         this.stableCacheEnabled = enableStableCache;
     }
 
-    public virtual ResourceCache Create() {
+    public virtual IResourceCache Create() {
         return new DefaultResourceCache(this.stableCacheEnabled);
     }
 }

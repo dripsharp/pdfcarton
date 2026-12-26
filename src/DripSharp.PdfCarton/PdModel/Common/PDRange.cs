@@ -10,7 +10,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Common;
 
-public class PDRange : COSObjectable {
+public class PDRange : ICOSObjectable {
     readonly COSArray rangeArray = null;
 
     int startingIndex = default;

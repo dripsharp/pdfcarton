@@ -12,7 +12,7 @@ namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 class StackOperators {
     StackOperators() { }
 
-    internal class Copy : Operator {
+    internal class Copy : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             var n = stack.Pop().ToInt32();
@@ -22,14 +22,14 @@ class StackOperators {
         }
     }
 
-    internal class Dup : Operator {
+    internal class Dup : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             stack.Push(stack.Peek());
         }
     }
 
-    internal class Exch : Operator {
+    internal class Exch : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             var any2 = stack.Pop();
@@ -39,7 +39,7 @@ class StackOperators {
         }
     }
 
-    internal class Index : Operator {
+    internal class Index : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             var n = stack.Pop().ToInt32();
@@ -50,14 +50,14 @@ class StackOperators {
         }
     }
 
-    internal class Pop : Operator {
+    internal class Pop : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             stack.Pop();
         }
     }
 
-    internal class Roll : Operator {
+    internal class Roll : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             var j = stack.Pop().ToInt32();

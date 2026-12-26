@@ -3,6 +3,7 @@
 
 #nullable disable
 using DripSharp.Testing;
+using Xunit;
 
 namespace DripSharp.PdfCarton.PdModel.Common;
 
@@ -11,7 +12,8 @@ public class PDImmutableRectangleTest {
 
     public PDImmutableRectangleTest() { }
 
-    internal virtual void TestClass() {
+    [Fact]
+    public void TestClass() {
         JavaAssertions.True(this.rect is PDImmutableRectangle, null);
         JavaAssertions.True(PDRectangle.A0 is PDImmutableRectangle, null);
         JavaAssertions.True(PDRectangle.A1 is PDImmutableRectangle, null);
@@ -24,54 +26,23 @@ public class PDImmutableRectangleTest {
         JavaAssertions.True(PDRectangle.Letter is PDImmutableRectangle, null);
     }
 
-    internal virtual void TestSetUpperRightY() {
+    [Fact]
+    public void TestSetUpperRightY() {
         JavaAssertions.Throws<NotSupportedException>(() => this.rect.UpperRightY = 0, null);
     }
 
-    internal virtual void TestSetUpperRightX() {
+    [Fact]
+    public void TestSetUpperRightX() {
         JavaAssertions.Throws<NotSupportedException>(() => this.rect.UpperRightX = 0, null);
     }
 
-    internal virtual void TestSetLowerLeftY() {
+    [Fact]
+    public void TestSetLowerLeftY() {
         JavaAssertions.Throws<NotSupportedException>(() => this.rect.LowerLeftY = 0, null);
     }
 
-    internal virtual void TestSetLowerLeftX() {
+    [Fact]
+    public void TestSetLowerLeftX() {
         JavaAssertions.Throws<NotSupportedException>(() => this.rect.LowerLeftX = 0, null);
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_0941260806_447f2e36f5f4a78b() {
-        try {
-            TestClass();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1437166912_793f4e9195418711() {
-        try {
-            TestSetLowerLeftX();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_1437166913_c79be7e11a955f41() {
-        try {
-            TestSetLowerLeftY();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2356062318_3bc14bd967140e9a() {
-        try {
-            TestSetUpperRightX();
-        } finally { }
-    }
-
-    [Xunit.Fact]
-    public void __Upstream_2356062319_64a3276bfc72e802() {
-        try {
-            TestSetUpperRightY();
-        } finally { }
     }
 }

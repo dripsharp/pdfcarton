@@ -11,8 +11,8 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure;
 
-public class PDParentTreeValue : COSObjectable {
-    internal readonly COSObjectable obj = null;
+public class PDParentTreeValue : ICOSObjectable {
+    internal readonly ICOSObjectable obj = null;
 
     public PDParentTreeValue(COSArray obj) {
         this.obj = obj;

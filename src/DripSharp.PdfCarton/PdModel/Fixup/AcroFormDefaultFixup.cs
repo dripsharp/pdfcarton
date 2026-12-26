@@ -14,7 +14,7 @@ public class AcroFormDefaultFixup : AbstractFixup {
 
     public override void Apply() {
         new AcroFormDefaultsProcessor(base.Document).Process();
-        var acroForm = base.Document.DocumentCatalog.GetAcroForm((PDDocumentFixup)null);
+        var acroForm = base.Document.DocumentCatalog.GetAcroForm((IPDDocumentFixup)null);
         if (acroForm != null && acroForm.NeedAppearances) {
             if (acroForm.Fields.Count == 0) {
                 new AcroFormOrphanWidgetsProcessor(base.Document).Process();

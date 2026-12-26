@@ -13,7 +13,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.Fonts.Util.Autodetect;
 
-public abstract class NativeFontDirFinder : FontDirFinder {
+public abstract class NativeFontDirFinder : IFontDirFinder {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(NativeFontDirFinder));
 
     public virtual IList<FileInfo> Find() {
