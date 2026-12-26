@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Title>PdfCarton</Title>
-    <Description>Apache PDFBox document, parsing, rendering, and manipulation APIs for .NET, mechanically translated by DripSharp. This package is an independent translation and is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation.</Description>
+    <Description>Apache PDFBox document, parsing, rendering, and manipulation APIs for .NET, derived from the Java original. This package is independent and is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation.</Description>
     <PackageTags>pdf pdfbox documents rendering parsing dotnet pdfcarton</PackageTags>
   </PropertyGroup>
 

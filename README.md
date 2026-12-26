@@ -2,16 +2,17 @@
 
 [![DripSharp.PdfCarton on NuGet](https://img.shields.io/nuget/vpre/DripSharp.PdfCarton?logo=nuget&label=DripSharp.PdfCarton)](https://www.nuget.org/packages/DripSharp.PdfCarton)
 
-Read, create, render, and edit PDFs in .NET, with the APIs of Apache PDFBox. PdfCarton is an independent project and is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation.
+Read, create, render, and edit PDFs in .NET. PdfCarton is based on Apache PDFBox, with an API that follows .NET conventions. It is an independent project and is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation.
 
 ## History and plan
 
-PdfCarton began as a mechanical translation of Apache PDFBox 3.0.8 from Java to C#, made with [DripSharp](https://github.com/dripsharp/dripsharp). That gave it PDFBox's features and most of its test suite, but also code that still reads like translated Java.
+PdfCarton began as a mechanical translation of Apache PDFBox 3.0.8 from Java to C#, made with [DripSharp](https://github.com/dripsharp/dripsharp). That gave it PDFBox's features and most of its test suite, but also code that read like translated Java.
 
 From here on it is developed by hand in this repository, and the code is no longer regenerated. The goal is to make it as correct and as fast as possible:
 
 - **Correct:** Java PDFBox stays the reference. The [Java parity tests](https://github.com/dripsharp/pdfcarton/blob/master/tests/JavaParity/README.md) run both libraries and compare the results, and any difference we accept is listed with a reason.
 - **Fast:** with those tests as a safety net, translated code can be replaced with faster, more natural .NET code.
+- **At home in .NET:** the API uses properties, delegates, `Stream`, `FileInfo` and `byte[]`, not their Java counterparts.
 
 Fixes and improvements belong here, not in DripSharp.
 
@@ -38,6 +39,26 @@ The first public release is a prerelease. Install from nuget.org:
 dotnet add package DripSharp.PdfCarton --version 3.0.8-alpha.8
 ```
 
+
+## Coming from Java PDFBox
+
+Types keep their PDFBox names (`PDDocument`, `COSName`, `PDFTextStripper`), so its documentation and examples still help. Their members follow .NET:
+
+| Java PDFBox | PdfCarton |
+| --- | --- |
+| `document.getNumberOfPages()` | `document.NumberOfPages` |
+| `info.setTitle("…")` | `info.Title = "…"` |
+| `result.isValid()` | `result.IsValid` |
+| `array.size()`, `name.getName()` | `array.Count`, `name.Value` |
+| `page.getContents()` | `page.GetContents()` |
+| `AnnotationFilter` and other single-method interfaces | a delegate, so pass a lambda |
+| overriding `startPage(page)` in `PDFTextStripper` | overriding `OnStartPage(page)` |
+| `byte[]` (signed), `File`, `InputStream` | `byte[]`, `FileInfo`, `Stream` |
+| `org.apache.pdfbox.pdmodel` | `DripSharp.PdfCarton.PdModel` |
+
+A getter that does real work, such as opening a stream or building a new list, stays a method. So does a setter that takes another type than its getter returns, for example `PDField.SetWidgets`.
+
+Versions up to `3.0.8-alpha.8` had the Java-style members. Code written for them needs these changes.
 
 ## Settings
 

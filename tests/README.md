@@ -2,7 +2,7 @@
 
 DripSharp generated these suites, mostly from PDFBox's own tests. They are now maintained here by hand.
 
-From a clean pdfcarton product-repository checkout:
+From a clean checkout:
 
 ### `DripSharp.PdfCarton.ReleaseSmoke`
 
@@ -20,5 +20,4 @@ dotnet build tests/DripSharp.PdfCarton.Tests/DripSharp.PdfCarton.Tests.csproj --
 dotnet test tests/DripSharp.PdfCarton.Tests/DripSharp.PdfCarton.Tests.csproj --configuration Release --no-restore --no-build
 ```
 
-The project references only paths within this checkout. Its test host permits major-version roll-forward so a later .NET runtime can exercise an earlier-targeted product family.
-Each declared strategy records whether its output is shipped or validation-only; validation-only project paths are excluded from publication by the target contract.
+`Adapted/` holds the tests that came from PDFBox. The files next to it were written for PdfCarton.

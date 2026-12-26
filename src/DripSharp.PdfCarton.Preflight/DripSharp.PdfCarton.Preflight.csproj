@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Title>PdfCarton Preflight</Title>
-    <Description>Apache Preflight PDF/A validation APIs for .NET, mechanically translated by DripSharp. This package is an independent translation and is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation.</Description>
+    <Description>Apache Preflight PDF/A validation APIs for .NET, derived from the Java original. This package is independent and is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation.</Description>
     <PackageTags>pdf pdfbox pdfa validation preflight dotnet pdfcarton</PackageTags>
   </PropertyGroup>
 
