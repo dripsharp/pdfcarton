@@ -1158,6 +1158,11 @@ internal static partial class JavaCompat
         {
         }
 
+        internal JavaByteArrayInputStream(byte[] bytes, int offset, int length)
+            : base(bytes, offset, length, writable: false)
+        {
+        }
+
         // java.io.ByteArrayInputStream keeps its mark in the stream and starts
         // it at the initial position, so no side table entry is needed.
         internal long MarkPosition;
@@ -1174,8 +1179,9 @@ internal static partial class JavaCompat
             // available, skip, mark, and reset remain usable after close.
         }
     }
+    // Like java.io.ByteArrayInputStream, these read the caller's array, not a copy.
     internal static MemoryStream NewMemoryStream(sbyte[] bytes) =>
-        new JavaByteArrayInputStream(ToUnsignedBytes(bytes));
+        new JavaByteArrayInputStream(AsUnsignedBytes(bytes));
     internal static StringBuilder StringBuilderAppendInvariant(
         StringBuilder builder,
         object value)
@@ -1188,7 +1194,7 @@ internal static partial class JavaCompat
         ArgumentNullException.ThrowIfNull(bytes);
         if (offset < 0 || length < 0 || offset > bytes.Length - length)
             throw new IndexOutOfRangeException();
-        return new JavaByteArrayInputStream(ToUnsignedBytes(bytes, offset, length));
+        return new JavaByteArrayInputStream(AsUnsignedBytes(bytes), offset, length);
     }
     internal static sbyte[] ToSignedBytes(MemoryStream stream)
     {

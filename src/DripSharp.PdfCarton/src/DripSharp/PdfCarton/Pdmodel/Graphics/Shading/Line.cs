@@ -9,38 +9,46 @@
 namespace DripSharp.PdfCarton.Pdmodel.Graphics.Shading;
 
 public class Line {
-  private readonly global::DripSharp.Runtime.JavaPoint point0 = null!;
+  private readonly int x0;
 
-  private readonly global::DripSharp.Runtime.JavaPoint point1 = null!;
+  private readonly int y0;
+
+  private readonly int x1;
+
+  private readonly int y1;
 
   private readonly float[] color0 = null!;
 
   private readonly float[] color1 = null!;
 
-  protected internal readonly global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaPoint> LinePoints
-    = null!;
+  // The points of the line, by Bresenham's algorithm, each once.
+  internal readonly (int X, int Y)[] LinePoints = null!;
 
-  internal Line(global::DripSharp.Runtime.JavaPoint p0, global::DripSharp.Runtime.JavaPoint p1,
-    float[] c0, float[] c1) {
-    this.point0 = p0;
-    this.point1 = p1;
-    this.color0 = global::DripSharp.Runtime.JavaCompat.Clone(c0);
-    this.color1 = global::DripSharp.Runtime.JavaCompat.Clone(c1);
-    this.LinePoints = this.calcLine(this.point0.IntX, this.point0.IntY, this.point1.IntX,
-      this.point1.IntY);
+  // The colours are kept, not copied.
+  internal Line(int x0, int y0, int x1, int y1, float[] c0, float[] c1) {
+    this.x0 = x0;
+    this.y0 = y0;
+    this.x1 = x1;
+    this.y1 = y1;
+    this.color0 = c0;
+    this.color1 = c1;
+    this.LinePoints = calcLine(x0, y0, x1, y1);
   }
 
-  private global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaPoint> calcLine(int x0,
-    int y0, int x1, int y1) {
-    global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaPoint> points
-      = new global::System.Collections.Generic.HashSet<global::DripSharp.Runtime.JavaPoint>();
+  private static (int X, int Y)[] calcLine(int x0, int y0, int x1, int y1) {
     int dx = global::System.Math.Abs(unchecked((x1 - x0)));
     int dy = global::System.Math.Abs(unchecked((y1 - y0)));
+    (int X, int Y)[] points = new (int X, int Y)[global::System.Math.Max(16, global::System.Math.Min(4096, unchecked((global::System.Math.Max(dx,
+      dy) + 1))))];
+    int count = 0;
     int sx = ((x0 < x1) ? 1 : unchecked(-1));
     int sy = ((y0 < y1) ? 1 : unchecked(-1));
     int err = unchecked((dx - dy));
     while (true) {
-      points.Add(new global::DripSharp.Runtime.JavaPoint(x0, y0));
+      if ((count == points.Length)) {
+        global::System.Array.Resize(ref points, (count * 2));
+      }
+      points[count++] = (x0, y0);
       if (((x0 == x1) && (y0 == y1))) {
         break;
       }
@@ -54,28 +62,32 @@ public class Line {
         y0 += sy;
       }
     }
+    global::System.Array.Resize(ref points, count);
     return points;
   }
 
   protected internal virtual float[] CalcColor(global::DripSharp.Runtime.JavaPoint p) {
-    if (((this.point0.IntX == this.point1.IntX) && (this.point0.IntY == this.point1.IntY))) {
-      return this.color0;
+    return this.calcColor(p.IntX, p.IntY);
+  }
+
+  internal float[] calcColor(int x, int y) {
+    if (((this.x0 == this.x1) && (this.y0 == this.y1))) {
+      // The caller may change the result.
+      return new global::System.ReadOnlySpan<float>(this.color0).ToArray();
     }
     int numberOfColorComponents = this.color0.Length;
     float[] pc = new float[numberOfColorComponents];
-    if ((this.point0.IntX == this.point1.IntX)) {
-      float l__113_19 = unchecked((this.point1.IntY - this.point0.IntY));
-      for (int i__114_22 = 0; (i__114_22 < numberOfColorComponents); i__114_22++) {
-        pc[i__114_22] = (((float)((this.color0[i__114_22] * unchecked((this.point1.IntY - p.IntY))))
-          / (float)l__113_19) + ((float)((this.color1[i__114_22] * unchecked((p.IntY
-          - this.point0.IntY)))) / (float)l__113_19));
+    if ((this.x0 == this.x1)) {
+      float l = unchecked((this.y1 - this.y0));
+      for (int i = 0; (i < numberOfColorComponents); i++) {
+        pc[i] = (((float)((this.color0[i] * unchecked((this.y1 - y)))) / (float)l)
+          + ((float)((this.color1[i] * unchecked((y - this.y0)))) / (float)l));
       }
     } else {
-      float l__122_19 = unchecked((this.point1.IntX - this.point0.IntX));
-      for (int i__123_22 = 0; (i__123_22 < numberOfColorComponents); i__123_22++) {
-        pc[i__123_22] = (((float)((this.color0[i__123_22] * unchecked((this.point1.IntX - p.IntX))))
-          / (float)l__122_19) + ((float)((this.color1[i__123_22] * unchecked((p.IntX
-          - this.point0.IntX)))) / (float)l__122_19));
+      float l = unchecked((this.x1 - this.x0));
+      for (int i = 0; (i < numberOfColorComponents); i++) {
+        pc[i] = (((float)((this.color0[i] * unchecked((this.x1 - x)))) / (float)l)
+          + ((float)((this.color1[i] * unchecked((x - this.x0)))) / (float)l));
       }
     }
     return pc;

@@ -7847,11 +7847,12 @@ public sealed class NumberParsingConsumerTests
     [Fact]
     public void ContentStreamNumbersDoNotAllocatePerDigit()
     {
-        // Same tokens and COS types; the long line has 36 more digits per line.
-        const string shortLine = "0.5 -0.5 1.5 2.5 3.5 4.5 cm\n";
-        const string longLine = "1000000.5 -2000000.5 3000000.5 4000000.5 5000000.5 6000000.5 cm\n";
+        // Same tokens and COS types; the long line has 48 more digits per line. Numbers
+        // of up to eight characters allocate nothing here, so both lines have longer ones.
+        const string shortLine = "0.5000000 -0.500000 1.5000000 2.5000000 3.5000000 4.5000000 cm\n";
+        const string longLine = "0.500000000000000 -0.50000000000000 1.500000000000000 2.500000000000000 3.500000000000000 4.500000000000000 cm\n";
         long shortBytes = AllocatedWhileParsing(shortLine, -0.5f);
-        long longBytes = AllocatedWhileParsing(longLine, -2000000.5f);
+        long longBytes = AllocatedWhileParsing(longLine, -0.5f);
         long extraDigits = (long)(longLine.Length - shortLine.Length) * Tokens;
         // Longer token text costs a few bytes per digit; a string per digit
         // (as the netstandard Rune polyfill allocated) costs over twenty.

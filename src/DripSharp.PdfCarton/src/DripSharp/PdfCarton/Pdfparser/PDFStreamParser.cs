@@ -23,6 +23,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
 
   public PDFStreamParser(global::DripSharp.PdfCarton.Contentstream.PDContentStream pdContentstream)
   : base(((global::DripSharp.PdfCarton.Contentstream.PDContentStream)(pdContentstream)).GetContentsForStreamParsing()) {
+    this.RecentFloats = global::System.Array.Empty<global::DripSharp.PdfCarton.Cos.COSFloat>();
     this.binCharTestArr
       = new sbyte[global::DripSharp.PdfCarton.Pdfparser.PDFStreamParser.MAX_BIN_CHAR_TEST_LENGTH];
     this.inlineImageDepth = 0;
@@ -31,6 +32,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
 
   public PDFStreamParser(sbyte[] bytes)
   : base(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(bytes)) {
+    this.RecentFloats = global::System.Array.Empty<global::DripSharp.PdfCarton.Cos.COSFloat>();
     this.binCharTestArr
       = new sbyte[global::DripSharp.PdfCarton.Pdfparser.PDFStreamParser.MAX_BIN_CHAR_TEST_LENGTH];
     this.inlineImageDepth = 0;
@@ -143,13 +145,12 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
             dotNotRead = false;
           }
         }
-        string s = buf.ToString();
-        if (global::DripSharp.Runtime.JavaCompat.Equals("+", s)) {
+        if (((buf.Length == 1) && (buf[0] == '+'))) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Pdfparser.PDFStreamParser.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf("isolated '+' is ignored"));
           return global::DripSharp.PdfCarton.Cos.COSNull.Null;
         }
-        return global::DripSharp.PdfCarton.Cos.COSNumber.Get(s);
+        return global::DripSharp.PdfCarton.Cos.COSNumber.Get(buf, ref this.RecentFloats);
       case 'B':
         string nextOperator = this.ReadString();
         global::DripSharp.PdfCarton.Contentstream.@Operator.Operator beginImageOP
@@ -233,7 +234,14 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
         base.Source.Read();
         return global::DripSharp.PdfCarton.Cos.COSNull.Null;
       default:
-        string @operator = global::DripSharp.Runtime.JavaCompat.StringTrim(this.readOperator());
+        this.readOperator();
+        global::DripSharp.PdfCarton.Contentstream.@Operator.Operator known
+          = global::DripSharp.PdfCarton.Contentstream.@Operator.Operator.FindKnown(base.TokenBuffer);
+        if ((known != null)) {
+          return known;
+        }
+        string @operator
+          = global::DripSharp.Runtime.JavaCompat.StringTrim(base.TokenBuffer.ToString());
         if ((@operator.Length > 0)) {
           return global::DripSharp.PdfCarton.Contentstream.@Operator.Operator.GetOperator(@operator);
         }
@@ -303,7 +311,8 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
     return noBinData;
   }
 
-  private string readOperator() {
+  // Leaves the operator in TokenBuffer.
+  private void readOperator() {
     this.SkipSpaces();
     global::System.Text.StringBuilder buffer = base.TokenBuffer.Clear();
     int nextChar = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek();
@@ -319,7 +328,6 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
         nextChar = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek();
       }
     }
-    return buffer.ToString();
   }
 
   private bool isSpaceOrReturn(int c) {

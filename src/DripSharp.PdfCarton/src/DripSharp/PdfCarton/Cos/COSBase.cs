@@ -11,9 +11,40 @@ namespace DripSharp.PdfCarton.Cos;
 public abstract class COSBase : global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
   private bool direct = default;
 
+  private int hash;
+
   private global::DripSharp.PdfCarton.Cos.COSObjectKey key = null!;
 
+  [global::System.ThreadStatic]
+  private static uint lastHash;
+
   public COSBase() {}
+
+  // Hashes by identity, as an object does, but several times faster than the runtime finds
+  // the hash of an object that has none yet.
+  public override int GetHashCode() {
+    int known = this.hash;
+    return ((known != 0) ? known : this.makeHash());
+  }
+
+  private int makeHash() {
+    uint next = lastHash;
+    if ((next == 0)) {
+      next = (unchecked(((uint)global::System.Environment.CurrentManagedThreadId * 2654435769u)) | 1u);
+    }
+    // Marsaglia's xorshift, which never gives 0.
+    next ^= (next << 13);
+    next ^= (next >> 17);
+    next ^= (next << 5);
+    lastHash = next;
+    int earlier = global::System.Threading.Interlocked.CompareExchange(ref this.hash,
+      unchecked((int)next), 0);
+    return ((earlier != 0) ? earlier : unchecked((int)next));
+  }
+
+  public override bool Equals(object obj) {
+    return object.ReferenceEquals(this, obj);
+  }
 
   public virtual global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
     return this;

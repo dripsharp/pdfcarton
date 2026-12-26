@@ -54,27 +54,14 @@ internal abstract class TriangleBasedShadingContext
           + deviceBounds.Height)));
         for (int x = boundary[0]; (x <= boundary[1]); x++) {
           for (int y = boundary[2]; (y <= boundary[3]); y++) {
-            global::DripSharp.Runtime.JavaPoint p = new global::DripSharp.Runtime.JavaPoint(x, y);
-            if (tri.Contains(p)) {
-              this.addValueToArray(p, this.evalFunctionAndConvertToRGB(tri.CalcColor(p)), array);
+            if (tri.contains(x, y)) {
+              this.addValueToArray(x, y, this.evalFunctionAndConvertToRGB(tri.calcColor(x, y)), array);
             }
           }
         }
-        global::DripSharp.Runtime.JavaPoint p0
-          = new global::DripSharp.Runtime.JavaPoint((int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(tri.Corner[0].X)),
-          (int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(tri.Corner[0].Y)));
-        global::DripSharp.Runtime.JavaPoint p1
-          = new global::DripSharp.Runtime.JavaPoint((int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(tri.Corner[1].X)),
-          (int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(tri.Corner[1].Y)));
-        global::DripSharp.Runtime.JavaPoint p2
-          = new global::DripSharp.Runtime.JavaPoint((int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(tri.Corner[2].X)),
-          (int)((int)global::DripSharp.Runtime.JavaCompat.MathRound(tri.Corner[2].Y)));
-        this.addLinePoints(new global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Line(p0, p1,
-          tri.Color[0], tri.Color[1]), array);
-        this.addLinePoints(new global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Line(p1, p2,
-          tri.Color[1], tri.Color[2]), array);
-        this.addLinePoints(new global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Line(p2, p0,
-          tri.Color[2], tri.Color[0]), array);
+        this.addLinePoints(tri.getEdge(0, 1), array);
+        this.addLinePoints(tri.getEdge(1, 2), array);
+        this.addLinePoints(tri.getEdge(2, 0), array);
       }
     }
     return array;
@@ -82,14 +69,14 @@ internal abstract class TriangleBasedShadingContext
 
   private void addLinePoints(global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Line line,
     int[][] array) {
-    foreach (global::DripSharp.Runtime.JavaPoint p in line.LinePoints) {
-      this.addValueToArray(p, this.evalFunctionAndConvertToRGB(line.CalcColor(p)), array);
+    foreach ((int x, int y) in line.LinePoints) {
+      this.addValueToArray(x, y, this.evalFunctionAndConvertToRGB(line.calcColor(x, y)), array);
     }
   }
 
-  private void addValueToArray(global::DripSharp.Runtime.JavaPoint p, int value, int[][] array) {
-    int xIndex = unchecked((p.IntX + this.xOffset));
-    int yIndex = unchecked((p.IntY + this.yOffset));
+  private void addValueToArray(int x, int y, int value, int[][] array) {
+    int xIndex = unchecked((x + this.xOffset));
+    int yIndex = unchecked((y + this.yOffset));
     if (((((xIndex < 0) || (yIndex < 0)) || (xIndex >= array.Length)) || (yIndex
       >= array[0].Length))) {
       return;

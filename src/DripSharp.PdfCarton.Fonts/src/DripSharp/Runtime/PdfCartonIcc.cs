@@ -11,7 +11,9 @@
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Threading;
+using SkiaSharp;
 
 namespace DripSharp.PdfCarton.Runtime.Fonts;
 
@@ -447,21 +449,81 @@ internal sealed class PdfCartonIccProfileData
 
     internal static void XyzD50ToSrgb(float xyz0, float xyz1, float xyz2, Span<float> rgb)
     {
+        XyzD50ToLinearSrgb(xyz0, xyz1, xyz2, out var red, out var green, out var blue);
+        rgb[0] = SrgbGamma(red);
+        rgb[1] = SrgbGamma(green);
+        rgb[2] = SrgbGamma(blue);
+    }
+
+    // The colour XyzD50ToSrgb gives, as bytes.
+    internal static SKColor XyzD50ToSrgbBytes(float xyz0, float xyz1, float xyz2, byte alpha)
+    {
+        XyzD50ToLinearSrgb(xyz0, xyz1, xyz2, out var red, out var green, out var blue);
+        return new SKColor(SrgbGammaByte(red), SrgbGammaByte(green), SrgbGammaByte(blue), alpha);
+    }
+
+    internal static float SrgbGamma(float value) =>
+        JavaCompat.Clamp(value <= 0.0031308f
+            ? 12.92f * value
+            : 1.055f * JavaCompat.Pow(Math.Max(0f, value), 1f / 2.4f) - 0.055f,
+            0f,
+            1f);
+
+    // ComponentByte(SrgbGamma(value)) without its power: the least linear value of
+    // every byte, and the byte at the start of each of GammaSteps equal ranges.
+    internal static byte SrgbGammaByte(float value)
+    {
+        if (!(value > 0f)) return 0;
+        if (value >= 1f) return 255;
+        var (least, first) = GammaBytes.Tables;
+        int result = first[(int)(value * GammaBytes.Steps)];
+        while (value >= least[result + 1]) result++;
+        return (byte)result;
+    }
+
+    private static class GammaBytes
+    {
+        internal const int Steps = 4096;
+        internal static readonly (float[] Least, byte[] First) Tables = Make();
+
+        private static (float[], byte[]) Make()
+        {
+            var least = new float[257];
+            least[256] = float.PositiveInfinity;
+            Span<int> bits = stackalloc int[1];
+            var number = MemoryMarshal.Cast<int, float>(bits);
+            for (var result = 1; result < 256; result++)
+            {
+                // Halves the range of the floats from 0 to 1, whose bits sort as they do.
+                int low = 0, high = 0x3f800000;
+                while (high - low > 1)
+                {
+                    bits[0] = low + (high - low) / 2;
+                    if (PdfCartonFontCompat.ComponentByte(SrgbGamma(number[0])) >= result) high = bits[0];
+                    else low = bits[0];
+                }
+                bits[0] = high;
+                least[result] = number[0];
+            }
+            var first = new byte[Steps];
+            for (int step = 0, result = 0; step < Steps; step++)
+            {
+                while ((float)step / Steps >= least[result + 1]) result++;
+                first[step] = (byte)result;
+            }
+            return (least, first);
+        }
+    }
+
+    private static void XyzD50ToLinearSrgb(
+        float xyz0, float xyz1, float xyz2, out float red, out float green, out float blue)
+    {
         var x = 0.9555766f * xyz0 - 0.0230393f * xyz1 + 0.0631636f * xyz2;
         var y = -0.0282895f * xyz0 + 1.0099416f * xyz1 + 0.0210077f * xyz2;
         var z = 0.0122982f * xyz0 - 0.0204830f * xyz1 + 1.3299098f * xyz2;
-        var red = 3.2404542f * x - 1.5371385f * y - 0.4985314f * z;
-        var green = -0.9692660f * x + 1.8760108f * y + 0.0415560f * z;
-        var blue = 0.0556434f * x - 0.2040259f * y + 1.0572252f * z;
-        static float Gamma(float value) =>
-            JavaCompat.Clamp(value <= 0.0031308f
-                ? 12.92f * value
-                : 1.055f * JavaCompat.Pow(Math.Max(0f, value), 1f / 2.4f) - 0.055f,
-                0f,
-                1f);
-        rgb[0] = Gamma(red);
-        rgb[1] = Gamma(green);
-        rgb[2] = Gamma(blue);
+        red = 3.2404542f * x - 1.5371385f * y - 0.4985314f * z;
+        green = -0.9692660f * x + 1.8760108f * y + 0.0415560f * z;
+        blue = 0.0556434f * x - 0.2040259f * y + 1.0572252f * z;
     }
 
     internal static void SrgbToXyzD50(
@@ -704,8 +766,25 @@ internal sealed class PdfCartonIccProfileData
             this.values = values;
         }
 
-        internal float Evaluate(float value) =>
-            JavaCompat.Clamp(EvaluateRaw(JavaCompat.Clamp(value, 0f, 1f)), 0f, 1f);
+        // The results for n / 255, which nearly every image's samples are.
+        private float[]? byteResults;
+
+        internal float Evaluate(float value)
+        {
+            value = JavaCompat.Clamp(value, 0f, 1f);
+            var nearest = (int)(value * 255f + 0.5f);
+            if ((uint)nearest < 256 && JavaColorModel.NormalizedBytes[nearest] == value)
+                return (byteResults ?? MakeByteResults())[nearest];
+            return JavaCompat.Clamp(EvaluateRaw(value), 0f, 1f);
+        }
+
+        private float[] MakeByteResults()
+        {
+            var results = new float[256];
+            for (var index = 0; index < results.Length; index++)
+                results[index] = JavaCompat.Clamp(EvaluateRaw(JavaColorModel.NormalizedBytes[index]), 0f, 1f);
+            return byteResults = results;
+        }
 
         private float EvaluateRaw(float value)
         {

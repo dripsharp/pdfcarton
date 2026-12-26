@@ -57,7 +57,9 @@ public sealed class IOUtils {
   }
 
   public static long Copy(global::System.IO.Stream input, global::System.IO.Stream output) {
-    sbyte[] buffer = new sbyte[4096];
+    sbyte[] buffer = (spareCopyBuffer ?? new sbyte[4096]);
+    // Reading or writing can copy another stream.
+    spareCopyBuffer = null;
     long count = 0;
     int n = 0;
     while ((unchecked(-1) != (n = global::DripSharp.Runtime.JavaCompat.InputStreamRead(input,
@@ -65,8 +67,11 @@ public sealed class IOUtils {
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, buffer, 0, n);
       count += n;
     }
+    spareCopyBuffer = buffer;
     return count;
   }
+
+  [global::System.ThreadStatic] private static sbyte[] spareCopyBuffer;
 
   public static long PopulateBuffer(global::System.IO.Stream @in, sbyte[] buffer) {
     int remaining = buffer.Length;

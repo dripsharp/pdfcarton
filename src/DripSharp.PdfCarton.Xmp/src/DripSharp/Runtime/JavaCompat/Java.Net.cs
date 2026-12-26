@@ -415,7 +415,7 @@ internal static partial class JavaCompat
         return builder.ToString();
     }
     internal static string NewString(sbyte[] value, Encoding encoding) =>
-        DecodeJavaBytes(ToUnsignedBytes(value), encoding);
+        DecodeJavaBytes(AsUnsignedBytes(value ?? throw new ArgumentNullException(nameof(value))), encoding);
     internal static string NewString(sbyte[] value, int offset, int count, Encoding encoding) =>
         DecodeJavaBytes(ToUnsignedBytes(value, offset, count), encoding);
     internal static string NewString(byte[] value, Encoding encoding) =>

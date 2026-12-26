@@ -74,6 +74,22 @@ public class CMapStrings {
       global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(bytes));
   }
 
+  // The bytes of a code; those of one or two bytes are shared.
+  internal static sbyte[] ToBytes(int code, int length) {
+    if ((length == 1)) {
+      return global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.oneByteValues[code];
+    }
+    if ((length == 2)) {
+      return global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.twoByteValues[code];
+    }
+    sbyte[] bytes = new sbyte[length];
+    for (int i = unchecked((length - 1)); (i >= 0); i--) {
+      bytes[i] = unchecked((sbyte)code);
+      code >>= 8;
+    }
+    return bytes;
+  }
+
   public static sbyte[] GetByteValue(sbyte[] bytes) {
     if ((bytes.Length > 2)) {
       return default!;

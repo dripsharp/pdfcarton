@@ -30,7 +30,7 @@ public class ShowText : global::DripSharp.PdfCarton.Contentstream.@Operator.Oper
     }
     global::DripSharp.PdfCarton.Cos.COSString @string
       = (global::DripSharp.PdfCarton.Cos.COSString)(@base!);
-    context.ShowTextString(@string.GetBytes());
+    context.ShowTextString(@string.SharedBytes);
   }
 
   public override string GetName() {

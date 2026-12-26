@@ -68,7 +68,7 @@ You can work on several documents at once, with one thread per document. If you 
 <ServerGarbageCollection>true</ServerGarbageCollection>
 ```
 
-Reading a PDF creates many small objects. The default collector cleans them up on one thread while the others wait. Extracting text on 8 threads of a 16-core laptop was about three times as fast with the server collector. ASP.NET Core applications already use it.
+Reading a PDF creates many small objects. The default collector cleans them up on one thread while the others wait. Extracting text on 8 threads of a 16-core laptop was almost twice as fast with the server collector. ASP.NET Core applications already use it.
 
 ## Build and test
 

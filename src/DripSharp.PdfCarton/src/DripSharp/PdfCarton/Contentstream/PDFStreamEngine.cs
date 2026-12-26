@@ -375,7 +375,7 @@ public abstract class PDFStreamEngine {
         this.ApplyTextAdjustment(tx, ty);
       } else {
         if ((obj is global::DripSharp.PdfCarton.Cos.COSString)) {
-          sbyte[] @string = ((global::DripSharp.PdfCarton.Cos.COSString)(obj!)).GetBytes();
+          sbyte[] @string = ((global::DripSharp.PdfCarton.Cos.COSString)(obj!)).SharedBytes;
           this.ShowText(@string);
         } else {
           if ((obj is global::DripSharp.PdfCarton.Cos.COSArray)) {
@@ -409,23 +409,40 @@ public abstract class PDFStreamEngine {
     float fontSize = textState.GetFontSize();
     float horizontalScaling = ((float)(textState.GetHorizontalScaling()) / (float)100.0F);
     float charSpacing = textState.GetCharacterSpacing();
+    // A Type 3 glyph can show text itself, so the spare matrices are taken while in use.
     global::DripSharp.PdfCarton.Util.Matrix parameters
-      = new global::DripSharp.PdfCarton.Util.Matrix((fontSize * horizontalScaling), (float)(0),
-      (float)(0), fontSize, (float)(0), textState.GetRise());
+      = (this.spareTextParameters ?? new global::DripSharp.PdfCarton.Util.Matrix());
+    this.spareTextParameters = null;
+    parameters.Set((fontSize * horizontalScaling), 0, 0, fontSize, 0, textState.GetRise());
+    global::DripSharp.PdfCarton.Util.Matrix glyphMatrix = null;
+    if (this.ReusesGlyphMatrix) {
+      glyphMatrix = (this.spareGlyphMatrix ?? new global::DripSharp.PdfCarton.Util.Matrix());
+      this.spareGlyphMatrix = null;
+    }
     global::DripSharp.PdfCarton.Util.Matrix textMatrix = state.GetTextMatrix();
-    global::System.IO.Stream @in = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(@string);
-    while ((global::DripSharp.Runtime.JavaCompat.InputStreamAvailable(@in) > 0)) {
-      int before = global::DripSharp.Runtime.JavaCompat.InputStreamAvailable(@in);
-      int code = font.ReadCode(@in);
-      int codeLength = unchecked((before
-        - global::DripSharp.Runtime.JavaCompat.InputStreamAvailable(@in)));
+    global::System.IO.Stream @in = (font.HasSingleByteCodes ? null
+      : global::DripSharp.Runtime.JavaCompat.NewMemoryStream(@string));
+    int position = 0;
+    while ((position < @string.Length)) {
+      int code;
+      int codeLength;
+      if ((@in == null)) {
+        code = (@string[position] & 255);
+        codeLength = 1;
+      } else {
+        code = font.ReadCode(@in);
+        codeLength = unchecked(((@string.Length - position)
+          - global::DripSharp.Runtime.JavaCompat.InputStreamAvailable(@in)));
+      }
+      position += codeLength;
       float wordSpacing = 0;
       if (((codeLength == 1) && (code == 32))) {
         wordSpacing += textState.GetWordSpacing();
       }
       global::DripSharp.PdfCarton.Util.Matrix ctm = state.GetCurrentTransformationMatrix();
       global::DripSharp.PdfCarton.Util.Matrix textRenderingMatrix
-        = global::DripSharp.PdfCarton.Util.Matrix.Multiply(parameters, textMatrix, ctm);
+        = (glyphMatrix ?? new global::DripSharp.PdfCarton.Util.Matrix());
+      textRenderingMatrix.SetProduct(parameters, textMatrix, ctm);
       if (font.IsVertical()) {
         global::DripSharp.PdfCarton.Util.Vector v = font.GetPositionVector(code);
         textRenderingMatrix.Translate(v);
@@ -443,7 +460,19 @@ public abstract class PDFStreamEngine {
       }
       textMatrix.Translate(tx, ty);
     }
+    this.spareTextParameters = parameters;
+    this.spareGlyphMatrix = glyphMatrix;
   }
+
+  private global::DripSharp.PdfCarton.Util.Matrix spareTextParameters;
+
+  private global::DripSharp.PdfCarton.Util.Matrix spareGlyphMatrix;
+
+  /// <summary>
+  /// Whether ShowGlyph is done with its matrix when it returns, so that every
+  /// glyph can get the same one.
+  /// </summary>
+  private protected bool ReusesGlyphMatrix;
 
   protected internal virtual void ShowGlyph(global::DripSharp.PdfCarton.Util.Matrix textRenderingMatrix,
     global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font, int code,
