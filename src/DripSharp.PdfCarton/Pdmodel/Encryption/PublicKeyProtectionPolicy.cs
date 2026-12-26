@@ -28,7 +28,9 @@ public sealed class PublicKeyProtectionPolicy
     return global::DripSharp.Runtime.JavaCompat.CollectionRemove(this.recipients, recipient);
   }
 
-  public global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Pdmodel.Encryption.PublicKeyRecipient> GetRecipientsIterator() {
+  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Pdmodel.Encryption.PublicKeyRecipient> Recipients => this.recipients;
+
+  internal global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Pdmodel.Encryption.PublicKeyRecipient> GetRecipientsIterator() {
     return global::DripSharp.Runtime.JavaCompat.Iterator(this.recipients);
   }
 

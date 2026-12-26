@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Pdmodel.Common;
 
-public class COSArrayList<E> : global::DripSharp.Runtime.JavaListContract<E> {
+public class COSArrayList<E> : global::System.Collections.Generic.IList<E> {
   private readonly global::DripSharp.PdfCarton.Cos.COSArray array = null!;
 
   private readonly global::System.Collections.Generic.IList<E> actual = null!;
@@ -64,7 +64,7 @@ public class COSArrayList<E> : global::DripSharp.Runtime.JavaListContract<E> {
     return global::DripSharp.Runtime.JavaCompat.CollectionContains(this.actual, o);
   }
 
-  public virtual global::DripSharp.Runtime.JavaIterator<E> Iterator() {
+  internal virtual global::DripSharp.Runtime.JavaIterator<E> Iterator() {
     return global::DripSharp.Runtime.JavaCompat.Iterator(this.actual);
   }
 
@@ -299,11 +299,11 @@ public class COSArrayList<E> : global::DripSharp.Runtime.JavaListContract<E> {
     return global::DripSharp.Runtime.JavaCompat.ListLastIndexOf(this.actual, o);
   }
 
-  public virtual global::DripSharp.Runtime.JavaListIterator<E> ListIterator() {
+  internal virtual global::DripSharp.Runtime.JavaListIterator<E> ListIterator() {
     return global::DripSharp.Runtime.JavaCompat.ListIterator(this.actual);
   }
 
-  public virtual global::DripSharp.Runtime.JavaListIterator<E> ListIterator(int index) {
+  internal virtual global::DripSharp.Runtime.JavaListIterator<E> ListIterator(int index) {
     return global::DripSharp.Runtime.JavaCompat.ListIterator(this.actual, index);
   }
 

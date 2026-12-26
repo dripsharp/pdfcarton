@@ -33,17 +33,17 @@ namespace DripSharp.Runtime;
 
 // JDK compatibility area: Java.Security
 
-public sealed class JavaNoSuchAlgorithmException : CryptographicException
+internal sealed class JavaNoSuchAlgorithmException : CryptographicException
 {
     public JavaNoSuchAlgorithmException(string message) : base(message) { }
 }
 
-public sealed class JavaNoSuchPaddingException : CryptographicException
+internal sealed class JavaNoSuchPaddingException : CryptographicException
 {
     public JavaNoSuchPaddingException(string message) : base(message) { }
 }
 
-public sealed class JavaUnrecoverableKeyException : CryptographicException
+internal sealed class JavaUnrecoverableKeyException : CryptographicException
 {
     public JavaUnrecoverableKeyException(string message, Exception cause)
         : base(message, cause) { }
@@ -141,12 +141,12 @@ internal sealed class JavaMessageDigest
         JavaCompat.FixedTimeEquals(left, right);
 }
 
-public interface JavaSecretKey
+internal interface JavaSecretKey
 {
     byte[] GetEncoded();
 }
 
-public sealed class JavaAlgorithmParameters
+internal sealed class JavaAlgorithmParameters
 {
     private readonly byte[] encoded;
 
@@ -167,7 +167,7 @@ public sealed class JavaAlgorithmParameters
     }
 }
 
-public sealed class JavaAlgorithmParameterGenerator
+internal sealed class JavaAlgorithmParameterGenerator
 {
     private readonly string algorithm;
 
@@ -208,7 +208,7 @@ public sealed class JavaAlgorithmParameterGenerator
     }
 }
 
-public sealed class JavaKeyGenerator
+internal sealed class JavaKeyGenerator
 {
     private readonly string algorithm;
     private int keySize;
@@ -264,7 +264,7 @@ public sealed class JavaKeyGenerator
     }
 }
 
-public sealed class JavaSecretKeySpec : JavaSecretKey
+internal sealed class JavaSecretKeySpec : JavaSecretKey
 {
     private readonly byte[] encoded;
 
@@ -281,7 +281,7 @@ public sealed class JavaSecretKeySpec : JavaSecretKey
     public byte[] GetEncoded() => (byte[])encoded.Clone();
 }
 
-public sealed class JavaIvParameterSpec
+internal sealed class JavaIvParameterSpec
 {
     public JavaIvParameterSpec(byte[] iv)
     {
@@ -292,7 +292,7 @@ public sealed class JavaIvParameterSpec
     internal byte[] Iv { get; }
 }
 
-public sealed class JavaCipher : IDisposable
+internal sealed class JavaCipher : IDisposable
 {
     public const int ENCRYPT_MODE = 1;
     public const int DECRYPT_MODE = 2;
@@ -556,7 +556,7 @@ public sealed class JavaCipher : IDisposable
     public void Dispose() => DisposeTransform();
 }
 
-public sealed class JavaCipherInputStream : Stream
+internal sealed class JavaCipherInputStream : Stream
 {
     private readonly JavaCipher cipher;
     private readonly CryptoStream stream;
@@ -618,7 +618,7 @@ public sealed class JavaCipherInputStream : Stream
     }
 }
 
-public sealed class JavaKeyStore
+internal sealed class JavaKeyStore
 {
     private readonly System.Security.Cryptography.X509Certificates.X509Certificate2Collection certificates = new();
 
@@ -695,7 +695,7 @@ public sealed class JavaKeyStore
             : certificate.FriendlyName;
 }
 
-public sealed class JavaCertificateFactory
+internal sealed class JavaCertificateFactory
 {
     private JavaCertificateFactory() { }
 

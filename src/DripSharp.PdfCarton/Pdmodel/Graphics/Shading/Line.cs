@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Pdmodel.Graphics.Shading;
 
-public class Line {
+internal class Line {
   private readonly int x0;
 
   private readonly int y0;

@@ -19,11 +19,11 @@ public class RandomAccessOutputStream : global::DripSharp.Runtime.JavaOutputStre
     this.writer.Write(b, offset, length);
   }
 
-  public override void Write(byte[] b) {
+  internal override void Write(byte[] b) {
     this.writer.Write(b);
   }
 
-  public override void Write(int b) {
+  internal override void Write(int b) {
     this.writer.Write(b);
   }
 }

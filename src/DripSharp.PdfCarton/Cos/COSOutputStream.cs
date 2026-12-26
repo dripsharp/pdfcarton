@@ -28,7 +28,7 @@ public sealed class COSOutputStream : global::DripSharp.Runtime.JavaFilterOutput
       ? (global::DripSharp.PdfCarton.IO.RandomAccess)(default!) : streamCache.CreateBuffer());
   }
 
-  public override void Write(byte[] b) {
+  internal override void Write(byte[] b) {
     this.Write(b, 0, b.Length);
   }
 
@@ -40,7 +40,7 @@ public sealed class COSOutputStream : global::DripSharp.Runtime.JavaFilterOutput
     }
   }
 
-  public override void Write(int b) {
+  internal override void Write(int b) {
     if ((this.buffer != default!)) {
       this.buffer.Write(b);
     } else {

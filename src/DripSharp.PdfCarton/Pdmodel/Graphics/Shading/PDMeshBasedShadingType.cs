@@ -127,7 +127,7 @@ public abstract class PDMeshBasedShadingType
     return list;
   }
 
-  protected internal virtual global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Patch ReadPatch(global::DripSharp.Runtime.JavaImageInputStream input,
+  internal virtual global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Patch ReadPatch(global::DripSharp.Runtime.JavaImageInputStream input,
     bool isFree, global::DripSharp.Runtime.JavaPoint2D[] implicitEdge,
     float[][] implicitCornerColor, long maxSrcCoord, long maxSrcColor,
     global::DripSharp.PdfCarton.Pdmodel.Common.PDRange rangeX,

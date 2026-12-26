@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Util;
 
-public class SmallMap<K, V> : global::DripSharp.Runtime.JavaMapContract<K, V> {
+public class SmallMap<K, V> : global::System.Collections.Generic.IDictionary<K, V> {
   private object[] mapArr = null!;
 
   public SmallMap() {}
@@ -230,7 +230,7 @@ public class SmallMap<K, V> : global::DripSharp.Runtime.JavaMapContract<K, V> {
     private readonly global::DripSharp.PdfCarton.Util.SmallMap<K, V> __outer;
   }
 
-  public virtual global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaMapEntry<K,
+  internal virtual global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaMapEntry<K,
     V>> EntrySet() {
     if (this.IsEmpty()) {
       return global::DripSharp.Runtime.JavaCompat.EmptySet<global::DripSharp.Runtime.JavaMapEntry<K,

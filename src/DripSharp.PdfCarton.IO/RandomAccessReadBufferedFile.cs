@@ -56,7 +56,7 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
   public RandomAccessReadBufferedFile(global::System.IO.FileInfo file)
   : this(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file)) {}
 
-  public RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaPath path) {
+  internal RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaPath path) {
     this.pageCache
       = new Anonymous_51_53(global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile.MAX_CACHED_PAGES,
       0.75F, true, this);

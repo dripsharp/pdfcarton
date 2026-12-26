@@ -355,7 +355,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.Runtime.JavaFilt
     return isSet;
   }
 
-  public override int Read() {
+  internal override int Read() {
     if ((this.decodedLength < 0)) {
       return 0;
     }
@@ -368,7 +368,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.Runtime.JavaFilt
     return (this.decodedRow[this.decodedPos++] & 255);
   }
 
-  public override int ReadBytes(byte[] b, int off, int len) {
+  internal override int ReadBytes(byte[] b, int off, int len) {
     if ((this.decodedLength < 0)) {
       global::DripSharp.Runtime.JavaCompat.Fill(b, off, unchecked((off + len)),
         unchecked((byte)(0)));
@@ -388,7 +388,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.Runtime.JavaFilt
     return read;
   }
 
-  public override long Skip(long n) {
+  internal override long Skip(long n) {
     if ((this.decodedLength < 0)) {
       return unchecked(-1);
     }
@@ -404,11 +404,11 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.Runtime.JavaFilt
     return skipped;
   }
 
-  public override bool MarkSupported() {
+  internal override bool MarkSupported() {
     return false;
   }
 
-  public override void Reset() {
+  internal override void Reset() {
     throw new global::System.IO.IOException("mark/reset not supported");
   }
 

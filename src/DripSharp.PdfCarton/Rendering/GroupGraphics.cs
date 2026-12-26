@@ -142,12 +142,6 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     this.alphaG2D.DrawRoundRect(x, y, width, height, arcWidth, arcHeight);
   }
 
-  public override void DrawString(global::DripSharp.Runtime.JavaAttributedCharacterIterator iterator,
-    int x, int y) {
-    this.groupG2D.DrawString(iterator, x, y);
-    this.alphaG2D.DrawString(iterator, x, y);
-  }
-
   public override void DrawString(string str, int x, int y) {
     this.groupG2D.DrawString(str, x, y);
     this.alphaG2D.DrawString(str, x, y);
@@ -191,14 +185,6 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     return this.groupG2D.GetColor();
   }
 
-  public override global::DripSharp.Runtime.JavaFont GetFont() {
-    return this.groupG2D.GetFont();
-  }
-
-  public override global::DripSharp.Runtime.JavaFontMetrics GetFontMetrics(global::DripSharp.Runtime.JavaFont f) {
-    return this.groupG2D.GetFontMetrics(f);
-  }
-
   public override void SetClip(int x, int y, int width, int height) {
     this.groupG2D.SetClip(x, y, width, height);
     this.alphaG2D.SetClip(x, y, width, height);
@@ -212,11 +198,6 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
   public override void SetColor(global::DripSharp.Runtime.JavaColor c) {
     this.groupG2D.SetColor(c);
     this.alphaG2D.SetColor(c);
-  }
-
-  public override void SetFont(global::DripSharp.Runtime.JavaFont font) {
-    this.groupG2D.SetFont(font);
-    this.alphaG2D.SetFont(font);
   }
 
   public override void SetPaintMode() {
@@ -252,18 +233,6 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     this.alphaG2D.Draw(s);
   }
 
-  public override void DrawGlyphVector(global::DripSharp.Runtime.JavaGlyphVector g, float x,
-    float y) {
-    this.groupG2D.DrawGlyphVector(g, x, y);
-    this.alphaG2D.DrawGlyphVector(g, x, y);
-  }
-
-  public override void DrawImage(global::DripSharp.Runtime.PdfCartonImage img,
-    global::DripSharp.Runtime.JavaBufferedImageOperation op, int x, int y) {
-    this.groupG2D.DrawBufferedImage(img, op, x, y);
-    this.alphaG2D.DrawBufferedImage(img, op, x, y);
-  }
-
   public override bool DrawImage(global::DripSharp.Runtime.PdfCartonImage img,
     global::SkiaSharp.SKMatrix xform, object obs) {
     this.groupG2D.DrawImage(img, xform, obs);
@@ -282,12 +251,6 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     this.alphaG2D.DrawRenderedImage(img, xform);
   }
 
-  public override void DrawString(global::DripSharp.Runtime.JavaAttributedCharacterIterator iterator,
-    float x, float y) {
-    this.groupG2D.DrawString(iterator, x, y);
-    this.alphaG2D.DrawString(iterator, x, y);
-  }
-
   public override void DrawString(string str, float x, float y) {
     this.groupG2D.DrawString(str, x, y);
     this.alphaG2D.DrawString(str, x, y);
@@ -302,16 +265,8 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     return this.groupG2D.GetBackground();
   }
 
-  public override global::DripSharp.Runtime.JavaComposite GetComposite() {
-    return this.groupG2D.GetComposite();
-  }
-
-  public override global::DripSharp.Runtime.JavaGraphicsConfiguration GetDeviceConfiguration() {
+  internal override global::DripSharp.Runtime.JavaGraphicsConfiguration GetDeviceConfiguration() {
     return this.groupG2D.GetDeviceConfiguration();
-  }
-
-  public override global::DripSharp.Runtime.JavaFontRenderContext GetFontRenderContext() {
-    return this.groupG2D.GetFontRenderContext();
   }
 
   public override global::DripSharp.Runtime.JavaPaint GetPaint() {

@@ -76,7 +76,7 @@ public sealed class FlateFilterDecoderStream : global::DripSharp.Runtime.JavaFil
     return true;
   }
 
-  public override int Read() {
+  internal override int Read() {
     if (this.isEOF) {
       return unchecked(-1);
     }
@@ -86,7 +86,7 @@ public sealed class FlateFilterDecoderStream : global::DripSharp.Runtime.JavaFil
     return (this.decodedData[this.currentDataIndex++] & 255);
   }
 
-  public override int ReadBytes(byte[] data, int offset, int length) {
+  internal override int ReadBytes(byte[] data, int offset, int length) {
     if (this.isEOF) {
       return unchecked(-1);
     }
@@ -114,21 +114,21 @@ public sealed class FlateFilterDecoderStream : global::DripSharp.Runtime.JavaFil
     base.Dispose();
   }
 
-  public override bool MarkSupported() {
+  internal override bool MarkSupported() {
     return false;
   }
 
-  public override long Skip(long n) {
+  internal override long Skip(long n) {
     return 0;
   }
 
-  public override int Available() {
+  internal override int Available() {
     return 0;
   }
 
-  public override void Mark(int readlimit) {}
+  internal override void Mark(int readlimit) {}
 
-  public override void Reset() {
+  internal override void Reset() {
     throw new global::System.IO.IOException("reset is not supported");
   }
 

@@ -228,7 +228,7 @@ internal sealed class JavaDecimalFormat
 // platform-dependent libm results exposed by System.Math. These routines are
 // adapted from the Freely Distributable Math Library algorithms used by
 // OpenJDK.
-public sealed class JavaParsePosition
+internal sealed class JavaParsePosition
 {
     public JavaParsePosition(int index)
     {
@@ -249,7 +249,7 @@ public sealed class JavaParsePosition
     public void SetErrorIndex(int index) => ErrorIndex = index;
 }
 
-public sealed class JavaSimpleDateFormat
+internal sealed class JavaSimpleDateFormat
 {
     private readonly string pattern;
     private readonly CultureInfo culture;

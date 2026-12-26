@@ -94,7 +94,7 @@ internal sealed class ASCII85OutputStream : global::DripSharp.Runtime.JavaFilter
       85L) + global::DripSharp.PdfCarton.Filter.ASCII85OutputStream.OFFSET))))));
   }
 
-  public override void Write(int b) {
+  internal override void Write(int b) {
     this.flushed = false;
     this.indata[this.count++] = unchecked((byte)(unchecked((byte)(b))));
     if ((this.count < 4)) {

@@ -301,7 +301,7 @@ public class COSDocumentCompressionTest {
           "The number of pages should not have changed, during compression."));
         global::DripSharp.PdfCarton.Pdmodel.PDPage page__218_20 = document__214_25.GetPage(2);
         global::DripSharp.Testing.JavaAssertions.Equal(43,
-          (page__218_20.GetContentStreams()).Next()!.GetLength(),
+          page__218_20.GetContentStreams()[0].GetLength(),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "The stream length of the new page is not as expected."));
       } catch (global::System.Exception __dripsharpCaught_214_25_0) {

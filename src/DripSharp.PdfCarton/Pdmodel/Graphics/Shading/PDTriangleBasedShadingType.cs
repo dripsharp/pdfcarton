@@ -103,7 +103,7 @@ public abstract class PDTriangleBasedShadingType
     return (dstMin + ((float)((src * (dstMax - dstMin))) / srcMax));
   }
 
-  protected internal virtual global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Vertex ReadVertex(global::DripSharp.Runtime.JavaImageInputStream input,
+  internal virtual global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Vertex ReadVertex(global::DripSharp.Runtime.JavaImageInputStream input,
     long maxSrcCoord, long maxSrcColor, global::DripSharp.PdfCarton.Pdmodel.Common.PDRange rangeX,
     global::DripSharp.PdfCarton.Pdmodel.Common.PDRange rangeY,
     global::DripSharp.PdfCarton.Pdmodel.Common.PDRange[] colRangeTab,

@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Pdmodel.Interactive.Form;
 
 public class PDFieldTree
-: global::DripSharp.Runtime.JavaIterableContract<global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField> {
+: global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField> {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
   private readonly global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDAcroForm acroForm = null!;
@@ -21,7 +21,7 @@ public class PDFieldTree
     this.acroForm = acroForm;
   }
 
-  public virtual global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField> Iterator() {
+  internal virtual global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField> Iterator() {
     return new global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDFieldTree.FieldIterator(this.acroForm);
   }
 

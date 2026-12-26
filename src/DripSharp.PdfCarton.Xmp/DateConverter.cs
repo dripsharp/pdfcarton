@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Xmp;
 
 public sealed class DateConverter {
-  public static readonly global::DripSharp.Runtime.JavaDateTimeFormatter DateTimeFormatter;
+  internal static readonly global::DripSharp.Runtime.JavaDateTimeFormatter DateTimeFormatter;
 
   private DateConverter() {}
 

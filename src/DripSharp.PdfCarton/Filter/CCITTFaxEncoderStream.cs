@@ -57,7 +57,7 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.Runtime.JavaOutp
     this.inputBuffer = new byte[this.inputBufferLength];
   }
 
-  public override void Write(int b) {
+  internal override void Write(int b) {
     this.inputBuffer[this.currentBufferLength] = unchecked((byte)(unchecked((byte)(b))));
     this.currentBufferLength++;
     if ((this.currentBufferLength == this.inputBufferLength)) {

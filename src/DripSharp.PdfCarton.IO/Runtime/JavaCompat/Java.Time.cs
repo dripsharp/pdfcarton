@@ -30,7 +30,7 @@ using System.Threading.Tasks;
 using System.Xml;
 
 namespace DripSharp.Runtime;
-public sealed class JavaDateTimeFormatter
+internal sealed class JavaDateTimeFormatter
 {
     private enum FormatterKind
     {

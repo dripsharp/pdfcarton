@@ -1001,7 +1001,7 @@ public class JavaPoint2D
     }
 }
 
-public class JavaPoint : JavaPoint2D, IEquatable<JavaPoint>
+internal class JavaPoint : JavaPoint2D, IEquatable<JavaPoint>
 {
     public JavaPoint(int x, int y)
         : base(x, y)

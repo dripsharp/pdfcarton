@@ -33,7 +33,7 @@ namespace DripSharp.Runtime;
 
 // JDK compatibility area: Java.Math
 
-public enum JavaRoundingMode
+internal enum JavaRoundingMode
 {
     Up,
     Down,

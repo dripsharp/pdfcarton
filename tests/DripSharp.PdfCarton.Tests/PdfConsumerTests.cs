@@ -6217,7 +6217,7 @@ public sealed class FlateConsumerTests
     private sealed class TricklingInputStream(byte[] bytes, int feed)
         : RandomAccessInputStream(new RandomAccessReadBuffer(Signed(bytes)))
     {
-        public override int ReadBytes(byte[] b, int off, int len) =>
+        internal override int ReadBytes(byte[] b, int off, int len) =>
             base.ReadBytes(b, off, Math.Min(len, feed));
     }
 }

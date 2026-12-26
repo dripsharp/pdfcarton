@@ -234,7 +234,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.Pdmodel.Common.COSO
       new global::DripSharp.PdfCarton.Cos.COSArray(fields));
   }
 
-  public global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField> GetFieldIterator() {
+  internal global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField> GetFieldIterator() {
     return new global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDFieldTree(this).Iterator();
   }
 

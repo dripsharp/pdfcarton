@@ -980,10 +980,9 @@ internal static class Program
     private static string StreamKinds(PDPage page)
     {
         var kinds = new List<string>();
-        var streams = page.GetContentStreams();
-        while (streams.HasNext())
+        foreach (var stream in page.GetContentStreams())
         {
-            var value = ReadAscii(streams.Next().CreateInputStream()).Trim();
+            var value = ReadAscii(stream.CreateInputStream()).Trim();
             if (value == "q")
                 kinds.Add("q");
             else if (value == "Q")

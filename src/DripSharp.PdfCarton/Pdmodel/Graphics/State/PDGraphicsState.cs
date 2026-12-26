@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Pdmodel.Graphics.State;
 
-public class PDGraphicsState : global::DripSharp.Runtime.JavaCloneable {
+public class PDGraphicsState {
   private bool isClippingPathDirty = default;
 
   private global::System.Collections.Generic.IList<global::DripSharp.Runtime.JavaPath2D> clippingPaths

@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Pdmodel;
 
 public class PDPageTree
-: global::DripSharp.Runtime.JavaIterableContract<global::DripSharp.PdfCarton.Pdmodel.PDPage>,
+: global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Pdmodel.PDPage>,
 global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
@@ -89,7 +89,7 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
     return default!;
   }
 
-  public virtual global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Pdmodel.PDPage> Iterator() {
+  internal virtual global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Pdmodel.PDPage> Iterator() {
     // A file with more pages than allowed is refused when it is loaded, unless its count was too
     // low. Pages added since then are in the count.
     return new global::DripSharp.PdfCarton.Pdmodel.PDPageTree.PageIterator(this.root, this,

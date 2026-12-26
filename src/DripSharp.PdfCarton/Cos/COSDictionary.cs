@@ -546,7 +546,10 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     return global::DripSharp.Runtime.JavaCompat.MapKeySet(this.Items);
   }
 
-  public virtual global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Cos.COSName,
+  /// <summary>The entries of this dictionary, in the order they were added.</summary>
+  public global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<global::DripSharp.PdfCarton.Cos.COSName, global::DripSharp.PdfCarton.Cos.COSBase>> Entries => this.Items;
+
+  internal virtual global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Cos.COSName,
     global::DripSharp.PdfCarton.Cos.COSBase>> EntrySet() {
     return global::DripSharp.Runtime.JavaCompat.MapEntrySet(this.Items);
   }

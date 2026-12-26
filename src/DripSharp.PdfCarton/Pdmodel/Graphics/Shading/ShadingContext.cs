@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Pdmodel.Graphics.Shading;
 
-public abstract class ShadingContext : global::DripSharp.Runtime.JavaPaintContext {
+internal abstract class ShadingContext : global::DripSharp.Runtime.JavaPaintContext {
   private float[] background = null!;
 
   private int rgbBackground = default;

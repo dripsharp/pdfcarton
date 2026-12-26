@@ -26,7 +26,7 @@ public class COSFilterInputStream : global::DripSharp.Runtime.JavaFilterInputStr
 
   }
 
-  public override int Read() {
+  internal override int Read() {
     if ((((this.range == unchecked(-1)) || (this.getRemaining() <= 0)) && !(this.nextRange()))) {
       return unchecked(-1);
     }
@@ -35,11 +35,11 @@ public class COSFilterInputStream : global::DripSharp.Runtime.JavaFilterInputStr
     return result;
   }
 
-  public override int ReadBytes(byte[] b) {
+  internal override int ReadBytes(byte[] b) {
     return this.ReadBytes(b, 0, b.Length);
   }
 
-  public override int ReadBytes(byte[] b, int off, int len) {
+  internal override int ReadBytes(byte[] b, int off, int len) {
     if ((((this.range == unchecked(-1)) || (this.getRemaining() <= 0)) && !(this.nextRange()))) {
       return unchecked(-1);
     }

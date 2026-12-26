@@ -202,7 +202,7 @@ public sealed class IoConsumerTests
     {
         internal readonly MemoryStream Bytes = new();
         internal readonly HashSet<byte[]> Arrays = new(ReferenceEqualityComparer.Instance);
-        public override void Write(int value) => Bytes.WriteByte(unchecked((byte)value));
+        internal override void Write(int value) => Bytes.WriteByte(unchecked((byte)value));
         public override void Write(byte[] buffer, int offset, int count)
         {
             Arrays.Add(buffer);
@@ -216,8 +216,8 @@ public sealed class IoConsumerTests
     {
         private readonly byte[] source = (byte[])bytes.Clone();
         private int position;
-        public override int Read() => position < source.Length ? (byte)source[position++] : -1;
-        public override int ReadBytes(byte[] buffer, int offset, int count)
+        internal override int Read() => position < source.Length ? (byte)source[position++] : -1;
+        internal override int ReadBytes(byte[] buffer, int offset, int count)
         {
             if (position >= source.Length) return -1;
             var length = Math.Min(Math.Min(3, count), source.Length - position);

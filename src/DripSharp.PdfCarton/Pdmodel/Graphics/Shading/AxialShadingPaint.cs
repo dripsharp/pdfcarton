@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Pdmodel.Graphics.Shading;
 
-public class AxialShadingPaint
+internal class AxialShadingPaint
 : global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.ShadingPaint<global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDShadingType2> {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 

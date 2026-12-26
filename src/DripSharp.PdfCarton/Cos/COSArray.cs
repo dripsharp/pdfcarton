@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public class COSArray : global::DripSharp.PdfCarton.Cos.COSBase,
-global::DripSharp.Runtime.JavaIterableContract<global::DripSharp.PdfCarton.Cos.COSBase>,
+global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSBase>,
 global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
   private readonly global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> objects;
 
@@ -236,7 +236,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
       this.objects), "}");
   }
 
-  public virtual global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Cos.COSBase> Iterator() {
+  internal virtual global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Cos.COSBase> Iterator() {
     return global::DripSharp.Runtime.JavaCompat.Iterator(this.objects);
   }
 

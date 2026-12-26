@@ -19,7 +19,7 @@ public class ExecutionContext {
     this.operators = operatorSet;
   }
 
-  public virtual global::DripSharp.Runtime.JavaStack<object> GetStack() {
+  internal virtual global::DripSharp.Runtime.JavaStack<object> GetStack() {
     return this.stack;
   }
 

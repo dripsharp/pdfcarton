@@ -688,11 +688,11 @@ public abstract class JavaInputStream : Stream, IDisposable
 {
     private bool disposeDispatching;
 
-    public abstract int Read();
+    internal abstract int Read();
 
-    public virtual int ReadBytes(byte[] buffer) => ReadBytes(buffer, 0, buffer.Length);
+    internal virtual int ReadBytes(byte[] buffer) => ReadBytes(buffer, 0, buffer.Length);
 
-    public virtual int ReadBytes(byte[] buffer, int offset, int count)
+    internal virtual int ReadBytes(byte[] buffer, int offset, int count)
     {
         ArgumentNullException.ThrowIfNull(buffer);
         if (offset < 0 || count < 0 || offset > buffer.Length - count)
@@ -715,18 +715,18 @@ public abstract class JavaInputStream : Stream, IDisposable
         return copied;
     }
 
-    public virtual int Available() => 0;
-    public virtual long Skip(long count)
+    internal virtual int Available() => 0;
+    internal virtual long Skip(long count)
     {
         if (count <= 0) return 0;
         var skipped = 0L;
         while (skipped < count && Read() >= 0) skipped++;
         return skipped;
     }
-    public virtual void Mark(int readLimit) => _ = readLimit;
-    public virtual void Reset() =>
+    internal virtual void Mark(int readLimit) => _ = readLimit;
+    internal virtual void Reset() =>
         throw new IOException("mark/reset is not supported by this input stream.");
-    public virtual bool MarkSupported() => false;
+    internal virtual bool MarkSupported() => false;
     public override bool CanRead => true;
     public override bool CanSeek => false;
     public override bool CanWrite => false;
@@ -793,15 +793,15 @@ public class JavaFilterInputStream : JavaInputStream
     protected JavaFilterInputStream(Stream input) =>
         @in = input ?? throw new ArgumentNullException(nameof(input));
 
-    public override int Read() => @in.ReadByte();
+    internal override int Read() => @in.ReadByte();
 
-    public override int ReadBytes(byte[] buffer, int offset, int count) =>
+    internal override int ReadBytes(byte[] buffer, int offset, int count) =>
         JavaCompat.InputStreamRead(@in, buffer, offset, count);
 
-    public override int Available() =>
+    internal override int Available() =>
         @in.CanSeek ? checked((int)Math.Min(int.MaxValue, @in.Length - @in.Position)) : 0;
 
-    public override long Skip(long count)
+    internal override long Skip(long count)
     {
         if (count <= 0) return 0;
         if (@in.CanSeek)
@@ -824,9 +824,9 @@ public abstract class JavaOutputStream : Stream, IDisposable
 {
     private bool disposeDispatching;
 
-    public abstract void Write(int value);
+    internal abstract void Write(int value);
 
-    public virtual void Write(byte[] buffer) => Write(buffer, 0, buffer.Length);
+    internal virtual void Write(byte[] buffer) => Write(buffer, 0, buffer.Length);
 
     public override bool CanRead => false;
     public override bool CanSeek => false;
@@ -887,7 +887,7 @@ public abstract class JavaOutputStream : Stream, IDisposable
     public override void SetLength(long value) => throw new NotSupportedException();
 }
 
-public class JavaByteArrayOutputStream : MemoryStream, IDisposable
+internal class JavaByteArrayOutputStream : MemoryStream, IDisposable
 {
     private bool disposeDispatching;
 
@@ -1056,7 +1056,7 @@ public class JavaFilterOutputStream : JavaOutputStream
 
     public JavaFilterOutputStream(Stream output) => @out = output;
     public override bool CanWrite => @out.CanWrite;
-    public override void Write(int value) => @out.WriteByte(unchecked((byte)value));
+    internal override void Write(int value) => @out.WriteByte(unchecked((byte)value));
     public override void Write(byte[] buffer, int offset, int count) =>
         base.Write(buffer, offset, count);
     public override void Flush() => @out.Flush();

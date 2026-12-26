@@ -34,9 +34,6 @@ namespace DripSharp.Runtime;
 
 // JDK compatibility area: Java.Lang
 
-public interface JavaCloneable
-{
-}
 
 internal sealed class JavaAssertionError : Exception
 {
@@ -54,7 +51,7 @@ internal sealed class JavaNumberFormatException : ArgumentException
         : base(message, cause) { }
 }
 
-public abstract class JavaReference<T> where T : class
+internal abstract class JavaReference<T> where T : class
 {
     public abstract T? Get();
 }
@@ -70,7 +67,7 @@ public abstract class JavaReference<T> where T : class
 // unused ones become collectible as the heap fills. A demoted referent that is
 // still reachable elsewhere is promoted again by Get, like a Java soft
 // reference whose referent was never cleared.
-public sealed class JavaSoftReference<T> : JavaReference<T> where T : class
+internal sealed class JavaSoftReference<T> : JavaReference<T> where T : class
 {
     private JavaSoftReferenceSlot? slot;
 
@@ -273,7 +270,7 @@ internal sealed class JavaSoftReferenceSlot
     }
 }
 
-public sealed class JavaWeakReference<T> : JavaReference<T> where T : class
+internal sealed class JavaWeakReference<T> : JavaReference<T> where T : class
 {
     private WeakReference<T>? reference;
 

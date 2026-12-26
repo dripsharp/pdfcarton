@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Pdmodel.Graphics.Blend;
 
-public sealed class BlendComposite : global::DripSharp.Runtime.JavaComposite {
+internal sealed class BlendComposite : global::DripSharp.Runtime.JavaComposite {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
   public static global::DripSharp.Runtime.JavaComposite GetInstance(global::DripSharp.PdfCarton.Pdmodel.Graphics.Blend.BlendMode blendMode,

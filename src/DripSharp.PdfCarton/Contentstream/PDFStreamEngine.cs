@@ -598,7 +598,7 @@ public abstract class PDFStreamEngine {
     this.graphicsStack.Pop();
   }
 
-  protected internal global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Graphics.State.PDGraphicsState> SaveGraphicsStack() {
+  internal global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Graphics.State.PDGraphicsState> SaveGraphicsStack() {
     global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Graphics.State.PDGraphicsState> savedStack
       = this.graphicsStack;
     this.graphicsStack
@@ -608,7 +608,7 @@ public abstract class PDFStreamEngine {
     return savedStack;
   }
 
-  protected internal void RestoreGraphicsStack(global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Graphics.State.PDGraphicsState> snapshot) {
+  internal void RestoreGraphicsStack(global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Graphics.State.PDGraphicsState> snapshot) {
     this.graphicsStack = snapshot;
   }
 

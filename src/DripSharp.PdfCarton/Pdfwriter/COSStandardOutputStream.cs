@@ -49,7 +49,7 @@ public class COSStandardOutputStream : global::DripSharp.Runtime.JavaFilterOutpu
     this.position += len;
   }
 
-  public override void Write(int b) {
+  internal override void Write(int b) {
     this.SetOnNewLine(false);
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, b);
     this.position++;

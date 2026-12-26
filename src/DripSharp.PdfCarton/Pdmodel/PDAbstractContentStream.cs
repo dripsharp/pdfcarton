@@ -19,13 +19,13 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
 
   protected internal bool InTextMode = false;
 
-  protected internal readonly global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Font.PDFont> FontStack
+  internal readonly global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Font.PDFont> FontStack
     = new global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Font.PDFont>();
 
-  protected internal readonly global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace> NonStrokingColorSpaceStack
+  internal readonly global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace> NonStrokingColorSpaceStack
     = new global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace>();
 
-  protected internal readonly global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace> StrokingColorSpaceStack
+  internal readonly global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace> StrokingColorSpaceStack
     = new global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace>();
 
   private readonly global::DripSharp.Runtime.JavaDecimalFormat formatDecimal

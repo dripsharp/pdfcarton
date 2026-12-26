@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public class COSIncrement
-: global::DripSharp.Runtime.JavaIterableContract<global::DripSharp.PdfCarton.Cos.COSBase> {
+: global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSBase> {
   private readonly global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSBase> objects
     = new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSBase>();
 
@@ -175,7 +175,7 @@ public class COSIncrement
     return this.objects;
   }
 
-  public virtual global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Cos.COSBase> Iterator() {
+  internal virtual global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Cos.COSBase> Iterator() {
     return global::DripSharp.Runtime.JavaCompat.Iterator(this.GetObjects());
   }
 

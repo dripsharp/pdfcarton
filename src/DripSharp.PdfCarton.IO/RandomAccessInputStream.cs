@@ -24,13 +24,13 @@ public class RandomAccessInputStream : global::DripSharp.Runtime.JavaInputStream
     this.input.Seek(this.position);
   }
 
-  public override int Available() {
+  internal override int Available() {
     return (int)(global::System.Math.Max((long)(0),
       global::System.Math.Min(unchecked((this.input.Length() - this.position)),
       (long)(int.MaxValue))));
   }
 
-  public override int Read() {
+  internal override int Read() {
     this.restorePosition();
     if (this.input.IsEOF()) {
       return unchecked(-1);
@@ -46,7 +46,7 @@ public class RandomAccessInputStream : global::DripSharp.Runtime.JavaInputStream
     return b;
   }
 
-  public override int ReadBytes(byte[] b, int off, int len) {
+  internal override int ReadBytes(byte[] b, int off, int len) {
     this.restorePosition();
     if (this.input.IsEOF()) {
       return unchecked(-1);
@@ -62,7 +62,7 @@ public class RandomAccessInputStream : global::DripSharp.Runtime.JavaInputStream
     return n;
   }
 
-  public override long Skip(long n) {
+  internal override long Skip(long n) {
     if ((n <= 0)) {
       return 0;
     }

@@ -33,7 +33,7 @@ namespace DripSharp.Runtime;
 
 // JDK compatibility area: Java.Util
 
-public sealed class JavaPriorityQueue<T>
+internal sealed class JavaPriorityQueue<T>
 {
     private readonly List<T> values;
     private readonly IComparer<T> comparer = Comparer<T>.Default;
@@ -88,7 +88,7 @@ public sealed class JavaPriorityQueue<T>
     }
 }
 
-public sealed class JavaIdentityHashMap<K, V> : Dictionary<K, V> where K : notnull
+internal sealed class JavaIdentityHashMap<K, V> : Dictionary<K, V> where K : notnull
 {
     private sealed class IdentityComparer : IEqualityComparer<K>
     {
@@ -156,14 +156,14 @@ internal sealed class JavaMapBackedSet<T> : ISet<T> where T : notnull
 }
 internal delegate long JavaToLongFunction<in TValue>(TValue value);
 
-public static class JavaBase64
+internal static class JavaBase64
 {
     private static readonly JavaBase64Decoder Decoder = new();
 
     public static JavaBase64Decoder GetDecoder() => Decoder;
 }
 
-public sealed class JavaBase64Decoder
+internal sealed class JavaBase64Decoder
 {
     public byte[] Decode(string value)
     {
@@ -185,7 +185,7 @@ public sealed class JavaBase64Decoder
     }
 }
 
-public sealed class JavaWeakHashMap<K, V> : IDictionary<K, V> where K : class
+internal sealed class JavaWeakHashMap<K, V> : IDictionary<K, V> where K : class
 {
     // Entries are chained per Java hash code (computed once, at insertion, as
     // java.util.WeakHashMap does) and linked in insertion order for iteration.
@@ -396,7 +396,7 @@ public sealed class JavaWeakHashMap<K, V> : IDictionary<K, V> where K : class
     }
 }
 
-public sealed class JavaStack<T> : IEnumerable<T>
+internal sealed class JavaStack<T> : IEnumerable<T>
 {
     private readonly List<T> values = new();
 
@@ -1351,7 +1351,7 @@ internal sealed class JavaZlibOutputStream : Stream
     }
 }
 
-public sealed class JavaInflater
+internal sealed class JavaInflater
 {
     private readonly JavaInflateEngine engine;
     private bool ended;
@@ -1388,7 +1388,7 @@ public sealed class JavaInflater
     }
 }
 
-public sealed class JavaDeflater
+internal sealed class JavaDeflater
 {
     public const int DEFAULT_COMPRESSION = -1;
     public const int BEST_COMPRESSION = 9;
@@ -1411,7 +1411,7 @@ public sealed class JavaDeflater
     }
 }
 
-public sealed class JavaDeflaterOutputStream : JavaOutputStream
+internal sealed class JavaDeflaterOutputStream : JavaOutputStream
 {
     private const int ScratchSize = 8192;
     private readonly JavaZlibOutputStream compressed;
@@ -1424,7 +1424,7 @@ public sealed class JavaDeflaterOutputStream : JavaOutputStream
         compressed = new JavaZlibOutputStream(destination, deflater.CompressionLevel);
     }
 
-    public override void Write(int value) => compressed.WriteByte(unchecked((byte)value));
+    internal override void Write(int value) => compressed.WriteByte(unchecked((byte)value));
     public override void Write(byte[] buffer, int offset, int count)
     {
         ArgumentNullException.ThrowIfNull(buffer);
@@ -1456,7 +1456,7 @@ public sealed class JavaDeflaterOutputStream : JavaOutputStream
     }
 }
 
-public sealed class JavaRandom
+internal sealed class JavaRandom
 {
     public void NextBytes(byte[] destination)
     {
@@ -1475,7 +1475,7 @@ public sealed class JavaRandom
     }
 }
 
-public sealed class JavaCrc32
+internal sealed class JavaCrc32
 {
     // Reflected CRC-32 (polynomial 0xEDB88320, the zlib/PNG/ZIP checksum)
     // computed by slicing-by-8: eight 256-entry tables, where table k maps a
@@ -1602,13 +1602,13 @@ internal sealed class JavaProperties
         });
 }
 
-public interface IJavaOptional
+internal interface IJavaOptional
 {
     bool HasValue { get; }
     object? BoxedValue { get; }
 }
 
-public sealed class JavaOptional<T> : IJavaOptional
+internal sealed class JavaOptional<T> : IJavaOptional
 {
     private readonly T? value;
     private readonly bool present;
@@ -1642,7 +1642,7 @@ internal interface JavaMapValueUpdater<K, V>
     void ReplaceValueWithoutAccess(K key, V value);
 }
 
-public class JavaMapEntry<K, V>
+internal class JavaMapEntry<K, V>
 {
     private readonly K key;
     // JavaLinkedHashMap entries are the map's own storage, as in Java, so
@@ -1698,7 +1698,7 @@ internal interface JavaRemovableIterator
     void Remove();
 }
 
-public interface JavaIterator<out T>
+internal interface JavaIterator<out T>
 {
     bool HasNext();
     [return: System.Diagnostics.CodeAnalysis.MaybeNull]
@@ -1706,11 +1706,7 @@ public interface JavaIterator<out T>
     void Remove();
 }
 
-public interface JavaIterableContract<out T> : IEnumerable<T>
-{
-}
-
-internal sealed class JavaIterableAdapter<T> : JavaIterableContract<T>
+internal sealed class JavaIterableAdapter<T> : IEnumerable<T>
 {
     private readonly Func<JavaIterator<T>> iteratorFactory;
 
@@ -1724,17 +1720,7 @@ internal sealed class JavaIterableAdapter<T> : JavaIterableContract<T>
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
 
-public interface JavaListContract<T> : IList<T>
-{
-
-}
-
-public interface JavaMapContract<K, V> : IDictionary<K, V>
-{
-
-}
-
-public sealed class JavaListIterator<T> : JavaIterator<T>
+internal sealed class JavaListIterator<T> : JavaIterator<T>
 {
     private readonly IList<T>? list;
     private readonly IEnumerator<T>? iterator;
@@ -2103,7 +2089,7 @@ internal sealed class JavaMapKeySet<K, V> : ISet<K> where K : notnull
 // JavaTreeMap sharing the same tree with the half-open key range
 // [lower, upper): it seeks its lower bound in O(log n), stays backed by the
 // map, and rejects writes outside its range, as Java's view does.
-public class JavaTreeMap<K, V> : IDictionary<K, V>, IDictionary where K : notnull
+internal class JavaTreeMap<K, V> : IDictionary<K, V>, IDictionary where K : notnull
 {
     // Java natural ordering. For primitive keys it is exactly their CompareTo,
     // which the default comparer calls without boxing.
@@ -2706,7 +2692,7 @@ internal sealed class JavaStringTokenizer
         hasMoreTokens() ? tokens[index++] : throw new InvalidOperationException("No more tokens");
 }
 
-public sealed class JavaDeque<T> : ICollection<T>
+internal sealed class JavaDeque<T> : ICollection<T>
 {
     private readonly LinkedList<T> values = new();
     internal JavaDeque()
@@ -2754,7 +2740,7 @@ public sealed class JavaDeque<T> : ICollection<T>
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
 
-public class JavaLinkedHashMap<K, V> :
+internal class JavaLinkedHashMap<K, V> :
     IDictionary<K, V>,
     IDictionary,
     JavaMapValueUpdater<K, V>
@@ -3438,7 +3424,7 @@ sealed class JavaLinkedList<T> : IList<T>
     }
 }
 
-public sealed class JavaStream<T> : IEnumerable<T>, IDisposable
+internal sealed class JavaStream<T> : IEnumerable<T>, IDisposable
 {
     private readonly IEnumerable<T> source;
     internal JavaStream(IEnumerable<T> source) => this.source = source;
@@ -3522,9 +3508,6 @@ internal static partial class JavaCompat
         IList<T> values,
         int index = 0) =>
         new(values, index);
-
-    internal static JavaIterator<T> EmptyJavaIterator<T>() =>
-        new JavaListIterator<T>(Array.Empty<T>());
 
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<IEnumerator, IteratorState>
         IteratorStates = new();

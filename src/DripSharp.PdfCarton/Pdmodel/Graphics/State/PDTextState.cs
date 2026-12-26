@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Pdmodel.Graphics.State;
 
-public class PDTextState : global::DripSharp.Runtime.JavaCloneable {
+public class PDTextState {
   private float characterSpacing = 0;
 
   private float wordSpacing = 0;

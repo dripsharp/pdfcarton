@@ -26,7 +26,10 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
 
   private bool decryptMetadata = default;
 
-  private global::DripSharp.Runtime.JavaRandom customSecureRandom = null!;
+  private static readonly global::System.Security.Cryptography.RandomNumberGenerator DefaultRandom
+    = global::System.Security.Cryptography.RandomNumberGenerator.Create();
+
+  private global::System.Security.Cryptography.RandomNumberGenerator customSecureRandom = null!;
 
   private readonly global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSBase> objects
     = global::DripSharp.Runtime.JavaCompat.NewSetFromMap(new global::DripSharp.Runtime.JavaIdentityHashMap<global::DripSharp.PdfCarton.Cos.COSBase,
@@ -67,7 +70,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     this.streamFilterName = streamFilterName;
   }
 
-  public virtual void SetCustomSecureRandom(global::DripSharp.Runtime.JavaRandom customSecureRandom) {
+  public virtual void SetCustomSecureRandom(global::System.Security.Cryptography.RandomNumberGenerator customSecureRandom) {
     this.customSecureRandom = customSecureRandom;
   }
 
@@ -212,18 +215,15 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
           ivSize), " bytes read instead of "), iv.Length));
       }
     } else {
-      global::DripSharp.Runtime.JavaRandom rnd = this.getSecureRandom();
-      rnd.NextBytes(iv);
+      global::System.Security.Cryptography.RandomNumberGenerator rnd = this.getSecureRandom();
+      rnd.GetBytes(iv);
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, iv);
     }
     return true;
   }
 
-  private global::DripSharp.Runtime.JavaRandom getSecureRandom() {
-    if ((this.customSecureRandom != default!)) {
-      return this.customSecureRandom;
-    }
-    return new global::DripSharp.Runtime.JavaRandom();
+  private global::System.Security.Cryptography.RandomNumberGenerator getSecureRandom() {
+    return this.customSecureRandom ?? DefaultRandom;
   }
 
   private global::DripSharp.PdfCarton.Cos.COSBase decryptStringIfAbsent(global::DripSharp.PdfCarton.Cos.COSString @string,
@@ -552,7 +552,7 @@ public interface ISecurityHandler {
   bool IsDecryptMetadata();
   void SetStringFilterName(global::DripSharp.PdfCarton.Cos.COSName stringFilterName);
   void SetStreamFilterName(global::DripSharp.PdfCarton.Cos.COSName streamFilterName);
-  void SetCustomSecureRandom(global::DripSharp.Runtime.JavaRandom customSecureRandom);
+  void SetCustomSecureRandom(global::System.Security.Cryptography.RandomNumberGenerator customSecureRandom);
   void PrepareDocumentForEncryption(global::DripSharp.PdfCarton.Pdmodel.PDDocument doc);
   void PrepareForDecryption(global::DripSharp.PdfCarton.Pdmodel.Encryption.PDEncryption encryption,
     global::DripSharp.PdfCarton.Cos.COSArray documentIDArray,

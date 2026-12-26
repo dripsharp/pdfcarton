@@ -48,7 +48,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.Pdmodel.Common.COS
       global::DripSharp.Runtime.JavaSoftReference<global::DripSharp.PdfCarton.Pdmodel.Font.PDFont>>();
   }
 
-  public PDResources(global::DripSharp.PdfCarton.Cos.COSDictionary resourceDictionary,
+  internal PDResources(global::DripSharp.PdfCarton.Cos.COSDictionary resourceDictionary,
     global::DripSharp.PdfCarton.Pdmodel.ResourceCache resourceCache,
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSName,
     global::DripSharp.Runtime.JavaSoftReference<global::DripSharp.PdfCarton.Pdmodel.Font.PDFont>> directFontCache) {

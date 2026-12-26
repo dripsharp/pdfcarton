@@ -30,11 +30,9 @@ public class PDFCloneUtilityTest {
             = cloner.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSDictionary>(pdPage.GetCOSObject());
           global::DripSharp.PdfCarton.Pdmodel.PDPage clonedPage
             = new global::DripSharp.PdfCarton.Pdmodel.PDPage(clonedPageDictionary);
-          global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Pdmodel.Common.PDStream> contentStreams
+          global::System.Collections.Generic.IReadOnlyList<global::DripSharp.PdfCarton.Pdmodel.Common.PDStream> contentStreams
             = clonedPage.GetContentStreams();
-          global::DripSharp.Testing.JavaAssertions.NotNull(contentStreams.Next()!, null);
-          global::DripSharp.Testing.JavaAssertions.NotNull(contentStreams.Next()!, null);
-          global::DripSharp.Testing.JavaAssertions.False(contentStreams.HasNext(), null);
+          global::DripSharp.Testing.JavaAssertions.Equal(2, contentStreams.Count, null);
         } catch (global::System.Exception __dripsharpCaught_58_25_0) {
           __dripsharpPrimary_58_25_0 = __dripsharpCaught_58_25_0;
           throw;

@@ -269,10 +269,8 @@ internal static class Program
             var fields = new List<string>();
             var widgets = 0;
             var widgetAppearances = 0;
-            var iterator = form.GetFieldTree().Iterator();
-            while (iterator.HasNext())
+            foreach (var field in form.GetFieldTree())
             {
-                var field = iterator.Next()!;
                 fields.Add(
                     Render(field.GetFullyQualifiedName())
                     + ":"
@@ -479,10 +477,9 @@ internal static class Program
         var subtypes = new SortedDictionary<string, int>(StringComparer.Ordinal);
         var appearances = 0;
         var borderStyles = 0;
-        var pages = document.GetPages().Iterator();
-        while (pages.HasNext())
+        foreach (var page in document.GetPages())
         {
-            foreach (var annotation in pages.Next()!.GetAnnotations())
+            foreach (var annotation in page.GetAnnotations())
             {
                 var subtype = Render(annotation.GetSubtype());
                 subtypes[subtype] = subtypes.GetValueOrDefault(subtype) + 1;
@@ -914,10 +911,9 @@ internal static class Program
             subtypes[subtype] = subtypes.GetValueOrDefault(subtype) + 1;
         }
         var formAppearances = 0;
-        var fieldIterator = form.GetFieldTree().Iterator();
-        while (fieldIterator.HasNext())
+        foreach (var field in form.GetFieldTree())
         {
-            formAppearances += fieldIterator.Next()!.GetWidgets().Count(
+            formAppearances += field.GetWidgets().Count(
                 widget => widget.GetNormalAppearanceStream() is not null);
         }
 
@@ -997,17 +993,7 @@ internal static class Program
         }
     }
 
-    private static int CountContentStreams(PDPage page)
-    {
-        var count = 0;
-        var iterator = page.GetContentStreams();
-        while (iterator.HasNext())
-        {
-            iterator.Next();
-            count++;
-        }
-        return count;
-    }
+    private static int CountContentStreams(PDPage page) => page.GetContentStreams().Count;
 
     private static DateTimeOffset FixedCalendar() =>
         new(2020, 5, 4, 3, 2, 1, TimeSpan.FromHours(-7));

@@ -110,7 +110,7 @@ public sealed class IOUtils {
     return initialException;
   }
 
-  public static void Unmap(global::DripSharp.Runtime.JavaByteBuffer buf) {
+  internal static void Unmap(global::DripSharp.Runtime.JavaByteBuffer buf) {
     try {
       if (((buf != default!) && buf.isDirect())) {
         buf.Dispose();
@@ -130,7 +130,7 @@ public sealed class IOUtils {
     return global::DripSharp.PdfCarton.IO.MemoryUsageSetting.SetupTempFileOnly().StreamCache;
   }
 
-  public static global::DripSharp.Runtime.JavaPath CreateProtectedTempDir() {
+  internal static global::DripSharp.Runtime.JavaPath CreateProtectedTempDir() {
     global::DripSharp.Runtime.JavaPath tempPath;
     if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.Runtime.JavaFileSystems.GetDefault().SupportedFileAttributeViews(),
       "posix")) {
@@ -177,7 +177,7 @@ public sealed class IOUtils {
     } catch (global::System.IO.IOException) {}
   }
 
-  public static global::DripSharp.Runtime.JavaPath CreateProtectedTempFile(global::DripSharp.Runtime.JavaPath dir,
+  internal static global::DripSharp.Runtime.JavaPath CreateProtectedTempFile(global::DripSharp.Runtime.JavaPath dir,
     string prefix, string suffix) {
     if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.Runtime.JavaFileSystems.GetDefault().SupportedFileAttributeViews(),
       "posix")) {

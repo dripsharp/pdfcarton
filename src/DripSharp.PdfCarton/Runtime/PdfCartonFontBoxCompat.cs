@@ -260,6 +260,7 @@ internal static class JavaAsn1Encoding
 internal class JavaAsn1Primitive
 {
     private readonly byte[]? encoded;
+
     protected JavaAsn1Primitive() { }
 
     internal JavaAsn1Primitive(byte[] encoded)
@@ -892,7 +893,7 @@ internal sealed class JavaCmsEnvelopedData
         byte[] EncryptedKey);
 }
 
-public sealed class JavaImageInputStream : IDisposable
+internal sealed class JavaImageInputStream : IDisposable
 {
     private readonly byte[] data;
     private long bitPosition;
@@ -971,7 +972,7 @@ public sealed class JavaImageInputStream : IDisposable
     }
 }
 
-public sealed class JavaImageReadParam
+internal sealed class JavaImageReadParam
 {
     internal int SubsamplingX { get; private set; } = 1;
     internal int SubsamplingY { get; private set; } = 1;
@@ -1014,7 +1015,7 @@ public sealed class JavaImageReadParam
     }
 }
 
-public sealed class JavaImageMetadata
+internal sealed class JavaImageMetadata
 {
     private readonly int componentCount;
     private readonly int? adobeTransform;
@@ -1157,7 +1158,7 @@ public sealed class JavaImageMetadata
         marker is not 0xc4 and not 0xc8 and not 0xcc;
 }
 
-public sealed class JavaImageReader : IDisposable
+internal sealed class JavaImageReader : IDisposable
 {
     private readonly string formatName;
     private JavaImageInputStream? input;
@@ -1556,7 +1557,7 @@ public sealed class JavaImageReader : IDisposable
     }
 }
 
-public sealed class JavaImageWriteParam
+internal sealed class JavaImageWriteParam
 {
     public const int MODE_EXPLICIT = 2;
 
@@ -1585,7 +1586,7 @@ public sealed class JavaImageWriteParam
     }
 }
 
-public sealed class JavaImageTypeSpecifier
+internal sealed class JavaImageTypeSpecifier
 {
     public JavaImageTypeSpecifier(PdfCartonImage renderedImage)
     {
@@ -1596,7 +1597,7 @@ public sealed class JavaImageTypeSpecifier
     internal PdfCartonImage Image { get; }
 }
 
-public sealed class JavaIioImage
+internal sealed class JavaIioImage
 {
     public JavaIioImage(
         PdfCartonImage renderedImage,
@@ -1612,7 +1613,7 @@ public sealed class JavaIioImage
     internal PdfCartonImage RenderedImage { get; }
 }
 
-public sealed class JavaImageWriter : IDisposable
+internal sealed class JavaImageWriter : IDisposable
 {
     private readonly string formatName;
     private JavaImageOutputStream? output;
@@ -1693,7 +1694,7 @@ public sealed class JavaImageWriter : IDisposable
     }
 }
 
-public sealed class JavaImageOutputStream : IDisposable
+internal sealed class JavaImageOutputStream : IDisposable
 {
     private readonly Stream destination;
     private int pendingByte;
@@ -1754,7 +1755,7 @@ public class JavaDataBuffer
     public void SetElement(int index, int value) => Raster.SetStorageElement(index, value);
 }
 
-public sealed class JavaDataBufferByte : JavaDataBuffer
+internal sealed class JavaDataBufferByte : JavaDataBuffer
 {
     public JavaDataBufferByte(int size)
         : base(new JavaRaster(PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE, size, 1, 1))
@@ -1768,7 +1769,7 @@ public sealed class JavaDataBufferByte : JavaDataBuffer
     public byte[] GetData() => Raster.GetByteData();
 }
 
-public sealed class JavaDataBufferUShort : JavaDataBuffer
+internal sealed class JavaDataBufferUShort : JavaDataBuffer
 {
 
     internal JavaDataBufferUShort(JavaRaster raster) : base(raster)
@@ -1778,7 +1779,7 @@ public sealed class JavaDataBufferUShort : JavaDataBuffer
     public short[] GetData() => Raster.GetUShortData();
 }
 
-public sealed class JavaDataBufferInt : JavaDataBuffer
+internal sealed class JavaDataBufferInt : JavaDataBuffer
 {
     internal JavaDataBufferInt(JavaRaster raster) : base(raster)
     {
@@ -3470,7 +3471,7 @@ public sealed class JavaRaster
     }
 }
 
-public sealed class PdfCartonAffineTransformOp
+internal sealed class PdfCartonAffineTransformOp
 {
     public const int TYPE_BILINEAR = 2;
     public const int TYPE_BICUBIC = 3;
@@ -3506,7 +3507,7 @@ public sealed class PdfCartonAffineTransformOp
     }
 }
 
-public sealed class JavaColorConvertOp
+internal sealed class JavaColorConvertOp
 {
     private readonly JavaColorSpace? destinationColorSpace;
     // The constructor's spaces, which Java converts every colour through
@@ -3926,7 +3927,7 @@ public sealed class JavaColorConvertOp
             ReferenceEquals(imageIcc.Profile, spaceIcc.Profile));
 }
 
-public sealed class JavaLookupTable
+internal sealed class JavaLookupTable
 {
     private readonly byte[] values;
 
@@ -3952,7 +3953,7 @@ public sealed class JavaLookupTable
     }
 }
 
-public sealed class JavaLookupOp
+internal sealed class JavaLookupOp
 {
     private readonly JavaLookupTable table;
 
@@ -3996,14 +3997,14 @@ public sealed class JavaLookupOp
     }
 }
 
-public class JavaSampleModel
+internal class JavaSampleModel
 {
     internal JavaSampleModel()
     {
     }
 }
 
-public sealed class JavaMultiPixelPackedSampleModel : JavaSampleModel
+internal sealed class JavaMultiPixelPackedSampleModel : JavaSampleModel
 {
     internal JavaMultiPixelPackedSampleModel(int pixelBitStride) =>
         PixelBitStride = pixelBitStride;
@@ -4024,20 +4025,12 @@ public sealed class JavaColor : JavaPaint, IEquatable<JavaColor>
     public static JavaColor White { get; } = new(SKColors.White);
     public static JavaColor Gray { get; } = new(SKColors.Gray);
 
-    public JavaPaintContext CreateContext(
-        JavaColorModel colorModel,
-        SKRectI deviceBounds,
-        SKRect userBounds,
-        SKMatrix transform,
-        PdfCartonRenderingHints hints)
-    {
-        _ = colorModel;
-        _ = deviceBounds;
-        _ = userBounds;
-        _ = transform;
-        _ = hints;
-        return new SolidPaintContext(Value);
-    }
+    JavaPaintContext JavaPaint.CreateContext(
+        JavaColorModel colorModel, SKRectI deviceBounds, SKRect userBounds, SKMatrix transform,
+        PdfCartonRenderingHints hints) => new SolidPaintContext(Value);
+    internal JavaPaintContext CreateContext(
+        JavaColorModel colorModel, SKRectI deviceBounds, SKRect userBounds, SKMatrix transform,
+        PdfCartonRenderingHints hints) => new SolidPaintContext(Value);
 
     public int GetTransparency() =>
         Alpha == byte.MaxValue
@@ -4087,7 +4080,7 @@ public sealed class JavaColor : JavaPaint, IEquatable<JavaColor>
 
 public interface JavaPaint
 {
-    JavaPaintContext CreateContext(
+    internal JavaPaintContext CreateContext(
         JavaColorModel colorModel,
         SKRectI deviceBounds,
         SKRect userBounds,
@@ -4109,7 +4102,7 @@ public sealed class JavaTexturePaint : JavaPaint
     public PdfCartonImage Image { get; }
     public SKRect Anchor { get; }
 
-    public JavaPaintContext CreateContext(
+    JavaPaintContext JavaPaint.CreateContext(
         JavaColorModel colorModel,
         SKRectI deviceBounds,
         SKRect userBounds,
@@ -4323,7 +4316,7 @@ public static class PdfCartonTransparency
     public const int TRANSLUCENT = 3;
 }
 
-public interface JavaPaintContext : IDisposable
+internal interface JavaPaintContext : IDisposable
 {
     JavaColorModel GetColorModel();
     JavaRaster GetRaster(int x, int y, int width, int height);
@@ -4444,13 +4437,13 @@ public sealed class JavaBasicStroke : JavaStroke
 
 public interface JavaComposite
 {
-    JavaCompositeContext CreateContext(
+    internal JavaCompositeContext CreateContext(
         JavaColorModel sourceColorModel,
         JavaColorModel destinationColorModel,
         PdfCartonRenderingHints? hints);
 }
 
-public interface JavaCompositeContext : IDisposable
+internal interface JavaCompositeContext : IDisposable
 {
     void Compose(JavaRaster source, JavaRaster destinationIn, JavaRaster destinationOut);
 }
@@ -4474,7 +4467,7 @@ public sealed class JavaAlphaComposite : JavaComposite
         return new JavaAlphaComposite(alpha);
     }
 
-    public JavaCompositeContext CreateContext(
+    JavaCompositeContext JavaComposite.CreateContext(
         JavaColorModel sourceColorModel,
         JavaColorModel destinationColorModel,
         PdfCartonRenderingHints? hints)
@@ -5852,7 +5845,7 @@ public class JavaColorSpace
     }
 }
 
-public sealed class JavaIccColorSpace : JavaColorSpace
+internal sealed class JavaIccColorSpace : JavaColorSpace
 {
     internal JavaIccColorSpace(int kind, JavaIccProfile profile)
         : base(
@@ -5915,7 +5908,7 @@ public sealed class JavaIccColorSpace : JavaColorSpace
     }
 }
 
-public sealed class JavaDisplayMode
+internal sealed class JavaDisplayMode
 {
     internal JavaDisplayMode(int bitDepth)
     {
@@ -5926,7 +5919,7 @@ public sealed class JavaDisplayMode
     public int GetBitDepth() => BitDepth;
 }
 
-public sealed class JavaGraphicsDevice
+internal sealed class JavaGraphicsDevice
 {
     public const int TYPE_RASTER_SCREEN = 0;
     public const int TYPE_PRINTER = 1;
@@ -5942,7 +5935,7 @@ public sealed class JavaGraphicsDevice
     public new int GetType() => TYPE_RASTER_SCREEN;
 }
 
-public sealed class JavaGraphicsConfiguration
+internal sealed class JavaGraphicsConfiguration
 {
     private readonly JavaGraphicsDevice device;
 
@@ -6159,7 +6152,7 @@ public class JavaBook : JavaPageable
             : new BookPage(printable, pageFormat);
 }
 
-public class JavaAttributedCharacterAttribute
+internal class JavaAttributedCharacterAttribute
 {
     public JavaAttributedCharacterAttribute(string name)
     {
@@ -6172,7 +6165,7 @@ public class JavaAttributedCharacterAttribute
     public override string ToString() => $"{GetType().FullName}({Name})";
 }
 
-public sealed class JavaAttributedString
+internal sealed class JavaAttributedString
 {
     private readonly string text;
     private readonly Dictionary<JavaAttributedCharacterAttribute, object> attributes = new();
@@ -6194,7 +6187,7 @@ public sealed class JavaAttributedString
         new(text, attributes);
 }
 
-public sealed class JavaAttributedCharacterIterator
+internal sealed class JavaAttributedCharacterIterator
 {
     private readonly Dictionary<JavaAttributedCharacterAttribute, object> attributes;
 
@@ -6217,7 +6210,7 @@ public sealed class JavaAttributedCharacterIterator
     }
 }
 
-public sealed class JavaLineBreakIterator
+internal sealed class JavaLineBreakIterator
 {
     public const int DONE = -1;
 
@@ -6283,45 +6276,10 @@ public sealed class JavaLineBreakIterator
     }
 }
 
-public sealed class JavaFont
+internal sealed class JavaFont
 {
     public JavaFont(float size = 12f) => Size = size;
     public float Size { get; }
-}
-
-public sealed class JavaFontMetrics
-{
-    internal JavaFontMetrics(JavaFont font) => Font = font;
-    public JavaFont Font { get; }
-}
-
-public sealed class JavaFontRenderContext
-{
-}
-
-public sealed class JavaGlyphVector
-{
-    public JavaGlyphVector(ushort[] glyphs, SKPoint[] positions, JavaFont font)
-    {
-        ArgumentNullException.ThrowIfNull(glyphs);
-        ArgumentNullException.ThrowIfNull(positions);
-        ArgumentNullException.ThrowIfNull(font);
-        if (glyphs.Length != positions.Length)
-            throw new ArgumentException(
-                "Each glyph must have a corresponding position.",
-                nameof(positions));
-        Glyphs = (ushort[])glyphs.Clone();
-        Positions = (SKPoint[])positions.Clone();
-        Font = font;
-    }
-
-    internal ushort[] Glyphs { get; }
-    internal SKPoint[] Positions { get; }
-    internal JavaFont Font { get; }
-}
-
-public interface JavaBufferedImageOperation
-{
 }
 
 public class PdfCartonGraphics2D : IDisposable
@@ -6460,7 +6418,7 @@ public class PdfCartonGraphics2D : IDisposable
     // (black-box probes of Java 25: 1 for TYPE_BYTE_BINARY, 8 for
     // TYPE_BYTE_GRAY, 24 for TYPE_INT_RGB and TYPE_3BYTE_BGR, 32 for
     // TYPE_INT_ARGB), so PDFRenderer draws a BINARY page aliased.
-    public virtual JavaGraphicsConfiguration GetDeviceConfiguration() =>
+    internal virtual JavaGraphicsConfiguration GetDeviceConfiguration() =>
         new(bitmap is null ? 32 : PdfCartonFontCompat.GetImageType(bitmap) switch
         {
             PdfCartonFontCompat.TYPE_BYTE_BINARY => 1,
@@ -6632,23 +6590,6 @@ public class PdfCartonGraphics2D : IDisposable
             observer);
     }
 
-    public virtual void DrawBufferedImage(
-        PdfCartonImage image,
-        JavaBufferedImageOperation operation,
-        int x,
-        int y)
-    {
-        _ = operation;
-        DrawImage(image, x, y, null);
-    }
-
-    public virtual void DrawImage(
-        PdfCartonImage image,
-        JavaBufferedImageOperation operation,
-        int x,
-        int y) =>
-        DrawBufferedImage(image, operation, x, y);
-
     public virtual bool DrawImage(PdfCartonImage image, SKMatrix imageTransform, object? observer)
     {
         ArgumentNullException.ThrowIfNull(image);
@@ -6748,11 +6689,6 @@ public class PdfCartonGraphics2D : IDisposable
     }
 
     public virtual JavaStroke GetStroke() => stroke;
-    public virtual void SetFont(JavaFont font) =>
-        this.font = font ?? throw new ArgumentNullException(nameof(font));
-    public virtual JavaFont GetFont() => font;
-    public virtual JavaFontMetrics GetFontMetrics(JavaFont font) => new(font);
-    public virtual JavaFontRenderContext GetFontRenderContext() => new();
 
     public virtual void ClearRect(int x, int y, int width, int height)
     {
@@ -7020,23 +6956,6 @@ public class PdfCartonGraphics2D : IDisposable
 
     public virtual void Draw(object shape) => DrawShape(shape, fill: false);
     public virtual void Fill(object shape) => DrawShape(shape, fill: true);
-    public virtual void DrawGlyphVector(JavaGlyphVector glyphs, float x, float y)
-    {
-        ArgumentNullException.ThrowIfNull(glyphs);
-        using var skiaFont = new SKFont { Size = glyphs.Font.Size };
-        using var path = new SKPath();
-        for (var index = 0; index < glyphs.Glyphs.Length; index++)
-        {
-            using var glyphPath = skiaFont.GetGlyphPath(glyphs.Glyphs[index]);
-            if (glyphPath is null)
-                continue;
-            path.AddPath(
-                glyphPath,
-                x + glyphs.Positions[index].X,
-                y + glyphs.Positions[index].Y);
-        }
-        DrawShape(path, fill: true);
-    }
 
     public virtual void DrawString(string text, int x, int y) =>
         DrawString(text, (float)x, y);
@@ -7047,21 +6966,6 @@ public class PdfCartonGraphics2D : IDisposable
         using var skiaFont = new SKFont { Size = font.Size };
         using var textPath = skiaFont.GetTextPath(text, new SKPoint(x, y));
         DrawShape(textPath, fill: true);
-    }
-
-    public virtual void DrawString(
-        JavaAttributedCharacterIterator iterator,
-        int x,
-        int y) =>
-        DrawString(iterator, (float)x, y);
-
-    public virtual void DrawString(
-        JavaAttributedCharacterIterator iterator,
-        float x,
-        float y)
-    {
-        ArgumentNullException.ThrowIfNull(iterator);
-        DrawString(iterator.Text, x, y);
     }
 
     public virtual bool Hit(SKRectI rectangle, object shape, bool onStroke)

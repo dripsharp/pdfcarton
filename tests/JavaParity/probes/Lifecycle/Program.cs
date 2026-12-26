@@ -280,14 +280,11 @@ internal static class Program
             Fails<InvalidOperationException>(() => cyclic.Get(0)));
 
         var empty = new PDPageTree();
-        var iterator = empty.Iterator();
         Observe(
             "page-tree-error",
             "bounds-iterator-constructor",
             Fails<ArgumentOutOfRangeException>(() => empty.Get(-1)),
             Fails<ArgumentOutOfRangeException>(() => empty.Get(0)),
-            Fails<InvalidOperationException>(() => iterator.Next()),
-            Fails<NotSupportedException>(() => iterator.Remove()),
             Fails<ArgumentException>(() => new PDPageTree(null!)));
     }
 
@@ -732,10 +729,8 @@ internal static class Program
     private static string PageOrder(PDPageTree tree)
     {
         var values = new List<string>();
-        var iterator = tree.Iterator();
-        while (iterator.HasNext())
+        foreach (var page in tree)
         {
-            var page = iterator.Next()!;
             values.Add(
                 page.GetCOSObject().GetString(COSName.GetPDFName("Probe"))
                 ?? page.GetCOSObject().GetCOSName(COSName.Type)?.GetName()
@@ -744,17 +739,7 @@ internal static class Program
         return string.Join(",", values);
     }
 
-    private static int CountContentStreams(PDPage page)
-    {
-        var count = 0;
-        var iterator = page.GetContentStreams();
-        while (iterator.HasNext())
-        {
-            iterator.Next();
-            count++;
-        }
-        return count;
-    }
+    private static int CountContentStreams(PDPage page) => page.GetContentStreams().Count;
 
     private static byte[] ReadAll(Stream stream)
     {

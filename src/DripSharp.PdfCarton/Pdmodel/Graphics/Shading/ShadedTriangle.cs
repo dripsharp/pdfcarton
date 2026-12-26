@@ -102,7 +102,7 @@ public class ShadedTriangle {
     return boundary;
   }
 
-  public virtual global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Line GetLine() {
+  internal virtual global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.Line GetLine() {
     return this.line;
   }
 

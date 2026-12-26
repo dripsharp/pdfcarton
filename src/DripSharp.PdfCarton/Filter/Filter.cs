@@ -70,7 +70,7 @@ public abstract class Filter {
     return new global::DripSharp.PdfCarton.Cos.COSDictionary();
   }
 
-  public static global::DripSharp.Runtime.JavaImageReader FindImageReader(string formatName,
+  internal static global::DripSharp.Runtime.JavaImageReader FindImageReader(string formatName,
     string errorCause) {
     global::DripSharp.Runtime.JavaIterator<global::DripSharp.Runtime.JavaImageReader> readers
       = global::DripSharp.Runtime.PdfCartonImageIO.GetImageReadersByFormatName(formatName);
@@ -84,7 +84,7 @@ public abstract class Filter {
       formatName), " image: "), errorCause));
   }
 
-  public static global::DripSharp.Runtime.JavaImageReader FindRasterReader(string formatName,
+  internal static global::DripSharp.Runtime.JavaImageReader FindRasterReader(string formatName,
     string errorCause) {
     global::DripSharp.Runtime.JavaIterator<global::DripSharp.Runtime.JavaImageReader> readers
       = global::DripSharp.Runtime.PdfCartonImageIO.GetImageReadersByFormatName(formatName);

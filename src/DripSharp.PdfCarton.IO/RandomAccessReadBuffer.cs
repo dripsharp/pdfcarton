@@ -17,7 +17,7 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
   private readonly global::System.Collections.Generic.IList<global::DripSharp.Runtime.JavaByteBuffer> bufferList
     = null!;
 
-  protected internal global::DripSharp.Runtime.JavaByteBuffer CurrentBuffer = null!;
+  internal global::DripSharp.Runtime.JavaByteBuffer CurrentBuffer = null!;
 
   protected internal long Pointer = 0;
 
@@ -51,7 +51,7 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
 
   }
 
-  public RandomAccessReadBuffer(global::DripSharp.Runtime.JavaByteBuffer input) {
+  internal RandomAccessReadBuffer(global::DripSharp.Runtime.JavaByteBuffer input) {
     this.ChunkSize = input.limit();
     this.Size = this.ChunkSize;
     this.CurrentBuffer = input;

@@ -185,7 +185,7 @@ internal static class Program
                 "buffered-file-close",
                 Join(buffered.IsClosed(), FailureKind(() => buffered.Read())));
 
-            var mapped = new RandomAccessReadMemoryMappedFile(new JavaPath(file));
+            var mapped = new RandomAccessReadMemoryMappedFile(file);
             mapped.Seek(4095);
             var mappedBytes = new byte[4];
             var mappedCount = mapped.Read(mappedBytes, 0, mappedBytes.Length);

@@ -54,7 +54,7 @@ internal static class JavaStandardCharsets
     internal static readonly Encoding ISO88591 = WithJavaDecoderReplacement(Encoding.GetEncoding(28591));
 }
 
-public sealed class JavaByteBuffer : IDisposable
+internal sealed class JavaByteBuffer : IDisposable
 {
     private readonly byte[]? bytes;
     private readonly MemoryMappedFile? mappedFile;
@@ -323,13 +323,13 @@ public sealed class JavaByteBuffer : IDisposable
     private void ThrowIfDisposed() => ObjectDisposedException.ThrowIf(disposed, this);
 }
 
-public enum JavaCodingErrorAction
+internal enum JavaCodingErrorAction
 {
     Report,
     Replace
 }
 
-public sealed class JavaCharsetDecoder
+internal sealed class JavaCharsetDecoder
 {
     private readonly Encoding encoding;
     private readonly bool javaUtf16;
@@ -396,7 +396,7 @@ public sealed class JavaCharsetDecoder
     }
 }
 
-public sealed class JavaPath : IEquatable<JavaPath>
+internal sealed class JavaPath : IEquatable<JavaPath>
 {
     internal string Value { get; }
     public JavaPath(string value) =>

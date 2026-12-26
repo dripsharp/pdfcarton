@@ -63,7 +63,7 @@ public class ValidateXImage {
   }
 
   internal class NullOutputStream : global::DripSharp.Runtime.JavaOutputStream {
-    public override void Write(int b) {}
+    internal override void Write(int b) {}
   }
 
   public static int ColorCount(global::DripSharp.Runtime.PdfCartonImage bim) {

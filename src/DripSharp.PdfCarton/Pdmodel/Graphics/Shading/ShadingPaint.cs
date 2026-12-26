@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Pdmodel.Graphics.Shading;
 
-public abstract class ShadingPaint<T> : global::DripSharp.Runtime.JavaPaint where T
+internal abstract class ShadingPaint<T> : global::DripSharp.Runtime.JavaPaint where T
 : global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDShading {
   protected internal readonly T Shading = default!;
 

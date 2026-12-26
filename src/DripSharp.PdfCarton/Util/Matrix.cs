@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Util;
 
-public sealed class Matrix : global::DripSharp.Runtime.JavaCloneable {
+public sealed class Matrix {
   public const int Size = 9;
 
   // The nine values in row order, as fields: text and graphics create a few

@@ -102,16 +102,16 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
     return this.page;
   }
 
-  public virtual global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Pdmodel.Common.PDStream> GetContentStreams() {
+  public virtual global::System.Collections.Generic.IReadOnlyList<global::DripSharp.PdfCarton.Pdmodel.Common.PDStream> GetContentStreams() {
     global::DripSharp.PdfCarton.Cos.COSBase @base
       = this.page.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Contents);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSStream)) {
-      return global::DripSharp.Runtime.JavaCompat.Iterator(global::DripSharp.Runtime.JavaCompat.ListOf<global::DripSharp.PdfCarton.Pdmodel.Common.PDStream>(new global::DripSharp.PdfCarton.Pdmodel.Common.PDStream((global::DripSharp.PdfCarton.Cos.COSStream)(@base!))));
+      return new[] { new global::DripSharp.PdfCarton.Pdmodel.Common.PDStream((global::DripSharp.PdfCarton.Cos.COSStream)(@base!)) };
     } else {
       if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
         global::DripSharp.PdfCarton.Cos.COSArray array
           = (global::DripSharp.PdfCarton.Cos.COSArray)(@base!);
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdmodel.Common.PDStream> streams
+        global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Pdmodel.Common.PDStream> streams
           = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Pdmodel.Common.PDStream>(array.Size());
         for (int i = 0; (i < array.Size()); i++) {
           global::DripSharp.PdfCarton.Cos.COSStream stream
@@ -119,10 +119,10 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
           global::DripSharp.Runtime.JavaCompat.Add(streams,
             new global::DripSharp.PdfCarton.Pdmodel.Common.PDStream(stream));
         }
-        return global::DripSharp.Runtime.JavaCompat.Iterator(streams);
+        return streams;
       }
     }
-    return global::DripSharp.Runtime.JavaCompat.EmptyJavaIterator<global::DripSharp.PdfCarton.Pdmodel.Common.PDStream>();
+    return global::System.Array.Empty<global::DripSharp.PdfCarton.Pdmodel.Common.PDStream>();
   }
 
   public virtual global::System.IO.Stream GetContents() {

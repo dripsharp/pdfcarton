@@ -41,7 +41,7 @@ internal sealed class ASCII85InputStream : global::DripSharp.Runtime.JavaFilterI
     this.b = new byte[4];
   }
 
-  public override int Read() {
+  internal override int Read() {
     if ((this.index >= this.n)) {
       if (this.eof) {
         return unchecked(-1);
@@ -130,7 +130,7 @@ internal sealed class ASCII85InputStream : global::DripSharp.Runtime.JavaFilterI
     return (this.b[this.index++] & 255);
   }
 
-  public override int ReadBytes(byte[] data, int offset, int len) {
+  internal override int ReadBytes(byte[] data, int offset, int len) {
     if ((this.eof && (this.index >= this.n))) {
       return unchecked(-1);
     }
@@ -155,21 +155,21 @@ internal sealed class ASCII85InputStream : global::DripSharp.Runtime.JavaFilterI
     base.Dispose();
   }
 
-  public override bool MarkSupported() {
+  internal override bool MarkSupported() {
     return false;
   }
 
-  public override long Skip(long nValue) {
+  internal override long Skip(long nValue) {
     return 0;
   }
 
-  public override int Available() {
+  internal override int Available() {
     return 0;
   }
 
-  public override void Mark(int readlimit) {}
+  internal override void Mark(int readlimit) {}
 
-  public override void Reset() {
+  internal override void Reset() {
     throw new global::System.IO.IOException("Reset is not supported");
   }
 }

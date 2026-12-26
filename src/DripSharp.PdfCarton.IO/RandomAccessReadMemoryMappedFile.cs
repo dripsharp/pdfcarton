@@ -30,7 +30,7 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
   public RandomAccessReadMemoryMappedFile(global::System.IO.FileInfo file)
   : this(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file)) {}
 
-  public RandomAccessReadMemoryMappedFile(global::DripSharp.Runtime.JavaPath path) {
+  internal RandomAccessReadMemoryMappedFile(global::DripSharp.Runtime.JavaPath path) {
     this.fileChannel = global::DripSharp.Runtime.JavaFileChannel.open(path,
       global::DripSharp.Runtime.JavaCompat.EnumSetOf<global::DripSharp.Runtime.JavaStandardOpenOption>(global::DripSharp.Runtime.JavaStandardOpenOption.READ));
     this.size = this.fileChannel.size();

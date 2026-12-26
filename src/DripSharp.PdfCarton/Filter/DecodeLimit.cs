@@ -97,7 +97,7 @@ internal sealed class LimitedOutputStream(Stream output, long allowed) : JavaOut
             throw DecodeLimit.Exceeded(allowed);
     }
 
-    public override void Write(int value)
+    internal override void Write(int value)
     {
         Check(1);
         written++;
@@ -123,7 +123,7 @@ internal sealed class LimitedInputStream(Stream input, long allowed, ILogger log
     private long read;
     private bool ended;
 
-    public override int Read()
+    internal override int Read()
     {
         if (AtLimit())
             return -1;
@@ -133,7 +133,7 @@ internal sealed class LimitedInputStream(Stream input, long allowed, ILogger log
         return value;
     }
 
-    public override int ReadBytes(byte[] buffer, int offset, int count)
+    internal override int ReadBytes(byte[] buffer, int offset, int count)
     {
         if (count == 0)
             return 0;

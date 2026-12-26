@@ -79,19 +79,19 @@ internal class RandomAccessReadUnbufferedDataStream
       this.randomAccessRead = randomAccessRead;
     }
 
-    public override int Read() {
+    internal override int Read() {
       return this.randomAccessRead.Read();
     }
 
-    public override int ReadBytes(byte[] b) {
+    internal override int ReadBytes(byte[] b) {
       return ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.randomAccessRead)).Read(b);
     }
 
-    public override int ReadBytes(byte[] b, int off, int len) {
+    internal override int ReadBytes(byte[] b, int off, int len) {
       return this.randomAccessRead.Read(b, off, len);
     }
 
-    public override long Skip(long n) {
+    internal override long Skip(long n) {
       this.randomAccessRead.Seek(unchecked((this.randomAccessRead.GetPosition() + n)));
       return n;
     }

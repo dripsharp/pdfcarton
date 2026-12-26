@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Pdmodel.Common;
 
-public class COSDictionaryMap<K, V> : global::DripSharp.Runtime.JavaMapContract<K, V> {
+public class COSDictionaryMap<K, V> : global::System.Collections.Generic.IDictionary<K, V> {
   private readonly global::DripSharp.PdfCarton.Cos.COSDictionary map = null!;
 
   private readonly global::System.Collections.Generic.IDictionary<K, V> actuals = null!;
@@ -69,7 +69,7 @@ public class COSDictionaryMap<K, V> : global::DripSharp.Runtime.JavaMapContract<
     return this.actuals.Values;
   }
 
-  public virtual global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaMapEntry<K,
+  internal virtual global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaMapEntry<K,
     V>> EntrySet() {
     return global::DripSharp.Runtime.JavaCompat.UnmodifiableSet(global::DripSharp.Runtime.JavaCompat.MapEntrySet(this.actuals));
   }

@@ -235,7 +235,7 @@ public sealed class Predictor {
       this.lastRow = new byte[this.rowLength];
     }
 
-    public override void Write(byte[] bytes) {
+    internal override void Write(byte[] bytes) {
       this.Write(bytes, 0, bytes.Length);
     }
 
@@ -285,7 +285,7 @@ public sealed class Predictor {
       base.Flush();
     }
 
-    public override void Write(int i) {
+    internal override void Write(int i) {
       throw new global::System.NotSupportedException("Not supported");
     }
   }

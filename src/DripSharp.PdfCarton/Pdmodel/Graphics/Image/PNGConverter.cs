@@ -464,7 +464,7 @@ internal sealed class PNGConverter {
       return true;
     }
 
-    public override int Read() {
+    internal override int Read() {
       if (!(this.ensureStream())) {
         return unchecked(-1);
       }
@@ -476,14 +476,14 @@ internal sealed class PNGConverter {
       return ret;
     }
 
-    public override int Available() {
+    internal override int Available() {
       if (!(this.ensureStream())) {
         return 0;
       }
       return 1;
     }
 
-    public override int ReadBytes(byte[] b, int off, int len) {
+    internal override int ReadBytes(byte[] b, int off, int len) {
       if (!(this.ensureStream())) {
         return unchecked(-1);
       }
