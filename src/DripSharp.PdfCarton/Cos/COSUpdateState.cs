@@ -30,20 +30,17 @@ public class COSUpdateState {
         }
         if (this.updateInfo is COSDictionary) {
             var dictionary = (COSDictionary)this.updateInfo;
-            foreach (var entry in dictionary.Values) {
-                if (entry is ICOSUpdateInfo) {
-                    ((ICOSUpdateInfo)entry).UpdateState.SetOriginDocumentState(
-                        originDocumentState,
-                        dereferencing
-                    );
+            foreach (var entry in dictionary.Items) {
+                if (entry.Value is ICOSUpdateInfo child) {
+                    child.UpdateState.SetOriginDocumentState(originDocumentState, dereferencing);
                 }
             }
         } else {
             if (this.updateInfo is COSArray) {
                 var array = (COSArray)this.updateInfo;
-                foreach (var entry in array) {
-                    if (entry is ICOSUpdateInfo) {
-                        ((ICOSUpdateInfo)entry).UpdateState.SetOriginDocumentState(
+                for (int i = 0; i < array.Count; i++) {
+                    if (array.Get(i) is ICOSUpdateInfo child) {
+                        child.UpdateState.SetOriginDocumentState(
                             originDocumentState,
                             dereferencing
                         );

@@ -5,8 +5,6 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
-using System;
-using System.Globalization;
 using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
@@ -23,68 +21,54 @@ class RelationalOperators {
             stack.Push(result);
         }
 
-        protected internal virtual bool IsEqual(object op1, object op2) {
-            bool result;
-            if (op1 is IConvertible && op2 is IConvertible) {
-                var num1 = (IConvertible)op1;
-                var num2 = (IConvertible)op2;
-                result = JavaCompat.CompareFloat(
-                        Convert.ToSingle(num1, CultureInfo.InvariantCulture),
-                        Convert.ToSingle(num2, CultureInfo.InvariantCulture)
-                    ) == 0;
-            } else {
-                result = JavaCompat.Equals(op1, op2);
+        internal virtual bool IsEqual(StackValue op1, StackValue op2) {
+            if (op1.IsProcedure || op2.IsProcedure) {
+                return op1.IsProcedure && op2.IsProcedure && op1.Procedure == op2.Procedure;
             }
-            return result;
+            return JavaCompat.CompareFloat(op1.ToSingle(), op2.ToSingle()) == 0;
         }
     }
 
     internal abstract class AbstractNumberComparisonOperator : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
-            var op2 = stack.Pop();
-            var op1 = stack.Pop();
-            var num1 = (IConvertible)op1;
-            var num2 = (IConvertible)op2;
+            var num2 = stack.Pop();
+            var num1 = stack.Pop();
             var result = Compare(num1, num2);
             stack.Push(result);
         }
 
-        protected internal abstract bool Compare(IConvertible num1, IConvertible num2);
+        internal abstract bool Compare(StackValue num1, StackValue num2);
 
         internal AbstractNumberComparisonOperator() { }
     }
 
     internal class Ge : AbstractNumberComparisonOperator {
-        protected internal override bool Compare(IConvertible num1, IConvertible num2) {
-            return Convert.ToSingle(num1, CultureInfo.InvariantCulture)
-                >= Convert.ToSingle(num2, CultureInfo.InvariantCulture);
+        internal override bool Compare(StackValue num1, StackValue num2) {
+            return num1.ToSingle() >= num2.ToSingle();
         }
     }
 
     internal class Gt : AbstractNumberComparisonOperator {
-        protected internal override bool Compare(IConvertible num1, IConvertible num2) {
-            return Convert.ToSingle(num1, CultureInfo.InvariantCulture)
-                > Convert.ToSingle(num2, CultureInfo.InvariantCulture);
+        internal override bool Compare(StackValue num1, StackValue num2) {
+            return num1.ToSingle() > num2.ToSingle();
         }
     }
 
     internal class Le : AbstractNumberComparisonOperator {
-        protected internal override bool Compare(IConvertible num1, IConvertible num2) {
-            return Convert.ToSingle(num1, CultureInfo.InvariantCulture)
-                <= Convert.ToSingle(num2, CultureInfo.InvariantCulture);
+        internal override bool Compare(StackValue num1, StackValue num2) {
+            return num1.ToSingle() <= num2.ToSingle();
         }
     }
 
     internal class Lt : AbstractNumberComparisonOperator {
-        protected internal override bool Compare(IConvertible num1, IConvertible num2) {
-            return Convert.ToSingle(num1, CultureInfo.InvariantCulture)
-                < Convert.ToSingle(num2, CultureInfo.InvariantCulture);
+        internal override bool Compare(StackValue num1, StackValue num2) {
+            return num1.ToSingle() < num2.ToSingle();
         }
     }
 
     internal class Ne : Eq {
-        protected internal override bool IsEqual(object op1, object op2) {
+        internal override bool IsEqual(StackValue op1, StackValue op2) {
             var result = base.IsEqual(op1, op2);
             return !result;
         }

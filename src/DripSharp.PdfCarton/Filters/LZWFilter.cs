@@ -33,41 +33,59 @@ public class LZWFilter : Filter {
         return new DecodeResult(parameters);
     }
 
+    // Codes have at most 12 bits.
+    const int MaxCodes = 4096;
+
+    const int FirstFreeCode = 258;
+
     static void DoLZWDecode(Stream encoded, Stream decoded, bool earlyChange) {
-        var codeTable = CreateCodeTable();
+        // Each code stands for the bytes of an earlier code plus one more, so a table of
+        // links does without an array per code.
+        var prefixes = new ushort[MaxCodes];
+        var suffixes = new byte[MaxCodes];
+        var firstBytes = new byte[MaxCodes];
+        var lengths = new ushort[MaxCodes];
+        for (int i = 0; i < 256; i++) {
+            suffixes[i] = (byte)i;
+            firstBytes[i] = (byte)i;
+            lengths[i] = 1;
+        }
+        var output = new byte[MaxCodes];
+        // Grows past the last code if the clear code is missing.
+        int count = FirstFreeCode;
         int chunk = 9;
+        int prev = -1;
         var @in = new ImageInputStream(encoded);
-        byte[] prev = null;
-        long nextCommand;
+        int code;
         try {
-            while ((nextCommand = @in.ReadBits(chunk)) != Eod) {
-                if (nextCommand == ClearTable) {
+            while ((code = (int)@in.ReadBits(chunk)) != Eod) {
+                if (code == ClearTable) {
                     chunk = 9;
-                    codeTable = CreateCodeTable();
-                    prev = null;
+                    count = FirstFreeCode;
+                    prev = -1;
                     continue;
                 }
-                byte[] curr;
-                if (nextCommand < codeTable.Count) {
-                    curr = codeTable[(int)nextCommand];
-                    decoded.Write(curr, 0, curr.Length);
-                    if (prev != null) {
-                        var entry = JavaCompat.CopyOf(prev, prev.Length + 1);
-                        entry[prev.Length] = curr[0];
-                        codeTable.Add(entry);
-                    }
-                } else {
-                    if (nextCommand == codeTable.Count && prev != null) {
-                        curr = JavaCompat.CopyOf(prev, prev.Length + 1);
-                        curr[prev.Length] = prev[0];
-                        decoded.Write(curr, 0, curr.Length);
-                        codeTable.Add(curr);
-                    } else {
-                        throw new EndOfStreamException($"Invalid LZW code: {nextCommand}");
-                    }
+                if (code > count || (code == count && prev < 0)) {
+                    throw new EndOfStreamException($"Invalid LZW code: {code}");
                 }
-                prev = curr;
-                chunk = CalculateChunk(codeTable.Count, earlyChange);
+                if (prev >= 0) {
+                    if (count < MaxCodes) {
+                        prefixes[count] = (ushort)prev;
+                        // The code can be the one being added. It then ends as it starts.
+                        suffixes[count] = firstBytes[code == count ? prev : code];
+                        firstBytes[count] = firstBytes[prev];
+                        lengths[count] = (ushort)(lengths[prev] + 1);
+                    }
+                    count++;
+                }
+                int length = lengths[code];
+                for (int i = length - 1, link = code; i >= 0; i--) {
+                    output[i] = suffixes[link];
+                    link = prefixes[link];
+                }
+                decoded.Write(output, 0, length);
+                prev = code;
+                chunk = CalculateChunk(count, earlyChange);
             }
         } catch (EndOfStreamException ex) {
             LOG.LogWarning(ex, "Premature EOF in LZW stream, EOD code missing");
@@ -76,76 +94,41 @@ public class LZWFilter : Filter {
     }
 
     public override void Encode(Stream rawData, Stream encoded, COSDictionary parameters) {
-        var codeTable = CreateCodeTable();
+        // The code for the bytes of a code plus one more.
+        var codes = new Dictionary<(int Prefix, byte Next), int>();
+        int count = FirstFreeCode;
         int chunk = 9;
-        byte[] inputPattern = null;
         using (var @out = new ImageOutputStream(encoded)) {
             @out.WriteBits(ClearTable, chunk);
             int foundCode = -1;
             int r;
             while ((r = JavaCompat.InputStreamRead(rawData)) != -1) {
                 var by = (byte)r;
-                if (inputPattern == null) {
-                    inputPattern = new byte[] { by };
+                if (foundCode == -1) {
                     foundCode = by;
+                } else if (codes.TryGetValue((foundCode, by), out var longerCode)) {
+                    foundCode = longerCode;
                 } else {
-                    inputPattern = JavaCompat.CopyOf(inputPattern, inputPattern.Length + 1);
-                    inputPattern[inputPattern.Length - 1] = by;
-                    var newFoundCode = FindPatternCode(codeTable, inputPattern);
-                    if (newFoundCode == -1) {
-                        chunk = CalculateChunk(codeTable.Count - 1, true);
-                        @out.WriteBits(foundCode, chunk);
-                        codeTable.Add(inputPattern);
-                        if (codeTable.Count == 4096) {
-                            @out.WriteBits(ClearTable, chunk);
-                            codeTable = CreateCodeTable();
-                        }
-                        inputPattern = new byte[] { by };
-                        foundCode = by;
-                    } else {
-                        foundCode = newFoundCode;
+                    chunk = CalculateChunk(count - 1, true);
+                    @out.WriteBits(foundCode, chunk);
+                    codes.Add((foundCode, by), count++);
+                    if (count == MaxCodes) {
+                        @out.WriteBits(ClearTable, chunk);
+                        codes.Clear();
+                        count = FirstFreeCode;
                     }
+                    foundCode = by;
                 }
             }
             if (foundCode != -1) {
-                chunk = CalculateChunk(codeTable.Count - 1, true);
+                chunk = CalculateChunk(count - 1, true);
                 @out.WriteBits(foundCode, chunk);
             }
-            chunk = CalculateChunk(codeTable.Count, true);
+            chunk = CalculateChunk(count, true);
             @out.WriteBits(Eod, chunk);
             @out.WriteBits(0, 7);
             @out.Flush();
         }
-    }
-
-    static int FindPatternCode(IList<byte[]> codeTable, byte[] pattern) {
-        if (pattern.Length == 1) {
-            return (sbyte)pattern[0];
-        }
-        for (int i = 257; i < codeTable.Count; i++) {
-            if (JavaCompat.ArrayEquals(codeTable[i], pattern)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    static IList<byte[]> CreateCodeTable() {
-        IList<byte[]> codeTable = new List<byte[]>(4096);
-        JavaCompat.AddAll(codeTable, INITIAL_CODE_TABLE);
-        return codeTable;
-    }
-
-    static readonly IList<byte[]> INITIAL_CODE_TABLE;
-
-    static IList<byte[]> CreateInitialCodeTable() {
-        IList<byte[]> codeTable = new List<byte[]>(258);
-        for (int i = 0; i < 256; ++i) {
-            codeTable.Add(new byte[] { (byte)(i & 255) });
-        }
-        codeTable.Add(null);
-        codeTable.Add(null);
-        return codeTable;
     }
 
     static int CalculateChunk(int tabSize, bool earlyChange) {
@@ -164,6 +147,5 @@ public class LZWFilter : Filter {
 
     static LZWFilter() {
         LOG = PdfCartonLogger.For(typeof(LZWFilter));
-        INITIAL_CODE_TABLE = CreateInitialCodeTable();
     }
 }

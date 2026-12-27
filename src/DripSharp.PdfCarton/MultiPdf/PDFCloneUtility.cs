@@ -104,7 +104,7 @@ public class PDFCloneUtility {
             IOUtils.Copy(input, output);
         }
         this.clonedVersion[stream] = newStream;
-        foreach (var entry in stream.EntrySet()) {
+        foreach (var entry in stream.Items) {
             var value = entry.Value;
             if (HasSelfReference(stream, value)) {
                 newStream.SetItem(entry.Key, newStream);
@@ -118,7 +118,7 @@ public class PDFCloneUtility {
     COSDictionary CloneCOSDictionary(COSDictionary dictionary) {
         var newDictionary = new COSDictionary();
         this.clonedVersion[dictionary] = newDictionary;
-        foreach (var entry in dictionary.EntrySet()) {
+        foreach (var entry in dictionary.Items) {
             var value = entry.Value;
             if (HasSelfReference(dictionary, value)) {
                 newDictionary.SetItem(entry.Key, newDictionary);
@@ -150,7 +150,7 @@ public class PDFCloneUtility {
             if (sourceBase is COSDictionary && targetBase is COSDictionary) {
                 var sourceDict = (COSDictionary)sourceBase;
                 var targetDict = (COSDictionary)targetBase;
-                foreach (var entry in sourceDict.EntrySet()) {
+                foreach (var entry in sourceDict.Items) {
                     var key = entry.Key;
                     var value = entry.Value;
                     if (targetDict.GetItem(key) != null) {

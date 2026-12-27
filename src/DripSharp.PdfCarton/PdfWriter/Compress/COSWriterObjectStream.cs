@@ -205,7 +205,7 @@ public class COSWriterObjectStream {
 
     void WriteCOSDictionary(Stream output, COSDictionary cosDictionary) {
         output.Write(COSWriter.DictOpen, 0, COSWriter.DictOpen.Length);
-        foreach (var entry in cosDictionary.EntrySet()) {
+        foreach (var entry in cosDictionary.Items) {
             if (entry.Value != null) {
                 WriteObject(output, entry.Key, true);
                 WriteObject(output, entry.Value, false);

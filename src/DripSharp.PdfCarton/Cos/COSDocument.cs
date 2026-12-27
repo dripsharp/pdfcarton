@@ -21,7 +21,7 @@ public class COSDocument : COSBase, IDisposable {
 
     readonly IDictionary<COSObjectKey, COSObject> objectPool;
 
-    readonly IDictionary<COSObjectKey, long> xrefTable;
+    readonly JavaLinkedHashMap<COSObjectKey, long> xrefTable;
 
     readonly IList<COSStream> streams;
 
@@ -247,15 +247,22 @@ public class COSDocument : COSBase, IDisposable {
     public virtual bool IsClosed => this.closed;
 
     public virtual COSObject GetObjectFromPool(COSObjectKey key) {
-        COSObject obj = null;
-        if (key != null) {
-            obj = JavaCompat.ComputeIfAbsent(
-                this.objectPool,
-                key,
-                (k) => new COSObject(k, this.parser)
-            );
+        if (key == null) {
+            return null;
+        }
+        if (!this.objectPool.TryGetValue(key, out var obj)) {
+            obj = new COSObject(key, this.parser);
+            this.objectPool[key] = obj;
         }
         return obj;
+    }
+
+    /// <summary>
+    /// The key in the cross-reference table that equals this one, or this one if there is none.
+    /// Those in the table know their place in an object stream.
+    /// </summary>
+    internal COSObjectKey FindKey(COSObjectKey key) {
+        return this.xrefTable.TryGetKey(key, out var stored) ? stored : key;
     }
 
     public virtual void AddXRefTable(IDictionary<COSObjectKey, long> xrefTableValues) {

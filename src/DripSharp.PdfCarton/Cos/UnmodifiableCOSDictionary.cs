@@ -11,10 +11,7 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Cos;
 
 sealed class UnmodifiableCOSDictionary : COSDictionary {
-    internal UnmodifiableCOSDictionary(COSDictionary dict) : base() {
-        base.Items =
-            JavaCompat.UnmodifiableMap(JavaCompat.CastDictionary<COSName, COSBase>(dict.Items));
-    }
+    internal UnmodifiableCOSDictionary(COSDictionary dict) : base(dict.Items) { }
 
     public override bool IsNeedToBeUpdated {
         set { throw new NotSupportedException(); }

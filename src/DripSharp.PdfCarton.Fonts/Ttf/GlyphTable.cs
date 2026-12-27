@@ -45,9 +45,7 @@ public class GlyphTable : TTFTable {
             this.glyphs = new GlyphData[this.numGlyphs];
         }
         var dataBytes = data.Read((int)Length);
-        using (var read = new RandomAccessReadBuffer(dataBytes)) {
-            this.data = new RandomAccessReadDataStream(read);
-        }
+        this.data = new RandomAccessReadDataStream(dataBytes);
         this.hmt = ttf.HorizontalMetrics;
         this.maxp = ttf.MaximumProfile;
         base.initialized = true;

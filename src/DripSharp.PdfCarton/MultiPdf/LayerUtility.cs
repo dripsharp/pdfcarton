@@ -184,7 +184,7 @@ public class LayerUtility {
     }
 
     void TransferDict(COSDictionary orgDict, COSDictionary targetDict, ISet<string> filter) {
-        foreach (var entry in orgDict.EntrySet()) {
+        foreach (var entry in orgDict.Items) {
             var key = entry.Key;
             if (filter.Contains(key.Value)) {
                 targetDict.SetItem(key, this.cloner.CloneForNewDocument(entry.Value));

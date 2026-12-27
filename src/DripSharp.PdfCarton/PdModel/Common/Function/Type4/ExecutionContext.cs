@@ -6,33 +6,32 @@
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
 using System;
-using System.Globalization;
-using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 
 public class ExecutionContext {
     readonly Operators operators = null;
 
-    readonly JavaStack<object> stack = new JavaStack<object>();
+    readonly ValueStack stack = new ValueStack();
 
     public ExecutionContext(Operators operatorSet) {
         this.operators = operatorSet;
     }
 
-    internal virtual JavaStack<object> Stack => this.stack;
+    internal ValueStack Stack => this.stack;
 
     public virtual Operators Operators => this.operators;
 
-    public virtual IConvertible PopNumber() {
-        return (IConvertible)this.stack.Pop();
+    internal StackValue PopNumber() {
+        var value = this.stack.Pop();
+        return value.IsProcedure ? throw new InvalidCastException("Expected a number.") : value;
     }
 
     public virtual int PopInt() {
-        return ((int?)this.stack.Pop()).Value;
+        return this.stack.Pop().Integer;
     }
 
     public virtual float PopReal() {
-        return Convert.ToSingle((IConvertible)this.stack.Pop(), CultureInfo.InvariantCulture);
+        return this.stack.Pop().ToSingle();
     }
 }

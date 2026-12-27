@@ -58,11 +58,13 @@ sealed class ImageInputStream : IDisposable {
             throw new EndOfStreamException();
         }
         ulong value = 0;
-        for (var index = 0; index < numberOfBits; index++) {
-            var sourceByte = data[bitPosition >> 3];
-            var bit = (sourceByte >> (7 - (int)(bitPosition & 7))) & 1;
-            value = value << 1 | (uint)bit;
-            bitPosition++;
+        while (numberOfBits > 0) {
+            var bitsInByte = 8 - (int)(bitPosition & 7);
+            var taken = Math.Min(bitsInByte, numberOfBits);
+            var bits = (data[bitPosition >> 3] >> (bitsInByte - taken)) & ((1 << taken) - 1);
+            value = (value << taken) | (uint)bits;
+            bitPosition += taken;
+            numberOfBits -= taken;
         }
         return (long)value;
     }

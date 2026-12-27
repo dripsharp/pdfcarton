@@ -58,72 +58,118 @@ public class BruteForceParser : COSParser {
         }
     }
 
+    // The file is searched in pieces of this size.
+    readonly byte[] searchBuffer = new byte[8192];
+
+    /// <summary>
+    /// Finds the next occurrence of the bytes, or -1, and leaves the source anywhere.
+    /// </summary>
+    long IndexOf(ReadOnlySpan<byte> bytes, long from) {
+        while (true) {
+            base.Source.Seek(from);
+            int length = 0;
+            int read;
+            while (length < this.searchBuffer.Length
+                && (read = base.Source.Read(
+                        this.searchBuffer,
+                        length,
+                        this.searchBuffer.Length - length
+                    )
+                ) > 0
+            ) {
+                length += read;
+            }
+            var found = this.searchBuffer.AsSpan(0, length).IndexOf(bytes);
+            if (found >= 0) {
+                return from + found;
+            }
+            if (length < this.searchBuffer.Length) {
+                return -1;
+            }
+            // The next piece starts with the end of this one, which can hold a part.
+            from += length - (bytes.Length - 1);
+        }
+    }
+
+    // Finds every "number generation obj" after white space, before the last %%EOF.
     void BfSearchForObjects() {
         var lastEOFMarker = BfSearchForLastEOFMarker();
         var originOffset = base.Source.Position;
-        long currentOffset = MINIMUM_SEARCH_OFFSET;
         long lastObjectId = long.MinValue;
         int lastGenID = int.MinValue;
         long lastObjOffset = long.MinValue;
-        var endobjString = "ndo".ToCharArray();
-        var endobjRemainingString = "bj".ToCharArray();
         bool endOfObjFound = false;
-        do {
-            base.Source.Seek(currentOffset);
-            var nextChar = base.Source.Read();
-            currentOffset++;
-            if (BaseParser.IsWhitespace(nextChar) && IsString(OBJ_MARKER)) {
-                var tempOffset = currentOffset - 2;
-                base.Source.Seek(tempOffset);
-                var genID = base.Source.Peek();
-                if (BaseParser.IsDigit(genID)) {
-                    genID -= 48;
-                    tempOffset--;
-                    base.Source.Seek(tempOffset);
-                    if (IsWhitespace()) {
-                        while (tempOffset > MINIMUM_SEARCH_OFFSET && IsWhitespace()) {
-                            base.Source.Seek(--tempOffset);
-                        }
-                        bool objectIDFound = false;
-                        while (tempOffset > MINIMUM_SEARCH_OFFSET && IsDigit()) {
-                            base.Source.Seek(--tempOffset);
-                            objectIDFound = true;
-                        }
-                        if (objectIDFound) {
-                            base.Source.Read();
-                            var objectId = ReadObjectNumber();
-                            if (lastObjOffset > 0) {
-                                this.bfSearchCOSObjectKeyOffsets[
-                                    new COSObjectKey(lastObjectId, lastGenID)
-                                ] = lastObjOffset;
-                            }
-                            lastObjectId = objectId;
-                            lastGenID = genID;
-                            lastObjOffset = tempOffset + 1;
-                            currentOffset += OBJ_MARKER.Length - 1;
-                            endOfObjFound = false;
-                        }
-                    }
-                }
-            } else {
-                if (nextChar == (int)'e' && IsString(endobjString)) {
-                    currentOffset += endobjString.Length;
-                    base.Source.Seek(currentOffset);
-                    if (base.Source.IsEOF) {
-                        endOfObjFound = true;
-                    } else {
-                        if (IsString(endobjRemainingString)) {
-                            currentOffset += endobjRemainingString.Length;
-                            endOfObjFound = true;
-                        }
-                    }
+        var end = Math.Max(lastEOFMarker, MINIMUM_SEARCH_OFFSET + 1);
+        var offset = IndexOf("obj"u8, MINIMUM_SEARCH_OFFSET);
+        for (; offset >= 0; offset = IndexOf("obj"u8, offset + 3)) {
+            // An object counts if the white space before it, or the e of its endobj, comes before the end.
+            if (offset - 3 >= end) {
+                break;
+            }
+            if (offset - 3 >= MINIMUM_SEARCH_OFFSET) {
+                base.Source.Seek(offset - 3);
+                if (base.Source.Read() == 'e' && base.Source.Read() == 'n' && base.Source.Read() == 'd') {
+                    endOfObjFound = true;
+                    continue;
                 }
             }
-        } while (currentOffset < lastEOFMarker && !base.Source.IsEOF);
+            if (offset - 1 < MINIMUM_SEARCH_OFFSET || offset - 1 >= end) {
+                continue;
+            }
+            base.Source.Seek(offset - 1);
+            if (!IsWhitespace()) {
+                continue;
+            }
+            var tempOffset = offset - 2;
+            base.Source.Seek(tempOffset);
+            var genID = base.Source.Peek();
+            if (!BaseParser.IsDigit(genID)) {
+                continue;
+            }
+            genID -= '0';
+            tempOffset--;
+            base.Source.Seek(tempOffset);
+            if (!IsWhitespace()) {
+                continue;
+            }
+            while (tempOffset > MINIMUM_SEARCH_OFFSET && IsWhitespace()) {
+                base.Source.Seek(--tempOffset);
+            }
+            bool objectIDFound = false;
+            while (tempOffset > MINIMUM_SEARCH_OFFSET && IsDigit()) {
+                base.Source.Seek(--tempOffset);
+                objectIDFound = true;
+            }
+            if (objectIDFound) {
+                base.Source.Read();
+                var objectId = ReadObjectNumber();
+                if (lastObjOffset > 0) {
+                    this.bfSearchCOSObjectKeyOffsets[new COSObjectKey(lastObjectId, lastGenID)] =
+                        lastObjOffset;
+                }
+                lastObjectId = objectId;
+                lastGenID = genID;
+                lastObjOffset = tempOffset + 1;
+                endOfObjFound = false;
+            }
+        }
+        if (offset < 0 && EndsInTheMiddleOfEndobj(end)) {
+            endOfObjFound = true;
+        }
         if ((lastEOFMarker < long.MaxValue || endOfObjFound) && lastObjOffset > 0) {
             this.bfSearchCOSObjectKeyOffsets[new COSObjectKey(lastObjectId, lastGenID)] = lastObjOffset;
         }
         base.Source.Seek(originOffset);
+    }
+
+    // A file cut off after "endo" still has its last object.
+    bool EndsInTheMiddleOfEndobj(long end) {
+        var start = base.Source.Length - 4;
+        if (start < MINIMUM_SEARCH_OFFSET || start >= end) {
+            return false;
+        }
+        base.Source.Seek(start);
+        return IsString("endo".ToCharArray());
     }
 
     protected internal virtual long BfSearchForXRef(long xrefOffset) {
@@ -520,30 +566,43 @@ public class BruteForceParser : COSParser {
             || dictionary.ContainsKey(COSName.Fdf);
     }
 
-    long FindString(char[] @string) {
-        long position = -1L;
-        var stringLength = @string.Length;
+    /// <summary>
+    /// Finds the text after the current position, and moves to its end. Without it, moves to the
+    /// end of the file and returns -1, or where the text started if the file ends in the middle of it.
+    /// </summary>
+    internal long FindString(char[] @string) {
+        var first = (byte)@string[0];
+        long start = base.Source.Position;
         int counter = 0;
-        var readChar = base.Source.Read();
-        while (readChar != -1) {
-            if (readChar == (int)@string[counter]) {
+        while (true) {
+            var length = base.Source.Read(this.searchBuffer, 0, this.searchBuffer.Length);
+            if (length <= 0) {
+                return counter > 0 ? start - counter : -1L;
+            }
+            int i = 0;
+            while (i < length) {
                 if (counter == 0) {
-                    position = base.Source.Position - 1;
-                }
-                counter++;
-                if (counter == stringLength) {
-                    return position;
-                }
-            } else {
-                if (counter > 0) {
+                    var skipped = this.searchBuffer.AsSpan(i, length - i).IndexOf(first);
+                    if (skipped < 0) {
+                        break;
+                    }
+                    i += skipped + 1;
+                    counter = 1;
+                } else if (this.searchBuffer[i] == @string[counter]) {
+                    i++;
+                    counter++;
+                } else {
+                    // This byte can be the first one of the text.
                     counter = 0;
-                    position = -1L;
                     continue;
                 }
+                if (counter == @string.Length) {
+                    base.Source.Seek(start + i);
+                    return start + i - counter;
+                }
             }
-            readChar = base.Source.Read();
+            start += length;
         }
-        return position;
     }
 
     protected internal virtual COSDictionary RebuildTrailer(

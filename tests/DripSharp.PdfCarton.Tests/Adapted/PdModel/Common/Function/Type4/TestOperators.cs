@@ -17,7 +17,8 @@ public class TestOperators {
         var context = Type4Tester
             .Create(Support.TestPath("pdfbox", $"{bigValue} {bigValue} add"))
             .ToExecutionContext();
-        var floatResult = ((float?)context.Stack.Pop()).Value;
+        JavaAssertions.True(context.Stack.Peek().IsReal, "Expected a real");
+        var floatResult = context.PopReal();
         JavaAssertions.Equal(
             (float)unchecked(unchecked(2 * (long)int.MaxValue) - 4),
             floatResult,
@@ -80,8 +81,11 @@ public class TestOperators {
         _ = Type4Tester.Create(Support.TestPath("pdfbox", "520.9 cvr")).PopReal(520.9F).IsEmpty;
         _ = Type4Tester.Create("77 cvr").PopReal(77.0F).IsEmpty;
         var context = Type4Tester.Create("77 77 cvr").ToExecutionContext();
-        JavaAssertions.True(context.Stack.Pop() is float, "Expected a real as the result of 'cvr'");
-        JavaAssertions.True(context.Stack.Pop() is int, "Expected an int from an integer literal");
+        JavaAssertions.True(context.Stack.Pop().IsReal, "Expected a real as the result of 'cvr'");
+        JavaAssertions.True(
+            context.Stack.Pop().IsInteger,
+            "Expected an int from an integer literal"
+        );
     }
 
     [Fact]

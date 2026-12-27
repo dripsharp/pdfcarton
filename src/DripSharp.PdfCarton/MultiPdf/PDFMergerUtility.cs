@@ -759,7 +759,7 @@ public class PDFMergerUtility {
             destStructTree.COSObject.SetItem(COSName.RoleMap, cloner.CloneForNewDocument(srcDict));
             return;
         }
-        foreach (var entry in srcDict.EntrySet()) {
+        foreach (var entry in srcDict.Items) {
             var destValue = destDict.GetDictionaryObject(entry.Key);
             if (destValue != null && object.Equals(destValue, entry.Value)) {
                 continue;
@@ -1003,7 +1003,7 @@ public class PDFMergerUtility {
         PDFCloneUtility cloner,
         ISet<COSName> exclude
     ) {
-        foreach (var entry in src.EntrySet()) {
+        foreach (var entry in src.Items) {
             if (!exclude.Contains(entry.Key) && !dst.ContainsKey(entry.Key)) {
                 dst.SetItem(entry.Key, cloner.CloneForNewDocument(entry.Value));
             }

@@ -17,15 +17,15 @@ class BitwiseOperators {
             var stack = context.Stack;
             var op2 = stack.Pop();
             var op1 = stack.Pop();
-            if (op1 is bool && op2 is bool) {
-                var bool1 = ((bool?)op1).Value;
-                var bool2 = ((bool?)op2).Value;
+            if (op1.IsBoolean && op2.IsBoolean) {
+                var bool1 = op1.Boolean;
+                var bool2 = op2.Boolean;
                 var result = ApplyForBoolean(bool1, bool2);
                 stack.Push(result);
             } else {
-                if (op1 is int && op2 is int) {
-                    var int1 = ((int?)op1).Value;
-                    var int2 = ((int?)op2).Value;
+                if (op1.IsInteger && op2.IsInteger) {
+                    var int1 = op1.Integer;
+                    var int2 = op2.Integer;
                     var result = ApplyforInteger(int1, int2);
                     stack.Push(result);
                 } else {
@@ -54,8 +54,8 @@ class BitwiseOperators {
     internal class Bitshift : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
-            var shift = ((int?)stack.Pop()).Value;
-            var int1 = ((int?)stack.Pop()).Value;
+            var shift = stack.Pop().Integer;
+            var int1 = stack.Pop().Integer;
             if (shift < 0) {
                 var result = int1 >> Math.Abs(shift);
                 stack.Push(result);
@@ -77,13 +77,13 @@ class BitwiseOperators {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             var op1 = stack.Pop();
-            if (op1 is bool) {
-                var bool1 = ((bool?)op1).Value;
+            if (op1.IsBoolean) {
+                var bool1 = op1.Boolean;
                 var result = !bool1;
                 stack.Push(result);
             } else {
-                if (op1 is int) {
-                    var int1 = ((int?)op1).Value;
+                if (op1.IsInteger) {
+                    var int1 = op1.Integer;
                     var result = -int1;
                     stack.Push(result);
                 } else {

@@ -8,6 +8,7 @@ using System.Text;
 using DripSharp.PdfCarton.ContentStream.Operators;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Drawing;
+using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.Fonts.Cmap;
 using DripSharp.PdfCarton.Imaging;
 using DripSharp.PdfCarton.IO;
@@ -802,5 +803,317 @@ public sealed class FastPathTests {
         Assert.Equal([0.25f, 0.25f, 0.5f], triangle.CalcColor(10, 15));
         Assert.True(triangle.Contains(19, 15));
         Assert.False(triangle.Contains(21, 15));
+    }
+
+    [Theory]
+    [InlineData(0, 256)]
+    [InlineData(1, 256)]
+    [InlineData(5000, 1)] // one long run, so every code is the one being added
+    [InlineData(60_000, 3)]
+    [InlineData(60_000, 256)] // enough different codes to fill the table several times
+    public void LzwWritesAndReadsAsWithATableOfArrays(int length, int values) {
+        var random = new Random(length + values);
+        var data = new byte[length];
+        for (var index = 0; index < length; index++) {
+            data[index] = (byte)random.Next(values);
+        }
+        var filter = FilterFactory.Instance.GetFilter(COSName.LzwDecode);
+        var encoded = new MemoryStream();
+        filter.Encode(new MemoryStream(data), encoded, new COSDictionary(), 0);
+        var decoded = new MemoryStream();
+        filter.Decode(new MemoryStream(encoded.ToArray()), decoded, new COSDictionary(), 0);
+
+        Assert.Equal(SlowlyEncoded(data), encoded.ToArray());
+        Assert.Equal(data, decoded.ToArray());
+
+        static byte[] SlowlyEncoded(byte[] data) {
+            var bits = new List<int>();
+            void Write(int code, int width) {
+                for (var bit = width - 1; bit >= 0; bit--) {
+                    bits.Add((code >> bit) & 1);
+                }
+            }
+            int Width(int count) => count + 1 >= 2048
+                ? 12
+                : count + 1 >= 1024
+                    ? 11
+                    : count + 1 >= 512
+                        ? 10
+                        : 9;
+            var table = new Dictionary<string, int>();
+            var next = 258;
+            var pattern = "";
+            int Code(string text) => text.Length == 1 ? text[0] : table[text];
+            Write(256, 9);
+            foreach (var value in data) {
+                var longer = pattern + (char)value;
+                if (longer.Length == 1 || table.ContainsKey(longer)) {
+                    pattern = longer;
+                    continue;
+                }
+                var width = Width(next - 1);
+                Write(Code(pattern), width);
+                table.Add(longer, next++);
+                if (next == 4096) {
+                    Write(256, width);
+                    table.Clear();
+                    next = 258;
+                }
+                pattern = ((char)value).ToString();
+            }
+            if (pattern != "") {
+                Write(Code(pattern), Width(next - 1));
+            }
+            Write(257, Width(next));
+            Write(0, 7);
+            return bits
+                .Chunk(8)
+                .Select(chunk => (byte)
+                        chunk
+                            .Select((bit, index) => bit << (7 - index))
+                            .Aggregate(0, (all, bit) => all | bit)
+                )
+                .ToArray();
+        }
+    }
+
+    [Fact]
+    public void DictionariesKeepTheirEntriesInOrder() {
+        var random = new Random(3);
+        var names =
+            Enumerable.Range(0, 60).Select(number => COSName.GetPDFName($"Key{number}")).ToArray();
+        for (var round = 0; round < 200; round++) {
+            var map = new COSNameMap();
+            var expected = new List<(COSName Name, COSBase Value)>();
+            var used = random.Next(1, names.Length);
+            for (var step = 0; step < 300; step++) {
+                var name = names[random.Next(used)];
+                var at = expected.FindIndex(entry => entry.Name == name);
+                if (random.Next(100) == 0) {
+                    map.Clear();
+                    expected.Clear();
+                } else if (random.Next(3) == 0) {
+                    Assert.Equal(at >= 0, map.Remove(name));
+                    if (at >= 0) {
+                        expected.RemoveAt(at);
+                    }
+                } else {
+                    var value = COSInteger.Get(step);
+                    map.Set(name, value);
+                    if (at >= 0) {
+                        expected[at] = (name, value);
+                    } else {
+                        expected.Add((name, value));
+                    }
+                }
+                Assert.Equal(expected.Count, map.Count);
+                foreach (var other in names) {
+                    var found = expected.FindIndex(entry => entry.Name == other);
+                    Assert.Same(found < 0 ? null : expected[found].Value, map.Get(other));
+                }
+                Assert.Equal(expected, map.Select(entry => (entry.Key, entry.Value)));
+            }
+        }
+    }
+
+    [Fact]
+    public void DictionariesCanChangeWhileTheyAreRead() {
+        var dictionary = new COSDictionary();
+        for (var number = 0; number < 40; number++) {
+            dictionary.SetInt($"Key{number}", number);
+        }
+
+        var seen = new List<string>();
+        foreach (var entry in dictionary.Entries) {
+            seen.Add(entry.Key.Value);
+            var number = int.Parse(entry.Key.Value[3..], CultureInfo.InvariantCulture);
+            if (number % 2 == 0 && number < 40) {
+                // Entries move together when there is room to gain.
+                dictionary.RemoveItem(COSName.GetPDFName($"Key{number + 1}"));
+                dictionary.SetInt($"Key{number + 100}", 0);
+            }
+        }
+
+        Assert.Equal(
+            Enumerable
+                .Range(0, 20)
+                .Select(number => $"Key{number * 2}")
+                .Concat(Enumerable.Range(0, 20).Select(number => $"Key{number * 2 + 100}")),
+            seen
+        );
+    }
+
+    [Theory]
+    [InlineData("%%EOF", "%a%%EOF")]
+    [InlineData("xref", "xxrefre")]
+    [InlineData("/ObjStm", "//ObjStmO")]
+    public void MarkersAreFoundAsByteByByte(string marker, string letters) {
+        var random = new Random(marker.Length);
+        for (var round = 0; round < 300; round++) {
+            // Pieces end within some of the markers.
+            var text = new StringBuilder(new string(' ', random.Next(4) == 0 ? 8180 : 0));
+            for (var part = random.Next(12); part >= 0; part--) {
+                text.Append(
+                    random.Next(3) == 0 ? marker : letters[random.Next(letters.Length)].ToString()
+                );
+            }
+            text.Append(marker, 0, random.Next(marker.Length));
+            var data = Encoding.Latin1.GetBytes(text.ToString());
+            using var source = new RandomAccessReadBuffer(data);
+            using var reference = new RandomAccessReadBuffer(data);
+            var parser = new BruteForceParser(source, null);
+            long found;
+            do {
+                found = ReadUntil(reference, marker);
+                Assert.Equal(found, parser.FindString(marker.ToCharArray()));
+                Assert.Equal(reference.Position, source.Position);
+            } while (found >= 0 && !reference.IsEOF);
+        }
+
+        static long ReadUntil(RandomAccessReadBuffer source, string marker) {
+            var position = -1L;
+            var matched = 0;
+            var value = source.Read();
+            while (value != -1) {
+                if (value == marker[matched]) {
+                    if (matched++ == 0) {
+                        position = source.Position - 1;
+                    }
+                    if (matched == marker.Length) {
+                        return position;
+                    }
+                } else if (matched > 0) {
+                    matched = 0;
+                    position = -1;
+                    continue;
+                }
+                value = source.Read();
+            }
+            return position;
+        }
+    }
+
+    [Fact]
+    public void ObjectsOfDamagedFilesAreFoundAsByteByByte() {
+        var parts = new[] {
+            "1 0 obj",
+            "23 0 obj",
+            " 7 1 obj",
+            "4  0 obj",
+            "5 0  obj",
+            "x obj",
+            "obj",
+            "6 x obj",
+            "\nendobj",
+            "endobj",
+            "endo",
+            "end",
+            "e",
+            "\n",
+            " ",
+            "<</A 1>>",
+            "stream",
+            "99",
+        };
+        var random = new Random(5);
+        var withObjects = 0;
+        for (var round = 0; round < 3000; round++) {
+            var text = new StringBuilder("%PDF-1");
+            text.Append(new string(' ', random.Next(20) == 0 ? 8170 : 0));
+            for (var part = random.Next(14); part >= 0; part--) {
+                text.Append(parts[random.Next(parts.Length)]);
+            }
+            var data = Encoding.Latin1.GetBytes(text.ToString());
+            using var source = new RandomAccessReadBuffer(data);
+            var expected = Search(text.ToString());
+            withObjects += expected.Count > 0 ? 1 : 0;
+
+            var actual = new BruteForceParser(source, null).BFCOSObjectOffsets;
+
+            Assert.Equal(
+                expected
+                    .OrderBy(entry => entry.Value)
+                    .Select(entry => (entry.Key.Number, entry.Key.Generation, entry.Value)),
+                actual
+                    .OrderBy(entry => entry.Value)
+                    .Select(entry => (entry.Key.Number, entry.Key.Generation, entry.Value))
+            );
+        }
+        Assert.True(withObjects > 500);
+
+        static Dictionary<(long Number, int Generation), long> Search(string text) {
+            var offsets = new Dictionary<(long, int), long>();
+            (long Number, int Generation, long Offset)? last = null;
+            var ended = false;
+            for (var at = 6; at < text.Length; ) {
+                var letter = text[at++];
+                if (letter is ' ' or '\n' && Follows(at, "obj")) {
+                    var start = at - 2;
+                    if (!char.IsAsciiDigit(text[start]) || text[start - 1] is not (' ' or '\n')) {
+                        continue;
+                    }
+                    var generation = text[start--] - '0';
+                    while (start > 6 && text[start] is ' ' or '\n' && start > 6) {
+                        start--;
+                    }
+                    var end = start;
+                    while (start > 6 && char.IsAsciiDigit(text[start])) {
+                        start--;
+                    }
+                    if (start < end) {
+                        if (last is { } previous) {
+                            offsets[(previous.Number, previous.Generation)] = previous.Offset;
+                        }
+                        var digits =
+                            new string(text[(start + 1)..].TakeWhile(char.IsAsciiDigit).ToArray());
+                        last = (
+                            long.Parse(digits, CultureInfo.InvariantCulture),
+                            generation,
+                            start + 1
+                        );
+                        ended = false;
+                    }
+                } else if (letter == 'e' && Follows(at, "ndo")) {
+                    ended |= at + 3 == text.Length || Follows(at + 3, "bj");
+                }
+            }
+            if (ended && last is { } final) {
+                offsets[(final.Number, final.Generation)] = final.Offset;
+            }
+            return offsets;
+
+            bool Follows(int at, string expected) =>
+                string.CompareOrdinal(text, at, expected, 0, expected.Length) == 0;
+        }
+    }
+
+    [Theory]
+    [InlineData("1 2 3 4 5 3 1 roll", new[] { 1f, 2, 5, 3, 4 })]
+    [InlineData("1 2 3 4 5 3 -1 roll", new[] { 1f, 2, 4, 5, 3 })]
+    [InlineData("1 2 3 4 5 5 2 roll", new[] { 4f, 5, 1, 2, 3 })]
+    [InlineData("1 2 3 4 5 2 3 roll", new[] { 1f, 2, 3, 4, 5 })] // as Java: more places than values
+    [InlineData("1 2 3 2 copy", new[] { 1f, 2, 3, 2, 3 })]
+    [InlineData("1 2 3 2 index", new[] { 1f, 2, 3, 1 })]
+    [InlineData("1 2 exch dup", new[] { 2f, 1, 1 })]
+    [InlineData("2147483647 1 add", new[] { 2147483648f })]
+    [InlineData("7 2 idiv 7.9 cvi", new[] { 3f, 7 })]
+    public void CalculatorFunctionsMoveTheirValues(string code, float[] expected) {
+        var stream = new COSStream();
+        stream.SetItem(COSName.FunctionType, COSInteger.Get(4));
+        stream.SetItem(COSName.Domain, new COSArray());
+        var range = new COSArray();
+        foreach (var _ in expected) {
+            range.Add(new COSFloat(-3e9f));
+            range.Add(new COSFloat(3e9f));
+        }
+        stream.SetItem(COSName.Range, range);
+        using (var output = stream.CreateOutputStream()) {
+            output.Write(Encoding.ASCII.GetBytes("{" + code + "}"));
+        }
+        var function = PDFunction.Create(stream);
+
+        Assert.Equal(expected, function.Eval([]));
+        // The stack is used again.
+        Assert.Equal(expected, function.Eval([]));
     }
 }

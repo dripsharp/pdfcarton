@@ -156,7 +156,7 @@ public class ContentStreamWriter {
                                         0,
                                         COSWriter.DictOpen.Length
                                     );
-                                    foreach (var entry in obj.EntrySet()) {
+                                    foreach (var entry in obj.Items) {
                                         if (entry.Value != null) {
                                             WriteObject(entry.Key);
                                             WriteObject(entry.Value);

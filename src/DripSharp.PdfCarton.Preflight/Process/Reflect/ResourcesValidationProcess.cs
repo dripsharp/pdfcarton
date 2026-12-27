@@ -143,7 +143,7 @@ public class ResourcesValidationProcess : AbstractProcess {
         if (mapOfXObj == null) {
             return;
         }
-        foreach (var entry in mapOfXObj.EntrySet()) {
+        foreach (var entry in mapOfXObj.Items) {
             var xobj = entry.Value;
             if (xobj is COSObject) {
                 xobj = ((COSObject)xobj).GetObject();

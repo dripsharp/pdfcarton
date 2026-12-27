@@ -54,7 +54,8 @@ public class COSIncrement : IEnumerable<COSBase> {
             Add(dictionary);
         }
         bool childDemandsParentUpdate = false;
-        foreach (var entry in dictionary.Values) {
+        foreach (var item in dictionary.Items) {
+            var entry = item.Value;
             if (entry is not ICOSUpdateInfo || Contains(entry)) {
                 continue;
             }
