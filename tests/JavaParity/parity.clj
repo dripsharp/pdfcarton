@@ -21,7 +21,7 @@
 (def lib (fs/path target "lib"))
 (def classes (fs/path target "classes"))
 (def test-fonts
-  (fs/path here "../DripSharp.PdfCarton.Tests/Fixtures/modules/fontbox/target/fonts"))
+  (fs/path here "../DripSharp.PdfCarton.Tests/Fixtures/modules/fontbox/fonts"))
 (def os (condp #(str/includes? %2 %1) (str/lower-case (System/getProperty "os.name"))
           "win" :windows, "mac" :macos, :linux))
 

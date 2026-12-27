@@ -74,8 +74,8 @@ using System.Text;
 using DripSharp.PdfCarton;
 using DripSharp.PdfCarton.Fonts.Util;
 using DripSharp.PdfCarton.IO;
-using DripSharp.PdfCarton.Pdmodel;
-using DripSharp.PdfCarton.Pdmodel.Common;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.Preflight;
 using DripSharp.PdfCarton.Preflight.Parser;
 using DripSharp.PdfCarton.Xmp.Xml;
@@ -104,17 +104,17 @@ Require(
     typeof(PreflightParser).Assembly.GetName().Name == "DripSharp.PdfCarton.Preflight",
     "Bundled Preflight assembly did not load.");
 
-using (var input = new RandomAccessReadBuffer(new sbyte[] { 1, -2, 3, 4 }))
+using (var input = new RandomAccessReadBuffer(new byte[] { 1, 254, 3, 4 }))
 {
     Require(input.Read() == 1, "IO initial read behavior failed.");
     Require(input.Read() == 254, "IO unsigned read behavior failed.");
     input.Seek(2);
-    using RandomAccessRead view = input.CreateView(2, 2);
+    using IRandomAccessRead view = input.CreateView(2, 2);
     Require(view.Read() == 3 && view.Read() == 4, "IO view behavior failed.");
 }
 
 var bounds = new BoundingBox(1, 2, 6, 10);
-Require(bounds.GetWidth() == 5 && bounds.GetHeight() == 8, "Fonts geometry failed.");
+Require(bounds.Width == 5 && bounds.Height == 8, "Fonts geometry failed.");
 Require(bounds.Contains(3, 4) && !bounds.Contains(7, 4), "Fonts containment failed.");
 
 const string xmp = """
@@ -131,7 +131,7 @@ const string xmp = """
 var metadata = new DomXmpParser().Parse(
     new MemoryStream(Encoding.UTF8.GetBytes(xmp)));
 Require(
-    metadata.GetDublinCoreSchema()!.GetTitle("x-default") == "PdfCarton package consumer",
+    metadata.DublinCoreSchema!.GetTitle("x-default") == "PdfCarton package consumer",
     "Xmp parse behavior failed.");
 
 string file = Path.Combine(
@@ -140,16 +140,16 @@ try
 {
     using (var document = new PDDocument())
     {
-        document.GetDocumentInformation().SetTitle("PdfCarton package consumer");
+        document.DocumentInformation.Title = "PdfCarton package consumer";
         document.AddPage(new PDPage(PDRectangle.A4));
         document.Save(file);
     }
 
     using (var reopened = Loader.LoadPDF(new FileInfo(file)))
     {
-        Require(reopened.GetNumberOfPages() == 1, "PdfCarton page behavior failed.");
+        Require(reopened.NumberOfPages == 1, "PdfCarton page behavior failed.");
         Require(
-            reopened.GetDocumentInformation().GetTitle() == "PdfCarton package consumer",
+            reopened.DocumentInformation.Title == "PdfCarton package consumer",
             "PdfCarton metadata behavior failed.");
     }
 
@@ -157,10 +157,10 @@ try
     using (var document = (PreflightDocument)new PreflightParser(preflightInput).Parse())
     {
         ValidationResult result = document.Validate();
-        Require(!result.IsValid(), "Preflight accepted an ordinary PDF as PDF/A.");
-        Require(result.GetErrorsList().Count > 0, "Preflight returned no validation errors.");
+        Require(!result.IsValid, "Preflight accepted an ordinary PDF as PDF/A.");
+        Require(result.ErrorsList.Count > 0, "Preflight returned no validation errors.");
     }
-    Require(preflightInput.IsClosed(), "Preflight did not close its input.");
+    Require(preflightInput.IsClosed, "Preflight did not close its input.");
 }
 finally
 {

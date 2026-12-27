@@ -7,9 +7,9 @@ using System.Runtime.ExceptionServices;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Fonts.Cff;
 using DripSharp.PdfCarton.IO;
-using DripSharp.PdfCarton.Multipdf;
-using DripSharp.PdfCarton.Pdfwriter.Compress;
-using DripSharp.PdfCarton.Pdmodel;
+using DripSharp.PdfCarton.MultiPdf;
+using DripSharp.PdfCarton.PdfWriter.Compress;
+using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using SkiaSharp;
@@ -24,16 +24,14 @@ namespace DripSharp.PdfCarton.Tests;
 /// one twice, which use the next one twice, and so on.
 /// AttackFileTests has the ones that ask for too much memory.
 /// </summary>
-public sealed class HostileFileTests : IDisposable
-{
+public sealed class HostileFileTests : IDisposable {
     // Each of these takes a second or two at most. This leaves room for a slow machine.
-    private const int Seconds = 60;
+    const int Seconds = 60;
 
-    private const string Font = "/Font<</F<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>>>";
-    private const string Form = "/Type/XObject/Subtype/Form/BBox[0 0 100 100]";
+    const string Font = "/Font<</F<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>>>";
+    const string Form = "/Type/XObject/Subtype/Form/BBox[0 0 100 100]";
 
-    public void Dispose()
-    {
+    public void Dispose() {
         PdfCartonSettings.MaxPageTime = PdfCartonSettings.DefaultMaxPageTime;
         PdfCartonSettings.MaxPageCharacters = PdfCartonSettings.DefaultMaxPageCharacters;
     }
@@ -49,21 +47,22 @@ public sealed class HostileFileTests : IDisposable
     [InlineData("annotation with forms used twice")]
     [InlineData("objects used twice")]
     [InlineData("array that contains itself")]
-    public void EveryStepEnds(string attack)
-    {
+    public void EveryStepEnds(string attack) {
         PdfCartonSettings.MaxPageTime = null;
         var pdf = Build(attack);
         Assert.InRange(pdf.Length, 1, 1 << 20);
 
-        Within(Seconds, () =>
-        {
-            using var document = Load(pdf);
-            TryRead(() => new PDFTextStripper().GetText(document));
-            TryRead(() => new PDFRenderer(document).RenderImage(0));
-            document.Save(new MemoryStream());
-            using var again = Load(pdf);
-            again.Save(new MemoryStream(), CompressParameters.NoCompression);
-        });
+        Within(
+            Seconds,
+            () => {
+                using var document = Load(pdf);
+                TryRead(() => new PDFTextStripper().GetText(document));
+                TryRead(() => new PDFRenderer(document).RenderImage(0));
+                document.Save(new MemoryStream());
+                using var again = Load(pdf);
+                again.Save(new MemoryStream(), CompressParameters.NoCompression);
+            }
+        );
     }
 
     [Theory]
@@ -76,35 +75,44 @@ public sealed class HostileFileTests : IDisposable
     [InlineData("mesh with corners a billion points away", false)]
     [InlineData("a million fills of the page", false)]
     [InlineData("function of 26 values", false)]
-    public void APageEndsWhenItsTimeIsUp(string attack, bool hasText)
-    {
+    public void APageEndsWhenItsTimeIsUp(string attack, bool hasText) {
         PdfCartonSettings.MaxPageTime = TimeSpan.FromSeconds(0.2);
         var pdf = Build(attack);
         Assert.InRange(pdf.Length, 1, 1 << 20);
 
-        Within(Seconds, () =>
-        {
-            using var document = Load(pdf);
-            var error = Assert.ThrowsAny<IOException>(() => new PDFRenderer(document).RenderImage(0));
-            Assert.Equal("Page took longer than the limit of 0.2 seconds; raise PdfCartonSettings.MaxPageTime to allow it.",
-                error.Message);
-            if (hasText)
-                Assert.Equal(error.Message,
-                    Assert.ThrowsAny<IOException>(() => new PDFTextStripper().GetText(document)).Message);
-        });
+        Within(
+            Seconds,
+            () => {
+                using var document = Load(pdf);
+                var error =
+                    Assert.ThrowsAny<IOException>(() => new PDFRenderer(document).RenderImage(0));
+                Assert.Equal(
+                    "Page took longer than the limit of 0.2 seconds; raise PdfCartonSettings.MaxPageTime to allow it.",
+                    error.Message
+                );
+                if (hasText) {
+                    Assert.Equal(
+                        error.Message,
+                        Assert
+                            .ThrowsAny<IOException>(() => new PDFTextStripper().GetText(document))
+                            .Message
+                    );
+                }
+            }
+        );
     }
 
     [Fact]
-    public void EveryPageGetsTheWholeTime()
-    {
+    public void EveryPageGetsTheWholeTime() {
         PdfCartonSettings.MaxPageTime = TimeSpan.FromSeconds(0.5);
         using var slow = Load(Build("forms used twice"));
-        using var quick = Load(Pdf("/MediaBox[0 0 100 100]", "4 0 R", Stream("", Bytes("1 0 0 rg 0 0 100 100 re f"))));
+        using var quick = Load(
+            Pdf("/MediaBox[0 0 100 100]", "4 0 R", Stream("", Bytes("1 0 0 rg 0 0 100 100 re f")))
+        );
         var renderer = new PDFRenderer(quick);
 
         Assert.ThrowsAny<IOException>(() => new PDFRenderer(slow).RenderImage(0));
-        for (var watch = Stopwatch.StartNew(); watch.ElapsedMilliseconds < 700;)
-        {
+        for (var watch = Stopwatch.StartNew(); watch.ElapsedMilliseconds < 700; ) {
             using var page = renderer.RenderImage(0).ToSKBitmap();
             Assert.Equal(SKColors.Red, page.GetPixel(50, 50));
         }
@@ -113,9 +121,10 @@ public sealed class HostileFileTests : IDisposable
     [Theory]
     [InlineData("BT /F 9 Tf (abcde) Tj (fghij) Tj ET", 10)]
     [InlineData("BT /F 9 Tf /Span <</ActualText(abcdefghijkl)>> BDC (a) Tj EMC ET", 13)]
-    public void TheCharactersOfAPageAreLimited(string contents, int characters)
-    {
-        using var document = Load(Pdf($"/MediaBox[0 0 100 100]/Resources<<{Font}>>", "4 0 R", Stream("", Bytes(contents))));
+    public void TheCharactersOfAPageAreLimited(string contents, int characters) {
+        using var document = Load(
+            Pdf($"/MediaBox[0 0 100 100]/Resources<<{Font}>>", "4 0 R", Stream("", Bytes(contents)))
+        );
 
         PdfCartonSettings.MaxPageCharacters = characters;
         Assert.StartsWith("abcde", new PDFTextStripper().GetText(document));
@@ -128,24 +137,31 @@ public sealed class HostileFileTests : IDisposable
 
     // Each stream without an end was searched for up to the end of the file.
     [Fact]
-    public void StreamsWithoutAnEndLoadInLinearTime()
-    {
+    public void StreamsWithoutAnEndLoadInLinearTime() {
         const int count = 200_000;
         var pages = Enumerable.Range(3, count);
-        var pdf = Bytes("%PDF-1.7\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids["
-            + string.Concat(pages.Select(page => $"{page} 0 R ")) + "]>>endobj\n"
-            + string.Concat(pages.Select(page => $"{page} 0 obj<</Type/Page>>stream\n")));
+        var pdf = Bytes(
+            "%PDF-1.7\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids["
+                + string.Concat(pages.Select(page => $"{page} 0 R "))
+                + "]>>endobj\n"
+                + string.Concat(pages.Select(page => $"{page} 0 obj<</Type/Page>>stream\n"))
+        );
 
         Within(Seconds, () => TryRead(() => Load(pdf).Dispose()));
     }
 
     [Fact]
-    public void ACrossReferenceStreamWithEmptyEntriesEnds()
-    {
-        var start = "%PDF-1.7\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\n";
-        byte[] pdf = [.. Bytes(start + "3 0 obj "),
-            .. Stream("/Type/XRef/Size 2000000000/Index[0 2000000000]/W[0 0 0]/Root 1 0 R", new byte[30]),
-            .. Bytes($"\nendobj\nstartxref\n{start.Length}\n%%EOF")];
+    public void ACrossReferenceStreamWithEmptyEntriesEnds() {
+        var start =
+            "%PDF-1.7\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\n";
+        byte[] pdf = [
+            .. Bytes(start + "3 0 obj "),
+            .. Stream(
+                "/Type/XRef/Size 2000000000/Index[0 2000000000]/W[0 0 0]/Root 1 0 R",
+                new byte[30]
+            ),
+            .. Bytes($"\nendobj\nstartxref\n{start.Length}\n%%EOF"),
+        ];
 
         Within(Seconds, () => TryRead(() => Load(pdf).Dispose()));
     }
@@ -153,42 +169,60 @@ public sealed class HostileFileTests : IDisposable
     [Theory]
     [InlineData(1, "0<</S/D>>2000000000<</S/D>>")]
     [InlineData(40, "0<</S/D>>")]
-    public void PageLabelsAreReadForPagesThatExist(int depth, string labels)
-    {
-        var tree = Doubled(depth, 4, next => Bytes(next == 0
-            ? $"<</Limits[0 0]/Nums[{labels}]>>" : $"<</Limits[0 0]/Kids[{next} 0 R {next} 0 R]>>"));
+    public void PageLabelsAreReadForPagesThatExist(int depth, string labels) {
+        var tree = Doubled(
+            depth,
+            4,
+            next => Bytes(
+                next == 0
+                    ? $"<</Limits[0 0]/Nums[{labels}]>>"
+                    : $"<</Limits[0 0]/Kids[{next} 0 R {next} 0 R]>>"
+            )
+        );
 
-        Within(Seconds, () =>
-        {
-            using var document = Load(Pdf("/MediaBox[0 0 9 9]/PieceInfo 4 0 R", "null", tree));
-            var catalog = document.GetDocumentCatalog();
-            catalog.GetCOSObject().SetItem(COSName.PageLabels,
-                document.GetPage(0).GetCOSObject().GetDictionaryObject(COSName.GetPDFName("PieceInfo")));
-            Assert.Equal(["1"], catalog.GetPageLabels().GetLabelsByPageIndices());
-        });
+        Within(
+            Seconds,
+            () => {
+                using var document = Load(Pdf("/MediaBox[0 0 9 9]/PieceInfo 4 0 R", "null", tree));
+                var catalog = document.DocumentCatalog;
+                catalog.COSObject.SetItem(
+                    COSName.PageLabels,
+                    document
+                        .GetPage(0)
+                        .COSObject.GetDictionaryObject(COSName.GetPDFName("PieceInfo"))
+                );
+                Assert.Equal(["1"], catalog.PageLabels.GetLabelsByPageIndices());
+            }
+        );
     }
 
     // Subroutine n calls n + 1 twice, 60 times over.
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
-    public void GlyphProgramsEnd(bool type2)
-    {
+    public void GlyphProgramsEnd(bool type2) {
         const int depth = 60;
         // One byte holds -107 to 107. Type 2 adds a bias of 107 to the numbers of subroutines.
-        sbyte Number(int value) => unchecked((sbyte)(value + 139 - (type2 ? 107 : 0)));
-        var subroutines = Enumerable.Range(1, depth)
-            .Select(next => next == depth ? [11] : new[] { Number(next), (sbyte)10, Number(next), (sbyte)10, (sbyte)11 })
+        byte Number(int value) => (byte)(value + 139 - (type2 ? 107 : 0));
+        var subroutines = Enumerable
+            .Range(1, depth)
+            .Select(next => next == depth
+                ? [11]
+                : new[] { Number(next), (byte)10, Number(next), (byte)10, (byte)11 }
+            )
             .ToArray();
-        sbyte[] glyph = [Number(0), 10, 14];
+        byte[] glyph = [Number(0), 10, 14];
 
-        Within(Seconds, () => TryRead(() =>
-        {
-            if (type2)
-                new Type2CharStringParser("X").Parse(glyph, [], subroutines, "a");
-            else
-                new Type1CharStringParser("X").Parse(glyph, subroutines.ToList(), "a");
-        }));
+        Within(
+            Seconds,
+            () => TryRead(() => {
+                if (type2) {
+                    new Type2CharStringParser("X").Parse(glyph, [], subroutines, "a");
+                } else {
+                    new Type1CharStringParser("X").Parse(glyph, subroutines.ToList(), "a");
+                }
+            })
+        );
     }
 
     // The page leads to these, so they are copied along with it.
@@ -196,182 +230,330 @@ public sealed class HostileFileTests : IDisposable
     [InlineData("objects used twice")]
     [InlineData("arrays used twice")]
     [InlineData("array that contains itself")]
-    public void MergedAndSplitFilesStaySmall(string attack)
-    {
+    public void MergedAndSplitFilesStaySmall(string attack) {
         var pdf = Build(attack);
 
-        Within(Seconds, () =>
-        {
-            using var merged = new MemoryStream();
-            var merger = new PDFMergerUtility();
-            merger.AddSource(new RandomAccessReadBuffer((sbyte[])(Array)pdf));
-            merger.AddSource(new RandomAccessReadBuffer((sbyte[])(Array)pdf));
-            merger.SetDestinationStream(merged);
-            merger.MergeDocuments(null!);
-            Assert.InRange(merged.Length, 1, 100_000);
+        Within(
+            Seconds,
+            () => {
+                using var merged = new MemoryStream();
+                var merger = new PDFMergerUtility();
+                merger.AddSource(new RandomAccessReadBuffer(pdf));
+                merger.AddSource(new RandomAccessReadBuffer(pdf));
+                merger.DestinationStream = merged;
+                merger.MergeDocuments(null!);
+                Assert.InRange(merged.Length, 1, 100_000);
 
-            using var document = Load(pdf);
-            foreach (var part in new Splitter().Split(document))
-            {
-                using var saved = new MemoryStream();
-                part.Save(saved);
-                part.Dispose();
-                Assert.InRange(saved.Length, 1, 100_000);
+                using var document = Load(pdf);
+                foreach (var part in new Splitter().Split(document)) {
+                    using var saved = new MemoryStream();
+                    part.Save(saved);
+                    part.Dispose();
+                    Assert.InRange(saved.Length, 1, 100_000);
+                }
             }
-        });
+        );
     }
 
     // Finding out whether an object was queued went through all queued ones.
     [Fact]
-    public void ManyObjectsAreSavedInLinearTime()
-    {
+    public void ManyObjectsAreSavedInLinearTime() {
         const int count = 150_000;
-        var pdf = Pdf("/MediaBox[0 0 9 9]/PieceInfo 4 0 R", "null",
-            [Bytes("[" + string.Concat(Enumerable.Range(5, count).Select(number => $"{number} 0 R ")) + "]"),
-                .. Enumerable.Repeat(Bytes("<<>>"), count)]);
+        var pdf = Pdf(
+            "/MediaBox[0 0 9 9]/PieceInfo 4 0 R",
+            "null",
+            [
+                Bytes(
+                    "["
+                        + string.Concat(
+                            Enumerable.Range(5, count).Select(number => $"{number} 0 R ")
+                        )
+                        + "]"
+                ),
+                .. Enumerable.Repeat(Bytes("<<>>"), count),
+            ]
+        );
 
-        Within(Seconds, () =>
-        {
-            using var document = Load(pdf);
-            document.Save(new MemoryStream(), CompressParameters.NoCompression);
-        });
+        Within(
+            Seconds,
+            () => {
+                using var document = Load(pdf);
+                document.Save(new MemoryStream(), CompressParameters.NoCompression);
+            }
+        );
     }
 
-    private static byte[] Build(string attack)
-    {
-        switch (attack)
-        {
+    static byte[] Build(string attack) {
+        switch (attack) {
             case "mesh of type 6 with no bits" or "mesh of type 7 with no bits":
                 return Mesh(attack[13] - '0', 0, "0 100 0 100", new byte[300]);
             case "mesh with corners a billion points away":
-                return Mesh(4, 8, "-1000000000 1000000000 -1000000000 1000000000",
-                    [.. Enumerable.Range(0, 3000).Select(i => i % 4 == 0 ? (byte)0 : (byte)(i * 7919 >> 3))]);
+                return Mesh(
+                    4,
+                    8,
+                    "-1000000000 1000000000 -1000000000 1000000000",
+                    [
+                        .. Enumerable
+                            .Range(0, 3000)
+                            .Select(i => i % 4 == 0 ? (byte)0 : (byte)(i * 7919 >> 3)),
+                    ]
+                );
             case "optional content that contains itself":
                 return Marked("<</Type/OCMD/OCGs[4 0 R]>>");
             case "optional content used twice":
-                return Marked("<</Type/OCMD/OCGs[5 0 R]>>", Doubled(60, 5, next => Bytes(next == 0
-                    ? "<</Type/OCG/Name(x)>>" : $"<</Type/OCMD/OCGs[{next} 0 R {next} 0 R]>>")));
+                return Marked(
+                    "<</Type/OCMD/OCGs[5 0 R]>>",
+                    Doubled(
+                        60,
+                        5,
+                        next => Bytes(
+                            next == 0
+                                ? "<</Type/OCG/Name(x)>>"
+                                : $"<</Type/OCMD/OCGs[{next} 0 R {next} 0 R]>>"
+                        )
+                    )
+                );
             case "optional content expressions used twice":
-                return Marked("<</Type/OCMD/VE 5 0 R>>", Doubled(60, 5, next => Bytes(next == 0
-                    ? "[/And]" : $"[/And {next} 0 R {next} 0 R]")));
+                return Marked(
+                    "<</Type/OCMD/VE 5 0 R>>",
+                    Doubled(
+                        60,
+                        5,
+                        next => Bytes(next == 0 ? "[/And]" : $"[/And {next} 0 R {next} 0 R]")
+                    )
+                );
             case "sampled function of 1000x1000x1000":
-                return Page("/C cs .5 .5 .5 scn 0 0 100 100 re f",
+                return Page(
+                    "/C cs .5 .5 .5 scn 0 0 100 100 re f",
                     "/ColorSpace<</C[/DeviceN[/a/b/c]/DeviceGray 4 0 R]>>",
-                    Stream("/FunctionType 0/Domain[0 1 0 1 0 1]/Range[0 1]/Size[1000 1000 1000]/BitsPerSample 8", new byte[100]));
+                    Stream(
+                        "/FunctionType 0/Domain[0 1 0 1 0 1]/Range[0 1]/Size[1000 1000 1000]/BitsPerSample 8",
+                        new byte[100]
+                    )
+                );
             case "function of 26 values":
-                return Page($"/C cs {Repeat(".5 ", 26)}scn 0 0 100 100 re f",
+                return Page(
+                    $"/C cs {Repeat(".5 ", 26)}scn 0 0 100 100 re f",
                     $"/ColorSpace<</C[/DeviceN[{string.Concat(Enumerable.Range(0, 26).Select(i => $"/c{i}"))}]/DeviceGray 4 0 R]>>",
-                    Stream($"/FunctionType 0/Domain[{Repeat("0 1 ", 26)}]/Range[0 1]/Size[{Repeat("2 ", 26)}]/BitsPerSample 1", new byte[100]));
+                    Stream(
+                        $"/FunctionType 0/Domain[{Repeat("0 1 ", 26)}]/Range[0 1]/Size[{Repeat("2 ", 26)}]/BitsPerSample 1",
+                        new byte[100]
+                    )
+                );
             case "widths for two billion characters":
                 return Composite("/W[0 2000000000 500]", "/Identity-H");
             case "character map with 1.3 billion entries":
-                return Composite("", "/Identity-H/ToUnicode 5 0 R", Deflated("/CIDInit /ProcSet findresource begin begincmap "
-                    + "1 begincodespacerange <0000> <FFFF> endcodespacerange "
-                    + Repeat("1 beginbfrange <0000> <FFFF> <0041> endbfrange ", 20_000) + "endcmap end"));
+                return Composite(
+                    "",
+                    "/Identity-H/ToUnicode 5 0 R",
+                    Deflated(
+                        "/CIDInit /ProcSet findresource begin begincmap "
+                            + "1 begincodespacerange <0000> <FFFF> endcodespacerange "
+                            + Repeat("1 beginbfrange <0000> <FFFF> <0041> endbfrange ", 20_000)
+                            + "endcmap end"
+                    )
+                );
             case "forms used twice":
-                return Page("/X Do", "/XObject<</X 4 0 R>>", Doubled(40, 4, next => next == 0
-                    ? Stream(Form, Bytes("0 0 9 9 re f"))
-                    : Stream($"{Form}/Resources<</XObject<</X {next} 0 R>>>>", Bytes("/X Do /X Do"))));
+                return Page(
+                    "/X Do",
+                    "/XObject<</X 4 0 R>>",
+                    Doubled(
+                        40,
+                        4,
+                        next => next == 0
+                            ? Stream(Form, Bytes("0 0 9 9 re f"))
+                            : Stream(
+                                $"{Form}/Resources<</XObject<</X {next} 0 R>>>>",
+                                Bytes("/X Do /X Do")
+                            )
+                    )
+                );
             case "transparency groups used twice":
-                return Page("/X Do", "/XObject<</X 4 0 R>>", Doubled(40, 4, next => next == 0
-                    ? Stream(Form + "/Group<</S/Transparency>>", Bytes("0 0 9 9 re f"))
-                    : Stream($"{Form}/Group<</S/Transparency>>/Resources<</XObject<</X {next} 0 R>>>>", Bytes("/X Do /X Do"))));
+                return Page(
+                    "/X Do",
+                    "/XObject<</X 4 0 R>>",
+                    Doubled(
+                        40,
+                        4,
+                        next => next == 0
+                            ? Stream(Form + "/Group<</S/Transparency>>", Bytes("0 0 9 9 re f"))
+                            : Stream(
+                                $"{Form}/Group<</S/Transparency>>/Resources<</XObject<</X {next} 0 R>>>>",
+                                Bytes("/X Do /X Do")
+                            )
+                    )
+                );
             case "annotation with forms used twice":
                 // An annotation that stays upright on a turned page is searched for transparency first.
-                return Pdf("/MediaBox[0 0 100 100]/Rotate 90/Annots[<</Subtype/Square/F 16/Rect[0 0 100 100]/AP<</N 4 0 R>>>>]", "null",
-                    Doubled(60, 4, next => Stream(next == 0
-                        ? Form : $"{Form}/Resources<</XObject<</X {next} 0 R/Y {next} 0 R>>>>", Bytes("0 0 9 9 re f"))));
+                return Pdf(
+                    "/MediaBox[0 0 100 100]/Rotate 90/Annots[<</Subtype/Square/F 16/Rect[0 0 100 100]/AP<</N 4 0 R>>>>]",
+                    "null",
+                    Doubled(
+                        60,
+                        4,
+                        next => Stream(
+                            next == 0
+                                ? Form
+                                : $"{Form}/Resources<</XObject<</X {next} 0 R/Y {next} 0 R>>>>",
+                            Bytes("0 0 9 9 re f")
+                        )
+                    )
+                );
             case "glyphs that draw the next font twice":
-                return Page("BT /F 9 Tf (aa) Tj ET", "/Font<</F 4 0 R>>",
-                    [.. Enumerable.Range(0, 30).SelectMany(i => (byte[][])[
-                        Bytes("<</Type/Font/Subtype/Type3/FontBBox[0 0 1000 1000]/FontMatrix[.001 0 0 .001 0 0]/FirstChar 97/LastChar 97"
-                            + $"/Widths[1000]/Encoding<</Differences[97/a]>>/CharProcs<</a {5 + 2 * i} 0 R>>/Resources<<"
-                            + (i == 29 ? "" : $"/Font<</F {6 + 2 * i} 0 R>>") + ">>>>"),
-                        Stream("", Bytes("1000 0 d0 " + (i == 29 ? "0 0 9 9 re f" : "BT /F 9 Tf (aa) Tj ET")))])]);
+                return Page(
+                    "BT /F 9 Tf (aa) Tj ET",
+                    "/Font<</F 4 0 R>>",
+                    [
+                        .. Enumerable
+                            .Range(0, 30)
+                            .SelectMany(i => (byte[][])
+                                    [
+                                        Bytes(
+                                            "<</Type/Font/Subtype/Type3/FontBBox[0 0 1000 1000]/FontMatrix[.001 0 0 .001 0 0]/FirstChar 97/LastChar 97"
+                                                + $"/Widths[1000]/Encoding<</Differences[97/a]>>/CharProcs<</a {5 + 2 * i} 0 R>>/Resources<<"
+                                                + (i == 29 ? "" : $"/Font<</F {6 + 2 * i} 0 R>>")
+                                                + ">>>>"
+                                        ),
+                                        Stream(
+                                            "",
+                                            Bytes(
+                                                "1000 0 d0 "
+                                                    + (i == 29
+                                                            ? "0 0 9 9 re f"
+                                                            : "BT /F 9 Tf (aa) Tj ET"
+                                                    )
+                                            )
+                                        ),
+                                    ]
+                            ),
+                    ]
+                );
             case "clips with thousands of crossings":
-                return Contents(Repeat("0 0 m " + string.Concat(Enumerable.Range(0, 2000).Select(
-                    i => $"{i * 7919 % 100} {i * 104729 % 100} l ")) + "h W n ", 10) + "0 0 100 100 re f");
+                return Contents(
+                    Repeat(
+                            "0 0 m "
+                                + string.Concat(
+                                    Enumerable
+                                        .Range(0, 2000)
+                                        .Select(i => $"{i * 7919 % 100} {i * 104729 % 100} l ")
+                                )
+                                + "h W n ",
+                            10
+                        ) + "0 0 100 100 re f"
+                );
             case "a million fills of the page":
                 return Contents(Repeat("0 0 100 100 re f ", 1_000_000));
             case "objects used twice":
-                return Pdf("/MediaBox[0 0 100 100]/PieceInfo 4 0 R", "null", Doubled(60, 4, next => Bytes(next == 0
-                    ? "<<>>" : $"<</Kids[{next} 0 R {next} 0 R]/A {next} 0 R/B {next} 0 R>>")));
+                return Pdf(
+                    "/MediaBox[0 0 100 100]/PieceInfo 4 0 R",
+                    "null",
+                    Doubled(
+                        60,
+                        4,
+                        next => Bytes(
+                            next == 0
+                                ? "<<>>"
+                                : $"<</Kids[{next} 0 R {next} 0 R]/A {next} 0 R/B {next} 0 R>>"
+                        )
+                    )
+                );
             case "arrays used twice":
-                return Pdf("/MediaBox[0 0 100 100]/PieceInfo<</A 4 0 R>>", "null", Doubled(60, 4, next => Bytes(next == 0
-                    ? "[]" : $"[{next} 0 R {next} 0 R]")));
+                return Pdf(
+                    "/MediaBox[0 0 100 100]/PieceInfo<</A 4 0 R>>",
+                    "null",
+                    Doubled(60, 4, next => Bytes(next == 0 ? "[]" : $"[{next} 0 R {next} 0 R]"))
+                );
             case "array that contains itself":
-                return Pdf("/MediaBox[0 0 100 100]/PieceInfo<</A 4 0 R>>", "null", Bytes("[4 0 R[4 0 R]]"));
+                return Pdf(
+                    "/MediaBox[0 0 100 100]/PieceInfo<</A 4 0 R>>",
+                    "null",
+                    Bytes("[4 0 R[4 0 R]]")
+                );
             default:
                 throw new ArgumentOutOfRangeException(nameof(attack));
         }
     }
 
     /// <summary>So many objects from the given number on, each made with the number of the next, or 0 for the last.</summary>
-    private static byte[][] Doubled(int count, int first, Func<int, byte[]> make) =>
-        [.. Enumerable.Range(1, count).Select(i => make(i == count ? 0 : first + i))];
+    static byte[][] Doubled(int count, int first, Func<int, byte[]> make) => [
+        .. Enumerable.Range(1, count).Select(i => make(i == count ? 0 : first + i)),
+    ];
 
-    private static byte[] Page(string contents, string resources, params byte[][] objects) =>
-        Pdf($"/MediaBox[0 0 100 100]/Resources<<{resources}>>", $"{4 + objects.Length} 0 R", [.. objects, Deflated(contents)]);
+    static byte[] Page(string contents, string resources, params byte[][] objects) => Pdf(
+        $"/MediaBox[0 0 100 100]/Resources<<{resources}>>",
+        $"{4 + objects.Length} 0 R",
+        [.. objects, Deflated(contents)]
+    );
 
-    private static byte[] Contents(string contents) => Page(contents, "");
+    static byte[] Contents(string contents) => Page(contents, "");
 
-    private static byte[] Mesh(int type, int bits, string decode, byte[] data) =>
-        Page("/S sh", "/Shading<</S 4 0 R>>", Stream(
+    static byte[] Mesh(int type, int bits, string decode, byte[] data) => Page(
+        "/S sh",
+        "/Shading<</S 4 0 R>>",
+        Stream(
             $"/ShadingType {type}/VerticesPerRow 2/ColorSpace/DeviceGray/BitsPerCoordinate {bits}/BitsPerComponent {bits}"
-            + $"/BitsPerFlag {bits}/Decode[{decode} 0 1]", data));
+                + $"/BitsPerFlag {bits}/Decode[{decode} 0 1]",
+            data
+        )
+    );
 
-    private static byte[] Marked(string properties, params byte[][] objects) =>
-        Page("/OC /P BDC 0 0 99 99 re f EMC", "/Properties<</P 4 0 R>>", [Bytes(properties), .. objects]);
+    static byte[] Marked(string properties, params byte[][] objects) => Page(
+        "/OC /P BDC 0 0 99 99 re f EMC",
+        "/Properties<</P 4 0 R>>",
+        [Bytes(properties), .. objects]
+    );
 
-    private static byte[] Composite(string widths, string encoding, params byte[][] objects) =>
-        Page("BT /F 9 Tf <0041> Tj ET", "/Font<</F 4 0 R>>",
-            [Bytes($"<</Type/Font/Subtype/Type0/BaseFont/X/Encoding{encoding}/DescendantFonts[<</Type/Font/Subtype/CIDFontType2"
-                + "/BaseFont/X/CIDSystemInfo<</Registry(Adobe)/Ordering(Identity)/Supplement 0>>"
-                + $"/FontDescriptor<</Type/FontDescriptor/FontName/X/Flags 4>>{widths}>>]>>"), .. objects]);
+    static byte[] Composite(string widths, string encoding, params byte[][] objects) => Page(
+        "BT /F 9 Tf <0041> Tj ET",
+        "/Font<</F 4 0 R>>",
+        [
+            Bytes(
+                $"<</Type/Font/Subtype/Type0/BaseFont/X/Encoding{encoding}/DescendantFonts[<</Type/Font/Subtype/CIDFontType2"
+                    + "/BaseFont/X/CIDSystemInfo<</Registry(Adobe)/Ordering(Identity)/Supplement 0>>"
+                    + $"/FontDescriptor<</Type/FontDescriptor/FontName/X/Flags 4>>{widths}>>]>>"
+            ),
+            .. objects,
+        ]
+    );
 
-    private static byte[] Deflated(string text)
-    {
+    static byte[] Deflated(string text) {
         using var data = new MemoryStream();
         using (var zlib = new ZLibStream(data, CompressionLevel.Optimal, leaveOpen: true))
             zlib.Write(Bytes(text));
         return Stream("/Filter/FlateDecode", data.ToArray());
     }
 
-    private static string Repeat(string text, int count) => string.Concat(Enumerable.Repeat(text, count));
+    static string Repeat(string text, int count) => string.Concat(Enumerable.Repeat(text, count));
 
-    private static PDDocument Load(byte[] pdf) => Loader.LoadPDF((sbyte[])(Array)pdf);
+    static PDDocument Load(byte[] pdf) => Loader.LoadPDF(pdf);
 
     /// <summary>
     /// Refusing the file is fine: with an IOException, like for any other damage, or because it nests too deeply.
     /// </summary>
-    private static void TryRead(Action action)
-    {
-        try
-        {
+    static void TryRead(Action action) {
+        try {
             action();
-        }
-        catch (Exception error) when (error is IOException or InsufficientExecutionStackException)
-        {
-        }
+        } catch (Exception error)
+            when (error is IOException or InsufficientExecutionStackException) { }
     }
 
     /// <summary>Fails if the action takes longer. It may never end, so its thread is left behind.</summary>
-    private static void Within(int seconds, Action action)
-    {
+    static void Within(int seconds, Action action) {
         ExceptionDispatchInfo? error = null;
-        var thread = new Thread(() =>
-        {
-            try
-            {
+        var thread = new Thread(() => {
+            try {
                 action();
-            }
-            catch (Exception exception)
-            {
+            } catch (Exception exception) {
                 error = ExceptionDispatchInfo.Capture(exception);
             }
-        }) { IsBackground = true };
+        }) {
+            IsBackground = true,
+        };
         thread.Start();
-        Assert.True(thread.Join(TimeSpan.FromSeconds(seconds)), $"Still running after {seconds} seconds.");
+        Assert.True(
+            thread.Join(TimeSpan.FromSeconds(seconds)),
+            $"Still running after {seconds} seconds."
+        );
         error?.Throw();
     }
 }

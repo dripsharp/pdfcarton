@@ -1,0 +1,10 @@
+# CoreJ2K, kept as it came.
+src/DripSharp.PdfCarton/Runtime/Codecs/Jpx/
+tests/JavaParity/target/
+
+# Test documents, compared byte for byte.
+tests/**/*.xml
+tests/DripSharp.PdfCarton.Tests/Fixtures/
+
+# A single expression too large for the formatter.
+src/DripSharp.PdfCarton/Text/CompatibilityCharacters.cs

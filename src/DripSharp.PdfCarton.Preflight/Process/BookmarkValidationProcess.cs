@@ -1,0 +1,258 @@
+// Mechanically translated from: org/apache/pdfbox/preflight/process/BookmarkValidationProcess.java
+// Upstream repository: https://github.com/apache/pdfbox.git
+// Upstream revision: 9286e47d89d6877005c9d2d0f2fd38793a62519a
+// Translator: DripSharp 0.1.0
+// IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
+// Applicable upstream notices: see NOTICE.txt.
+#nullable disable
+using System;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline;
+using DripSharp.PdfCarton.Preflight.Utils;
+
+namespace DripSharp.PdfCarton.Preflight.Process;
+
+public class BookmarkValidationProcess : AbstractProcess {
+    public override void Validate(PreflightContext ctx) {
+        var catalog = ctx.Document.DocumentCatalog;
+        if (catalog != null) {
+            var outlineHierarchy = catalog.DocumentOutline;
+            if (outlineHierarchy != null) {
+                var dict = outlineHierarchy.COSObject;
+                if (!CheckIndirectObjects(ctx, dict)) {
+                    return;
+                }
+                var firstObj = ToCOSObject(dict.GetItem(COSName.First));
+                var lastObj = ToCOSObject(dict.GetItem(COSName.Last));
+                if (!IsCountEntryPresent(dict)
+                    && (outlineHierarchy.FirstChild != null || outlineHierarchy.LastChild != null)
+                ) {
+                    AddValidationError(
+                        ctx,
+                        new ValidationResult.ValidationError(
+                            PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                            "Outline Hierarchy doesn't have Count entry"
+                        )
+                    );
+                } else {
+                    if (IsCountEntryPositive(dict)
+                        && (outlineHierarchy.FirstChild == null
+                            || outlineHierarchy.LastChild == null
+                        )
+                    ) {
+                        AddValidationError(
+                            ctx,
+                            new ValidationResult.ValidationError(
+                                PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                                "Outline Hierarchy doesn't have First and/or Last entry(ies)"
+                            )
+                        );
+                    } else {
+                        ExploreOutlineLevel(ctx, outlineHierarchy.FirstChild, firstObj, lastObj);
+                    }
+                }
+            }
+        } else {
+            ctx.AddValidationError(
+                new ValidationResult.ValidationError(
+                    PreflightConstants.ErrorSyntaxNocatalog,
+                    "There is no /Catalog entry in the Document"
+                )
+            );
+        }
+    }
+
+    bool IsCountEntryPresent(COSDictionary outline) {
+        return outline.GetItem(COSName.Count) != null;
+    }
+
+    bool IsCountEntryPositive(COSDictionary outline) {
+        var countBase = outline.GetDictionaryObject(COSName.Count);
+        return countBase is COSInteger && ((COSInteger)countBase).IntValue > 0;
+    }
+
+    protected internal virtual bool ExploreOutlineLevel(
+        PreflightContext ctx,
+        PDOutlineItem inputItem,
+        COSObject firstObj,
+        COSObject lastObj
+    ) {
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+        var currentItem = inputItem;
+        var currentObj = firstObj;
+        ISet<COSObject> levelObjects = new HashSet<COSObject>();
+        levelObjects.Add(firstObj);
+        bool result = true;
+        if (currentItem != null && inputItem.PreviousSibling != null) {
+            AddValidationError(
+                ctx,
+                new ValidationResult.ValidationError(
+                    PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                    $"The value of /Prev of first object {firstObj} on a level is {inputItem.COSObject.GetItem(COSName.Prev)}, but shouldn't exist"
+                )
+            );
+            result = false;
+        }
+        while (currentItem != null) {
+            var realPrevObject = currentObj;
+            if (!ValidateItem(ctx, currentItem)) {
+                result = false;
+            }
+            currentObj = ToCOSObject(currentItem.COSObject.GetItem(COSName.Next));
+            if (levelObjects.Contains(currentObj)) {
+                AddValidationError(
+                    ctx,
+                    new ValidationResult.ValidationError(
+                        PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                        $"Loop detected: /Next {currentObj} is already in the list"
+                    )
+                );
+                return false;
+            }
+            if (realPrevObject == null) {
+                AddValidationError(
+                    ctx,
+                    new ValidationResult.ValidationError(
+                        PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                        $"Outline object before {currentObj} is null"
+                    )
+                );
+                return false;
+            }
+            levelObjects.Add(currentObj);
+            currentItem = currentItem.NextSibling;
+            if (currentItem == null) {
+                if (!object.Equals(realPrevObject, lastObj)) {
+                    AddValidationError(
+                        ctx,
+                        new ValidationResult.ValidationError(
+                            PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                            $"Last object on a level isn't the expected /Last: {lastObj}, but is {currentObj}"
+                        )
+                    );
+                    result = false;
+                }
+            } else {
+                var prevObject = ToCOSObject(currentItem.COSObject.GetItem(COSName.Prev));
+                if (!object.Equals(realPrevObject, prevObject)) {
+                    AddValidationError(
+                        ctx,
+                        new ValidationResult.ValidationError(
+                            PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                            $"The value of /Prev at {currentObj} doesn't point to previous object {realPrevObject}, but to {prevObject}"
+                        )
+                    );
+                    result = false;
+                }
+            }
+        }
+        return result;
+    }
+
+    protected internal virtual bool ValidateItem(PreflightContext ctx, PDOutlineItem inputItem) {
+        bool isValid = true;
+        var dictionary = inputItem.COSObject;
+        var dest = dictionary.GetItem(COSName.Dest);
+        var action = dictionary.GetItem(COSName.A);
+        if (!CheckIndirectObjects(ctx, dictionary)) {
+            return false;
+        }
+        if (action != null && dest != null) {
+            AddValidationError(
+                ctx,
+                new ValidationResult.ValidationError(
+                    PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                    "Dest entry isn't permitted if the A entry is present"
+                )
+            );
+            return false;
+        } else {
+            if (action != null) {
+                ContextHelper.ValidateElement(
+                    ctx,
+                    dictionary,
+                    PreflightConfiguration.ActionsProcess
+                );
+            } else {
+                if (dest != null) {
+                    ContextHelper.ValidateElement(
+                        ctx,
+                        dest,
+                        PreflightConfiguration.DestinationProcess
+                    );
+                }
+            }
+        }
+        var fChild = inputItem.FirstChild;
+        if (fChild != null) {
+            if (!IsCountEntryPresent(inputItem.COSObject)) {
+                AddValidationError(
+                    ctx,
+                    new ValidationResult.ValidationError(
+                        PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                        "Outline item doesn't have Count entry but has at least one descendant"
+                    )
+                );
+                isValid = false;
+            } else {
+                var firstObj = ToCOSObject(dictionary.GetItem(COSName.First));
+                var lastObj = ToCOSObject(dictionary.GetItem(COSName.Last));
+                if ((firstObj == null && lastObj != null) || (firstObj != null && lastObj == null)) {
+                    AddValidationError(
+                        ctx,
+                        new ValidationResult.ValidationError(
+                            PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                            "/First and /Last are both required if there are outline entries"
+                        )
+                    );
+                    isValid = false;
+                }
+                isValid = isValid && ExploreOutlineLevel(ctx, fChild, firstObj, lastObj);
+            }
+        }
+        return isValid;
+    }
+
+    bool CheckIndirectObjects(PreflightContext ctx, COSDictionary dictionary) {
+        if (!CheckIndirectObject(ctx, dictionary, COSName.Parent)) {
+            return false;
+        }
+        if (!CheckIndirectObject(ctx, dictionary, COSName.Prev)) {
+            return false;
+        }
+        if (!CheckIndirectObject(ctx, dictionary, COSName.Next)) {
+            return false;
+        }
+        if (!CheckIndirectObject(ctx, dictionary, COSName.First)) {
+            return false;
+        }
+        return CheckIndirectObject(ctx, dictionary, COSName.Last);
+    }
+
+    bool CheckIndirectObject(PreflightContext ctx, COSDictionary dictionary, COSName name) {
+        var item = dictionary.GetItem(name);
+        if (item == null || item is COSNull || item is COSObject) {
+            return true;
+        }
+        AddValidationError(
+            ctx,
+            new ValidationResult.ValidationError(
+                PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                $"/{name.Value} entry must be an indirect object"
+            )
+        );
+        return false;
+    }
+
+    COSObject ToCOSObject(COSBase @base) {
+        if (@base == null || @base is COSNull) {
+            return null;
+        }
+        if (@base is not COSObject) {
+            throw new ArgumentException($"Parameter {@base} should be null, COSNull or a COSObject");
+        }
+        return (COSObject)@base;
+    }
+}

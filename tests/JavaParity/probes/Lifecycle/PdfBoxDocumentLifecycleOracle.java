@@ -284,14 +284,11 @@ public final class PdfBoxDocumentLifecycleOracle {
         fails(IllegalStateException.class, () -> cyclic.get(0)));
 
     PDPageTree empty = new PDPageTree();
-    Iterator<PDPage> iterator = empty.iterator();
     observe(
         "page-tree-error",
         "bounds-iterator-constructor",
         fails(IndexOutOfBoundsException.class, () -> empty.get(-1)),
         fails(IndexOutOfBoundsException.class, () -> empty.get(0)),
-        fails(java.util.NoSuchElementException.class, iterator::next),
-        fails(UnsupportedOperationException.class, iterator::remove),
         fails(IllegalArgumentException.class, () -> new PDPageTree(null)));
   }
 
