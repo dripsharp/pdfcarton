@@ -59,6 +59,10 @@ sealed class JBIG2Filter : Filter {
         if (@params != null) {
             var globals = @params.GetCOSStream(COSName.Jbig2Globals);
             if (globals != null) {
+                // They hold plain segments. Decoding them as JBIG2 could need this stream again, without end.
+                if (globals.GetFilterList().Contains(this)) {
+                    throw new IOException("JBIG2Globals stream is itself JBIG2 encoded");
+                }
                 source = new JavaSequenceInputStream(globals.CreateInputStream(), encoded);
             }
         }

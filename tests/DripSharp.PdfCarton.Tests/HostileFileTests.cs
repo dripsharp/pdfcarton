@@ -255,6 +255,81 @@ public sealed class HostileFileTests : IDisposable {
         );
     }
 
+    // Each stream asked for the next one's data before it decoded its own.
+    [Theory]
+    [InlineData(4)]
+    [InlineData(5, 4)]
+    [InlineData(5, 6, 4)]
+    public void Jbig2GlobalsThatNeedThemselvesAreRefused(params int[] globals) {
+        const string image = "/Subtype/Image/Width 1/Height 1/ColorSpace/DeviceGray/BitsPerComponent 1";
+        byte[][] streams = [.. globals.Select(next => Jbig2(image, next))];
+
+        Within(
+            Seconds,
+            () => {
+                using var contents = Load(Pdf("/MediaBox[0 0 100 100]", "4 0 R", streams));
+                var stream = contents.GetPage(0).COSObject.GetCOSStream(COSName.Contents);
+                var error = Assert.ThrowsAny<IOException>(() => stream.CreateInputStream());
+                Assert.Equal("JBIG2Globals stream is itself JBIG2 encoded", error.Message);
+                // The contents are left out.
+                Assert.Equal("", new PDFTextStripper().GetText(contents).Trim());
+
+                // The image is left out and the rest of the page is drawn.
+                using var drawn = Load(
+                    Page(
+                        "q 100 0 0 100 0 0 cm /X Do Q 1 0 0 rg 0 0 100 100 re f",
+                        "/XObject<</X 4 0 R>>",
+                        streams
+                    )
+                );
+                using var page = new PDFRenderer(drawn).RenderImage(0).ToSKBitmap();
+                Assert.Equal(SKColors.Red, page.GetPixel(50, 50));
+            }
+        );
+    }
+
+    // The page tree is in object stream 4, so it is decoded while the file loads.
+    [Theory]
+    [InlineData(4)]
+    [InlineData(5)]
+    public void AnObjectStreamWhoseJbig2GlobalsNeedItIsRefused(int globals) {
+        using var pdf = new MemoryStream();
+        var offsets = new List<long>();
+        pdf.Write(Bytes("%PDF-1.7\n"));
+        foreach (var (number, body) in new[] {
+            (1, Bytes("<</Type/Catalog/Pages 2 0 R>>")),
+            (4, Jbig2("/Type/ObjStm/N 1/First 4", globals)),
+            (5, Jbig2("", 4)),
+        }) {
+            offsets.Add(pdf.Position);
+            pdf.Write([.. Bytes($"{number} 0 obj\n"), .. body, .. Bytes("\nendobj\n")]);
+        }
+        var table = pdf.Position;
+        byte[] Row(int type, long value) => [(byte)type, (byte)(value >> 8), (byte)value, 0];
+        pdf.Write([
+            .. Bytes("3 0 obj\n"),
+            .. Stream(
+                "/Type/XRef/Size 6/W[1 2 1]/Root 1 0 R",
+                [
+                    .. Row(0, 0),
+                    .. Row(1, offsets[0]),
+                    .. Row(2, 4),
+                    .. Row(1, table),
+                    .. Row(1, offsets[1]),
+                    .. Row(1, offsets[2]),
+                ]
+            ),
+            .. Bytes($"\nendobj\nstartxref\n{table}\n%%EOF"),
+        ]);
+
+        Within(Seconds, () => Assert.ThrowsAny<IOException>(() => Load(pdf.ToArray()).Dispose()));
+    }
+
+    static byte[] Jbig2(string entries, int globals) => Stream(
+        $"{entries}/Filter/JBIG2Decode/DecodeParms<</JBIG2Globals {globals} 0 R>>",
+        new byte[4]
+    );
+
     // Finding out whether an object was queued went through all queued ones.
     [Fact]
     public void ManyObjectsAreSavedInLinearTime() {

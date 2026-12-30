@@ -199,7 +199,7 @@ public class COSStream : COSDictionary, IDisposable {
         }
     }
 
-    IList<Filter> GetFilterList() {
+    internal IList<Filter> GetFilterList() {
         IList<Filter> filterList;
         var filters = Filters;
         if (filters is COSName) {

@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.CompilerServices;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Imaging;
 using DripSharp.PdfCarton.IO;
@@ -133,6 +134,8 @@ public abstract class Filter {
         IList<DecodeResult> results,
         long imageBytes
     ) {
+        // A filter may read a second stream, which is decoded here too.
+        RuntimeHelpers.EnsureSufficientExecutionStack();
         var encodedLength = DecodeLimit.EncodedLength(encoded);
         var length = parameters.GetLong(COSName.Length, RandomAccessReadBuffer.DefaultChunkSize4kb);
         if (filterList.Count == 0) {
