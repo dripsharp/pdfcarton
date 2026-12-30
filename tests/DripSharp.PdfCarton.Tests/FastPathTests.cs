@@ -15,6 +15,7 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.PdfParser;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common.Function;
+using DripSharp.PdfCarton.PdModel.Graphics.Image;
 using DripSharp.PdfCarton.PdModel.Graphics.Shading;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
@@ -1006,6 +1007,37 @@ public sealed class FastPathTests {
             void Write(int code, int width) {
                 for (var bit = width - 1; bit >= 0; bit--) {
                     bits.Add((code >> bit) & 1);
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void OneBitImagesPackAsPixelByPixel() {
+        var random = new Random(1);
+        for (var width = 1; width <= 40; width++) {
+            const int height = 5;
+            var binary = DrawingHelpers.CreateBitmap(width, height, DrawingHelpers.TYPE_BYTE_BINARY);
+            // Its colours end in 0 and 1, as black and white do.
+            var model = DrawingHelpers.IndexColorModel(1, 2, [200, 3], [9, 70], [12, 131]);
+            var raster = model.CreateCompatibleWritableRaster(width, height);
+            for (var y = 0; y < height; y++)
+            for (var x = 0; x < width; x++) {
+                DrawingHelpers.SetRgb(binary, x, y, random.Next(2) == 0 ? -1 : unchecked((int)0xff000000));
+                raster.SetPixel(x, y, new[] { random.Next(2) });
+            }
+            foreach (var image in new[] { binary, DrawingHelpers.CreateImage(model, raster, false, null) }) {
+                using var document = new PDDocument();
+                using var decoded = new MemoryStream();
+                using (var input = CCITTFactory.CreateFromImage(document, image).CreateInputStream()) {
+                    input.CopyTo(decoded);
+                }
+                var bytes = decoded.ToArray();
+                Assert.Equal((width + 7) / 8 * height, bytes.Length);
+                for (var y = 0; y < height; y++)
+                for (var x = 0; x < width; x++) {
+                    var bit = bytes[(width + 7) / 8 * y + x / 8] >> (7 - x % 8) & 1;
+                    Assert.Equal(DrawingHelpers.GetRgb(image, x, y) & 1, bit);
                 }
             }
         }

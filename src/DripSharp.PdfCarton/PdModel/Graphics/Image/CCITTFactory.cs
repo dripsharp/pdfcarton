@@ -10,10 +10,10 @@ using System.IO;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Filters;
-using DripSharp.PdfCarton.Imaging;
 using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.PdModel.Graphics.Color;
 using DripSharp.Runtime;
+using SkiaSharp;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
@@ -28,20 +28,26 @@ public sealed class CCITTFactory {
         }
         var height = DrawingHelpers.GetImageHeight(image);
         var width = DrawingHelpers.GetImageWidth(image);
-        var bos = new JavaByteArrayOutputStream(Math.Max(32, (width + 1) * height));
-        using (var mcios = new ImageOutputStream(bos)) {
-            for (int y = 0; y < height; ++y) {
-                for (int x = 0; x < width; ++x) {
-                    mcios.WriteBits(~(DrawingHelpers.GetRgb(image, x, y) & 1), 1);
-                }
-                var bitOffset = mcios.BitOffset;
-                if (bitOffset != 0) {
-                    mcios.WriteBits(0, 8 - bitOffset);
-                }
+        var stride = (width + 7) / 8;
+        var packed = new byte[checked(stride * height)];
+        // Stored as one gray byte a pixel, unless the image has another raster.
+        var grayBytes = image.ColorType == SKColorType.Gray8
+            && DrawingHelpers.GetImageType(image) == DrawingHelpers.TYPE_BYTE_BINARY
+            && !DrawingHelpers.HasManagedImageData(image);
+        var row = grayBytes ? null : new int[width];
+        for (int y = 0; y < height; ++y) {
+            var packedRow = packed.AsSpan(y * stride, stride);
+            if (grayBytes) {
+                using var pixels = new PixelAccess(image);
+                pixels.PackInvertedLowBits(y, packedRow);
+                continue;
             }
-            mcios.Flush();
+            DrawingHelpers.GetRgb(image, 0, y, width, 1, row, 0, width);
+            for (int x = 0; x < width; ++x) {
+                packedRow[x / 8] |= (byte)((~row[x] & 1) << (7 - (x % 8)));
+            }
         }
-        return PrepareImageXObject(document, bos.ToArray(), width, height, PDDeviceGray.Instance);
+        return PrepareImageXObject(document, packed, width, height, PDDeviceGray.Instance);
     }
 
     public static PDImageXObject CreateFromByteArray(PDDocument document, byte[] byteArray) {

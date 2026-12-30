@@ -7,6 +7,7 @@
 #nullable disable
 using System;
 using System.IO;
+using System.Runtime.CompilerServices;
 using DripSharp.PdfCarton.IO;
 using DripSharp.Runtime;
 
@@ -101,6 +102,10 @@ sealed class CCITTFaxEncoderStream : OutputStream {
         this.stream.Dispose();
     }
 
+    // Pages are encoded one at a time, too few for tiered compilation to help, so
+    // the inner methods are optimized from the first call (512 is
+    // MethodImplOptions.AggressiveOptimization, which netstandard2.0 lacks).
+    [MethodImpl((MethodImplOptions)512)]
     void EncodeRow() {
         this.currentRow++;
         var tmp = this.changesReferenceRow;
@@ -153,6 +158,7 @@ sealed class CCITTFaxEncoderStream : OutputStream {
         Write(c.code, c.length);
     }
 
+    [MethodImpl((MethodImplOptions)512)]
     void Encode2D() {
         bool white = true;
         int index = 0;
@@ -230,6 +236,7 @@ sealed class CCITTFaxEncoderStream : OutputStream {
         return i < this.changesReferenceRowLength ? this.changesReferenceRow[i] : this.columns;
     }
 
+    [MethodImpl((MethodImplOptions)512)]
     void Write(int code, int codeLength) {
         this.pendingBits = (this.pendingBits << codeLength) | (uint)code;
         this.pendingBitCount += codeLength;

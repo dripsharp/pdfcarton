@@ -4,6 +4,7 @@
 #nullable enable
 
 using System;
+using System.Buffers.Binary;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -253,6 +254,23 @@ ref struct PixelAccess {
             output[opaque] = input[opaque] | unchecked((int)0xff000000);
         }
         return true;
+    }
+
+    // Packs the inverted low bit of each sample of row y of a Gray8 image, the
+    // first pixel in the highest bit, into packed, which starts out zero.
+    // Optimized from the first call, as TryGetArgbRow is.
+    [MethodImpl((MethodImplOptions)512)]
+    internal void PackInvertedLowBits(int y, Span<byte> packed) {
+        var samples = bytes.Slice(y * rowBytes, info.Width);
+        var x = 0;
+        for (; x <= samples.Length - 8; x += 8) {
+            var lowBits = ~BinaryPrimitives.ReadUInt64LittleEndian(samples.Slice(x)) & 0x0101010101010101;
+            // Moves the low bit of byte n to bit 63 - n; no two products meet.
+            packed[x / 8] = (byte)((lowBits * 0x8040201008040201) >> 56);
+        }
+        for (; x < samples.Length; x++) {
+            packed[x / 8] |= (byte)((~samples[x] & 1) << (7 - x % 8));
+        }
     }
 
     // The caller validates the region and sample array before entering these bulk
