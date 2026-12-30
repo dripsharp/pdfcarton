@@ -1760,6 +1760,88 @@ public sealed class FastPathTests {
             Numbers([.. Enumerable.Range(0, count * 2).Select(index => index % 2 * top)]);
     }
 
+    // Masks find the edges that bound the spans for many subscanlines at once;
+    // here each subscanline is worked out on its own.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void MasksCoverWhatEachSubscanlineDoes(bool evenOdd) {
+        var random = new Random(11);
+        for (var round = 0; round < 400; round++) {
+            int width = random.Next(1, 100), height = random.Next(1, 40);
+            // Whole coordinates make edges that touch and coincide.
+            var whole = round % 2 == 0;
+            float Next(int size) => whole
+                ? random.Next(-3, size + 4)
+                : (float)(random.NextDouble() * (size + 6) - 3);
+            var types = new List<byte>();
+            var points = new List<SKPoint>();
+            var lines = new List<(SKPoint From, SKPoint To)>();
+            for (var contour = random.Next(1, 5); contour > 0; contour--) {
+                var first = points.Count;
+                for (var count = random.Next(2, 12); count > 0; count--) {
+                    types.Add(points.Count == first ? Path2D.MoveSegment : Path2D.LineSegment);
+                    points.Add(new SKPoint(Next(width), Next(height)));
+                }
+                types.Add(Path2D.CloseSegment);
+                for (var index = first; index < points.Count; index++) {
+                    var next = index + 1 < points.Count ? index + 1 : first;
+                    lines.Add((points[index], points[next]));
+                }
+            }
+            var expected = new byte[width * height];
+            for (var y = 0; y < height; y++) {
+                var cover = new int[width];
+                for (var sub = 0; sub < 8; sub++) {
+                    AddSubscanline(lines, y + (2 * sub + 1) / 16.0, cover);
+                }
+                for (var x = 0; x < width; x++) {
+                    expected[y * width + x] = (byte)((cover[x] * 255 + 512) / 2048);
+                }
+            }
+
+            var mask = AntialiasedFill.Mask(
+                [.. types],
+                types.Count,
+                [.. points],
+                evenOdd,
+                new SKRectI(0, 0, width, height)
+            );
+
+            Assert.Equal(expected, mask?.Take(expected.Length) ?? new byte[expected.Length]);
+            if (mask is not null) {
+                AntialiasedFill.Return(mask);
+            }
+        }
+
+        void AddSubscanline(List<(SKPoint From, SKPoint To)> lines, double y, int[] cover) {
+            var crossings = new List<(int X, int Winding)>();
+            foreach (var (from, to) in lines) {
+                var (upper, lower) = from.Y < to.Y ? (from, to) : (to, from);
+                if (upper.Y <= y && y < lower.Y) {
+                    var slope = ((double)lower.X - upper.X) / ((double)lower.Y - upper.Y);
+                    var x = Math.Ceiling((upper.X + (y - upper.Y) * slope) * 256 - 0.5);
+                    crossings.Add(((int)x, from.Y < to.Y ? 1 : -1));
+                }
+            }
+            crossings.Sort();
+            var winding = 0;
+            for (var index = 0; index + 1 < crossings.Count; index++) {
+                winding += crossings[index].Winding;
+                if (evenOdd ? winding % 2 == 0 : winding == 0) {
+                    continue;
+                }
+                int start = crossings[index].X, end = crossings[index + 1].X;
+                for (var x = 0; x < cover.Length; x++) {
+                    cover[x] += Math.Max(
+                        0,
+                        Math.Min(end, (x + 1) * 256) - Math.Max(start, x * 256)
+                    );
+                }
+            }
+        }
+    }
+
     static COSArray Numbers(params float[] values) {
         var array = new COSArray();
         array.SetFloatArray(values);

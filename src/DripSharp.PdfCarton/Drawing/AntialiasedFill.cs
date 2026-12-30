@@ -41,17 +41,19 @@ namespace DripSharp.PdfCarton.Drawing;
 static class AntialiasedFill {
     const int Subscanlines = 8;
 
-    // The most crossings gathered at once (rows of a taller path go in
-    // bands; one row takes what it needs), and the largest scratch arrays
-    // and mask buffer kept for the next Mask on a thread.
-    const int CrossingBudget = 1 << 16;
+    // The most cells summed at once (rows of a larger mask go in bands; one
+    // row takes what it needs), the edges visited between two looks at the
+    // page's time, and the largest scratch arrays and mask buffer kept for
+    // the next Mask on a thread.
+    const int BandCells = 1 << 14;
+    const int VisitsPerCheck = 1 << 16;
     const int KeptScratchLength = 1 << 16;
 
+    // For each cell of a band's rows, how much more cover it has than the cell
+    // on its left, in 1/256 pixel summed over the row's subscanlines. All 0
+    // between bands; not kept when a mask is given up halfway.
     [ThreadStatic]
-    static int[]? cover;
-
-    [ThreadStatic]
-    static int[]? delta;
+    static int[]? changes;
 
     // Rows with this many cells, more than most glyphs have, are searched for
     // runs of cells alike, between the lines of a border or a table, say.
@@ -60,23 +62,17 @@ static class AntialiasedFill {
     [ThreadStatic]
     static Edge[]? edges;
 
+    // For each subscanline, one more than the index of the first edge that
+    // starts there and continues no other (Edge.Next has the others), or 0.
     [ThreadStatic]
-    static int[]? sampleCounts;
+    static int[]? startingEdges;
 
-    [ThreadStatic]
-    static int[]? sampleStarts;
-
-    [ThreadStatic]
-    static long[]? crossings;
-
-    [ThreadStatic]
-    static int[]? edgeKeys;
-
-    [ThreadStatic]
-    static int[]? edgeOrder;
-
+    // The edges that cross a subscanline, from left to right, and where.
     [ThreadStatic]
     static int[]? activeEdges;
+
+    [ThreadStatic]
+    static double[]? activeXs;
 
     [ThreadStatic]
     static SKPoint[]? verbPoints;
@@ -91,10 +87,10 @@ static class AntialiasedFill {
     static WeakReference<byte[]?>? spareLargeMask;
 
     // A line of the outline; its subscanlines are those of FirstSample until
-    // EndSample (indices from bounds' top, set by Mask).
+    // EndSample (indices from bounds' top). It is one that crosses any.
     struct Edge {
-        public double X0, Y0, X1, Y1, Slope;
-        public int Winding, FirstSample, EndSample;
+        public double X0, Y0, Slope;
+        public int Winding, FirstSample, EndSample, Next;
     }
 
     // The Java 2D coverage of a device-space path within bounds, one byte a
@@ -102,14 +98,15 @@ static class AntialiasedFill {
     // the path covers no pixel there. The buffer may be longer than the
     // mask; it is handed back with Return once drawn. Inverse fill types are
     // not handled.
-    // Each edge's crossings are gathered by subscanline (a counting sort),
-    // each as its x in 1/256 pixel and its direction; a subscanline's few
-    // crossings are then sorted by that x. Crossings at the same quantized x
-    // may come in any order: the spans between them are empty, and a span
-    // they split adds up to the same cover. A page fills thousands of glyphs
-    // at most, too few for tiered compilation to reach these loops, so they
-    // are optimized from the first call (512 is
-    // MethodImplOptions.AggressiveOptimization, which netstandard2.0 lacks).
+    // Between the subscanlines where edges start or end, the same edges cross
+    // each subscanline, and in the same order if the first and the last agree
+    // on it. So the edges that bound the spans are found once for all of
+    // those subscanlines, and each adds its crossings, their x in 1/256
+    // pixel, on its own. Where edges cross or touch, one subscanline is taken
+    // at a time. A page fills thousands of glyphs at most, too few for tiered
+    // compilation to reach these loops, so they are optimized from the first
+    // call (512 is MethodImplOptions.AggressiveOptimization, which
+    // netstandard2.0 lacks).
     [MethodImpl((MethodImplOptions)512)]
     internal static byte[]? Mask(SKPath devicePath, SKRectI bounds) {
         if (bounds.IsEmpty) {
@@ -140,40 +137,26 @@ static class AntialiasedFill {
     static byte[]? Mask<T>(ref T segments, bool evenOdd, SKRectI bounds)
         where T : struct, ISegments {
         int top = bounds.Top, bottom = bounds.Bottom, left = bounds.Left, right = bounds.Right;
-        var count = Flatten(ref segments, top, bottom);
-        if (count == 0) {
+        var count = Flatten(ref segments, top, bottom, out var reach);
+        if (count < 2) {
             return null;
         }
         try {
-            return Scan(edges!, count, evenOdd, top, left, right - left, bottom - top);
+            return Scan(edges!, count, reach, evenOdd, top, left, right - left, bottom - top);
         } finally {
             // A large path's scratch does not outlive it.
-            if (sampleCounts?.Length > KeptScratchLength) {
-                sampleCounts = null;
-            }
-            if (sampleStarts?.Length > KeptScratchLength) {
-                sampleStarts = null;
-            }
-            if (crossings?.Length > CrossingBudget) {
-                crossings = null;
+            if (startingEdges?.Length > KeptScratchLength) {
+                startingEdges = null;
             }
             if (edges?.Length > KeptScratchLength) {
                 edges = null;
             }
-            if (edgeKeys?.Length > KeptScratchLength) {
-                edgeKeys = null;
-            }
-            if (edgeOrder?.Length > KeptScratchLength) {
-                edgeOrder = null;
-            }
             if (activeEdges?.Length > KeptScratchLength) {
                 activeEdges = null;
+                activeXs = null;
             }
-            if (cover?.Length > KeptScratchLength) {
-                cover = null;
-            }
-            if (delta?.Length > KeptScratchLength) {
-                delta = null;
+            if (changes?.Length > KeptScratchLength) {
+                changes = null;
             }
         }
     }
@@ -182,6 +165,7 @@ static class AntialiasedFill {
     static byte[]? Scan(
         Edge[] list,
         int count,
+        double reach,
         bool evenOdd,
         int top,
         int left,
@@ -189,54 +173,29 @@ static class AntialiasedFill {
         int height
     ) {
         var samples = height * Subscanlines;
-        // The crossings of each subscanline, from a difference array.
-        var perSample = sampleCounts = Grow(sampleCounts, samples + 1);
-        Array.Clear(perSample, 0, samples + 1);
-        long total = 0;
-        var spanning = 0;
+        var starting = startingEdges = Grow(startingEdges, samples);
+        Array.Clear(starting, 0, samples);
         for (var index = 0; index < count; index++) {
             ref var edge = ref list[index];
-            edge.FirstSample = FirstSampleFrom(edge.Y0, top, samples);
-            edge.EndSample = FirstSampleFrom(edge.Y1, top, samples);
-            if (edge.EndSample <= edge.FirstSample) {
-                continue;
+            // An edge going on where its neighbour ends takes its place then.
+            var before = index - edge.Winding;
+            if (before < 0
+                || before >= count
+                || list[before].Winding != edge.Winding
+                || list[before].EndSample != edge.FirstSample
+            ) {
+                edge.Next = starting[edge.FirstSample];
+                starting[edge.FirstSample] = index + 1;
             }
-            perSample[edge.FirstSample]++;
-            perSample[edge.EndSample]--;
-            total += edge.EndSample - edge.FirstSample;
-            spanning++;
         }
-        if (total < 2) {
-            return null;
-        }
-        var running = 0;
-        for (var sample = 0; sample < samples; sample++) {
-            running += perSample[sample];
-            perSample[sample] = running;
-        }
-        // More crossings than the budget come in bands of rows, each from
-        // the edges that reach it, taken in order of their first subscanline.
-        var banded = total > CrossingBudget;
-        int[]? order = null, active = null;
-        if (banded) {
-            var keys = edgeKeys = Grow(edgeKeys, spanning);
-            order = edgeOrder = Grow(edgeOrder, spanning);
-            active = activeEdges = Grow(activeEdges, spanning);
-            var kept = 0;
-            for (var index = 0; index < count; index++) {
-                if (list[index].EndSample <= list[index].FirstSample) {
-                    continue;
-                }
-                keys[kept] = list[index].FirstSample;
-                order[kept++] = index;
-            }
-            Array.Sort(keys, order, 0, spanning);
-        }
-
-        var cover = AntialiasedFill.cover = Grow(AntialiasedFill.cover, width + 1);
-        var delta = AntialiasedFill.delta = Grow(AntialiasedFill.delta, width + 1);
-        Array.Clear(cover, 0, width + 1);
-        Array.Clear(delta, 0, width + 1);
+        // Far more than the rounding errors of two edges' x.
+        var apart = reach * 1e-9;
+        var active = activeEdges = Grow(activeEdges, count);
+        var xs = activeXs = Grow(activeXs, count);
+        var stride = width + 2;
+        var bandRows = Math.Min(height, Math.Max(1, BandCells / stride));
+        var changes = Grow(AntialiasedFill.changes, stride * bandRows);
+        AntialiasedFill.changes = null;
         var size = checked(width * height);
         byte[] mask;
         if (spareMask is { } spare && spare.Length >= size) {
@@ -255,170 +214,226 @@ static class AntialiasedFill {
         }
         Array.Clear(mask, 0, size);
         double minimum = left * 256.0, maximum = (left + width) * 256.0;
-        var origin = left * 256;
-        var any = false;
-        int nextEdge = 0, activeCount = 0;
-        for (var bandTop = 0; bandTop < height; ) {
+        var any = 0;
+        int activeCount = 0, nextStart = 0, visits = 0;
+        for (var bandTop = 0; bandTop < height; bandTop += bandRows) {
             PageBudget.Check();
-            // Rows [bandTop, bandBottom) whose crossings fit the budget.
-            var bandTotal = RowCrossings(perSample, bandTop);
-            var bandBottom = bandTop + 1;
-            while (bandBottom < height) {
-                var more = RowCrossings(perSample, bandBottom);
-                if (bandTotal + more > CrossingBudget) {
-                    break;
+            var bandBottom = Math.Min(height, bandTop + bandRows);
+            var endSample = bandBottom * Subscanlines;
+            var touched = false;
+            for (var sample = bandTop * Subscanlines; sample < endSample; ) {
+                if (sample == nextStart) {
+                    for (var next = starting[sample]; next != 0; next = list[next - 1].Next) {
+                        active[activeCount++] = next - 1;
+                    }
+                    do {
+                        nextStart++;
+                    } while (nextStart < samples && starting[nextStart] == 0);
                 }
-                bandTotal += more;
-                bandBottom++;
-            }
-            int firstSample = bandTop * Subscanlines, endSample = bandBottom * Subscanlines;
-            if (bandTotal < 2) {
-                bandTop = bandBottom;
-                continue;
-            }
-            var starts = sampleStarts = Grow(sampleStarts, endSample - firstSample);
-            var position = 0;
-            for (var sample = firstSample; sample < endSample; sample++) {
-                starts[sample - firstSample] = position;
-                position += perSample[sample];
-            }
-            var sorted = crossings = Grow(crossings, position);
-            if (!banded) {
-                for (var index = 0; index < count; index++) {
-                    Gather(
-                        ref list[index],
-                        firstSample,
-                        endSample,
-                        starts,
-                        sorted,
-                        top,
-                        minimum,
-                        maximum,
-                        origin
-                    );
+                visits += activeCount;
+                if (visits > VisitsPerCheck) {
+                    PageBudget.Check();
+                    visits = 0;
                 }
-            } else {
-                while (nextEdge < spanning && list[order![nextEdge]].FirstSample < endSample) {
-                    active![activeCount++] = order[nextEdge++];
-                }
-                var kept = 0;
+                // The same edges cross the subscanlines from sample to until.
+                var until = Math.Min(nextStart, endSample);
+                var y = SampleY(top, sample);
+                var previous = double.NegativeInfinity;
+                var sorted = true;
+                var balance = 0;
                 for (var index = 0; index < activeCount; index++) {
-                    ref var edge = ref list[active![index]];
-                    if (edge.EndSample <= firstSample) {
+                    ref var edge = ref list[active[index]];
+                    if (edge.EndSample < until) {
+                        until = edge.EndSample;
+                    }
+                    var x = edge.X0 + (y - edge.Y0) * edge.Slope;
+                    xs[index] = x;
+                    sorted &= x >= previous;
+                    previous = x;
+                    balance += edge.Winding;
+                }
+                if (balance != 0) {
+                    // An outline cut at a point that is not a number. Which
+                    // spans then have an end depends on the order of crossings
+                    // at the same place: the ones going up first.
+                    until = sample + 1;
+                    sorted = false;
+                    for (var index = 0; index < activeCount; index++) {
+                        xs[index] = Quantize(xs[index], minimum, maximum)
+                            + list[active[index]].Winding * 0.25;
+                    }
+                }
+                if (!sorted) {
+                    SortCrossings(xs, active, activeCount);
+                }
+                if (until - sample > 1
+                    && !StayInOrder(list, active, xs, activeCount, SampleY(top, until - 1), apart)
+                ) {
+                    until = sample + 1;
+                }
+                int winding = 0, kept = 0, opening = 0;
+                for (var index = 0; index < activeCount; index++) {
+                    ref var edge = ref list[active[index]];
+                    var wasInside = evenOdd ? (winding & 1) != 0 : winding != 0;
+                    winding += edge.Winding;
+                    var inside = evenOdd ? (winding & 1) != 0 : winding != 0;
+                    if (inside != wasInside) {
+                        touched = true;
+                        opening = active[index];
+                        AddCrossings(
+                            ref edge,
+                            inside ? 1 : -1,
+                            sample,
+                            until,
+                            y,
+                            minimum,
+                            maximum,
+                            changes,
+                            bandTop,
+                            stride
+                        );
+                    }
+                    if (edge.EndSample > until) {
+                        active[kept++] = active[index];
                         continue;
                     }
-                    active[kept++] = active[index];
-                    Gather(
-                        ref edge,
-                        firstSample,
-                        endSample,
-                        starts,
-                        sorted,
-                        top,
-                        minimum,
-                        maximum,
-                        origin
-                    );
+                    var after = active[index] + edge.Winding;
+                    if (after >= 0
+                        && after < count
+                        && list[after].Winding == edge.Winding
+                        && list[after].FirstSample == until
+                    ) {
+                        active[kept++] = after;
+                    }
                 }
                 activeCount = kept;
+                if (evenOdd ? (winding & 1) != 0 : winding != 0) {
+                    // A span without an end covers nothing.
+                    AddCrossings(
+                        ref list[opening],
+                        -1,
+                        sample,
+                        until,
+                        y,
+                        minimum,
+                        maximum,
+                        changes,
+                        bandTop,
+                        stride
+                    );
+                }
+                sample = until;
             }
-            // starts[i] is now where subscanline firstSample + i + 1 begins.
-
+            if (!touched) {
+                continue;
+            }
             for (var row = bandTop; row < bandBottom; row++) {
-                // The cells this row's spans touched: the rest stay clear.
-                int touchedFrom = int.MaxValue, touchedTo = -1;
-                for (var sub = 0; sub < Subscanlines; sub++) {
-                    var local = row * Subscanlines + sub - firstSample;
-                    var first = local == 0 ? 0 : starts[local - 1];
-                    var end = starts[local];
-                    if (end - first < 2) {
-                        continue;
-                    }
-                    SortCrossings(sorted, first, end);
-                    var winding = 0;
-                    var start = 0;
-                    for (var index = first; index < end; index++) {
-                        var crossing = sorted[index];
-                        var wasInside = evenOdd ? (winding & 1) != 0 : winding != 0;
-                        winding += (crossing & 1) != 0 ? 1 : -1;
-                        var inside = evenOdd ? (winding & 1) != 0 : winding != 0;
-                        if (inside == wasInside) {
-                            continue;
-                        }
-                        if (inside) {
-                            start = (int)(crossing >> 1);
-                            continue;
-                        }
-                        int from = start, to = (int)(crossing >> 1);
-                        if (to <= from) {
-                            continue;
-                        }
-                        int firstCell = from >> 8, lastCell = to >> 8;
-                        if (firstCell < touchedFrom) {
-                            touchedFrom = firstCell;
-                        }
-                        if (lastCell > touchedTo) {
-                            touchedTo = lastCell;
-                        }
-                        if (firstCell == lastCell) {
-                            cover[firstCell] += to - from;
-                            continue;
-                        }
-                        cover[firstCell] += 256 - (from & 255);
-                        delta[firstCell + 1] += 256;
-                        delta[lastCell] -= 256;
-                        cover[lastCell] += to & 255;
-                    }
-                }
-                if (touchedTo < 0) {
-                    continue;
-                }
-                any = true;
-                var last = Math.Min(touchedTo, width - 1);
-                var cells = mask.AsSpan(row * width, last + 1);
-                if (last - touchedFrom >= WideRow) {
-                    ResolveWide(cells, touchedFrom, cover, delta);
-                    // Past the last cell, a span may still have ended.
-                    cover[width] = delta[width] = 0;
+                int cell = row * width, offset = (row - bandTop) * stride;
+                if (width > WideRow) {
+                    any |= ResolveWide(mask.AsSpan(cell, width), changes, offset);
                 } else {
                     var run = 0;
-                    for (var x = touchedFrom; x < cells.Length; x++) {
-                        run += delta[x];
-                        cells[x] = (byte)(((run + cover[x]) * 255 + 512) >> 11);
+                    for (var end = cell + width; cell < end; cell++, offset++) {
+                        run += changes[offset];
+                        changes[offset] = 0;
+                        any |= run;
+                        mask[cell] = (byte)((run * 255 + 512) >> 11);
                     }
-                    Array.Clear(cover, touchedFrom, touchedTo - touchedFrom + 1);
-                    Array.Clear(delta, touchedFrom, touchedTo - touchedFrom + 1);
+                    offset -= width;
                 }
+                // A crossing at the right side, or left of it.
+                changes[offset + width] = changes[offset + width + 1] = 0;
             }
-            bandTop = bandBottom;
         }
-        if (!any) {
+        AntialiasedFill.changes = changes;
+        if (any == 0) {
             Return(mask);
             return null;
         }
         return mask;
     }
 
-    // Turns the cover of a row's cells from start into bytes and clears it, as
-    // Scan does for a narrow row, but the cells between two edges, which are
-    // alike, at once.
+    // Whether edges in order of their x in xs, on an earlier subscanline, have
+    // the same order at y and on every subscanline between, as straight lines
+    // do that are apart at both ends.
     [MethodImpl((MethodImplOptions)512)]
-    static void ResolveWide(Span<byte> cells, int start, int[] cover, int[] delta) {
-        var run = 0;
-        for (var x = start; x < cells.Length; ) {
-            if ((delta[x] | cover[x]) != 0) {
-                run += delta[x];
-                cells[x] = (byte)(((run + cover[x]) * 255 + 512) >> 11);
-                cover[x] = delta[x] = 0;
+    static bool StayInOrder(
+        Edge[] list,
+        int[] active,
+        double[] xs,
+        int count,
+        double y,
+        double apart
+    ) {
+        var before = double.NegativeInfinity;
+        for (var index = 0; index < count; index++) {
+            ref var edge = ref list[active[index]];
+            var x = edge.X0 + (y - edge.Y0) * edge.Slope;
+            if (!(x - before > apart) || index > 0 && !(xs[index] - xs[index - 1] > apart)) {
+                return false;
+            }
+            before = x;
+        }
+        return true;
+    }
+
+    // Adds an edge's crossings of the subscanlines from sample, at y, to until,
+    // where spans start (direction 1) or end (-1): the cell a crossing is in
+    // changes by its part right of the crossing, the next cell by the rest.
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    static void AddCrossings(
+        ref Edge edge,
+        int direction,
+        int sample,
+        int until,
+        double y,
+        double minimum,
+        double maximum,
+        int[] changes,
+        int bandTop,
+        int stride
+    ) {
+        var origin = (int)minimum;
+        double fromX = edge.X0, fromY = edge.Y0, slope = edge.Slope;
+        if (slope == 0) {
+            var crossing = Quantize(fromX, minimum, maximum) - origin;
+            while (sample < until) {
+                var rowEnd = Math.Min(until, (sample | (Subscanlines - 1)) + 1);
+                var cell = ((sample >> 3) - bandTop) * stride + (crossing >> 8);
+                var change = (rowEnd - sample) * direction;
+                changes[cell] += change * (256 - (crossing & 255));
+                changes[cell + 1] += change * (crossing & 255);
+                sample = rowEnd;
+            }
+            return;
+        }
+        // Sums of sixteenths, which a double holds exactly.
+        for (; sample < until; sample++, y += 1.0 / Subscanlines) {
+            var crossing = Quantize(fromX + (y - fromY) * slope, minimum, maximum) - origin;
+            var cell = ((sample >> 3) - bandTop) * stride + (crossing >> 8);
+            changes[cell] += direction * (256 - (crossing & 255));
+            changes[cell + 1] += direction * (crossing & 255);
+        }
+    }
+
+    // Turns the changes of a row's cells into bytes and clears them, as Scan
+    // does for a narrow row, but the cells between two edges, which are alike,
+    // at once.
+    [MethodImpl((MethodImplOptions)512)]
+    static int ResolveWide(Span<byte> cells, int[] changes, int offset) {
+        int run = 0, any = 0;
+        for (var x = 0; x < cells.Length; ) {
+            if (changes[offset + x] != 0) {
+                run += changes[offset + x];
+                changes[offset + x] = 0;
+                any |= run;
+                cells[x] = (byte)((run * 255 + 512) >> 11);
                 x++;
                 continue;
             }
             var end = x + 1;
             while (end <= cells.Length - Vector<int>.Count
-                && Vector.EqualsAll(
-                    new Vector<int>(delta, end) | new Vector<int>(cover, end),
-                    Vector<int>.Zero
-                )
+                && Vector.EqualsAll(new Vector<int>(changes, offset + end), Vector<int>.Zero)
             ) {
                 end += Vector<int>.Count;
             }
@@ -427,43 +442,7 @@ static class AntialiasedFill {
             }
             x = end;
         }
-    }
-
-    [MethodImpl((MethodImplOptions)512)]
-    static long RowCrossings(int[] perSample, int row) {
-        long sum = 0;
-        for (var sample = row * Subscanlines; sample < (row + 1) * Subscanlines; sample++) {
-            sum += perSample[sample];
-        }
-        return sum;
-    }
-
-    // Puts edge's crossings of subscanlines [firstSample, endSample) at
-    // their subscanline's next free place in sorted, x in 1/256 pixel from
-    // the mask's left side doubled, plus one going down.
-    [MethodImpl((MethodImplOptions)512)]
-    static void Gather(
-        ref Edge edge,
-        int firstSample,
-        int endSample,
-        int[] starts,
-        long[] sorted,
-        int top,
-        double minimum,
-        double maximum,
-        int origin
-    ) {
-        var direction = edge.Winding > 0 ? 1L : 0L;
-        var sample = Math.Max(edge.FirstSample, firstSample);
-        var end = Math.Min(edge.EndSample, endSample);
-        // SampleY of each: sums of sixteenths, which a double holds exactly.
-        var y = SampleY(top, sample);
-        double fromX = edge.X0, fromY = edge.Y0, slope = edge.Slope;
-        for (sample -= firstSample, end -= firstSample; sample < end; sample++, y += 1.0 / Subscanlines) {
-            var x = fromX + (y - fromY) * slope;
-            sorted[starts[sample]++] =
-                ((long)(Quantize(x, minimum, maximum) - origin) << 1) | direction;
-        }
+        return any;
     }
 
     // The y of a subscanline, counted from the top row's first.
@@ -676,30 +655,36 @@ static class AntialiasedFill {
 
     // The crossing x in 1/256 pixel, a half rounding down, kept within the mask.
     static int Quantize(double x, double minimum, double maximum) {
-        var scaled = Math.Ceiling(x * 256 - 0.5);
-        return (int)(scaled < minimum
-                ? minimum
-                : scaled > maximum
-                    ? maximum
-                    : scaled
-        );
+        var scaled = x * 256 - 0.5;
+        if (scaled < minimum) {
+            scaled = minimum;
+        } else if (scaled > maximum) {
+            scaled = maximum;
+        }
+        // Math.Ceiling, which .NET Framework calls out for: the bounds are
+        // whole, and the sign bit is set when the cast rounded down.
+        var whole = (int)scaled;
+        return whole - (int)(BitConverter.DoubleToInt64Bits(whole - scaled) >> 63);
     }
 
     // Insertion sort for the few crossings of most subscanlines; a path
     // with many edges on one (a long zigzag, say) is sorted in n log n.
-    static void SortCrossings(long[] values, int first, int end) {
-        if (end - first > 32) {
-            Array.Sort(values, first, end - first);
+    static void SortCrossings(double[] xs, int[] active, int count) {
+        if (count > 32) {
+            Array.Sort(xs, active, 0, count);
             return;
         }
-        for (var index = first + 1; index < end; index++) {
-            var value = values[index];
+        for (var index = 1; index < count; index++) {
+            double x = xs[index];
+            var edge = active[index];
             var position = index - 1;
-            while (position >= first && values[position] > value) {
-                values[position + 1] = values[position];
+            while (position >= 0 && xs[position] > x) {
+                xs[position + 1] = xs[position];
+                active[position + 1] = active[position];
                 position--;
             }
-            values[position + 1] = value;
+            xs[position + 1] = x;
+            active[position + 1] = edge;
         }
     }
 
@@ -770,16 +755,22 @@ static class AntialiasedFill {
     }
 
     // The path's outline as lines (subpaths closed), keeping the edges that
-    // reach the sample rows of [top, bottom); returns how many are in edges.
+    // cross a subscanline of [top, bottom); returns how many are in edges, and
+    // the farthest x of them.
     // It and its hot local functions are optimized from the first call, as
     // Mask is.
     [MethodImpl((MethodImplOptions)512)]
-    static int Flatten<T>(ref T segments, int top, int bottom)
+    static int Flatten<T>(ref T segments, int top, int bottom, out double reach)
         where T : struct, ISegments {
         edges ??= new Edge[64];
         var count = 0;
         var points = verbPoints ??= new SKPoint[4];
         double startX = 0, startY = 0, x = 0, y = 0;
+        var farthest = 0.0;
+        var samples = (bottom - top) * Subscanlines;
+        // The subscanline of a y, that of the last line's end.
+        var sampledY = (double)top;
+        var sampled = 0;
         var open = false;
         SKPathVerb verb;
         while ((verb = segments.Next(points)) != SKPathVerb.Done) {
@@ -835,6 +826,7 @@ static class AntialiasedFill {
         if (open) {
             Line(startX, startY);
         }
+        reach = farthest;
         return count;
 
         [MethodImpl((MethodImplOptions)512)]
@@ -848,25 +840,34 @@ static class AntialiasedFill {
             ) {
                 return;
             }
-            var winding = 1;
-            if (fromY > toY) {
-                (fromX, fromY, toX, toY) = (toX, toY, fromX, fromY);
-                winding = -1;
-            }
-            if (toY <= top || fromY >= bottom) {
+            var first = fromY == sampledY ? sampled : FirstSampleFrom(fromY, top, samples);
+            var end = FirstSampleFrom(toY, top, samples);
+            sampledY = toY;
+            sampled = end;
+            if (first == end) {
                 return;
             }
             if (count == edges!.Length) {
                 Array.Resize(ref edges, count * 2);
             }
-            edges[count++] = new Edge {
-                X0 = fromX,
-                Y0 = fromY,
-                X1 = toX,
-                Y1 = toY,
-                Slope = (toX - fromX) / (toY - fromY),
-                Winding = winding,
-            };
+            ref var edge = ref edges[count++];
+            // The same numbers for a line and its reverse: from the top.
+            if (first < end) {
+                edge.Winding = 1;
+                edge.X0 = fromX;
+                edge.Y0 = fromY;
+                edge.Slope = (toX - fromX) / (toY - fromY);
+                edge.FirstSample = first;
+                edge.EndSample = end;
+            } else {
+                edge.Winding = -1;
+                edge.X0 = toX;
+                edge.Y0 = toY;
+                edge.Slope = (fromX - toX) / (fromY - toY);
+                edge.FirstSample = end;
+                edge.EndSample = first;
+            }
+            farthest = Math.Max(farthest, Math.Max(Math.Abs(fromX), Math.Abs(toX)));
         }
 
         [MethodImpl((MethodImplOptions)512)]
@@ -954,7 +955,7 @@ static class AntialiasedFill {
                 (double X, double Y) c
             ) => Math.Abs(a.X - 2 * b.X + c.X) + Math.Abs(a.Y - 2 * b.Y + c.Y);
 
-            [MethodImpl((MethodImplOptions)512)]
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             (double X, double Y) Point(int numerator) {
                 var t = (double)numerator / unit;
                 var s = 1 - t;
