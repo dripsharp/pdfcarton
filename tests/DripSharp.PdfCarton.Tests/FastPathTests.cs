@@ -16,9 +16,12 @@ using DripSharp.PdfCarton.PdfParser;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.PdModel.Common.Function;
+using DripSharp.PdfCarton.PdModel.Font;
 using DripSharp.PdfCarton.PdModel.Graphics.Color;
+using DripSharp.PdfCarton.PdModel.Graphics.Form;
 using DripSharp.PdfCarton.PdModel.Graphics.Image;
 using DripSharp.PdfCarton.PdModel.Graphics.Shading;
+using DripSharp.PdfCarton.PdModel.Graphics.State;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using DripSharp.PdfCarton.Util;
@@ -1600,6 +1603,83 @@ public sealed class FastPathTests {
             })
                 draw(canvas, paint);
             return bitmap.GetPixelSpan().ToArray();
+        }
+    }
+
+    [Fact]
+    public void ASoftMaskIsRenderedAgainOnlyWhenItWouldChange() {
+        // Glyphs and rectangles, first under one mask and then under another
+        // mask, clip, matrix and line width, which the masks' forms inherit.
+        var draws = new List<string> { "/M gs 0 0 1 rg BT /F 12 Tf 5 80 Td (m) Tj" };
+        draws.AddRange("any glyphs".Select(character => $"({character}) Tj"));
+        draws.AddRange([
+            "ET q /M gs 5 40 20 9 re f Q",
+            "30 40 20 9 re f",
+            "/N gs 55 40 20 9 re f",
+            "q 0 0 50 100 re W n 5 25 90 9 re f",
+            "5 35 90 2 re f Q",
+            "q 1 0 0 1 9 0 cm /M gs 0 10 90 9 re f Q",
+            "4 w 5 2 90 5 re f",
+        ]);
+
+        var (pixels, masks) = Render(string.Join(' ', draws));
+        // A dash pattern set again changes nothing, but is another one.
+        var (expected, allMasks) = Render(string.Join(" [] 0 d ", draws));
+
+        Assert.Equal(expected, pixels);
+        Assert.Equal(draws.Count, allMasks);
+        Assert.Equal(5, masks);
+
+        static (byte[] Pixels, int Masks) Render(string content) {
+            using var document = new PDDocument();
+            var page = new PDPage(new PDRectangle(100, 100));
+            document.AddPage(page);
+            page.Resources = new PDResources();
+            page.Resources.Put(
+                COSName.GetPDFName("F"),
+                new PDType1Font(Standard14Fonts.FontName.Helvetica)
+            );
+            foreach (var (name, path) in new[] { ("M", "9 9 80 80 re"), ("N", "9 0 m 60 99 l") }) {
+                var form = Stream($".5 g 0 0 100 100 re f 1 G {path} S");
+                form.SetItem(COSName.Subtype, COSName.Form);
+                form.SetItem(COSName.Bbox, new PDRectangle(100, 100));
+                var group = new COSDictionary();
+                group.SetItem(COSName.S, COSName.Transparency);
+                group.SetItem(COSName.Cs, COSName.Devicegray);
+                form.SetItem(COSName.Group, group);
+                var mask = new COSDictionary();
+                mask.SetItem(COSName.S, COSName.Luminosity);
+                mask.SetItem(COSName.G, form);
+                var state = new COSDictionary();
+                state.SetItem(COSName.Smask, mask);
+                page.Resources.Put(COSName.GetPDFName(name), new PDExtendedGraphicsState(state));
+            }
+            page.SetContents(new PDStream(Stream(content)));
+            var renderer = new MaskCounter(document);
+            var image = renderer.RenderImage(0, 2);
+            return (image.PixelSpan.ToArray(), renderer.Masks);
+        }
+
+        static COSStream Stream(string content) {
+            var stream = new COSStream();
+            using var output = stream.CreateOutputStream();
+            output.Write(Encoding.ASCII.GetBytes(content));
+            return stream;
+        }
+    }
+
+    sealed class MaskCounter(PDDocument document) : PDFRenderer(document) {
+        internal int Masks { get; private set; }
+
+        protected internal override PageDrawer CreatePageDrawer(PageDrawerParameters parameters) =>
+            new Drawer(this, parameters);
+
+        sealed class Drawer(MaskCounter counter, PageDrawerParameters parameters)
+            : PageDrawer(parameters) {
+            protected internal override void ProcessSoftMask(PDTransparencyGroup group) {
+                counter.Masks++;
+                base.ProcessSoftMask(group);
+            }
         }
     }
 

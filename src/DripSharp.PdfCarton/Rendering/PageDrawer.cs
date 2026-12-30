@@ -145,6 +145,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
     public virtual void DrawPage(Graphics2D g, PDRectangle pageSize) {
         using var budget = PageBudget.Begin();
         this.clipGlyphs = this.clipPoints = 0;
+        this.lastSoftMask = default;
         this.graphics = g;
         this.xform = this.graphics.Transform;
         var m = new Matrix(this.xform);
@@ -415,6 +416,19 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         if (softMask == null || softMask.Group == null) {
             return parentPaint;
         }
+        // Every glyph and path drawn under a mask asks for it.
+        var reusable = IsContentRendered && !(this.textClippings?.Count > 0);
+        var key = reusable ? SoftMaskKey(softMask) : null;
+        if (reusable && key.Equals(this.lastSoftMask.Key)) {
+            return new SoftMask(
+                parentPaint,
+                this.lastSoftMask.Gray,
+                this.lastSoftMask.Bounds,
+                this.lastSoftMask.BackdropColor,
+                softMask.TransferFunction
+            );
+        }
+        var backdropsBefore = this.backdropsDrawn;
         PDColor backdropColor = null;
         var subType = softMask.SubType;
         var form = softMask.Group;
@@ -456,7 +470,50 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         }
         gray = AdjustImage(gray);
         var tpgBounds = transparencyGroup.Bounds;
+        // A group in the mask can read what the page shows at the moment.
+        if (reusable && this.backdropsDrawn == backdropsBefore) {
+            this.lastSoftMask = (key, gray, tpgBounds, backdropColor);
+        }
         return new SoftMask(parentPaint, gray, tpgBounds, backdropColor, softMask.TransferFunction);
+    }
+
+    // Everything a mask's image depends on. That includes the state its form
+    // inherits: ProcessSoftMask resets only the colours, matrices, blend mode
+    // and alpha.
+    object SoftMaskKey(PDSoftMask softMask) {
+        var state = GraphicsState;
+        var text = state.TextState;
+        // Leaves another object whenever the clip has changed.
+        state.GetCurrentClippingPath();
+        return (
+            (
+                softMask.COSObject,
+                softMask.InitialTransformationMatrix,
+                state.ClippingPathsIdentity,
+                this.xform,
+                this.pageSize,
+                this.flipTG,
+                Resources
+            ),
+            (
+                state.LineWidth,
+                state.LineCap,
+                state.LineJoin,
+                state.MiterLimit,
+                state.LineDashPattern,
+                state.Transfer
+            ),
+            (
+                text.CharacterSpacing,
+                text.WordSpacing,
+                text.HorizontalScaling,
+                text.Leading,
+                text.Font,
+                text.FontSize,
+                text.RenderingMode,
+                text.Rise
+            )
+        );
     }
 
     Bitmap AdjustImage(Bitmap gray) {
@@ -510,6 +567,11 @@ public class PageDrawer : PDFGraphicsStreamEngine {
             );
         }
     }
+
+    (object Key, Bitmap Gray, SKRect Bounds, PDColor BackdropColor) lastSoftMask;
+
+    // Groups drawn over a copy of what is below them, so far.
+    int backdropsDrawn;
 
     Bitmap scaledImage = null;
 
@@ -1463,6 +1525,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
             }
             var g = DrawingHelpers.CreateGraphics(this.image);
             if (needsBackdrop) {
+                this.outer.backdropsDrawn++;
                 g.DrawImage(
                     backdropImage,
                     0,
