@@ -14,6 +14,7 @@ using DripSharp.PdfCarton.Imaging;
 using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.PdfParser;
 using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.PdModel.Common.Function;
 using DripSharp.PdfCarton.PdModel.Graphics.Color;
 using DripSharp.PdfCarton.PdModel.Graphics.Image;
@@ -1496,6 +1497,47 @@ public sealed class FastPathTests {
                 }
             }
         }
+    }
+
+    [Theory]
+    [InlineData(false, 0)]
+    [InlineData(true, 0)]
+    [InlineData(true, 1)] // the alpha band is a soft mask
+    public void AJpxImageIsDecodedOnceForItsFirstDraw(bool alpha, int maskInData) {
+        using var document = new PDDocument();
+        var page = new PDPage(new PDRectangle(40, 24));
+        document.AddPage(page);
+        using (var content = new PDPageContentStream(document, page)) {
+            content.DrawImage(Jpx(), 0, 0, 40, 24);
+        }
+        var renderer = new PDFRenderer(document);
+
+        var decodes = ImageReader.DecodesOnCurrentThread;
+        _ = renderer.RenderImage(0);
+        Assert.Equal(decodes + 1, ImageReader.DecodesOnCurrentThread);
+
+        // Two decodes, as something else takes the samples of the first.
+        var twice = Jpx();
+        _ = twice.Width;
+        twice.CreateInputStream().Dispose();
+        var once = Jpx();
+        decodes = ImageReader.DecodesOnCurrentThread;
+        Assert.Equal(Pixels(twice.Image), Pixels(once.Image));
+        Assert.Equal(decodes + 2, ImageReader.DecodesOnCurrentThread);
+        // A part of the image, or a smaller image, is decoded as before.
+        var part = new SKRectI(3, 2, 20, 11);
+        Assert.Equal(Pixels(twice.GetImage(part, 2)), Pixels(Jpx().GetImage(part, 2)));
+
+        PDImageXObject Jpx() {
+            var stream = new PDStream(document);
+            using (var output = stream.COSObject.CreateRawOutputStream()) {
+                output.Write(DecodeFilterBitmapLifetimeTests.Jpx(40, 24, alpha: alpha));
+            }
+            stream.COSObject.SetItem(COSName.Filter, COSName.JpxDecode);
+            stream.COSObject.SetInt(COSName.SmaskInData, maskInData);
+            return new PDImageXObject(stream, null);
+        }
+        static byte[] Pixels(Bitmap bitmap) => bitmap.PixelSpan.ToArray();
     }
 
     static COSArray Numbers(params float[] values) {

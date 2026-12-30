@@ -37,6 +37,10 @@ public sealed class PDImageXObject : PDXObject, IPDImage {
 
     Bitmap jpxSMask;
 
+    // The samples InitJPXValues decoded, until the first draw takes them. Held
+    // softly, as the drawn image is, in case nothing draws.
+    JavaSoftReference<COSInputStream> jpxSamples;
+
     readonly PDResources resources = null;
 
     public PDImageXObject(PDDocument document) : this(new PDStream(document), (PDResources)null) { }
@@ -389,15 +393,15 @@ public sealed class PDImageXObject : PDXObject, IPDImage {
         }
         var stream = Stream;
         try {
-            using (var @is = stream.COSObject.CreateImageInputStream(DecodeOptions.Default)) {
-                var decodeResult = @is.GetDecodeResult();
-                stream.COSObject.AddAll(decodeResult.Parameters);
-                if (this.colorSpace == null) {
-                    this.colorSpace = decodeResult.JPXColorSpace;
-                }
-                this.jpxSMask = decodeResult.JPXSMask;
-                this.jpxValuesInitialized = true;
+            var samples = stream.COSObject.CreateImageInputStream(DecodeOptions.Default);
+            var decodeResult = samples.GetDecodeResult();
+            stream.COSObject.AddAll(decodeResult.Parameters);
+            if (this.colorSpace == null) {
+                this.colorSpace = decodeResult.JPXColorSpace;
             }
+            this.jpxSMask = decodeResult.JPXSMask;
+            this.jpxValuesInitialized = true;
+            this.jpxSamples = new JavaSoftReference<COSInputStream>(samples);
         } catch (IOException exception) {
             LOG.LogDebug(exception, "Can't initialize JPX based values");
         }
@@ -521,6 +525,7 @@ public sealed class PDImageXObject : PDXObject, IPDImage {
             COSObject.SetItem(COSName.Colorspace, value != null ? value.COSObject : (COSBase)null);
             this.colorSpace = null;
             this.cachedImage = null;
+            this.jpxSamples = null;
         }
     }
 
@@ -529,7 +534,29 @@ public sealed class PDImageXObject : PDXObject, IPDImage {
     }
 
     public Stream CreateInputStream(DecodeOptions options) {
+        var samples = this.jpxSamples?.Get();
+        this.jpxSamples = null;
+        if (samples != null && SelectsWholeImage(options, samples.GetDecodeResult().Parameters)) {
+            options.IsFilterSubsampled = true;
+            return samples;
+        }
         return Stream.COSObject.CreateImageInputStream(options);
+    }
+
+    static bool SelectsWholeImage(DecodeOptions options, COSDictionary parameters) {
+        var region = options.SourceRegion;
+        return options.SubsamplingX == 1
+            && options.SubsamplingY == 1
+            && options.SubsamplingOffsetX == 0
+            && options.SubsamplingOffsetY == 0
+            && (region == default
+                || region == DrawingHelpers.RectangleI(
+                    0,
+                    0,
+                    parameters.GetInt(COSName.Width),
+                    parameters.GetInt(COSName.Height)
+                )
+            );
     }
 
     public Stream CreateInputStream(IList<string> stopFilters) {
