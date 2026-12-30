@@ -877,6 +877,15 @@ public sealed class FastPathTests {
         }
     }
 
+    // The hashes of Python 3.14 with PYTHONHASHSEED=0, a key of zeros.
+    [Theory]
+    [InlineData("a", 4644417185603328019)]
+    [InlineData("abcdefg", 7904145750247929094)]
+    [InlineData("abcdefgh", 4574395652268504554)]
+    [InlineData("abcdefghijk\u00ff", 5425902632016137965)]
+    public void SeededHashesAreSipHash13(string text, ulong hash) =>
+        Assert.Equal(hash, SeededHash.Compute(Encoding.Latin1.GetBytes(text), 0, 0));
+
     [Fact]
     public void DictionariesKeepTheirEntriesInOrder() {
         var random = new Random(3);

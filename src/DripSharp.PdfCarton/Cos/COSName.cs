@@ -16,7 +16,7 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Cos;
 
 public sealed class COSName : COSBase, IComparable<COSName> {
-    static readonly IDictionary<JavaByteBuffer, COSName> nameMap;
+    static readonly ConcurrentDictionary<byte[], COSName> nameMap;
 
     static readonly IDictionary<JavaByteBuffer, COSName> commonNameMap;
 
@@ -1200,6 +1200,9 @@ public sealed class COSName : COSBase, IComparable<COSName> {
 
     readonly int hash;
 
+    // Names of a file can have any hash code its author wants, but not this one.
+    internal readonly int BucketHash;
+
     string name;
 
     public static COSName GetPDFName(string aName) {
@@ -1238,11 +1241,8 @@ public sealed class COSName : COSBase, IComparable<COSName> {
         if (bytes != null) {
             var lookupKey = JavaByteBuffer.wrap(bytes);
             name = JavaCompat.MapGet(commonNameMap, lookupKey);
-            if (name == null) {
-                name = JavaCompat.MapGet(nameMap, lookupKey);
-                if (name == null) {
-                    name = new COSName(bytes, false);
-                }
+            if (name == null && !nameMap.TryGetValue(bytes, out name)) {
+                name = new COSName(bytes, false);
             }
         }
         return name;
@@ -1250,13 +1250,13 @@ public sealed class COSName : COSBase, IComparable<COSName> {
 
     COSName(byte[] bytes, bool staticValue) {
         var storedBytes = JavaCompat.CopyOf(bytes, bytes.Length);
-        var storedKey = JavaByteBuffer.wrap(storedBytes);
         this.nameBytes = storedBytes;
         this.hash = JavaCompat.ArrayHash(storedBytes);
+        this.BucketHash = SeededHash.Of(storedBytes);
         if (staticValue) {
-            commonNameMap[storedKey] = this;
+            commonNameMap[JavaByteBuffer.wrap(storedBytes)] = this;
         } else {
-            nameMap[storedKey] = this;
+            nameMap[storedBytes] = this;
         }
     }
 
@@ -1353,7 +1353,7 @@ public sealed class COSName : COSBase, IComparable<COSName> {
     }
 
     static COSName() {
-        nameMap = new ConcurrentDictionary<JavaByteBuffer, COSName>();
+        nameMap = new ConcurrentDictionary<byte[], COSName>(new SeededHash.BytesComparer());
         commonNameMap = JavaCompat.NewJavaDictionary<JavaByteBuffer, COSName>(768);
         A = new COSName("A");
         Aa = new COSName("AA");

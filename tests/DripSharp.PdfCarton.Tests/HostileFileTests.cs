@@ -192,6 +192,43 @@ public sealed class HostileFileTests : IDisposable {
         );
     }
 
+    // Any names of these pairs have the same Java hash, read forwards or backwards. Each key was
+    // compared with all before it.
+    [Theory]
+    [InlineData("Aa", "BB")]
+    [InlineData("aA", "BB")]
+    public void KeysWithTheSameJavaHashLoadInLinearTime(string zero, string one) {
+        const int bits = 18;
+        var names = Enumerable
+            .Range(0, 1 << bits)
+            .Select(number => string.Concat(
+                Enumerable.Range(0, bits).Select(bit => (number >> bit & 1) == 0 ? zero : one)
+            ))
+            .ToArray();
+        var pdf = Numbered([
+            Bytes("<</Type/Catalog/Pages 2 0 R/PieceInfo 3 0 R>>"),
+            Bytes("<</Type/Pages/Kids[]/Count 0>>"),
+            Bytes($"<<{string.Concat(names.Select((name, number) => $"/{name} {number}"))}>>"),
+        ]);
+
+        try {
+            Within(
+                Seconds,
+                () => {
+                    using var document = Load(pdf);
+                    var keys = document.DocumentCatalog.COSObject.GetCOSDictionary(
+                        COSName.GetPDFName("PieceInfo")
+                    );
+                    Assert.Equal(names, keys.KeySet().Select(key => key.Value));
+                    Assert.Equal(names.Length - 1, keys.GetInt(names[^1]));
+                }
+            );
+        } finally {
+            // Names are kept for the whole process.
+            COSName.ClearResources();
+        }
+    }
+
     // Without a table every object is read first. The trailer then passed its state on to each
     // of them with a call inside the call for the one before.
     [Theory]

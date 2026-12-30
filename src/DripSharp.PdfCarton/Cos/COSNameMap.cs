@@ -121,10 +121,9 @@ sealed class COSNameMap : IEnumerable<KeyValuePair<COSName, COSBase>> {
     // Equal names are nearly always the same object, but COSName can forget its names.
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     static bool Same(COSName? stored, COSName key) => ReferenceEquals(stored, key)
-        || (stored != null && stored.GetHashCode() == key.GetHashCode() && stored.Equals(key));
+        || (stored != null && stored.BucketHash == key.BucketHash && stored.Equals(key));
 
-    int BucketOf(COSName key) =>
-        (int)((uint)key.GetHashCode() * 2654435769u >> 16) & (this.buckets!.Length - 1);
+    int BucketOf(COSName key) => key.BucketHash & (this.buckets!.Length - 1);
 
     void AddToBucket(int index) {
         ref var bucket = ref this.buckets![BucketOf(this.slots[index].Key!)];
