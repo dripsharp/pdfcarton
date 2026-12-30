@@ -425,6 +425,102 @@ public sealed class AttackFileTests {
         Assert.DoesNotContain(null, subroutines);
     }
 
+    // Twelve bytes of a cmap can map all of Unicode, and many records can name the same subtable.
+    // The numbers are low enough that a failure does not use up the memory of the computer.
+    [Theory]
+    [InlineData(4, true)]
+    [InlineData(12, true)]
+    [InlineData(13, true)]
+    [InlineData(12, false)]
+    [InlineData(13, false)]
+    public void CmapRecordsStayWithinMemory(int format, bool shared) {
+        var subtable = format switch {
+            // The codes 0 to 65534. The second segment is the one that ends the table.
+            4 => BigEndian16(4, 32, 0, 4, 0, 0, 0, 65534, 65535, 0, 0, 65535, 0, 1, 0, 0),
+            12 => CmapGroups(12, (0, 0xD7FF, 0), (0xE000, 0x10FFFF, 0)),
+            _ => CmapGroups(13, (0, 0x10FFFF, 'A'), ('A', 'A', 'A')),
+        };
+        var single = TrueTypePage(TrueTypeFont(65535, Cmap(1, true, subtable)), 'A');
+        var many = TrueTypePage(TrueTypeFont(65535, Cmap(12, shared, subtable)), 'A');
+        Assert.Equal("A", Text(single));
+
+        var normal = Allocated(() => Assert.Equal("A", Text(single)));
+        var allocated = Allocated(() => Assert.Equal("A", Text(many)));
+
+        Assert.InRange(allocated, 0, normal + Megabyte);
+        if (format != 4) {
+            Assert.InRange(normal, 0, 16 * Megabyte);
+        }
+        Render(many);
+    }
+
+    /// <summary>A cmap table whose records name one subtable, or each a copy of their own.</summary>
+    internal static byte[] Cmap(int records, bool shared, byte[] subtable) => [
+        .. BigEndian16(0, records),
+        .. Enumerable
+            .Range(0, records)
+            .SelectMany(i =>
+                BigEndian32((3 << 16) + 10, 4 + 8 * records + (shared ? 0 : i * subtable.Length))
+            ),
+        .. Enumerable.Repeat(subtable, shared ? 1 : records).SelectMany(copy => copy),
+    ];
+
+    /// <summary>A cmap subtable of format 12 or 13.</summary>
+    internal static byte[] CmapGroups(
+        int format,
+        params (int First, int Last, int Glyph)[] groups
+    ) => [
+        .. BigEndian16(format, 0),
+        .. BigEndian32(16 + 12 * groups.Length, 0, groups.Length),
+        .. groups.SelectMany(group => BigEndian32(group.First, group.Last, group.Glyph)),
+    ];
+
+    /// <summary>A TrueType font whose glyphs are all empty.</summary>
+    internal static byte[] TrueTypeFont(int glyphs, byte[] cmap) {
+        (string Tag, byte[] Data)[] tables = [
+            ("cmap", cmap),
+            ("glyf", new byte[4]),
+            ("head", BigEndian16([1, 0, 0, 0, 0, 0, 0x5F0F, 0x3CF5, 0, 1000, .. new int[17]])),
+            ("hhea", BigEndian16([1, 0, 800, 0, 0, 1000, .. new int[11], 1])),
+            ("hmtx", new byte[2 + 2 * glyphs]),
+            ("loca", new byte[2 * (glyphs + 1)]),
+            ("maxp", BigEndian16([1, 0, glyphs, .. new int[13]])),
+        ];
+        var offset = 12 + 16 * tables.Length;
+        using var font = new MemoryStream();
+        font.Write(BigEndian16(1, 0, tables.Length, 0, 0, 0));
+        foreach (var (tag, data) in tables) {
+            font.Write([.. Bytes(tag), .. BigEndian32(0, offset, data.Length)]);
+            offset += data.Length;
+        }
+        foreach (var (_, data) in tables) {
+            font.Write(data);
+        }
+        return font.ToArray();
+    }
+
+    /// <summary>Shows one glyph of the font. Its text comes from the cmap of the font.</summary>
+    static byte[] TrueTypePage(byte[] font, int glyph) => Pdf(
+        "/MediaBox[0 0 100 100]/Resources<</Font<</F 5 0 R>>>>",
+        "4 0 R",
+        Stream("", Bytes($"BT /F 50 Tf 10 10 Td <{glyph:X4}> Tj ET")),
+        Bytes(
+            "<</Type/Font/Subtype/Type0/BaseFont/X/Encoding/Identity-H/DescendantFonts["
+                + "<</Type/Font/Subtype/CIDFontType2/BaseFont/X/CIDToGIDMap/Identity/DW 1000"
+                + "/CIDSystemInfo<</Registry(Adobe)/Ordering(Identity)/Supplement 0>>"
+                + "/FontDescriptor<</Type/FontDescriptor/FontName/X/Flags 4/FontFile2 6 0 R>>>>]>>"
+        ),
+        Stream($"/Length1 {font.Length}/Filter/FlateDecode", Compressed(font))
+    );
+
+    static byte[] BigEndian16(params int[] values) => [
+        .. values.SelectMany(value => (byte[])[(byte)(value >> 8), (byte)value]),
+    ];
+
+    static byte[] BigEndian32(params int[] values) => [
+        .. values.SelectMany(value => BigEndian16(value >> 16, value)),
+    ];
+
     /// <summary>The two segments of a font with the glyph A and the given entries in its private dictionary.</summary>
     static (byte[] Clear, byte[] Encrypted) Type1(byte[] entries) {
         // 0 500 hsbw, 10 10 rmoveto, 10 10 rlineto, 10 hlineto, closepath, endchar

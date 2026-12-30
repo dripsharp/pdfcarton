@@ -28,10 +28,15 @@ public class CmapSubtable : ICmapLookup {
 
     int[] glyphIdToCharacterCode = null;
 
-    readonly IDictionary<int, IList<int>> glyphIdToCharacterCodeMultiple =
+    IDictionary<int, IList<int>> glyphIdToCharacterCodeMultiple =
         JavaCompat.NewJavaDictionary<int, IList<int>>();
 
     IDictionary<int, int> characterCodeToGlyphId = JavaCompat.EmptyMap<int, int>();
+
+    // Formats 12 and 13 use this instead of the maps.
+    CmapRanges ranges = null;
+
+    internal long SubtableOffset => this.subTableOffset;
 
     internal virtual void InitData(TTFDataStream data) {
         this.platformId = data.ReadUnsignedShort();
@@ -83,6 +88,14 @@ public class CmapSubtable : ICmapLookup {
             default:
                 throw new IOException($"Unknown cmap format:{subtableFormat}");
         }
+    }
+
+    /// <summary>Uses what was read for another record with the same offset.</summary>
+    internal void ShareSubtable(CmapSubtable other) {
+        this.glyphIdToCharacterCode = other.glyphIdToCharacterCode;
+        this.glyphIdToCharacterCodeMultiple = other.glyphIdToCharacterCodeMultiple;
+        this.characterCodeToGlyphId = other.characterCodeToGlyphId;
+        this.ranges = other.ranges;
     }
 
     internal virtual void ProcessSubtype8(TTFDataStream data, int numGlyphs) {
@@ -152,14 +165,12 @@ public class CmapSubtable : ICmapLookup {
     }
 
     internal virtual void ProcessSubtype12(TTFDataStream data, int numGlyphs) {
-        int maxGlyphId = 0;
         var nbGroups = data.ReadUnsignedInt();
-        this.glyphIdToCharacterCode = NewGlyphIdToCharacterCode(numGlyphs);
-        this.characterCodeToGlyphId = JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
         if (numGlyphs == 0) {
             LOG.LogWarning("subtable has no glyphs");
             return;
         }
+        var groups = new List<CmapRanges.Range>();
         for (long i = 0; i < nbGroups; ++i) {
             var firstCode = data.ReadUnsignedInt();
             var endCode = data.ReadUnsignedInt();
@@ -178,35 +189,33 @@ public class CmapSubtable : ICmapLookup {
                     $"Invalid character code {JavaCompat.JavaStringFormat("0x%X", endCode)}"
                 );
             }
-            for (long j = 0; j <= endCode - firstCode; ++j) {
-                var glyphIndex = startGlyph + j;
-                if (glyphIndex >= numGlyphs) {
-                    LOG.LogWarning("Format 12 cmap contains an invalid glyph index");
-                    break;
-                }
-                if (firstCode + j > 1114111) {
-                    LOG.LogWarning("Format 12 cmap contains character beyond UCS-4");
-                }
-                maxGlyphId = Math.Max(maxGlyphId, (int)glyphIndex);
-                this.characterCodeToGlyphId[(int)(firstCode + j)] = (int)glyphIndex;
+            if (endCode < firstCode) {
+                continue;
+            }
+            // The group ends where the glyphs do.
+            var lastCode = Math.Min(endCode, firstCode + (numGlyphs - 1 - startGlyph));
+            if (lastCode < endCode) {
+                LOG.LogWarning("Format 12 cmap contains an invalid glyph index");
+            }
+            if (lastCode >= firstCode) {
+                groups.Add(new CmapRanges.Range((int)firstCode, (int)lastCode, (int)startGlyph));
             }
         }
-        BuildGlyphIdToCharacterCodeLookup(maxGlyphId);
+        this.ranges = new CmapRanges(groups, consecutive: true);
     }
 
     internal virtual void ProcessSubtype13(TTFDataStream data, int numGlyphs) {
         var nbGroups = data.ReadUnsignedInt();
-        this.glyphIdToCharacterCode = NewGlyphIdToCharacterCode(numGlyphs);
-        this.characterCodeToGlyphId = JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
         if (numGlyphs == 0) {
             LOG.LogWarning("subtable has no glyphs");
             return;
         }
+        var groups = new List<CmapRanges.Range>();
         for (long i = 0; i < nbGroups; ++i) {
             var firstCode = data.ReadUnsignedInt();
             var endCode = data.ReadUnsignedInt();
             var glyphId = data.ReadUnsignedInt();
-            if (glyphId > numGlyphs) {
+            if (glyphId >= numGlyphs) {
                 LOG.LogWarning("Format 13 cmap contains an invalid glyph index");
                 break;
             }
@@ -224,17 +233,11 @@ public class CmapSubtable : ICmapLookup {
                     $"Invalid character code {JavaCompat.JavaStringFormat("0x%X", endCode)}"
                 );
             }
-            for (long j = 0; j <= endCode - firstCode; ++j) {
-                if (firstCode + j > int.MaxValue) {
-                    throw new IOException("Character Code greater than Integer.MAX_VALUE");
-                }
-                if (firstCode + j > 1114111) {
-                    LOG.LogWarning("Format 13 cmap contains character beyond UCS-4");
-                }
-                this.glyphIdToCharacterCode[(int)glyphId] = (int)(firstCode + j);
-                this.characterCodeToGlyphId[(int)(firstCode + j)] = (int)glyphId;
+            if (endCode >= firstCode) {
+                groups.Add(new CmapRanges.Range((int)firstCode, (int)endCode, (int)glyphId));
             }
         }
+        this.ranges = new CmapRanges(groups, consecutive: false);
     }
 
     internal virtual void ProcessSubtype14(TTFDataStream data, int numGlyphs) {
@@ -416,6 +419,9 @@ public class CmapSubtable : ICmapLookup {
     }
 
     public virtual int GetGlyphId(int characterCode) {
+        if (this.ranges != null) {
+            return this.ranges.GetGlyphId(characterCode);
+        }
         var glyphId = JavaCompat.MapGetNullable(this.characterCodeToGlyphId, characterCode);
         return glyphId == null ? 0 : glyphId.Value;
     }
@@ -428,6 +434,9 @@ public class CmapSubtable : ICmapLookup {
     }
 
     public virtual IList<int> GetCharCodes(int gid) {
+        if (this.ranges != null) {
+            return this.ranges.GetCharCodes(gid);
+        }
         var code = GetCharCode(gid);
         if (code == -1) {
             return null;

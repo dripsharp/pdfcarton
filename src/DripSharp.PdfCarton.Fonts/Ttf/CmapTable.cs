@@ -5,6 +5,8 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System.Collections.Generic;
+
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class CmapTable : TTFTable {
@@ -56,8 +58,15 @@ public class CmapTable : TTFTable {
             this.cmaps[i] = cmap;
         }
         var numberOfGlyphs = ttf.NumberOfGlyphs;
-        for (int i = 0; i < numberOfTables; i++) {
-            this.cmaps[i].InitSubtable(this, numberOfGlyphs, data);
+        // Records may name the same subtable. It is read and kept only once.
+        var subtables = new Dictionary<long, CmapSubtable>();
+        foreach (var cmap in this.cmaps) {
+            if (subtables.TryGetValue(cmap.SubtableOffset, out var subtable)) {
+                cmap.ShareSubtable(subtable);
+            } else {
+                cmap.InitSubtable(this, numberOfGlyphs, data);
+                subtables.Add(cmap.SubtableOffset, cmap);
+            }
         }
         base.initialized = true;
     }
