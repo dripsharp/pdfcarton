@@ -99,6 +99,10 @@ public class COSParser : BaseParser, ICOSParser {
 
     readonly IDictionary<long, IDictionary<COSObjectKey, COSBase>> decompressedObjects;
 
+    // The object streams that have been parsed, each with the error that ended it, or null.
+    // What they hold is in decompressedObjects until it is asked for.
+    readonly Dictionary<long, IOException> parsedObjectStreams = new Dictionary<long, IOException>();
+
     protected internal ISecurityHandler SecurityHandler;
 
     int readTrailBytes;
@@ -557,6 +561,12 @@ public class COSParser : BaseParser, ICOSParser {
         if (objectStreamObject != null) {
             return objectStreamObject;
         }
+        if (this.parsedObjectStreams.TryGetValue(objstmObjNr, out var parseError)) {
+            if (parseError != null && !this.isLenient) {
+                throw new IOException(parseError.Message, parseError);
+            }
+            return null;
+        }
         var objKey = GetObjectKey(objstmObjNr, 0);
         var objstmObj = base.Document.GetObjectFromPool(objKey);
         // Object streams cannot hold streams. A chain of them would fill the stack.
@@ -588,7 +598,12 @@ public class COSParser : BaseParser, ICOSParser {
                         JavaCompat.MapPutIfAbsent(streamObjects, value0, value1);
                     }
                 );
+                this.parsedObjectStreams[objstmObjNr] = null;
             } catch (IOException ex) {
+                // A page that ran out of time says nothing about the stream.
+                if (ex is not PageLimitException) {
+                    this.parsedObjectStreams[objstmObjNr] = ex;
+                }
                 if (this.isLenient) {
                     LOG.LogError(
                         ex,

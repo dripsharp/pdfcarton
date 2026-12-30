@@ -646,6 +646,64 @@ public sealed class HostileFileTests : IDisposable {
         );
     }
 
+    // Objects 5 and up are said to be in object stream 4. It was decoded again for each one that
+    // it does not hold, and for each one if it cannot be parsed.
+    [Theory]
+    [InlineData("(held)", true)]
+    [InlineData("(held)", false)]
+    [InlineData("trux", true)]
+    [InlineData("trux", false)]
+    public void AnObjectStreamIsDecodedOnceForTheObjectsItDoesNotHold(string held, bool lenient) {
+        const int count = 4_000;
+        const int size = 4_000_000;
+        var references =
+            string.Concat(Enumerable.Range(5, count).Select(number => $"{number} 0 R "));
+        using var pdf = new MemoryStream();
+        using var rows = new MemoryStream();
+        void Row(int type, long value) =>
+            rows.Write([(byte)type, (byte)(value >> 8), (byte)value, 0]);
+        pdf.Write(Bytes("%PDF-1.7\n"));
+        Row(0, 0);
+        foreach (var (number, body) in new[] {
+            (1, Bytes($"<</Type/Catalog/Pages 2 0 R/PieceInfo[{references}]>>")),
+            (2, Bytes("<</Type/Pages/Kids[]/Count 0>>")),
+            (3, Bytes("null")),
+            (4, Deflated("8 0 " + held.PadLeft(size), "/Type/ObjStm/N 1/First 4")),
+        }) {
+            Row(1, pdf.Position);
+            pdf.Write([.. Bytes($"{number} 0 obj\n"), .. body, .. Bytes("\nendobj\n")]);
+        }
+        for (var i = 0; i < count; i++) {
+            Row(2, 4);
+        }
+        var table = pdf.Position;
+        pdf.Write([
+            .. Bytes($"{5 + count} 0 obj\n"),
+            .. Stream($"/Type/XRef/Size {5 + count}/W[1 2 1]/Root 1 0 R", rows.ToArray()),
+            .. Bytes($"\nendobj\nstartxref\n{table}\n%%EOF"),
+        ]);
+        Assert.InRange(pdf.Length, 1, 100_000);
+
+        Within(
+            Seconds,
+            () => {
+                using var document =
+                    new PDFParser(new RandomAccessReadBuffer(pdf.ToArray())).Parse(lenient);
+                var objects =
+                    document.DocumentCatalog.COSObject.GetCOSArray(COSName.GetPDFName("PieceInfo"));
+                // Object 8 comes after others that are not there.
+                for (var i = 0; i < count; i++) {
+                    if (i == 3 && held == "(held)") {
+                        Assert.Equal("held", Assert.IsType<COSString>(objects.GetObject(i)).String);
+                    } else {
+                        Assert.Null(objects.GetObject(i));
+                    }
+                }
+                document.Save(new MemoryStream(), CompressParameters.NoCompression);
+            }
+        );
+    }
+
     /// <summary>
     /// A PDF of the given objects, numbered from 1, and a cross-reference stream.
     /// An object without a body is in the object stream that comes next.
@@ -1052,11 +1110,11 @@ public sealed class HostileFileTests : IDisposable {
         ]
     );
 
-    static byte[] Deflated(string text) {
+    static byte[] Deflated(string text, string entries = "") {
         using var data = new MemoryStream();
         using (var zlib = new ZLibStream(data, CompressionLevel.Optimal, leaveOpen: true))
             zlib.Write(Bytes(text));
-        return Stream("/Filter/FlateDecode", data.ToArray());
+        return Stream($"{entries}/Filter/FlateDecode", data.ToArray());
     }
 
     static string Repeat(string text, int count) => string.Concat(Enumerable.Repeat(text, count));
