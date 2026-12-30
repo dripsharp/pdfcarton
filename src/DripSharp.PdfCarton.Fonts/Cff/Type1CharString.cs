@@ -21,7 +21,15 @@ namespace DripSharp.PdfCarton.Fonts.Cff;
 public class Type1CharString {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(Type1CharString));
 
+    // Glyphs that add the next one twice double the path at every level. The commands of
+    // a glyph are not limited by this but by the parsers: Type1CharStringParser.MaxSteps.
+    internal const int MaxSeacSegments = 1 << 16;
+
     readonly IType1CharStringReader font = null;
+
+    // One for all glyphs of a font. Drawing a glyph can draw others of the same font, so
+    // with one for each glyph, two threads could wait for each other.
+    readonly object renderLock = null;
 
     readonly string fontName = null;
 
@@ -43,6 +51,10 @@ public class Type1CharString {
 
     int commandCount = 0;
 
+    bool isRendering = false;
+
+    bool hasSeac = false;
+
     public Type1CharString(
         IType1CharStringReader font,
         string fontName,
@@ -59,6 +71,7 @@ public class Type1CharString {
         string glyphName
     ) {
         this.font = font;
+        this.renderLock = font ?? (object)this;
         this.fontName = fontName;
         this.glyphName = glyphName;
         this.current = new Point2D((float)0, (float)0);
@@ -68,7 +81,7 @@ public class Type1CharString {
 
     public virtual SKRect Bounds {
         get {
-            lock (LOG) {
+            lock (this.renderLock) {
                 if (this.path == null) {
                     Render();
                 }
@@ -79,7 +92,7 @@ public class Type1CharString {
 
     public virtual int Width {
         get {
-            lock (LOG) {
+            lock (this.renderLock) {
                 if (this.path == null) {
                     Render();
                 }
@@ -90,7 +103,7 @@ public class Type1CharString {
 
     public virtual Path2D Path {
         get {
-            lock (LOG) {
+            lock (this.renderLock) {
                 if (this.path == null) {
                     Render();
                 }
@@ -104,16 +117,21 @@ public class Type1CharString {
         this.leftSideBearing = new Point2D((float)0, (float)0);
         this.width = 0;
         IList<IConvertible> numbers = new List<IConvertible>();
-        JavaCompat.ForEach(
-            this.type1Sequence,
-            (obj) => {
-                if (obj is CharStringCommand) {
-                    HandleType1Command(numbers, (CharStringCommand)obj);
-                } else {
-                    numbers.Add((IConvertible)obj);
+        this.isRendering = true;
+        try {
+            JavaCompat.ForEach(
+                this.type1Sequence,
+                (obj) => {
+                    if (obj is CharStringCommand) {
+                        HandleType1Command(numbers, (CharStringCommand)obj);
+                    } else {
+                        numbers.Add((IConvertible)obj);
+                    }
                 }
-            }
-        );
+            );
+        } finally {
+            this.isRendering = false;
+        }
     }
 
     void HandleType1Command(IList<IConvertible> numbers, CharStringCommand command) {
@@ -394,37 +412,42 @@ public class Type1CharString {
         IConvertible bchar,
         IConvertible achar
     ) {
-        var baseName = StandardEncoding.Instance.GetName(JavaCompat.NumberIntValue(bchar));
-        try {
-            var @base = this.font.GetType1CharString(baseName);
-            PathHelpers.AppendPath(this.path, PathHelpers.PathIterator(@base.Path, default), false);
-        } catch (IOException e) {
-            LOG.LogWarning(
-                e,
-                "invalid seac character in glyph {GlyphName} of font {FontName}",
-                this.glyphName,
-                this.fontName
-            );
+        if (this.hasSeac) {
+            WarnDamaged("it has more than one seac");
+            return;
         }
-        var accentName = StandardEncoding.Instance.GetName(JavaCompat.NumberIntValue(achar));
-        try {
-            var accent = this.font.GetType1CharString(accentName);
-            var accentPath = accent.Path;
-            if (this.path == accentPath) {
-                LOG.LogWarning(
-                    "Path for {BaseName} and for accent {AccentName} are same, ignored",
-                    baseName,
-                    accentName
-                );
-                return;
-            }
-            var at = PathHelpers.Translation(
+        this.hasSeac = true;
+        AppendGlyph(bchar, null);
+        AppendGlyph(
+            achar,
+            PathHelpers.Translation(
                 this.leftSideBearing.X
                     + Convert.ToSingle(adx, CultureInfo.InvariantCulture)
                     - Convert.ToSingle(asb, CultureInfo.InvariantCulture),
                 this.leftSideBearing.Y + Convert.ToSingle(ady, CultureInfo.InvariantCulture)
+            )
+        );
+    }
+
+    void AppendGlyph(IConvertible code, object transform) {
+        var name = StandardEncoding.Instance.GetName(JavaCompat.NumberIntValue(code));
+        try {
+            var glyph = this.font.GetType1CharString(name);
+            // This glyph, or one that is being drawn because this one is a part of it.
+            if (glyph.isRendering) {
+                WarnDamaged("its seac leads back to a glyph that is being drawn");
+                return;
+            }
+            var glyphPath = glyph.Path;
+            if (this.path.SegmentCount + glyphPath.SegmentCount > MaxSeacSegments) {
+                WarnDamaged("its seac makes the path too long");
+                return;
+            }
+            PathHelpers.AppendPath(
+                this.path,
+                PathHelpers.PathIterator(glyphPath, transform),
+                false
             );
-            PathHelpers.AppendPath(this.path, PathHelpers.PathIterator(accentPath, at), false);
         } catch (IOException e) {
             LOG.LogWarning(
                 e,
@@ -433,6 +456,15 @@ public class Type1CharString {
                 this.fontName
             );
         }
+    }
+
+    void WarnDamaged(string reason) {
+        LOG.LogWarning(
+            "Damaged glyph {GlyphName} of font {FontName}: {Reason}, ignored",
+            this.glyphName,
+            this.fontName,
+            reason
+        );
     }
 
     protected internal virtual void AddCommand(

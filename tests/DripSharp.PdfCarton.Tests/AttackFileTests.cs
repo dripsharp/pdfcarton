@@ -9,6 +9,7 @@ using DripSharp.PdfCarton.Fonts.Type1;
 using DripSharp.PdfCarton.Imaging;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Encryption;
+using DripSharp.PdfCarton.PdModel.Font;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using SkiaSharp;
@@ -43,6 +44,62 @@ public sealed class AttackFileTests {
         // The image is left out and the rest of the page is drawn.
         if (attack.Contains("image")) {
             Assert.Equal(SKColors.Red, center);
+        }
+    }
+
+    // A seac adds two other glyphs of the font to a glyph.
+    [Theory]
+    [InlineData("itself 22 times", false)]
+    [InlineData("itself 22 times", true)]
+    [InlineData("the next glyph twice", false)]
+    [InlineData("the next glyph twice", true)]
+    [InlineData("a glyph that adds the first", false)]
+    [InlineData("a glyph that adds the first", true)]
+    public void GlyphsMadeOfOthersStayWithinMemory(string adds, bool cff) {
+        var pdf = SeacPdf(
+            cff,
+            adds switch {
+                "itself 22 times" => [string.Concat(Enumerable.Repeat("AA", 22))],
+                "the next glyph twice" => [
+                    .. Enumerable.Range('B', 22).Select(next => new string((char)next, 2)),
+                    "",
+                ],
+                _ => ["BB", "AA"],
+            }
+        );
+        var messages = new SettingsTests.Messages();
+        PdfCartonSettings.LoggerFactory = messages;
+        try {
+            SKColor center = default;
+            var peak = PeakMemory(() => {
+                center = Render(pdf);
+                using var document = Loader.LoadPDF(pdf);
+                Assert.Equal("A", new PDFTextStripper().GetText(document).Trim());
+            });
+
+            Assert.InRange(peak, 0, 100 * Megabyte);
+            // The glyph keeps its own outline.
+            Assert.Equal(SKColors.Black, center);
+            Assert.Contains(messages.All, message => message.Contains("Damaged glyph"));
+        } finally {
+            PdfCartonSettings.LoggerFactory = null;
+        }
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void GlyphsMadeOfTwoOthersAreDrawn(bool cff) {
+        var messages = new SettingsTests.Messages();
+        PdfCartonSettings.LoggerFactory = messages;
+        try {
+            using var document = Loader.LoadPDF(SeacPdf(cff, "BC", "", ""));
+            var resources = document.GetPage(0).Resources;
+            var font = (PDSimpleFont)resources.GetFont(COSName.GetPDFName("F"));
+            Assert.Equal(3 * font.GetPath("B").SegmentCount, font.GetPath("A").SegmentCount);
+            Assert.DoesNotContain(messages.All, message => message.Contains("glyph"));
+        } finally {
+            PdfCartonSettings.LoggerFactory = null;
         }
     }
 
@@ -429,6 +486,138 @@ public sealed class AttackFileTests {
         var start = GC.GetAllocatedBytesForCurrentThread();
         action();
         return GC.GetAllocatedBytesForCurrentThread() - start;
+    }
+
+    /// <summary>
+    /// A PDF that shows the glyph A of a font without widths. Every glyph is a square of 100 units.
+    /// The glyphs are named A, B and so on, and end with a seac for each two letters given.
+    /// </summary>
+    static byte[] SeacPdf(bool cff, params string[] glyphs) {
+        var programs = glyphs
+            .Select(components => Glyph([
+                // rmoveto, then rlineto three times
+                .. Numbers(0, 0),
+                21,
+                .. Numbers(100, 0),
+                5,
+                .. Numbers(0, 100),
+                5,
+                .. Numbers(-100, 0),
+                5,
+                .. components
+                    .Chunk(2)
+                    .SelectMany(pair => cff
+                        ? [.. Numbers(0, 0, pair[0], pair[1]), 14]
+                        : (byte[])[.. Numbers(0, 0, 0, pair[0], pair[1]), 12, 6]
+                    ),
+            ]))
+            .Prepend(Glyph([]))
+            .ToArray();
+        return Pdf(
+            "/MediaBox[0 0 100 100]/Resources<</Font<</F 5 0 R>>>>",
+            "4 0 R",
+            Stream("", Bytes("BT /F 1000 Tf (A) Tj ET")),
+            Bytes("<</Type/Font/Subtype/Type1/BaseFont/X/FontDescriptor 6 0 R>>"),
+            Bytes(
+                "<</Type/FontDescriptor/FontName/X/Flags 4/FontBBox[0 0 100 100]"
+                    + $"/{(cff ? "FontFile3" : "FontFile")} 7 0 R>>"
+            ),
+            cff ? Stream("/Subtype/Type1C", CffFont(programs)) : Type1FontFile(programs)
+        );
+
+        // A Type 1 glyph starts with its bearing and width (hsbw).
+        byte[] Glyph(byte[] program) =>
+            cff ? [.. program, 14] : [.. Numbers(0, 100), 13, .. program, 14];
+
+        static byte[] Numbers(params int[] values) =>
+            values.Select(value => (byte)(value + 139)).ToArray();
+    }
+
+    static byte[] CffFont(byte[][] programs) {
+        const int topDictLength = 6 + 6 + 3;
+        byte[] start = [1, 0, 4, 4, .. Index("X"u8.ToArray())];
+        var charset = start.Length + Index(new byte[topDictLength]).Length + 4;
+        var charStrings = charset + 1 + 2 * (programs.Length - 1);
+        return [
+            .. start,
+            // The places of the charset and the glyphs, and an empty private dictionary.
+            .. Index([
+                29,
+                .. BigEndian(charset),
+                15,
+                29,
+                .. BigEndian(charStrings),
+                17,
+                139,
+                139,
+                18,
+            ]),
+            0,
+            0, // no strings
+            0,
+            0, // no global subroutines
+            0,
+            .. Enumerable.Range(34, programs.Length - 1).SelectMany(sid => (byte[])[0, (byte)sid]),
+            .. Index(programs),
+        ];
+
+        static byte[] BigEndian(int value) {
+            var bytes = new byte[4];
+            BinaryPrimitives.WriteInt32BigEndian(bytes, value);
+            return bytes;
+        }
+
+        static byte[] Index(params byte[][] items) {
+            var offset = 1;
+            return [
+                0,
+                (byte)items.Length,
+                4,
+                .. BigEndian(offset),
+                .. items.SelectMany(item => BigEndian(offset += item.Length)),
+                .. items.SelectMany(item => item),
+            ];
+        }
+    }
+
+    static byte[] Type1FontFile(byte[][] programs) {
+        var clear = Bytes(
+            "%!PS-AdobeFont-1.0: X\n4 dict begin\n/FontName /X def\n/FontMatrix [0.001 0 0 0.001 0 0] def\n"
+                + "/Encoding StandardEncoding def\n/FontBBox {0 0 100 100} def\ncurrentdict end\n"
+                + "currentfile eexec\n"
+        );
+        var binary = Encrypted(
+            [
+                .. Bytes(
+                    "dup /Private 3 dict dup begin\n/RD {string currentfile exch readstring pop} def\n"
+                        + "/ND {def} def\n/NP {put} def\n"
+                        + $"2 index /CharStrings {programs.Length} dict dup begin\n"
+                ),
+                .. programs.SelectMany((program, i) => {
+                    var name = i == 0 ? ".notdef" : ((char)('A' + i - 1)).ToString();
+                    var data = Encrypted(program, 4330);
+                    return (byte[])
+                        [.. Bytes($"/{name} {data.Length} RD "), .. data, .. Bytes(" ND\n")];
+                }),
+                .. Bytes("end\nend\nput\nput\nmark currentfile closefile\n"),
+            ],
+            55665
+        );
+        return Stream(
+            $"/Length1 {clear.Length}/Length2 {binary.Length}/Length3 0",
+            [.. clear, .. binary]
+        );
+
+        // As in Adobe Type 1 Font Format, chapter 7.
+        static byte[] Encrypted(byte[] data, int key) => [
+            .. new byte[4]
+                .Concat(data)
+                .Select(plain => {
+                    var cipher = (byte)(plain ^ (key >> 8));
+                    key = ((cipher + key) * 52845 + 22719) & 0xffff;
+                    return cipher;
+                }),
+        ];
     }
 
     static byte[] Build(string attack) {

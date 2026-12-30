@@ -10,6 +10,7 @@ using System.Text;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.Fonts.Cff;
+using DripSharp.PdfCarton.Fonts.Type1;
 using DripSharp.PdfCarton.Imaging;
 using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.MultiPdf;
@@ -416,6 +417,28 @@ public sealed class HostileFileTests : IDisposable {
                 }
             })
         );
+    }
+
+    // One font whose glyphs take long must not hold up the others.
+    [Fact]
+    public void AGlyphIsDrawnWhileAnotherFontDrawsOne() {
+        var other = new Type1CharString(new Glyphs(() => throw new IOException()), "Y", "B", []);
+        var drawn = false;
+        var glyph = new Type1CharString(
+            new Glyphs(() => {
+                Within(Seconds, () => drawn = other.Path.IsEmpty);
+                return other;
+            }),
+            "X",
+            "A",
+            [0, 0, 0, 65, 65, CharStringCommand.GetInstance(12, 6)]
+        );
+        Assert.True(glyph.Path.IsEmpty);
+        Assert.True(drawn);
+    }
+
+    sealed class Glyphs(Func<Type1CharString> get) : IType1CharStringReader {
+        public Type1CharString GetType1CharString(string name) => get();
     }
 
     // The page leads to these, so they are copied along with it.

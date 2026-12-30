@@ -552,7 +552,7 @@ public sealed class SettingsTests : IDisposable {
         new CoreJ2K.Util.InterleavedImageSource(32, 32, 1, 8, new bool[1], [new int[32 * 32]])
     );
 
-    sealed class Messages : ILoggerFactory {
+    internal sealed class Messages : ILoggerFactory {
         internal List<string> All { get; } = [];
 
         public ILogger CreateLogger(string categoryName) => new Logger(categoryName, All);
