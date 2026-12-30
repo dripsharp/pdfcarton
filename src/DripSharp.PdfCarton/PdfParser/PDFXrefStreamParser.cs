@@ -82,6 +82,15 @@ public class PDFXrefStreamParser : BaseParser {
             if (type == 0) {
                 continue;
             }
+            if (this.w[1] == 0) {
+                Dispose();
+                throw new IOException("Xref stream has no offsets for its objects");
+            }
+            // The entries compress to almost nothing, and each takes hundreds of bytes in memory.
+            if (--resolver.StreamEntriesLeft < 0) {
+                Dispose();
+                throw new IOException("Xref streams list more objects than the file can hold");
+            }
             var offset = ParseValue(currLine, this.w[0], this.w[1]);
             var thirdValue = (int)ParseValue(currLine, this.w[0] + this.w[1], this.w[2]);
             if (type == 1) {

@@ -44,6 +44,11 @@ public class XrefTrailerResolver {
 
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(XrefTrailerResolver));
 
+    /// <summary>
+    /// How many more objects the cross-reference streams of the file can list, all of them together.
+    /// </summary>
+    internal long StreamEntriesLeft = long.MaxValue;
+
     public COSDictionary FirstTrailer {
         get {
             if (this.bytePosToXrefMap.Count == 0) {

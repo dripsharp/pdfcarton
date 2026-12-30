@@ -58,6 +58,12 @@ public class COSParser : BaseParser, ICOSParser {
 
     const int X = 'x';
 
+    /// <summary>
+    /// No object takes fewer bytes of a file. Even "null" takes about 4, when thousands of them are
+    /// compressed together in an object stream: their numbers and offsets are listed there.
+    /// </summary>
+    const int MinimumObjectLength = 2;
+
     const int STRMBUFLEN = 2048;
 
     // A stream can need its length, which can be in an object stream, which needs its own
@@ -138,11 +144,13 @@ public class COSParser : BaseParser, ICOSParser {
             JavaCompat.NewJavaDictionary<long, IDictionary<COSObjectKey, COSBase>>();
         this.SecurityHandler = null;
         this.readTrailBytes = DEFAULT_TRAIL_BYTECOUNT;
-        this.XrefTrailerResolver = new XrefTrailerResolver();
 
         this.password = password;
         this.keyAlias = keyAlias;
         this.FileLen = source.Length;
+        this.XrefTrailerResolver = new XrefTrailerResolver {
+            StreamEntriesLeft = this.FileLen / MinimumObjectLength,
+        };
         this.keyStoreInputStream = keyStore;
         Init(streamCacheCreateFunction);
     }

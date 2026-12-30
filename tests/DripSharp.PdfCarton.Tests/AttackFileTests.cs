@@ -229,6 +229,56 @@ public sealed class AttackFileTests {
         Assert.InRange(peak, 0, 500 * Megabyte);
     }
 
+    // Every object in the table took about 300 bytes. The page is still found without the table.
+    [Theory]
+    [InlineData("1 0 0", 1)]
+    [InlineData("1 1 0", 1)]
+    [InlineData("0 1 0", 1)]
+    [InlineData("1 1 0", 20)]
+    public void ACrossReferenceStreamListsNoMoreObjectsThanTheFileCanHold(
+        string widths,
+        int streams
+    ) {
+        const int count = 1_000_000;
+        // Room for 200,000 objects: enough for each of the 20 streams, but not for all of them.
+        var padding = streams == 1 ? 0 : 400_000;
+        var entries = widths.Split(' ').Sum(int.Parse) * count / streams;
+        byte[] rows;
+        using (var data = new MemoryStream()) {
+            using (var zlib = new ZLibStream(data, CompressionLevel.SmallestSize, leaveOpen: true))
+                zlib.Write(Enumerable.Repeat((byte)1, entries).ToArray());
+            rows = data.ToArray();
+        }
+        using var pdf = new MemoryStream();
+        pdf.Write(Pdf("/MediaBox[0 0 9 9]", "4 0 R", Stream("", new byte[padding])));
+        long previous = 0;
+        for (var i = 0; i < streams; i++) {
+            var start = pdf.Position + 1;
+            pdf.Write([
+                .. Bytes($"\n{5 + i} 0 obj\n"),
+                .. Stream(
+                    $"/Type/XRef/Size {count + 10}/Index[10 {count / streams}]/W[{widths}]/Root 1 0 R"
+                        + (previous == 0 ? "" : $"/Prev {previous}")
+                        + "/Filter/FlateDecode",
+                    rows
+                ),
+                .. Bytes("\nendobj\n"),
+            ]);
+            previous = start;
+        }
+        pdf.Write(Bytes($"startxref\n{previous}\n%%EOF"));
+        Assert.InRange(pdf.Length, 1, padding + 20_000);
+
+        var pages = 0;
+        var peak = PeakMemory(() => {
+            using var document = Loader.LoadPDF(pdf.ToArray());
+            pages = document.NumberOfPages;
+        });
+
+        Assert.Equal(1, pages);
+        Assert.InRange(peak, 0, 100 * Megabyte);
+    }
+
     // The decoder keeps specifications for each tile and component that the header names,
     // which took 1.1 GB for the first of these.
     [Theory]
