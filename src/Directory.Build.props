@@ -1,7 +1,7 @@
 <Project>
   <!-- What the five libraries share. eng/*.py also reads this file. -->
   <PropertyGroup>
-    <Version>3.0.8-alpha.8</Version>
+    <Version>3.0.8-alpha.9</Version>
     <TargetFramework>netstandard2.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
