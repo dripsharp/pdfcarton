@@ -10,6 +10,7 @@ using System.Text;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.Fonts.Cff;
+using DripSharp.PdfCarton.Fonts.Ttf;
 using DripSharp.PdfCarton.Fonts.Type1;
 using DripSharp.PdfCarton.Imaging;
 using DripSharp.PdfCarton.IO;
@@ -440,6 +441,179 @@ public sealed class HostileFileTests : IDisposable {
     sealed class Glyphs(Func<Type1CharString> get) : IType1CharStringReader {
         public Type1CharString GetType1CharString(string name) => get();
     }
+
+    // Glyph 0 is a contour with the given number of points. Each of the others is the one before it,
+    // so many times. A font of 5000 glyphs or more keeps none of them, so it reads them all again.
+    [Theory]
+    [InlineData(60, 1, 2, 3)]
+    [InlineData(60, 1, 5000, 3)]
+    [InlineData(60, 2, 2, 3)]
+    [InlineData(60, 2, 5000, 3)]
+    [InlineData(16, 2, 2, 3)]
+    [InlineData(16, 2, 5000, 3)]
+    [InlineData(16, 1, 5000, 65536)]
+    [InlineData(8, 2, 2, 60000)]
+    [InlineData(3, 5000, 5000, 0)]
+    public void GlyphsMadeOfOtherGlyphsEnd(int depth, int copies, int glyphs, int points) {
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromSeconds(20);
+        var font = CompositeGlyphs(depth, copies, glyphs, points);
+        // The last glyph is all of them at once. Drawing them from the first on lets the font keep them.
+        var last = $"{depth:X4}";
+        var all = string.Concat(Enumerable.Range(0, depth + 1).Select(glyph => $"{glyph:X4}"));
+
+        Within(
+            Seconds,
+            () => {
+                foreach (var text in (string[])[last, all]) {
+                    foreach (var simple in (bool[])[false, true]) {
+                        using var document =
+                            Load(TrueTypePage(font, text, 1, simple, "1 0 0 rg 0 0 10 10 re f"));
+                        new PDFTextStripper().GetText(document);
+                        using var page = new PDFRenderer(document).RenderImage(0).ToSKBitmap();
+                        Assert.Equal(SKColors.Red, page.GetPixel(5, 95));
+                    }
+                }
+            }
+        );
+    }
+
+    [Fact]
+    public void AGlyphOverALimitIsLeftOut() {
+        static GlyphData Last(int depth, int copies, int points) => new TTFParser(true)
+            .Parse(new RandomAccessReadBuffer(CompositeGlyphs(depth, copies, 5000, points)))
+            .Glyph.GetGlyph(depth);
+
+        Assert.Equal(3, Last(16, 1, 3).Description.PointCount);
+        Assert.Equal(0, Last(17, 1, 3).Description.PointCount);
+        Assert.Equal(65536, Last(1, 2, 32768).Description.PointCount);
+        Assert.ThrowsAny<IOException>(() => Last(1, 2, 32769));
+        Assert.Equal(4096 * 3, Last(1, 4096, 3).Description.PointCount);
+        Assert.ThrowsAny<IOException>(() => Last(1, 4097, 3));
+    }
+
+    // Each level moves the one before it by one more, and draws it a second time.
+    [Theory]
+    [InlineData(2)]
+    [InlineData(5000)]
+    public void GlyphsMadeOfOtherGlyphsKeepTheirPoints(int glyphs) {
+        var bytes = CompositeGlyphs(2, 2, glyphs, 3);
+        var font = new TTFParser(true).Parse(new RandomAccessReadBuffer(bytes));
+
+        var glyph = font.Glyph.GetGlyph(2).Description;
+
+        Assert.Equal(12, glyph.PointCount);
+        Assert.Equal(4, glyph.ContourCount);
+        Assert.Equal([2, 5, 8, 11], Enumerable.Range(0, 4).Select(glyph.GetEndPtOfContours));
+        int[] x = [0, 500, 250];
+        int[] y = [0, 0, 500];
+        int[] moved = [0, 1, 1, 2];
+        for (var i = 0; i < 12; i++) {
+            Assert.Equal(x[i % 3] + moved[i / 3], glyph.GetXCoordinate(i));
+            Assert.Equal(y[i % 3] - moved[i / 3], glyph.GetYCoordinate(i));
+            Assert.Equal(1, glyph.GetFlags(i));
+        }
+        Assert.Equal(0, glyph.GetXCoordinate(12));
+
+        foreach (var simple in (bool[])[false, true]) {
+            using var document = Load(TrueTypePage(bytes, "0002", 40, simple, ""));
+            using var page = new PDFRenderer(document).RenderImage(0).ToSKBitmap();
+            Assert.Equal(SKColors.Black, page.GetPixel(20, 45));
+        }
+    }
+
+    /// <summary>A TrueType font whose maxp table allows any depth. Copy n of a glyph is moved by (n, -n).</summary>
+    static byte[] CompositeGlyphs(int depth, int copies, int minimumGlyphs, int points) {
+        static byte[] Words(params int[] values) => [
+            .. values.SelectMany(value => (byte[])[(byte)(value >> 8), (byte)value]),
+        ];
+        var count = Math.Max(depth + 1, minimumGlyphs);
+        using var glyphs = new MemoryStream();
+        var offsets = new List<int> { 0 };
+        if (points == 3) {
+            glyphs.Write([
+                .. Words(1, 0, 0, 500, 500, 2, 0),
+                1,
+                1,
+                1,
+                .. Words(0, 500, -250, 0, 0, 500),
+                0,
+            ]);
+        } else if (points > 0) {
+            // Two contours, as a single one that ends at point 65535 is taken for an empty glyph.
+            // Points that are where the last one was take no bytes, and one flag stands for 256 of them.
+            glyphs.Write(Words(2, 0, 0, 500, 500, 0, points - 1, 0));
+            for (var left = points; left > 0; left -= 256) {
+                glyphs.Write([1 | 8 | 16 | 32, (byte)(Math.Min(left, 256) - 1)]);
+            }
+        }
+        for (var glyph = 1; glyph <= count; glyph++) {
+            glyphs.Write(new byte[glyphs.Length % 2]);
+            offsets.Add((int)glyphs.Length);
+            if (glyph <= depth) {
+                glyphs.Write(Words(-1, 0, 0, 500, 500));
+                for (var copy = 0; copy < copies; copy++) {
+                    // The offsets are x and y, in one byte each, and more components follow.
+                    glyphs.Write(Words(2 | (copy < copies - 1 ? 32 : 0), glyph - 1));
+                    glyphs.Write([(byte)(copy % 100), (byte)-(copy % 100)]);
+                }
+            }
+        }
+        (string Tag, byte[] Data)[] tables = [
+            ("glyf", glyphs.ToArray()),
+            (
+                "head",
+                [
+                    // Version, magic number and flags, units per em, dates and box, format of loca.
+                    .. Words(1, 0, 0, 0, 0, 0, 0x5f0f, 0x3cf5, 0, 1000),
+                    .. new byte[20],
+                    .. Words(1000, 1000, 0, 8, 2, 1, 0),
+                ]
+            ),
+            ("hhea", Words(1, 0, 800, -200, 0, 1000, 0, 0, 1000, 1, 0, 0, 0, 0, 0, 0, 0, 1)),
+            ("hmtx", Words(1000, 0)),
+            ("loca", Words([.. offsets.SelectMany(offset => (int[])[offset >> 16, offset])])),
+            ("maxp", Words(1, 0, count, 100, 10, 100, 10, 1, 0, 0, 0, 0, 0, 0, 65535, 65535)),
+        ];
+        using var font = new MemoryStream();
+        font.Write(Words(1, 0, tables.Length, 0, 0, 0));
+        var position = 12 + 16 * tables.Length;
+        foreach (var (tag, data) in tables) {
+            font.Write([
+                .. Bytes(tag),
+                .. Words(0, 0, position >> 16, position, data.Length >> 16, data.Length),
+            ]);
+            position += (data.Length + 3) / 4 * 4;
+        }
+        foreach (var (_, data) in tables) {
+            font.Write([.. data, .. new byte[(4 - data.Length % 4) % 4]]);
+        }
+        return font.ToArray();
+    }
+
+    /// <summary>
+    /// A page with the text in the font, given as two bytes for each glyph, and then the other contents.
+    /// A simple font has no cmap to find its glyphs with, so its characters are named after their numbers.
+    /// </summary>
+    static byte[] TrueTypePage(byte[] font, string text, int size, bool simple, string contents) =>
+        Page(
+            $"BT /F {size} Tf 10 50 Td <{(simple ? string.Concat(text.Chunk(4).Select(code => new string(code, 2, 2))) : text)}> Tj ET {contents}",
+            "/Font<</F 4 0 R>>",
+            Bytes(
+                "<</Type/Font/BaseFont/X"
+                    + (simple
+                            ? "/Subtype/TrueType/FirstChar 0/LastChar 0/Widths[1000]/Encoding<</Differences[0"
+                                + string.Concat(
+                                    Enumerable.Range(0, 100).Select(glyph => $"/g{glyph}")
+                                )
+                                + "]>>/FontDescriptor 5 0 R>>"
+                            : "/Subtype/Type0/Encoding/Identity-H/DescendantFonts[<</Type/Font/Subtype/CIDFontType2"
+                                + "/BaseFont/X/CIDSystemInfo<</Registry(Adobe)/Ordering(Identity)/Supplement 0>>"
+                                + "/CIDToGIDMap/Identity/FontDescriptor 5 0 R>>]>>"
+                    )
+            ),
+            Bytes("<</Type/FontDescriptor/FontName/X/Flags 32/FontFile2 6 0 R>>"),
+            Stream($"/Length1 {font.Length}", font)
+        );
 
     // The page leads to these, so they are copied along with it.
     [Theory]

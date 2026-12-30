@@ -15,187 +15,105 @@ namespace DripSharp.PdfCarton.Fonts.Ttf;
 public class GlyfCompositeDescript : GlyfDescript {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(GlyfCompositeDescript));
 
+    /// <summary>The indexes of points are 16-bit numbers, also in the maxp table.</summary>
+    const int MAX_POINTS = 65536;
+
     readonly IList<GlyfCompositeComp> components;
 
-    readonly IDictionary<int, IGlyphDescription> descriptions;
+    // The points and contours of all components, moved and scaled. Asking the components for them
+    // each time would take twice as long for every level of glyphs made of other glyphs.
+    readonly List<short> xCoordinates = new List<short>();
 
-    GlyphTable glyphTable;
+    readonly List<short> yCoordinates = new List<short>();
 
-    bool beingResolved;
+    readonly List<byte> flags = new List<byte>();
 
-    bool resolved;
+    readonly List<int> endPtsOfContours = new List<int>();
 
-    int pointCount;
+    readonly int pointCount;
 
-    int contourCount;
+    readonly int contourCount;
 
     internal GlyfCompositeDescript(TTFDataStream bais, GlyphTable glyphTable, int level)
         : base((short)-1) {
         this.components = new List<GlyfCompositeComp>();
-        this.descriptions = JavaCompat.NewJavaDictionary<int, IGlyphDescription>();
-        this.glyphTable = null;
-        this.beingResolved = false;
-        this.resolved = false;
-        this.pointCount = -1;
-        this.contourCount = -1;
-
-        this.glyphTable = glyphTable;
         GlyfCompositeComp comp;
         do {
+            glyphTable.CountComponent();
             comp = new GlyfCompositeComp(bais);
             this.components.Add(comp);
         } while ((comp.Flags & GlyfCompositeComp.MoreComponents) != 0);
         if ((comp.Flags & GlyfCompositeComp.WeHaveInstructions) != 0) {
             ReadInstructions(bais, bais.ReadUnsignedShort());
         }
-        InitDescriptions(level);
-    }
 
-    public override void Resolve() {
-        if (this.resolved) {
-            return;
-        }
-        if (this.beingResolved) {
-            LOG.LogError("Circular reference in GlyfCompositeDesc");
-            return;
-        }
-        this.beingResolved = true;
-        int firstIndex = 0;
-        int firstContour = 0;
-        foreach (var comp in this.components) {
-            comp.FirstIndex = firstIndex;
-            comp.FirstContour = firstContour;
-            var desc = JavaCompat.MapGet(this.descriptions, comp.GlyphIndex);
-            if (desc != null) {
-                desc.Resolve();
-                firstIndex += desc.PointCount;
-                firstContour += desc.ContourCount;
+        IGlyphDescription last = null;
+        foreach (var component in this.components) {
+            component.FirstIndex = this.xCoordinates.Count;
+            component.FirstContour = this.endPtsOfContours.Count;
+            last = ReadDescription(glyphTable, component.GlyphIndex, level);
+            if (last != null) {
+                AddPoints(component, last);
             }
         }
-        this.resolved = true;
-        this.beingResolved = false;
+        if (last == null) {
+            // Like PDFBox, which counts up to the end of the last component.
+            LOG.LogError(
+                "GlyphDescription for index {GlyphIndex} is null, leaving out the whole glyph",
+                comp.GlyphIndex
+            );
+        } else {
+            this.pointCount = this.xCoordinates.Count;
+            this.contourCount = this.endPtsOfContours.Count;
+        }
     }
 
-    public override int GetEndPtOfContours(int i) {
-        var c = GetCompositeCompEndPt(i);
-        if (c != null) {
-            var gd = JavaCompat.MapGet(this.descriptions, c.GlyphIndex);
-            return gd.GetEndPtOfContours(i - c.FirstContour) + c.FirstIndex;
+    static IGlyphDescription ReadDescription(GlyphTable glyphTable, int index, int level) {
+        try {
+            return glyphTable.GetGlyph(index, level)?.Description;
+        } catch (IOException e) when (e is not (LimitExceededException or PageLimitException)) {
+            LOG.LogError("{E}", e);
+            return null;
         }
-        return 0;
     }
 
-    public override byte GetFlags(int i) {
-        var c = GetCompositeComp(i);
-        if (c != null) {
-            var gd = JavaCompat.MapGet(this.descriptions, c.GlyphIndex);
-            return gd.GetFlags(i - c.FirstIndex);
+    void AddPoints(GlyfCompositeComp component, IGlyphDescription description) {
+        var points = description.PointCount;
+        var contours = description.ContourCount;
+        if (component.FirstIndex + points > MAX_POINTS || component.FirstContour + contours > MAX_POINTS) {
+            throw new LimitExceededException(
+                $"Composite glyph has more than {MAX_POINTS} points or contours"
+            );
         }
-        return (byte)0;
+        for (int i = 0; i < points; i++) {
+            int x = description.GetXCoordinate(i);
+            int y = description.GetYCoordinate(i);
+            this.xCoordinates.Add((short)(component.ScaleX(x, y) + component.XTranslate));
+            this.yCoordinates.Add((short)(component.ScaleY(x, y) + component.YTranslate));
+            this.flags.Add(description.GetFlags(i));
+        }
+        for (int i = 0; i < contours; i++) {
+            this.endPtsOfContours.Add(description.GetEndPtOfContours(i) + component.FirstIndex);
+        }
     }
 
-    public override short GetXCoordinate(int i) {
-        var c = GetCompositeComp(i);
-        if (c != null) {
-            var gd = JavaCompat.MapGet(this.descriptions, c.GlyphIndex);
-            var n = i - c.FirstIndex;
-            int x = gd.GetXCoordinate(n);
-            int y = gd.GetYCoordinate(n);
-            return (short)(c.ScaleX(x, y) + c.XTranslate);
-        }
-        return (short)0;
-    }
+    public override int GetEndPtOfContours(int i) => ValueAt(this.endPtsOfContours, i);
 
-    public override short GetYCoordinate(int i) {
-        var c = GetCompositeComp(i);
-        if (c != null) {
-            var gd = JavaCompat.MapGet(this.descriptions, c.GlyphIndex);
-            var n = i - c.FirstIndex;
-            int x = gd.GetXCoordinate(n);
-            int y = gd.GetYCoordinate(n);
-            return (short)(c.ScaleY(x, y) + c.YTranslate);
-        }
-        return (short)0;
-    }
+    public override byte GetFlags(int i) => ValueAt(this.flags, i);
+
+    public override short GetXCoordinate(int i) => ValueAt(this.xCoordinates, i);
+
+    public override short GetYCoordinate(int i) => ValueAt(this.yCoordinates, i);
+
+    static T ValueAt<T>(List<T> values, int i) => i >= 0 && i < values.Count ? values[i] : default;
 
     public override bool IsComposite => true;
 
-    public override int PointCount {
-        get {
-            if (!this.resolved) {
-                LOG.LogError("getPointCount called on unresolved GlyfCompositeDescript");
-            }
-            if (this.pointCount < 0) {
-                var c = this.components[this.components.Count - 1];
-                var gd = JavaCompat.MapGet(this.descriptions, c.GlyphIndex);
-                if (gd == null) {
-                    LOG.LogError(
-                        "GlyphDescription for index {GlyphIndex} is null, returning 0",
-                        c.GlyphIndex
-                    );
-                    this.pointCount = 0;
-                } else {
-                    this.pointCount = c.FirstIndex + gd.PointCount;
-                }
-            }
-            return this.pointCount;
-        }
-    }
+    public override int PointCount => this.pointCount;
 
-    public override int ContourCount {
-        get {
-            if (!this.resolved) {
-                LOG.LogError("getContourCount called on unresolved GlyfCompositeDescript");
-            }
-            if (this.contourCount < 0) {
-                var c = this.components[this.components.Count - 1];
-                var gd = JavaCompat.MapGet(this.descriptions, c.GlyphIndex);
-                if (gd == null) {
-                    LOG.LogError("missing glyph description for index {GlyphIndex}", c.GlyphIndex);
-                    this.contourCount = 0;
-                } else {
-                    this.contourCount = c.FirstContour + gd.ContourCount;
-                }
-            }
-            return this.contourCount;
-        }
-    }
+    public override int ContourCount => this.contourCount;
 
     public virtual int ComponentCount => this.components.Count;
 
     public virtual IList<GlyfCompositeComp> Components => JavaCompat.UnmodifiableList(this.components);
-
-    GlyfCompositeComp GetCompositeComp(int i) {
-        foreach (var c in this.components) {
-            var gd = JavaCompat.MapGet(this.descriptions, c.GlyphIndex);
-            if (c.FirstIndex <= i && gd != null && i < c.FirstIndex + gd.PointCount) {
-                return c;
-            }
-        }
-        return null;
-    }
-
-    GlyfCompositeComp GetCompositeCompEndPt(int i) {
-        foreach (var c in this.components) {
-            var gd = JavaCompat.MapGet(this.descriptions, c.GlyphIndex);
-            if (c.FirstContour <= i && gd != null && i < c.FirstContour + gd.ContourCount) {
-                return c;
-            }
-        }
-        return null;
-    }
-
-    void InitDescriptions(int level) {
-        foreach (var component in this.components) {
-            try {
-                var index = component.GlyphIndex;
-                var glyph = this.glyphTable.GetGlyph(index, level);
-                if (glyph != null) {
-                    this.descriptions[index] = glyph.Description;
-                }
-            } catch (IOException e) {
-                LOG.LogError("{E}", e);
-            }
-        }
-    }
 }
