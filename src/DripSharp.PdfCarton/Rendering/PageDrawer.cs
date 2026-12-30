@@ -62,7 +62,10 @@ public class PageDrawer : PDFGraphicsStreamEngine {
 
     Path2D linePath;
 
-    object lastClips = null;
+    // The clip list last transferred to graphics, and the list that left in the
+    // graphics state: a list of several paths is replaced by their intersection
+    // there, but comes back when an outer graphics state is restored.
+    (object Given, object Left) lastClips;
 
     object initialClip = null;
 
@@ -206,7 +209,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         var savedClipWindingRule = this.clipWindingRule;
         this.clipWindingRule = -1;
         var savedLastClips = this.lastClips;
-        this.lastClips = null;
+        this.lastClips = default;
         var savedInitialClip = this.initialClip;
         this.initialClip = null;
         var savedFlipTG = this.flipTG;
@@ -285,11 +288,10 @@ public class PageDrawer : PDFGraphicsStreamEngine {
 
     protected internal void SetClip() {
         var clippingPaths = GraphicsState.ClippingPathsIdentity;
-        if (clippingPaths != this.lastClips) {
+        if (clippingPaths != this.lastClips.Given && clippingPaths != this.lastClips.Left) {
             TransferClip(this.graphics);
             if (this.initialClip != null) { }
-            // Transferring the clip replaces a list of several paths by their intersection.
-            this.lastClips = GraphicsState.ClippingPathsIdentity;
+            this.lastClips = (clippingPaths, GraphicsState.ClippingPathsIdentity);
         }
     }
 
@@ -326,7 +328,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
             );
             state.IntersectClippingPath(path);
             this.textClippings = new List<object>();
-            this.lastClips = null;
+            this.lastClips = default;
         }
     }
 
@@ -763,7 +765,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
             if (!PathHelpers.PathIterator(this.linePath, default).IsDone) {
                 GraphicsState.IntersectClippingPath(AdjustClip(this.linePath));
             }
-            this.lastClips = null;
+            this.lastClips = default;
             this.clipWindingRule = -1;
         }
     }
@@ -1197,7 +1199,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         this.graphics.Composite = graphicsState.NonStrokingJavaComposite;
         var savedClip = this.graphics.Clip;
         this.graphics.Clip = (object)null;
-        this.lastClips = null;
+        this.lastClips = default;
         var bbox = shading.BBox;
         Area area;
         var currentClippingPath = graphicsState.GetCurrentClippingPath();
@@ -1231,7 +1233,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
     }
 
     public override void ShowAnnotation(PDAnnotation annotation) {
-        this.lastClips = null;
+        this.lastClips = default;
         if (ShouldSkipAnnotation(annotation)) {
             return;
         }

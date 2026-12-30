@@ -1684,6 +1684,43 @@ public sealed class FastPathTests {
         }
     }
 
+    // A clip of several paths is intersected only when it changes, not for each
+    // object, nor when the graphics state it was set in is restored.
+    [Fact]
+    public void AClipIsTransferredOnceForTheObjectsDrawnInIt() {
+        using var document = new PDDocument();
+        var page = new PDPage(new PDRectangle(100, 100));
+        document.AddPage(page);
+        var stream = new COSStream();
+        using (var output = stream.CreateOutputStream()) {
+            output.Write(Encoding.ASCII.GetBytes(
+                "10 10 60 60 re W n 50 0 m 99 50 l 50 99 l 0 50 l h W n "
+                    + string.Concat(Enumerable.Repeat("q 0 0 99 99 re f 5 5 50 50 re f Q ", 20))
+            ));
+        }
+        page.SetContents(new PDStream(stream));
+        var renderer = new ClipCounter(document);
+
+        renderer.RenderImage(0, 1);
+
+        Assert.Equal(1, renderer.Clips);
+    }
+
+    sealed class ClipCounter(PDDocument document) : PDFRenderer(document) {
+        internal int Clips { get; private set; }
+
+        protected internal override PageDrawer CreatePageDrawer(PageDrawerParameters parameters) =>
+            new Drawer(this, parameters);
+
+        sealed class Drawer(ClipCounter counter, PageDrawerParameters parameters)
+            : PageDrawer(parameters) {
+            protected internal override void TransferClip(Graphics2D graphics) {
+                counter.Clips++;
+                base.TransferClip(graphics);
+            }
+        }
+    }
+
     [Theory]
     [InlineData("[/Lab <</WhitePoint [.95 1 1.09] /Range [-100 100 -90 110]>>]")]
     [InlineData(
