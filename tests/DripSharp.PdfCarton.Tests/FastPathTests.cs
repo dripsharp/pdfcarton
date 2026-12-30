@@ -1540,6 +1540,69 @@ public sealed class FastPathTests {
         static byte[] Pixels(Bitmap bitmap) => bitmap.PixelSpan.ToArray();
     }
 
+    [Theory]
+    [InlineData(0x000000)]
+    [InlineData(0xffffff)]
+    [InlineData(0x757575)]
+    [InlineData(0x0000ff)] // a luma between two grays
+    [InlineData(0x001080)] // a luma that is a gray
+    public void GrayImagesBlendMasksAsSkiaBlendsThem(int rgb) {
+        // Every coverage (a row each) over every gray, and shapes in a row.
+        var bounds = new SKRectI(0, 0, 256, 256);
+        var color = new SKColor(0xff000000 | (uint)rgb);
+        var mask = new byte[256 * 256];
+        var pixels = new byte[256 * 256];
+        for (var index = 0; index < mask.Length; index++) {
+            mask[index] = (byte)(index >> 8);
+            pixels[index] = (byte)index;
+        }
+        var luma = 77 * color.Red + 150 * color.Green + 29 * color.Blue;
+        if ((luma & 255) == 0) {
+            var blended = (byte[])pixels.Clone();
+            AntialiasedFill.BlendGray(blended, 256, mask, bounds, luma >> 8);
+            Assert.Equal(
+                Drawn((canvas, paint) => AntialiasedFill.Draw(canvas, mask, bounds, paint)),
+                blended
+            );
+        }
+
+#pragma warning disable CS0618 // The path stays mutable while it is built.
+        using var path = new SKPath();
+        path.AddOval(new SKRect(3.3f, 2.1f, 200.7f, 251.9f));
+        path.AddOval(new SKRect(203.2f, 9.1f, 209.9f, 30.4f));
+#pragma warning restore CS0618
+        var image = DrawingHelpers.CreateBitmap(256, 256, DrawingHelpers.TYPE_BYTE_GRAY);
+        var graphics = DrawingHelpers.CreateGraphics(image);
+        graphics.SetRenderingHint(
+            RenderingHints.KEY_ANTIALIASING,
+            RenderingHints.VALUE_ANTIALIAS_ON
+        );
+        graphics.Paint = (RgbColor)color;
+        var shape = AntialiasedFill.Mask(path, bounds)!;
+        var expected =
+            Drawn((canvas, paint) => AntialiasedFill.Draw(canvas, shape, bounds, paint));
+        for (var time = 0; time < 20; time++) {
+            pixels.CopyTo(image.PixelSpan);
+            graphics.Fill(path);
+            Assert.Equal(expected, image.PixelSpan.ToArray());
+        }
+        graphics.Dispose();
+
+        byte[] Drawn(Action<SKCanvas, SKPaint> draw) {
+            using var bitmap =
+                new SKBitmap(new SKImageInfo(256, 256, SKColorType.Gray8, SKAlphaType.Opaque));
+            Marshal.Copy(pixels, 0, bitmap.GetPixels(), pixels.Length);
+            using (var canvas = new SKCanvas(bitmap))
+            using (var paint = new SKPaint {
+                Color = color,
+                IsAntialias = true,
+                ColorFilter = DrawingHelpers.JavaGrayLumaFilter,
+            })
+                draw(canvas, paint);
+            return bitmap.GetPixelSpan().ToArray();
+        }
+    }
+
     static COSArray Numbers(params float[] values) {
         var array = new COSArray();
         array.SetFloatArray(values);

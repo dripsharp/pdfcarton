@@ -76,6 +76,11 @@ public class Graphics2D : IDisposable {
     // FillAntialiased's reusable device path (never shared with a copy).
     SKPath? scratchDevicePath;
 
+    // See GrayBlends.
+    byte[]? grayBlends;
+    int grayBlendsLuma;
+    int grayBlendsUses;
+
     // The reused Skia path managed shapes are drawn and clipped through
     // (LeasePath); made on first use, kept until Dispose.
     SKPath? scratchPath;
@@ -1790,13 +1795,12 @@ public class Graphics2D : IDisposable {
     // pixels, storing what RenderMask stores there. False (nothing drawn)
     // when the drawing needs more than that: a translucent colour, a custom
     // composite, an image of another format or with a retained raster, or a
-    // clip that is not a rectangle. Skia blends a mask one pixel wide with
-    // another rounding, so those are left to it too.
+    // clip that is not a rectangle. Skia blends a colour's mask one pixel wide
+    // with another rounding, so those are left to it too.
     bool TryBlendMask(byte[] mask, SKRectI bounds) {
         if (paint is not RgbColor paintColor
             || composite is not AlphaComposite { Alpha: 1f }
-            || bitmap is not { ColorType: SKColorType.Bgra8888, AlphaType: SKAlphaType.Opaque }
-            || bounds.Width < 2
+            || bitmap is null
             || TracksNativeDrawing
         ) {
             return false;
@@ -1805,8 +1809,57 @@ public class Graphics2D : IDisposable {
         if (drawn.Alpha != byte.MaxValue || !RequireCanvas().IsClipRect) {
             return false;
         }
+        if (bitmap.BytePixels is { } grays) {
+            // JavaGrayLumaFilter's luma, times 256.
+            var luma = 77 * drawn.Red + 150 * drawn.Green + 29 * drawn.Blue;
+            if ((luma & 255) == 0) {
+                AntialiasedFill.BlendGray(grays, bitmap.RowBytes, mask, bounds, luma >> 8);
+                return true;
+            }
+            if (GrayBlends(paintColor, luma, bounds) is not { } blends) {
+                return false;
+            }
+            AntialiasedFill.BlendGray(grays, bitmap.RowBytes, mask, bounds, blends);
+            return true;
+        }
+        if (bitmap is not { ColorType: SKColorType.Bgra8888, AlphaType: SKAlphaType.Opaque }
+            || bounds.Width < 2
+        ) {
+            return false;
+        }
         AntialiasedFill.Blend(bitmap.PixelSpan, bitmap.RowBytes, mask, bounds, (uint)drawn);
         return true;
+    }
+
+    // What RenderMask stores for a colour whose luma, given times 256, falls
+    // between two grays: at coverage * 256 + pixel. Skia blends such a luma
+    // before it rounds, so it is asked, once the colour is drawn often enough
+    // in a row, or over enough pixels, to repay that; null before.
+    byte[]? GrayBlends(RgbColor color, int luma, SKRectI bounds) {
+        if (luma != grayBlendsLuma) {
+            grayBlendsLuma = luma;
+            grayBlendsUses = 0;
+            grayBlends = null;
+        }
+        if (grayBlends is not null) {
+            return grayBlends;
+        }
+        // Skia takes about as long for a small mask as for 4096 pixels.
+        grayBlendsUses += 1 + bounds.Width * bounds.Height / 4096;
+        if (grayBlendsUses > 16) {
+            var image = DrawingHelpers.CreateBitmap(256, 256, DrawingHelpers.TYPE_BYTE_GRAY);
+            var blends = image.BytePixels!;
+            var coverage = new byte[blends.Length];
+            for (var index = 0; index < blends.Length; index++) {
+                coverage[index] = (byte)(index >> 8);
+                blends[index] = (byte)index;
+            }
+            var graphics = new Graphics2D(image) { Paint = color };
+            graphics.RenderMask(coverage, new SKRectI(0, 0, 256, 256));
+            graphics.Dispose();
+            grayBlends = blends;
+        }
+        return grayBlends;
     }
 
     void RenderMask(byte[] mask, SKRectI bounds) => RenderLayer(

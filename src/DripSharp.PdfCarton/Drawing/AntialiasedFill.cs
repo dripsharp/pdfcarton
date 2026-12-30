@@ -579,6 +579,70 @@ static class AntialiasedFill {
             : System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(blended);
     }
 
+    // Blends a gray through a Mask of bounds into a TYPE_BYTE_GRAY image, exactly
+    // as Skia does: round((gray * coverage + pixel * (255 - coverage)) / 255)
+    // (all 2^24 combinations agree).
+    [MethodImpl((MethodImplOptions)512)]
+    internal static void BlendGray(
+        byte[] pixels,
+        int rowBytes,
+        byte[] mask,
+        SKRectI bounds,
+        int gray
+    ) {
+        var width = bounds.Width;
+        for (var row = 0; row < bounds.Height; row++) {
+            var coverage = new ReadOnlySpan<byte>(mask, row * width, width);
+            var target =
+                new Span<byte>(pixels, (bounds.Top + row) * rowBytes + bounds.Left, width);
+            for (var x = 0; x < coverage.Length && x < target.Length; x++) {
+                int alpha = coverage[x];
+                if (alpha == 0) {
+                    x += width >= WideRow ? Uncovered(coverage.Slice(x + 1)) : 0;
+                    continue;
+                }
+                var sum = gray * alpha + target[x] * (255 - alpha) + 128;
+                target[x] = (byte)((sum + (sum >> 8)) >> 8);
+            }
+        }
+    }
+
+    // Blends as a table says: at coverage * 256 + pixel, what to store.
+    [MethodImpl((MethodImplOptions)512)]
+    internal static void BlendGray(
+        byte[] pixels,
+        int rowBytes,
+        byte[] mask,
+        SKRectI bounds,
+        byte[] blends
+    ) {
+        var width = bounds.Width;
+        for (var row = 0; row < bounds.Height; row++) {
+            var coverage = new ReadOnlySpan<byte>(mask, row * width, width);
+            var target =
+                new Span<byte>(pixels, (bounds.Top + row) * rowBytes + bounds.Left, width);
+            for (var x = 0; x < coverage.Length && x < target.Length; x++) {
+                int alpha = coverage[x];
+                if (alpha == 0) {
+                    x += width >= WideRow ? Uncovered(coverage.Slice(x + 1)) : 0;
+                    continue;
+                }
+                target[x] = blends[alpha << 8 | target[x]];
+            }
+        }
+    }
+
+    // A number of cells at the start of coverage that are zero, eight at a time.
+    static int Uncovered(ReadOnlySpan<byte> coverage) {
+        var count = 0;
+        while (count <= coverage.Length - 8
+            && MemoryMarshal.Read<ulong>(coverage.Slice(count)) == 0
+        ) {
+            count += 8;
+        }
+        return count;
+    }
+
     // Draws a Mask of bounds' size placed at bounds' top-left corner on a
     // canvas whose matrix maps device coordinates (an offset at most): its
     // alpha is the coverage of the paint's colour or shader.
