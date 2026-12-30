@@ -886,6 +886,131 @@ public sealed class FastPathTests {
     public void SeededHashesAreSipHash13(string text, ulong hash) =>
         Assert.Equal(hash, SeededHash.Compute(Encoding.Latin1.GetBytes(text), 0, 0));
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(7)]
+    [InlineData(8)]
+    [InlineData(61)]
+    [InlineData(128)]
+    [InlineData(5201)] // runs longer than the longest code
+    public void FaxRowsEncodeAsBitByBit(int columns) {
+        var random = new Random(columns);
+        const int rows = 12;
+        var stride = (columns + 7) / 8;
+        foreach (var fillOrder in new[] { TIFFExtension.FillLeftToRight, TIFFExtension.FillRightToLeft })
+        foreach (var kind in new[] { "white", "black", "dithered", "random", "alike" }) {
+            var data = new byte[stride * rows];
+            for (var index = 0; index < data.Length; index++) {
+                var above = index < stride ? (byte)(random.Next(2) * 255) : data[index - stride];
+                data[index] = kind switch {
+                    "white" => 0,
+                    "black" => 255,
+                    "dithered" => (byte)(index / stride % 2 == 0 ? 0x55 : 0xaa),
+                    "random" => (byte)random.Next(256),
+                    _ => random.Next(4) == 0 ? (byte)(above ^ (1 << random.Next(8))) : above,
+                };
+            }
+            var expected = SlowlyEncoded(data, columns, rows, fillOrder);
+
+            var inOneGo = new MemoryStream();
+            new CCITTFaxEncoderStream(inOneGo, columns, rows, fillOrder).Write(data, 0, data.Length);
+            Assert.Equal(expected, inOneGo.ToArray());
+            var byteByByte = new MemoryStream();
+            var encoder = new CCITTFaxEncoderStream(byteByByte, columns, rows, fillOrder);
+            foreach (var value in data) {
+                encoder.WriteByte(value);
+            }
+            Assert.Equal(expected, byteByByte.ToArray());
+        }
+
+        static byte[] SlowlyEncoded(byte[] data, int columns, int rows, int fillOrder) {
+            var bits = new List<int>();
+            var above = new bool[columns];
+            for (var row = 0; row < rows; row++) {
+                var line = Enumerable.Range(0, columns)
+                    .Select(x => (data[row * ((columns + 7) / 8) + x / 8] & (128 >> (x % 8))) != 0)
+                    .ToArray();
+                // The first pixel after a0 that differs from the one before it, and has this colour.
+                int Next(bool[] pixels, int a0, bool black) {
+                    for (var x = a0 + 1; x < columns; x++) {
+                        if (pixels[x] == black && (x > 0 && pixels[x - 1]) != black) {
+                            return x;
+                        }
+                    }
+                    return columns;
+                }
+                var black = false;
+                for (var a0 = -1; a0 < columns; ) {
+                    var a1 = Next(line, a0, !black);
+                    var b1 = Next(above, a0, !black);
+                    var b2 = Next(above, b1, black);
+                    if (a1 > b2) {
+                        Write(1, 4);
+                        a0 = b2;
+                    } else if (Math.Abs(a1 - b1) > 3) {
+                        var a2 = Next(line, a1, black);
+                        Write(1, 3);
+                        Run(a1 - Math.Max(a0, 0), black);
+                        Run(a2 - a1, !black);
+                        a0 = a2;
+                    } else {
+                        var (code, length) = (a1 - b1) switch {
+                            0 => (1, 1),
+                            1 => (3, 3),
+                            2 => (3, 6),
+                            3 => (3, 7),
+                            -1 => (2, 3),
+                            -2 => (2, 6),
+                            _ => (2, 7),
+                        };
+                        Write(code, length);
+                        a0 = a1;
+                        black = !black;
+                    }
+                }
+                above = line;
+            }
+            Write(1, 12);
+            Write(1, 12);
+            return bits
+                .Chunk(8)
+                .Select(chunk => (byte)
+                        chunk
+                            .Select((bit, index) =>
+                                bit << (fillOrder == TIFFExtension.FillLeftToRight ? 7 - index : index)
+                            )
+                            .Aggregate(0, (all, bit) => all | bit)
+                )
+                .ToArray();
+
+            void Run(int length, bool black) {
+                for (; length >= 2560; length -= 2560) {
+                    Code(2560, black);
+                }
+                if (length >= 64) {
+                    Code(length / 64 * 64, black);
+                }
+                Code(length % 64, black);
+            }
+            void Code(int length, bool black) {
+                var lengths = black
+                    ? CCITTFaxDecoderStream.BLACK_RUN_LENGTHS
+                    : CCITTFaxDecoderStream.WhiteRunLengths;
+                var codes = black ? CCITTFaxDecoderStream.BLACK_CODES : CCITTFaxDecoderStream.WhiteCodes;
+                var width = Array.FindIndex(lengths, all => all.Contains((short)length));
+                Write(
+                    codes[width][Array.IndexOf(lengths[width], (short)length)],
+                    width + (black ? 2 : 4)
+                );
+            }
+            void Write(int code, int width) {
+                for (var bit = width - 1; bit >= 0; bit--) {
+                    bits.Add((code >> bit) & 1);
+                }
+            }
+        }
+    }
+
     [Fact]
     public void DictionariesKeepTheirEntriesInOrder() {
         var random = new Random(3);

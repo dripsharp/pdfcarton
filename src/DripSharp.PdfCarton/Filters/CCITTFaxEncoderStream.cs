@@ -5,6 +5,7 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System;
 using System.IO;
 using DripSharp.PdfCarton.IO;
 using DripSharp.Runtime;
@@ -32,9 +33,14 @@ sealed class CCITTFaxEncoderStream : OutputStream {
 
     int changesReferenceRowLength;
 
-    byte outputBuffer;
+    readonly byte[] output = new byte[1024];
 
-    byte outputBufferBitLength;
+    int outputLength;
+
+    // The low pendingBitCount bits (at most 7 between writes) are still to be put out.
+    uint pendingBits;
+
+    int pendingBitCount;
 
     readonly int fillOrder = default;
 
@@ -45,8 +51,6 @@ sealed class CCITTFaxEncoderStream : OutputStream {
         this.currentRow = 0;
         this.changesCurrentRowLength = 0;
         this.changesReferenceRowLength = 0;
-        this.outputBuffer = (byte)0;
-        this.outputBufferBitLength = (byte)0;
 
         this.stream = stream;
         this.columns = columns;
@@ -64,6 +68,25 @@ sealed class CCITTFaxEncoderStream : OutputStream {
         if (this.currentBufferLength == this.inputBufferLength) {
             EncodeRow();
             this.currentBufferLength = 0;
+        }
+    }
+
+    public override void Write(byte[] buffer, int offset, int count) {
+        if (this.inputBufferLength == 0) {
+            base.Write(buffer, offset, count);
+            return;
+        }
+        JavaCompat.CheckStreamRange(buffer, offset, count);
+        while (count > 0) {
+            var copied = Math.Min(count, this.inputBufferLength - this.currentBufferLength);
+            Buffer.BlockCopy(buffer, offset, this.inputBuffer, this.currentBufferLength, copied);
+            offset += copied;
+            count -= copied;
+            this.currentBufferLength += copied;
+            if (this.currentBufferLength == this.inputBufferLength) {
+                EncodeRow();
+                this.currentBufferLength = 0;
+            }
         }
     }
 
@@ -85,17 +108,19 @@ sealed class CCITTFaxEncoderStream : OutputStream {
         this.changesCurrentRow = tmp;
         this.changesReferenceRowLength = this.changesCurrentRowLength;
         this.changesCurrentRowLength = 0;
-        int index = 0;
-        bool white = true;
-        while (index < this.columns) {
-            var byteIndex = index / 8;
-            var bit = index % 8;
-            if ((((sbyte)this.inputBuffer[byteIndex] >> (7 - bit)) & 1) == 1 == white) {
-                this.changesCurrentRow[this.changesCurrentRowLength] = index;
-                this.changesCurrentRowLength++;
-                white = !white;
+        int color = 0; // of the run so far, as a whole byte
+        for (int i = 0; i < this.inputBufferLength; i++) {
+            var different = this.inputBuffer[i] ^ color;
+            while (different != 0) {
+                var bit = LeadingZeros[different];
+                var index = i * 8 + bit;
+                if (index >= this.columns) {
+                    break;
+                }
+                this.changesCurrentRow[this.changesCurrentRowLength++] = index;
+                color ^= 255;
+                different = (different ^ 255) & (255 >> bit);
             }
-            index++;
         }
         EncodeRowType6();
         if (this.currentRow == this.rows) {
@@ -103,24 +128,11 @@ sealed class CCITTFaxEncoderStream : OutputStream {
             WriteEOL();
             Fill();
         }
+        FlushOutput();
     }
 
     void EncodeRowType6() {
         Encode2D();
-    }
-
-    int[] GetNextChanges(int pos, bool white) {
-        var result = new int[] { this.columns, this.columns };
-        for (int i = 0; i < this.changesCurrentRowLength; i++) {
-            if (pos < this.changesCurrentRow[i] || (pos == 0 && white)) {
-                result[0] = this.changesCurrentRow[i];
-                if (i + 1 < this.changesCurrentRowLength) {
-                    result[1] = this.changesCurrentRow[i + 1];
-                }
-                break;
-            }
-        }
-        return result;
     }
 
     void WriteRun(int runLength, bool white) {
@@ -144,19 +156,39 @@ sealed class CCITTFaxEncoderStream : OutputStream {
     void Encode2D() {
         bool white = true;
         int index = 0;
+        // The first change after index in each row. Index never goes back, so nor do these.
+        int change = 0;
+        int refChange = 0;
         while (index < this.columns) {
-            var nextChanges = GetNextChanges(index, white);
-            var nextRefs = GetNextRefChanges(index, white);
-            var difference = nextChanges[0] - nextRefs[0];
-            if (nextChanges[0] > nextRefs[1]) {
+            // At the start of the row, a change at position 0 counts as well.
+            if (index != 0 || !white) {
+                while (change < this.changesCurrentRowLength
+                    && this.changesCurrentRow[change] <= index
+                ) {
+                    change++;
+                }
+                while (refChange < this.changesReferenceRowLength
+                    && this.changesReferenceRow[refChange] <= index
+                ) {
+                    refChange++;
+                }
+            }
+            // Changes to black have even numbers, changes to white odd ones.
+            var oppositeRefChange = refChange + (((refChange & 1) == 0) == white ? 0 : 1);
+            var nextChange = CurrentChange(change);
+            var nextRef = ReferenceChange(oppositeRefChange);
+            var secondRef = ReferenceChange(oppositeRefChange + 1);
+            var difference = nextChange - nextRef;
+            if (nextChange > secondRef) {
                 Write(1, 4);
-                index = nextRefs[1];
+                index = secondRef;
             } else {
                 if (difference > 3 || difference < -3) {
                     Write(1, 3);
-                    WriteRun(nextChanges[0] - index, white);
-                    WriteRun(nextChanges[1] - nextChanges[0], !white);
-                    index = nextChanges[1];
+                    var secondChange = CurrentChange(change + 1);
+                    WriteRun(nextChange - index, white);
+                    WriteRun(secondChange - nextChange, !white);
+                    index = secondChange;
                 } else {
                     switch (difference) {
                         case 0:
@@ -184,46 +216,48 @@ sealed class CCITTFaxEncoderStream : OutputStream {
                             break;
                     }
                     white = !white;
-                    index = nextRefs[0] + difference;
+                    index = nextRef + difference;
                 }
             }
         }
     }
 
-    int[] GetNextRefChanges(int a0, bool white) {
-        var result = new int[] { this.columns, this.columns };
-        for (int i = white ? 0 : 1; i < this.changesReferenceRowLength; i += 2) {
-            if (this.changesReferenceRow[i] > a0 || (a0 == 0 && i == 0)) {
-                result[0] = this.changesReferenceRow[i];
-                if (i + 1 < this.changesReferenceRowLength) {
-                    result[1] = this.changesReferenceRow[i + 1];
-                }
-                break;
-            }
-        }
-        return result;
+    int CurrentChange(int i) {
+        return i < this.changesCurrentRowLength ? this.changesCurrentRow[i] : this.columns;
+    }
+
+    int ReferenceChange(int i) {
+        return i < this.changesReferenceRowLength ? this.changesReferenceRow[i] : this.columns;
     }
 
     void Write(int code, int codeLength) {
-        for (int i = 0; i < codeLength; i++) {
-            var codeBit = ((code >> (codeLength - i - 1)) & 1) == 1;
-            if (this.fillOrder == TIFFExtension.FillLeftToRight) {
-                JavaCompat.CompoundAssign(
-                    ref this.outputBuffer,
-                    value => (byte)(value | (codeBit ? 1 << (7 - (this.outputBufferBitLength % 8)) : 0))
-                );
-            } else {
-                JavaCompat.CompoundAssign(
-                    ref this.outputBuffer,
-                    value3 => (byte)(value3 | (codeBit ? 1 << (this.outputBufferBitLength % 8) : 0))
-                );
-            }
-            this.outputBufferBitLength++;
-            if (this.outputBufferBitLength == 8) {
-                this.stream.WriteByte((byte)(int)this.outputBuffer);
-                ClearOutputBuffer();
-            }
+        this.pendingBits = (this.pendingBits << codeLength) | (uint)code;
+        this.pendingBitCount += codeLength;
+        while (this.pendingBitCount >= 8) {
+            this.pendingBitCount -= 8;
+            WriteOutput((byte)(this.pendingBits >> this.pendingBitCount));
         }
+    }
+
+    void WriteOutput(byte value) {
+        if (this.fillOrder != TIFFExtension.FillLeftToRight) {
+            value = ReverseBits(value);
+        }
+        if (this.outputLength == this.output.Length) {
+            FlushOutput();
+        }
+        this.output[this.outputLength++] = value;
+    }
+
+    void FlushOutput() {
+        this.stream.Write(this.output, 0, this.outputLength);
+        this.outputLength = 0;
+    }
+
+    static byte ReverseBits(int value) {
+        value = ((value & 0x55) << 1) | ((value >> 1) & 0x55);
+        value = ((value & 0x33) << 2) | ((value >> 2) & 0x33);
+        return (byte)((value << 4) | (value >> 4));
     }
 
     void WriteEOL() {
@@ -231,15 +265,10 @@ sealed class CCITTFaxEncoderStream : OutputStream {
     }
 
     void Fill() {
-        if (this.outputBufferBitLength != 0) {
-            this.stream.WriteByte((byte)(int)this.outputBuffer);
+        if (this.pendingBitCount != 0) {
+            WriteOutput((byte)(this.pendingBits << (8 - this.pendingBitCount)));
         }
-        ClearOutputBuffer();
-    }
-
-    void ClearOutputBuffer() {
-        this.outputBuffer = (byte)0;
-        this.outputBufferBitLength = (byte)0;
+        this.pendingBitCount = 0;
     }
 
     internal class Code {
@@ -253,6 +282,9 @@ sealed class CCITTFaxEncoderStream : OutputStream {
         internal readonly int length = default;
     }
 
+    // Of a value as a byte.
+    static readonly byte[] LeadingZeros = new byte[256];
+
     static readonly Code[] WHITE_TERMINATING_CODES = null;
 
     static readonly Code[] WHITE_NONTERMINATING_CODES = null;
@@ -262,6 +294,11 @@ sealed class CCITTFaxEncoderStream : OutputStream {
     static readonly Code[] BLACK_NONTERMINATING_CODES = null;
 
     static CCITTFaxEncoderStream() {
+        for (int i = 1; i < 256; i++) {
+            for (int bits = i; bits < 128; bits <<= 1) {
+                LeadingZeros[i]++;
+            }
+        }
         WHITE_TERMINATING_CODES = new Code[64];
         WHITE_NONTERMINATING_CODES = new Code[40];
         for (int i = 0; i < CCITTFaxDecoderStream.WhiteCodes.Length; i++) {
