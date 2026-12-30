@@ -9,6 +9,7 @@
 /// </summary>
 using System;
 using FileFormatBoxes = CoreJ2K.j2k.fileformat.FileFormatBoxes;
+using FileFormatReader = CoreJ2K.j2k.fileformat.reader.FileFormatReader;
 using io_RandomAccessIO = CoreJ2K.j2k.io.RandomAccessIO;
 using reader_HeaderDecoder = CoreJ2K.j2k.codestream.reader.HeaderDecoder;
 using util_ParameterList = CoreJ2K.j2k.util.ParameterList;
@@ -130,6 +131,7 @@ namespace CoreJ2K.Color
             // Search the toplevel boxes for the header box
             while (true)
             {
+                global::DripSharp.PdfCarton.PageBudget.Check();
                 inStream.seek(boxStart);
                 inStream.readFully(boxHeader, 0, 16);
                 // CONVERSION PROBLEM?
@@ -159,6 +161,7 @@ namespace CoreJ2K.Color
                 }
 
                 // Progress to the next box.
+                FileFormatReader.CheckBoxLength(inStream, boxStart, len);
                 ++i;
                 boxStart = (int)(boxStart + len);
             }
@@ -172,11 +175,13 @@ namespace CoreJ2K.Color
 
             for (boxStart += 8; boxStart < headerBoxEnd; boxStart = (int)(boxStart + len))
             {
+                global::DripSharp.PdfCarton.PageBudget.Check();
                 inStream.seek(boxStart);
                 inStream.readFully(boxHeader, 0, 16);
                 len = Icc.ICCProfile.GetInt(boxHeader, 0);
                 if (len == 1)
                     throw new ColorSpaceException("Extended length boxes " + "not supported");
+                FileFormatReader.CheckBoxLength(inStream, boxStart, len);
                 type = Icc.ICCProfile.GetInt(boxHeader, 4);
 
                 switch (type)

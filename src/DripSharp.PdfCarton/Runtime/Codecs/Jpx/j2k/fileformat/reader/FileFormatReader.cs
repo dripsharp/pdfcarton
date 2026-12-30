@@ -223,6 +223,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 // Read all remaining boxes 
                 while (!lastBoxFound)
                 {
+                    global::DripSharp.PdfCarton.PageBudget.Check();
                     pos = inStream.Pos;
                     length = inStream.readInt();
                     if ((pos + length) == inStream.length())
@@ -243,6 +244,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                     }
                     else
                         longLength = 0;
+                    CheckBoxLength(inStream, pos, length);
 
                     switch (box)
                     {
@@ -412,6 +414,17 @@ namespace CoreJ2K.j2k.fileformat.reader
             return;
         }
 
+        /// <summary>
+        /// Throws unless the next box is after the one at the given position, and within the data:
+        /// a box is at least as long as its 8-byte header. The caller has replaced the special
+        /// lengths 0 (up to the end) and 1 (64 bits) where it allows them.
+        /// </summary>
+        internal static void CheckBoxLength(RandomAccessIO inStream, long pos, long length)
+        {
+            if (length < 8 || length > inStream.length() - pos)
+                throw new System.IO.IOException($"JPEG 2000 box at {pos} has an invalid length of {length}.");
+        }
+
         /// <summary> This method reads the File Type box.
         /// 
         /// </summary>
@@ -537,6 +550,7 @@ namespace CoreJ2K.j2k.fileformat.reader
 
                 while (currentPos < headerBoxEnd)
                 {
+                    global::DripSharp.PdfCarton.PageBudget.Check();
                     inStream.seek(currentPos);
                     inStream.readFully(boxHeader, 0, 8);
 
@@ -544,6 +558,8 @@ namespace CoreJ2K.j2k.fileformat.reader
                                  (boxHeader[2] << 8) | boxHeader[3];
                     var boxType = (boxHeader[4] << 24) | (boxHeader[5] << 16) | 
                                   (boxHeader[6] << 8) | boxHeader[7];
+
+                    CheckBoxLength(inStream, currentPos, boxLen);
 
                     // Track box types for validation
                     if (boxType == FileFormatBoxes.IMAGE_HEADER_BOX)
@@ -664,7 +680,6 @@ namespace CoreJ2K.j2k.fileformat.reader
 
                     // Move to next box
                     currentPos += boxLen;
-                    if (boxLen == 0) break; // Avoid infinite loop
                 }
             }
             catch (Exception e)
@@ -689,6 +704,7 @@ namespace CoreJ2K.j2k.fileformat.reader
 
             while (currentPos < boxEnd)
             {
+                global::DripSharp.PdfCarton.PageBudget.Check();
                 inStream.seek(currentPos);
                 inStream.readFully(boxHeader, 0, 8);
 
@@ -749,8 +765,9 @@ namespace CoreJ2K.j2k.fileformat.reader
                         $"({horizontalRes / 39.3701:F2}x{verticalRes / 39.3701:F2} DPI)");
                 }
 
+                // The resolution is optional, so a damaged box only ends the search for it.
+                if (boxLen < 8 || boxLen > boxEnd - currentPos) break;
                 currentPos += boxLen;
-                if (boxLen == 0) break;
             }
         }
 

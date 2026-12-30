@@ -1,12 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Isak Sky
 // SPDX-License-Identifier: Apache-2.0
 
+using System.Buffers.Binary;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO.Compression;
 using System.Runtime.ExceptionServices;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.Fonts.Cff;
+using DripSharp.PdfCarton.Imaging;
 using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.MultiPdf;
 using DripSharp.PdfCarton.PdfParser;
@@ -392,6 +395,118 @@ public sealed class HostileFileTests : IDisposable {
         $"{entries}/Filter/JBIG2Decode/DecodeParms<</JBIG2Globals {globals} 0 R>>",
         new byte[4]
     );
+
+    // A box whose length is not positive was read again and again, or sent the reader back to
+    // an earlier one. The boxes of the first group are in the header, the others follow it.
+    [Theory]
+    [InlineData("free 0", "")]
+    [InlineData("free 8, free 0, free 8", "")]
+    [InlineData("free -22", "")]
+    [InlineData("free 8, free -8", "")]
+    [InlineData("free 7", "")]
+    [InlineData("free 1000000", "")]
+    [InlineData("", "free -8")]
+    [InlineData("", "free 8, free -8")]
+    [InlineData("", "jp2c 8, free -8")]
+    [InlineData("", "free 7")]
+    [InlineData("", "free 1000000")]
+    public void Jpeg2000BoxesThatDoNotLeadToTheNextAreRefused(string header, string others) {
+        var data = Jp2(Boxes(header), Boxes(others));
+
+        Within(
+            Seconds,
+            () => {
+                PdfCartonSettings.MaxPageTime = null;
+                using var contents =
+                    Load(Pdf("/MediaBox[0 0 100 100]", "4 0 R", Stream("/Filter/JPXDecode", data)));
+                var stream = contents.GetPage(0).COSObject.GetCOSStream(COSName.Contents);
+                var error = Assert.ThrowsAny<IOException>(() => stream.CreateInputStream());
+                Assert.Contains("JPEG 2000 box", error.GetBaseException().Message);
+                Assert.Equal("", new PDFTextStripper().GetText(contents).Trim());
+
+                // The image is left out and the rest of the page is drawn.
+                Assert.Equal(SKColors.Red, DrawnUnderRed(data));
+            }
+        );
+    }
+
+    // What the header says about the resolution is not needed to decode the image.
+    [Theory]
+    [InlineData("free 0")]
+    [InlineData("free -8")]
+    [InlineData("free 8, free -8")]
+    public void AJpeg2000ResolutionWithSuchABoxIsPassedOver(string boxes) {
+        var data = Jp2(Box("res ", Boxes(boxes)), []);
+
+        Within(
+            Seconds,
+            () => {
+                PdfCartonSettings.MaxPageTime = null;
+                Assert.Equal(16, ImageCodecs.Decode("JPX", data).Width);
+            }
+        );
+    }
+
+    // The forms of a length that are valid: any box may precede the codestream, whose length can be left out.
+    [Fact]
+    public void Jpeg2000BoxesThatLeadToTheNextAreRead() {
+        var data = Jp2(Boxes("free 8, free 24"), Boxes("free 8, free 24"));
+        Assert.Equal(16, ImageCodecs.Decode("JPX", data).Width);
+
+        var codestream = data.AsSpan().LastIndexOf("jp2c"u8) - 4;
+        data.AsSpan(codestream, 4).Clear();
+        Assert.Equal(16, ImageCodecs.Decode("JPX", data).Width);
+    }
+
+    static SKColor DrawnUnderRed(byte[] jpx) {
+        using var document = Load(
+            Page(
+                "q 100 0 0 100 0 0 cm /X Do Q 1 0 0 rg 0 0 100 100 re f",
+                "/XObject<</X 4 0 R>>",
+                Stream("/Subtype/Image/Width 16/Height 16/Filter/JPXDecode", jpx)
+            )
+        );
+        using var page = new PDFRenderer(document).RenderImage(0).ToSKBitmap();
+        return page.GetPixel(50, 50);
+    }
+
+    /// <summary>A 16x16 image with more boxes at the end of its header, and between that and the codestream.</summary>
+    static byte[] Jp2(byte[] header, byte[] others) => [
+        .. Box("jP  ", [0x0d, 0x0a, 0x87, 0x0a]),
+        .. Box("ftyp", Bytes("jp2 \0\0\0\0jp2 ")),
+        .. Box(
+            "jp2h",
+            [
+                .. Box("colr", [1, 0, 0, 0, 0, 0, 16]),
+                .. Box("ihdr", [0, 0, 0, 16, 0, 0, 0, 16, 0, 3, 7, 7, 0, 0]),
+                .. header,
+            ]
+        ),
+        .. others,
+        .. Box("jp2c", DecodeFilterBitmapLifetimeTests.Jpx(16, 16, alpha: false, codestream: true)),
+    ];
+
+    /// <summary>Boxes given as "type length, type length". Those that state more than 8 bytes and up to 100 have them.</summary>
+    static byte[] Boxes(string boxes) => [
+        .. boxes
+            .Split(", ", StringSplitOptions.RemoveEmptyEntries)
+            .Select(box => box.Split(' '))
+            .SelectMany(box => {
+                var length = int.Parse(box[1], CultureInfo.InvariantCulture);
+                var data = new byte[length is > 8 and <= 100 ? length : 8];
+                BinaryPrimitives.WriteInt32BigEndian(data, length);
+                Bytes(box[0]).CopyTo(data, 4);
+                return data;
+            }),
+    ];
+
+    static byte[] Box(string type, byte[] content) {
+        var data = new byte[8 + content.Length];
+        BinaryPrimitives.WriteInt32BigEndian(data, data.Length);
+        Bytes(type).CopyTo(data, 4);
+        content.CopyTo(data, 8);
+        return data;
+    }
 
     // Finding out whether an object was queued went through all queued ones.
     [Fact]
