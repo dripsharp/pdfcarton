@@ -978,7 +978,18 @@ static class DrawingHelpers {
     internal static Bitmap CreateIntermediate(int width, int height, int type) =>
         CreateBitmap(width, height, type, intBacked: false);
 
-    static Bitmap CreateBitmap(int width, int height, int type, bool intBacked) {
+    // An image for a caller that starts by painting all of it, so it is not
+    // filled with Java's initial opaque black first.
+    internal static Bitmap CreateUnpaintedBitmap(int width, int height, int type) =>
+        CreateBitmap(width, height, type, intBacked: true, erase: false);
+
+    static Bitmap CreateBitmap(
+        int width,
+        int height,
+        int type,
+        bool intBacked,
+        bool erase = true
+    ) {
         if (width <= 0 || height <= 0) {
             throw new ArgumentException("Bitmap dimensions must be positive.");
         }
@@ -992,7 +1003,9 @@ static class DrawingHelpers {
             IntBacked = intBacked && type is TYPE_INT_RGB or TYPE_INT_ARGB && BitConverter.IsLittleEndian,
             ByteBacked = intBacked && type == TYPE_BYTE_GRAY,
         };
-        bitmap.Erase(alphaType == SKAlphaType.Opaque ? SKColors.Black : SKColors.Transparent);
+        if (erase) {
+            bitmap.Erase(alphaType == SKAlphaType.Opaque ? SKColors.Black : SKColors.Transparent);
+        }
         // As in Java, the type fixes the colour model and so the
         // transparency: no later call reads the pixels to classify it.
         ImageMetadataByBitmap.Set(bitmap, new ImageMetadata(type, new ColorModel(type)));

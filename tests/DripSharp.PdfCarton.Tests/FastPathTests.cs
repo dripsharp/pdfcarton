@@ -17,6 +17,7 @@ using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.PdModel.Common.Function;
 using DripSharp.PdfCarton.PdModel.Font;
+using DripSharp.PdfCarton.PdModel.Graphics.Blend;
 using DripSharp.PdfCarton.PdModel.Graphics.Color;
 using DripSharp.PdfCarton.PdModel.Graphics.Form;
 using DripSharp.PdfCarton.PdModel.Graphics.Image;
@@ -1838,6 +1839,33 @@ public sealed class FastPathTests {
                         Math.Min(end, (x + 1) * 256) - Math.Max(start, x * 256)
                     );
                 }
+            }
+        }
+    }
+
+    // The new image is not filled before the page is cleared, so clearing must
+    // reach all of it.
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(90, false)]
+    [InlineData(0, true)]
+    [InlineData(270, true)]
+    public void ABlankPageIsAllBackground(int rotation, bool blendMode) {
+        using var document = new PDDocument();
+        var page = new PDPage(new PDRectangle(31.7f, 47.3f)) { Rotation = rotation };
+        if (blendMode) {
+            var state = new PDExtendedGraphicsState { BlendMode = BlendMode.Multiply };
+            page.Resources = new PDResources();
+            page.Resources.Add(state);
+        }
+        document.AddPage(page);
+        foreach (var type in Enum.GetValues<ImageType>()) {
+            using var image = new PDFRenderer(document).RenderImage(0, 1.3f, type).ToSKBitmap();
+
+            var expected = type == ImageType.Argb ? SKColor.Empty : SKColors.White;
+            Assert.All(image.Pixels, pixel => Assert.Equal(expected, pixel));
+            if (image.BytesPerPixel == 4) {
+                Assert.All(image.Bytes, value => Assert.Equal(expected.Alpha, value));
             }
         }
     }

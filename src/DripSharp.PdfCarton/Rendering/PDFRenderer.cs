@@ -120,9 +120,9 @@ public class PDFRenderer {
         }
         Bitmap image;
         if (rotationAngle == 90 || rotationAngle == 270) {
-            image = DrawingHelpers.CreateBitmap(heightPx, widthPx, bimType);
+            image = DrawingHelpers.CreateUnpaintedBitmap(heightPx, widthPx, bimType);
         } else {
-            image = DrawingHelpers.CreateBitmap(widthPx, heightPx, bimType);
+            image = DrawingHelpers.CreateUnpaintedBitmap(widthPx, heightPx, bimType);
         }
         this.pageImage = image;
         var g = DrawingHelpers.CreateGraphics(image);
@@ -155,7 +155,7 @@ public class PDFRenderer {
             g.Dispose();
         }
         if (DrawingHelpers.GetImageType(image) != imageType.ToBufferedImageType()) {
-            var newImage = DrawingHelpers.CreateBitmap(
+            var newImage = DrawingHelpers.CreateUnpaintedBitmap(
                 DrawingHelpers.GetImageWidth(image),
                 DrawingHelpers.GetImageHeight(image),
                 imageType.ToBufferedImageType()
