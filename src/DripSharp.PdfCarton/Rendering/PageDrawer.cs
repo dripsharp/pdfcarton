@@ -287,7 +287,8 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         if (clippingPaths != this.lastClips) {
             TransferClip(this.graphics);
             if (this.initialClip != null) { }
-            this.lastClips = clippingPaths;
+            // Transferring the clip replaces a list of several paths by their intersection.
+            this.lastClips = GraphicsState.ClippingPathsIdentity;
         }
     }
 

@@ -4,6 +4,7 @@
 #nullable enable
 
 using System;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using SkiaSharp;
@@ -51,6 +52,10 @@ static class AntialiasedFill {
 
     [ThreadStatic]
     static int[]? delta;
+
+    // Rows with this many cells, more than most glyphs have, are searched for
+    // runs of cells alike, between the lines of a border or a table, say.
+    const int WideRow = 64;
 
     [ThreadStatic]
     static Edge[]? edges;
@@ -369,15 +374,21 @@ static class AntialiasedFill {
                     continue;
                 }
                 any = true;
-                var run = 0;
-                var offset = row * width;
                 var last = Math.Min(touchedTo, width - 1);
-                for (var x = touchedFrom; x <= last; x++) {
-                    run += delta[x];
-                    mask[offset + x] = (byte)(((run + cover[x]) * 255 + 512) >> 11);
+                var cells = mask.AsSpan(row * width, last + 1);
+                if (last - touchedFrom >= WideRow) {
+                    ResolveWide(cells, touchedFrom, cover, delta);
+                    // Past the last cell, a span may still have ended.
+                    cover[width] = delta[width] = 0;
+                } else {
+                    var run = 0;
+                    for (var x = touchedFrom; x < cells.Length; x++) {
+                        run += delta[x];
+                        cells[x] = (byte)(((run + cover[x]) * 255 + 512) >> 11);
+                    }
+                    Array.Clear(cover, touchedFrom, touchedTo - touchedFrom + 1);
+                    Array.Clear(delta, touchedFrom, touchedTo - touchedFrom + 1);
                 }
-                Array.Clear(cover, touchedFrom, touchedTo - touchedFrom + 1);
-                Array.Clear(delta, touchedFrom, touchedTo - touchedFrom + 1);
             }
             bandTop = bandBottom;
         }
@@ -386,6 +397,36 @@ static class AntialiasedFill {
             return null;
         }
         return mask;
+    }
+
+    // Turns the cover of a row's cells from start into bytes and clears it, as
+    // Scan does for a narrow row, but the cells between two edges, which are
+    // alike, at once.
+    [MethodImpl((MethodImplOptions)512)]
+    static void ResolveWide(Span<byte> cells, int start, int[] cover, int[] delta) {
+        var run = 0;
+        for (var x = start; x < cells.Length; ) {
+            if ((delta[x] | cover[x]) != 0) {
+                run += delta[x];
+                cells[x] = (byte)(((run + cover[x]) * 255 + 512) >> 11);
+                cover[x] = delta[x] = 0;
+                x++;
+                continue;
+            }
+            var end = x + 1;
+            while (end <= cells.Length - Vector<int>.Count
+                && Vector.EqualsAll(
+                    new Vector<int>(delta, end) | new Vector<int>(cover, end),
+                    Vector<int>.Zero
+                )
+            ) {
+                end += Vector<int>.Count;
+            }
+            if (run != 0) {
+                cells.Slice(x, end - x).Fill((byte)((run * 255 + 512) >> 11));
+            }
+            x = end;
+        }
     }
 
     [MethodImpl((MethodImplOptions)512)]
@@ -460,7 +501,6 @@ static class AntialiasedFill {
     // BGRA pixels of an opaque image, exactly as Skia's raster pipeline does
     // on x64: a channel becomes round(colour * coverage / 255) +
     // ((pixel * (255 - coverage) + 255) >> 8) (all 2^24 combinations agree).
-    // Two channels are computed at a time, each in 16 bits.
     [MethodImpl((MethodImplOptions)512)]
     internal static void Blend(
         Span<byte> pixels,
@@ -469,9 +509,7 @@ static class AntialiasedFill {
         SKRectI bounds,
         uint color
     ) {
-        const uint lanes = 0x00ff00ff;
         var width = bounds.Width;
-        uint redBlue = color & lanes, green = (color >> 8) & 0xff;
         // Bytes in memory are blue, green, red, alpha.
         var stored = BitConverter.IsLittleEndian
             ? color
@@ -481,31 +519,64 @@ static class AntialiasedFill {
             var target = MemoryMarshal.Cast<byte, uint>(
                 pixels.Slice((bounds.Top + row) * rowBytes + bounds.Left * 4, width * 4)
             );
+            if (width >= WideRow) {
+                BlendWide(target, coverage, color, stored);
+                continue;
+            }
             for (var x = 0; x < coverage.Length && x < target.Length; x++) {
                 uint alpha = coverage[x];
                 if (alpha == 0) {
                     continue;
                 }
-                if (alpha == 255) {
-                    target[x] = stored;
-                    continue;
-                }
-                var pixel = BitConverter.IsLittleEndian
-                    ? target[x]
-                    : System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(target[x]);
-                var rest = 255 - alpha;
-                var overRedBlue = redBlue * alpha + 0x00800080;
-                overRedBlue = ((overRedBlue + ((overRedBlue >> 8) & lanes)) >> 8) & lanes;
-                var overGreen = green * alpha + 0x80;
-                overGreen = (overGreen + (overGreen >> 8)) >> 8;
-                var underRedBlue = (((pixel & lanes) * rest + lanes) >> 8) & lanes;
-                var underGreen = (((pixel >> 8) & 0xff) * rest + 0xff) >> 8;
-                var blended = 0xff000000 | (overRedBlue + underRedBlue) | ((overGreen + underGreen) << 8);
-                target[x] = BitConverter.IsLittleEndian
-                    ? blended
-                    : System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(blended);
+                target[x] = alpha == 255 ? stored : Blended(target[x], alpha, color);
             }
         }
+    }
+
+    // Blend for a row with runs of uncovered or fully covered cells.
+    [MethodImpl((MethodImplOptions)512)]
+    static void BlendWide(Span<uint> target, ReadOnlySpan<byte> coverage, uint color, uint stored) {
+        for (var x = 0; x < coverage.Length; ) {
+            uint alpha = coverage[x];
+            if (alpha is not 0 and not 255) {
+                target[x] = Blended(target[x], alpha, color);
+                x++;
+                continue;
+            }
+            var eight = alpha == 0 ? 0 : ulong.MaxValue;
+            var end = x + 1;
+            while (end <= coverage.Length - 8
+                && MemoryMarshal.Read<ulong>(coverage.Slice(end)) == eight
+            ) {
+                end += 8;
+            }
+            if (alpha == 255) {
+                target.Slice(x, end - x).Fill(stored);
+            }
+            x = end;
+        }
+    }
+
+    // A stored pixel under coverage alpha of color (see Blend). Two channels
+    // are computed at a time, each in 16 bits.
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    static uint Blended(uint storedPixel, uint alpha, uint color) {
+        const uint lanes = 0x00ff00ff;
+        uint redBlue = color & lanes, green = (color >> 8) & 0xff;
+        var pixel = BitConverter.IsLittleEndian
+            ? storedPixel
+            : System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(storedPixel);
+        var rest = 255 - alpha;
+        var overRedBlue = redBlue * alpha + 0x00800080;
+        overRedBlue = ((overRedBlue + ((overRedBlue >> 8) & lanes)) >> 8) & lanes;
+        var overGreen = green * alpha + 0x80;
+        overGreen = (overGreen + (overGreen >> 8)) >> 8;
+        var underRedBlue = (((pixel & lanes) * rest + lanes) >> 8) & lanes;
+        var underGreen = (((pixel >> 8) & 0xff) * rest + 0xff) >> 8;
+        var blended = 0xff000000 | (overRedBlue + underRedBlue) | ((overGreen + underGreen) << 8);
+        return BitConverter.IsLittleEndian
+            ? blended
+            : System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(blended);
     }
 
     // Draws a Mask of bounds' size placed at bounds' top-left corner on a

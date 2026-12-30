@@ -159,6 +159,45 @@ public sealed class FastPathTests {
         }
     }
 
+    [Theory]
+    [InlineData(SKPathFillType.Winding)]
+    [InlineData(SKPathFillType.EvenOdd)]
+    public void WideMasksAreTheirNarrowStripsSideBySide(SKPathFillType fillType) {
+        const int width = 400, height = 30, strip = 40;
+        var random = new Random((int)fillType);
+        float Any(int size) => (float)(random.NextDouble() * (size + 20) - 10);
+        for (var round = 0; round < 200; round++) {
+            using var path = new SKPath { FillType = fillType };
+#pragma warning disable CS0618 // The path stays mutable while it is built.
+            path.AddRect(new SKRect(Any(width), Any(height), Any(width), Any(height)));
+            path.AddRect(new SKRect(5.3f, 4.2f, 390.1f, 27.7f));
+            path.AddRect(new SKRect(7.9f, 6.4f, 388.6f, 25.5f), SKPathDirection.CounterClockwise);
+            path.MoveTo(Any(width), Any(height));
+            path.LineTo(Any(width), Any(height));
+            path.QuadTo(Any(width), Any(height), Any(width), Any(height));
+#pragma warning restore CS0618
+            var pixels = new byte[width * height * 4];
+            random.NextBytes(pixels);
+            var expected = pixels.ToArray();
+
+            var all = new SKRectI(0, 0, width, height);
+            var wide = AntialiasedFill.Mask(path, all)!;
+            AntialiasedFill.Blend(pixels, width * 4, wide, all, 0xff80017f);
+            for (var left = 0; left < width; left += strip) {
+                var bounds = new SKRectI(left, 0, left + strip, height);
+                var narrow = AntialiasedFill.Mask(path, bounds) ?? new byte[strip * height];
+                for (var y = 0; y < height; y++) {
+                    Assert.Equal(
+                        narrow.AsSpan(y * strip, strip).ToArray(),
+                        wide.AsSpan(y * width + left, strip).ToArray()
+                    );
+                }
+                AntialiasedFill.Blend(expected, width * 4, narrow, bounds, 0xff80017f);
+            }
+            Assert.Equal(expected, pixels);
+        }
+    }
+
     [Fact]
     public void BinaryImagesTurnGraysBlackBelowTheMiddle() {
         var random = new Random(1);
