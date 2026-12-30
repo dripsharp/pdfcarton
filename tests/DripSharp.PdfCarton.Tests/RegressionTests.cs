@@ -5,6 +5,7 @@ using System.Text;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.Fonts.Ttf;
+using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.PdModel.Font;
@@ -90,6 +91,31 @@ public sealed class RegressionTests {
         thread.Join();
 
         Assert.IsType<InsufficientExecutionStackException>(thrown);
+    }
+
+    [Fact]
+    public void ObjectsThatEachNeedTheNextOneDoNotEndTheProcess() {
+        var first = new COSObject(new COSObjectKey(1, 0), new NextObjectParser());
+
+        Exception? thrown = null;
+        var thread = new Thread(
+            () => thrown = Record.Exception(() => first.GetObject()),
+            maxStackSize: 1024 * 1024
+        );
+        thread.Start();
+        thread.Join();
+
+        Assert.IsType<InsufficientExecutionStackException>(thrown);
+    }
+
+    sealed class NextObjectParser : ICOSParser {
+        public COSBase DereferenceCOSObject(COSObject obj) =>
+            new COSObject(new COSObjectKey(obj.ObjectNumber + 1, 0), this).GetObject();
+
+        public RandomAccessReadView CreateRandomAccessReadView(
+            long startPosition,
+            long streamLength
+        ) => throw new NotSupportedException();
     }
 
     [Fact]

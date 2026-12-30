@@ -6,6 +6,7 @@
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
 using System.IO;
+using System.Runtime.CompilerServices;
 using DripSharp.Runtime;
 using Microsoft.Extensions.Logging;
 
@@ -56,6 +57,7 @@ public class COSObject : COSBase, ICOSUpdateInfo {
 
     public virtual COSBase GetObject() {
         if (!this.isDereferenced && this.parser != null) {
+            RuntimeHelpers.EnsureSufficientExecutionStack();
             try {
                 this.isDereferenced = true;
                 this.baseObject = this.parser.DereferenceCOSObject(this);

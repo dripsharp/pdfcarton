@@ -391,6 +391,53 @@ public sealed class HostileFileTests : IDisposable {
         Within(Seconds, () => Assert.ThrowsAny<IOException>(() => Load(pdf.ToArray()).Dispose()));
     }
 
+    // Object 4 is said to be in object stream 5, which is said to be in object stream 6, and so on.
+    [Theory]
+    [InlineData(5_000)]
+    [InlineData(50_000)]
+    public void ObjectStreamsInObjectStreamsAreRefused(int count) {
+        byte[] Chain(int pages, int info) {
+            using var pdf = new MemoryStream();
+            var offsets = new List<long>();
+            pdf.Write(Bytes("%PDF-1.7\n"));
+            foreach (var body in new[] {
+                $"<</Type/Catalog/Pages {pages} 0 R/PieceInfo {info} 0 R>>",
+                "<</Type/Pages/Kids[]/Count 0>>",
+            }) {
+                offsets.Add(pdf.Position);
+                pdf.Write(Bytes($"{offsets.Count} 0 obj\n{body}\nendobj\n"));
+            }
+            offsets.Add(pdf.Position);
+            using var rows = new MemoryStream();
+            void Row(int type, long value) =>
+                rows.Write([(byte)type, (byte)(value >> 16), (byte)(value >> 8), (byte)value, 0]);
+            Row(0, 0);
+            offsets.ForEach(offset => Row(1, offset));
+            for (var number = 4; number < 4 + count; number++) {
+                Row(2, number + 1);
+            }
+            pdf.Write([
+                .. Bytes("3 0 obj\n"),
+                .. Stream($"/Type/XRef/Size {4 + count}/W[1 3 1]/Root 1 0 R", rows.ToArray()),
+                .. Bytes($"\nendobj\nstartxref\n{offsets[2]}\n%%EOF"),
+            ]);
+            return pdf.ToArray();
+        }
+
+        Within(
+            Seconds,
+            () => {
+                Assert.ThrowsAny<IOException>(() => Load(Chain(pages: 4, info: 2)).Dispose());
+
+                // The chained objects are left out.
+                using var document = Load(Chain(pages: 2, info: 4));
+                Assert.Null(
+                    document.DocumentCatalog.COSObject.GetDictionaryObject(COSName.GetPDFName("PieceInfo"))
+                );
+            }
+        );
+    }
+
     static byte[] Jbig2(string entries, int globals) => Stream(
         $"{entries}/Filter/JBIG2Decode/DecodeParms<</JBIG2Globals {globals} 0 R>>",
         new byte[4]

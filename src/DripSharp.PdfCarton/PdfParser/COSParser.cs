@@ -541,7 +541,25 @@ public class COSParser : BaseParser, ICOSParser {
             return objectStreamObject;
         }
         var objKey = GetObjectKey(objstmObjNr, 0);
-        var objstmBaseObj = base.Document.GetObjectFromPool(objKey).GetObject();
+        var objstmObj = base.Document.GetObjectFromPool(objKey);
+        // Object streams cannot hold streams. A chain of them would fill the stack.
+        if (!objstmObj.IsDereferenced
+            && base.Document.XrefTable.TryGetValue(objKey, out var objstmOffset)
+            && objstmOffset < 0
+        ) {
+            if (!this.isLenient) {
+                throw new IOException(
+                    $"Object stream {objstmObjNr} is itself in object stream {-objstmOffset}"
+                );
+            }
+            LOG.LogError(
+                "Object stream {ObjstmObjNr} is itself in object stream {OuterObjNr}",
+                objstmObjNr,
+                -objstmOffset
+            );
+            return null;
+        }
+        var objstmBaseObj = objstmObj.GetObject();
         if (objstmBaseObj is COSStream) {
             try {
                 var parser = new PDFObjectStreamParser((COSStream)objstmBaseObj, base.Document);
