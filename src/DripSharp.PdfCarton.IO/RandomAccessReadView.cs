@@ -90,6 +90,14 @@ public class RandomAccessReadView : IRandomAccessRead {
         }
     }
 
+    /// <summary>The length of what this is a view of.</summary>
+    internal long SourceLength {
+        get {
+            CheckClosed();
+            return this.randomAccessRead.Length;
+        }
+    }
+
     public virtual void Dispose() {
         if (this.closeInput && this.randomAccessRead != null) {
             this.randomAccessRead.Dispose();

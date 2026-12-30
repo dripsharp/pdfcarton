@@ -20,8 +20,8 @@ static class DecodeLimit {
 
     /// <summary>The bytes left in a stream with encoded data, or 0 when unknown.</summary>
     internal static long EncodedLength(Stream encoded) => encoded switch {
-        RandomAccessInputStream random => random.Available(),
         MemoryStream memory => memory.Length - memory.Position,
+        InputStream input => input.Available(),
         _ => 0,
     };
 
@@ -70,17 +70,28 @@ static class DecodeLimit {
 /// <summary>
 /// The limit for several streams read as one. A PDF can name the same stream any
 /// number of times, so its encoded length counts once and its data every time.
+/// Streams can also lie inside each other: together they count for no more than the file.
 /// </summary>
 sealed class CombinedDecodeLimit {
     readonly HashSet<COSStream> streams = [];
-    long encoded;
+    long encodedInFile;
+    long fileLength;
+    long encodedElsewhere;
     long decoded;
 
     internal void Add(COSStream stream, long length) {
         if (streams.Add(stream)) {
-            encoded += DecodeLimit.EncodedLength(stream.CreateRawInputStream());
+            var encoded = DecodeLimit.EncodedLength(stream.CreateRawInputStream());
+            if (stream.SourceLength > 0) {
+                encodedInFile += encoded;
+                fileLength = Math.Max(fileLength, stream.SourceLength);
+            } else {
+                encodedElsewhere += encoded;
+            }
         }
-        var allowed = PdfCartonSettings.AllowedDecodedBytes(encoded);
+        var allowed = PdfCartonSettings.AllowedDecodedBytes(
+            encodedElsewhere + Math.Min(encodedInFile, fileLength)
+        );
         if (length > allowed - decoded) {
             throw DecodeLimit.Exceeded(allowed);
         }

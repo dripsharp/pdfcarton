@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.IO;
 using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.PdModel.Encryption;
 using DripSharp.Runtime;
 using Microsoft.Extensions.Logging;
 
@@ -25,6 +26,9 @@ public class COSStream : COSDictionary, IDisposable {
     bool isWriting = default;
 
     RandomAccessReadView randomAccessReadView = null;
+
+    // For the data in randomAccessReadView. Null if it is not encrypted.
+    StreamDecryption decryption = null;
 
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(COSStream));
 
@@ -54,6 +58,24 @@ public class COSStream : COSDictionary, IDisposable {
         }
     }
 
+    /// <summary>
+    /// Has the data decrypted each time it is read. False if that is not possible, because
+    /// the data is not in the file or is decrypted already.
+    /// </summary>
+    internal bool DecryptWhenRead(Func<IRandomAccessRead, StreamDecryption> create) {
+        if (this.randomAccess != null || this.randomAccessReadView == null || this.decryption != null) {
+            return false;
+        }
+        this.decryption = create(this.randomAccessReadView);
+        SetInt(COSName.Length, (int)this.decryption.Length);
+        return true;
+    }
+
+    /// <summary>The length of the file that the data is read from, or 0 if it is not.</summary>
+    internal long SourceLength => this.randomAccess == null && this.randomAccessReadView != null
+        ? this.randomAccessReadView.SourceLength
+        : 0;
+
     IRandomAccessStreamCache StreamCache {
         get {
             if (this.streamCache == null) {
@@ -72,7 +94,8 @@ public class COSStream : COSDictionary, IDisposable {
         if (this.randomAccess == null) {
             if (this.randomAccessReadView != null) {
                 this.randomAccessReadView.Seek(0);
-                return new RandomAccessInputStream(this.randomAccessReadView);
+                var input = new RandomAccessInputStream(this.randomAccessReadView);
+                return this.decryption == null ? input : this.decryption.Decrypt(input);
             } else {
                 throw new IOException(
                     "Create InputStream called without data being written before to stream."
@@ -106,7 +129,10 @@ public class COSStream : COSDictionary, IDisposable {
     public virtual IRandomAccessRead CreateView() {
         var filterList = GetFilterList();
         if (filterList.Count == 0) {
-            if (this.randomAccess == null && this.randomAccessReadView != null) {
+            if (this.randomAccess == null
+                && this.randomAccessReadView != null
+                && this.decryption == null
+            ) {
                 return new RandomAccessReadView(
                     this.randomAccessReadView,
                     0,

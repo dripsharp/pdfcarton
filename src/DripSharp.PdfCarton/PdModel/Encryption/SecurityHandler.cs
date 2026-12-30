@@ -275,6 +275,9 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler
         }
         DecryptDictionary(stream, objNum, genNum);
         try {
+            if (stream.DecryptWhenRead(encrypted => DecryptionFor(encrypted, objNum, genNum))) {
+                return;
+            }
             using (var encryptedStream = stream.CreateRawInputStream())
             using (var output = stream.CreateRawOutputStream()) {
                 EncryptData(objNum, genNum, encryptedStream, output, true);
@@ -288,6 +291,17 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler
             );
             throw;
         }
+    }
+
+    // Takes the key now: saving can give this handler another one.
+    StreamDecryption DecryptionFor(IRandomAccessRead encrypted, long objNum, long genNum) {
+        var aes256 = this.useAES && this.encryptionKey.Length == 32;
+        return new StreamDecryption(
+            aes256 ? this.encryptionKey : CalcFinalKey(objNum, genNum),
+            this.useAES,
+            ignoreBadEnd: aes256,
+            encrypted
+        );
     }
 
     public virtual void EncryptStream(COSStream stream, long objNum, int genNum) {

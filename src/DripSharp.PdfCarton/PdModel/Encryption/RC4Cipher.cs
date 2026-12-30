@@ -58,6 +58,13 @@ class RC4Cipher {
         return (sbyte)aByte ^ (sbyte)(byte)this.salt[saltIndex];
     }
 
+    /// <summary>Encrypts or decrypts the first bytes of data in place.</summary>
+    internal void Apply(byte[] data, int length) {
+        for (int i = 0; i < length; i++) {
+            data[i] = (byte)Encrypt(data[i]);
+        }
+    }
+
     public virtual void Write(byte aByte, Stream output) {
         output.WriteByte((byte)Encrypt(aByte));
     }

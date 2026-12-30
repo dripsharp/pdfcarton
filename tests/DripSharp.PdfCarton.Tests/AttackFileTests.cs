@@ -6,7 +6,10 @@ using System.IO.Compression;
 using System.Text;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Imaging;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Encryption;
 using DripSharp.PdfCarton.Rendering;
+using DripSharp.PdfCarton.Text;
 using SkiaSharp;
 using Xunit;
 
@@ -40,6 +43,123 @@ public sealed class AttackFileTests {
         if (attack.Contains("image")) {
             Assert.Equal(SKColors.Red, center);
         }
+    }
+
+    // Each stream holds all of the later ones, or ends where all the others end. They
+    // decrypt to more than 600 MB together, all of which was kept.
+    [Theory]
+    [InlineData(128, false, "table", 60)]
+    [InlineData(128, false, "no table", 60)]
+    [InlineData(128, false, "shared end", 60)]
+    [InlineData(256, true, "table", 60)]
+    // Reading them all is cut off at MaxDecodedStreamBytes.
+    [InlineData(128, false, "contents", 250)]
+    public void EncryptedStreamsInsideEachOtherStayWithinMemory(
+        int bits,
+        bool aes,
+        string layout,
+        int megabytes
+    ) {
+        var pdf = EncryptedStreamsInsideEachOther(4000, bits, aes, layout);
+        Assert.InRange(pdf.Length, 1, Megabyte);
+
+        var pages = 0;
+        var peak = PeakMemory(() => {
+            using var document = Loader.LoadPDF(pdf);
+            Assert.True(document.IsEncrypted);
+            foreach (var page in document.Pages) {
+                pages++;
+            }
+            new PDFTextStripper().GetText(document);
+        });
+
+        Assert.Equal(layout == "contents" ? 1 : 4000, pages);
+        Assert.InRange(peak, 0, megabytes * Megabyte);
+    }
+
+    static byte[] EncryptedStreamsInsideEachOther(int count, int bits, bool aes, string layout) {
+        var (encrypt, id) = Encryption(bits, aes);
+        var pdf = new StringBuilder("%PDF-1.7\n");
+        var offsets = new List<int>();
+        void Add(string body) {
+            offsets.Add(pdf.Length);
+            pdf.Append($"{offsets.Count} 0 obj\n{body}\nendobj\n");
+        }
+
+        const int first = 6;
+        var all = string.Concat(Enumerable.Range(first, count).Select(number => $"{number} 0 R "));
+        Add("<</Type/Catalog/Pages 2 0 R>>");
+        Add(
+            layout == "contents"
+                ? "<</Type/Pages/Count 1/Kids[4 0 R]>>"
+                : $"<</Type/Pages/Count {count}/Kids[{all}]>>"
+        );
+        Add(encrypt);
+        Add($"<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]/Contents[{all}]>>");
+        // Without a table, only a trailer with this is used, and so its /Encrypt.
+        Add("<</Producer(x)/Creator(y)/Title(t)/CreationDate(D:20200101000000Z)>>");
+
+        const string tail = "\nendstream\nendobj\n";
+        string Header(int index, int length) =>
+            $"{first + index} 0 obj\n<</Type/Page/Parent 2 0 R/Length {length:D10}>>stream\n";
+        var end = pdf.Length + Enumerable.Range(0, count).Sum(index => Header(index, 0).Length) + 1;
+        for (int i = 0; i < count; i++) {
+            offsets.Add(pdf.Length);
+            var start = pdf.Length + Header(i, 0).Length;
+            var tails = layout == "shared end" ? 0 : count - 1 - i;
+            pdf.Append(Header(i, end + tails * tail.Length - start));
+        }
+        pdf.Append('x');
+        for (int i = 0; i < (layout == "shared end" ? 1 : count); i++) {
+            pdf.Append(tail);
+        }
+
+        var table = pdf.Length;
+        if (layout == "no table") {
+            table = 0;
+        } else {
+            pdf.Append($"xref\n0 {offsets.Count + 1}\n0000000000 65535 f \n");
+            offsets.ForEach(offset => pdf.Append($"{offset:D10} 00000 n \n"));
+        }
+        pdf.Append($"trailer\n<</Size {offsets.Count + 1}/Root 1 0 R/Info 5 0 R/Encrypt 3 0 R/ID[{id}{id}]>>\n");
+        pdf.Append($"startxref\n{table}\n%%EOF");
+        return Bytes(pdf.ToString());
+    }
+
+    /// <summary>An encryption dictionary without a user password, and the ID it is for.</summary>
+    static (string Dictionary, string Id) Encryption(int bits, bool aes) {
+        using var document = new PDDocument();
+        document.AddPage(new PDPage());
+        // The same RC4 key each time. Streams that decrypt to other bytes can hold operators.
+        var fixedId = new COSArray();
+        fixedId.Add(new COSString(new byte[16]));
+        fixedId.Add(new COSString(new byte[16]));
+        document.Document.DocumentID = fixedId;
+        document.Protect(new StandardProtectionPolicy("owner", "", new AccessPermission()) {
+            EncryptionKeyLength = bits,
+            IsPreferAES = aes,
+        });
+        using var saved = new MemoryStream();
+        document.Save(saved);
+        using var encrypted = Loader.LoadPDF(saved.ToArray());
+        var dictionary = encrypted.Encryption.COSObject;
+        string Hex(string key) =>
+            dictionary.GetDictionaryObject(COSName.GetPDFName(key)) is COSString value
+                ? $"/{key}<{Convert.ToHexString(value.GetBytes())}>"
+                : "";
+        string Number(string key) => $"/{key} {dictionary.GetInt(COSName.GetPDFName(key))}";
+        var id = (COSString)encrypted.Document.DocumentID.GetObject(0);
+        return (
+            "<</Filter/Standard"
+                + string.Concat(new[] { "V", "R", "P", "Length" }.Select(Number))
+                + string.Concat(new[] { "O", "U", "OE", "UE", "Perms" }.Select(Hex))
+                + (aes
+                        ? $"/StmF/StdCF/StrF/StdCF/CF<</StdCF<</AuthEvent/DocOpen/CFM/AESV3/Length 32>>>>"
+                        : ""
+                )
+                + ">>",
+            $"<{Convert.ToHexString(id.GetBytes())}>"
+        );
     }
 
     [Fact]
