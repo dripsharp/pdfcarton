@@ -15,6 +15,7 @@ using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.PdfParser;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common.Function;
+using DripSharp.PdfCarton.PdModel.Graphics.Color;
 using DripSharp.PdfCarton.PdModel.Graphics.Image;
 using DripSharp.PdfCarton.PdModel.Graphics.Shading;
 using DripSharp.PdfCarton.Rendering;
@@ -1362,6 +1363,155 @@ public sealed class FastPathTests {
                 string.CompareOrdinal(text, at, expected, 0, expected.Length) == 0;
         }
     }
+
+    [Fact]
+    public void FaxRowsDecodeToTheRowsThatWereEncoded() {
+        var random = new Random(9);
+        for (var width = 1; width <= 200; width++) {
+            const int height = 6;
+            var rows = new byte[(width + 7) / 8 * height];
+            for (var position = 0; position < width * height;) {
+                var end = Math.Min(width * height, position + random.Next(40));
+                var black = random.Next(2) == 1;
+                for (; position < end; position++) {
+                    if (black) {
+                        var x = position % width;
+                        rows[position / width * ((width + 7) / 8) + x / 8] |= (byte)(128 >> (x & 7));
+                    }
+                }
+            }
+            var parameters = new COSDictionary();
+            parameters.SetInt(COSName.Columns, width);
+            parameters.SetInt(COSName.Rows, height);
+            parameters.SetInt(COSName.K, -1);
+            parameters.SetBoolean(COSName.BlackIs1, true);
+            var image = new COSDictionary();
+            image.SetItem(COSName.Filter, COSName.CcittfaxDecode);
+            image.SetItem(COSName.DecodeParms, parameters);
+            var filter = new CCITTFaxFilter();
+            using var encoded = new MemoryStream();
+            filter.Encode(new MemoryStream(rows), encoded, parameters);
+            encoded.Position = 0;
+            using var decoded = new MemoryStream();
+
+            filter.Decode(encoded, decoded, image, 0);
+
+            Assert.Equal(rows, decoded.ToArray());
+        }
+    }
+
+    [Fact]
+    public void OneBitRowsAddEachBitToTheBitOnItsLeft() {
+        var row = new byte[64];
+        new Random(4).NextBytes(row);
+        var expected = new byte[row.Length];
+        var left = 0;
+        for (var x = 0; x < row.Length * 8; x++) {
+            left ^= row[x / 8] >> (7 - (x & 7)) & 1;
+            expected[x / 8] |= (byte)(left << (7 - (x & 7)));
+        }
+        var parameters = new COSDictionary();
+        parameters.SetInt(COSName.Predictor, 2);
+        parameters.SetInt(COSName.BitsPerComponent, 1);
+        parameters.SetInt(COSName.Columns, row.Length * 8);
+        using var decoded = new MemoryStream();
+        using (var output = Predictor.WrapPredictor(decoded, parameters)) {
+            output.Write(row, 0, row.Length);
+        }
+
+        Assert.Equal(expected, decoded.ToArray());
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void StencilsPaintPixelByPixel(bool inverted) {
+        var random = new Random(2);
+        using var document = new PDDocument();
+        for (var width = 1; width <= 40; width++) {
+            const int height = 5;
+            var stride = (width + 7) / 8;
+            var data = new byte[stride * height];
+            for (var index = 0; index < data.Length; index++) {
+                data[index] = (byte)(random.Next(3) switch { 0 => 0, 1 => 255, _ => random.Next(256) });
+            }
+            var image = Samples(document, data, width, height, 1, PDDeviceGray.Instance);
+            image.IsStencil = true;
+            if (inverted) {
+                image.Decode = Numbers(1, 0);
+            }
+
+            var stencil = image.GetStencilImage((RgbColor)SKColors.Red);
+
+            for (var y = 0; y < height; y++) {
+                for (var x = 0; x < width; x++) {
+                    var bit = data[y * stride + x / 8] >> (7 - (x & 7)) & 1;
+                    Assert.Equal(
+                        bit == (inverted ? 1 : 0) ? 0xFFFF0000 : 0,
+                        (uint)DrawingHelpers.GetRgb(stencil, x, y)
+                    );
+                }
+            }
+        }
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(4)]
+    [InlineData(8)]
+    [InlineData(16)]
+    public void SamplesFollowTheDecodeArrayAtEveryBitDepth(int bits) {
+        const int width = 53;
+        const int height = 7;
+        var random = new Random(bits);
+        var stride = (width * 3 * bits + 7) / 8;
+        var data = new byte[stride * height];
+        random.NextBytes(data);
+        using var document = new PDDocument();
+        foreach (var decode in new[] { new[] { 1f, 0, 1, 0, 1, 0 }, [0, 1, .25f, .75f, .9f, .1f] }) {
+            var image = Samples(document, data, width, height, bits, PDDeviceRGB.Instance);
+            image.Decode = Numbers(decode);
+
+            var pixels = image.Image;
+
+            for (var y = 0; y < height; y++) {
+                for (var x = 0; x < width; x++) {
+                    var expected = 0xFFu;
+                    for (var band = 0; band < 3; band++) {
+                        var value = 0;
+                        for (var bit = 0; bit < bits; bit++) {
+                            var at = (x * 3 + band) * bits + bit;
+                            value = value << 1 | data[y * stride + at / 8] >> (7 - (at & 7)) & 1;
+                        }
+                        var low = decode[band * 2];
+                        var high = decode[band * 2 + 1];
+                        var sample = low + value * ((high - low) / (float)((1 << bits) - 1));
+                        expected = expected << 8
+                            | (byte)Compat.JavaCompat.MathRoundFloat(
+                                (sample - Math.Min(low, high)) / Math.Abs(high - low) * 255f
+                            );
+                    }
+                    Assert.Equal(expected, (uint)DrawingHelpers.GetRgb(pixels, x, y));
+                }
+            }
+        }
+    }
+
+    static COSArray Numbers(params float[] values) {
+        var array = new COSArray();
+        array.SetFloatArray(values);
+        return array;
+    }
+
+    static PDImageXObject Samples(
+        PDDocument document,
+        byte[] data,
+        int width,
+        int height,
+        int bits,
+        PDColorSpace colorSpace
+    ) => new(document, new MemoryStream(data), null, width, height, bits, colorSpace);
 
     [Theory]
     [InlineData("1 2 3 4 5 3 1 roll", new[] { 1f, 2, 5, 3, 4 })]

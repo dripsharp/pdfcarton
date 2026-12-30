@@ -50,30 +50,17 @@ public sealed class Predictor {
                     break;
                 }
                 if (bitsPerComponent == 1 && colors == 1) {
+                    // Each bit is added to the bit on its left, so it becomes the parity of the
+                    // row up to it.
+                    int left = 0;
                     for (int p = 0; p < rowlength; p++) {
-                        for (int bit = 7; bit >= 0; --bit) {
-                            var sub = ((sbyte)actline[p] >> bit) & 1;
-                            if (p == 0 && bit == 7) {
-                                continue;
-                            }
-                            int left;
-                            if (bit == 7) {
-                                left = actline[p - 1] & 1;
-                            } else {
-                                left = ((sbyte)actline[p] >> (bit + 1)) & 1;
-                            }
-                            if ((sub + left & 1) == 0) {
-                                JavaCompat.CompoundAssign(
-                                    ref actline[p],
-                                    value2 => (byte)((sbyte)value2 & ~(1 << bit))
-                                );
-                            } else {
-                                JavaCompat.CompoundAssign(
-                                    ref actline[p],
-                                    value3 => (byte)(value3 | (1 << bit))
-                                );
-                            }
-                        }
+                        var bits = (int)actline[p];
+                        bits ^= bits >> 1;
+                        bits ^= bits >> 2;
+                        bits ^= bits >> 4;
+                        bits ^= left;
+                        actline[p] = (byte)bits;
+                        left = -(bits & 1);
                     }
                     break;
                 }

@@ -248,6 +248,7 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
         int index = 0;
         bool white = true;
         this.lastChangingElement = 0;
+        Array.Clear(this.decodedRow, 0, this.decodedRow.Length);
         for (int i = 0; i <= this.changesCurrentRowCount; i++) {
             var nextChange = this.columns;
             if (i != this.changesCurrentRowCount) {
@@ -256,32 +257,11 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
             if (nextChange > this.columns) {
                 nextChange = this.columns;
             }
-            var byteIndex = index / 8;
-            while ((index % 8) != 0 && nextChange - index > 0) {
-                JavaCompat.CompoundAssign(
-                    ref this.decodedRow[byteIndex],
-                    value2 => (byte)(value2 | (white ? 0 : 1 << (7 - (index % 8))))
-                );
-                index++;
-            }
-            if ((index % 8) == 0) {
-                byteIndex = index / 8;
-                var value = (byte)(white ? 0 : 255);
-                while (nextChange - index > 7) {
-                    this.decodedRow[byteIndex] = value;
-                    index += 8;
-                    ++byteIndex;
+            if (nextChange > index) {
+                if (!white) {
+                    SetBits(this.decodedRow, index, nextChange);
                 }
-            }
-            while (nextChange - index > 0) {
-                if ((index % 8) == 0) {
-                    this.decodedRow[byteIndex] = (byte)0;
-                }
-                JavaCompat.CompoundAssign(
-                    ref this.decodedRow[byteIndex],
-                    value3 => (byte)(value3 | (white ? 0 : 1 << (7 - (index % 8))))
-                );
-                index++;
+                index = nextChange;
             }
             white = !white;
         }
@@ -291,6 +271,24 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
             );
         }
         this.decodedLength = (index + 7) / 8;
+    }
+
+    // Sets the bits from start up to end, which is after start; the first bit
+    // of a byte is its highest.
+    static void SetBits(byte[] row, int start, int end) {
+        var last = (end - 1) >> 3;
+        var first = start >> 3;
+        var firstMask = 0xFF >> (start & 7);
+        var lastMask = 0xFF << (7 - ((end - 1) & 7));
+        if (first == last) {
+            row[first] |= (byte)(firstMask & lastMask);
+            return;
+        }
+        row[first] |= (byte)firstMask;
+        for (var i = first + 1; i < last; i++) {
+            row[i] = 0xFF;
+        }
+        row[last] |= (byte)lastMask;
     }
 
     int DecodeRun(Tree tree) {

@@ -7,6 +7,7 @@
 #nullable disable
 using System;
 using System.IO;
+using System.Runtime.InteropServices;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Filters;
@@ -33,8 +34,7 @@ sealed class SampledImageReader {
         g.Paint = paint;
         g.FillRect(0, 0, width, height);
         g.Dispose();
-        var raster = DrawingHelpers.GetRaster(masked);
-        var transparent = new int[4];
+        var pixels = MemoryMarshal.Cast<byte, int>(masked.PixelSpan);
         using (var iis = pdImage.CreateInputStream()) {
             var decode = GetDecodeArray(pdImage);
             int value = decode[0] < decode[1] ? 1 : 0;
@@ -43,23 +43,23 @@ sealed class SampledImageReader {
                 rowLen++;
             }
             var buff = new byte[rowLen];
+            int invert = value == 1 ? 0 : 255;
             for (int y = 0; y < height; y++) {
-                int x = 0;
                 var readLen = (int)IOUtils.PopulateBuffer(iis, buff);
+                var row = pixels.Slice(y * width, width);
                 for (int r = 0; r < rowLen && r < readLen; r++) {
-                    int byteValue = (sbyte)buff[r];
-                    int mask = 128;
-                    int shift = 7;
-                    for (int i = 0; i < 8; i++) {
-                        var bit = (byteValue & mask) >> shift;
-                        mask >>= 1;
-                        --shift;
-                        if (bit == value) {
-                            raster.SetPixel(x, y, transparent);
-                        }
-                        x++;
-                        if (x == width) {
-                            break;
+                    var transparent = buff[r] ^ invert;
+                    if (transparent == 0) {
+                        continue;
+                    }
+                    var cells = row.Slice(r * 8, Math.Min(8, width - r * 8));
+                    if (transparent == 255) {
+                        cells.Clear();
+                        continue;
+                    }
+                    for (int i = 0; i < cells.Length; i++) {
+                        if ((transparent & (128 >> i)) != 0) {
+                            cells[i] = 0;
                         }
                     }
                 }
@@ -455,50 +455,54 @@ sealed class SampledImageReader {
             } else {
                 padding = 0;
             }
-            var srcColorValues = new byte[numComponents];
-            var alpha = new byte[1];
+            // The sample byte of each value of up to eight bits, component after component.
+            var valueCount = bitsPerComponent is > 0 and <= 8 ? 1 << bitsPerComponent : 0;
+            var sampleBytes = new byte[numComponents * valueCount];
+            for (int i = 0; i < sampleBytes.Length; i++) {
+                sampleBytes[i] = SampleByte(
+                    i % valueCount,
+                    i / valueCount,
+                    decode,
+                    sampleMax,
+                    isIndexed
+                );
+            }
+            var samples = ((DataBufferByte)raster.DataBuffer).Data;
+            var alpha = colorKeyMask != null
+                ? ((DataBufferByte)DrawingHelpers.GetRaster(colorKeyMask).DataBuffer).Data
+                : null;
             for (int y = 0; y < starty + scanHeight; y++) {
                 PageBudget.Check();
+                var keepRow =
+                    y >= starty && JavaCompat.IntegralRemainder(y, currentSubsampling) == 0;
+                var pixel = keepRow
+                    ? JavaCompat.IntegralDivide(y - starty, currentSubsampling) * width
+                    : 0;
                 for (int x = 0; x < startx + scanWidth; x++) {
+                    var keep = keepRow
+                        && x >= startx
+                        && (currentSubsampling == 1
+                            || JavaCompat.IntegralRemainder(x, currentSubsampling) == 0
+                        );
                     bool isMasked = true;
                     for (int c = 0; c < numComponents; c++) {
                         var value = (int)iis.ReadBits(bitsPerComponent);
+                        if (!keep) {
+                            continue;
+                        }
                         if (colorKeyRanges != null) {
                             isMasked &= value >= colorKeyRanges[c * 2]
                                 && value <= colorKeyRanges[c * 2 + 1];
                         }
-                        var dMin = decode[c * 2];
-                        var dMax = decode[c * 2 + 1];
-                        var output = dMin + value * ((dMax - dMin) / sampleMax);
-                        if (isIndexed) {
-                            srcColorValues[c] = (byte)JavaCompat.MathRoundFloat(output);
-                        } else {
-                            var outputByte = JavaCompat.MathRoundFloat(
-                                (output - Math.Min(dMin, dMax)) / Math.Abs(dMax - dMin) * 255.0F
-                            );
-                            srcColorValues[c] = (byte)outputByte;
-                        }
+                        samples[pixel * numComponents + c] = valueCount != 0
+                            ? sampleBytes[c * valueCount + value]
+                            : SampleByte(value, c, decode, sampleMax, isIndexed);
                     }
-                    if (x >= startx
-                        && y >= starty
-                        && JavaCompat.IntegralRemainder(x, currentSubsampling) == 0
-                        && JavaCompat.IntegralRemainder(y, currentSubsampling) == 0
-                    ) {
-                        raster.SetDataElements(
-                            JavaCompat.IntegralDivide(x - startx, currentSubsampling),
-                            JavaCompat.IntegralDivide(y - starty, currentSubsampling),
-                            srcColorValues
-                        );
-                        if (colorKeyMask != null) {
-                            alpha[0] = (byte)(isMasked ? 255 : 0);
-                            DrawingHelpers
-                                .GetRaster(colorKeyMask)
-                                .SetDataElements(
-                                    JavaCompat.IntegralDivide(x - startx, currentSubsampling),
-                                    JavaCompat.IntegralDivide(y - starty, currentSubsampling),
-                                    alpha
-                                );
+                    if (keep) {
+                        if (alpha != null) {
+                            alpha[pixel] = (byte)(isMasked ? 255 : 0);
                         }
+                        pixel++;
                     }
                 }
                 iis.ReadBits(padding);
@@ -510,6 +514,18 @@ sealed class SampledImageReader {
                 return rgbImage;
             }
         }
+    }
+
+    static byte SampleByte(int value, int c, float[] decode, float sampleMax, bool isIndexed) {
+        var dMin = decode[c * 2];
+        var dMax = decode[c * 2 + 1];
+        var output = dMin + value * ((dMax - dMin) / sampleMax);
+        if (isIndexed) {
+            return (byte)JavaCompat.MathRoundFloat(output);
+        }
+        return (byte)JavaCompat.MathRoundFloat(
+            (output - Math.Min(dMin, dMax)) / Math.Abs(dMax - dMin) * 255.0F
+        );
     }
 
     static Bitmap ApplyColorKeyMask(Bitmap image, Bitmap mask) {

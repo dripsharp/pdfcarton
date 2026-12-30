@@ -57,6 +57,12 @@ sealed class ImageInputStream : IDisposable {
         if (bitPosition + numberOfBits > data.LongLength * 8) {
             throw new EndOfStreamException();
         }
+        var bitsLeft = 8 - (int)(bitPosition & 7);
+        if (numberOfBits <= bitsLeft && numberOfBits > 0) {
+            var single = data[bitPosition >> 3] >> (bitsLeft - numberOfBits);
+            bitPosition += numberOfBits;
+            return single & ((1 << numberOfBits) - 1);
+        }
         ulong value = 0;
         while (numberOfBits > 0) {
             var bitsInByte = 8 - (int)(bitPosition & 7);
