@@ -63,14 +63,21 @@ public sealed class AttackFileTests {
     [InlineData(40000, 40000, 0, 1, "40000x40000 pixels")]
     // The number of tiles does not fit in 32 bits: it was read as 0.
     [InlineData(65536, 65536, 65535, 1, "4294967296 tiles")]
+    // The tiles start outside the image. Their number is negative, and was read as 65535.
+    [InlineData(1, 193, 0, 16, "tiles start at 22253378,0", 22253378)]
+    [InlineData(193, 1, 0, 16, "tiles start at 0,22253378", 0, 22253378)]
+    [InlineData(1, 1, 0, 1, "tiles start at 1,0", 1)]
+    [InlineData(1, 1, 0, 1, "tiles start at 3,3", 3, 3)]
     public void Jpeg2000HeadersAreRefusedBeforeTheirTilesAreAllocated(
         int width,
         int height,
         int offset,
         int components,
-        string message
+        string message,
+        int tileX = 0,
+        int tileY = 0
     ) {
-        var data = Jpeg2000Header(width, height, offset, components);
+        var data = Jpeg2000Header(width, height, offset, components, tileX, tileY);
         var pdf = Pdf(
             "/MediaBox[0 0 100 100]/Resources<</XObject<</I 5 0 R>>>>",
             "4 0 R",
@@ -123,13 +130,20 @@ public sealed class AttackFileTests {
     }
 
     /// <summary>A codestream that ends after its header, for an image in tiles of one pixel.</summary>
-    static byte[] Jpeg2000Header(int width, int height, int offset, int components) {
+    static byte[] Jpeg2000Header(
+        int width,
+        int height,
+        int offset,
+        int components,
+        int tileX,
+        int tileY
+    ) {
         using var data = new MemoryStream();
         Write16(0xff4f); // SOC
         Write16(0xff51); // SIZ
         Write16(38 + 3 * components);
         Write16(0);
-        foreach (var number in (int[])[width, height, offset, offset, 1, 1, 0, 0]) {
+        foreach (var number in (int[])[width, height, offset, offset, 1, 1, tileX, tileY]) {
             Write16(number >> 16);
             Write16(number);
         }

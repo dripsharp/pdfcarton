@@ -821,6 +821,14 @@ namespace CoreJ2K.j2k.codestream.reader
                 throw new System.IO.IOException($"JPEG 2000 image has unsupported component count {ms.csiz}.");
             }
 
+            // Without this the number of tiles below is negative, or positive if both factors are,
+            // and SIZ.NumTiles can be any number.
+            if (ms.xt0siz >= ms.xsiz || ms.yt0siz >= ms.ysiz)
+            {
+                throw new System.IO.IOException(
+                    $"JPEG 2000 tiles start at {ms.xt0siz},{ms.yt0siz}, outside the image that ends at {ms.xsiz},{ms.ysiz}.");
+            }
+
             // SIZ.NumTiles can overflow. SOT numbers the tiles with 16 bits.
             var tiles = (((long)ms.xsiz - ms.xt0siz + ms.xtsiz - 1) / ms.xtsiz)
                 * (((long)ms.ysiz - ms.yt0siz + ms.ytsiz - 1) / ms.ytsiz);
