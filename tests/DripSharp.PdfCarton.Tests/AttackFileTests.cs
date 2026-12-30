@@ -578,7 +578,7 @@ public sealed class AttackFileTests {
         return new PDFTextStripper().GetText(document).Trim();
     }
 
-    static long Allocated(Action action) {
+    internal static long Allocated(Action action) {
         var start = GC.GetAllocatedBytesForCurrentThread();
         action();
         return GC.GetAllocatedBytesForCurrentThread() - start;

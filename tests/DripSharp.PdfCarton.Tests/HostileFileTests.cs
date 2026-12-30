@@ -522,10 +522,13 @@ public sealed class HostileFileTests : IDisposable {
     }
 
     /// <summary>A TrueType font whose maxp table allows any depth. Copy n of a glyph is moved by (n, -n).</summary>
-    static byte[] CompositeGlyphs(int depth, int copies, int minimumGlyphs, int points) {
-        static byte[] Words(params int[] values) => [
-            .. values.SelectMany(value => (byte[])[(byte)(value >> 8), (byte)value]),
-        ];
+    static byte[] CompositeGlyphs(
+        int depth,
+        int copies,
+        int minimumGlyphs,
+        int points,
+        params (string Tag, byte[] Data)[] others
+    ) {
         var count = Math.Max(depth + 1, minimumGlyphs);
         using var glyphs = new MemoryStream();
         var offsets = new List<int> { 0 };
@@ -573,6 +576,7 @@ public sealed class HostileFileTests : IDisposable {
             ("hmtx", Words(1000, 0)),
             ("loca", Words([.. offsets.SelectMany(offset => (int[])[offset >> 16, offset])])),
             ("maxp", Words(1, 0, count, 100, 10, 100, 10, 1, 0, 0, 0, 0, 0, 0, 65535, 65535)),
+            .. others,
         ];
         using var font = new MemoryStream();
         font.Write(Words(1, 0, tables.Length, 0, 0, 0));
@@ -589,6 +593,205 @@ public sealed class HostileFileTests : IDisposable {
         }
         return font.ToArray();
     }
+
+    static byte[] Words(params int[] values) => [
+        .. values.SelectMany(value => (byte[])[(byte)(value >> 8), (byte)value]),
+    ];
+
+    static byte[] Repeated(int value, int count) => Words([.. Enumerable.Repeat(value, count)]);
+
+    // Many records of the table that substitutes glyphs lead to the same data. Without the limits these
+    // take from 400 MB up, which a failure can still use without harm to the computer.
+    [Theory]
+    [InlineData("scripts and languages")]
+    [InlineData("languages inside each other")]
+    [InlineData("features")]
+    [InlineData("features inside each other")]
+    [InlineData("features with the same lookup")]
+    [InlineData("lookups with single glyphs")]
+    [InlineData("lookups with a list of glyphs")]
+    [InlineData("lookups with an extension")]
+    [InlineData("lookups with sequences")]
+    [InlineData("lookups with alternates")]
+    [InlineData("lookups with ligatures")]
+    [InlineData("lookups with ranges")]
+    public void SharedSubstitutionTablesStayWithinMemory(string attack) {
+        const int glyphs = 20000;
+        // Every number is 65535, so it is the count of any table that begins in it.
+        var full = Repeated(65535, 70000);
+        var shared = attack switch {
+            "scripts and languages" => Gsub(Scripts(40, 40, 0, full), Features(1, 0, FirstLookup)),
+            "languages inside each other" => Gsub(
+                Scripts(1, 1600, 2, full),
+                Features(1, 0, FirstLookup)
+            ),
+            "features" => Gsub(AllFeatures(1600), Features(1600, 0, full)),
+            "features inside each other" => Gsub(AllFeatures(1600), Features(1600, 2, full)),
+            "features with the same lookup" => Gsub(
+                AllFeatures(50),
+                Features(50, 6, [.. Enumerable.Repeat(FirstLookup, 50).SelectMany(table => table)]),
+                Lookups(1, 1, [.. Words(1, 6, 1), .. Words(2, 1, 0, 65535, 0)])
+            ),
+            "lookups with single glyphs" => WithLookups(
+                1,
+                1600,
+                [.. Words(1, 6, 1), .. Words(1, 65535), .. full]
+            ),
+            "lookups with a list of glyphs" => WithLookups(
+                1,
+                3000,
+                [.. Words(2, 6 + 2 * glyphs, glyphs), .. Repeated(7, glyphs), .. Coverage(glyphs)]
+            ),
+            "lookups with an extension" => WithLookups(
+                7,
+                1600,
+                [.. Words(1, 1, 0, 8), .. Words(1, 6, 1), .. Words(1, 65535), .. full]
+            ),
+            "lookups with sequences" => WithLookups(2, 1, Sets(1600, full)),
+            "lookups with alternates" => WithLookups(3, 1, Sets(1600, full)),
+            "lookups with ligatures" => WithLookups(
+                4,
+                1,
+                Sets(1600, [.. Words(5000), .. Repeated(2 + 2 * 5000, 5000), .. Words(7, 1)])
+            ),
+            "lookups with ranges" => WithLookups(
+                1,
+                1,
+                [
+                    .. Words(1, 6, 1),
+                    .. Words(2, 1600),
+                    .. Enumerable.Repeat(Words(0, 65535, 0), 1600).SelectMany(range => range),
+                ]
+            ),
+            _ => throw new ArgumentException(attack),
+        };
+        var bytes = CompositeGlyphs(0, 0, 1, 3, ("GSUB", shared));
+        Assert.InRange(bytes.Length, 1, 1 << 18);
+
+        Within(
+            Seconds,
+            () => {
+                var allocated = Allocated(() => {
+                    var font = new TTFParser(true).Parse(new RandomAccessReadBuffer(bytes));
+                    Assert.True(font.Gsub.Initialized);
+                    // The rest of the font is of use.
+                    Assert.Equal(3, font.Glyph.GetGlyph(0).Description.PointCount);
+                    Assert.Equal(1, font.Gsub.GetSubstitution(1, ["zzzz"], []));
+                });
+                Assert.InRange(allocated, 0, 150L << 20);
+
+                using var document = Load(TrueTypePage(bytes, "0000", 40, false, ""));
+                new PDFTextStripper().GetText(document);
+                using var page = new PDFRenderer(document).RenderImage(0).ToSKBitmap();
+                Assert.Equal(SKColors.Black, page.GetPixel(20, 45));
+            }
+        );
+    }
+
+    // Both features have the same tag. The last language decides, although its table was read before.
+    [Theory]
+    [InlineData(0, 1, 0)]
+    [InlineData(1, 0, 1)]
+    [InlineData(0, 0, 1)]
+    [InlineData(1, 1, 1)]
+    public void LanguagesThatShareATableKeepTheirOrder(params int[] languages) {
+        // The offsets are those of two tables with one feature each.
+        var scripts = Words([
+            1,
+            0x6c61,
+            0x746e,
+            8,
+            0,
+            languages.Length,
+            .. languages.SelectMany((table, i) =>
+                (int[])[0x4141, 0x4141 + i, 4 + 6 * languages.Length + 8 * table]
+            ),
+            0,
+            65535,
+            1,
+            0,
+            0,
+            65535,
+            1,
+            1,
+        ]);
+        var features = Words(2, 0x6c69, 0x6761, 14, 0x6c69, 0x6761, 20, 0, 1, 0, 0, 1, 1);
+        // Two lookups that add 10 and 20 to glyph 5, and share the list with that glyph.
+        var lookups = Words([2, 6, 14, 1, 0, 1, 16, 1, 0, 1, 14, 1, 12, 10, 1, 6, 20, 1, 1, 5]);
+        var bytes = CompositeGlyphs(0, 0, 1, 3, ("GSUB", Gsub(scripts, features, lookups)));
+
+        var data = new TTFParser(true).Parse(new RandomAccessReadBuffer(bytes)).GsubData;
+
+        Assert.Equal(["liga"], data.SupportedFeatures);
+        Assert.Equal(15 + 10 * languages[^1], data.GetFeature("liga").GetReplacementForGlyphs([5]));
+    }
+
+    /// <summary>A feature with only the first lookup.</summary>
+    static readonly byte[] FirstLookup = Words(0, 1, 0);
+
+    /// <summary>The offsets have 16 bits, so the longest list is the last.</summary>
+    static byte[] Gsub(params byte[][] scriptsFeaturesAndLookups) {
+        var offsets = new int[3];
+        var position = 10;
+        foreach (var i in Enumerable
+            .Range(0, scriptsFeaturesAndLookups.Length)
+            .OrderBy(i => scriptsFeaturesAndLookups[i].Length)
+        ) {
+            offsets[i] = position;
+            position += scriptsFeaturesAndLookups[i].Length;
+        }
+        return [
+            .. Words([1, 0, .. offsets]),
+            .. scriptsFeaturesAndLookups.OrderBy(list => list.Length).SelectMany(list => list),
+        ];
+    }
+
+    static byte[] WithLookups(int type, int subtables, byte[] subtable) =>
+        Gsub(AllFeatures(1), Features(1, 0, FirstLookup), Lookups(type, subtables, subtable));
+
+    /// <summary>Records with a tag and an offset. Each leads to so many bytes after the one before it.</summary>
+    static byte[] Records(string first, int count, int offset, int step) => [
+        .. Enumerable
+            .Range(0, count)
+            .SelectMany(i =>
+                (byte[])[.. Bytes(i == 0 ? first : $"{i:x4}"), .. Words(offset + step * i)]
+            ),
+    ];
+
+    /// <summary>All scripts share one table with the languages.</summary>
+    static byte[] Scripts(int count, int languages, int step, byte[] tables) => [
+        .. Words(count),
+        .. Records("latn", count, 2 + 6 * count, 0),
+        .. Words(0, languages),
+        .. Records("0000", languages, 4 + 6 * languages, step),
+        .. tables,
+    ];
+
+    static byte[] AllFeatures(int count) =>
+        Scripts(1, 1, 0, Words([0, 65535, count, .. Enumerable.Range(0, count)]));
+
+    static byte[] Features(int count, int step, byte[] tables) => [
+        .. Words(count),
+        .. Records("0000", count, 2 + 6 * count, step),
+        .. tables,
+    ];
+
+    /// <summary>One lookup whose subtables are all the same.</summary>
+    static byte[] Lookups(int type, int subtables, byte[] subtable) => [
+        .. Words(1, 4, type, 0, subtables),
+        .. Repeated(6 + 2 * subtables, subtables),
+        .. subtable,
+    ];
+
+    static byte[] Coverage(int count) => Words([1, count, .. Enumerable.Range(0, count)]);
+
+    /// <summary>A subtable that has the same set for each of the glyphs.</summary>
+    static byte[] Sets(int count, byte[] set) => [
+        .. Words(1, 6 + 2 * count, count),
+        .. Repeated(6 + 2 * count + 4 + 2 * count, count),
+        .. Coverage(count),
+        .. set,
+    ];
 
     /// <summary>
     /// A page with the text in the font, given as two bytes for each glyph, and then the other contents.

@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using DripSharp.PdfCarton.Fonts.Ttf.Model;
 using DripSharp.PdfCarton.Fonts.Ttf.Table.Common;
 using DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub;
+using DripSharp.PdfCarton.IO;
 using DripSharp.Runtime;
 using Microsoft.Extensions.Logging;
 
@@ -17,6 +18,12 @@ namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
 public class GlyphSubstitutionDataExtractor {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(GlyphSubstitutionDataExtractor));
+
+    /// <summary>
+    /// For all features together. Any number of them can use the same lookups, and those the same
+    /// glyphs, so the size of the font is no limit. Real fonts stay far below this.
+    /// </summary>
+    const int MAX_STEPS = 1 << 19;
 
     public virtual IGsubData GetGsubData(
         IDictionary<string, ScriptTable> scriptList,
@@ -41,24 +48,32 @@ public class GlyphSubstitutionDataExtractor {
         return BuildMapBackedGsubData(featureListTable, lookupListTable, scriptTableDetails);
     }
 
-    MapBackedGsubData BuildMapBackedGsubData(
+    IGsubData BuildMapBackedGsubData(
         FeatureListTable featureListTable,
         LookupListTable lookupListTable,
         ScriptTableDetails scriptTableDetails
     ) {
         var scriptTable = scriptTableDetails.ScriptTable;
-        IDictionary<string, IDictionary<IList<int>, int>> gsubData =
-            new JavaLinkedHashMap<string, IDictionary<IList<int>, int>>();
-        if (scriptTable.DefaultLangSysTable != null) {
-            PopulateGsubData(
-                gsubData,
-                scriptTable.DefaultLangSysTable,
-                featureListTable,
-                lookupListTable
+        var gsubData = new JavaLinkedHashMap<string, IDictionary<IList<int>, int>>();
+        var steps = new StepCounter();
+        // Features can share their table too, and then have the same substitutions.
+        var known = new Dictionary<FeatureTable, IDictionary<IList<int>, int>>();
+        try {
+            foreach (var featureRecord in GetFeatures(scriptTable, featureListTable)) {
+                var featureTable = featureRecord.FeatureTable;
+                if (!known.TryGetValue(featureTable, out var substitutions)) {
+                    substitutions = GetSubstitutions(featureRecord, lookupListTable, steps);
+                    known[featureTable] = substitutions;
+                }
+                gsubData[featureRecord.FeatureTag] = substitutions;
+            }
+        } catch (LimitExceededException e) {
+            LOG.LogWarning(
+                e,
+                "Leaving out the glyph substitutions of the script {ScriptName}",
+                scriptTableDetails.FeatureName
             );
-        }
-        foreach (var langSysTable in scriptTable.LangSysTables.Values) {
-            PopulateGsubData(gsubData, langSysTable, featureListTable, lookupListTable);
+            return GsubDataStatics.NoDataFound;
         }
         return new MapBackedGsubData(
             scriptTableDetails.Language,
@@ -82,30 +97,62 @@ public class GlyphSubstitutionDataExtractor {
         return null;
     }
 
-    void PopulateGsubData(
-        IDictionary<string, IDictionary<IList<int>, int>> gsubData,
-        LangSysTable langSysTable,
-        FeatureListTable featureListTable,
-        LookupListTable lookupListTable
+    /// <summary>
+    /// The last feature for each tag, in the order in which the tags are first used, as in PDFBox.
+    /// Languages can share their table, which then is gone through only twice.
+    /// </summary>
+    static ICollection<FeatureRecord> GetFeatures(
+        ScriptTable scriptTable,
+        FeatureListTable featureListTable
     ) {
-        var featureRecords = featureListTable.FeatureRecords;
-        foreach (var featureIndex in langSysTable.FeatureIndices) {
-            if (featureIndex < featureRecords.Length) {
-                PopulateGsubData(gsubData, featureRecords[featureIndex], lookupListTable);
+        var langSysTables = new List<LangSysTable>();
+        if (scriptTable.DefaultLangSysTable != null) {
+            langSysTables.Add(scriptTable.DefaultLangSysTable);
+        }
+        langSysTables.AddRange(scriptTable.LangSysTables.Values);
+
+        var features = new JavaLinkedHashMap<string, FeatureRecord>();
+        void AddFeatures(LangSysTable langSysTable) {
+            var featureRecords = featureListTable.FeatureRecords;
+            foreach (var featureIndex in langSysTable.FeatureIndices) {
+                if (featureIndex < featureRecords.Length) {
+                    features[featureRecords[featureIndex].FeatureTag] = featureRecords[featureIndex];
+                }
             }
         }
+
+        // The first use of each table puts the tags in order.
+        var seen = new HashSet<LangSysTable>();
+        foreach (var langSysTable in langSysTables) {
+            if (seen.Add(langSysTable)) {
+                AddFeatures(langSysTable);
+            }
+        }
+        if (seen.Count < langSysTables.Count) {
+            // The last use of each table decides which feature a tag stands for.
+            var lastUses = new List<LangSysTable>();
+            for (int i = langSysTables.Count - 1; i >= 0; i--) {
+                if (seen.Remove(langSysTables[i])) {
+                    lastUses.Add(langSysTables[i]);
+                }
+            }
+            for (int i = lastUses.Count - 1; i >= 0; i--) {
+                AddFeatures(lastUses[i]);
+            }
+        }
+        return features.Values;
     }
 
-    void PopulateGsubData(
-        IDictionary<string, IDictionary<IList<int>, int>> gsubData,
+    IDictionary<IList<int>, int> GetSubstitutions(
         FeatureRecord featureRecord,
-        LookupListTable lookupListTable
+        LookupListTable lookupListTable,
+        StepCounter steps
     ) {
         var lookups = lookupListTable.Lookups;
         IDictionary<IList<int>, int> glyphSubstitutionMap = new JavaLinkedHashMap<IList<int>, int>();
         foreach (var lookupIndex in featureRecord.FeatureTable.LookupListIndices) {
             if (lookupIndex < lookups.Length) {
-                ExtractData(glyphSubstitutionMap, lookups[lookupIndex]);
+                ExtractData(glyphSubstitutionMap, lookups[lookupIndex], steps);
             }
         }
         if (LOG.IsEnabled(LogLevel.Debug)) {
@@ -115,35 +162,44 @@ public class GlyphSubstitutionDataExtractor {
                 glyphSubstitutionMap
             );
         }
-        gsubData[featureRecord.FeatureTag] = JavaCompat.UnmodifiableMap(
+        return JavaCompat.UnmodifiableMap(
             JavaCompat.CastDictionary<IList<int>, int>(glyphSubstitutionMap)
         );
     }
 
-    void ExtractData(IDictionary<IList<int>, int> glyphSubstitutionMap, LookupTable lookupTable) {
+    void ExtractData(
+        IDictionary<IList<int>, int> glyphSubstitutionMap,
+        LookupTable lookupTable,
+        StepCounter steps
+    ) {
+        steps.Count(1 + lookupTable.SubTables.Length);
         foreach (var lookupSubTable in lookupTable.SubTables) {
             if (lookupSubTable is LookupTypeLigatureSubstitutionSubstFormat1) {
                 ExtractDataFromLigatureSubstitutionSubstFormat1Table(
                     glyphSubstitutionMap,
-                    (LookupTypeLigatureSubstitutionSubstFormat1)lookupSubTable
+                    (LookupTypeLigatureSubstitutionSubstFormat1)lookupSubTable,
+                    steps
                 );
             } else {
                 if (lookupSubTable is LookupTypeAlternateSubstitutionFormat1) {
                     ExtractDataFromAlternateSubstitutionSubstFormat1Table(
                         glyphSubstitutionMap,
-                        (LookupTypeAlternateSubstitutionFormat1)lookupSubTable
+                        (LookupTypeAlternateSubstitutionFormat1)lookupSubTable,
+                        steps
                     );
                 } else {
                     if (lookupSubTable is LookupTypeSingleSubstFormat1) {
                         ExtractDataFromSingleSubstTableFormat1Table(
                             glyphSubstitutionMap,
-                            (LookupTypeSingleSubstFormat1)lookupSubTable
+                            (LookupTypeSingleSubstFormat1)lookupSubTable,
+                            steps
                         );
                     } else {
                         if (lookupSubTable is LookupTypeSingleSubstFormat2) {
                             ExtractDataFromSingleSubstTableFormat2Table(
                                 glyphSubstitutionMap,
-                                (LookupTypeSingleSubstFormat2)lookupSubTable
+                                (LookupTypeSingleSubstFormat2)lookupSubTable,
+                                steps
                             );
                         } else {
                             if (lookupSubTable is LookupTypeMultipleSubstitutionFormat1) {
@@ -168,12 +224,14 @@ public class GlyphSubstitutionDataExtractor {
 
     void ExtractDataFromSingleSubstTableFormat1Table(
         IDictionary<IList<int>, int> glyphSubstitutionMap,
-        LookupTypeSingleSubstFormat1 singleSubstTableFormat1
+        LookupTypeSingleSubstFormat1 singleSubstTableFormat1,
+        StepCounter steps
     ) {
         var coverageTable = singleSubstTableFormat1.CoverageTable;
         for (int i = 0; i < coverageTable.Size; i++) {
             var coverageGlyphId = coverageTable.GetGlyphId(i);
             var substituteGlyphId = coverageGlyphId + singleSubstTableFormat1.DeltaGlyphID;
+            steps.Count(1);
             PutNewSubstitutionEntry(
                 glyphSubstitutionMap,
                 substituteGlyphId,
@@ -184,7 +242,8 @@ public class GlyphSubstitutionDataExtractor {
 
     void ExtractDataFromSingleSubstTableFormat2Table(
         IDictionary<IList<int>, int> glyphSubstitutionMap,
-        LookupTypeSingleSubstFormat2 singleSubstTableFormat2
+        LookupTypeSingleSubstFormat2 singleSubstTableFormat2,
+        StepCounter steps
     ) {
         var coverageTable = singleSubstTableFormat2.CoverageTable;
         if (coverageTable.Size != singleSubstTableFormat2.SubstituteGlyphIDs.Length) {
@@ -198,6 +257,7 @@ public class GlyphSubstitutionDataExtractor {
         for (int i = 0; i < coverageTable.Size; i++) {
             var coverageGlyphId = coverageTable.GetGlyphId(i);
             var substituteGlyphId = singleSubstTableFormat2.SubstituteGlyphIDs[i];
+            steps.Count(1);
             PutNewSubstitutionEntry(
                 glyphSubstitutionMap,
                 substituteGlyphId,
@@ -223,18 +283,21 @@ public class GlyphSubstitutionDataExtractor {
 
     void ExtractDataFromLigatureSubstitutionSubstFormat1Table(
         IDictionary<IList<int>, int> glyphSubstitutionMap,
-        LookupTypeLigatureSubstitutionSubstFormat1 ligatureSubstitutionTable
+        LookupTypeLigatureSubstitutionSubstFormat1 ligatureSubstitutionTable,
+        StepCounter steps
     ) {
         foreach (var ligatureSetTable in ligatureSubstitutionTable.LigatureSetTables) {
+            steps.Count(1);
             foreach (var ligatureTable in ligatureSetTable.LigatureTables) {
-                ExtractDataFromLigatureTable(glyphSubstitutionMap, ligatureTable);
+                ExtractDataFromLigatureTable(glyphSubstitutionMap, ligatureTable, steps);
             }
         }
     }
 
     void ExtractDataFromAlternateSubstitutionSubstFormat1Table(
         IDictionary<IList<int>, int> glyphSubstitutionMap,
-        LookupTypeAlternateSubstitutionFormat1 alternateSubstitutionFormat1
+        LookupTypeAlternateSubstitutionFormat1 alternateSubstitutionFormat1,
+        StepCounter steps
     ) {
         var coverageTable = alternateSubstitutionFormat1.CoverageTable;
         if (coverageTable.Size != alternateSubstitutionFormat1.AlternateSetTables.Length) {
@@ -248,7 +311,9 @@ public class GlyphSubstitutionDataExtractor {
         for (int i = 0; i < coverageTable.Size; i++) {
             var coverageGlyphId = coverageTable.GetGlyphId(i);
             var sequenceTable = alternateSubstitutionFormat1.AlternateSetTables[i];
+            steps.Count(1);
             foreach (var alternateGlyphId in sequenceTable.AlternateGlyphIDs) {
+                steps.Count(1);
                 if (alternateGlyphId != coverageGlyphId) {
                     PutNewSubstitutionEntry(
                         glyphSubstitutionMap,
@@ -263,9 +328,11 @@ public class GlyphSubstitutionDataExtractor {
 
     void ExtractDataFromLigatureTable(
         IDictionary<IList<int>, int> glyphSubstitutionMap,
-        LigatureTable ligatureTable
+        LigatureTable ligatureTable,
+        StepCounter steps
     ) {
         var componentGlyphIDs = ligatureTable.ComponentGlyphIDs;
+        steps.Count(1 + componentGlyphIDs.Length);
         IList<int> glyphsToBeSubstituted = new List<int>(componentGlyphIDs.Length);
         foreach (var componentGlyphID in componentGlyphIDs) {
             glyphsToBeSubstituted.Add(componentGlyphID);
@@ -290,6 +357,20 @@ public class GlyphSubstitutionDataExtractor {
             var message =
                 $"For the newGlyph: {newGlyph}, newValue: {JavaCompat.StringValueOf(glyphsToBeSubstituted)} is trying to override the oldValue: {oldValue}";
             LOG.LogDebug("{Message}", message);
+        }
+    }
+
+    sealed class StepCounter {
+        int left = MAX_STEPS;
+
+        /// <summary>Call before the steps are taken.</summary>
+        internal void Count(int steps) {
+            this.left -= steps;
+            if (this.left < 0) {
+                throw new LimitExceededException(
+                    $"GSUB table takes more than {MAX_STEPS} steps to go through"
+                );
+            }
         }
     }
 

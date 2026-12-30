@@ -13,6 +13,7 @@ using DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 using DripSharp.PdfCarton.Fonts.Ttf.Model;
 using DripSharp.PdfCarton.Fonts.Ttf.Table.Common;
 using DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub;
+using DripSharp.PdfCarton.IO;
 using DripSharp.Runtime;
 using Microsoft.Extensions.Logging;
 
@@ -22,6 +23,15 @@ public class GlyphSubstitutionTable : TTFTable {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(GlyphSubstitutionTable));
 
     public const string TableTag = "GSUB";
+
+    /// <summary>
+    /// Allowed on top of the numbers that the table has room for. A range of glyphs takes six bytes
+    /// for up to 65536 of them, and ligatures are read again for each glyph that they start with.
+    /// </summary>
+    const int EXTRA_ENTRIES = 1 << 20;
+
+    /// <summary>Far more than any real font has. A large table can come from a small file.</summary>
+    const int MAX_ENTRIES = 1 << 22;
 
     IDictionary<string, ScriptTable> scriptList = null;
 
@@ -37,6 +47,11 @@ public class GlyphSubstitutionTable : TTFTable {
 
     IGsubData gsubData = null;
 
+    // Only while the table is read. Offsets can lead to the same data any number of times.
+    Dictionary<(Type Type, long Offset, int Variant), object> tablesRead = null;
+
+    long entriesLeft;
+
     static readonly Regex WORDPATTERN = JavaCompat.CompileRegex("\\w{4}");
 
     internal GlyphSubstitutionTable() {
@@ -45,6 +60,48 @@ public class GlyphSubstitutionTable : TTFTable {
     }
 
     internal override void Read(TrueTypeFont ttf, TTFDataStream data) {
+        this.tablesRead = new Dictionary<(Type Type, long Offset, int Variant), object>();
+        this.entriesLeft = Math.Min(Length / 2 + EXTRA_ENTRIES, MAX_ENTRIES);
+        try {
+            ReadTables(data);
+        } catch (LimitExceededException e) {
+            // The glyphs of the font can still be used.
+            LOG.LogWarning(e, "Leaving out the glyph substitutions of the font");
+            this.scriptList = new JavaLinkedHashMap<string, ScriptTable>();
+            this.featureListTable = new FeatureListTable(0, new FeatureRecord[0]);
+            this.lookupListTable = new LookupListTable(0, new LookupTable[0]);
+            this.gsubData = GsubDataStatics.NoDataFound;
+        } finally {
+            this.tablesRead = null;
+        }
+        base.initialized = true;
+    }
+
+    /// <summary>Call before keeping so many numbers of the table.</summary>
+    void CountEntries(long count) {
+        this.entriesLeft -= count;
+        if (this.entriesLeft < 0) {
+            throw new LimitExceededException("GSUB table has more entries than its length allows");
+        }
+    }
+
+    /// <summary>
+    /// Reads the table at the offset, or returns it if it was read before. The variant is
+    /// whatever else the result depends on.
+    /// </summary>
+    T ReadOnce<T>(TTFDataStream data, long offset, int variant, Func<TTFDataStream, long, T> read)
+        where T : class {
+        var key = (typeof(T), offset, variant);
+        if (this.tablesRead.TryGetValue(key, out var known)) {
+            return (T)known;
+        }
+        CountEntries(2);
+        var table = read(data, offset);
+        this.tablesRead[key] = table;
+        return table;
+    }
+
+    void ReadTables(TTFDataStream data) {
         var start = data.CurrentPosition;
         var majorVersion = data.ReadUnsignedShort();
         var minorVersion = data.ReadUnsignedShort();
@@ -69,12 +126,12 @@ public class GlyphSubstitutionTable : TTFTable {
             this.featureListTable,
             this.lookupListTable
         );
-        base.initialized = true;
     }
 
     IDictionary<string, ScriptTable> ReadScriptList(TTFDataStream data, long offset) {
         data.Seek(offset);
         var scriptCount = data.ReadUnsignedShort();
+        CountEntries(3L * scriptCount);
         var scriptOffsets = new int[scriptCount];
         var scriptTags = new string[scriptCount];
         IDictionary<string, ScriptTable> resultScriptList =
@@ -98,7 +155,7 @@ public class GlyphSubstitutionTable : TTFTable {
             if (JavaCompat.MapGet(resultScriptList, scriptTags[i]) != null) {
                 continue;
             }
-            var scriptTable = ReadScriptTable(data, offset + scriptOffsets[i]);
+            var scriptTable = ReadOnce(data, offset + scriptOffsets[i], 0, ReadScriptTable);
             resultScriptList[scriptTags[i]] = scriptTable;
         }
         return JavaCompat.UnmodifiableMap(
@@ -110,6 +167,7 @@ public class GlyphSubstitutionTable : TTFTable {
         data.Seek(offset);
         var defaultLangSysOffset = data.ReadUnsignedShort();
         var langSysCount = data.ReadUnsignedShort();
+        CountEntries(3L * langSysCount);
         var langSysTags = new string[langSysCount];
         var langSysOffsets = new int[langSysCount];
         for (int i = 0; i < langSysCount; i++) {
@@ -141,12 +199,13 @@ public class GlyphSubstitutionTable : TTFTable {
         }
         LangSysTable defaultLangSysTable = null;
         if (defaultLangSysOffset != 0) {
-            defaultLangSysTable = ReadLangSysTable(data, offset + defaultLangSysOffset);
+            defaultLangSysTable =
+                ReadOnce(data, offset + defaultLangSysOffset, 0, ReadLangSysTable);
         }
         IDictionary<string, LangSysTable> langSysTables =
             new JavaLinkedHashMap<string, LangSysTable>(langSysCount);
         for (int i = 0; i < langSysCount; i++) {
-            var langSysTable = ReadLangSysTable(data, offset + langSysOffsets[i]);
+            var langSysTable = ReadOnce(data, offset + langSysOffsets[i], 0, ReadLangSysTable);
             langSysTables[langSysTags[i]] = langSysTable;
         }
         return new ScriptTable(
@@ -160,6 +219,7 @@ public class GlyphSubstitutionTable : TTFTable {
         var lookupOrder = data.ReadUnsignedShort();
         var requiredFeatureIndex = data.ReadUnsignedShort();
         var featureIndexCount = data.ReadUnsignedShort();
+        CountEntries(featureIndexCount);
         var featureIndices = new int[featureIndexCount];
         for (int i = 0; i < featureIndexCount; i++) {
             featureIndices[i] = data.ReadUnsignedShort();
@@ -175,6 +235,7 @@ public class GlyphSubstitutionTable : TTFTable {
     FeatureListTable ReadFeatureList(TTFDataStream data, long offset) {
         data.Seek(offset);
         var featureCount = data.ReadUnsignedShort();
+        CountEntries(3L * featureCount);
         var featureRecords = new FeatureRecord[featureCount];
         var featureOffsets = new int[featureCount];
         var featureTags = new string[featureCount];
@@ -201,7 +262,7 @@ public class GlyphSubstitutionTable : TTFTable {
             featureOffsets[i] = data.ReadUnsignedShort();
         }
         for (int i = 0; i < featureCount; i++) {
-            var featureTable = ReadFeatureTable(data, offset + featureOffsets[i]);
+            var featureTable = ReadOnce(data, offset + featureOffsets[i], 0, ReadFeatureTable);
             featureRecords[i] = new FeatureRecord(featureTags[i], featureTable);
         }
         return new FeatureListTable(featureCount, featureRecords);
@@ -211,6 +272,7 @@ public class GlyphSubstitutionTable : TTFTable {
         data.Seek(offset);
         var featureParams = data.ReadUnsignedShort();
         var lookupIndexCount = data.ReadUnsignedShort();
+        CountEntries(lookupIndexCount);
         var lookupListIndices = new int[lookupIndexCount];
         for (int i = 0; i < lookupIndexCount; i++) {
             lookupListIndices[i] = data.ReadUnsignedShort();
@@ -221,6 +283,7 @@ public class GlyphSubstitutionTable : TTFTable {
     LookupListTable ReadLookupList(TTFDataStream data, long offset) {
         data.Seek(offset);
         var lookupCount = data.ReadUnsignedShort();
+        CountEntries(lookupCount);
         var lookups = new int[lookupCount];
         for (int i = 0; i < lookupCount; i++) {
             lookups[i] = data.ReadUnsignedShort();
@@ -237,14 +300,8 @@ public class GlyphSubstitutionTable : TTFTable {
             }
         }
         var lookupTables = new LookupTable[lookupCount];
-        IDictionary<int, LookupTable> lookupTableMap = JavaCompat.NewJavaDictionary<int, LookupTable>();
         for (int i = 0; i < lookupCount; i++) {
-            var lookupTable = JavaCompat.MapGet(lookupTableMap, lookups[i]);
-            if (lookupTable == null) {
-                lookupTable = ReadLookupTable(data, offset + lookups[i]);
-                lookupTableMap[lookups[i]] = lookupTable;
-            }
-            lookupTables[i] = lookupTable;
+            lookupTables[i] = ReadOnce(data, offset + lookups[i], 0, ReadLookupTable);
         }
         return new LookupListTable(lookupCount, lookupTables);
     }
@@ -252,13 +309,13 @@ public class GlyphSubstitutionTable : TTFTable {
     LookupSubTable ReadLookupSubtable(TTFDataStream data, long offset, int lookupType) {
         switch (lookupType) {
             case 1:
-                return ReadSingleLookupSubTable(data, offset);
+                return ReadOnce(data, offset, lookupType, ReadSingleLookupSubTable);
             case 2:
-                return ReadMultipleSubstitutionSubtable(data, offset);
+                return ReadOnce(data, offset, lookupType, ReadMultipleSubstitutionSubtable);
             case 3:
-                return ReadAlternateSubstitutionSubtable(data, offset);
+                return ReadOnce(data, offset, lookupType, ReadAlternateSubstitutionSubtable);
             case 4:
-                return ReadLigatureSubstitutionSubtable(data, offset);
+                return ReadOnce(data, offset, lookupType, ReadLigatureSubstitutionSubtable);
             default:
                 LOG.LogDebug(
                     "Type {LookupType} GSUB lookup table is not supported and will be ignored",
@@ -273,6 +330,7 @@ public class GlyphSubstitutionTable : TTFTable {
         var lookupType = data.ReadUnsignedShort();
         var lookupFlag = data.ReadUnsignedShort();
         var subTableCount = data.ReadUnsignedShort();
+        CountEntries(subTableCount);
         var subTableOffsets = new int[subTableCount];
         for (int i = 0; i < subTableCount; i++) {
             subTableOffsets[i] = data.ReadUnsignedShort();
@@ -356,17 +414,18 @@ public class GlyphSubstitutionTable : TTFTable {
             case 1: {
                 var coverageOffset = data.ReadUnsignedShort();
                 var deltaGlyphID = data.ReadSignedShort();
-                var coverageTable = ReadCoverageTable(data, offset + coverageOffset);
+                var coverageTable = ReadOnce(data, offset + coverageOffset, 0, ReadCoverageTable);
                 return new LookupTypeSingleSubstFormat1(substFormat, coverageTable, deltaGlyphID);
             }
             case 2: {
                 var coverageOffset = data.ReadUnsignedShort();
                 var glyphCount = data.ReadUnsignedShort();
+                CountEntries(glyphCount);
                 var substituteGlyphIDs = new int[glyphCount];
                 for (int i = 0; i < glyphCount; i++) {
                     substituteGlyphIDs[i] = data.ReadUnsignedShort();
                 }
-                var coverageTable = ReadCoverageTable(data, offset + coverageOffset);
+                var coverageTable = ReadOnce(data, offset + coverageOffset, 0, ReadCoverageTable);
                 return new LookupTypeSingleSubstFormat2(
                     substFormat,
                     coverageTable,
@@ -387,11 +446,12 @@ public class GlyphSubstitutionTable : TTFTable {
         }
         var coverage = data.ReadUnsignedShort();
         var sequenceCount = data.ReadUnsignedShort();
+        CountEntries(sequenceCount);
         var sequenceOffsets = new int[sequenceCount];
         for (int i = 0; i < sequenceCount; i++) {
             sequenceOffsets[i] = data.ReadUnsignedShort();
         }
-        var coverageTable = ReadCoverageTable(data, offset + coverage);
+        var coverageTable = ReadOnce(data, offset + coverage, 0, ReadCoverageTable);
         if (sequenceCount != coverageTable.Size) {
             throw new IOException(
                 "According to the OpenTypeFont specifications, the coverage count should be equal to the no. of SequenceTables"
@@ -399,16 +459,20 @@ public class GlyphSubstitutionTable : TTFTable {
         }
         var sequenceTables = new SequenceTable[sequenceCount];
         for (int i = 0; i < sequenceCount; i++) {
-            data.Seek(offset + sequenceOffsets[i]);
-            var glyphCount = data.ReadUnsignedShort();
-            var substituteGlyphIDs = data.ReadUnsignedShortArray(glyphCount);
-            sequenceTables[i] = new SequenceTable(glyphCount, substituteGlyphIDs);
+            sequenceTables[i] = ReadOnce(data, offset + sequenceOffsets[i], 0, ReadSequenceTable);
         }
         return new LookupTypeMultipleSubstitutionFormat1(
             substFormat,
             coverageTable,
             sequenceTables
         );
+    }
+
+    SequenceTable ReadSequenceTable(TTFDataStream data, long offset) {
+        data.Seek(offset);
+        var glyphCount = data.ReadUnsignedShort();
+        CountEntries(glyphCount);
+        return new SequenceTable(glyphCount, data.ReadUnsignedShortArray(glyphCount));
     }
 
     LookupSubTable ReadAlternateSubstitutionSubtable(TTFDataStream data, long offset) {
@@ -419,11 +483,12 @@ public class GlyphSubstitutionTable : TTFTable {
         }
         var coverage = data.ReadUnsignedShort();
         var altSetCount = data.ReadUnsignedShort();
+        CountEntries(altSetCount);
         var alternateOffsets = new int[altSetCount];
         for (int i = 0; i < altSetCount; i++) {
             alternateOffsets[i] = data.ReadUnsignedShort();
         }
-        var coverageTable = ReadCoverageTable(data, offset + coverage);
+        var coverageTable = ReadOnce(data, offset + coverage, 0, ReadCoverageTable);
         if (altSetCount != coverageTable.Size) {
             throw new IOException(
                 "According to the OpenTypeFont specifications, the coverage count should be equal to the no. of AlternateSetTable"
@@ -431,16 +496,21 @@ public class GlyphSubstitutionTable : TTFTable {
         }
         var alternateSetTables = new AlternateSetTable[altSetCount];
         for (int i = 0; i < altSetCount; i++) {
-            data.Seek(offset + alternateOffsets[i]);
-            var glyphCount = data.ReadUnsignedShort();
-            var alternateGlyphIDs = data.ReadUnsignedShortArray(glyphCount);
-            alternateSetTables[i] = new AlternateSetTable(glyphCount, alternateGlyphIDs);
+            alternateSetTables[i] =
+                ReadOnce(data, offset + alternateOffsets[i], 0, ReadAlternateSetTable);
         }
         return new LookupTypeAlternateSubstitutionFormat1(
             substFormat,
             coverageTable,
             alternateSetTables
         );
+    }
+
+    AlternateSetTable ReadAlternateSetTable(TTFDataStream data, long offset) {
+        data.Seek(offset);
+        var glyphCount = data.ReadUnsignedShort();
+        CountEntries(glyphCount);
+        return new AlternateSetTable(glyphCount, data.ReadUnsignedShortArray(glyphCount));
     }
 
     LookupSubTable ReadLigatureSubstitutionSubtable(TTFDataStream data, long offset) {
@@ -451,11 +521,12 @@ public class GlyphSubstitutionTable : TTFTable {
         }
         var coverage = data.ReadUnsignedShort();
         var ligSetCount = data.ReadUnsignedShort();
+        CountEntries(ligSetCount);
         var ligatureOffsets = new int[ligSetCount];
         for (int i = 0; i < ligSetCount; i++) {
             ligatureOffsets[i] = data.ReadUnsignedShort();
         }
-        var coverageTable = ReadCoverageTable(data, offset + coverage);
+        var coverageTable = ReadOnce(data, offset + coverage, 0, ReadCoverageTable);
         if (ligSetCount != coverageTable.Size) {
             throw new IOException(
                 "According to the OpenTypeFont specifications, the coverage count should be equal to the no. of LigatureSetTables"
@@ -464,8 +535,12 @@ public class GlyphSubstitutionTable : TTFTable {
         var ligatureSetTables = new LigatureSetTable[ligSetCount];
         for (int i = 0; i < ligSetCount; i++) {
             var coverageGlyphId = coverageTable.GetGlyphId(i);
-            ligatureSetTables[i] =
-                ReadLigatureSetTable(data, offset + ligatureOffsets[i], coverageGlyphId);
+            ligatureSetTables[i] = ReadOnce(
+                data,
+                offset + ligatureOffsets[i],
+                coverageGlyphId,
+                (stream, location) => ReadLigatureSetTable(stream, location, coverageGlyphId)
+            );
         }
         return new LookupTypeLigatureSubstitutionSubstFormat1(
             substFormat,
@@ -481,6 +556,8 @@ public class GlyphSubstitutionTable : TTFTable {
     ) {
         data.Seek(ligatureSetTableLocation);
         var ligatureCount = data.ReadUnsignedShort();
+        // An offset, and at least two numbers where it leads to.
+        CountEntries(3L * ligatureCount);
         var ligatureOffsets = new int[ligatureCount];
         var ligatureTables = new LigatureTable[ligatureCount];
         for (int i = 0; i < ligatureOffsets.Length; i++) {
@@ -507,6 +584,7 @@ public class GlyphSubstitutionTable : TTFTable {
                 $"componentCount in ligature table is {componentCount}, font likely corrupt"
             );
         }
+        CountEntries(componentCount);
         var componentGlyphIDs = new int[componentCount];
         if (componentCount > 0) {
             componentGlyphIDs[0] = coverageGlyphId;
@@ -523,6 +601,7 @@ public class GlyphSubstitutionTable : TTFTable {
         switch (coverageFormat) {
             case 1: {
                 var glyphCount = data.ReadUnsignedShort();
+                CountEntries(glyphCount);
                 var glyphArray = new int[glyphCount];
                 for (int i = 0; i < glyphCount; i++) {
                     glyphArray[i] = data.ReadUnsignedShort();
@@ -531,9 +610,12 @@ public class GlyphSubstitutionTable : TTFTable {
             }
             case 2: {
                 var rangeCount = data.ReadUnsignedShort();
+                CountEntries(3L * rangeCount);
                 var rangeRecords = new RangeRecord[rangeCount];
                 for (int i = 0; i < rangeCount; i++) {
-                    rangeRecords[i] = ReadRangeRecord(data);
+                    var range = ReadRangeRecord(data);
+                    CountEntries(Math.Max(0, range.EndGlyphID - range.StartGlyphID + 1));
+                    rangeRecords[i] = range;
                 }
                 return new CoverageTableFormat2(coverageFormat, rangeRecords);
             }
@@ -682,6 +764,9 @@ public class GlyphSubstitutionTable : TTFTable {
     ) {
         if (gid == -1) {
             return -1;
+        }
+        if (this.scriptList.Count == 0) {
+            return gid;
         }
         var cached = JavaCompat.MapGetNullable(this.lookupCache, gid);
         if (cached != null) {
