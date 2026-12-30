@@ -37,6 +37,10 @@ public class BruteForceParser : COSParser {
 
     bool bfSearchTriggered;
 
+    List<long> bfSearchXRefTablesOffsets;
+
+    List<long> bfSearchXRefStreamsOffsets;
+
     public BruteForceParser(IRandomAccessRead source, COSDocument document) : base(source) {
         this.bfSearchCOSObjectKeyOffsets = JavaCompat.NewJavaDictionary<COSObjectKey, long>();
         this.bfSearchTriggered = false;
@@ -172,52 +176,38 @@ public class BruteForceParser : COSParser {
         return IsString("endo".ToCharArray());
     }
 
+    /// <summary>Finds the cross-reference table or stream nearest to the offset, or -1.</summary>
     protected internal virtual long BfSearchForXRef(long xrefOffset) {
-        long newOffset = -1;
-        var bfSearchXRefTablesOffsets = BfSearchForXRefTables();
-        var bfSearchXRefStreamsOffsets = BfSearchForXRefStreams();
-        var newOffsetTable = SearchNearestValue(bfSearchXRefTablesOffsets, xrefOffset);
-        var newOffsetStream = SearchNearestValue(bfSearchXRefStreamsOffsets, xrefOffset);
-        if (newOffsetTable > -1 && newOffsetStream > -1) {
-            var differenceTable = xrefOffset - newOffsetTable;
-            var differenceStream = xrefOffset - newOffsetStream;
-            if (Math.Abs(differenceTable) > Math.Abs(differenceStream)) {
-                newOffset = newOffsetStream;
-                JavaCompat.CollectionRemove(bfSearchXRefStreamsOffsets, newOffsetStream);
-            } else {
-                newOffset = newOffsetTable;
-                JavaCompat.CollectionRemove(bfSearchXRefTablesOffsets, newOffsetTable);
-            }
-        } else {
-            if (newOffsetTable > -1) {
-                newOffset = newOffsetTable;
-                JavaCompat.CollectionRemove(bfSearchXRefTablesOffsets, newOffsetTable);
-            } else {
-                if (newOffsetStream > -1) {
-                    newOffset = newOffsetStream;
-                    JavaCompat.CollectionRemove(bfSearchXRefStreamsOffsets, newOffsetStream);
-                }
-            }
+        // A file can have a wrong offset for each of its sections, so it is searched only once.
+        this.bfSearchXRefTablesOffsets ??= BfSearchForXRefTables();
+        this.bfSearchXRefStreamsOffsets ??= BfSearchForXRefStreams();
+        var newOffsetTable = SearchNearestValue(this.bfSearchXRefTablesOffsets, xrefOffset);
+        var newOffsetStream = SearchNearestValue(this.bfSearchXRefStreamsOffsets, xrefOffset);
+        if (newOffsetTable == -1) {
+            return newOffsetStream;
         }
-        return newOffset;
+        if (newOffsetStream == -1) {
+            return newOffsetTable;
+        }
+        return Math.Abs(xrefOffset - newOffsetTable) > Math.Abs(xrefOffset - newOffsetStream)
+            ? newOffsetStream
+            : newOffsetTable;
     }
 
-    long SearchNearestValue(IList<long> values, long offset) {
-        long newValue = -1;
-        long? currentDifference = null;
-        int currentOffsetIndex = -1;
-        var numberOfOffsets = values.Count;
-        for (int i = 0; i < numberOfOffsets; i++) {
-            var newDifference = offset - values[i];
-            if (currentDifference == null || Math.Abs(currentDifference.Value) > Math.Abs(newDifference)) {
-                currentDifference = newDifference;
-                currentOffsetIndex = i;
-            }
+    // The values are sorted. The lower one of two that are equally near is returned.
+    static long SearchNearestValue(List<long> values, long offset) {
+        var index = values.BinarySearch(offset);
+        if (index >= 0) {
+            return offset;
         }
-        if (currentOffsetIndex > -1) {
-            newValue = JavaCompat.UnboxObject<long>(values[currentOffsetIndex]);
+        index = ~index;
+        if (index == 0) {
+            return values.Count > 0 ? values[0] : -1;
         }
-        return newValue;
+        var lower = values[index - 1];
+        return index < values.Count && values[index] - offset < offset - lower
+            ? values[index]
+            : lower;
     }
 
     protected internal virtual void BfSearchForObjStreams(
@@ -472,8 +462,8 @@ public class BruteForceParser : COSParser {
         return bfSearchObjStreamsOffsets;
     }
 
-    IList<long> BfSearchForXRefTables() {
-        IList<long> bfSearchXRefTablesOffsets = new List<long>();
+    List<long> BfSearchForXRefTables() {
+        var bfSearchXRefTablesOffsets = new List<long>();
         base.Source.Seek(MINIMUM_SEARCH_OFFSET);
         var newOffset = FindString(XREF_TABLE);
         while (newOffset != -1) {
@@ -487,8 +477,8 @@ public class BruteForceParser : COSParser {
         return bfSearchXRefTablesOffsets;
     }
 
-    IList<long> BfSearchForXRefStreams() {
-        IList<long> bfSearchXRefStreamsOffsets = new List<long>();
+    List<long> BfSearchForXRefStreams() {
+        var bfSearchXRefStreamsOffsets = new List<long>();
         base.Source.Seek(MINIMUM_SEARCH_OFFSET);
         string objString = " obj";
         var @string = objString.ToCharArray();
@@ -541,6 +531,8 @@ public class BruteForceParser : COSParser {
             base.Source.Seek(xrefOffset + 5);
             xrefOffset = FindString(XREF_STREAM);
         }
+        // The search back from two places can find their objects in the other order.
+        bfSearchXRefStreamsOffsets.Sort();
         return bfSearchXRefStreamsOffsets;
     }
 

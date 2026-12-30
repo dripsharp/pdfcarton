@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO.Compression;
 using System.Runtime.ExceptionServices;
+using System.Text;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.Fonts.Cff;
@@ -153,6 +154,42 @@ public sealed class HostileFileTests : IDisposable {
         );
 
         Within(Seconds, () => TryRead(() => Load(pdf).Dispose()));
+    }
+
+    // The whole file was searched again for each wrong offset of a cross-reference section.
+    [Fact]
+    public void ManyWrongPrevOffsetsLoadInLinearTime() {
+        const int count = 40_000;
+        var pdf = new StringBuilder("%PDF-1.7\n%");
+        // Each of these words makes a search look back for the start of its object.
+        pdf.Insert(pdf.Length, "/XRef", count).Append('\n');
+        var objects = new[] {
+            "<</Type/Catalog/Pages 2 0 R>>",
+            "<</Type/Pages/Kids[3 0 R]/Count 1>>",
+            "<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]>>",
+        };
+        var entries = "0000000000 65535 f \n";
+        for (var i = 0; i < objects.Length; i++) {
+            entries += $"{pdf.Length:D10} 00000 n \n";
+            pdf.Append($"{i + 1} 0 obj\n{objects[i]}\nendobj\n");
+        }
+        var first = pdf.Length;
+        for (var i = 0; i < count; i++) {
+            const string section = "xref\n0 0\ntrailer\n<</Prev {0:D10}>>\n";
+            var next = pdf.Length + string.Format(section, 0).Length;
+            // One byte past the start of the next section.
+            pdf.AppendFormat(section, next + 1);
+        }
+        pdf.Append($"xref\n0 4\n{entries}trailer\n<</Size 4/Root 1 0 R>>\nstartxref\n{first}\n%%EOF");
+
+        Within(
+            Seconds,
+            () => {
+                using var document = Load(Bytes(pdf.ToString()));
+                Assert.Equal(1, document.NumberOfPages);
+                Assert.Equal(3, document.Document.XrefTable.Count);
+            }
+        );
     }
 
     // Without a table every object is read first. The trailer then passed its state on to each

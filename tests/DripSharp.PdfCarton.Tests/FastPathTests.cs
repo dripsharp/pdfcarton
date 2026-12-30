@@ -993,6 +993,33 @@ public sealed class FastPathTests {
         }
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("T")]
+    [InlineData("S")]
+    [InlineData("TSTTSSTST")]
+    public void TheNearestCrossReferenceSectionIsFoundEachTime(string sections) {
+        var text = new StringBuilder("%PDF-1.7\n");
+        var tables = new List<long>();
+        var streams = new List<long>();
+        foreach (var section in sections) {
+            text.Append(' ', 7 + 6 * text.Length % 31).Append('\n');
+            (section == 'T' ? tables : streams).Add(text.Length);
+            text.Append(section == 'T' ? "xref\n0 0\n" : "7 0 obj\n<</Type/XRef>>\n");
+        }
+        using var source = new RandomAccessReadBuffer(Encoding.Latin1.GetBytes(text.ToString()));
+        var parser = new BruteForceParser(source, null);
+
+        // Tables come before streams, and lower offsets before higher ones, that are as near.
+        for (var offset = 1; offset < text.Length + 20; offset++) {
+            var expected = tables
+                .Concat(streams)
+                .OrderBy(found => Math.Abs(found - offset))
+                .FirstOrDefault(-1);
+            Assert.Equal(expected, parser.BfSearchForXRef(offset));
+        }
+    }
+
     [Fact]
     public void ObjectsOfDamagedFilesAreFoundAsByteByByte() {
         var parts = new[] {
