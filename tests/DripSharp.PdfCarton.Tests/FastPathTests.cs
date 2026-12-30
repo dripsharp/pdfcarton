@@ -1870,6 +1870,67 @@ public sealed class FastPathTests {
         }
     }
 
+    [Theory]
+    [InlineData(ImageType.Rgb)]
+    [InlineData(ImageType.Argb)]
+    [InlineData(ImageType.Gray)]
+    [InlineData(ImageType.Binary)]
+    public void PixelBytesAreTheRenderedPagesPixels(ImageType type) {
+        using var document = new PDDocument();
+        var page = new PDPage(new PDRectangle(33, 21));
+        document.AddPage(page);
+        using (var content = new PDPageContentStream(document, page)) {
+            content.SetNonStrokingColor(0.2f, 0.7f, 0.4f);
+            content.MoveTo(3, 2);
+            content.LineTo(30.5f, 9);
+            content.LineTo(11, 19.5f);
+            content.Fill();
+        }
+
+        var image = new PDFRenderer(document).RenderImage(0, 1, type);
+
+        AssertPixelBytes(image);
+        Assert.True(image.PixelBytes == image.PixelBytes);
+        // The view is live: it shows what is drawn later.
+        var before = image.PixelBytes.ToArray();
+        using (var graphics = new Graphics2D(image)) {
+            graphics.SetColor(SKColors.Black);
+            graphics.Fill(new SKRect(0, 0, 5, 5));
+        }
+        Assert.False(image.PixelBytes.SequenceEqual(before));
+        AssertPixelBytes(image);
+    }
+
+    // An image over a raster renders its pixels when they are first read.
+    [Fact]
+    public void PixelBytesOfAnImageOverARasterAreRendered() {
+        var raster = DrawingHelpers.CreateInterleavedRaster(
+            DrawingHelpers.DATA_BUFFER_TYPE_BYTE,
+            5,
+            3,
+            3,
+            new PixelPoint(0, 0)
+        );
+        new Random(6).NextBytes(((DataBufferByte)raster.DataBuffer).Data);
+        var model = new ColorModel(DrawingHelpers.TYPE_3BYTE_BGR);
+        Bitmap Create() => DrawingHelpers.CreateImage(model, raster, false, null);
+
+        var bytes = Create().PixelBytes.ToArray();
+
+        using var copy = Create().ToSKBitmap();
+        Assert.Equal(copy.Bytes, bytes);
+        Assert.Contains(bytes, value => value is not 0 and not 255);
+        AssertPixelBytes(Create());
+    }
+
+    static void AssertPixelBytes(Bitmap image) {
+        using var copy = image.ToSKBitmap();
+        Assert.Equal(copy.Info, image.Info);
+        Assert.Equal(copy.RowBytes, image.RowBytes);
+        Assert.Equal(image.RowBytes * image.Height, image.PixelBytes.Length);
+        Assert.Equal(copy.Bytes, image.PixelBytes.ToArray());
+    }
+
     static COSArray Numbers(params float[] values) {
         var array = new COSArray();
         array.SetFloatArray(values);

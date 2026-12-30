@@ -75,9 +75,13 @@ public sealed class Bitmap {
     internal SKColorType ColorType { get; }
     internal SKAlphaType AlphaType { get; }
     internal int BytesPerPixel { get; }
-    internal int RowBytes { get; }
+
+    // The bytes from the start of one row of PixelBytes to the next.
+    public int RowBytes { get; }
     internal long ByteCount { get; }
-    internal SKImageInfo Info => new(Width, Height, ColorType, AlphaType);
+
+    // The size and pixel format of PixelBytes.
+    public SKImageInfo Info => new(Width, Height, ColorType, AlphaType);
 
     // Set by compat when Java code holds the pixel array itself
     // (DataBufferInt/DataBufferByte.getData() returning the image's storage).
@@ -110,6 +114,10 @@ public sealed class Bitmap {
         byte[] bytes => bytes,
         _ => throw new InvalidOperationException("Unknown pixel storage."),
     };
+
+    // The image's own pixels, not a copy: row by row from the top, RowBytes
+    // apart, in the format of Info. Drawing on the image changes them.
+    public ReadOnlySpan<byte> PixelBytes => PixelSpan;
 
     // The int array of an int-backed image, the byte array of a
     // byte-backed one, else null.
