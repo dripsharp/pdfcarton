@@ -74,6 +74,9 @@ class Type1Lexer {
         this.aheadToken = ReadToken((Token)null);
     }
 
+    /// <summary>The number of bytes in the whole segment.</summary>
+    internal int Length => this.buffer.array().Length;
+
     public virtual Token NextToken() {
         var curToken = this.aheadToken;
         this.aheadToken = ReadToken(curToken);

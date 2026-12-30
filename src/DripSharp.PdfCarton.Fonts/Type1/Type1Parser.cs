@@ -11,10 +11,13 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using DripSharp.PdfCarton.Fonts.Encodings;
 using DripSharp.Runtime;
+using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.Fonts.Type1;
 
 sealed class Type1Parser {
+    static readonly ILogger LOG = PdfCartonLogger.For(typeof(Type1Parser));
+
     const int EEXEC_KEY = 55665;
 
     const int CHARSTRING_KEY = 4330;
@@ -486,7 +489,17 @@ sealed class Type1Parser {
 
     void ReadSubrs(int lenIV) {
         var length = Read(Token.INTEGER).IntValue;
-        for (int i = 0; i < length; i++) {
+        // Every subroutine takes several bytes, so a segment never holds as many as it has bytes.
+        // The limit is for all the arrays of a font together, because their lengths add up.
+        var limit = this.lexer.Length;
+        if (length > limit - this.font.subrs.Count) {
+            LOG.LogWarning(
+                "Type 1 font declares {Length} subroutines in a segment of {Limit} bytes",
+                length,
+                limit
+            );
+        }
+        for (int i = 0; i < length && this.font.subrs.Count < limit; i++) {
             this.font.subrs.Add(null);
         }
         Read(Token.NAME, "array");

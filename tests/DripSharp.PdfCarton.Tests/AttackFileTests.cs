@@ -5,6 +5,7 @@ using System.Buffers.Binary;
 using System.IO.Compression;
 using System.Text;
 using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Fonts.Type1;
 using DripSharp.PdfCarton.Imaging;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Encryption;
@@ -281,6 +282,101 @@ public sealed class AttackFileTests {
             BinaryPrimitives.WriteUInt16BigEndian(bytes, (ushort)value);
             data.Write(bytes);
         }
+    }
+
+    // The numbers are low enough that a failure does not use up the memory of the computer.
+    [Theory]
+    [InlineData("/Subrs 20000000 array\n", 1, true)]
+    [InlineData("/Subrs 20000000 array\nND\n", 1, false)]
+    [InlineData("/Subrs 40000 array\nND\n", 2000, false)]
+    public void Type1SubroutinesAreNotAllocatedBeforeTheyAreRead(
+        string subroutines,
+        int times,
+        bool damaged
+    ) {
+        var (clear, encrypted) = Type1(Bytes(string.Concat(Enumerable.Repeat(subroutines, times))));
+        var pdf = Type1Page(clear, encrypted);
+
+        var allocated = Allocated(() => {
+            if (damaged) {
+                Assert.ThrowsAny<IOException>(() => Type1Font.CreateWithSegments(clear, encrypted));
+            } else {
+                var font = Type1Font.CreateWithSegments(clear, encrypted);
+                Assert.InRange(font.SubrsArray.Count, 0, encrypted.Length);
+                Assert.False(font.GetPath("A").IsEmpty);
+            }
+        });
+        Assert.InRange(allocated, 0, 8 * Megabyte);
+
+        // The first time also looks for the fonts of the computer.
+        Assert.Equal("A", Text(pdf));
+        Assert.InRange(Allocated(() => Text(pdf)), 0, 16 * Megabyte);
+        Render(pdf);
+    }
+
+    // Fonts with few of their glyphs may leave out subroutines and keep the numbers of the others.
+    [Fact]
+    public void Type1SubroutinesThatAreLeftOutStayEmpty() {
+        byte[] subroutine = [11];
+        var (clear, encrypted) = Type1([
+            .. Bytes("/Subrs 100 array\ndup 90 5 RD "),
+            .. Type1Encrypted(subroutine, 4330),
+            .. Bytes(" NP\nND\n"),
+        ]);
+
+        var subroutines = Type1Font.CreateWithSegments(clear, encrypted).SubrsArray;
+
+        Assert.Equal(100, subroutines.Count);
+        Assert.Equal(subroutine, subroutines[90]);
+        Assert.Equal(99, subroutines.Count(entry => entry == null));
+    }
+
+    /// <summary>The two segments of a font with the glyph A and the given entries in its private dictionary.</summary>
+    static (byte[] Clear, byte[] Encrypted) Type1(byte[] entries) {
+        // 0 500 hsbw, 10 10 rmoveto, 10 10 rlineto, 10 hlineto, closepath, endchar
+        byte[] glyph = [139, 248, 136, 13, 149, 149, 21, 149, 149, 5, 149, 6, 9, 14];
+        var charstring = Type1Encrypted(glyph, 4330);
+        var clear = Bytes(
+            "%!PS-AdobeFont-1.0: X\n10 dict begin\n/FontName /X def\n/FontType 1 def\n"
+                + "/FontMatrix [0.001 0 0 0.001 0 0] readonly def\n/Encoding StandardEncoding def\n"
+                + "/FontBBox {0 0 1000 1000} readonly def\ncurrentdict end\ncurrentfile eexec\n"
+        );
+        byte[] secret = [
+            .. Bytes("dup /Private 5000 dict dup begin\n"),
+            .. entries,
+            .. Bytes($"2 index /CharStrings 1 dict dup begin\n/A {charstring.Length} RD "),
+            .. charstring,
+            .. Bytes(" ND\nend\nend\n"),
+        ];
+        return (clear, Type1Encrypted(secret, 55665));
+    }
+
+    static byte[] Type1Encrypted(byte[] data, int key) {
+        byte[] encrypted = [0, 0, 0, 0, .. data];
+        for (var i = 0; i < encrypted.Length; i++) {
+            encrypted[i] ^= (byte)(key >> 8);
+            key = ((encrypted[i] + key) * 52845 + 22719) & 0xffff;
+        }
+        return encrypted;
+    }
+
+    static byte[] Type1Page(byte[] clear, byte[] encrypted) => Pdf(
+        "/MediaBox[0 0 100 100]/Resources<</Font<</F 5 0 R>>>>",
+        "4 0 R",
+        Stream("", Bytes("BT /F 50 Tf 10 10 Td (A) Tj ET")),
+        Bytes(
+            "<</Type/Font/Subtype/Type1/BaseFont/X/FirstChar 65/LastChar 65/Widths[500]"
+                + "/FontDescriptor<</Type/FontDescriptor/FontName/X/Flags 32/FontFile 6 0 R>>>>"
+        ),
+        Stream(
+            $"/Length1 {clear.Length}/Length2 {encrypted.Length}/Length3 0",
+            [.. clear, .. encrypted]
+        )
+    );
+
+    static string Text(byte[] pdf) {
+        using var document = Loader.LoadPDF(pdf);
+        return new PDFTextStripper().GetText(document).Trim();
     }
 
     static long Allocated(Action action) {
