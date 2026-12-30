@@ -20,46 +20,43 @@ public class COSUpdateState {
         this.updateInfo = updateInfo;
     }
 
+    // Java calls itself for every child, so a long chain of objects would overflow the stack.
     void SetOriginDocumentState(COSDocumentState originDocumentState, bool dereferencing) {
         if (this.originDocumentState != null || originDocumentState == null) {
             return;
         }
-        this.originDocumentState = originDocumentState;
-        if (!dereferencing) {
-            Update();
+        // Holds the states that have been set, but whose children have not. Most have none to add.
+        Stack<COSUpdateState> pending = null;
+
+        void Set(COSUpdateState state) {
+            state.originDocumentState = originDocumentState;
+            if (!dereferencing) {
+                state.Update();
+            }
         }
-        if (this.updateInfo is COSDictionary) {
-            var dictionary = (COSDictionary)this.updateInfo;
-            foreach (var entry in dictionary.Items) {
-                if (entry.Value is ICOSUpdateInfo child) {
-                    child.UpdateState.SetOriginDocumentState(originDocumentState, dereferencing);
-                }
+
+        void Add(COSBase child) {
+            if (child is ICOSUpdateInfo info && info.UpdateState.originDocumentState == null) {
+                Set(info.UpdateState);
+                (pending ??= new Stack<COSUpdateState>()).Push(info.UpdateState);
             }
-        } else {
-            if (this.updateInfo is COSArray) {
-                var array = (COSArray)this.updateInfo;
+        }
+
+        Set(this);
+        var current = this;
+        while (current != null) {
+            if (current.updateInfo is COSDictionary dictionary) {
+                foreach (var entry in dictionary.Items) {
+                    Add(entry.Value);
+                }
+            } else if (current.updateInfo is COSArray array) {
                 for (int i = 0; i < array.Count; i++) {
-                    if (array.Get(i) is ICOSUpdateInfo child) {
-                        child.UpdateState.SetOriginDocumentState(
-                            originDocumentState,
-                            dereferencing
-                        );
-                    }
+                    Add(array.Get(i));
                 }
-            } else {
-                if (this.updateInfo is COSObject) {
-                    var @object = (COSObject)this.updateInfo;
-                    if (@object.IsDereferenced) {
-                        var reference = @object.GetObject();
-                        if (reference is ICOSUpdateInfo) {
-                            ((ICOSUpdateInfo)reference).UpdateState.SetOriginDocumentState(
-                                originDocumentState,
-                                dereferencing
-                            );
-                        }
-                    }
-                }
+            } else if (current.updateInfo is COSObject { IsDereferenced: true } @object) {
+                Add(@object.GetObject());
             }
+            current = pending?.Count > 0 ? pending.Pop() : null;
         }
     }
 

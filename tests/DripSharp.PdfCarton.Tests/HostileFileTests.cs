@@ -155,6 +155,59 @@ public sealed class HostileFileTests : IDisposable {
         Within(Seconds, () => TryRead(() => Load(pdf).Dispose()));
     }
 
+    // Without a table every object is read first. The trailer then passed its state on to each
+    // of them with a call inside the call for the one before.
+    [Theory]
+    [InlineData("[{0}]")]
+    [InlineData("<</A {0}>>")]
+    public void ALongChainOfObjectsLoadsWithoutATable(string link) {
+        const int count = 100_000;
+        var pdf = Bytes(
+            "%PDF-1.7\n1 0 obj<</Type/Catalog/Pages 2 0 R/X 4 0 R>>endobj\n"
+                + "2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n"
+                + "3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]>>endobj\n"
+                + string.Concat(
+                    Enumerable
+                        .Range(4, count)
+                        .Select(number =>
+                            $"{number} 0 obj{link.Replace("{0}", $"{number + 1} 0 R")}endobj\n"
+                        )
+                )
+                + $"{4 + count} 0 obj[]endobj\n"
+        );
+
+        Within(
+            Seconds,
+            () => {
+                using var document = Load(pdf);
+                Assert.Equal(1, document.NumberOfPages);
+                var last = document.Document.GetObjectFromPool(new COSObjectKey(4 + count, 0));
+                var array = Assert.IsType<COSArray>(last.GetObject());
+                Assert.Same(document.Document.DocumentState, array.UpdateState.OriginDocumentState);
+                Assert.False(array.IsNeedToBeUpdated);
+            }
+        );
+    }
+
+    [Fact]
+    public void ALongChainOfNewObjectsIsMarkedForSaving() {
+        var last = new COSArray();
+        var first = last;
+        for (var i = 0; i < 100_000; i++) {
+            var next = new COSArray();
+            next.Add(new COSObject(first));
+            first = next;
+        }
+        using var document = new PDDocument();
+
+        Within(
+            Seconds,
+            () => document.DocumentCatalog.COSObject.SetItem(COSName.GetPDFName("X"), first)
+        );
+
+        Assert.True(last.IsNeedToBeUpdated);
+    }
+
     [Fact]
     public void ACrossReferenceStreamWithEmptyEntriesEnds() {
         var start =
