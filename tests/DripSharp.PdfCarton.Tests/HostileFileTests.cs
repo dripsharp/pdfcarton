@@ -491,6 +491,115 @@ public sealed class HostileFileTests : IDisposable {
         );
     }
 
+    // The length of the catalog is object 4, a stream whose length is object 5, and so on.
+    [Theory]
+    [InlineData(2_000)]
+    [InlineData(100_000)]
+    public void StreamsWhoseLengthIsTheNextStreamAreRefused(int count) {
+        var pdf = Numbered([
+            Bytes("<</Type/Catalog/Pages 2 0 R/Length 4 0 R>>\nstream\nx\nendstream"),
+            Bytes("<</Type/Pages/Kids[]/Count 0>>"),
+            Bytes("null"),
+            .. Enumerable
+                .Range(5, count)
+                .Select(next => Bytes($"<</Length {next} 0 R>>\nstream\nx\nendstream")),
+            Bytes("1"),
+        ]);
+
+        Within(Seconds, () => Assert.ThrowsAny<IOException>(() => Load(pdf).Dispose()));
+    }
+
+    // The pages are object 4, in object stream 5. An entry of that one is object 6, in
+    // object stream 7, and so on.
+    [Theory]
+    [InlineData("Length")]
+    [InlineData("N")]
+    [InlineData("First")]
+    [InlineData("Filter")]
+    public void ObjectStreamsThatNeedTheNextOneEnd(string entry) {
+        const int First = 10;
+        const int Length = 50;
+        byte[] Chain(int count) {
+            var values = new Dictionary<string, string> {
+                ["Length"] = $"{Length}",
+                ["N"] = "1",
+                ["First"] = $"{First}",
+                ["Filter"] = "[]",
+            };
+            var value = values[entry];
+            var bodies = new List<byte[]?> {
+                Bytes("<</Type/Catalog/Pages 4 0 R>>"),
+                Bytes("null"),
+                Bytes("null"),
+            };
+            for (var i = 0; i < count; i++) {
+                var number = bodies.Count + 1;
+                values[entry] = i < count - 1 ? $"{number + 2} 0 R" : value;
+                var held = i == 0 ? "<</Type/Pages/Kids[]/Count 0>>" : value;
+                bodies.Add(null);
+                bodies.Add(
+                    Bytes(
+                        $"<</Type/ObjStm{string.Concat(values.Select(pair => $"/{pair.Key} {pair.Value}"))}>>\nstream\n"
+                            + $"{number} 0".PadRight(First)
+                            + held.PadRight(Length - First)
+                            + "\nendstream"
+                    )
+                );
+            }
+            return Numbered(bodies);
+        }
+
+        Within(
+            Seconds,
+            () => {
+                using (var document = Load(Chain(5))) {
+                    Assert.Equal(
+                        COSName.Pages,
+                        document.DocumentCatalog.COSObject
+                            .GetCOSDictionary(COSName.Pages)
+                            ?.GetCOSName(COSName.Type)
+                    );
+                }
+                foreach (var count in new[] { 2_000, 20_000 }) {
+                    if (entry == "Filter") {
+                        // A filter that cannot be read counts as none, which is right here.
+                        Load(Chain(count)).Dispose();
+                    } else {
+                        Assert.ThrowsAny<IOException>(() => Load(Chain(count)).Dispose());
+                    }
+                }
+            }
+        );
+    }
+
+    /// <summary>
+    /// A PDF of the given objects, numbered from 1, and a cross-reference stream.
+    /// An object without a body is in the object stream that comes next.
+    /// </summary>
+    static byte[] Numbered(IReadOnlyList<byte[]?> bodies) {
+        using var pdf = new MemoryStream();
+        using var rows = new MemoryStream();
+        void Row(int type, long value) =>
+            rows.Write([(byte)type, (byte)(value >> 16), (byte)(value >> 8), (byte)value, 0]);
+        pdf.Write(Bytes("%PDF-1.7\n"));
+        Row(0, 0);
+        for (var number = 1; number <= bodies.Count; number++) {
+            if (bodies[number - 1] is { } body) {
+                Row(1, pdf.Position);
+                pdf.Write([.. Bytes($"{number} 0 obj\n"), .. body, .. Bytes("\nendobj\n")]);
+            } else {
+                Row(2, number + 1);
+            }
+        }
+        var table = pdf.Position;
+        pdf.Write([
+            .. Bytes($"{bodies.Count + 1} 0 obj\n"),
+            .. Stream($"/Type/XRef/Size {bodies.Count + 1}/W[1 3 1]/Root 1 0 R", rows.ToArray()),
+            .. Bytes($"\nendobj\nstartxref\n{table}\n%%EOF"),
+        ]);
+        return pdf.ToArray();
+    }
+
     static byte[] Jbig2(string entries, int globals) => Stream(
         $"{entries}/Filter/JBIG2Decode/DecodeParms<</JBIG2Globals {globals} 0 R>>",
         new byte[4]

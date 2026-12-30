@@ -60,6 +60,12 @@ public class COSParser : BaseParser, ICOSParser {
 
     const int STRMBUFLEN = 2048;
 
+    // A stream can need its length, which can be in an object stream, which needs its own
+    // length, and so on. Usable files need a few levels.
+    const int MaxDereferenceDepth = 100;
+
+    int dereferenceDepth;
+
     readonly byte[] strmBuf;
 
     AccessPermission accessPermission = null;
@@ -400,7 +406,18 @@ public class COSParser : BaseParser, ICOSParser {
     public virtual COSBase DereferenceCOSObject(COSObject obj) {
         var currentPos = base.Source.Position;
         var key = obj.Key;
-        var parsedObj = ParseObjectDynamically(key, false);
+        if (this.dereferenceDepth >= MaxDereferenceDepth) {
+            throw new IOException(
+                $"More than {MaxDereferenceDepth} objects need the next one to be read, up to {key}"
+            );
+        }
+        COSBase parsedObj;
+        this.dereferenceDepth++;
+        try {
+            parsedObj = ParseObjectDynamically(key, false);
+        } finally {
+            this.dereferenceDepth--;
+        }
         if (parsedObj != null) {
             parsedObj.IsDirect = false;
             parsedObj.Key = key;
