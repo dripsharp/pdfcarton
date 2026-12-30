@@ -160,6 +160,50 @@ public sealed class FastPathTests {
     }
 
     [Fact]
+    public void BinaryImagesTurnGraysBlackBelowTheMiddle() {
+        var random = new Random(1);
+        for (var width = 1; width <= 20; width++)
+        for (var left = 0; left < 9; left++) {
+            const int height = 14;
+            var rowBytes = left + width + 3;
+            var grays = new byte[rowBytes * height];
+            random.NextBytes(grays);
+            var expected = grays.ToArray();
+            for (var y = 1; y < height - 1; y++)
+            for (var x = left; x < left + width; x++) {
+                expected[y * rowBytes + x] = (byte)(grays[y * rowBytes + x] < 128 ? 0 : 255);
+            }
+
+            Graphics2D.Quantize(grays, rowBytes, new SKRectI(left, 1, left + width, height - 1));
+            Assert.Equal(expected, grays);
+        }
+    }
+
+    [Fact]
+    public void ImagesDrawnIntoBinaryImagesMapColorByColor() {
+        var random = new Random(1);
+        var source = DrawingHelpers.CreateBitmap(64, 64, DrawingHelpers.TYPE_INT_RGB);
+        for (var y = 0; y < 64; y++)
+        for (var x = 0; x < 64; x++) {
+            DrawingHelpers.SetRgb(source, x, y, random.Next(1 << 24));
+        }
+        var target = DrawingHelpers.CreateBitmap(70, 70, DrawingHelpers.TYPE_BYTE_BINARY);
+        using (var graphics = new Graphics2D(target)) {
+            graphics.DrawImage(source, 3, 5, null);
+        }
+
+        for (var y = 0; y < 70; y++)
+        for (var x = 0; x < 70; x++) {
+            var white = false;
+            if (x is >= 3 and < 67 && y is >= 5 and < 69) {
+                var color = new SKColor((uint)DrawingHelpers.GetRgb(source, x - 3, y - 5));
+                white = (color.Red >> 3) + (color.Green >> 3) + (color.Blue >> 3) > 46;
+            }
+            Assert.Equal(white ? -1 : unchecked((int)0xff000000), DrawingHelpers.GetRgb(target, x, y));
+        }
+    }
+
+    [Fact]
     public void RepeatedColorsConvertAsTheyDoAlone() {
         // 700 colours for 512 places to remember one, so some push others out.
         var random = new Random(1);

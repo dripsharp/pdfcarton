@@ -5,6 +5,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using DripSharp.Runtime;
 using SkiaSharp;
@@ -1470,17 +1471,30 @@ public class Graphics2D : IDisposable {
             ConfigureLayerCanvas(copyCanvas, bounds, deviceSpace);
             draw(copyCanvas, copy, paint);
         }
-        using var source = new PixelAccess(copy);
-        using var target = new PixelAccess(destination);
-        for (var y = bounds.Top; y < bounds.Bottom; y++) {
-            for (var x = bounds.Left; x < bounds.Right; x++) {
-                var value =
+        MapSampledIntoBinary(copy.GetPixelSpan(), destination.PixelSpan, destination.RowBytes, bounds);
+    }
+
+    // Optimized from the first call, as AntialiasedFill's loops are.
+    [MethodImpl((MethodImplOptions)512)]
+    static void MapSampledIntoBinary(
+        ReadOnlySpan<byte> sampled,
+        Span<byte> grays,
+        int rowBytes,
+        SKRectI bounds
+    ) {
+        for (var row = 0; row < bounds.Height; row++) {
+            // Opaque BGRA pixels, without gaps between the rows.
+            var source = sampled.Slice(row * bounds.Width * 4, bounds.Width * 4);
+            var target = grays.Slice((bounds.Top + row) * rowBytes + bounds.Left, bounds.Width);
+            for (var x = 0; x < target.Length; x++) {
+                target[x] =
                     DrawingHelpers.IsJavaBinarySampledBlack(
-                        source.Get(x - bounds.Left, y - bounds.Top)
+                        source[x * 4 + 2],
+                        source[x * 4 + 1],
+                        source[x * 4]
                     )
                         ? byte.MinValue
                         : byte.MaxValue;
-                target.Set(x, y, new SKColor(value, value, value));
             }
         }
     }
@@ -1938,11 +1952,32 @@ public class Graphics2D : IDisposable {
         if (bitmap is null || DrawingHelpers.GetImageType(bitmap) != DrawingHelpers.TYPE_BYTE_BINARY) {
             return;
         }
+        if (bitmap.ColorType == SKColorType.Gray8) {
+            Quantize(bitmap.PixelSpan, bitmap.RowBytes, bounds);
+            return;
+        }
+        // A decoded GIF of two colours.
         using var access = new PixelAccess(bitmap);
         for (var y = bounds.Top; y < bounds.Bottom; y++) {
             for (var x = bounds.Left; x < bounds.Right; x++) {
                 var value = access.Get(x, y).Red < 128 ? byte.MinValue : byte.MaxValue;
                 access.Set(x, y, new SKColor(value, value, value));
+            }
+        }
+    }
+
+    // Turns the Gray8 samples below 128 to 0 and the others to 255.
+    // Optimized from the first call, as AntialiasedFill's loops are.
+    [MethodImpl((MethodImplOptions)512)]
+    internal static void Quantize(Span<byte> grays, int rowBytes, SKRectI bounds) {
+        for (var y = bounds.Top; y < bounds.Bottom; y++) {
+            var row = grays.Slice(y * rowBytes + bounds.Left, bounds.Width);
+            var eights = MemoryMarshal.Cast<byte, ulong>(row);
+            for (var index = 0; index < eights.Length; index++) {
+                eights[index] = (eights[index] >> 7 & 0x0101010101010101) * 255;
+            }
+            for (var x = eights.Length * 8; x < row.Length; x++) {
+                row[x] = row[x] < 128 ? byte.MinValue : byte.MaxValue;
             }
         }
     }

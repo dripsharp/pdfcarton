@@ -2160,8 +2160,8 @@ static class DrawingHelpers {
     // black exactly when (r >> 3) + (g >> 3) + (b >> 3) <= 46 (black-box
     // probes of Java 25 over all 5-bit cells, for drawImage at any scale,
     // TexturePaint and GradientPaint).
-    internal static bool IsJavaBinarySampledBlack(SKColor color) =>
-        (color.Red >> 3) + (color.Green >> 3) + (color.Blue >> 3) <= 46;
+    internal static bool IsJavaBinarySampledBlack(byte red, byte green, byte blue) =>
+        (red >> 3) + (green >> 3) + (blue >> 3) <= 46;
 
     static readonly ColorSpace CieXyzColorSpace = new(ColorSpace.CS_CIEXYZ);
 
