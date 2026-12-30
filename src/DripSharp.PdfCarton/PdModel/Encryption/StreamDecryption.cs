@@ -145,6 +145,8 @@ sealed class StreamDecryption {
             }
             var blocks = cipher!.Update(buffer, 0, read);
             if (blocks == null) {
+                // No block is complete yet, and the last part is used up.
+                end = 0;
                 return;
             }
             decrypted = [.. lastBlock, .. blocks];

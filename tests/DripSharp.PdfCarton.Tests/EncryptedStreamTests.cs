@@ -104,6 +104,38 @@ public sealed class EncryptedStreamTests {
         Assert.Equal(data[..4976], read[..4976]);
     }
 
+    // The data ends with a part of a block, such as a line end counted in /Length, that is
+    // read after a full buffer. AES-256 data ends before its last whole block, as above.
+    [Theory]
+    [InlineData(4096)]
+    [InlineData(8192)]
+    public void NothingIsRepeatedWhenDataEndsWithAPartOfABlock(int wholeBlocks) {
+        const string End = "\r\nendstream";
+        var data = Bytes(wholeBlocks + 15);
+        // The initialization vector, the whole blocks and a block with the padding.
+        var encryptedLength = 16 + wholeBlocks + 16;
+        for (var extra = 1; extra < 16; extra++) {
+            var pdf = Encrypted(data, 256, true);
+            var text = Encoding.Latin1.GetString(pdf);
+            var lengthAt = text.IndexOf($"/Length {encryptedLength}", StringComparison.Ordinal);
+            var start =
+                text.IndexOf("stream", lengthAt, StringComparison.Ordinal) + "stream\r\n".Length;
+            Assert.Equal(End, text.Substring(start + encryptedLength, End.Length));
+
+            // Ends the stream inside its last block, and keeps the size of the file.
+            var length = 16 + wholeBlocks + extra;
+            Encoding.Latin1.GetBytes($"/Length {length}").CopyTo(pdf, lengthAt);
+            Encoding.Latin1
+                .GetBytes(End.PadRight(End.Length + 16 - extra))
+                .CopyTo(pdf, start + length);
+
+            using var document = Loader.LoadPDF(pdf);
+            var stream = document.DocumentCatalog.COSObject.GetCOSStream(Data);
+            Assert.Equal(wholeBlocks - 16, stream.Length);
+            Assert.Equal(data[..(wholeBlocks - 16)], Read(stream.CreateRawInputStream()));
+        }
+    }
+
     static byte[] Bytes(int length) => [
         .. Enumerable.Range(0, length).Select(i => (byte)(i * 7 >> 3)),
     ];
