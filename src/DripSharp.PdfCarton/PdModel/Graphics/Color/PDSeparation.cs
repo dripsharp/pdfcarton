@@ -5,6 +5,7 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System;
 using System.Collections.Generic;
 using System.IO;
 using DripSharp.PdfCarton.Cos;
@@ -108,24 +109,15 @@ public class PDSeparation : PDSpecialColorSpace {
             numAltComponents,
             new PixelPoint(0, 0)
         );
-        var width = raster.Width;
-        var height = raster.Height;
-        var samples = new float[1];
-        IDictionary<int, int[]> calculatedValues = JavaCompat.NewJavaDictionary<int, int[]>();
-        int hash;
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                raster.GetPixel(x, y, samples);
-                hash = JavaCompat.FloatToIntBits(samples[0]);
-                var alt = JavaCompat.MapGet(calculatedValues, hash);
-                if (alt == null) {
-                    alt = new int[numAltComponents];
-                    TintTransform(samples, alt);
-                    calculatedValues[hash] = alt;
-                }
-                altRaster.SetPixel(x, y, alt);
+        ConvertSamples(
+            raster,
+            altRaster,
+            (samples) => {
+                var alt = new int[numAltComponents];
+                TintTransform(samples, alt);
+                return alt;
             }
-        }
+        );
         return this.alternateColorSpace.ToRGBImage(altRaster);
     }
 
@@ -134,28 +126,49 @@ public class PDSeparation : PDSpecialColorSpace {
         var height = raster.Height;
         var rgbImage = DrawingHelpers.CreateBitmap(width, height, DrawingHelpers.TYPE_INT_RGB);
         var rgbRaster = DrawingHelpers.GetRaster(rgbImage);
-        var samples = new float[1];
-        IDictionary<int, int[]> calculatedValues = JavaCompat.NewJavaDictionary<int, int[]>();
-        int hash;
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                raster.GetPixel(x, y, samples);
-                hash = JavaCompat.FloatToIntBits(samples[0]);
-                var rgb = JavaCompat.MapGet(calculatedValues, hash);
-                if (rgb == null) {
-                    samples[0] /= 255;
-                    var altColor = this.tintTransform.Eval(samples);
-                    var fltab = this.alternateColorSpace.ToRGB(altColor);
-                    rgb = new int[3];
-                    rgb[0] = JavaCompat.NumberIntValue(fltab[0] * 255);
-                    rgb[1] = JavaCompat.NumberIntValue(fltab[1] * 255);
-                    rgb[2] = JavaCompat.NumberIntValue(fltab[2] * 255);
-                    calculatedValues[hash] = rgb;
-                }
-                rgbRaster.SetPixel(x, y, rgb);
+        ConvertSamples(
+            raster,
+            rgbRaster,
+            (samples) => {
+                samples[0] /= 255;
+                var altColor = this.tintTransform.Eval(samples);
+                var fltab = this.alternateColorSpace.ToRGB(altColor);
+                var rgb = new int[3];
+                rgb[0] = JavaCompat.NumberIntValue(fltab[0] * 255);
+                rgb[1] = JavaCompat.NumberIntValue(fltab[1] * 255);
+                rgb[2] = JavaCompat.NumberIntValue(fltab[2] * 255);
+                return rgb;
             }
-        }
+        );
         return rgbImage;
+    }
+
+    // Converts each value of a byte sample once.
+    static void ConvertSamples(Raster raster, Raster output, Func<float[], int[]> convert) {
+        var width = raster.Width;
+        var bands = output.NumberOfBands;
+        var samples = new int[width];
+        var row = new int[width * bands];
+        var sample = new float[1];
+        var calculatedValues = new int[256][];
+        for (int y = 0; y < raster.Height; y++) {
+            raster.GetSamples(0, y, width, 1, 0, samples);
+            for (int x = 0; x < width; x++) {
+                var isByte = (uint)samples[x] <= 255;
+                var converted = isByte ? calculatedValues[samples[x]] : null;
+                if (converted == null) {
+                    sample[0] = samples[x];
+                    converted = convert(sample);
+                    if (isByte) {
+                        calculatedValues[samples[x]] = converted;
+                    }
+                }
+                for (int band = 0; band < bands; band++) {
+                    row[x * bands + band] = converted[band];
+                }
+            }
+            output.SetPixels(0, y, width, 1, row);
+        }
     }
 
     protected internal virtual void TintTransform(float[] samples, int[] alt) {

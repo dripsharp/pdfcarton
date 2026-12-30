@@ -142,40 +142,40 @@ public class PDDeviceN : PDSpecialColorSpace {
                 numberOfComponents,
                 new PixelPoint(0, 0)
             );
-            var samples = new int[this.numColorants];
-            var componentSamples = new int[numberOfComponents];
+            var samples = new int[width];
             var isProcessColorant = this.colorantToComponent[c] >= 0;
             var componentIndex = this.colorantToComponent[c];
             for (int y = 0; y < height; y++) {
-                for (int x = 0; x < width; x++) {
-                    raster.GetPixel(x, y, samples);
-                    if (isProcessColorant) {
-                        componentSamples[componentIndex] = samples[c];
-                    } else {
-                        componentSamples[0] = samples[c];
-                    }
-                    componentRaster.SetPixel(x, y, componentSamples);
-                }
+                raster.GetSamples(0, y, width, 1, c, samples);
+                componentRaster.SetSamples(
+                    0,
+                    y,
+                    width,
+                    1,
+                    isProcessColorant ? componentIndex : 0,
+                    samples
+                );
             }
             var rgbComponentImage = componentColorSpace.ToRGBImage(componentRaster);
             var rgbComponentRaster = DrawingHelpers.GetRaster(rgbComponentImage);
-            var rgbChannel = new int[3];
-            var rgbComposite = new int[3];
+            var rgbChannels = new int[3 * width];
+            var rgbComposite = new int[3 * width];
             for (int y = 0; y < height; y++) {
-                for (int x = 0; x < width; x++) {
-                    rgbComponentRaster.GetPixel(x, y, rgbChannel);
-                    rgbRaster.GetPixel(x, y, rgbComposite);
-                    rgbChannel[0] = rgbChannel[0] * rgbComposite[0] >> 8;
-                    rgbChannel[1] = rgbChannel[1] * rgbComposite[1] >> 8;
-                    rgbChannel[2] = rgbChannel[2] * rgbComposite[2] >> 8;
-                    rgbRaster.SetPixel(x, y, rgbChannel);
+                rgbComponentRaster.GetPixels(0, y, width, 1, rgbChannels);
+                rgbRaster.GetPixels(0, y, width, 1, rgbComposite);
+                for (int i = 0; i < rgbComposite.Length; i++) {
+                    rgbComposite[i] = rgbChannels[i] * rgbComposite[i] >> 8;
                 }
+                rgbRaster.SetPixels(0, y, width, 1, rgbComposite);
             }
         }
         return rgbImage;
     }
 
     Bitmap ToRGBWithTintTransform(Raster raster) {
+        if (ColorantNames.Count is > 0 and <= 8 && raster.NumberOfBands == ColorantNames.Count) {
+            return ToRGBWithPackedColorants(raster);
+        }
         IDictionary<string, int[]> map1 = JavaCompat.NewJavaDictionary<string, int[]>();
         string key;
         var keyBuilder = new StringBuilder();
@@ -183,7 +183,6 @@ public class PDDeviceN : PDSpecialColorSpace {
         var height = raster.Height;
         var rgbImage = DrawingHelpers.CreateBitmap(width, height, DrawingHelpers.TYPE_INT_RGB);
         var rgbRaster = DrawingHelpers.GetRaster(rgbImage);
-        var rgb = new int[3];
         var numSrcComponents = ColorantNames.Count;
         var src = new float[numSrcComponents];
         for (int y = 0; y < height; y++) {
@@ -200,17 +199,70 @@ public class PDDeviceN : PDSpecialColorSpace {
                     rgbRaster.SetPixel(x, y, pxl);
                     continue;
                 }
-                for (int s = 0; s < numSrcComponents; s++) {
-                    src[s] = src[s] / 255;
-                }
-                var result = this.tintTransform.Eval(src);
-                var rgbFloat = this.alternateColorSpace.ToRGB(result);
-                rgb[0] = JavaCompat.NumberIntValue(rgbFloat[0] * 255.0F);
-                rgb[1] = JavaCompat.NumberIntValue(rgbFloat[1] * 255.0F);
-                rgb[2] = JavaCompat.NumberIntValue(rgbFloat[2] * 255.0F);
-                map1[key] = JavaCompat.Clone(rgb);
+                var rgb = SamplesToRGB(src);
+                map1[key] = rgb;
                 rgbRaster.SetPixel(x, y, rgb);
             }
+        }
+        return rgbImage;
+    }
+
+    int[] SamplesToRGB(float[] src) {
+        for (int s = 0; s < src.Length; s++) {
+            src[s] = src[s] / 255;
+        }
+        var result = this.tintTransform.Eval(src);
+        var rgbFloat = this.alternateColorSpace.ToRGB(result);
+        return new int[] {
+            JavaCompat.NumberIntValue(rgbFloat[0] * 255.0F),
+            JavaCompat.NumberIntValue(rgbFloat[1] * 255.0F),
+            JavaCompat.NumberIntValue(rgbFloat[2] * 255.0F)
+        };
+    }
+
+    // The samples of up to eight colorants are one number, and the colours of
+    // one number are converted once.
+    Bitmap ToRGBWithPackedColorants(Raster raster) {
+        var width = raster.Width;
+        var height = raster.Height;
+        var rgbImage = DrawingHelpers.CreateBitmap(width, height, DrawingHelpers.TYPE_INT_RGB);
+        var rgbRaster = DrawingHelpers.GetRaster(rgbImage);
+        var src = new float[raster.NumberOfBands];
+        var samples = new int[width * src.Length];
+        var row = new int[width * 3];
+        var converted = new Dictionary<ulong, int[]>();
+        ulong last = 0;
+        int[] rgb = null;
+        for (int y = 0; y < height; y++) {
+            raster.GetPixels(0, y, width, 1, samples);
+            for (int x = 0; x < width; x++) {
+                ulong colorants = 0;
+                bool isByte = true;
+                for (int s = 0; s < src.Length; s++) {
+                    var sample = samples[x * src.Length + s];
+                    colorants = colorants << 8 | (byte)sample;
+                    isByte &= (uint)sample <= 255;
+                }
+                if (rgb == null || colorants != last || !isByte) {
+                    if (!isByte || !converted.TryGetValue(colorants, out rgb)) {
+                        for (int s = 0; s < src.Length; s++) {
+                            src[s] = samples[x * src.Length + s];
+                        }
+                        rgb = SamplesToRGB(src);
+                        if (isByte) {
+                            converted[colorants] = rgb;
+                        }
+                    }
+                    last = colorants;
+                }
+                row[x * 3] = rgb[0];
+                row[x * 3 + 1] = rgb[1];
+                row[x * 3 + 2] = rgb[2];
+                if (!isByte) {
+                    rgb = null;
+                }
+            }
+            rgbRaster.SetPixels(0, y, width, 1, row);
         }
         return rgbImage;
     }

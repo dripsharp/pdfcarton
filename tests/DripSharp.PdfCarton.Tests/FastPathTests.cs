@@ -1683,6 +1683,83 @@ public sealed class FastPathTests {
         }
     }
 
+    [Theory]
+    [InlineData("[/Lab <</WhitePoint [.95 1 1.09] /Range [-100 100 -90 110]>>]")]
+    [InlineData(
+        "[/CalRGB <</WhitePoint [1 1 1] /Gamma [2.2 1.8 2.4] "
+            + "/Matrix [.45 .24 .03 .32 .67 .14 .18 .08 .92]>>]"
+    )]
+    [InlineData("[/CalRGB <</WhitePoint [.9 1 1] /Gamma [2.2 1.8 2.4]>>]")]
+    [InlineData("[/CalGray <</WhitePoint [1 1 1] /Gamma 1.7>>]")]
+    [InlineData("[/Separation /Spot /DeviceRGB]", "dup 1 exch sub exch dup .6 mul exch dup mul")]
+    [InlineData(
+        "[/Separation /Spot [/Lab <</WhitePoint [.95 1 1.09]>>]]",
+        "dup 90 mul exch dup 60 mul exch 30 mul"
+    )]
+    [InlineData("[/DeviceN [/A /B] /DeviceRGB]", "2 copy add 2 div")]
+    [InlineData("[/DeviceN [/A /B /C /D /E /F /G /H] /DeviceRGB]", "add add add add add 6 div")]
+    [InlineData("[/DeviceN [/A /B /C /D /E /F /G /H /I] /DeviceRGB]", "add add add add add add 7 div")]
+    public void ImagesConvertEachColorAsItsColorSpaceDoes(string colorSpace, string? tint = null) {
+        const int width = 60;
+        const int height = 20;
+        var bands = Create().NumberOfComponents;
+        var raster = DrawingHelpers.CreateInterleavedRaster(
+            DrawingHelpers.DATA_BUFFER_TYPE_BYTE,
+            width,
+            height,
+            bands,
+            new PixelPoint(0, 0)
+        );
+        var data = ((DataBufferByte)raster.DataBuffer).Data;
+        var random = new Random(8);
+        random.NextBytes(data);
+        // Half of the pixels repeat few colours.
+        for (var index = 0; index < data.Length / 2; index++) {
+            data[index] = (byte)(random.Next(2) * 200 + index % bands);
+        }
+
+        var image = Create().ToRGBImage(raster);
+
+        var decode = Create().GetDefaultDecode(8);
+        for (var y = 0; y < height; y++) {
+            for (var x = 0; x < width; x++) {
+                var components = new float[bands];
+                for (var band = 0; band < bands; band++) {
+                    var sample = data[(y * width + x) * bands + band] / 255f;
+                    components[band] = decode[band * 2]
+                        + sample * (decode[band * 2 + 1] - decode[band * 2]);
+                }
+                // A new colour space, as PDSeparation remembers rounded colours.
+                var rgb = Create().ToRGB(components);
+                var expected = 0xFFu;
+                foreach (var value in rgb) {
+                    expected = expected << 8 | (byte)(int)(value * 255);
+                }
+                Assert.Equal(expected, (uint)DrawingHelpers.GetRgb(image, x, y));
+            }
+        }
+
+        PDColorSpace Create() {
+            var array = (COSArray)new PDFStreamParser(Encoding.ASCII.GetBytes(colorSpace))
+                .ParseNextToken();
+            if (tint is not null) {
+                var function = new COSStream();
+                using (var output = function.CreateOutputStream()) {
+                    output.Write(Encoding.ASCII.GetBytes("{" + tint + "}"));
+                }
+                function.SetItem(COSName.FunctionType, COSInteger.Get(4));
+                var inputs = array.Get(1) is COSArray names ? names.Count : 1;
+                function.SetItem(COSName.Domain, Ranges(inputs, 1));
+                function.SetItem(COSName.Range, Ranges(3, array.Get(2) is COSArray ? 100 : 1));
+                array.Add(function);
+            }
+            return PDColorSpace.Create(array);
+        }
+
+        static COSArray Ranges(int count, float top) =>
+            Numbers([.. Enumerable.Range(0, count * 2).Select(index => index % 2 * top)]);
+    }
+
     static COSArray Numbers(params float[] values) {
         var array = new COSArray();
         array.SetFloatArray(values);

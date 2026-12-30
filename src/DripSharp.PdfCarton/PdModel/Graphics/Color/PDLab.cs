@@ -22,10 +22,6 @@ public sealed class PDLab : PDCIEDictionaryBasedColorSpace {
     public override string Name => COSName.Lab.Value;
 
     public override Bitmap ToRGBImage(Raster raster) {
-        var width = raster.Width;
-        var height = raster.Height;
-        var rgbImage = DrawingHelpers.CreateBitmap(width, height, DrawingHelpers.TYPE_INT_RGB);
-        var rgbRaster = DrawingHelpers.GetRaster(rgbImage);
         var aRange = ARange;
         var bRange = BRange;
         var minA = aRange.Min;
@@ -34,24 +30,15 @@ public sealed class PDLab : PDCIEDictionaryBasedColorSpace {
         var maxB = bRange.Max;
         var deltaA = maxA - minA;
         var deltaB = maxB - minB;
-        var abc = new float[3];
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                raster.GetPixel(x, y, abc);
-                abc[0] /= 255;
-                abc[1] /= 255;
-                abc[2] /= 255;
+        return ToRGBImage(
+            raster,
+            (abc) => {
                 abc[0] *= 100;
                 abc[1] = minA + abc[1] * deltaA;
                 abc[2] = minB + abc[2] * deltaB;
-                var rgb = ToRGB(abc);
-                rgb[0] *= 255;
-                rgb[1] *= 255;
-                rgb[2] *= 255;
-                rgbRaster.SetPixel(x, y, rgb);
+                return ToRGB(abc);
             }
-        }
-        return rgbImage;
+        );
     }
 
     public override Bitmap ToRawImage(Raster raster) {

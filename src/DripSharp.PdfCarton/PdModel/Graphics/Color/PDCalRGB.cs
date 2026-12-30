@@ -7,6 +7,7 @@
 #nullable disable
 using System;
 using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Util;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Color;
@@ -32,32 +33,44 @@ public class PDCalRGB : PDCIEDictionaryBasedColorSpace {
 
     public override PDColor InitialColor => this.initialColor;
 
+    public override Bitmap ToRGBImage(Raster raster) {
+        // A derived class can convert colours in another way.
+        if (!IsWhitePoint || GetType() != typeof(PDCalRGB)) {
+            return base.ToRGBImage(raster);
+        }
+        var gamma = Gamma;
+        var matrix = Matrix;
+        return ToRGBImage(raster, (value) => ToRGB(value, gamma, matrix));
+    }
+
     public override float[] ToRGB(float[] value) {
         if (IsWhitePoint) {
-            var a = value[0];
-            var b = value[1];
-            var c = value[2];
-            var gamma = Gamma;
-            var powAR = (float)Math.Pow(a, gamma.R);
-            var powBG = (float)Math.Pow(b, gamma.G);
-            var powCB = (float)Math.Pow(c, gamma.B);
-            var matrix = Matrix;
-            var mXA = matrix[0];
-            var mYA = matrix[1];
-            var mZA = matrix[2];
-            var mXB = matrix[3];
-            var mYB = matrix[4];
-            var mZB = matrix[5];
-            var mXC = matrix[6];
-            var mYC = matrix[7];
-            var mZC = matrix[8];
-            var x = mXA * powAR + mXB * powBG + mXC * powCB;
-            var y = mYA * powAR + mYB * powBG + mYC * powCB;
-            var z = mZA * powAR + mZB * powBG + mZC * powCB;
-            return ConvXYZtoRGB(x, y, z);
+            return ToRGB(value, Gamma, Matrix);
         } else {
             return new float[] { value[0], value[1], value[2] };
         }
+    }
+
+    float[] ToRGB(float[] value, PDGamma gamma, float[] matrix) {
+        var a = value[0];
+        var b = value[1];
+        var c = value[2];
+        var powAR = (float)Math.Pow(a, gamma.R);
+        var powBG = (float)Math.Pow(b, gamma.G);
+        var powCB = (float)Math.Pow(c, gamma.B);
+        var mXA = matrix[0];
+        var mYA = matrix[1];
+        var mZA = matrix[2];
+        var mXB = matrix[3];
+        var mYB = matrix[4];
+        var mZB = matrix[5];
+        var mXC = matrix[6];
+        var mYC = matrix[7];
+        var mZC = matrix[8];
+        var x = mXA * powAR + mXB * powBG + mXC * powCB;
+        var y = mYA * powAR + mYB * powBG + mYC * powCB;
+        var z = mZA * powAR + mZB * powBG + mZC * powCB;
+        return ConvXYZtoRGB(x, y, z);
     }
 
     public PDGamma Gamma {
