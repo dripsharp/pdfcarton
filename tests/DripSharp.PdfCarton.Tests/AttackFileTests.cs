@@ -302,7 +302,7 @@ public sealed class AttackFileTests {
                 Assert.ThrowsAny<IOException>(() => Type1Font.CreateWithSegments(clear, encrypted));
             } else {
                 var font = Type1Font.CreateWithSegments(clear, encrypted);
-                Assert.InRange(font.SubrsArray.Count, 0, encrypted.Length);
+                Assert.InRange(font.SubrsArray.Count, 0, 65536);
                 Assert.False(font.GetPath("A").IsEmpty);
             }
         });
@@ -312,6 +312,24 @@ public sealed class AttackFileTests {
         Assert.Equal("A", Text(pdf));
         Assert.InRange(Allocated(() => Text(pdf)), 0, 16 * Megabyte);
         Render(pdf);
+    }
+
+    // A file of a few kilobytes can hold a segment this large, so the size of the segment is no limit.
+    [Fact]
+    public void Type1SubroutinesAreNotAllocatedForALargeSegment() {
+        var (clear, encrypted) = Type1(Bytes("/Subrs 2000000000 array\nND\n"));
+        Array.Resize(ref encrypted, 32 * (int)Megabyte);
+        var pdf = Type1Page(clear, encrypted, compressed: true);
+        Assert.InRange(pdf.Length, 1, Megabyte / 8);
+
+        var allocated = Allocated(() => {
+            var font = Type1Font.CreateWithSegments(clear, encrypted);
+            Assert.InRange(font.SubrsArray.Count, 0, 65536);
+            Assert.False(font.GetPath("A").IsEmpty);
+        });
+        // The decrypted segment, and a little for the rest.
+        Assert.InRange(allocated, 0, encrypted.Length + 8 * Megabyte);
+        Assert.Equal("A", Text(pdf));
     }
 
     // Fonts with few of their glyphs may leave out subroutines and keep the numbers of the others.
@@ -329,6 +347,25 @@ public sealed class AttackFileTests {
         Assert.Equal(100, subroutines.Count);
         Assert.Equal(subroutine, subroutines[90]);
         Assert.Equal(99, subroutines.Count(entry => entry == null));
+    }
+
+    // PostScript has no longer arrays, but a font with the data for more subroutines keeps them all.
+    [Fact]
+    public void Type1SubroutinesBeyondThePaddingAreKeptWhileTheyArrive() {
+        const int count = 70000;
+        byte[] subroutine = Type1Encrypted([11], 4330);
+        using var entries = new MemoryStream();
+        entries.Write(Bytes($"/Subrs {count} array\n"));
+        for (var i = 0; i < count; i++) {
+            entries.Write([.. Bytes($"dup {i} 5 RD "), .. subroutine, .. Bytes(" NP\n")]);
+        }
+        entries.Write(Bytes("ND\n"));
+        var (clear, encrypted) = Type1(entries.ToArray());
+
+        var subroutines = Type1Font.CreateWithSegments(clear, encrypted).SubrsArray;
+
+        Assert.Equal(count, subroutines.Count);
+        Assert.DoesNotContain(null, subroutines);
     }
 
     /// <summary>The two segments of a font with the glyph A and the given entries in its private dictionary.</summary>
@@ -360,7 +397,7 @@ public sealed class AttackFileTests {
         return encrypted;
     }
 
-    static byte[] Type1Page(byte[] clear, byte[] encrypted) => Pdf(
+    static byte[] Type1Page(byte[] clear, byte[] encrypted, bool compressed = false) => Pdf(
         "/MediaBox[0 0 100 100]/Resources<</Font<</F 5 0 R>>>>",
         "4 0 R",
         Stream("", Bytes("BT /F 50 Tf 10 10 Td (A) Tj ET")),
@@ -369,10 +406,19 @@ public sealed class AttackFileTests {
                 + "/FontDescriptor<</Type/FontDescriptor/FontName/X/Flags 32/FontFile 6 0 R>>>>"
         ),
         Stream(
-            $"/Length1 {clear.Length}/Length2 {encrypted.Length}/Length3 0",
-            [.. clear, .. encrypted]
+            $"/Length1 {clear.Length}/Length2 {encrypted.Length}/Length3 0"
+                + (compressed ? "/Filter/FlateDecode" : ""),
+            compressed ? Compressed([.. clear, .. encrypted]) : [.. clear, .. encrypted]
         )
     );
+
+    static byte[] Compressed(byte[] data) {
+        using var compressed = new MemoryStream();
+        using (var zlib = new ZLibStream(compressed, CompressionLevel.SmallestSize)) {
+            zlib.Write(data);
+        }
+        return compressed.ToArray();
+    }
 
     static string Text(byte[] pdf) {
         using var document = Loader.LoadPDF(pdf);

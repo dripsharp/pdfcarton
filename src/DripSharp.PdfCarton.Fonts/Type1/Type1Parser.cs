@@ -22,6 +22,9 @@ sealed class Type1Parser {
 
     const int CHARSTRING_KEY = 4330;
 
+    /// <summary>More than the 65535 elements that a PostScript array can have.</summary>
+    const int MAX_EMPTY_SUBRS = 65536;
+
     Type1Lexer lexer = null;
 
     Type1Font font = null;
@@ -489,20 +492,20 @@ sealed class Type1Parser {
 
     void ReadSubrs(int lenIV) {
         var length = Read(Token.INTEGER).IntValue;
-        // Every subroutine takes several bytes, so a segment never holds as many as it has bytes.
-        // The limit is for all the arrays of a font together, because their lengths add up.
-        var limit = this.lexer.Length;
-        if (length > limit - this.font.subrs.Count) {
+        Read(Token.NAME, "array");
+        // Entries are added before their data arrives, as a font may leave some out. The count is
+        // not to be trusted, so there is a limit, for all the arrays of a font together.
+        var declared = (long)this.font.subrs.Count + length;
+        if (declared > MAX_EMPTY_SUBRS) {
             LOG.LogWarning(
-                "Type 1 font declares {Length} subroutines in a segment of {Limit} bytes",
-                length,
-                limit
+                "Type 1 font declares {Declared} subroutines, more than {Limit} are only added as they are read",
+                declared,
+                MAX_EMPTY_SUBRS
             );
         }
-        for (int i = 0; i < length && this.font.subrs.Count < limit; i++) {
+        while (this.font.subrs.Count < Math.Min(declared, MAX_EMPTY_SUBRS)) {
             this.font.subrs.Add(null);
         }
-        Read(Token.NAME, "array");
         for (int i = 0; i < length; i++) {
             if (this.lexer.PeekToken() == null) {
                 break;
@@ -515,6 +518,9 @@ sealed class Type1Parser {
             Read(Token.INTEGER);
             var charstring = Read(Token.CHARSTRING);
             var j = index.IntValue;
+            if (j == this.font.subrs.Count && j < declared) {
+                this.font.subrs.Add(null);
+            }
             if (j < this.font.subrs.Count) {
                 this.font.subrs[j] = Decrypt(charstring.Data, CHARSTRING_KEY, lenIV);
             }
