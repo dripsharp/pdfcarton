@@ -5,9 +5,11 @@ using System.Diagnostics;
 using System.IO.Compression;
 using System.Runtime.ExceptionServices;
 using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.Fonts.Cff;
 using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.MultiPdf;
+using DripSharp.PdfCarton.PdfParser;
 using DripSharp.PdfCarton.PdfWriter.Compress;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.Rendering;
@@ -164,6 +166,67 @@ public sealed class HostileFileTests : IDisposable {
         ];
 
         Within(Seconds, () => TryRead(() => Load(pdf).Dispose()));
+    }
+
+    // A row of 0 bytes was full before anything was read, so rows were written without an end.
+    [Theory]
+    [InlineData("/Columns 0")]
+    [InlineData("/Colors 0")]
+    [InlineData("/BitsPerComponent 0")]
+    [InlineData("/Columns -1/Colors 3/BitsPerComponent 4")]
+    [InlineData("/Colors -1/Columns -9/BitsPerComponent 16")]
+    [InlineData("/BitsPerComponent 3")]
+    // 2^32 + 8 bits, which is 8 as an int.
+    [InlineData("/Colors 8/BitsPerComponent 1/Columns 536870913", "Stream decodes to more than")]
+    public void PredictorsWithoutAUsableRowAreRefused(
+        string row,
+        string message = "Invalid predictor parameters"
+    ) {
+        void Refused(Action read) =>
+            Assert.StartsWith(message, Assert.ThrowsAny<IOException>(read).Message);
+
+        var data = "0 0 99 99 re f"u8.ToArray();
+        foreach (var filter in new[] { "FlateDecode", "LZWDecode" }) {
+            foreach (var predictor in new[] { 2, 12 }) {
+                using var encoded = new MemoryStream();
+                FilterFactory.Instance
+                    .GetFilter(filter)
+                    .Encode(new MemoryStream(data), encoded, new COSDictionary());
+                // Page contents with one filter that is not in an array are drawn without their predictor.
+                byte[] Encoded(string entries) => Stream(
+                    $"{entries}/Filter[/{filter}]/DecodeParms[<</Predictor {predictor}{row}>>]",
+                    encoded.ToArray()
+                );
+
+                var start =
+                    "%PDF-1.7\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\n";
+                byte[] table = [
+                    .. Bytes(start + "3 0 obj "),
+                    .. Encoded("/Type/XRef/Size 4/W[1 2 1]/Root 1 0 R"),
+                    .. Bytes($"\nendobj\nstartxref\n{start.Length}\n%%EOF"),
+                ];
+
+                Within(
+                    Seconds,
+                    () => {
+                        using var source = new RandomAccessReadBuffer(table);
+                        Refused(() => new PDFParser(source).Parse(false).Dispose());
+                        // Without strictness the table is rebuilt, like any other damaged one.
+                        using var rebuilt = Load(table);
+                        Assert.Equal(0, rebuilt.NumberOfPages);
+
+                        using var document =
+                            Load(Pdf("/MediaBox[0 0 100 100]", "4 0 R", Encoded("")));
+                        var contents = document.GetPage(0).COSObject.GetCOSStream(COSName.Contents);
+                        Refused(() => contents.CreateInputStream());
+                        // The contents are left out.
+                        Assert.Equal("", new PDFTextStripper().GetText(document).Trim());
+                        using var page = new PDFRenderer(document).RenderImage(0).ToSKBitmap();
+                        Assert.Equal(SKColors.White, page.GetPixel(50, 50));
+                    }
+                );
+            }
+        }
     }
 
     [Theory]

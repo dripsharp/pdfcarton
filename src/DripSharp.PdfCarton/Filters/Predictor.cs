@@ -143,8 +143,8 @@ public sealed class Predictor {
         }
     }
 
-    internal static int CalculateRowLength(int colors, int bitsPerComponent, int columns) {
-        var bitsPerPixel = colors * bitsPerComponent;
+    internal static long CalculateRowLength(int colors, int bitsPerComponent, int columns) {
+        var bitsPerPixel = (long)colors * bitsPerComponent;
         return (columns * bitsPerPixel + 7) / 8;
     }
 
@@ -208,12 +208,19 @@ public sealed class Predictor {
             this.colors = colors;
             this.bitsPerComponent = bitsPerComponent;
             this.columns = columns;
-            this.rowLength = CalculateRowLength(colors, bitsPerComponent, columns);
-            if (this.rowLength < 0) {
-                throw new IOException($"Calculated row length is negative: {this.rowLength}");
+            if (colors < 1 || columns < 1 || bitsPerComponent is not (1 or 2 or 4 or 8 or 16)) {
+                throw new IOException(
+                    $"Invalid predictor parameters: Colors {colors}, BitsPerComponent {bitsPerComponent}, Columns {columns}"
+                );
             }
+            var rowLength = CalculateRowLength(colors, bitsPerComponent, columns);
             // Two rows are allocated before there is any data.
-            (@out as LimitedOutputStream)?.Check(this.rowLength);
+            (@out as LimitedOutputStream)?.Check(rowLength);
+            // Decoding a row counts its bits in an int.
+            if (rowLength > int.MaxValue / 8) {
+                throw new IOException($"Predictor row is too long: {rowLength} bytes");
+            }
+            this.rowLength = (int)rowLength;
             this.predictorPerRow = predictor >= 10;
             this.currentRow = new byte[this.rowLength];
             this.lastRow = new byte[this.rowLength];

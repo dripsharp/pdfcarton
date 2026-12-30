@@ -443,6 +443,12 @@ public sealed class SettingsTests : IDisposable {
         Assert.ThrowsAny<IOException>(() => stream.CreateView());
 
         Assert.InRange(GC.GetAllocatedBytesForCurrentThread() - before, 0, 10_000_000);
+
+        // Without a limit, the bits of a row must still fit in an int.
+        PdfCartonSettings.MaxDecodedStreamBytes = null;
+        predictor.SetInt(COSName.Columns, 300_000_000);
+        var error = Assert.ThrowsAny<IOException>(() => stream.CreateView());
+        Assert.Equal("Predictor row is too long: 300000000 bytes", error.Message);
     }
 
     // The page turns red, and then blue past the limit.
