@@ -155,10 +155,6 @@ namespace CoreJ2K
                 }
 
             var nCompCod = hd.NumComps;
-            global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(hd.ImgWidth, hd.ImgHeight);
-            // PdfCarton uses at most 15 colours and alpha; a header can name 16384 components.
-            if (nCompCod > 16)
-                throw new IOException($"JPEG 2000 image has unsupported component count {nCompCod}.");
             var nTiles = hi.sizValue.NumTiles;
             var decSpec = hd.DecoderSpecs;
 
@@ -462,10 +458,6 @@ namespace CoreJ2K
             }
 
             var nCompCod = hd.NumComps;
-            global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(hd.ImgWidth, hd.ImgHeight);
-            // PdfCarton uses at most 15 colours and alpha; a header can name 16384 components.
-            if (nCompCod > 16)
-                throw new IOException($"JPEG 2000 image has unsupported component count {nCompCod}.");
             var nTiles = hi.sizValue.NumTiles;
             var decSpec = hd.DecoderSpecs;
 

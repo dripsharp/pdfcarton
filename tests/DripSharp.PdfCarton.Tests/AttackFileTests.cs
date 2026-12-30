@@ -1,8 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Isak Sky
 // SPDX-License-Identifier: Apache-2.0
 
+using System.Buffers.Binary;
 using System.IO.Compression;
 using System.Text;
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Imaging;
 using DripSharp.PdfCarton.Rendering;
 using SkiaSharp;
 using Xunit;
@@ -46,6 +49,110 @@ public sealed class AttackFileTests {
         var peak = PeakMemory(() => Assert.ThrowsAny<IOException>(() => Render(pdf)));
 
         Assert.InRange(peak, 0, 500 * Megabyte);
+    }
+
+    // The decoder keeps specifications for each tile and component that the header names,
+    // which took 1.1 GB for the first of these.
+    [Theory]
+    [InlineData(255, 257, 0, 1024, "component count 1024")]
+    [InlineData(255, 257, 0, 16384, "component count 16384")]
+    [InlineData(255, 257, 0, 17, "component count 17")]
+    [InlineData(255, 257, 0, 16, "65535 tiles")]
+    [InlineData(255, 257, 0, 1, "65535 tiles")]
+    [InlineData(4097, 1, 0, 1, "4097 tiles")]
+    [InlineData(40000, 40000, 0, 1, "40000x40000 pixels")]
+    // The number of tiles does not fit in 32 bits: it was read as 0.
+    [InlineData(65536, 65536, 65535, 1, "4294967296 tiles")]
+    public void Jpeg2000HeadersAreRefusedBeforeTheirTilesAreAllocated(
+        int width,
+        int height,
+        int offset,
+        int components,
+        string message
+    ) {
+        var data = Jpeg2000Header(width, height, offset, components);
+        var pdf = Pdf(
+            "/MediaBox[0 0 100 100]/Resources<</XObject<</I 5 0 R>>>>",
+            "4 0 R",
+            Stream("", Bytes("q 100 0 0 100 0 0 cm /I Do Q 1 0 0 rg 0 0 100 100 re f")),
+            Stream("/Subtype/Image/Width 255/Height 257/Filter/JPXDecode", data)
+        );
+
+        var allocated = Allocated(() => {
+            foreach (var read in (Action[])
+                [() => ImageCodecs.Decode("JPX", data), () => ImageCodecs.ReadSize("JPX", data)]
+            ) {
+                Assert.Contains(message, Assert.ThrowsAny<IOException>(read).Message);
+            }
+            using var document = Loader.LoadPDF(pdf);
+            var image = document.GetPage(0).Resources.GetXObject(COSName.GetPDFName("I"));
+            Assert.ThrowsAny<IOException>(() => image.COSObject.CreateInputStream());
+        });
+
+        Assert.InRange(allocated, 0, 4 * Megabyte);
+        // The image is left out and the rest of the page is drawn.
+        Assert.Equal(SKColors.Red, Render(pdf));
+    }
+
+    // Many tiles are fine in a file that has them, and some may be missing from any file.
+    [Fact]
+    public void Jpeg2000ImagesWithManyTilesAreRead() {
+        var data = Jpeg2000(65, 64, tileSize: 1);
+        Assert.Equal(65, ImageCodecs.Decode("JPX", data).Width);
+
+        data = Jpeg2000(64, 64, tileSize: 1);
+        Assert.Equal(64, ImageCodecs.Decode("JPX", data[..(data.Length / 2)]).Width);
+    }
+
+    static byte[] Jpeg2000(int width, int height, int tileSize) {
+        var parameters = new CoreJ2K.j2k.util.ParameterList(
+            CoreJ2K.J2kImage.GetDefaultEncoderParameterList()
+        ) {
+            ["tiles"] = $"{tileSize} {tileSize}",
+            ["file_format"] = "off",
+        };
+        var source = new CoreJ2K.Util.InterleavedImageSource(
+            width,
+            height,
+            1,
+            8,
+            [false],
+            [new int[width * height]]
+        );
+        return CoreJ2K.J2kImage.ToBytes(source, null, parameters);
+    }
+
+    /// <summary>A codestream that ends after its header, for an image in tiles of one pixel.</summary>
+    static byte[] Jpeg2000Header(int width, int height, int offset, int components) {
+        using var data = new MemoryStream();
+        Write16(0xff4f); // SOC
+        Write16(0xff51); // SIZ
+        Write16(38 + 3 * components);
+        Write16(0);
+        foreach (var number in (int[])[width, height, offset, offset, 1, 1, 0, 0]) {
+            Write16(number >> 16);
+            Write16(number);
+        }
+        Write16(components);
+        for (var i = 0; i < components; i++) {
+            data.Write([7, 1, 1]);
+        }
+        foreach (var number in (int[])[0xff90, 10, 0, 0, 0, 1]) { // SOT
+            Write16(number);
+        }
+        return data.ToArray();
+
+        void Write16(int value) {
+            Span<byte> bytes = stackalloc byte[2];
+            BinaryPrimitives.WriteUInt16BigEndian(bytes, (ushort)value);
+            data.Write(bytes);
+        }
+    }
+
+    static long Allocated(Action action) {
+        var start = GC.GetAllocatedBytesForCurrentThread();
+        action();
+        return GC.GetAllocatedBytesForCurrentThread() - start;
     }
 
     static byte[] Build(string attack) {

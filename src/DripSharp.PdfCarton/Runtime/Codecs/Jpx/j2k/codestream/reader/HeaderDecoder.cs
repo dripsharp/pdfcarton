@@ -712,11 +712,14 @@ namespace CoreJ2K.j2k.codestream.reader
         /// <param name="ehs">The encoded header stream
         /// 
         /// </param>
+        /// <param name="length">The length of the file, which limits how many tiles it can hold
+        /// 
+        /// </param>
         /// <exception cref="IOException">If an I/O error occurs while reading from the
         /// encoded header stream
         /// 
         /// </exception>
-        private void readSIZ(System.IO.BinaryReader ehs)
+        private void readSIZ(System.IO.BinaryReader ehs, int length)
         {
             var ms = hi.NewSIZ;
             hi.sizValue = ms;
@@ -776,6 +779,7 @@ namespace CoreJ2K.j2k.codestream.reader
             {
                 throw new ArgumentException($"Number of component out of range 1--16384: {nComp}");
             }
+            checkSize(ms, length);
 
             ms.ssiz = new int[nComp];
             ms.xrsiz = new int[nComp];
@@ -797,6 +801,35 @@ namespace CoreJ2K.j2k.codestream.reader
 
             // Finish initialization of decSpec
             decSpec = new DecoderSpecs(nTiles, nComp);
+        }
+
+        // A tile-part has at least an SOT marker segment and an SOD marker.
+        private const int MinTilePartLength = 14;
+
+        // So many tiles are allowed in a file of any length, as tiles can be missing.
+        private const int MaxTilesOfShortFile = 4096;
+
+        /// <summary> Refuses an image that is too large before anything is allocated for
+        /// each of its tiles and components.
+        /// </summary>
+        private static void checkSize(HeaderInfo.SIZ ms, int length)
+        {
+            global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(ms.xsiz - ms.x0siz, ms.ysiz - ms.y0siz);
+            // PdfCarton uses at most 15 colours and alpha; a header can name 16384 components.
+            if (ms.csiz > 16)
+            {
+                throw new System.IO.IOException($"JPEG 2000 image has unsupported component count {ms.csiz}.");
+            }
+
+            // SIZ.NumTiles can overflow. SOT numbers the tiles with 16 bits.
+            var tiles = (((long)ms.xsiz - ms.xt0siz + ms.xtsiz - 1) / ms.xtsiz)
+                * (((long)ms.ysiz - ms.yt0siz + ms.ytsiz - 1) / ms.ytsiz);
+            var maxTiles = Math.Min(65535, Math.Max(MaxTilesOfShortFile, length / MinTilePartLength));
+            if (tiles > maxTiles)
+            {
+                throw new System.IO.IOException(
+                    $"JPEG 2000 image has {tiles} tiles, but a file of {length} bytes can have at most {maxTiles}.");
+            }
         }
 
         /// <summary> Reads a CRG marker segment and checks its length. CRG is an
@@ -2858,7 +2891,7 @@ namespace CoreJ2K.j2k.codestream.reader
         /// the first pass.
         /// 
         /// </summary>
-        private void readFoundMainMarkSeg()
+        private void readFoundMainMarkSeg(int length)
         {
             //System.IO.BinaryReader dis;
             System.IO.MemoryStream bais;
@@ -2867,7 +2900,7 @@ namespace CoreJ2K.j2k.codestream.reader
             if ((nfMarkSeg & SIZ_FOUND) != 0)
             {
                 bais = new System.IO.MemoryStream(ht["SIZ"]);
-                readSIZ(new Util.EndianBinaryReader(bais, true));
+                readSIZ(new Util.EndianBinaryReader(bais, true), length);
             }
 
             // TLM marker segment
@@ -3187,7 +3220,7 @@ namespace CoreJ2K.j2k.codestream.reader
             ehs.seek(ehs.Pos - 2); // Realign codestream on SOT marker
 
             // Second pass: Read each marker segment previously found
-            readFoundMainMarkSeg();
+            readFoundMainMarkSeg(ehs.length());
         }
 
         /// <summary> Creates and returns the entropy decoder corresponding to the
