@@ -74,6 +74,9 @@ public static class PdfCartonSettings {
     /// Reading a larger image throws an <see cref="IOException"/>. Rendering a
     /// page leaves the image out, logs a warning and draws the rest. The limit
     /// does not apply to the rendered page: see <see cref="MaxPagePixels"/>.
+    /// It also applies to an image file that you make a <c>PDImageXObject</c> or a visible
+    /// signature from, if its pixels have to be decoded. Many JPEG, PNG and fax files are
+    /// added as they are. Preflight reports a larger thumbnail in the metadata as an error.
     /// A JBIG2 image is made of others. While it is decoded, all of them together may
     /// take the memory of four of the largest, at one bit per pixel, or 16 MB if that is more.
     /// Decoding them may take about as much work as decoding four of the largest, or 134

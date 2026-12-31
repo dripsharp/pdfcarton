@@ -229,7 +229,8 @@ public class MetadataValidationProcess : AbstractProcess {
         Bitmap bim;
         try {
             bim = DrawingHelpers.ReadImage(JavaCompat.NewMemoryStream(binImage));
-        } catch (IOException e) {
+        } catch (Exception e) when (e is IOException or ArgumentException or OutOfMemoryException) {
+            // Without a limit on its pixels, an image can be too large for a bitmap.
             AddValidationError(
                 ctx,
                 new ValidationResult.ValidationError(

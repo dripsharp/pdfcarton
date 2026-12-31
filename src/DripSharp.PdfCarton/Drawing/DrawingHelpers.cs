@@ -4,6 +4,7 @@
 #nullable enable
 
 using System;
+using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
@@ -137,7 +138,7 @@ static class DrawingHelpers {
         ArgumentNullException.ThrowIfNull(file);
         try {
             return DecodeImage(File.ReadAllBytes(file.FullName));
-        } catch (IOException error) {
+        } catch (IOException error) when (error is not LimitExceededException) {
             throw new IOException($"Unsupported or invalid image: {file.FullName}", error);
         }
     }
@@ -150,7 +151,8 @@ static class DrawingHelpers {
     }
 
     // SKBitmap.Decode(Stream) into an image: an unpremultiplied source
-    // decodes premultiplied, in the codec's colour type.
+    // decodes premultiplied, in the codec's colour type. ImageReader, which
+    // calls it, checks the image's size and scans first.
     internal static Bitmap? DecodeStream(Stream stream) {
         using var codec = SKCodec.Create(stream);
         if (codec is null) {
@@ -232,14 +234,9 @@ static class DrawingHelpers {
             return null;
         }
 
-        static int ReadInt32(byte[] bytes, int offset) =>
-            checked(
-                (int)((uint)bytes[offset] << 24
-                    | (uint)bytes[offset + 1] << 16
-                    | (uint)bytes[offset + 2] << 8
-                    | bytes[offset + 3]
-                )
-            );
+        static uint ReadUInt32(byte[] bytes, int offset) =>
+            BinaryPrimitives.ReadUInt32BigEndian(bytes.AsSpan(offset, 4));
+        static int ReadInt32(byte[] bytes, int offset) => checked((int)ReadUInt32(bytes, offset));
 
         var width = 0;
         var height = 0;
@@ -257,6 +254,10 @@ static class DrawingHelpers {
                 if (length != 13) {
                     throw new IOException("Invalid PNG image header.");
                 }
+                PdfCartonSettings.CheckImageSize(
+                    ReadUInt32(encoded, dataOffset),
+                    ReadUInt32(encoded, dataOffset + 4)
+                );
                 width = ReadInt32(encoded, dataOffset);
                 height = ReadInt32(encoded, dataOffset + 4);
                 if (encoded[dataOffset + 8] != 16) {
@@ -295,12 +296,23 @@ static class DrawingHelpers {
         ) {
             throw new IOException("Invalid PNG zlib stream.");
         }
+        var bytesPerPixel = checked(componentCount * 2);
+        var rowLength = checked(width * bytesPerPixel);
+        var expectedLength = checked((rowLength + 1) * height);
         using var inflated = new MemoryStream();
         using (var deflateSource =
             new MemoryStream(compressedBytes, 2, compressedBytes.Length - 6, writable: false)
         )
         using (var zlib = new DeflateStream(deflateSource, CompressionMode.Decompress, leaveOpen: false)) {
-            zlib.CopyTo(inflated);
+            // A few megabytes can inflate to gigabytes, whatever the size in the header.
+            var buffer = new byte[81920];
+            int read;
+            while ((read = zlib.Read(buffer, 0, buffer.Length)) > 0) {
+                if (read > expectedLength - inflated.Length) {
+                    throw new IOException("Unexpected 16-bit PNG scanline length.");
+                }
+                inflated.Write(buffer, 0, read);
+            }
         }
         var filtered = inflated.ToArray();
         var expectedAdler = (uint)compressedBytes[^4] << 24
@@ -310,9 +322,7 @@ static class DrawingHelpers {
         if (Adler32(filtered) != expectedAdler) {
             throw new IOException("PNG zlib checksum does not match its image data.");
         }
-        var bytesPerPixel = checked(componentCount * 2);
-        var rowLength = checked(width * bytesPerPixel);
-        if (filtered.Length != checked((rowLength + 1) * height)) {
+        if (filtered.Length != expectedLength) {
             throw new IOException("Unexpected 16-bit PNG scanline length.");
         }
 
@@ -411,6 +421,10 @@ static class DrawingHelpers {
             return null;
         }
         var source = codec.Info;
+        PdfCartonSettings.CheckImageSize(source.Width, source.Height);
+        if (codec.EncodedFormat == SKEncodedImageFormat.Jpeg) {
+            PdfCartonJpegSamples.CheckScans(encoded, source.Width, source.Height);
+        }
         var info = new SKImageInfo(
             source.Width,
             source.Height,
@@ -482,25 +496,45 @@ static class DrawingHelpers {
             var entry = checked(ifdOffset + 2 + index * 12);
             var tag = U16(entry);
             var type = U16(entry + 2);
-            var count = checked((int)U32(entry + 4));
+            var count = U32(entry + 4);
             var elementSize = type switch {
                 1 => 1,
                 3 => 2,
                 4 => 4,
                 _ => 0,
             };
-            if (elementSize == 0) {
+            // Tags can share their values, so only those that are used are kept.
+            if (elementSize == 0
+                || tag
+                    is not (
+                        256
+                        or 257
+                        or 258
+                        or 259
+                        or 262
+                        or 266
+                        or 273
+                        or 277
+                        or 278
+                        or 279
+                        or 284
+                        or 292
+                        or 293
+                        or 317
+                    )
+            ) {
                 continue;
             }
-            var byteCount = checked(count * elementSize);
+            var byteCount = (long)count * elementSize;
             var valueOffset = byteCount <= 4 ? entry + 8 : checked((int)U32(entry + 8));
+            if (byteCount > encoded.Length - valueOffset) {
+                throw new IOException("Truncated TIFF field.");
+            }
             var values = new uint[count];
             for (var valueIndex = 0; valueIndex < count; valueIndex++) {
-                var offset = checked(valueOffset + valueIndex * elementSize);
+                var offset = valueOffset + valueIndex * elementSize;
                 values[valueIndex] = type switch {
-                    1 => offset < encoded.Length
-                        ? encoded[offset]
-                        : throw new IOException("Truncated TIFF byte field."),
+                    1 => encoded[offset],
                     3 => U16(offset),
                     _ => U32(offset),
                 };
@@ -514,6 +548,7 @@ static class DrawingHelpers {
         uint Optional(ushort tag, uint fallback) =>
             tags.TryGetValue(tag, out var values) && values.Length != 0 ? values[0] : fallback;
 
+        PdfCartonSettings.CheckImageSize(Required(256), Required(257));
         var width = checked((int)Required(256));
         var height = checked((int)Required(257));
         var bits = tags.TryGetValue(258, out var bitValues) ? bitValues : new uint[] { 1 };
@@ -572,7 +607,7 @@ static class DrawingHelpers {
                     checked((int)compression),
                     compression == 3 ? t4Options : t6Options
                 ),
-                5 => DecodeTiffLzw(packed),
+                5 => DecodeTiffLzw(packed, required),
                 _ => packed,
             };
             if (unpacked.Length < required) {
@@ -672,7 +707,8 @@ static class DrawingHelpers {
         return result;
     }
 
-    static byte[] DecodeTiffLzw(byte[] encoded) {
+    // Stops at the bytes that the strip needs: a code of 12 bits can stand for 4 KB.
+    static byte[] DecodeTiffLzw(byte[] encoded, int required) {
         var dictionary = new byte[4096][];
         var nextCode = 258;
         var codeWidth = 9;
@@ -705,7 +741,7 @@ static class DrawingHelpers {
         Reset();
         using var output = new MemoryStream();
         byte[]? previous = null;
-        while (true) {
+        while (output.Length < required) {
             var code = ReadCode();
             if (code < 0 || code == 257) {
                 break;

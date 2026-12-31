@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Filters;
@@ -202,13 +203,21 @@ sealed class PNGConverter {
         PDImageXObject image,
         PNGConverterState state
     ) {
+        // Only this decodes the pixels. The rest of the class copies the data as it is.
+        PdfCartonSettings.CheckImageSize(state.width, state.height);
         var flateDecode = FilterFactory.Instance.GetFilter(COSName.FlateDecode);
         var outputStream = new JavaByteArrayOutputStream();
+        var rowBytes = ((long)state.width * state.bitsPerComponent + 7) / 8;
+        var limited = DecodeLimit.Limit(
+            outputStream,
+            state.IDATs.Sum(idat => (long)idat.length),
+            rowBytes * state.height
+        );
         var decodeParams = BuildDecodeParams(state, PDDeviceGray.Instance);
         var imageDict = new COSDictionary();
         imageDict.SetItem(COSName.Filter, COSName.FlateDecode);
         imageDict.SetItem(COSName.DecodeParms, decodeParams);
-        flateDecode.Decode(GetIDATInputStream(state), outputStream, imageDict, 0);
+        flateDecode.Decode(GetIDATInputStream(state), limited, imageDict, 0);
         var length = image.Width * image.Height;
         var bytes = new byte[length];
         var transparencyTable = state.tRNS.Data;
