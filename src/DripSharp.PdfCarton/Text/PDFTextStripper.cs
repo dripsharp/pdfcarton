@@ -17,6 +17,7 @@ using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent;
 using DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline;
+using DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
 using DripSharp.PdfCarton.Util;
 using DripSharp.Runtime;
 using Microsoft.Extensions.Logging;
@@ -314,15 +315,27 @@ public class PDFTextStripper : LegacyPDFStreamEngine {
         }
     }
 
+    // Each bead gets two lists for text, and each character is compared with every bead. A page has a few.
+    const int MaxBeads = 1000;
+
+    // Unlike Java, passes over beads without a rectangle: a small file can have millions of them.
+    // PDPage.ThreadBeads would make an object for each entry.
     void FillBeadRectangles(PDPage page) {
-        var threadBeads = page.ThreadBeads;
-        this.beadRectangles = new List<PDRectangle>(threadBeads.Count);
-        foreach (var bead in threadBeads) {
-            if (bead == null || bead.Rectangle == null) {
-                this.beadRectangles.Add(null);
+        this.beadRectangles = new List<PDRectangle>();
+        var beads = page.COSObject.GetCOSArray(COSName.B);
+        for (int i = 0; beads != null && i < beads.Count; i++) {
+            PageBudget.Check();
+            var rect = beads.GetObject(i) is COSDictionary bead ? new PDThreadBead(bead).Rectangle : null;
+            if (rect == null) {
                 continue;
             }
-            var rect = bead.Rectangle;
+            if (this.beadRectangles.Count == MaxBeads) {
+                LOG.LogWarning(
+                    "Page has more than {Limit} article beads; the rest do not separate its text",
+                    MaxBeads
+                );
+                break;
+            }
             var mediaBox = page.MediaBox;
             var upperRightY = mediaBox.UpperRightY - rect.LowerLeftY;
             var lowerLeftY = mediaBox.UpperRightY - rect.UpperRightY;
@@ -656,30 +669,24 @@ public class PDFTextStripper : LegacyPDFStreamEngine {
             if (this.shouldSeparateByBeads) {
                 for (int i = 0; i < this.beadRectangles.Count && foundArticleDivisionIndex == -1; i++) {
                     var rect = this.beadRectangles[i];
-                    if (rect != null) {
-                        if (rect.Contains(x, y)) {
-                            foundArticleDivisionIndex = i * 2 + 1;
+                    if (rect.Contains(x, y)) {
+                        foundArticleDivisionIndex = i * 2 + 1;
+                    } else {
+                        if ((x < rect.LowerLeftX || y < rect.UpperRightY)
+                            && notFoundButFirstLeftAndAboveArticleDivisionIndex == -1
+                        ) {
+                            notFoundButFirstLeftAndAboveArticleDivisionIndex = i * 2;
                         } else {
-                            if ((x < rect.LowerLeftX || y < rect.UpperRightY)
-                                && notFoundButFirstLeftAndAboveArticleDivisionIndex == -1
-                            ) {
-                                notFoundButFirstLeftAndAboveArticleDivisionIndex = i * 2;
+                            if (x < rect.LowerLeftX && notFoundButFirstLeftArticleDivisionIndex == -1) {
+                                notFoundButFirstLeftArticleDivisionIndex = i * 2;
                             } else {
-                                if (x < rect.LowerLeftX
-                                    && notFoundButFirstLeftArticleDivisionIndex == -1
+                                if (y < rect.UpperRightY
+                                    && notFoundButFirstAboveArticleDivisionIndex == -1
                                 ) {
-                                    notFoundButFirstLeftArticleDivisionIndex = i * 2;
-                                } else {
-                                    if (y < rect.UpperRightY
-                                        && notFoundButFirstAboveArticleDivisionIndex == -1
-                                    ) {
-                                        notFoundButFirstAboveArticleDivisionIndex = i * 2;
-                                    }
+                                    notFoundButFirstAboveArticleDivisionIndex = i * 2;
                                 }
                             }
                         }
-                    } else {
-                        foundArticleDivisionIndex = 0;
                     }
                 }
             } else {

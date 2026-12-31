@@ -91,6 +91,7 @@ A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge i
 - An inline image is left out if it uses `JBIG2Decode` or `JPXDecode`, which PDF allows only for other images. A filter that it repeats is applied once.
 - An annotation without an appearance gets one when it is rendered. A cloudy border of more than 20,000 curls becomes a plain one, and a page gets no more appearances once they take `MaxDecodedStreamBytes`.
 - The generated appearance of a form field shows at most the first 100,000 characters of its value. The value itself stays whole.
+- Text extraction separates the text of a page by its first 1,000 article beads that have a rectangle.
 - A PDF with too many pages does not load. Lower this limit if you only expect small documents.
 - A page that takes too long, or has too many characters, ends with an `IOException` that names the setting. The next page starts with the full time again.
 - Streams can lie inside each other, so that copying each one would write the file thousands of times. Once those that were read add up to more than four times the file, saving, merging or splitting throws an `IOException` when it gets to another one. What was written by then is not a complete PDF.

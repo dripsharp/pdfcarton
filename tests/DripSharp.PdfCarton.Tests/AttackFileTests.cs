@@ -1742,6 +1742,48 @@ public sealed class AttackFileTests {
         Stream("/Filter/FlateDecode", Compressed(Bytes(contents)))
     );
 
+    // Text extraction kept two lists for each entry of /B, whatever it was: 2 GB for a file of
+    // 175 KB with 20 million of them.
+    [Theory]
+    [InlineData("0 ", 2_000_000)]
+    [InlineData("6 0 R ", 500_000)]
+    public void ArticleBeadsStayWithinMemory(string bead, int count) {
+        var pdf = BeadPage(string.Concat(Enumerable.Repeat(bead, count)));
+
+        var text = "";
+        var peak = PeakMemory(() => text = Text(pdf));
+
+        Assert.Equal("lowhigh", string.Concat(text.Split('\r', '\n')));
+        Assert.InRange(peak, 0, 100 * Megabyte);
+    }
+
+    // The beads put the upper text first. Without the bead of the lower text, it is
+    // part of what comes before the first bead.
+    [Theory]
+    [InlineData("", 0, "highlow")]
+    [InlineData("0 null [0 0 9 9] 99 0 R <<>> <</R 0>> ", 1, "highlow")]
+    [InlineData("6 0 R ", 998, "highlow")]
+    [InlineData("6 0 R ", 999, "lowhigh")]
+    [InlineData("0 ", 5000, "highlow")]
+    public void OnlyTheFirstUsableBeadsSeparateText(string bead, int count, string expected) {
+        var pdf = BeadPage(
+            string.Concat(Enumerable.Repeat(bead, count))
+                + "<</R[0 50 100 100]>> <</R[0 0 100 40]>>"
+        );
+
+        Assert.Equal(expected, string.Concat(Text(pdf).Split('\r', '\n')));
+    }
+
+    /// <summary>A page with text at the bottom, then at the top. Object 6 is an empty bead.</summary>
+    static byte[] BeadPage(string beads) => Pdf(
+        "/MediaBox[0 0 100 100]/B 5 0 R"
+            + "/Resources<</Font<</F<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>>>>>",
+        "4 0 R",
+        Stream("", Bytes("BT /F 9 Tf 10 10 Td (low) Tj 0 60 Td (high) Tj ET")),
+        Bytes($"[{beads}]"),
+        Bytes("<</R[0 0 0 0]>>")
+    );
+
     // One curl for less than each unit of the border: up to 3 GB from about 400 bytes.
     // A border without its cloud still paints the inside, as Java does for a cloud of intensity 0.
     [Theory]
