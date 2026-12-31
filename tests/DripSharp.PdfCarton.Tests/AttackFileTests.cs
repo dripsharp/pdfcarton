@@ -1511,9 +1511,10 @@ public sealed class AttackFileTests {
         ];
 
         byte[] decoded = [];
-        var peak = PeakMemory(() => decoded = DecodeJbig2(data));
+        var peak = PeakLiveMemory(() => decoded = DecodeJbig2(data));
 
-        Assert.InRange(peak, 0, 250 * Megabyte);
+        // One region takes 21 MB, and all of them 845 MB.
+        Assert.InRange(peak, 0, 100 * Megabyte);
         Assert.Single(decoded);
     }
 
@@ -1927,11 +1928,30 @@ public sealed class AttackFileTests {
 
     /// <summary>How far the managed heap, which also holds bitmaps, grew at most.</summary>
     static long PeakMemory(Action action) {
-        var start = GC.GetTotalMemory(forceFullCollection: true);
+        GC.GetTotalMemory(forceFullCollection: true);
+        return Peak(() => GC.GetTotalMemory(forceFullCollection: false), action);
+    }
+
+    /// <summary>
+    /// Like <see cref="PeakMemory" />, but without what is no longer used. How much of that the
+    /// heap holds depends on earlier tests: the larger they made it, the later it is collected.
+    /// </summary>
+    static long PeakLiveMemory(Action action) => Peak(
+        () => {
+            GC.Collect();
+            // As of the collection, so without what became garbage after it.
+            var heap = GC.GetGCMemoryInfo(GCKind.FullBlocking);
+            return heap.HeapSizeBytes - heap.FragmentedBytes;
+        },
+        action
+    );
+
+    static long Peak(Func<long> measure, Action action) {
+        var start = measure();
         var peak = start;
         using var done = new ManualResetEventSlim();
         var watcher = new Thread(() => {
-            do peak = Math.Max(peak, GC.GetTotalMemory(forceFullCollection: false));
+            do peak = Math.Max(peak, measure());
             while (!done.Wait(2));
         });
         watcher.Start();
