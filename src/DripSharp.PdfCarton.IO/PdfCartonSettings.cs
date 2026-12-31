@@ -49,6 +49,8 @@ public static class PdfCartonSettings {
     static long maxPageCharacters = DefaultMaxPageCharacters;
     static long maxPageTicks = DefaultMaxPageTime.Ticks;
     static long maxPages = DefaultMaxPages;
+    static volatile bool useFontCache = true;
+    static volatile string? fontCacheDirectory;
 
     /// <summary>
     /// Where PdfCarton's log messages go, such as the reason an image or a font
@@ -170,6 +172,36 @@ public static class PdfCartonSettings {
     public static int? MaxPages {
         get => (int?)Get(ref maxPages);
         set => Set(ref maxPages, value);
+    }
+
+    /// <summary>
+    /// Whether to keep a list of the fonts of the system in a file, <c>.pdfbox.cache</c>, so that the next
+    /// process does not have to read them all. True by default. Set <see cref="FontCacheDirectory"/> to
+    /// choose where the file goes.
+    /// </summary>
+    /// <remarks>
+    /// The fonts are looked up once in a process, the first time that a document needs a font that is not
+    /// embedded, so set this before you open a document. Setting it later has no effect. When it is false,
+    /// no such file is read or written, and each process reads the fonts again.
+    /// </remarks>
+    public static bool UseFontCache {
+        get => useFontCache;
+        set => useFontCache = value;
+    }
+
+    /// <summary>
+    /// The directory of the font cache (see <see cref="UseFontCache"/>). Null, the default, means the
+    /// profile of the user, or the temporary directory if the profile cannot be written to.
+    /// </summary>
+    /// <remarks>
+    /// Set this before you open a document. The directory must exist. If it does not, or cannot be written
+    /// to, a warning is logged and there is no cache: the file never goes to another place than the one you
+    /// chose. Only people you trust should be able to write to it, because the file says which fonts there are.
+    /// </remarks>
+    /// <exception cref="ArgumentException">The path is empty or not valid.</exception>
+    public static string? FontCacheDirectory {
+        get => fontCacheDirectory;
+        set => fontCacheDirectory = value == null ? null : Path.GetFullPath(value);
     }
 
     static long? Get(ref long setting) {

@@ -324,7 +324,9 @@ sealed class FontMapperImpl : IFontMapper {
     public FontMapping<TrueTypeFont> GetTrueTypeFont(
         string baseFont,
         PDFontDescriptor fontDescriptor
-    ) {
+    ) => LookUp(() => SearchTrueTypeFont(baseFont, fontDescriptor));
+
+    FontMapping<TrueTypeFont> SearchTrueTypeFont(string baseFont, PDFontDescriptor fontDescriptor) {
         var ttf = (TrueTypeFont)FindFont(FontFormat.Ttf, baseFont);
         if (ttf != null) {
             return new FontMapping<TrueTypeFont>(ttf, false);
@@ -341,7 +343,9 @@ sealed class FontMapperImpl : IFontMapper {
     public FontMapping<IFontBoxFont> GetFontBoxFont(
         string baseFont,
         PDFontDescriptor fontDescriptor
-    ) {
+    ) => LookUp(() => SearchFontBoxFont(baseFont, fontDescriptor));
+
+    FontMapping<IFontBoxFont> SearchFontBoxFont(string baseFont, PDFontDescriptor fontDescriptor) {
         var font = FindFontBoxFont(baseFont);
         if (font != null) {
             return new FontMapping<IFontBoxFont>(font, false);
@@ -371,40 +375,65 @@ sealed class FontMapperImpl : IFontMapper {
         return null;
     }
 
-    IFontBoxFont FindFont(FontFormat format, string postScriptName) {
+    IFontBoxFont FindFont(FontFormat format, string postScriptName) =>
+        Checked(FindFontInfo(format, postScriptName))?.Font;
+
+    /// <summary>
+    /// Null if the disk cache was wrong about the font. All fonts have then been read again, and
+    /// <see cref="LookUp"/> repeats the search.
+    /// </summary>
+    FontInfo Checked(FontInfo info) {
+        if (this.fontProvider is FileSystemFontProvider files && !files.Check(info)) {
+            this.fontInfoByName = CreateFontInfoByName(files.FontInfo);
+            return null;
+        }
+        return info;
+    }
+
+    /// <summary>
+    /// Searches again if the fonts were read again meanwhile. Once is enough: that happens only once.
+    /// </summary>
+    T LookUp<T>(Func<T> search) {
+        _ = Provider;
+        var before = this.fontInfoByName;
+        var found = search();
+        return ReferenceEquals(before, this.fontInfoByName) ? found : search();
+    }
+
+    FontInfo FindFontInfo(FontFormat format, string postScriptName) {
         if (postScriptName == null) {
             return null;
         }
         _ = Provider;
         var info = GetFont(format, postScriptName);
         if (info != null) {
-            return info.Font;
+            return info;
         }
         info = GetFont(format, JavaCompat.ReplaceOrdinal(postScriptName, "-", ""));
         if (info != null) {
-            return info.Font;
+            return info;
         }
         foreach (var substituteName in GetSubstitutes(postScriptName)) {
             info = GetFont(format, substituteName);
             if (info != null) {
-                return info.Font;
+                return info;
             }
         }
         info = GetFont(format, JavaCompat.ReplaceOrdinal(postScriptName, ",", "-"));
         if (info != null) {
-            return info.Font;
+            return info;
         }
         if (postScriptName.Contains(",")) {
             postScriptName =
                 postScriptName.Substring(0, postScriptName.IndexOf(",", StringComparison.Ordinal));
             info = GetFont(format, postScriptName);
             if (info != null) {
-                return info.Font;
+                return info;
             }
         }
         info = GetFont(format, $"{postScriptName}-Regular");
         if (info != null) {
-            return info.Font;
+            return info;
         }
         return null;
     }
@@ -436,6 +465,12 @@ sealed class FontMapperImpl : IFontMapper {
         string baseFont,
         PDFontDescriptor fontDescriptor,
         PDCIDSystemInfo cidSystemInfo
+    ) => LookUp(() => SearchCIDFont(baseFont, fontDescriptor, cidSystemInfo));
+
+    CIDFontMapping SearchCIDFont(
+        string baseFont,
+        PDFontDescriptor fontDescriptor,
+        PDCIDSystemInfo cidSystemInfo
     ) {
         var otf1 = (OpenTypeFont)FindFont(FontFormat.Otf, baseFont);
         if (otf1 != null) {
@@ -452,17 +487,12 @@ sealed class FontMapperImpl : IFontMapper {
                 || collection == "Adobe-Japan1"
                 || collection == "Adobe-Korea1"
             ) {
-                var queue = GetFontMatches(fontDescriptor, cidSystemInfo);
-                var bestMatch = queue.Poll();
+                var bestMatch = Checked(GetFontMatches(fontDescriptor, cidSystemInfo).Poll()?.info);
                 if (bestMatch != null) {
                     if (LOG.IsEnabled(LogLevel.Debug)) {
-                        LOG.LogDebug(
-                            "Best match for '{BaseFont}': {Info}",
-                            baseFont,
-                            bestMatch.info
-                        );
+                        LOG.LogDebug("Best match for '{BaseFont}': {Info}", baseFont, bestMatch);
                     }
-                    var font = bestMatch.info.Font;
+                    var font = bestMatch.Font;
                     if (font is OpenTypeFont) {
                         return new CIDFontMapping((OpenTypeFont)font, (IFontBoxFont)null, true);
                     } else {

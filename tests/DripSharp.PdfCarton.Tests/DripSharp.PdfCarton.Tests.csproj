@@ -24,6 +24,9 @@
     <ProjectReference Include="../../src/DripSharp.PdfCarton.Preflight/DripSharp.PdfCarton.Preflight.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="../TestFontCache.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <None
       Update="Fixtures/cmyk-h2v1.jpg"
       TargetPath="Fixtures/cmyk-h2v1.jpg"

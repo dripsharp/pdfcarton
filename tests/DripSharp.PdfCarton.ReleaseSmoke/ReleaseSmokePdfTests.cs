@@ -160,6 +160,8 @@ static class FontCacheRegression {
             default: throw new ArgumentException(scenario);
         }
         try {
+            // TestFontCache sets it, and it comes before the properties.
+            PdfCartonSettings.FontCacheDirectory = null;
             var runtime = typeof(DripSharp.PdfCarton.IO.RandomAccessReadBuffer).Assembly.GetType(
                 "DripSharp.Runtime.JavaCompat",
                 true

@@ -142,7 +142,8 @@
     (let [missing (remove (comp (or kept {}) first) java-pdfs)
           fresh (when (seq missing)
                   (run-side "Java"
-                            #(vector "java" "-Djava.awt.headless=true" "-Xmx1500m" "-cp" (classpath)
+                            #(vector "java" "-Djava.awt.headless=true" "-Xmx1500m"
+                                     (font-cache! (str %1 "-fonts")) "-cp" (classpath)
                                      "CorpusOracle" %1 %2 java-pages seconds-per-pdf)
                             missing))
           java (merge kept fresh)

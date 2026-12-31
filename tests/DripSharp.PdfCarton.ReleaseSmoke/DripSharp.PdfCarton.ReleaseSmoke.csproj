@@ -23,6 +23,9 @@
     <ProjectReference Include="../../src/DripSharp.PdfCarton.Preflight/DripSharp.PdfCarton.Preflight.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="../TestFontCache.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <None
       Update="Fixtures/metadata.xmp"
       TargetPath="Fixtures/metadata.xmp"

@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Security;
 using System.Text;
 using DripSharp.PdfCarton.Fonts;
 using DripSharp.PdfCarton.Fonts.Ttf;
@@ -28,9 +27,22 @@ sealed class FileSystemFontProvider : FontProvider {
 
     const string CHECKSUM_PLACEHOLDER = "-";
 
-    readonly IList<FSFontInfo> fontInfoList;
+    // Enough for about 100,000 fonts. The file of a computer with 433 fonts has 51 KB.
+    const int MaxDiskCacheBytes = 16_000_000;
+
+    // Only the disk cache uses the checksums, and they take most of the time of a scan.
+    readonly bool skipChecksums = SKIP_CHECKSUMS;
+
+    IList<FSFontInfo> fontInfoList;
 
     readonly FontCache cache = null;
+
+    readonly object cacheCheckLock = new object();
+
+    // The font files that were compared with what the disk cache says about them.
+    readonly ISet<string> checkedFiles = new HashSet<string>();
+
+    bool cacheRejected;
 
     internal class FSFontInfo : FontInfo {
         internal readonly string postScriptName = null;
@@ -58,6 +70,9 @@ sealed class FileSystemFontProvider : FontProvider {
         internal readonly string hash = null;
 
         internal readonly long lastModified = default;
+
+        /// <summary>Whether this comes from the disk cache, not from the font file.</summary>
+        internal bool FromDiskCache { get; init; }
 
         internal FSFontInfo(
             JavaFile file,
@@ -230,7 +245,7 @@ sealed class FileSystemFontProvider : FontProvider {
     FSFontInfo CreateFSIgnored(JavaFile file, FontFormat format, string postScriptName) {
         string hash;
         try {
-            hash = SKIP_CHECKSUMS
+            hash = this.skipChecksums
                 ? CHECKSUM_PLACEHOLDER
                 : ComputeHash(JavaCompat.OpenInputStream(JavaCompat.FileToPath(file)));
         } catch (IOException) {
@@ -254,9 +269,70 @@ sealed class FileSystemFontProvider : FontProvider {
     }
 
     internal FileSystemFontProvider(FontCache cache) {
-        this.fontInfoList = new List<FSFontInfo>();
-
         this.cache = cache;
+        this.skipChecksums = SKIP_CHECKSUMS || !PdfCartonSettings.UseFontCache;
+        // What is found is kept for all documents, so the time of one page must not cut it short.
+        using var suspension = PageBudget.Suspend();
+        FindFonts(true);
+    }
+
+    /// <summary>Reads only one file, to compare it with the disk cache.</summary>
+    FileSystemFontProvider(JavaFile file) {
+        this.skipChecksums = true;
+        this.fontInfoList = new List<FSFontInfo>();
+        ScanFonts(new[] { file });
+    }
+
+    /// <summary>
+    /// Whether <paramref name="info"/> can be used. Anyone who can write the disk cache can give a font
+    /// the name of another one, so the first time a font file is used, it is compared with what the cache
+    /// says about it. If they differ, this scans all fonts, replaces the cache and returns false. The
+    /// caller then has to look in <see cref="FontInfo"/> again. That happens at most once, because what
+    /// a scan finds is not checked.
+    /// </summary>
+    internal bool Check(FontInfo info) {
+        if (info is not FSFontInfo { FromDiskCache: true } cached) {
+            return true;
+        }
+        lock (this.cacheCheckLock) {
+            if (this.cacheRejected) {
+                return false;
+            }
+            var path = JavaCompat.FileGetAbsolutePath(cached.file);
+            if (!this.checkedFiles.Add(path)) {
+                return true;
+            }
+            using var suspension = PageBudget.Suspend();
+            var said = new List<FSFontInfo>();
+            foreach (var other in this.fontInfoList) {
+                if (JavaCompat.FileGetAbsolutePath(other.file) == path) {
+                    said.Add(other);
+                }
+            }
+            if (Describe(said) == Describe(new FileSystemFontProvider(cached.file).fontInfoList)) {
+                return true;
+            }
+            LOG.LogWarning(
+                "The font cache is wrong about {FontFile}, will be re-built",
+                JavaCompat.FileGetAbsolutePath(cached.file)
+            );
+            this.cacheRejected = true;
+            FindFonts(false);
+            return false;
+        }
+    }
+
+    string Describe(IEnumerable<FSFontInfo> infos) {
+        var writer = new StringWriter();
+        foreach (var info in infos) {
+            WriteFontDescription(writer, info);
+            writer.WriteLine();
+        }
+        return writer.ToString();
+    }
+
+    void FindFonts(bool readDiskCache) {
+        this.fontInfoList = new List<FSFontInfo>();
         try {
             if (LOG.IsEnabled(LogLevel.Trace)) {
                 LOG.LogTrace("Will search the local system for fonts");
@@ -271,15 +347,20 @@ sealed class FileSystemFontProvider : FontProvider {
                 LOG.LogTrace("Found {Files} fonts on the local system", files.Count);
             }
             if (files.Count > 0) {
-                var cachedInfos = LoadDiskCache(files);
+                var diskCacheFile = DiskCacheFile;
+                var cachedInfos = readDiskCache && diskCacheFile != null
+                    ? LoadDiskCache(diskCacheFile, files)
+                    : null;
                 if (cachedInfos != null && cachedInfos.Count > 0) {
                     JavaCompat.AddAll(this.fontInfoList, cachedInfos);
                 } else {
-                    LOG.LogInformation("Building on-disk font cache, this may take a while");
+                    LOG.LogInformation("Reading the fonts of the system, this may take a while");
                     ScanFonts(files);
-                    SaveDiskCache();
+                    if (diskCacheFile != null) {
+                        SaveDiskCache(diskCacheFile);
+                    }
                     LOG.LogInformation(
-                        "Finished building on-disk font cache, found {FontInfoList} fonts",
+                        "Finished reading the fonts of the system, found {FontInfoList} fonts",
                         this.fontInfoList.Count
                     );
                 }
@@ -310,8 +391,23 @@ sealed class FileSystemFontProvider : FontProvider {
         }
     }
 
+    /// <summary>Null when there is to be no disk cache.</summary>
     JavaFile DiskCacheFile {
         get {
+            if (!PdfCartonSettings.UseFontCache) {
+                return null;
+            }
+            var chosen = PdfCartonSettings.FontCacheDirectory;
+            if (chosen != null) {
+                if (IsBadPath(chosen)) {
+                    LOG.LogWarning(
+                        "There is no font cache, because {Directory} is not a directory that can be written to",
+                        chosen
+                    );
+                    return null;
+                }
+                return JavaCompat.NewJavaFile(chosen, ".pdfbox.cache");
+            }
             var path = JavaCompat.GetProperty("pdfbox.fontcache");
             if (IsBadPath(path)) {
                 path = JavaCompat.GetProperty("user.home");
@@ -329,25 +425,20 @@ sealed class FileSystemFontProvider : FontProvider {
             || !JavaCompat.FileCanWrite(JavaCompat.NewJavaFile(path));
     }
 
-    void SaveDiskCache() {
+    void SaveDiskCache(JavaFile file) {
         try {
-            var file = DiskCacheFile;
-            try {
-                using (TextWriter writer = new StreamWriter(
-                    JavaCompat.OpenFileOutput(file),
-                    JavaStandardCharsets.UTF8
-                )) {
-                    foreach (var fontInfo in this.fontInfoList) {
-                        WriteFontInfo(writer, fontInfo);
-                    }
+            using (TextWriter writer =
+                new StreamWriter(JavaCompat.OpenFileOutput(file), JavaStandardCharsets.UTF8)
+            ) {
+                foreach (var fontInfo in this.fontInfoList) {
+                    WriteFontInfo(writer, fontInfo);
                 }
-            } catch (IOException e) {
-                LOG.LogWarning(e, "Could not write to font cache");
-                LOG.LogWarning("Installed fonts information will have to be reloaded for each start");
-                LOG.LogWarning("You can assign a directory to the 'pdfbox.fontcache' property");
             }
-        } catch (SecurityException e) {
-            LOG.LogDebug(e, "Couldn't create writer for font cache file");
+        } catch (Exception e) {
+            // The fonts are known, so this must not end their only initialization.
+            LOG.LogWarning(e, "Could not write to font cache");
+            LOG.LogWarning("Installed fonts information will have to be reloaded for each start");
+            LOG.LogWarning("You can assign a directory to PdfCartonSettings.FontCacheDirectory");
         }
     }
 
@@ -362,6 +453,15 @@ sealed class FileSystemFontProvider : FontProvider {
     };
 
     void WriteFontInfo(TextWriter writer, FSFontInfo fontInfo) {
+        WriteFontDescription(writer, fontInfo);
+        writer.Write("|");
+        writer.Write(fontInfo.hash);
+        writer.Write("|");
+        writer.Write(JavaCompat.StringValueOf(JavaCompat.FileLastModified(fontInfo.file)));
+        writer.WriteLine();
+    }
+
+    void WriteFontDescription(TextWriter writer, FSFontInfo fontInfo) {
         writer.Write(JavaCompat.StringTrim(fontInfo.postScriptName));
         writer.Write("|");
         writer.Write(ToCacheName(fontInfo.format));
@@ -400,165 +500,148 @@ sealed class FileSystemFontProvider : FontProvider {
         }
         writer.Write("|");
         writer.Write(JavaCompat.FileGetAbsolutePath(fontInfo.file));
-        writer.Write("|");
-        writer.Write(fontInfo.hash);
-        writer.Write("|");
-        writer.Write(JavaCompat.StringValueOf(JavaCompat.FileLastModified(fontInfo.file)));
-        writer.WriteLine();
     }
 
-    IList<FSFontInfo> LoadDiskCache(IList<JavaFile> files) {
-        ISet<string> pending = new HashSet<string>();
-        foreach (var file in files) {
-            pending.Add(JavaCompat.FileGetAbsolutePath(file));
+    /// <summary>
+    /// The fonts in the disk cache, or null if it has to be built again: it is damaged, or a font file
+    /// is new or has changed. Nothing may be thrown because of what is in the file. This runs in the
+    /// initializer of a static field, and if that fails, the process can use no system fonts at all.
+    /// </summary>
+    IList<FSFontInfo> LoadDiskCache(JavaFile diskCacheFile, IList<JavaFile> files) {
+        if (!JavaCompat.FileExists(diskCacheFile)) {
+            return null;
         }
-        IList<FSFontInfo> results = new List<FSFontInfo>();
-        JavaFile diskCacheFile = null;
-        bool fileExists = false;
         try {
-            diskCacheFile = DiskCacheFile;
-            fileExists = JavaCompat.FileExists(diskCacheFile);
-        } catch (SecurityException e) {
-            LOG.LogDebug(e, "Error checking for file existence");
-        }
-        if (fileExists) {
-            try {
-                using (TextReader reader = new StreamReader(
-                    JavaCompat.OpenFileInput(diskCacheFile),
-                    JavaStandardCharsets.UTF8
-                )) {
-                    JavaFile lastFile = null;
-                    string lastHash = null;
-                    string line;
-                    while ((line = reader.ReadLine()) != null) {
-                        var parts = JavaCompat.StringSplit(line, "\\|", 12);
-                        if (parts.Length < 10) {
-                            LOG.LogWarning(
-                                "Incorrect line '{Line}' in font disk cache is skipped",
-                                line
-                            );
-                            continue;
-                        }
-                        string postScriptName;
-                        CIDSystemInfo cidSystemInfo = null;
-                        int usWeightClass = -1;
-                        int sFamilyClass = -1;
-                        int ulCodePageRange1;
-                        int ulCodePageRange2;
-                        int macStyle = -1;
-                        byte[] panose = null;
-                        JavaFile fontFile;
-                        string hash = "";
-                        long lastModified = 0;
-                        postScriptName = parts[0];
-                        var format = ParseCacheName(parts[1]);
-                        if (parts[2].Length > 0) {
-                            var ros = JavaCompat.StringSplit(parts[2], "-", 0);
-                            cidSystemInfo =
-                                new CIDSystemInfo(ros[0], ros[1], JavaCompat.ParseInt(ros[2], 10));
-                        }
-                        if (parts[3].Length > 0) {
-                            usWeightClass = (int)JavaCompat.ParseLong(parts[3], 16);
-                        }
-                        if (parts[4].Length > 0) {
-                            sFamilyClass = (int)JavaCompat.ParseLong(parts[4], 16);
-                        }
-                        ulCodePageRange1 = (int)JavaCompat.ParseLong(parts[5], 16);
-                        ulCodePageRange2 = (int)JavaCompat.ParseLong(parts[6], 16);
-                        if (parts[7].Length > 0) {
-                            macStyle = (int)JavaCompat.ParseLong(parts[7], 16);
-                        }
-                        if (parts[8].Length > 0) {
-                            panose = new byte[10];
-                            for (int i = 0; i < 10; i++) {
-                                var str = JavaCompat.StringSubstring(parts[8], i * 2, i * 2 + 2);
-                                var b = JavaCompat.ParseInt(str, 16);
-                                panose[i] = (byte)(b & 255);
-                            }
-                        }
-                        fontFile = JavaCompat.NewJavaFile(parts[9]);
-                        if (parts.Length >= 12 && parts[10].Length != 0 && parts[11].Length != 0) {
-                            hash = parts[10];
-                            lastModified = JavaCompat.ParseLong(parts[11]);
-                        }
-                        if (JavaCompat.FileExists(fontFile)) {
-                            var keep = JavaCompat.FileLastModified(fontFile) == lastModified;
-                            if (!keep && !SKIP_CHECKSUMS) {
-                                string newHash;
-                                if (hash == lastHash && JavaCompat.FileEquals(fontFile, lastFile)) {
-                                    newHash = lastHash;
-                                } else {
-                                    try {
-                                        newHash = ComputeHash(
-                                            JavaCompat.OpenInputStream(JavaCompat.FileToPath(fontFile))
-                                        );
-                                        lastFile = fontFile;
-                                        lastHash = newHash;
-                                    } catch (IOException ex) {
-                                        LOG.LogDebug(
-                                            ex,
-                                            "Error reading font file {FontFile}",
-                                            JavaCompat.FileGetAbsolutePath(fontFile)
-                                        );
-                                        newHash = "<err>";
-                                    }
-                                }
-                                if (hash == newHash) {
-                                    keep = true;
-                                    lastModified = JavaCompat.FileLastModified(fontFile);
-                                }
-                            }
-                            if (keep) {
-                                var info = new FSFontInfo(
-                                    fontFile,
-                                    format,
-                                    postScriptName,
-                                    cidSystemInfo,
-                                    usWeightClass,
-                                    sFamilyClass,
-                                    ulCodePageRange1,
-                                    ulCodePageRange2,
-                                    macStyle,
-                                    panose,
-                                    this,
-                                    hash,
-                                    lastModified
-                                );
-                                results.Add(info);
-                            } else {
-                                LOG.LogDebug(
-                                    "Font file {FontFile} is different",
-                                    JavaCompat.FileGetAbsolutePath(fontFile)
-                                );
-                                continue;
-                            }
-                        } else {
-                            LOG.LogDebug(
-                                "Font file {FontFile} not found, skipped",
-                                JavaCompat.FileGetAbsolutePath(fontFile)
-                            );
-                        }
-                        pending.Remove(JavaCompat.FileGetAbsolutePath(fontFile));
-                    }
+            var known = new Dictionary<string, JavaFile>();
+            foreach (var file in files) {
+                known[JavaCompat.FileGetAbsolutePath(file)] = file;
+            }
+            var pending = new HashSet<string>(known.Keys);
+            var newHashes = new Dictionary<string, string>();
+            var results = new List<FSFontInfo>();
+            using var reader = new StringReader(ReadDiskCache(diskCacheFile));
+            string line;
+            while ((line = reader.ReadLine()) != null) {
+                var info = ParseFontInfo(line, known, newHashes);
+                if (info != null) {
+                    results.Add(info);
+                    pending.Remove(JavaCompat.FileGetAbsolutePath(info.file));
                 }
-            } catch (IOException e) {
-                LOG.LogWarning(e, "Error loading font cache, will be re-built");
+            }
+            if (pending.Count > 0) {
+                LOG.LogInformation(
+                    "{PendingCount} new font files found, font cache will be re-built",
+                    pending.Count
+                );
+                return null;
+            }
+            return results;
+        } catch (Exception e) {
+            LOG.LogWarning(e, "Error loading font cache, will be re-built");
+            return null;
+        }
+    }
+
+    static string ReadDiskCache(JavaFile diskCacheFile) {
+        using var input = JavaCompat.OpenFileInput(diskCacheFile);
+        using var bytes = new MemoryStream();
+        var buffer = new byte[81920];
+        int count;
+        while ((count = input.Read(buffer, 0, buffer.Length)) > 0) {
+            bytes.Write(buffer, 0, count);
+            if (bytes.Length > MaxDiskCacheBytes) {
+                throw new IOException($"Font cache has more than {MaxDiskCacheBytes} bytes.");
+            }
+        }
+        return JavaStandardCharsets.UTF8.GetString(bytes.GetBuffer(), 0, (int)bytes.Length);
+    }
+
+    /// <summary>
+    /// Reads a line of the disk cache. Null if its font file was not found on the system, or has changed.
+    /// </summary>
+    FSFontInfo ParseFontInfo(
+        string line,
+        IDictionary<string, JavaFile> known,
+        IDictionary<string, string> newHashes
+    ) {
+        var parts = JavaCompat.StringSplit(line, "\\|", 12);
+        if (parts.Length < 10) {
+            throw new IOException($"Incorrect line '{line}' in font disk cache");
+        }
+        var format = ParseCacheName(parts[1]);
+        CIDSystemInfo cidSystemInfo = null;
+        if (parts[2].Length > 0) {
+            var ros = JavaCompat.StringSplit(parts[2], "-", 0);
+            cidSystemInfo = new CIDSystemInfo(ros[0], ros[1], JavaCompat.ParseInt(ros[2], 10));
+        }
+        int usWeightClass = parts[3].Length > 0 ? (int)JavaCompat.ParseLong(parts[3], 16) : -1;
+        int sFamilyClass = parts[4].Length > 0 ? (int)JavaCompat.ParseLong(parts[4], 16) : -1;
+        int ulCodePageRange1 = (int)JavaCompat.ParseLong(parts[5], 16);
+        int ulCodePageRange2 = (int)JavaCompat.ParseLong(parts[6], 16);
+        int macStyle = parts[7].Length > 0 ? (int)JavaCompat.ParseLong(parts[7], 16) : -1;
+        byte[] panose = null;
+        if (parts[8].Length > 0) {
+            panose = new byte[10];
+            for (int i = 0; i < 10; i++) {
+                var str = JavaCompat.StringSubstring(parts[8], i * 2, i * 2 + 2);
+                panose[i] = (byte)(JavaCompat.ParseInt(str, 16) & 255);
+            }
+        }
+        string hash = "";
+        long lastModified = 0;
+        if (parts.Length >= 12 && parts[10].Length != 0 && parts[11].Length != 0) {
+            hash = parts[10];
+            lastModified = JavaCompat.ParseLong(parts[11]);
+        }
+        // The cache must not decide which files are opened. PDFBox accepts any file that exists.
+        var path = JavaCompat.FileGetAbsolutePath(JavaCompat.NewJavaFile(parts[9]));
+        if (!known.TryGetValue(path, out var fontFile)) {
+            LOG.LogDebug("Font file {FontFile} not found, skipped", path);
+            return null;
+        }
+        var modified = JavaCompat.FileLastModified(fontFile);
+        if (modified != lastModified) {
+            if (SKIP_CHECKSUMS || hash != HashOnce(fontFile, path, newHashes)) {
+                LOG.LogDebug("Font file {FontFile} is different", path);
                 return null;
             }
         }
-        if (pending.Count > 0) {
-            LOG.LogInformation(
-                "{PendingCount} new font files found, font cache will be re-built",
-                pending.Count
-            );
-            return null;
+        return new FSFontInfo(
+            fontFile,
+            format,
+            parts[0],
+            cidSystemInfo,
+            usWeightClass,
+            sFamilyClass,
+            ulCodePageRange1,
+            ulCodePageRange2,
+            macStyle,
+            panose,
+            this,
+            hash,
+            modified
+        ) {
+            FromDiskCache = true,
+        };
+    }
+
+    // Any number of lines can name the same file, which can have many megabytes.
+    static string HashOnce(JavaFile file, string path, IDictionary<string, string> hashes) {
+        if (!hashes.TryGetValue(path, out var hash)) {
+            try {
+                hash = ComputeHash(JavaCompat.OpenInputStream(JavaCompat.FileToPath(file)));
+            } catch (IOException ex) {
+                LOG.LogDebug(ex, "Error reading font file {FontFile}", path);
+                hash = "<err>";
+            }
+            hashes[path] = hash;
         }
-        return results;
+        return hash;
     }
 
     void AddTrueTypeCollection(JavaFile ttcFile) {
         try {
-            string hash = SKIP_CHECKSUMS
+            string hash = this.skipChecksums
                 ? CHECKSUM_PLACEHOLDER
                 : ComputeHash(JavaCompat.OpenInputStream(JavaCompat.FileToPath(ttcFile)));
             TrueTypeCollection.ProcessAllFontHeaders(
@@ -579,7 +662,7 @@ sealed class FileSystemFontProvider : FontProvider {
             AddTrueTypeFontImpl(
                 headers,
                 ttfFile,
-                SKIP_CHECKSUMS
+                this.skipChecksums
                     ? CHECKSUM_PLACEHOLDER
                     : ComputeHash(JavaCompat.OpenInputStream(JavaCompat.FileToPath(ttfFile)))
             );
@@ -703,7 +786,7 @@ sealed class FileSystemFontProvider : FontProvider {
                     );
                     return;
                 }
-                string hash = SKIP_CHECKSUMS
+                string hash = this.skipChecksums
                     ? CHECKSUM_PLACEHOLDER
                     : ComputeHash(JavaCompat.OpenInputStream(JavaCompat.FileToPath(pfbFile)));
                 this.fontInfoList.Add(

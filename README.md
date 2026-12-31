@@ -113,6 +113,23 @@ What the limits do not cover:
 
 For files from strangers, the safest place is still a separate process with a memory limit, which you can end when it takes too long.
 
+## System fonts
+
+A PDF can use a font without containing it. PdfCarton then looks for that font, or a similar one, among the fonts of the system. The first time a process needs this, it looks through the font directories of the system and of the user, and reads the names and properties of every font there. With the cache described below it also computes a checksum of each file. On a PC with 433 fonts this took about a second.
+
+To avoid that the next time, it writes what it found to a file named `.pdfbox.cache`. By default this file is in the profile of the user the process runs as, or in the temporary directory if the profile cannot be written to. Java PDFBox uses the same file. You can put it elsewhere, or turn it off:
+
+```csharp
+PdfCartonSettings.FontCacheDirectory = "/var/lib/myapp"; // must exist; null, the default, is the user's profile
+PdfCartonSettings.UseFontCache = false;                  // no file; every process reads the fonts again, without checksums
+```
+
+Set these before you open a document, because the fonts are only looked up once in a process. If the directory you choose does not exist or cannot be written to, there is no cache, and a warning is logged.
+
+- The time counts towards `MaxPageTime` of the page that needs the fonts first. The search itself is never cut short, but that page can end with an `IOException` if it takes too long. To do the search when your application starts, call `FontMappers.Instance.GetFontBoxFont("Helvetica", null)`.
+- A cache file that is damaged is ignored and written again. So is one that is wrong about a font that a document uses: each font file is compared with it before its first use. Unlike in Java PDFBox, the file cannot make PdfCarton open anything that is not in a font directory.
+- Someone who can write the file can still hide a font, so that documents get a similar one instead. On Linux, the temporary directory is often shared by all users. If the user your server runs as has no profile it can write to, choose a directory or turn the cache off.
+
 ## Many threads
 
 You can work on several documents at once, with one thread per document. If you do, turn on the server garbage collector in your application's project file:

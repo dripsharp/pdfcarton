@@ -89,6 +89,11 @@
 
 (defn classpath [] (str lib fs/file-separator "*" fs/path-separator classes))
 
+(defn font-cache!
+  "Java writes its list of fonts here, not to the user's home folder. For .NET see TestFontCache.cs."
+  [dir]
+  (str "-Dpdfbox.fontcache=" (fs/create-dirs dir)))
+
 (defn build! []
   (println "Building")
   (let [dotnet (future (sh! {} "dotnet" "build" "JavaParity.slnx" "-c" "Release" "-nologo" "-v:q"))
@@ -160,7 +165,8 @@
       (fs/delete-tree work {:force true})
       (run! #(fs/create-dirs (fs/path work %)) ["java" "dotnet" "exchange"])
       (when exchange? (dotnet "--write-only"))
-      (apply sh! env "java" "-Djava.awt.headless=true" "-cp" (classpath) oracle (command "java"))
+      (apply sh! env "java" "-Djava.awt.headless=true" (font-cache! (fs/path work "java-fonts"))
+             "-cp" (classpath) oracle (command "java"))
       (dotnet)
       (let [java (read-rows (fs/path work "java/rows.tsv"))
             net (read-rows (fs/path work "dotnet/rows.tsv"))

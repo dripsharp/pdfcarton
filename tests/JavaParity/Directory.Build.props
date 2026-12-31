@@ -13,6 +13,7 @@
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)../TestFontCache.cs" />
     <!-- Preflight brings in the other four libraries. -->
     <ProjectReference Include="$(MSBuildThisFileDirectory)../../src/DripSharp.PdfCarton.Preflight/DripSharp.PdfCarton.Preflight.csproj" />
   </ItemGroup>
