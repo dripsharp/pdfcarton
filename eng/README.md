@@ -49,20 +49,33 @@ inventory, the single-package-reference consumer and isolated source
 configuration, fail-closed symbol and metadata inventories, and fatal
 restore/build/run failures.
 
-## Required Windows package handoff
+## Publishing a release
 
-The NuGet workflow defaults to prepare-only. It uploads the verified package
-pair and `SHA256SUMS` without publishing. From the authoritative DripSharp source
-checkout, run `python3 scripts/verify-pdfcarton-windows.py verify-prepared
---run-id ID --version VERSION --commit FULL_SHA` to test that exact artifact on
-the configured personal Windows host. When publication is owner-authorized,
-use `publish-prepared` with the same arguments: it reruns the candidate gate,
-checks current release prerequisites and dispatches publication with the tested
-checksum identity. Do not dispatch publish mode around this command.
+A release is made from a tag, so `master` can change in the meantime. The tag
+is `v` and the `<Version>` in `src/Directory.Build.props`, and its commit must
+have the current release workflow, because GitHub uses the workflow of the tag.
 
-Publish mode accepts only the successful prepare-only run for the same master
-commit and verifies the supplied SHA256 of its checksum list before pushing the
-existing artifact. It does not regenerate, rebuild or repack. Follow actual
-configured environment protection rules. After indexing, the source checkout's
-`published --version VERSION --commit FULL_SHA` command must restore and execute
-from NuGet.org on Windows before reporting release verification complete.
+1. Set the version, add `eng/release-notes/<version>.md`, and merge both.
+2. Create the GitHub release, which also creates the tag:
+
+   ```sh
+   gh release create v<version> --target <full-commit-sha> --prerelease --generate-notes
+   ```
+
+3. Prepare the packages. This verifies the tag in reduced mode, packs it, and
+   keeps the package pair and `SHA256SUMS` for 14 days. It publishes nothing:
+
+   ```sh
+   gh workflow run nuget-release.yml --ref v<version> -f mode=prepare
+   ```
+
+4. Publish the packages of that run:
+
+   ```sh
+   gh workflow run nuget-release.yml --ref v<version> -f mode=publish -f prepare_run_id=<run-id>
+   ```
+
+Publish mode accepts only a successful prepare run of the same tag and commit,
+so a tag that has moved must be prepared again. It does not rebuild or repack.
+It checks the packages against `SHA256SUMS`, attaches them to the GitHub
+release, and pushes them to nuget.org, where a version cannot be replaced.
