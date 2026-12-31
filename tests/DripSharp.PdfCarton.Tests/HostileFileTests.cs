@@ -3001,6 +3001,245 @@ public sealed class HostileFileTests : IDisposable {
         );
     }
 
+    // Each field lists the next one twice, or all fields list the same kids.
+    [Theory]
+    [InlineData("fields that list the next one twice", 1)]
+    [InlineData("parents that share their kids", 2_000)]
+    [InlineData("fields that share their widgets", 2_000)]
+    [InlineData("a field listed over and over", 1)]
+    public void PreflightLooksAtEachFieldOnce(string attack, int widgets) {
+        const int count = 2_000;
+        var pdf = attack switch {
+            "fields that list the next one twice" => FormFile(
+                "5 0 R",
+                Doubled(
+                    40,
+                    5,
+                    next => Bytes(next == 0 ? "<</T(a)/FT/Tx>>" : $"<</T(a)/Kids[{next} 0 R {next} 0 R]>>")
+                )
+            ),
+            "parents that share their kids" => FormFile(
+                Fields(count, "/Kids 5 0 R"),
+                Bytes($"[{Fields(count, "")}]")
+            ),
+            "fields that share their widgets" => FormFile(
+                Fields(count, "/Kids 5 0 R"),
+                Bytes($"[{Repeat("<</Subtype/Widget>>", count)}]")
+            ),
+            _ => FormFile(
+                Repeat("5 0 R ", count),
+                Bytes($"<</T(p)/Kids[{Repeat("6 0 R ", count)}]>>"),
+                Bytes("<</T(a)/FT/Tx>>")
+            ),
+        };
+
+        Within(
+            Seconds,
+            () => {
+                var result = PreflightForm(pdf, 100_000);
+                Assert.False(result.IsValid);
+                // PDFBox looks at each widget of a field twice.
+                Assert.Equal(
+                    2 * widgets,
+                    result.ErrorsList.Count(error => error.Details.Contains("lacks an appearance"))
+                );
+            }
+        );
+    }
+
+    // The first two ran out of stack. The last two are odd, but PDFBox has nothing against them.
+    [Theory]
+    [InlineData("5 0 R", "<</T(a)/Kids[6 0 R]>>", "<</T(b)/Kids[5 0 R]>>", false)]
+    [InlineData("5 0 R", "<</T(a)/Kids 7 0 R>>", "<</T(b)/Kids 7 0 R>>", false)]
+    [InlineData("5 0 R 6 0 R", "<</T(a)/Kids[8 0 R]>>", "<</T(b)/Kids[8 0 R]>>", true)]
+    [InlineData("5 0 R", "<</T(a)/Kids[5 0 R 6 0 R]>>", "<</T(b)/Kids[8 0 R]>>", true)]
+    public void PreflightReportsAFieldBelowItself(
+        string fields,
+        string first,
+        string second,
+        bool isAllowed
+    ) {
+        var pdf = FormFile(
+            fields,
+            Bytes(first),
+            Bytes(second),
+            Bytes("[5 0 R 6 0 R]"),
+            Bytes("<</T(c)/FT/Tx/Type/Annot/Subtype/Widget/Rect[0 0 9 9]/F 4/AP<</N 9 0 R>>>>"),
+            Stream(Form + "/Resources<<>>", [])
+        );
+        Within(
+            Seconds,
+            () => {
+                // The parser always reports the header of these files.
+                var errors = PreflightForm(pdf, 100).ErrorsList
+                    .Where(error => error.ErrorCode != PreflightConstants.ErrorSyntaxHeader)
+                    .ToList();
+                if (isAllowed) {
+                    Assert.Empty(errors);
+                } else {
+                    var error = Assert.Single(errors);
+                    Assert.Contains("own descendants", error.Details);
+                    Assert.False(error.IsWarning);
+                }
+            }
+        );
+    }
+
+    // The form has 6 errors for each of the 10 fields, and the header of the file has one.
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(60)]
+    [InlineData(61)]
+    [InlineData(62)]
+    public void PreflightKeepsNoMoreErrorsThanTheLimit(int limit) {
+        var result = PreflightForm(FormFile(Fields(10, "")), limit);
+
+        Assert.False(result.IsValid);
+        Assert.Equal(Math.Min(limit, 61), result.ErrorsList.Count);
+        Assert.Equal(
+            limit is > 0 and < 61 ? 1 : 0,
+            result.ErrorsList.Count(error => error.Details.Contains($"Over {limit} errors"))
+        );
+    }
+
+    // The parser finds these errors, before there is a document to add them to.
+    [Theory]
+    [InlineData(0)]
+    [InlineData(10)]
+    [InlineData(1_000)]
+    public void PreflightKeepsNoMoreErrorsOfTheParserThanTheLimit(int limit) {
+        var pdf =
+            FormFile("", [.. Enumerable.Repeat(Bytes("<</Length 1>>\nstream\nabcendstream"), 50)]);
+        var result = PreflightForm(pdf, limit);
+
+        Assert.False(result.IsValid);
+        Assert.InRange(result.ErrorsList.Count, Math.Min(limit, 50), limit);
+        Assert.Equal(
+            limit == 10,
+            result.ErrorsList.Any(error => error.Details.Contains("Over 10 errors"))
+        );
+    }
+
+    [Theory]
+    [InlineData(4, true)]
+    [InlineData(100, false)]
+    public void PreflightSkipsTheOtherPagesOnceThereAreTooManyErrors(int limit, bool skips) {
+        using var document = new PDDocument();
+        for (var i = 0; i < 3; i++) {
+            var page = new PDPage();
+            var annotations = new COSArray();
+            for (var j = 0; j < 5; j++) {
+                var movie = new COSDictionary();
+                movie.SetName(COSName.Subtype, "Movie");
+                annotations.Add(movie);
+            }
+            page.COSObject.SetItem(COSName.Annots, annotations);
+            document.AddPage(page);
+        }
+        using var saved = new MemoryStream();
+        document.Save(saved, CompressParameters.NoCompression);
+
+        var configuration = PreflightConfiguration.CreatePdfA1BConfiguration();
+        configuration.MaxErrors = limit;
+        var result = Preflight(saved.ToArray(), configuration);
+
+        Assert.False(result.IsValid);
+        Assert.Equal(skips, result.ErrorsList.All(error => error.PageNumber is null or 0));
+        Assert.Equal(
+            skips,
+            result.ErrorsList[^1].Details.Contains("page tree validation process aborted")
+        );
+        Assert.InRange(result.ErrorsList.Count, 1, limit);
+    }
+
+    // Each Type 3 font has an error for each name of an invalid font in the resources they share.
+    [Fact]
+    public void PreflightLimitsTheErrorsOfType3Fonts() {
+        const int fonts = 5;
+        const int names = 100;
+        const int limit = 20;
+        var type3 = "<</Type/Font/Subtype/Type3/FontBBox[0 0 9 9]/FontMatrix[1 0 0 1 0 0]/FirstChar 97/LastChar 97"
+            + "/Widths[0]/Encoding<</Type/Encoding/Differences[97/a]>>/CharProcs<<>>/Resources 5 0 R>>";
+        var pdf = Pdf(
+            $"/MediaBox[0 0 9 9]/Resources<</Font<<{string.Concat(Enumerable.Range(0, fonts).Select(i => $"/F{i} {i + 7} 0 R"))}>>>>",
+            "4 0 R",
+            [
+                Stream("", Bytes("BT /F0 1 Tf (a) Tj ET")),
+                Bytes($"<</Font<<{string.Concat(Enumerable.Range(0, names).Select(i => $"/G{i} 6 0 R"))}>>>>"),
+                Bytes("<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"),
+                .. Enumerable.Repeat(Bytes(type3), fonts),
+            ]
+        );
+        var configuration = PreflightConfiguration.CreatePdfA1BConfiguration();
+        configuration.MaxErrors = limit;
+        using var input = new RandomAccessReadBuffer(pdf);
+        using var document =
+            (PreflightDocument)new PreflightParser(input).Parse(Format.PdfA1b, configuration);
+        var result = document.Validate();
+
+        Assert.False(result.IsValid);
+        Assert.InRange(result.ErrorsList.Count, 1, limit);
+        var containers = document.GetPage(0).Resources.COSObject.GetCOSDictionary(COSName.Font);
+        var kept = containers
+            .KeySet()
+            .Select(name => document.Context.GetFontContainer(containers.GetCOSDictionary(name)))
+            .Select(container => {
+                Assert.False(container.IsValid);
+                return container.AllErrors.Count(error => error.Details.Contains("invalid font"));
+            })
+            .Sum();
+        Assert.InRange(kept, fonts, limit + fonts);
+    }
+
+    [Fact]
+    public void ErrorsThatAreLeftOutStillCount() {
+        var configuration = new PreflightConfiguration { MaxErrors = 3 };
+        var result = new ValidationResult(true, configuration);
+        static ValidationResult.ValidationError Error(string details, bool isWarning) =>
+            new("1", details) { IsWarning = isWarning };
+
+        for (var i = 0; i < 5; i++) {
+            result.AddError(Error($"warning {i}", true));
+        }
+        Assert.True(result.IsValid);
+        Assert.All(result.ErrorsList, error => Assert.True(error.IsWarning));
+
+        result.AddError(Error("error", false));
+        Assert.False(result.IsValid);
+        Assert.False(result.ErrorsList[^1].IsWarning);
+        Assert.Equal(3, result.ErrorsList.Count);
+        Assert.Equal(6, result.ErrorCount);
+
+        var merged = new ValidationResult(true, configuration);
+        merged.MergeResult(result);
+        merged.AddError(Error("another", false));
+        Assert.False(merged.IsValid);
+        Assert.Equal(3, merged.ErrorsList.Count);
+        Assert.Equal(7, merged.ErrorCount);
+        Assert.Contains("warning 1", merged.ErrorsList[1].Details);
+        Assert.Contains("Over 3 errors", merged.ErrorsList[2].Details);
+    }
+
+    /// <summary>What preflight says about the form alone, as these files are not PDF/A otherwise.</summary>
+    static ValidationResult PreflightForm(byte[] pdf, int maxErrors) {
+        var configuration = PreflightConfiguration.CreatePdfA1BConfiguration();
+        foreach (var name in configuration.ProcessNames.ToArray()) {
+            if (name != PreflightConfiguration.AcroFormProcess) {
+                configuration.RemoveProcess(name);
+            }
+        }
+        configuration.MaxErrors = maxErrors;
+        return Preflight(pdf, configuration);
+    }
+
+    static ValidationResult Preflight(byte[] pdf, PreflightConfiguration configuration) {
+        using var input = new RandomAccessReadBuffer(pdf);
+        using var document =
+            (PreflightDocument)new PreflightParser(input).Parse(Format.PdfA1b, configuration);
+        return document.Validate();
+    }
+
     // A nested field can have the full name of a top field if a name has a period or is missing.
     [Theory]
     [InlineData("<</FT/Tx/T(a)>>", "<</FT/Tx/T(a)>><</FT/Tx/T(b)>>", "a|dummyFieldName1|b")]
@@ -3794,15 +4033,14 @@ public sealed class HostileFileTests : IDisposable {
         Within(
             20,
             () => {
-                using var input = new RandomAccessReadBuffer(pdf);
-                using var document = (PreflightDocument)new PreflightParser(input).Parse();
+                // Each annotation is an error, and all of them are counted here.
+                var configuration = PreflightConfiguration.CreatePdfA1BConfiguration();
+                configuration.MaxErrors = 10 * annotations;
                 Assert.Equal(
                     annotations,
-                    document
-                        .Validate()
-                        .ErrorsList.Count(error =>
-                            error.Details.Contains("The N Appearance of a Btn widget")
-                        )
+                    Preflight(pdf, configuration).ErrorsList.Count(error =>
+                        error.Details.Contains("The N Appearance of a Btn widget")
+                    )
                 );
             }
         );

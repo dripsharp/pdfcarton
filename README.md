@@ -99,6 +99,7 @@ A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge i
 - A save without compression lists the object numbers that are not in use, as Java does, but only up to 10,000 or four for each object. With more, the cross-reference table gets a section for each range in use.
 - Saving gives new numbers to objects, after the highest one in the file. If that is so high that a new number would have more than ten digits, saving throws an `IOException`.
 - XML may have at most 100 elements inside each other. This applies to XMP metadata, XFDF files and XFA forms. Deeper XML throws an `XmpParsingException` or `IOException`, and preflight reports it as an error in the metadata.
+- Preflight reports at most `PreflightConfiguration.MaxErrors` errors, 10,000 by default. If there are more, the last one says so, and the pages that are left are not checked. PDFBox looks at the limit only after each page. Fields that share their kids are checked once.
 - A file that nests too deeply, or without end, throws an `InsufficientExecutionStackException`. A stack overflow would end the whole process. Tiling patterns painted with each other are left out after 8 levels instead.
 
 What the limits do not cover:

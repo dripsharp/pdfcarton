@@ -48,8 +48,8 @@ public class PreflightParser : PDFParser {
 
     public virtual PDDocument Parse(Format format, PreflightConfiguration config) {
         this.format = format;
-        this.config = config;
-        this.validationResult = new ValidationResult(true);
+        this.config = config ?? PreflightConfiguration.CreatePdfA1BConfiguration();
+        this.validationResult = new ValidationResult(true, this.config);
         PDDocument pdDocument = null;
         CheckPdfHeader();
         try {
@@ -68,7 +68,7 @@ public class PreflightParser : PDFParser {
         this.preflightDocument.Context = context;
         context.XrefTrailerResolver = base.XrefTrailerResolver;
         context.FileLen = base.FileLen;
-        this.preflightDocument.AddValidationErrors(this.validationResult.ErrorsList);
+        this.preflightDocument.Result.MergeResult(this.validationResult);
         return pdDocument;
     }
 

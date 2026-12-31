@@ -348,9 +348,9 @@ public class StandardColorSpaceHelper : IColorSpaceHelper {
                 );
             }
             if (defaultCS != null) {
-                var nbOfErrors = this.Context.Document.ValidationErrors.Count;
+                var nbOfErrors = this.Context.Document.Result.ErrorCount;
                 ProcessAllColorSpace(defaultCS);
-                var newNbOfErrors = this.Context.Document.ValidationErrors.Count;
+                var newNbOfErrors = this.Context.Document.Result.ErrorCount;
                 result = nbOfErrors == newNbOfErrors;
             }
         }

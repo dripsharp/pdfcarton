@@ -36,14 +36,15 @@ public class PreflightDocument : PDDocument {
         IRandomAccessRead source
     )
         : base(doc, source) {
-        this.result = new ValidationResult(true);
-
         this.specification = format;
         this.config = config == null ? PreflightConfiguration.CreatePdfA1BConfiguration() : config;
+        this.result = new ValidationResult(true, this.config);
     }
 
     public virtual IList<ValidationResult.ValidationError> ValidationErrors =>
         JavaCompat.UnmodifiableList(this.result.ErrorsList);
+
+    internal ValidationResult Result => this.result;
 
     public virtual void AddValidationError(ValidationResult.ValidationError error) {
         if (error != null) {

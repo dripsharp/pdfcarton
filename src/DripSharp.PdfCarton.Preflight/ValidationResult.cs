@@ -20,6 +20,14 @@ public class ValidationResult {
 
     XMPMetadata xmpMetaData = null;
 
+    // Its MaxErrors is the most errors that this keeps. Without one there is no limit.
+    readonly PreflightConfiguration config = null;
+
+    // Takes the last place in a full list, for the errors that did not fit.
+    ValidationError limitError = null;
+
+    long leftOut = 0;
+
     public ValidationResult(bool isValid) {
         this.isValid = isValid;
     }
@@ -36,10 +44,16 @@ public class ValidationResult {
         this.lErrors = errors;
     }
 
+    internal ValidationResult(bool isValid, PreflightConfiguration config) {
+        this.isValid = isValid;
+        this.config = config;
+    }
+
     public virtual void MergeResult(ValidationResult otherResult) {
         if (otherResult != null) {
-            JavaCompat.AddAll(this.lErrors, otherResult.ErrorsList);
             this.isValid &= otherResult.IsValid;
+            JavaCompat.ForEach(otherResult.ErrorsList, Keep);
+            this.leftOut += otherResult.leftOut;
         }
     }
 
@@ -53,9 +67,49 @@ public class ValidationResult {
     public virtual void AddError(ValidationError error) {
         if (error != null) {
             this.isValid &= error.IsWarning;
-            this.lErrors.Add(error);
+            Keep(error);
         }
     }
+
+    void Keep(ValidationError error) {
+        if (this.config == null || this.lErrors.Count < this.config.MaxErrors) {
+            this.lErrors.Add(error);
+            return;
+        }
+        this.leftOut++;
+        if (this.limitError == null || this.lErrors.Count > this.config.MaxErrors) {
+            EndWith(
+                new ValidationError(
+                    PreflightConstants.ErrorUnknownError,
+                    $"Over {this.config.MaxErrors} errors, the others are left out"
+                )
+            );
+        }
+        // Only a warning if all that was added, and may be left out, are warnings.
+        this.limitError.IsWarning = this.isValid;
+    }
+
+    // Puts the error in the last place of a full list.
+    void EndWith(ValidationError error) {
+        var count = this.lErrors.Count;
+        while (this.lErrors.Count > 0 && this.lErrors.Count >= this.config.MaxErrors) {
+            this.lErrors.RemoveAt(this.lErrors.Count - 1);
+        }
+        if (this.config.MaxErrors > 0) {
+            this.lErrors.Add(error);
+        }
+        this.leftOut += count - this.lErrors.Count;
+        this.limitError = error;
+    }
+
+    // Says why the validation stopped at the limit, in place of the error that says it was reached.
+    internal void StopAtLimit(ValidationError error) {
+        this.isValid = false;
+        EndWith(error);
+    }
+
+    // How many errors there were, with those that were left out.
+    internal long ErrorCount => this.lErrors.Count + this.leftOut;
 
     public virtual void AddErrors(IList<ValidationError> errors) {
         if (errors != null) {

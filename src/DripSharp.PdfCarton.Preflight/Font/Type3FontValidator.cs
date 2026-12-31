@@ -322,12 +322,27 @@ public class Type3FontValidator : FontValidator<Type3Container> {
             var dicFonts = dictionary.GetCOSDictionary(COSName.Font);
             if (dicFonts != null) {
                 var keyList = dicFonts.KeySet();
+                bool leftOut = false;
                 foreach (var key in keyList) {
                     var xObjFont = dicFonts.GetCOSDictionary(key);
                     try {
                         var aFont = PDFontFactory.CreateFont(xObjFont);
                         var aContainer = this.Context.GetFontContainer(aFont.COSObject);
-                        if (!aContainer.IsValid) {
+                        if (!aContainer.IsValid
+                            && ++this.Context.InvalidFontsInType3Fonts
+                                >= this.Context.Config.MaxErrors
+                        ) {
+                            // Fonts keep their errors apart from the others, so they share a limit.
+                            if (!leftOut) {
+                                leftOut = true;
+                                this.fontContainer.Push(
+                                    new ValidationResult.ValidationError(
+                                        PreflightConstants.ErrorFontsType3Damaged,
+                                        $"{this.Font.Name}: The Resources dictionary of type 3 font contains invalid fonts, the file has {this.Context.Config.MaxErrors} or more"
+                                    )
+                                );
+                            }
+                        } else if (!aContainer.IsValid) {
                             this.fontContainer.Push(
                                 new ValidationResult.ValidationError(
                                     PreflightConstants.ErrorFontsType3Damaged,

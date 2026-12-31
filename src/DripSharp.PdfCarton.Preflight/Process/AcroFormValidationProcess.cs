@@ -18,7 +18,19 @@ using DripSharp.PdfCarton.Preflight.Utils;
 namespace DripSharp.PdfCarton.Preflight.Process;
 
 public class AcroFormValidationProcess : AbstractProcess {
+    // The fields seen so far and their arrays of kids, and whether the walk is inside them now.
+    // Fields can share kids, so that going through them each time would take exponential time.
+    readonly Dictionary<COSBase, bool> visited = new Dictionary<COSBase, bool>();
+
+    // The widgets, and arrays of them, seen by each of the two loops over the widgets of a field.
+    readonly HashSet<COSBase> checkedWidgets = new HashSet<COSBase>();
+
+    readonly HashSet<COSBase> exploredWidgets = new HashSet<COSBase>();
+
     public override void Validate(PreflightContext ctx) {
+        this.visited.Clear();
+        this.checkedWidgets.Clear();
+        this.exploredWidgets.Clear();
         var catalog = ctx.Document.DocumentCatalog;
         if (catalog != null) {
             var acroForm = catalog.GetAcroForm((IPDDocumentFixup)null);
@@ -28,7 +40,14 @@ public class AcroFormValidationProcess : AbstractProcess {
                     // The appearances of all fields together get the time of one page.
                     ContextHelper.ValidateInPageTime(
                         ctx,
-                        () => ExploreFields(ctx, acroForm.Fields)
+                        () => ExploreFields(
+                            ctx,
+                            NewFields(
+                                acroForm,
+                                acroForm.COSObject.GetCOSArray(COSName.Fields),
+                                (PDNonTerminalField)null
+                            )
+                        )
                     );
                 } catch (IOException e) {
                     throw new ValidationException(
@@ -87,6 +106,15 @@ public class AcroFormValidationProcess : AbstractProcess {
 
     protected internal virtual bool ValidateField(PreflightContext ctx, PDField field) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
+        if (!Enter(ctx, field.COSObject)) {
+            return true;
+        }
+        var result = ValidateNewField(ctx, field);
+        this.visited[field.COSObject] = false;
+        return result;
+    }
+
+    bool ValidateNewField(PreflightContext ctx, PDField field) {
         bool res = true;
         var aa = field.Actions;
         if (aa != null) {
@@ -100,9 +128,8 @@ public class AcroFormValidationProcess : AbstractProcess {
             res = false;
         }
         if (field is PDTerminalField) {
-            var widgets = field.Widgets;
-            if (res && widgets != null) {
-                foreach (var widget in widgets) {
+            if (res) {
+                foreach (var widget in NewWidgets(field, this.checkedWidgets)) {
                     ContextHelper.ValidateElement(
                         ctx,
                         widget.COSObject,
@@ -121,9 +148,69 @@ public class AcroFormValidationProcess : AbstractProcess {
                     }
                 }
             }
-            return ExploreWidgets(ctx, field.Widgets);
+            return ExploreWidgets(ctx, NewWidgets(field, this.exploredWidgets));
         } else {
-            return res && ExploreFields(ctx, ((PDNonTerminalField)field).Children);
+            return res && ExploreKids(ctx, (PDNonTerminalField)field);
         }
+    }
+
+    bool ExploreKids(PreflightContext ctx, PDNonTerminalField field) {
+        var kids = field.COSObject.GetCOSArray(COSName.Kids);
+        if (kids == null || !Enter(ctx, kids)) {
+            return true;
+        }
+        var result = ExploreFields(ctx, NewFields(field.AcroForm, kids, field));
+        this.visited[kids] = false;
+        return result;
+    }
+
+    // Whether a field or an array of kids is new. If the walk is inside it, a field is below itself.
+    bool Enter(PreflightContext ctx, COSBase node) {
+        if (this.visited.TryGetValue(node, out var isInside)) {
+            if (isInside) {
+                AddValidationError(
+                    ctx,
+                    new ValidationResult.ValidationError(
+                        PreflightConstants.ErrorPdfProcessing,
+                        "A field is one of its own descendants"
+                    )
+                );
+            }
+            return false;
+        }
+        this.visited[node] = true;
+        return true;
+    }
+
+    // As PDAcroForm.Fields and PDNonTerminalField.Children, without the fields that are done.
+    IList<PDField> NewFields(PDAcroForm form, COSArray array, PDNonTerminalField parent) {
+        var fields = new List<PDField>();
+        var listed = new HashSet<COSDictionary>();
+        for (int i = 0; array != null && i < array.Count; i++) {
+            if (array.GetObject(i) is COSDictionary dictionary
+                && dictionary != parent?.COSObject
+                && (!this.visited.TryGetValue(dictionary, out var isInside) || isInside)
+                && listed.Add(dictionary)
+            ) {
+                var field = PDField.FromDictionary(form, dictionary, parent);
+                if (field != null) {
+                    fields.Add(field);
+                }
+            }
+        }
+        return fields;
+    }
+
+    static IList<PDAnnotationWidget> NewWidgets(PDField field, HashSet<COSBase> seen) {
+        var widgets = new List<PDAnnotationWidget>();
+        var kids = field.COSObject.GetCOSArray(COSName.Kids);
+        if (kids == null || seen.Add(kids)) {
+            foreach (var widget in field.Widgets) {
+                if (seen.Add(widget.COSObject)) {
+                    widgets.Add(widget);
+                }
+            }
+        }
+        return widgets;
     }
 }

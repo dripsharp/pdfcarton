@@ -30,13 +30,13 @@ public class PageTreeValidationProcess : AbstractProcess {
             foreach (var page in context.Document.Pages) {
                 context.CurrentPageNumber = (int?)p;
                 ValidatePage(context, page);
-                if (context.Document.ValidationErrors.Count > context.Config.MaxErrors) {
-                    context.AddValidationError(
-                        new ValidationResult.ValidationError(
-                            PreflightConstants.ErrorUnknownError,
-                            $"Over {context.Config.MaxErrors} errors, page tree validation process aborted"
-                        )
-                    );
+                if (context.Document.Result.ErrorCount > context.Config.MaxErrors) {
+                    context.Document.Result.StopAtLimit(new ValidationResult.ValidationError(
+                        PreflightConstants.ErrorUnknownError,
+                        $"Over {context.Config.MaxErrors} errors, page tree validation process aborted"
+                    ) {
+                        PageNumber = context.CurrentPageNumber,
+                    });
                     break;
                 }
                 context.CurrentPageNumber = (int?)null;

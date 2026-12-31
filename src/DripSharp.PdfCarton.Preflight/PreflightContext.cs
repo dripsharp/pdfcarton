@@ -42,6 +42,9 @@ public class PreflightContext : IDisposable {
 
     long fileLen = default;
 
+    // How often the resources of Type 3 fonts name an invalid font. Each is an error of the font.
+    internal long InvalidFontsInType3Fonts = 0;
+
     public PreflightContext() {
         this.config = null;
     }
