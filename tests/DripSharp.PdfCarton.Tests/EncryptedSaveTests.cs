@@ -153,6 +153,23 @@ public sealed class EncryptedSaveTests {
         Assert.Equal("MARKERSHARED", catalog.GetCOSStream(Flate).GetString(Text));
     }
 
+    // Encrypted data starts with any two bytes, so also with these, now and then.
+    [Fact]
+    public void DataThatDoesNotInflateIsNotReadable() {
+        // Not a header, a header before an invalid block, and one that asks for a dictionary.
+        foreach (var header in new byte[][] { [0, 0], [0x78, 0x9C], [0x78, 0x20] }) {
+            byte[] data = [.. header, .. Enumerable.Repeat((byte)0xFF, 32)];
+            Assert.Equal("", Inflate(data, 0));
+        }
+
+        using var compressed = new MemoryStream();
+        using (var zlib = new ZLibStream(compressed, CompressionLevel.Optimal, leaveOpen: true)) {
+            zlib.Write(Encoding.Latin1.GetBytes(FlateText));
+        }
+        compressed.Write(Encoding.Latin1.GetBytes("\r\nendstream"));
+        Assert.Equal(FlateText, Inflate(compressed.ToArray(), 0));
+    }
+
     static PDDocument NewDocument() {
         var document = new PDDocument();
         document.AddPage(new PDPage());
@@ -303,7 +320,10 @@ public sealed class EncryptedSaveTests {
         using var output = new MemoryStream();
         try {
             inflated.CopyTo(output);
-        } catch (InvalidDataException) { }
+        } catch (Exception exception) when (exception is InvalidDataException or IOException) {
+            // The IOException is a ZLibException, which is not public. Data that asks for a
+            // preset dictionary gives it.
+        }
         return Encoding.Latin1.GetString(output.ToArray());
     }
 }
