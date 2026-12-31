@@ -999,7 +999,7 @@ public sealed class FastPathTests {
     [InlineData("abcdefgh", 4574395652268504554)]
     [InlineData("abcdefghijk\u00ff", 5425902632016137965)]
     public void SeededHashesAreSipHash13(string text, ulong hash) =>
-        Assert.Equal(hash, SeededHash.Compute(Encoding.Latin1.GetBytes(text), 0, 0));
+        Assert.Equal(hash, Runtime.SeededHash.Compute(Encoding.Latin1.GetBytes(text), 0, 0));
 
     [Theory]
     [InlineData(1)]

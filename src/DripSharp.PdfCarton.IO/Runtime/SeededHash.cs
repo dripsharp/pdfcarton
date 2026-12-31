@@ -5,13 +5,15 @@
 
 using System;
 using System.Buffers.Binary;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 
-namespace DripSharp.PdfCarton.Cos;
+namespace DripSharp.Runtime;
 
 /// <summary>
 /// SipHash-1-3 with a random key for each process. The hashes of Java are the same for as many
-/// names as the author of a file wants, and a table of those is searched from end to end.
+/// keys as the author of a file wants, and a table of those is searched from end to end.
 /// </summary>
 static class SeededHash {
     static readonly (ulong First, ulong Second) Key = NewKey();
@@ -27,6 +29,17 @@ static class SeededHash {
     }
 
     internal static int Of(ReadOnlySpan<byte> data) => (int)Compute(data, Key.First, Key.Second);
+
+    internal static int Of(string text) => Of(MemoryMarshal.AsBytes(text.AsSpan()));
+
+    internal static int Of(IList<int> numbers) {
+        var count = numbers.Count;
+        Span<int> copy = count <= 128 ? stackalloc int[count] : new int[count];
+        for (var i = 0; i < count; i++) {
+            copy[i] = numbers[i];
+        }
+        return Of(MemoryMarshal.AsBytes(copy));
+    }
 
     internal static ulong Compute(ReadOnlySpan<byte> data, ulong first, ulong second) {
         var v0 = first ^ 0x736f6d6570736575;

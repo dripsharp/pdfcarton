@@ -3169,7 +3169,17 @@ class JavaLinkedHashMap<K, V> : IDictionary<K, V>, IDictionary, IJavaMapValueUpd
             && !typeof(Uri).IsAssignableFrom(type);
     }
 
+    // The author of a file can choose these keys so that all of them have the same hash in Java.
+    static readonly bool TextKeys = typeof(K) == typeof(string);
+    static readonly bool NumberListKeys = typeof(K) == typeof(IList<int>);
+
     static int HashOf(K key) {
+        if (TextKeys && key is string text) {
+            return SeededHash.Of(text);
+        }
+        if (NumberListKeys && key is IList<int> numbers) {
+            return SeededHash.Of(numbers);
+        }
         if (key is null) {
             return 0;
         }
