@@ -47,6 +47,8 @@ class PDDefaultAppearanceString {
         var parser = new PDFStreamParser(content);
         var token = parser.ParseNextToken();
         while (token != null) {
+            // Each operator can select another font, which has to be loaded.
+            PageBudget.Check();
             if (token is Operator) {
                 ProcessOperator((Operator)token, arguments);
                 arguments = new List<COSBase>();

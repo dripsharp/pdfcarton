@@ -9,6 +9,7 @@ using DripSharp.PdfCarton.MultiPdf;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Fdf;
 using DripSharp.PdfCarton.PdModel.Fixup;
+using DripSharp.PdfCarton.PdModel.Font;
 using DripSharp.PdfCarton.PdModel.Interactive.Actions;
 using DripSharp.PdfCarton.PdModel.Interactive.Form;
 using Xunit;
@@ -100,6 +101,115 @@ public sealed class FormAppearanceLimitTests : IDisposable {
                 Assert.Contains("MaxPageTime", error.Message);
             }
         );
+    }
+
+    // Every widget looks up each of the fonts again, because they cannot be loaded.
+    [Theory]
+    [InlineData("open")]
+    [InlineData("refresh")]
+    [InlineData("page")]
+    public void WidgetsThatShareManyDamagedFontsStopAtTheLimitOfTime(string during) {
+        const int count = 3_000;
+        var fonts = string.Concat(Enumerable.Range(0, count).Select(i => $"/F{i} 7 0 R"));
+        var pdf = OneField(
+            "/Helv 9 Tf",
+            "",
+            string.Concat(Enumerable.Repeat("5 0 R ", count)),
+            $"/Resources<</Font<<{fonts}>>>>",
+            "<</Type/Font/Subtype/CIDFontType0>>"
+        );
+        Assert.InRange(pdf.Length, 1, 100_000);
+        AssertStopsAtTheLimitOfTime(pdf, during, count * count);
+    }
+
+    // The default appearance of one field selects many fonts, and each has to be loaded.
+    [Fact]
+    public void ADefaultAppearanceWithManyFontsStopsAtTheLimitOfTime() {
+        const int count = 20_000;
+        const string font = "<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>";
+        var pdf = OneField(
+            string.Concat(Enumerable.Range(0, count).Select(i => $"/F{i} 9 Tf ")),
+            string.Concat(Enumerable.Range(0, count).Select(i => $"/F{i} {7 + i} 0 R")),
+            "5 0 R",
+            "",
+            [.. Enumerable.Repeat(font, count)]
+        );
+        AssertStopsAtTheLimitOfTime(pdf, "open", count);
+    }
+
+    static byte[] OneField(
+        string defaultAppearance,
+        string fonts,
+        string widgets,
+        string appearance,
+        params string[] objects
+    ) => HostileFileTests.Numbered([
+        Bytes(
+            $"<</Type/Catalog/Pages 2 0 R/AcroForm<</NeedAppearances true/Fields[4 0 R]/DA({defaultAppearance})"
+                + $"/DR<</Font<</Helv<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>{fonts}>>>>>>>>"
+        ),
+        Bytes("<</Type/Pages/Kids[3 0 R]/Count 1>>"),
+        Bytes("<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]>>"),
+        Bytes($"<</T(a)/FT/Tx/V(new)/Kids[{widgets}]>>"),
+        Bytes("<</Type/Annot/Subtype/Widget/Rect[0 0 20 20]/AP<</N 6 0 R>>>>"),
+        Bytes($"<</Type/XObject/Subtype/Form/BBox[0 0 20 20]{appearance}/Length 5>>stream\n(old)\nendstream"),
+        .. objects.Select(Bytes),
+    ]);
+
+    static void AssertNothingChanged(PDAcroForm form) {
+        Assert.True(form.NeedAppearances);
+        var field = Assert.Single(Terminal(form));
+        Assert.Equal("new", field.ValueAsString);
+        var stream = field.Widgets[0].GetNormalAppearanceStream();
+        using var reader = new StreamReader(stream.COSObject.CreateInputStream());
+        Assert.Equal("(old)", reader.ReadToEnd());
+    }
+
+    // It counts how often a font is looked up, because the time depends on the machine.
+    void AssertStopsAtTheLimitOfTime(byte[] pdf, string during, int lookups) {
+        using (var warmUp = Loader.LoadPDF(Form(1, "/FT/Tx/V(x)", TextArea))) {
+            Assert.False(warmUp.DocumentCatalog.AcroForm.NeedAppearances);
+        }
+        using var document = Loader.LoadPDF(pdf);
+        var cache = new CountingCache();
+        document.ResourceCache = cache;
+        var catalog = document.DocumentCatalog;
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromSeconds(0.05);
+        const string message = "form's fields took longer than the limit of 0.05 seconds";
+        switch (during) {
+            case "open":
+                var form = catalog.AcroForm;
+                Assert.Contains(message, Assert.Single(Warnings));
+                AssertNothingChanged(form);
+                Assert.Throws<LimitExceededException>(form.Flatten);
+                AssertNothingChanged(form);
+                break;
+            case "refresh":
+                form = catalog.GetAcroForm((IPDDocumentFixup)null!);
+                var error = Assert.Throws<LimitExceededException>(form.RefreshAppearances);
+                Assert.Contains(message, error.Message);
+                AssertNothingChanged(form);
+                break;
+            default:
+                // The page ends, and the next one tries again.
+                for (var page = 0; page < 2; page++) {
+                    using var budget = PageBudget.Begin();
+                    Assert.Throws<PageLimitException>(() => catalog.AcroForm);
+                }
+                Assert.Empty(Warnings);
+                AssertNothingChanged(catalog.GetAcroForm((IPDDocumentFixup)null!));
+                break;
+        }
+        Assert.InRange(cache.Lookups, 0, lookups / 2);
+    }
+
+    sealed class CountingCache : DefaultResourceCache {
+        internal int Lookups { get; private set; }
+
+        public override PDFont GetFont(COSObject indirect) {
+            Lookups++;
+            return base.GetFont(indirect);
+        }
     }
 
     [Fact]

@@ -78,6 +78,7 @@ class AppearanceGeneratorHelper {
             return;
         }
         foreach (var widget in this.field.Widgets) {
+            PageBudget.Check();
             var stream = widget.GetNormalAppearanceStream();
             if (stream == null) {
                 continue;
@@ -89,6 +90,8 @@ class AppearanceGeneratorHelper {
             var widgetFontDict = widgetResources.COSObject.GetCOSDictionary(COSName.Font);
             var acroFormFontDict = acroFormResources.COSObject.GetCOSDictionary(COSName.Font);
             foreach (var fontResourceName in widgetResources.FontNames) {
+                // A font that cannot be loaded is not cached, so each widget tries it again.
+                PageBudget.Check();
                 try {
                     if (acroFormResources.GetFont(fontResourceName) == null) {
                         LOG.LogDebug(
