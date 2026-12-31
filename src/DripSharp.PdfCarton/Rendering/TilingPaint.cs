@@ -55,11 +55,14 @@ class TilingPaint : IPaint {
     ) {
         this.patternMatrix = Matrix.Concatenate(drawer.InitialMatrix, pattern.Matrix);
         var anchorRect = GetAnchorRect(pattern);
-        this.paint = new TexturePaint(
-            GetImage(drawer, pattern, colorSpace, color, xform, anchorRect),
-            anchorRect
-        );
+        var image = GetImage(drawer, pattern, colorSpace, color, xform, anchorRect);
+        if (image != null) {
+            this.paint = new TexturePaint(image, anchorRect);
+        }
     }
+
+    /// <summary>The cell is over a limit, so there is nothing to paint with.</summary>
+    internal bool IsLeftOut => this.paint == null;
 
     public virtual IPaintContext CreateContext(
         ColorModel cm,
@@ -94,11 +97,19 @@ class TilingPaint : IPaint {
         var yScale = Math.Abs(xformMatrix.ScalingFactorY);
         width *= xScale;
         height *= yScale;
-        CheckCellSize(width, height, xScale, yScale);
-        var rasterWidth = Math.Max(1, Ceiling(width));
-        var rasterHeight = Math.Max(1, Ceiling(height));
-        var pixels = (long)rasterWidth * rasterHeight;
-        drawer.OpenTilingCell(pixels);
+        int rasterWidth;
+        int rasterHeight;
+        long pixels;
+        try {
+            CheckCellSize(width, height, xScale, yScale);
+            rasterWidth = Math.Max(1, Ceiling(width));
+            rasterHeight = Math.Max(1, Ceiling(height));
+            pixels = (long)rasterWidth * rasterHeight;
+            drawer.OpenTilingCell(pixels);
+        } catch (LimitExceededException e) {
+            LOG.LogWarning(e, "Tiling pattern is left out: {Message}", e.Message);
+            return null;
+        }
         try {
             return DrawCell(
                 drawer,

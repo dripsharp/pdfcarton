@@ -31,6 +31,7 @@ class TilingPaintFactory {
         this.drawer = drawer;
     }
 
+    /// <summary>Null when the pattern is over a limit and is left out.</summary>
     internal virtual IPaint Create(
         PDTilingPattern pattern,
         PDColorSpace colorSpace,
@@ -50,7 +51,12 @@ class TilingPaintFactory {
             paint = weakRef.Get();
         }
         if (paint == null) {
-            paint = new TilingPaint(this.drawer, pattern, colorSpace, color, xform);
+            var created = new TilingPaint(this.drawer, pattern, colorSpace, color, xform);
+            if (created.IsLeftOut) {
+                // Not kept: it can fit where fewer cells are open.
+                return null;
+            }
+            paint = created;
             this.weakCache[tilingPaintParameter] = new JavaWeakReference<IPaint>(paint);
         }
         return paint;

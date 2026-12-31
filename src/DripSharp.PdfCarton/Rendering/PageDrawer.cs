@@ -81,6 +81,10 @@ public class PageDrawer : PDFGraphicsStreamEngine {
 
     int openTilingCells;
 
+    // Stands for a tiling pattern that is over a limit. An exception would leave out more than
+    // the pattern, such as the stroke of a filled path, or the place of the text after it.
+    static readonly IPaint LeftOutPattern = DrawingHelpers.ColorFromComponents(0, 0, 0, 0);
+
     int nestedHiddenOCGCount = default;
 
     readonly RenderDestination destination;
@@ -232,18 +236,18 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                         var tilingPattern = (PDTilingPattern)pattern;
                         if (tilingPattern.PaintType == PDTilingPattern.PaintColored) {
                             return this.tilingPaintFactory.Create(
-                                tilingPattern,
-                                (PDColorSpace)null,
-                                (PDColor)null,
-                                this.xform
-                            );
+                                    tilingPattern,
+                                    (PDColorSpace)null,
+                                    (PDColor)null,
+                                    this.xform
+                                ) ?? LeftOutPattern;
                         } else {
                             return this.tilingPaintFactory.Create(
-                                tilingPattern,
-                                patternSpace.UnderlyingColorSpace,
-                                color,
-                                this.xform
-                            );
+                                    tilingPattern,
+                                    patternSpace.UnderlyingColorSpace,
+                                    color,
+                                    this.xform
+                                ) ?? LeftOutPattern;
                         }
                     } else {
                         var shadingPattern = (PDShadingPattern)pattern;
@@ -554,14 +558,18 @@ public class PageDrawer : PDFGraphicsStreamEngine {
     }
 
     public override void StrokePath() {
-        if (IsContentRendered) {
-            this.graphics.Composite = GraphicsState.StrokingJavaComposite;
-            this.graphics.Paint = StrokingPaint;
-            this.graphics.Stroke = Stroke;
-            SetClip();
-            this.graphics.Draw(this.linePath);
+        try {
+            if (IsContentRendered) {
+                this.graphics.Composite = GraphicsState.StrokingJavaComposite;
+                this.graphics.Paint = StrokingPaint;
+                this.graphics.Stroke = Stroke;
+                SetClip();
+                this.graphics.Draw(this.linePath);
+            }
+        } finally {
+            // Also when a paint is refused, or the next path would start with this one.
+            PathHelpers.ResetPath(this.linePath);
         }
-        PathHelpers.ResetPath(this.linePath);
     }
 
     public override void FillPath(int windingRule) {
@@ -577,25 +585,29 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                 RenderingHints.VALUE_ANTIALIAS_OFF
             );
         }
-        object shape;
-        if (graphicsState.NonStrokingColorSpace is PDPattern) {
-            var area = PathHelpers.CreateArea(this.linePath);
-            var clip = this.graphics.Clip;
-            if (clip != null) {
-                area.Intersect(PathHelpers.CreateArea(clip));
+        try {
+            object shape;
+            if (graphicsState.NonStrokingColorSpace is PDPattern) {
+                var area = PathHelpers.CreateArea(this.linePath);
+                var clip = this.graphics.Clip;
+                if (clip != null) {
+                    area.Intersect(PathHelpers.CreateArea(clip));
+                }
+                IntersectShadingBBox(graphicsState.NonStrokingColor, area);
+                shape = area;
+            } else {
+                shape = this.linePath;
             }
-            IntersectShadingBBox(graphicsState.NonStrokingColor, area);
-            shape = area;
-        } else {
-            shape = this.linePath;
-        }
-        if (IsContentRendered && !PathHelpers.ShapePathIterator(shape, default).IsDone) {
-            this.graphics.Paint = NonStrokingPaint;
-            this.graphics.Fill(shape);
-        }
-        PathHelpers.ResetPath(this.linePath);
-        if (noAntiAlias) {
-            SetRenderingHints();
+            if (IsContentRendered && !PathHelpers.ShapePathIterator(shape, default).IsDone) {
+                this.graphics.Paint = NonStrokingPaint;
+                this.graphics.Fill(shape);
+            }
+        } finally {
+            // Also when a paint is refused, or the next path would start with this one.
+            PathHelpers.ResetPath(this.linePath);
+            if (noAntiAlias) {
+                SetRenderingHints();
+            }
         }
     }
 
@@ -768,7 +780,13 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         SetClip();
         if (pdImage.IsStencil) {
             if (graphicsState.NonStrokingColor.ColorSpace is PDPattern) {
-                var paint = NonStrokingPaint;
+                var paint = GetPaint(graphicsState.NonStrokingColor);
+                if (ReferenceEquals(paint, LeftOutPattern)) {
+                    // The mask below replaces the alpha of the paint, which would make it black.
+                    SetRenderingHints();
+                    return;
+                }
+                paint = ApplySoftMaskToPaint(paint, graphicsState.SoftMask);
                 var unitRect = DrawingHelpers.Rectangle((float)0, (float)0, (float)1, (float)1);
                 var bounds = DrawingHelpers.TransformedShapeBounds(at, unitRect);
                 var w = JavaCompat.NumberIntValue(Math.Ceiling(bounds.Width));

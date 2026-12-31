@@ -111,12 +111,73 @@ public sealed class AttackFileTests {
         var pdf = TiledPage([.. patterns]);
         Assert.InRange(pdf.Length, 1, 50_000);
 
-        SKColor center = default;
-        var peak = PeakMemory(() => center = Render(pdf));
+        SKBitmap? rendered = null;
+        var peak = PeakMemory(() => rendered = RenderPage(pdf));
 
+        using var page = rendered!;
         Assert.InRange(peak, 0, 500 * Megabyte);
-        // The rest of the page is drawn.
-        Assert.Equal(SKColors.Red, center);
+        // The rest of the page is drawn, and nothing where only the pattern was.
+        Assert.Equal(SKColors.Red, page.GetPixel(50, 50));
+        Assert.Equal(SKColors.White, page.GetPixel(10, 10));
+    }
+
+    // P is a pattern whose cell is too large. Each page must look like the one without it.
+    [Theory]
+    [InlineData("/P scn 0 0 100 100 re f", "")]
+    [InlineData("/P SCN 10 w 5 5 90 90 re S", "")]
+    [InlineData("/P scn 0 1 0 RG 10 w 5 5 90 90 re B", "0 1 0 RG 10 w 5 5 90 90 re S")]
+    [InlineData("/P SCN 0 1 0 rg 10 w 5 5 90 90 re B", "0 1 0 rg 5 5 90 90 re f")]
+    // Text moves on by the width of what is left out.
+    [InlineData(
+        "BT /F 40 Tf 0 50 Td /P scn (AB) Tj 0 1 0 rg (C) Tj ET",
+        "BT /F 40 Tf 0 50 Td 3 Tr (AB) Tj 0 Tr 0 1 0 rg (C) Tj ET"
+    )]
+    [InlineData(
+        "BT /F 40 Tf 0 50 Td /P scn 0 1 0 RG 2 Tr (AB) Tj ET",
+        "BT /F 40 Tf 0 50 Td 0 1 0 RG 1 Tr (AB) Tj ET"
+    )]
+    [InlineData(
+        "BT /F 90 Tf 0 10 Td /P scn 4 Tr (AB) Tj ET",
+        "BT /F 90 Tf 0 10 Td 7 Tr (AB) Tj ET"
+    )]
+    [InlineData("/P scn q 90 0 0 90 0 0 cm BI /W 1 /H 1 /BPC 1 /IM true ID \0 EI Q", "")]
+    public void OnlyATilingPatternThatIsTooLargeIsLeftOut(string contents, string without) {
+        using var page = RenderPage(Page(contents));
+        using var expected = RenderPage(Page(without));
+
+        Assert.Equal(expected.Pixels, page.Pixels);
+
+        static byte[] Page(string contents) => Pdf(
+            "/MediaBox[0 0 100 100]/Resources<</Pattern<</P 5 0 R>>/Font<</F<</Type/Font/Subtype/Type1/BaseFont/Courier>>>>>>",
+            "4 0 R",
+            Stream(
+                "",
+                Bytes($"/Pattern cs /Pattern CS {contents} 1 0 0 rg 1 0 0 RG 40 0 60 60 re f")
+            ),
+            TilingPattern(200_000_000, 0.000001, "", "0 0 1 1 re f")
+        );
+    }
+
+    // The contents of the soft mask are over the decode limit, which shows once the path is there.
+    [Theory]
+    [InlineData("0 0 100 100 re f")]
+    [InlineData("10 w 5 5 90 90 re S")]
+    public void APathWhosePaintIsRefusedIsNotPaintedLater(string paint) {
+        var pdf = Pdf(
+            "/MediaBox[0 0 100 100]/Resources<</ExtGState<</G<</SMask<</S/Alpha/G 5 0 R>>>>>>>>",
+            "4 0 R",
+            Stream("", Bytes($"q /G gs {paint} Q 1 0 0 rg 40 0 60 60 re f")),
+            Stream(
+                "/Type/XObject/Subtype/Form/BBox[0 0 100 100]/Group<</S/Transparency/CS/DeviceRGB>>/Filter/FlateDecode",
+                Deflated(" ", 3000)
+            )
+        );
+
+        using var page = RenderPage(pdf);
+
+        Assert.Equal(SKColors.Red, page.GetPixel(50, 50));
+        Assert.Equal(SKColors.White, page.GetPixel(10, 10));
+        Assert.Equal(SKColors.White, page.GetPixel(5, 50));
     }
 
     // As in Java: only the area of a cell is limited, so one edge may be long.
@@ -973,9 +1034,13 @@ public sealed class AttackFileTests {
     }
 
     static SKColor Render(byte[] pdf, int x = 50, int y = 50) {
-        using var document = Loader.LoadPDF(pdf);
-        using var page = new PDFRenderer(document).RenderImageWithDPI(0, 72).ToSKBitmap();
+        using var page = RenderPage(pdf);
         return page.GetPixel(x, y);
+    }
+
+    static SKBitmap RenderPage(byte[] pdf) {
+        using var document = Loader.LoadPDF(pdf);
+        return new PDFRenderer(document).RenderImageWithDPI(0, 72).ToSKBitmap();
     }
 
     /// <summary>How far the managed heap, which also holds bitmaps, grew at most.</summary>
