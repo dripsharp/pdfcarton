@@ -109,6 +109,9 @@ public class COSParser : BaseParser, ICOSParser {
     // What they hold is in decompressedObjects until it is asked for.
     readonly Dictionary<long, IOException> parsedObjectStreams = new Dictionary<long, IOException>();
 
+    // Where the /XRefStm streams that have been parsed start, after "1 0 obj".
+    readonly HashSet<long> parsedXrefStms = new HashSet<long>();
+
     protected internal ISecurityHandler SecurityHandler;
 
     int readTrailBytes;
@@ -329,6 +332,12 @@ public class COSParser : BaseParser, ICOSParser {
         ReadObjectNumber();
         ReadGenerationNumber();
         ReadExpectedString(ObjMarker, true);
+        // Many sections can share one stream. The first of them is the newest, and its entries
+        // replace those of the others, so to parse the stream again would change nothing.
+        // Several offsets can lead to one stream, with spaces or comments before it.
+        if (!isStandalone && !this.parsedXrefStms.Add(base.Source.Position)) {
+            return -1;
+        }
         var dict = ParseCOSDictionary(false);
         using (var xrefStream = ParseCOSStream(dict)) {
             if (isStandalone) {

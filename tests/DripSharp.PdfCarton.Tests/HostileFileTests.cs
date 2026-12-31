@@ -195,6 +195,68 @@ public sealed class HostileFileTests : IDisposable {
         );
     }
 
+    // Every section parsed the stream again: 2 million free entries, which compress to 8 KB.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SectionsThatShareAnXRefStmLoadInLinearTime(bool differentSpacesBeforeIt) {
+        const int count = 5000;
+        const int free = 2_000_000;
+        using var pdf = new MemoryStream();
+        var offsets = new List<long>();
+        pdf.Write(Bytes("%PDF-1.7\n"));
+        foreach (var body in new[] {
+            "<</Type/Catalog/Pages 2 0 R>>",
+            "<</Type/Pages/Kids[3 0 R]/Count 1>>",
+            "<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]>>",
+        }) {
+            offsets.Add(pdf.Position);
+            pdf.Write(Bytes($"{offsets.Count} 0 obj\n{body}\nendobj\n"));
+        }
+        pdf.Write(Bytes(new string(' ', count)));
+        var stream = pdf.Position;
+        // Only the stream lists the page.
+        var rows = new byte[4 * (1 + free)];
+        rows[0] = 1;
+        BinaryPrimitives.WriteUInt16BigEndian(rows.AsSpan(1), (ushort)offsets[2]);
+        using var data = new MemoryStream();
+        using (var zlib = new ZLibStream(data, CompressionLevel.SmallestSize, leaveOpen: true))
+            zlib.Write(rows);
+        pdf.Write([
+            .. Bytes("4 0 obj\n"),
+            .. Stream(
+                $"/Type/XRef/Size {10 + free}/Index[3 1 10 {free}]/W[1 2 1]/Filter/FlateDecode",
+                data.ToArray()
+            ),
+            .. Bytes("\nendobj\n"),
+        ]);
+        var first = pdf.Position;
+        for (var i = 0; i < count; i++) {
+            const string section = "xref\n0 0\ntrailer\n<</XRefStm {0:D10}/Prev {1:D10}>>\n";
+            var next = pdf.Position + string.Format(section, 0, 0).Length;
+            var offset = differentSpacesBeforeIt ? stream - i : stream;
+            pdf.Write(Bytes(string.Format(section, offset, next)));
+        }
+        pdf.Write(
+            Bytes(
+                "xref\n0 3\n0000000000 65535 f \n"
+                    + $"{offsets[0]:D10} 00000 n \n{offsets[1]:D10} 00000 n \n"
+                    + $"trailer\n<</Size 5/Root 1 0 R>>\nstartxref\n{first}\n%%EOF"
+            )
+        );
+        Assert.InRange(pdf.Length, 1, 400_000);
+
+        Within(
+            Seconds,
+            () => {
+                using var document = Load(pdf.ToArray());
+                Assert.Equal(1, document.NumberOfPages);
+                Assert.Equal(9, document.GetPage(0).MediaBox.Width);
+                Assert.Equal(3, document.Document.XrefTable.Count);
+            }
+        );
+    }
+
     // Any names of these pairs have the same Java hash, read forwards or backwards. Each key was
     // compared with all before it.
     [Theory]
