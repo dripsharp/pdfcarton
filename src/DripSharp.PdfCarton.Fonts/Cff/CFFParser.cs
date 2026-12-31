@@ -239,7 +239,8 @@ public class CFFParser {
         var offsets = new int[(count + 1)];
         for (int i = 0; i <= count; i++) {
             var offset = input.ReadOffset(offSize);
-            if (offset > input.Length) {
+            // The lengths of the items come from the offsets, so none is longer than the font.
+            if (offset < 0 || offset > input.Length) {
                 throw new IOException($"illegal offset value {offset} in CFF font");
             }
             offsets[i] = offset;
