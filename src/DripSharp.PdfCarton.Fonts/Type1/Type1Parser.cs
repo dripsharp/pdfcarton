@@ -33,11 +33,11 @@ sealed class Type1Parser {
         this.font = new Type1Font(segment1, segment2);
         try {
             ParseASCII(segment1);
-        } catch (JavaNumberFormatException ex) {
-            throw new IOException(null, ex);
-        }
-        if (segment2.Length > 0) {
-            ParseBinary(segment2);
+            if (segment2.Length > 0) {
+                ParseBinary(segment2);
+            }
+        } catch (Exception e) when (ExceptionFilters.ShouldWrap(e)) {
+            throw new IOException($"Damaged Type 1 font: {e.Message}", e);
         }
         return this.font;
     }

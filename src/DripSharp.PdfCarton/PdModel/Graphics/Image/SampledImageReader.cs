@@ -99,6 +99,7 @@ sealed class SampledImageReader {
         }
         var clipped = ClipRegion(pdImage, region);
         var colorSpace = pdImage.ColorSpace;
+        CheckColorSpace(colorSpace);
         var numComponents = colorSpace.NumberOfComponents;
         var width = JavaCompat.NumberIntValue(Math.Ceiling((double)clipped.Width / subsampling));
         var height = JavaCompat.NumberIntValue(Math.Ceiling((double)clipped.Height / subsampling));
@@ -127,8 +128,14 @@ sealed class SampledImageReader {
                 return From8bit(pdImage, raster, clipped, subsampling, width, height);
             }
             return FromAny(pdImage, raster, colorKey, clipped, subsampling, width, height);
-        } catch (Exception ex) when (ex is OverflowException or ArgumentException) {
+        } catch (Exception ex) when (ExceptionFilters.ShouldWrap(ex)) {
             throw new IOException(null, ex);
+        }
+    }
+
+    static void CheckColorSpace(PDColorSpace colorSpace) {
+        if (colorSpace is PDPattern) {
+            throw new IOException("The color space of an image can not be Pattern");
         }
     }
 
@@ -137,6 +144,7 @@ sealed class SampledImageReader {
             throw new IOException("Image stream is empty");
         }
         var colorSpace = pdImage.ColorSpace;
+        CheckColorSpace(colorSpace);
         var numComponents = colorSpace.NumberOfComponents;
         var width = pdImage.Width;
         var height = pdImage.Height;
@@ -159,7 +167,7 @@ sealed class SampledImageReader {
             );
             ReadRasterFromAny(pdImage, raster);
             return raster;
-        } catch (Exception ex) when (ex is OverflowException or ArgumentException) {
+        } catch (Exception ex) when (ExceptionFilters.ShouldWrap(ex)) {
             throw new IOException(null, ex);
         }
     }

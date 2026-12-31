@@ -130,20 +130,14 @@ public sealed class PDICCBased : PDCIEBasedColorSpace {
                     DrawingHelpers.DATA_BUFFER_TYPE_BYTE
                 );
             }
-        } catch (Exception e)
-            when (e
-                    is ArgumentException
-                        or InvalidOperationException
-                        or IndexOutOfRangeException
-                        or IOException
-            ) {
+        } catch (Exception e) when (ExceptionFilters.CanHandle(e)) {
             FallbackToAlternateColorSpace(e);
         }
     }
 
     void FallbackToAlternateColorSpace(Exception e) {
         this.awtColorSpace = null;
-        this.alternateColorSpace = AlternateColorSpace;
+        this.alternateColorSpace = CheckAlternate(AlternateColorSpace);
         if (object.Equals(this.alternateColorSpace, PDDeviceRGB.Instance)) {
             this.isRGB = true;
         }

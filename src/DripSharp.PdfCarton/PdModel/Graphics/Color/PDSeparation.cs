@@ -51,7 +51,7 @@ public class PDSeparation : PDSpecialColorSpace {
 
         base.Array = separation;
         this.alternateColorSpace =
-            PDColorSpace.Create(base.Array.GetObject(ALTERNATE_CS), resources);
+            CheckAlternate(PDColorSpace.Create(base.Array.GetObject(ALTERNATE_CS), resources));
         this.tintTransform = PDFunction.Create(base.Array.GetObject(TINT_TRANSFORM));
         var numberOfOutputParameters = this.tintTransform.NumberOfOutputParameters;
         if (numberOfOutputParameters > 0

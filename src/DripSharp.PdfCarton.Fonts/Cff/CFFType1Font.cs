@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.IO;
 using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Fonts.Encodings;
 using DripSharp.PdfCarton.Fonts.Type1;
@@ -72,6 +73,14 @@ public class CFFType1Font : CFFFont, IEncodedFont {
     }
 
     Type2CharString GetType2CharString(int gid, string name) {
+        try {
+            return ReadType2CharString(gid, name);
+        } catch (Exception e) when (ExceptionFilters.ShouldWrap(e)) {
+            throw new IOException($"Damaged glyph {name} in font {Name}", e);
+        }
+    }
+
+    Type2CharString ReadType2CharString(int gid, string name) {
         var type2 = JavaCompat.MapGet(this.charStringCache, gid);
         if (type2 == null) {
             byte[] bytes = null;

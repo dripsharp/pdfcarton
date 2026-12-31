@@ -56,7 +56,7 @@ public class PDDeviceN : PDSpecialColorSpace {
 
         base.Array = deviceN;
         this.alternateColorSpace =
-            PDColorSpace.Create(base.Array.GetObject(ALTERNATE_CS), resources);
+            CheckAlternate(PDColorSpace.Create(base.Array.GetObject(ALTERNATE_CS), resources));
         this.tintTransform = PDFunction.Create(base.Array.GetObject(TINT_TRANSFORM));
         if (base.Array.Count > DEVICEN_ATTRIBUTES) {
             this.attributes =

@@ -28,7 +28,7 @@ public class TTFParser {
         var dataStream = new RandomAccessReadDataStream(randomAccessRead);
         try {
             return Parse(dataStream);
-        } catch (IOException) {
+        } catch {
             dataStream.Dispose();
             throw;
         } finally {
@@ -41,7 +41,7 @@ public class TTFParser {
         var dataStream = new RandomAccessReadDataStream(inputStream);
         try {
             return Parse(dataStream);
-        } catch (IOException) {
+        } catch {
             dataStream.Dispose();
             throw;
         } finally {
@@ -82,9 +82,13 @@ public class TTFParser {
     }
 
     internal virtual TrueTypeFont Parse(TTFDataStream raf) {
-        var font = CreateFontWithTables(raf);
-        ParseTables(font);
-        return font;
+        try {
+            var font = CreateFontWithTables(raf);
+            ParseTables(font);
+            return font;
+        } catch (Exception e) when (ExceptionFilters.ShouldWrap(e)) {
+            throw new IOException($"Damaged TrueType or OpenType font: {e.Message}", e);
+        }
     }
 
     internal virtual TrueTypeFont NewFont(TTFDataStream raf) {
@@ -140,6 +144,14 @@ public class TTFParser {
     }
 
     internal virtual FontHeaders ParseTableHeaders(TTFDataStream raf) {
+        try {
+            return ReadTableHeaders(raf);
+        } catch (Exception e) when (ExceptionFilters.ShouldWrap(e)) {
+            throw new IOException($"Damaged TrueType or OpenType font: {e.Message}", e);
+        }
+    }
+
+    FontHeaders ReadTableHeaders(TTFDataStream raf) {
         var outHeaders = new FontHeaders();
         using (var font = CreateFontWithTables(raf)) {
             font.ReadTableHeaders(NamingTable.TableTag, outHeaders);

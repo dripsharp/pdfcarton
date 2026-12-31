@@ -35,7 +35,14 @@ public class Type2CharStringParser {
         string glyphName
     ) {
         var glyphData = new GlyphData(this);
-        ParseSequence(bytes, globalSubrIndex, localSubrIndex, glyphData);
+        try {
+            ParseSequence(bytes, globalSubrIndex, localSubrIndex, glyphData);
+        } catch (Exception e) when (ExceptionFilters.ShouldWrap(e)) {
+            throw new IOException(
+                $"Damaged charstring of glyph {glyphName} in font {this.fontName}",
+                e
+            );
+        }
         return glyphData.sequence;
     }
 

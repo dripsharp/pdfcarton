@@ -122,7 +122,7 @@ public abstract class PDCIDFont : ICOSObjectable, IPDFontLike, IPDVectorFont {
 
     void ReadVerticalDisplacements() {
         var dw2Array = this.Dict.GetCOSArray(COSName.Dw2);
-        if (dw2Array != null) {
+        if (dw2Array != null && dw2Array.Count >= 2) {
             var base0 = dw2Array.GetObject(0);
             var base1 = dw2Array.GetObject(1);
             if (base0 is COSNumber && base1 is COSNumber) {
@@ -133,24 +133,32 @@ public abstract class PDCIDFont : ICOSObjectable, IPDFontLike, IPDVectorFont {
         var w2Array = this.Dict.GetCOSArray(COSName.W2);
         if (w2Array != null) {
             for (int i = 0; i < w2Array.Count; i++) {
-                var c = (COSNumber)w2Array.GetObject(i);
-                var next = w2Array.GetObject(++i);
+                if (w2Array.GetObject(i) is not COSNumber c) {
+                    LOG.LogWarning("Expected a number in the W2 array at {Index}", i);
+                    continue;
+                }
+                var next = ++i < w2Array.Count ? w2Array.GetObject(i) : null;
                 if (next is COSArray) {
                     var array = (COSArray)next;
                     for (int j = 0; j < array.Count; j++) {
                         var cid = c.IntValue + j / 3;
-                        var w1y = (COSNumber)array.GetObject(j);
-                        var v1x = (COSNumber)array.GetObject(++j);
-                        var v1y = (COSNumber)array.GetObject(++j);
+                        if (!TryGetMetrics(array, j, out var w1y, out var v1x, out var v1y)) {
+                            break;
+                        }
+                        j += 2;
                         this.verticalDisplacementY[cid] = w1y.FloatValue;
                         this.positionVectors[cid] = new Vector(v1x.FloatValue, v1y.FloatValue);
                     }
                 } else {
                     var first = c.IntValue;
-                    var last = ((COSNumber)next).IntValue;
-                    var w1y = (COSNumber)w2Array.GetObject(++i);
-                    var v1x = (COSNumber)w2Array.GetObject(++i);
-                    var v1y = (COSNumber)w2Array.GetObject(++i);
+                    if (next is not COSNumber lastCid
+                        || !TryGetMetrics(w2Array, i + 1, out var w1y, out var v1x, out var v1y)
+                    ) {
+                        LOG.LogWarning("Incomplete range in the W2 array; the rest is ignored");
+                        return;
+                    }
+                    i += 3;
+                    var last = lastCid.IntValue;
                     this.displacementRanges.Add(
                         new VerticalDisplacementRange(
                             first,
@@ -162,6 +170,26 @@ public abstract class PDCIDFont : ICOSObjectable, IPDFontLike, IPDVectorFont {
                 }
             }
         }
+    }
+
+    static bool TryGetMetrics(
+        COSArray array,
+        int index,
+        out COSNumber w1y,
+        out COSNumber v1x,
+        out COSNumber v1y
+    ) {
+        w1y = v1x = v1y = null;
+        if (index + 2 < array.Count) {
+            w1y = array.GetObject(index) as COSNumber;
+            v1x = array.GetObject(index + 1) as COSNumber;
+            v1y = array.GetObject(index + 2) as COSNumber;
+        }
+        if (w1y != null && v1x != null && v1y != null) {
+            return true;
+        }
+        LOG.LogWarning("Expected three numbers in the W2 array at {Index}", index);
+        return false;
     }
 
     public virtual COSDictionary COSObject => this.Dict;

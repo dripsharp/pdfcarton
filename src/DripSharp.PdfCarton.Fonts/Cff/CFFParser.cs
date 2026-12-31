@@ -96,6 +96,14 @@ public class CFFParser {
         IRandomAccessRead randomAccessRead,
         FontHeaders outHeaders
     ) {
+        try {
+            ReadFirstSubFontROS(randomAccessRead, outHeaders);
+        } catch (Exception e) when (ExceptionFilters.ShouldWrap(e)) {
+            throw new IOException($"Damaged CFF font: {e.Message}", e);
+        }
+    }
+
+    void ReadFirstSubFontROS(IRandomAccessRead randomAccessRead, FontHeaders outHeaders) {
         randomAccessRead.Seek(0);
         IDataInput input = new DataInputRandomAccessRead(randomAccessRead);
         input = SkipHeader(input);
@@ -142,6 +150,14 @@ public class CFFParser {
     }
 
     IList<CFFFont> Parse(IDataInput input, int maxFonts) {
+        try {
+            return ParseFonts(input, maxFonts);
+        } catch (Exception e) when (ExceptionFilters.ShouldWrap(e)) {
+            throw new IOException($"Damaged CFF font: {e.Message}", e);
+        }
+    }
+
+    IList<CFFFont> ParseFonts(IDataInput input, int maxFonts) {
         input = SkipHeader(input);
         this.indexes = new Dictionary<int, byte[][]>();
         this.privateDicts = new Dictionary<(int, int), IDictionary<string, object>>();

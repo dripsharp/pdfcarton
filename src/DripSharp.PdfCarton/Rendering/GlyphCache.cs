@@ -5,6 +5,7 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System;
 using System.Collections.Generic;
 using System.IO;
 using DripSharp.PdfCarton.Drawing;
@@ -69,7 +70,7 @@ sealed class GlyphCache {
             path = this.font.GetNormalizedPath(code);
             this.cache[code] = path;
             return path;
-        } catch (IOException e) {
+        } catch (Exception e) when (ExceptionFilters.CanHandle(e)) {
             var fontName = ((IPDFontLike)this.font).Name;
             LOG.LogError(
                 e,

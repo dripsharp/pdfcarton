@@ -99,6 +99,9 @@ public class CMap {
     }
 
     public virtual int ReadCode(Stream @in) {
+        if (this.maxCodeLength == 0) {
+            throw new IOException($"CMap {this.cmapName} has no codespace ranges");
+        }
         var bytes = new byte[this.maxCodeLength];
         JavaCompat.InputStreamRead(@in, bytes, 0, this.minCodeLength);
         JavaCompat.InputStreamMark(@in, this.maxCodeLength);
@@ -312,6 +315,10 @@ public class CMap {
     }
 
     internal virtual void AddCodespaceRange(CodespaceRange range) {
+        if (range.CodeLength == 0) {
+            LOG.LogWarning("Codespace range of codes without bytes is ignored");
+            return;
+        }
         this.codespaceRanges.Add(range);
         this.maxCodeLength = Math.Max(this.maxCodeLength, range.CodeLength);
         this.minCodeLength = Math.Min(this.minCodeLength, range.CodeLength);

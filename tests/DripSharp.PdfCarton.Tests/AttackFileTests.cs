@@ -1062,7 +1062,7 @@ public sealed class AttackFileTests {
     ];
 
     /// <summary>The two segments of a font with the glyph A and the given entries in its private dictionary.</summary>
-    static (byte[] Clear, byte[] Encrypted) Type1(byte[] entries) {
+    internal static (byte[] Clear, byte[] Encrypted) Type1(byte[] entries) {
         // 0 500 hsbw, 10 10 rmoveto, 10 10 rlineto, 10 hlineto, closepath, endchar
         byte[] glyph = [139, 248, 136, 13, 149, 149, 21, 149, 149, 5, 149, 6, 9, 14];
         var charstring = Type1Encrypted(glyph, 4330);
@@ -1090,20 +1090,21 @@ public sealed class AttackFileTests {
         return encrypted;
     }
 
-    static byte[] Type1Page(byte[] clear, byte[] encrypted, bool compressed = false) => Pdf(
-        "/MediaBox[0 0 100 100]/Resources<</Font<</F 5 0 R>>>>",
-        "4 0 R",
-        Stream("", Bytes("BT /F 50 Tf 10 10 Td (A) Tj ET")),
-        Bytes(
-            "<</Type/Font/Subtype/Type1/BaseFont/X/FirstChar 65/LastChar 65/Widths[500]"
-                + "/FontDescriptor<</Type/FontDescriptor/FontName/X/Flags 32/FontFile 6 0 R>>>>"
-        ),
-        Stream(
-            $"/Length1 {clear.Length}/Length2 {encrypted.Length}/Length3 0"
-                + (compressed ? "/Filter/FlateDecode" : ""),
-            compressed ? Compressed([.. clear, .. encrypted]) : [.. clear, .. encrypted]
-        )
-    );
+    internal static byte[] Type1Page(byte[] clear, byte[] encrypted, bool compressed = false) =>
+        Pdf(
+            "/MediaBox[0 0 100 100]/Resources<</Font<</F 5 0 R>>>>",
+            "4 0 R",
+            Stream("", Bytes("BT /F 50 Tf 10 10 Td (A) Tj ET")),
+            Bytes(
+                "<</Type/Font/Subtype/Type1/BaseFont/X/FirstChar 65/LastChar 65/Widths[500]"
+                    + "/FontDescriptor<</Type/FontDescriptor/FontName/X/Flags 32/FontFile 6 0 R>>>>"
+            ),
+            Stream(
+                $"/Length1 {clear.Length}/Length2 {encrypted.Length}/Length3 0"
+                    + (compressed ? "/Filter/FlateDecode" : ""),
+                compressed ? Compressed([.. clear, .. encrypted]) : [.. clear, .. encrypted]
+            )
+        );
 
     static byte[] Compressed(byte[] data) {
         using var compressed = new MemoryStream();
@@ -1169,7 +1170,7 @@ public sealed class AttackFileTests {
             values.Select(value => (byte)(value + 139)).ToArray();
     }
 
-    static byte[] CffFont(byte[][] programs) {
+    internal static byte[] CffFont(byte[][] programs) {
         const int topDictLength = 6 + 6 + 3;
         byte[] start = [1, 0, 4, 4, .. Index("X"u8.ToArray())];
         var charset = start.Length + Index(new byte[topDictLength]).Length + 4;

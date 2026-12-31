@@ -305,10 +305,15 @@ public class TrueTypeFont : IDisposable, IFontBoxFont {
         var uni = ParseUniName(name);
         if (uni > -1) {
             var cmap = GetUnicodeCmapLookup(false);
-            return cmap.GetGlyphId(uni);
+            // Embedded fonts need no cmap.
+            return cmap == null ? 0 : cmap.GetGlyphId(uni);
         }
         if (JavaCompat.StringMatches(name, "g\\d+")) {
-            return JavaCompat.ParseInt(name.Substring(1), 10);
+            try {
+                return JavaCompat.ParseInt(name.Substring(1), 10);
+            } catch (JavaNumberFormatException) {
+                LOG.LogWarning("Glyph name {Name} has a number that is too large", name);
+            }
         }
         return 0;
     }
@@ -352,7 +357,7 @@ public class TrueTypeFont : IDisposable, IFontBoxFont {
 
     public virtual Path2D GetPath(string name) {
         var gid = NameToGID(name);
-        var glyph = Glyph.GetGlyph(gid);
+        var glyph = Glyph?.GetGlyph(gid);
         if (glyph == null) {
             return PathHelpers.CreatePath();
         } else {

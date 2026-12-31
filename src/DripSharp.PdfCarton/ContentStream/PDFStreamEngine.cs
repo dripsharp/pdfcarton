@@ -136,14 +136,14 @@ public abstract class PDFStreamEngine {
         var savedStack = SaveGraphicsStack();
         var parentMatrix = this.initialMatrix;
         var graphicsState = GraphicsState;
-        this.initialMatrix = graphicsState.CurrentTransformationMatrix.Clone();
-        graphicsState.CurrentTransformationMatrix.Concatenate(group.Matrix);
-        graphicsState.BlendMode = BlendMode.Normal;
-        graphicsState.AlphaConstant = 1;
-        graphicsState.NonStrokeAlphaConstant = 1;
-        graphicsState.SoftMask = (PDSoftMask)null;
-        ClipToRect(group.BBox);
         try {
+            this.initialMatrix = graphicsState.CurrentTransformationMatrix.Clone();
+            graphicsState.CurrentTransformationMatrix.Concatenate(group.Matrix);
+            graphicsState.BlendMode = BlendMode.Normal;
+            graphicsState.AlphaConstant = 1;
+            graphicsState.NonStrokeAlphaConstant = 1;
+            graphicsState.SoftMask = (PDSoftMask)null;
+            ClipToRect(group.BBox);
             ProcessStreamOperators(group);
         } finally {
             this.initialMatrix = parentMatrix;
@@ -164,11 +164,11 @@ public abstract class PDFStreamEngine {
         var parent = PushResources(charProc);
         var savedStack = SaveGraphicsStack();
         var graphicsState = GraphicsState;
-        graphicsState.CurrentTransformationMatrix = textRenderingMatrix;
-        textRenderingMatrix.Concatenate(charProc.Matrix);
-        graphicsState.TextMatrix = new Matrix();
-        graphicsState.TextLineMatrix = new Matrix();
         try {
+            graphicsState.CurrentTransformationMatrix = textRenderingMatrix;
+            textRenderingMatrix.Concatenate(charProc.Matrix);
+            graphicsState.TextMatrix = new Matrix();
+            graphicsState.TextLineMatrix = new Matrix();
             ProcessStreamOperators(charProc);
         } finally {
             RestoreGraphicsStack(savedStack);
@@ -195,13 +195,19 @@ public abstract class PDFStreamEngine {
             if (!(transformedBox.Width > 0 && transformedBox.Height > 0)) {
                 return;
             }
-            var a = Matrix.GetTranslateInstance(rect.LowerLeftX, rect.LowerLeftY);
-            a.Scale(
-                (float)(rect.Width / (double)transformedBox.Width),
-                (float)(rect.Height / (double)transformedBox.Height)
-            );
-            a.Translate(-transformedBox.Left, -transformedBox.Top);
-            var aa = Matrix.Concatenate(a, matrix);
+            Matrix aa;
+            try {
+                var a = Matrix.GetTranslateInstance(rect.LowerLeftX, rect.LowerLeftY);
+                a.Scale(
+                    (float)(rect.Width / (double)transformedBox.Width),
+                    (float)(rect.Height / (double)transformedBox.Height)
+                );
+                a.Translate(-transformedBox.Left, -transformedBox.Top);
+                aa = Matrix.Concatenate(a, matrix);
+            } catch (MatrixOverflowException e) {
+                LOG.LogWarning(e, "Annotation is left out: {Message}", e.Message);
+                return;
+            }
             var parent = PushResources(appearance);
             var savedStack = SaveGraphicsStack();
             GraphicsState.CurrentTransformationMatrix = aa;
@@ -230,25 +236,26 @@ public abstract class PDFStreamEngine {
         PDColorSpace colorSpace,
         Matrix patternMatrix
     ) {
-        var parent = PushResources(tilingPattern);
         var parentMatrix = this.initialMatrix;
-        this.initialMatrix = Matrix.Concatenate(this.initialMatrix, patternMatrix);
+        var matrix = Matrix.Concatenate(parentMatrix, patternMatrix);
+        var parent = PushResources(tilingPattern);
         var savedStack = SaveGraphicsStack();
-        var tilingBBox = tilingPattern.BBox;
-        var bbox = tilingBBox.Transform(patternMatrix).Bounds;
-        var rect = new PDRectangle(bbox.Left, bbox.Top, bbox.Width, bbox.Height);
-        JavaCompat.DequePush(this.graphicsStack, new PDGraphicsState(rect));
-        var graphicsState = GraphicsState;
-        if (colorSpace != null) {
-            color = new PDColor(color.Components, colorSpace);
-            graphicsState.NonStrokingColorSpace = colorSpace;
-            graphicsState.NonStrokingColor = color;
-            graphicsState.StrokingColorSpace = colorSpace;
-            graphicsState.StrokingColor = color;
-        }
-        graphicsState.CurrentTransformationMatrix.Concatenate(patternMatrix);
-        ClipToRect(tilingBBox);
         try {
+            this.initialMatrix = matrix;
+            var tilingBBox = tilingPattern.BBox;
+            var bbox = tilingBBox.Transform(patternMatrix).Bounds;
+            var rect = new PDRectangle(bbox.Left, bbox.Top, bbox.Width, bbox.Height);
+            JavaCompat.DequePush(this.graphicsStack, new PDGraphicsState(rect));
+            var graphicsState = GraphicsState;
+            if (colorSpace != null) {
+                color = new PDColor(color.Components, colorSpace);
+                graphicsState.NonStrokingColorSpace = colorSpace;
+                graphicsState.NonStrokingColor = color;
+                graphicsState.StrokingColorSpace = colorSpace;
+                graphicsState.StrokingColor = color;
+            }
+            graphicsState.CurrentTransformationMatrix.Concatenate(patternMatrix);
+            ClipToRect(tilingBBox);
             ProcessStreamOperators(tilingPattern);
         } finally {
             this.initialMatrix = parentMatrix;
@@ -290,11 +297,11 @@ public abstract class PDFStreamEngine {
         var savedStack = SaveGraphicsStack();
         var parentMatrix = this.initialMatrix;
         var graphicsState = GraphicsState;
-        graphicsState.CurrentTransformationMatrix.Concatenate(contentStream.Matrix);
-        this.initialMatrix = graphicsState.CurrentTransformationMatrix.Clone();
-        var bbox = contentStream.BBox;
-        ClipToRect(bbox);
         try {
+            graphicsState.CurrentTransformationMatrix.Concatenate(contentStream.Matrix);
+            this.initialMatrix = graphicsState.CurrentTransformationMatrix.Clone();
+            var bbox = contentStream.BBox;
+            ClipToRect(bbox);
             ProcessStreamOperators(contentStream);
         } finally {
             this.initialMatrix = parentMatrix;
@@ -545,6 +552,8 @@ public abstract class PDFStreamEngine {
                 processor.Process(@operator, operands);
             } catch (IOException e) {
                 OperatorException(@operator, operands, e);
+            } catch (MatrixOverflowException e) {
+                OperatorException(@operator, operands, new IOException(e.Message, e));
             }
         } else {
             UnsupportedOperator(@operator, operands);
@@ -576,7 +585,7 @@ public abstract class PDFStreamEngine {
                 // Images fail in "Do" for many reasons. Going over one of our limits never ends the page.
                 if (@operator.Name == "Do"
                     || exception is LimitExceededException
-                    || exception.InnerException is LimitExceededException
+                    || exception.InnerException is LimitExceededException or MatrixOverflowException
                 ) {
                     LOG.LogWarning(exception, "{Message}", exception.Message);
                 } else {

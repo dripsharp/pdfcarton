@@ -129,6 +129,14 @@ public class Type1CharString {
                     }
                 }
             );
+        } catch (Exception e) when (ExceptionFilters.ShouldWrap(e)) {
+            LOG.LogWarning(
+                e,
+                "Damaged glyph {GlyphName} of font {FontName} ends at command {CommandCount}",
+                this.glyphName,
+                this.fontName,
+                this.commandCount
+            );
         } finally {
             this.isRendering = false;
         }

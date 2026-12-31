@@ -354,7 +354,7 @@ public class PDTrueTypeFont : PDSimpleFont, IPDVectorFont {
     }
 
     Path2D GetPathFromOutlines(int code) {
-        var cffFont = this.otf.CFF.Font;
+        var cffFont = this.otf.RequiredCFFFont;
         var name = Encoding.GetName(code);
         var sid = cffFont.Charset.GetSID(name);
         var gid = cffFont.Charset.GetGIDForSID(sid);

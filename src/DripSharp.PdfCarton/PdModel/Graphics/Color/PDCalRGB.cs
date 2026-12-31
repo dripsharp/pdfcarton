@@ -6,6 +6,7 @@
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
 using System;
+using System.IO;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Util;
@@ -38,6 +39,7 @@ public class PDCalRGB : PDCIEDictionaryBasedColorSpace {
         if (!IsWhitePoint || GetType() != typeof(PDCalRGB)) {
             return base.ToRGBImage(raster);
         }
+        CheckArrays();
         var gamma = Gamma;
         var matrix = Matrix;
         return ToRGBImage(raster, (value) => ToRGB(value, gamma, matrix));
@@ -45,9 +47,27 @@ public class PDCalRGB : PDCIEDictionaryBasedColorSpace {
 
     public override float[] ToRGB(float[] value) {
         if (IsWhitePoint) {
+            CheckArrays();
             return ToRGB(value, Gamma, Matrix);
         } else {
             return new float[] { value[0], value[1], value[2] };
+        }
+    }
+
+    void CheckArrays() {
+        var gamma = base.Dictionary.GetCOSArray(COSName.Gamma);
+        var matrix = base.Dictionary.GetCOSArray(COSName.Matrix);
+        if (gamma != null
+            && !(gamma.Count >= 3
+                && gamma.Get(0) is COSNumber
+                && gamma.Get(1) is COSNumber
+                && gamma.Get(2) is COSNumber
+            )
+        ) {
+            throw new IOException("The Gamma of a CalRGB color space must have 3 numbers");
+        }
+        if (matrix != null && matrix.Count < 9) {
+            throw new IOException("The Matrix of a CalRGB color space must have 9 numbers");
         }
     }
 

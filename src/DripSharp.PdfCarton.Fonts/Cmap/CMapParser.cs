@@ -38,6 +38,14 @@ public class CMapParser {
     }
 
     public virtual CMap Parse(IRandomAccessRead randomAccessRead) {
+        try {
+            return ParseCMap(randomAccessRead);
+        } catch (Exception e) when (ExceptionFilters.ShouldWrap(e)) {
+            throw new IOException($"Damaged CMap: {e.Message}", e);
+        }
+    }
+
+    CMap ParseCMap(IRandomAccessRead randomAccessRead) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         var result = new CMap();
         object previousToken = null;

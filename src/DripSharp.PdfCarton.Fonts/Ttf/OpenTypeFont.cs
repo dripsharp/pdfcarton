@@ -6,7 +6,9 @@
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
 using System;
+using System.IO;
 using DripSharp.PdfCarton.Drawing;
+using DripSharp.PdfCarton.Fonts.Cff;
 using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf;
@@ -26,12 +28,16 @@ public class OpenTypeFont : TrueTypeFont {
 
     public virtual CFFTable CFF {
         get {
-            if (!this.hasPostScriptTag) {
+            if (!this.hasPostScriptTag && !JavaCompat.MapContainsKey(base.tables, CFFTable.TableTag)) {
                 throw new NotSupportedException("TTF fonts do not have a CFF table");
             }
             return (CFFTable)GetTable(CFFTable.TableTag);
         }
     }
+
+    /// <summary>The font of <see cref="CFF"/>. Throws if the table is missing, as a damaged one does.</summary>
+    internal CFFFont RequiredCFFFont =>
+        CFF?.Font ?? throw new IOException("OpenType font has no 'CFF ' table");
 
     public override GlyphTable Glyph {
         get {
@@ -45,7 +51,7 @@ public class OpenTypeFont : TrueTypeFont {
     public override Path2D GetPath(string name) {
         if (this.hasPostScriptTag && IsSupportedOTF) {
             var gid = NameToGID(name);
-            return CFF.Font.GetType2CharString(gid).Path;
+            return RequiredCFFFont.GetType2CharString(gid).Path;
         } else {
             return base.GetPath(name);
         }

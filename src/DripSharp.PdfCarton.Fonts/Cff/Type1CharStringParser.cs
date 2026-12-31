@@ -41,7 +41,14 @@ public class Type1CharStringParser {
     public virtual IList<object> Parse(byte[] bytes, IList<byte[]> subrs, string glyphName) {
         this.currentGlyph = glyphName;
         this.steps = 0;
-        return Parse(bytes, subrs, new List<object>());
+        try {
+            return Parse(bytes, subrs, new List<object>());
+        } catch (Exception e) when (ExceptionFilters.ShouldWrap(e)) {
+            throw new IOException(
+                $"Damaged charstring of glyph {glyphName} in font {this.fontName}",
+                e
+            );
+        }
     }
 
     IList<object> Parse(byte[] bytes, IList<byte[]> subrs, IList<object> sequence) {

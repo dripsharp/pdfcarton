@@ -71,7 +71,7 @@ sealed class DCTFilter : Filter {
                             raster = FromYCCKtoCMYK(raster);
                             break;
                         default:
-                            throw new ArgumentException("Unknown colorTransform");
+                            throw new IOException($"Unknown colorTransform {colorTransform}");
                     }
                 } else {
                     if (raster.NumberOfBands == 3) {
@@ -81,8 +81,8 @@ sealed class DCTFilter : Filter {
                 var dataBuffer = (DataBufferByte)raster.DataBuffer;
                 decoded.Write(dataBuffer.Data, 0, dataBuffer.Data.Length);
             }
-        } catch (InvalidOperationException ex) {
-            throw new IOException(null, ex);
+        } catch (Exception ex) when (ExceptionFilters.ShouldWrap(ex)) {
+            throw new IOException($"Unable to decode JPEG image data: {ex.Message}", ex);
         } finally {
             reader.Dispose();
         }

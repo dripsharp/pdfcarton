@@ -327,7 +327,7 @@ public class PDCIDFontType2 : PDCIDFont {
     }
 
     Path2D GetPathFromOutlines(int code) {
-        var cffFont = this.otf.CFF.Font;
+        var cffFont = this.otf.RequiredCFFFont;
         var gid = CodeToGID(code);
         var type2CharString = cffFont.GetType2CharString(gid);
         return type2CharString != null ? type2CharString.Path : (Path2D)null;

@@ -5,6 +5,7 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System;
 using System.IO;
 using System.Runtime.CompilerServices;
 using DripSharp.PdfCarton.Cos;
@@ -29,6 +30,14 @@ public abstract class PDColorSpace : ICOSObjectable {
 
     public static PDColorSpace Create(COSBase colorSpace, PDResources resources, bool wasDefault) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
+        try {
+            return Read(colorSpace, resources, wasDefault);
+        } catch (Exception e) when (ExceptionFilters.ShouldWrap(e)) {
+            throw new IOException($"Damaged color space: {e.Message}", e);
+        }
+    }
+
+    static PDColorSpace Read(COSBase colorSpace, PDResources resources, bool wasDefault) {
         if (colorSpace is COSObject) {
             return CreateFromCOSObject((COSObject)colorSpace, resources);
         } else {
@@ -183,6 +192,13 @@ public abstract class PDColorSpace : ICOSObjectable {
         }
         return cs;
     }
+
+    /// <summary>
+    /// For the color space that another one converts its colors to. A pattern has no components.
+    /// </summary>
+    internal static PDColorSpace CheckAlternate(PDColorSpace alternate) => alternate is PDPattern
+        ? throw new IOException("The alternate color space can not be Pattern")
+        : alternate;
 
     protected internal COSArray Array = null;
 

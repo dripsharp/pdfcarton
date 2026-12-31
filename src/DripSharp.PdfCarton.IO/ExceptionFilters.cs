@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #nullable enable
 using System;
+using System.IO;
 
 namespace DripSharp.PdfCarton;
 
@@ -19,4 +20,10 @@ static class ExceptionFilters {
                 or PageLimitException
                 or TypeInitializationException
             );
+
+    /// <summary>
+    /// Whether <see cref="CanHandle"/> allows it and it is not an <see cref="IOException"/> yet, for
+    /// the places that promise their callers nothing else for damaged data.
+    /// </summary>
+    internal static bool ShouldWrap(Exception error) => error is not IOException && CanHandle(error);
 }

@@ -9,6 +9,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Fonts.Type1;
 using DripSharp.Runtime;
@@ -100,6 +101,14 @@ public class CFFCIDFont : CFFFont {
     }
 
     public new virtual CIDKeyedType2CharString GetType2CharString(int cid) {
+        try {
+            return ReadType2CharString(cid);
+        } catch (Exception e) when (ExceptionFilters.ShouldWrap(e)) {
+            throw new IOException($"Damaged glyph of CID {cid} in font {Name}", e);
+        }
+    }
+
+    CIDKeyedType2CharString ReadType2CharString(int cid) {
         var type2 = JavaCompat.MapGet(this.charStringCache, cid);
         if (type2 == null) {
             var gid = Charset.GetGIDForCID(cid);

@@ -208,7 +208,7 @@ public sealed class Matrix {
             && IsFinite(this.m7)
             && IsFinite(this.m8)
         )) {
-            throw new ArgumentException("Multiplying two matrices produces illegal values");
+            throw new MatrixOverflowException();
         }
     }
 
@@ -256,7 +256,7 @@ public sealed class Matrix {
             && IsFinite(c7)
             && IsFinite(c8)
         )) {
-            throw new ArgumentException("Multiplying two matrices produces illegal values");
+            throw new MatrixOverflowException();
         }
         this.m0 = c0;
         this.m1 = c1;
