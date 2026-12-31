@@ -8,6 +8,7 @@ using System.IO.Compression;
 using System.Runtime.ExceptionServices;
 using System.Text;
 using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.Fonts.Cff;
 using DripSharp.PdfCarton.Fonts.Ttf;
@@ -131,6 +132,41 @@ public sealed class HostileFileTests : IDisposable {
             using var page = renderer.RenderImage(0).ToSKBitmap();
             Assert.Equal(SKColors.Red, page.GetPixel(50, 50));
         }
+    }
+
+    /// <summary>
+    /// A zigzag of 300,000 lines that each cross all 160,000 subscanlines of a mask one
+    /// pixel wide. The time must be looked at while they add their crossings, not only
+    /// between the bands of rows, which here have 5,461 rows each.
+    /// </summary>
+    [Fact]
+    public void AFillOfManyLongLinesEndsWhenTheTimeOfThePageIsUp() {
+        const int lines = 300_000;
+        const int height = 20_000;
+        var types = new byte[lines + 2];
+        var points = new SKPoint[lines + 1];
+        for (var index = 0; index <= lines; index++) {
+            types[index] = index == 0 ? Path2D.MoveSegment : Path2D.LineSegment;
+            points[index] =
+                new SKPoint((index + 0.5f) / (lines + 1), index % 2 == 0 ? -1 : height + 1);
+        }
+        types[lines + 1] = Path2D.CloseSegment;
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromSeconds(0.5);
+
+        // Without a look at the time inside a band, the first band alone takes far longer.
+        Within(
+            15,
+            () => {
+                using var budget = PageBudget.Begin();
+                Assert.Throws<PageLimitException>(() => AntialiasedFill.Mask(
+                    types,
+                    types.Length,
+                    points,
+                    true,
+                    new SKRectI(0, 0, 1, height)
+                ));
+            }
+        );
     }
 
     [Theory]

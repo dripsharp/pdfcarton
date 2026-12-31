@@ -230,13 +230,18 @@ static class AntialiasedFill {
                         nextStart++;
                     } while (nextStart < samples && starting[nextStart] == 0);
                 }
-                visits += activeCount;
+                // The same edges cross the subscanlines from sample to until.
+                // Many edges take few subscanlines at once: each adds a crossing
+                // for every one, and the page's time is looked at in between.
+                var until = Math.Min(
+                    Math.Min(nextStart, endSample),
+                    sample + Math.Max(1, VisitsPerCheck / Math.Max(1, activeCount))
+                );
+                visits += activeCount * (until - sample);
                 if (visits > VisitsPerCheck) {
                     PageBudget.Check();
                     visits = 0;
                 }
-                // The same edges cross the subscanlines from sample to until.
-                var until = Math.Min(nextStart, endSample);
                 var y = SampleY(top, sample);
                 var previous = double.NegativeInfinity;
                 var sorted = true;
