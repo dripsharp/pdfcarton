@@ -40,6 +40,24 @@ static class PageBudget {
         }
     }
 
+    /// <summary>
+    /// Until the result is disposed, <see cref="Check"/> does nothing on this thread, but the clock runs on.
+    /// For what is kept after the page, such as the fonts of the system: it must not fail because of one page.
+    /// </summary>
+    internal static Suspension Suspend() {
+        var suspension = new Suspension(current);
+        current = null;
+        return suspension;
+    }
+
+    internal readonly struct Suspension : IDisposable {
+        readonly State? state;
+
+        internal Suspension(State? state) => this.state = state;
+
+        public void Dispose() => current = state;
+    }
+
     internal readonly struct Scope : IDisposable {
         readonly State state;
 

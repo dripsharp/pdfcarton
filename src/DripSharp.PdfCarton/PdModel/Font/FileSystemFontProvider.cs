@@ -104,6 +104,8 @@ sealed class FileSystemFontProvider : FontProvider {
                     return cached;
                 } else {
                     IFontBoxFont font;
+                    // Otherwise the font would seem damaged, and the document would keep another one instead.
+                    using var suspension = PageBudget.Suspend();
                     switch (this.format) {
                         case FontFormat.Pfb:
                             font = GetType1Font(this.postScriptName, this.file);

@@ -198,6 +198,8 @@ sealed class FontMapperImpl : IFontMapper {
             }
             var randomAccessReadBuffer = RandomAccessReadBuffer.CreateBufferFromStream(resourceAsStream);
             var ttfParser = new TTFParser();
+            // This runs once, in a static initializer, often while a page is being read.
+            using var suspension = PageBudget.Suspend();
             this.lastResortFont = ttfParser.Parse(randomAccessReadBuffer);
         } catch (IOException e) {
             throw new Exception(null, e);

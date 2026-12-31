@@ -18,6 +18,7 @@ using DripSharp.PdfCarton.MultiPdf;
 using DripSharp.PdfCarton.PdfParser;
 using DripSharp.PdfCarton.PdfWriter.Compress;
 using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Font;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using SkiaSharp;
@@ -552,6 +553,47 @@ public sealed class HostileFileTests : IDisposable {
         Thread.Sleep(100);
 
         Assert.Throws<PageLimitException>(() => ReadCmap(OverlappingCmap(format, 2)));
+    }
+
+    /// <summary>
+    /// The mapper loads its own font in the initializer of a static field. If that fails once, no later
+    /// document can use it. The test makes a mapper of its own, so that a failure stays in the test.
+    /// </summary>
+    [Fact]
+    public void TheFontsOfTheMapperLoadWhenTheTimeOfThePageIsUp() {
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromMilliseconds(1);
+        using var budget = PageBudget.Begin();
+        Thread.Sleep(100);
+
+        Assert.NotNull(new FontMapperImpl());
+        Assert.Throws<PageLimitException>(PageBudget.Check);
+    }
+
+    [Fact]
+    public void ASystemFontLoadsWhenTheTimeOfThePageIsUp() {
+        var info = new FileSystemFontProvider.FSFontInfo(
+            new FileInfo(
+                Support.TestPath("fontbox", "src/test/resources/ttf/LiberationSans-Regular.ttf")
+            ),
+            FontFormat.Ttf,
+            "LiberationSans",
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            null,
+            new FileSystemFontProvider(new FontCache()),
+            "",
+            0
+        );
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromMilliseconds(1);
+        using var budget = PageBudget.Begin();
+        Thread.Sleep(100);
+
+        Assert.Equal("LiberationSans", info.Font?.Name);
+        Assert.Throws<PageLimitException>(PageBudget.Check);
     }
 
     [Fact]
