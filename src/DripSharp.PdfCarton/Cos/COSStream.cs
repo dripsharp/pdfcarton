@@ -168,6 +168,12 @@ public class COSStream : COSDictionary, IDisposable {
     }
 
     public virtual IRandomAccessRead CreateView() {
+        return CreateView((DecodeBudget)null);
+    }
+
+    /// <summary>Counts the data, encoded and decoded, towards the budget, if there is one.</summary>
+    internal IRandomAccessRead CreateView(DecodeBudget budget) {
+        budget?.Use(LengthInSource);
         var filterList = GetFilterList();
         if (filterList.Count == 0) {
             if (this.randomAccess == null
@@ -188,7 +194,9 @@ public class COSStream : COSDictionary, IDisposable {
             filterList,
             this,
             DecodeOptions.Default,
-            (IList<DecodeResult>)null
+            (IList<DecodeResult>)null,
+            0,
+            budget
         );
     }
 

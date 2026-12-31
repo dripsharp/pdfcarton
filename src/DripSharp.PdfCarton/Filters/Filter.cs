@@ -132,7 +132,8 @@ public abstract class Filter {
         COSDictionary parameters,
         DecodeOptions options,
         IList<DecodeResult> results,
-        long imageBytes
+        long imageBytes,
+        DecodeBudget budget = null
     ) {
         // A filter may read a second stream, which is decoded here too.
         RuntimeHelpers.EnsureSufficientExecutionStack();
@@ -166,7 +167,8 @@ public abstract class Filter {
             output = DecodeLimit.Limit(
                 new RandomAccessOutputStream(randomAccessWriteBuffer),
                 encodedLength,
-                imageBytes
+                imageBytes,
+                budget
             );
             try {
                 var result = filterList[i].Decode(input, output, parameters, i, options);

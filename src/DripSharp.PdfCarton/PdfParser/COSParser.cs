@@ -13,6 +13,7 @@ using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Cryptography;
+using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.PdModel.Encryption;
 using DripSharp.PdfCarton.Util;
@@ -120,8 +121,12 @@ public class COSParser : BaseParser, ICOSParser {
     // What they hold is in decompressedObjects until it is asked for.
     readonly Dictionary<long, IOException> parsedObjectStreams = new Dictionary<long, IOException>();
 
-    // Where the /XRefStm streams that have been parsed start, after "1 0 obj".
-    readonly HashSet<long> parsedXrefStms = new HashSet<long>();
+    // Where the cross-reference streams that have been parsed start, after "1 0 obj", and where
+    // their dictionaries end.
+    readonly HashSet<long> parsedXrefStreams = new HashSet<long>();
+
+    // Streams can also lie inside each other and share only the end of their data.
+    readonly DecodeBudget xrefStreamBudget;
 
     protected internal ISecurityHandler SecurityHandler;
 
@@ -165,6 +170,7 @@ public class COSParser : BaseParser, ICOSParser {
         this.XrefTrailerResolver = new XrefTrailerResolver {
             StreamEntriesLeft = this.FileLen / MinimumObjectLength,
         };
+        this.xrefStreamBudget = DecodeBudget.ForFile(this.FileLen);
         this.keyStoreInputStream = keyStore;
         Init(streamCacheCreateFunction);
     }
@@ -346,10 +352,17 @@ public class COSParser : BaseParser, ICOSParser {
         // Many sections can share one stream. The first of them is the newest, and its entries
         // replace those of the others, so to parse the stream again would change nothing.
         // Several offsets can lead to one stream, with spaces or comments before it.
-        if (!isStandalone && !this.parsedXrefStms.Add(base.Source.Position)) {
+        var isNew = this.parsedXrefStreams.Add(base.Source.Position);
+        if (!isNew && !isStandalone) {
             return -1;
         }
         var dict = ParseCOSDictionary(false);
+        // The start of a dictionary can hold others, "4 0 obj<< 4 0 obj<< /Type/XRef", which all
+        // end in the same place, with the same data after it.
+        isNew &= this.parsedXrefStreams.Add(base.Source.Position);
+        if (!isNew && !isStandalone) {
+            return -1;
+        }
         using (var xrefStream = ParseCOSStream(dict)) {
             if (isStandalone) {
                 this.XrefTrailerResolver.NextXrefObj(
@@ -358,8 +371,11 @@ public class COSParser : BaseParser, ICOSParser {
                 );
                 this.XrefTrailerResolver.Trailer = xrefStream;
             }
-            var parser = new PDFXrefStreamParser(xrefStream, base.Document);
-            parser.Parse(this.XrefTrailerResolver);
+            if (isNew) {
+                var parser =
+                    new PDFXrefStreamParser(xrefStream, base.Document, this.xrefStreamBudget);
+                parser.Parse(this.XrefTrailerResolver);
+            }
         }
         return dict.GetLong(COSName.Prev);
     }

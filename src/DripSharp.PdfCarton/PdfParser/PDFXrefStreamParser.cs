@@ -8,6 +8,7 @@
 using System;
 using System.IO;
 using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Filters;
 using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdfParser;
@@ -17,7 +18,11 @@ public class PDFXrefStreamParser : BaseParser {
 
     ObjectNumbers objectNumbers;
 
-    public PDFXrefStreamParser(COSStream stream, COSDocument document) : base(stream.CreateView()) {
+    public PDFXrefStreamParser(COSStream stream, COSDocument document)
+        : this(stream, document, (DecodeBudget)null) { }
+
+    internal PDFXrefStreamParser(COSStream stream, COSDocument document, DecodeBudget budget)
+        : base(stream.CreateView(budget)) {
         this.w = new int[3];
         this.objectNumbers = null;
 

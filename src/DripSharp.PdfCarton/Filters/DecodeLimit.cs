@@ -26,11 +26,20 @@ static class DecodeLimit {
     };
 
     /// <summary>A stream that throws once more is written to it than the limit allows.</summary>
-    internal static Stream Limit(Stream decoded, long encodedLength, long imageBytes = 0) {
+    internal static Stream Limit(
+        Stream decoded,
+        long encodedLength,
+        long imageBytes = 0,
+        DecodeBudget? budget = null
+    ) {
         var allowed = PdfCartonSettings.AllowedDecodedBytes(encodedLength);
-        return allowed == long.MaxValue
+        return allowed == long.MaxValue && budget == null
             ? decoded
-            : new LimitedOutputStream(decoded, allowed + imageBytes);
+            : new LimitedOutputStream(
+                decoded,
+                allowed == long.MaxValue ? allowed : allowed + imageBytes,
+                budget
+            );
     }
 
     /// <summary>
@@ -99,7 +108,42 @@ sealed class CombinedDecodeLimit {
     }
 }
 
-sealed class LimitedOutputStream(Stream output, long allowed) : OutputStream {
+/// <summary>
+/// The limit for streams that are decoded one after another and can lie inside each other,
+/// for the work rather than the result: what each filter of each stream writes counts, also
+/// if the stream turns out to be damaged. Once it is used up, every other stream is refused.
+/// </summary>
+sealed class DecodeBudget {
+    readonly long allowed;
+    long left;
+
+    DecodeBudget(long allowed) {
+        this.allowed = allowed;
+        left = allowed;
+    }
+
+    /// <summary>For streams that together decode to what one as long as the file may; null for no limit.</summary>
+    internal static DecodeBudget? ForFile(long fileLength) {
+        var allowed = PdfCartonSettings.AllowedDecodedBytes(fileLength);
+        // The encoded data counts too, and takes no more than the file if nothing overlaps.
+        return allowed == long.MaxValue ? null : new DecodeBudget(allowed + fileLength);
+    }
+
+    internal void Check(long count) {
+        if (count > left) {
+            left = 0;
+            throw DecodeLimit.Exceeded(allowed);
+        }
+    }
+
+    internal void Use(long count) {
+        Check(count);
+        left -= count;
+    }
+}
+
+sealed class LimitedOutputStream(Stream output, long allowed, DecodeBudget? budget = null)
+    : OutputStream {
     long written;
 
     /// <summary>Throws if this many more bytes would be too many.</summary>
@@ -107,16 +151,19 @@ sealed class LimitedOutputStream(Stream output, long allowed) : OutputStream {
         if (count > allowed - written) {
             throw DecodeLimit.Exceeded(allowed);
         }
+        budget?.Check(count);
     }
 
     internal override void Write(int value) {
         Check(1);
+        budget?.Use(1);
         written++;
         output.WriteByte((byte)value);
     }
 
     public override void Write(byte[] buffer, int offset, int count) {
         Check(count);
+        budget?.Use(count);
         written += count;
         output.Write(buffer, offset, count);
     }
