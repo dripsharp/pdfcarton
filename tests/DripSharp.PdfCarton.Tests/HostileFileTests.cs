@@ -18,6 +18,7 @@ using DripSharp.PdfCarton.MultiPdf;
 using DripSharp.PdfCarton.PdfParser;
 using DripSharp.PdfCarton.PdfWriter.Compress;
 using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Fixup;
 using DripSharp.PdfCarton.PdModel.Font;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
@@ -1802,6 +1803,122 @@ public sealed class HostileFileTests : IDisposable {
                 document.Save(new MemoryStream(), CompressParameters.NoCompression);
             }
         );
+    }
+
+    // Looking for the field of a widget followed its parents for ever.
+    [Theory]
+    [InlineData("<</T(a)/FT/Tx/Parent 4 0 R>>", "null")]
+    [InlineData("<</T(a)/FT/Tx/Parent 5 0 R>>", "<</T(b)/FT/Tx/Parent 4 0 R>>")]
+    public void WidgetsWhoseParentsAreACycleHaveNoField(string parent, string next) {
+        var pdf = FormPage(
+            [Widget(4), Widget(5), Widget(6), Widget(6)],
+            Bytes(parent),
+            Bytes(next),
+            Bytes("<</T(c)/FT/Tx/DA(/Helv 9 Tf)/V(x)>>")
+        );
+
+        Within(
+            Seconds,
+            () => {
+                using (var document = Load(pdf)) {
+                    AssertDrawsFreeText(document);
+                }
+                using (var document = Load(pdf)) {
+                    AssertHasTheField(document);
+                    AssertDrawsFreeText(document);
+                }
+
+                using var merged = new MemoryStream();
+                var merger = new PDFMergerUtility();
+                merger.AddSource(new RandomAccessReadBuffer(pdf));
+                merger.AddSource(new RandomAccessReadBuffer(pdf));
+                merger.DestinationStream = merged;
+                merger.MergeDocuments(null!);
+                using var both = Load(merged.ToArray());
+                Assert.Equal(2, both.NumberOfPages);
+                Assert.Equal(2, both.DocumentCatalog.AcroForm.Fields.Count);
+                AssertDrawsFreeText(both);
+            }
+        );
+
+        static void AssertHasTheField(PDDocument document) => Assert.Equal(
+            ["c"],
+            document.DocumentCatalog.AcroForm.Fields.Select(field => field.FullyQualifiedName)
+        );
+
+        static void AssertDrawsFreeText(PDDocument document) {
+            for (var i = 0; i < document.NumberOfPages; i++) {
+                using var page = new PDFRenderer(document).RenderImage(i).ToSKBitmap();
+                Assert.Equal(SKColors.Red, page.GetPixel(50, 50));
+            }
+        }
+    }
+
+    // The parents were followed again for each widget.
+    [Fact]
+    public void WidgetsThatShareALongChainOfParentsAreReadInLinearTime() {
+        const int count = 60_000;
+        var pdf = FormPage(
+            Enumerable.Repeat(Widget(4), count),
+            Doubled(
+                count,
+                4,
+                next => Bytes(next == 0 ? "<</T(a)/FT/Tx>>" : $"<</Parent {next} 0 R>>")
+            )
+        );
+
+        Within(
+            Seconds,
+            () => {
+                using var document = Load(pdf);
+                Assert.Equal(
+                    "a",
+                    Assert.Single(document.DocumentCatalog.AcroForm.Fields).FullyQualifiedName
+                );
+            }
+        );
+    }
+
+    // The default fixup rebuilds the fields and generates their appearances, with no page to limit it.
+    [Theory]
+    [InlineData("/DA(/Helv 9 Tf 0 g)")]
+    [InlineData("")]
+    public void DrawingFreeTextLeavesTheFormAlone(string appearance) {
+        using var document =
+            Load(FormPage([Widget(4)], [Bytes("<</T(a)/FT/Tx/DA(/Helv 9 Tf)/V(x)>>")], appearance));
+        using var page = new PDFRenderer(document).RenderImage(0).ToSKBitmap();
+        Assert.Equal(SKColors.Red, page.GetPixel(50, 50));
+
+        var form = document.DocumentCatalog.GetAcroForm((IPDDocumentFixup)null!);
+        Assert.True(form.NeedAppearances);
+        Assert.Empty(form.Fields);
+        Assert.Equal("a", Assert.Single(document.DocumentCatalog.AcroForm.Fields).PartialName);
+    }
+
+    static string Widget(int parent) =>
+        $"<</Type/Annot/Subtype/Widget/Rect[0 0 9 9]/Parent {parent} 0 R>>";
+
+    static byte[] FormPage(IEnumerable<string> widgets, params byte[][] objects) =>
+        FormPage(widgets, objects, "/DA(/Helv 9 Tf 0 g)");
+
+    /// <summary>A form without fields, and a page with the widgets and red free text that has no appearance.</summary>
+    static byte[] FormPage(IEnumerable<string> widgets, byte[][] objects, string appearance) {
+        using var document = Load(
+            Pdf(
+                $"/MediaBox[0 0 100 100]/Annots[{string.Concat(widgets)}<</Type/Annot/Subtype/FreeText"
+                    + $"/Rect[20 20 80 80]/C[1 0 0]/Contents(x){appearance}>>]",
+                "null",
+                objects
+            )
+        );
+        var form = new COSDictionary();
+        form.SetBoolean(COSName.NeedAppearances, true);
+        form.SetItem(COSName.Fields, new COSArray());
+        form.SetItem(COSName.Dr, new COSDictionary());
+        document.DocumentCatalog.COSObject.SetItem(COSName.AcroForm, form);
+        using var saved = new MemoryStream();
+        document.Save(saved);
+        return saved.ToArray();
     }
 
     static byte[] Build(string attack) {

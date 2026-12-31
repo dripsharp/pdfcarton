@@ -12,6 +12,7 @@ using DripSharp.PdfCarton.ContentStream.Operators;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdfParser;
 using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.PdModel.Fixup;
 using DripSharp.PdfCarton.PdModel.Font;
 using DripSharp.PdfCarton.PdModel.Graphics.Color;
 using DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout;
@@ -152,7 +153,8 @@ public class PDFreeTextAppearanceHandler : PDAbstractAppearanceHandler {
                     : borderBox.Height - ab.width * 4;
                 ExtractFontDetails(annotation);
                 if (base.Document != null) {
-                    var acroForm = base.Document.DocumentCatalog.AcroForm;
+                    // Without the default fixup, which would generate the appearances of all fields.
+                    var acroForm = base.Document.DocumentCatalog.GetAcroForm((IPDDocumentFixup)null);
                     if (acroForm != null) {
                         var defaultResources = acroForm.DefaultResources;
                         if (defaultResources != null) {
@@ -295,7 +297,7 @@ public class PDFreeTextAppearanceHandler : PDAbstractAppearanceHandler {
     void ExtractFontDetails(PDAnnotationFreeText annotation) {
         var defaultAppearance = annotation.DefaultAppearance;
         if (defaultAppearance == null && base.Document != null) {
-            var pdAcroForm = base.Document.DocumentCatalog.AcroForm;
+            var pdAcroForm = base.Document.DocumentCatalog.GetAcroForm((IPDDocumentFixup)null);
             if (pdAcroForm != null) {
                 defaultAppearance = pdAcroForm.DefaultAppearance;
             }

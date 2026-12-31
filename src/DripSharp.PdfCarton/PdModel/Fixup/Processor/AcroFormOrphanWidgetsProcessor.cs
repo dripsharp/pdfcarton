@@ -39,6 +39,7 @@ public class AcroFormOrphanWidgetsProcessor : AbstractProcessor {
         IList<PDField> fields = new List<PDField>();
         IDictionary<string, PDField> nonTerminalFieldsMap =
             JavaCompat.NewJavaDictionary<string, PDField>();
+        var seen = new HashSet<COSDictionary>();
         foreach (var page in base.Document.Pages) {
             try {
                 HandleAnnotations(
@@ -46,7 +47,8 @@ public class AcroFormOrphanWidgetsProcessor : AbstractProcessor {
                     resources,
                     fields,
                     page.Annotations,
-                    nonTerminalFieldsMap
+                    nonTerminalFieldsMap,
+                    seen
                 );
             } catch (IOException ioe) {
                 LOG.LogDebug("couldn't read annotations for page {Message}", ioe.Message);
@@ -65,14 +67,16 @@ public class AcroFormOrphanWidgetsProcessor : AbstractProcessor {
         PDResources acroFormResources,
         IList<PDField> fields,
         IList<PDAnnotation> annotations,
-        IDictionary<string, PDField> nonTerminalFieldsMap
+        IDictionary<string, PDField> nonTerminalFieldsMap,
+        ISet<COSDictionary> seen
     ) {
         foreach (var annot in annotations) {
             if (annot is PDAnnotationWidget) {
                 AddFontFromWidget(acroFormResources, annot);
                 var parent = annot.COSObject.GetCOSDictionary(COSName.Parent);
                 if (parent != null) {
-                    var resolvedField = ResolveNonRootField(acroForm, parent, nonTerminalFieldsMap);
+                    var resolvedField =
+                        ResolveNonRootField(acroForm, parent, nonTerminalFieldsMap, seen);
                     if (resolvedField != null) {
                         fields.Add(resolvedField);
                     }
@@ -134,11 +138,17 @@ public class AcroFormOrphanWidgetsProcessor : AbstractProcessor {
     PDField ResolveNonRootField(
         PDAcroForm acroForm,
         COSDictionary parent,
-        IDictionary<string, PDField> nonTerminalFieldsMap
+        IDictionary<string, PDField> nonTerminalFieldsMap,
+        ISet<COSDictionary> seen
     ) {
+        // The set is shared by all widgets. A parent that is in it leads either back to itself, so
+        // it has no root, or to a root that an earlier widget has already resolved.
+        if (!seen.Add(parent)) {
+            return null;
+        }
         while (parent.ContainsKey(COSName.Parent)) {
             parent = parent.GetCOSDictionary(COSName.Parent);
-            if (parent == null) {
+            if (parent == null || !seen.Add(parent)) {
                 return null;
             }
         }
