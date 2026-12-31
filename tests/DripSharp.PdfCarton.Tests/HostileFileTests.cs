@@ -24,9 +24,11 @@ using DripSharp.PdfCarton.MultiPdf;
 using DripSharp.PdfCarton.PdfParser;
 using DripSharp.PdfCarton.PdfWriter.Compress;
 using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure;
 using DripSharp.PdfCarton.PdModel.Fixup;
 using DripSharp.PdfCarton.PdModel.Font;
 using DripSharp.PdfCarton.PdModel.Graphics.Image;
+using DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination;
 using DripSharp.PdfCarton.PdModel.Interactive.Form;
 using DripSharp.PdfCarton.Preflight;
 using DripSharp.PdfCarton.Preflight.Parser;
@@ -532,6 +534,171 @@ public sealed class HostileFileTests : IDisposable {
                         .COSObject.GetDictionaryObject(COSName.GetPDFName("PieceInfo"))
                 );
                 Assert.Equal(["1"], catalog.PageLabels.GetLabelsByPageIndices());
+            }
+        );
+    }
+
+    // Counting a page in the nodes above it followed their parents for ever.
+    [Theory]
+    [InlineData("4 0 R", "add", 2)]
+    [InlineData("4 0 R", "remove", 0)]
+    [InlineData("4 0 R", "remove page", 0)]
+    [InlineData("4 0 R", "insert before", 2)]
+    [InlineData("4 0 R", "insert after", 2)]
+    [InlineData("2 0 R", "add", 2)]
+    [InlineData("2 0 R", "remove", 0)]
+    [InlineData("3 0 R", "add", 2)]
+    [InlineData("3 0 R", "remove", 0)]
+    public void PagesAreCountedOnceWhenTheirParentsAreACycle(
+        string parent,
+        string change,
+        int pages
+    ) {
+        var pdf = Numbered([
+            Bytes("<</Type/Catalog/Pages 2 0 R>>"),
+            Bytes($"<</Type/Pages/Kids[3 0 R]/Count 1/Parent {parent}>>"),
+            Bytes("<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]>>"),
+            Bytes("<</Type/Pages/Count 1/Parent 2 0 R>>"),
+        ]);
+
+        Within(
+            Seconds,
+            () => {
+                using var document = Load(pdf);
+                var tree = document.Pages;
+                var page = document.GetPage(0);
+                var above = tree.COSObject.GetCOSDictionary(COSName.Parent);
+                switch (change) {
+                    case "add":
+                        document.AddPage(new PDPage());
+                        break;
+                    case "remove":
+                        document.RemovePage(0);
+                        break;
+                    case "remove page":
+                        document.RemovePage(page);
+                        break;
+                    case "insert before":
+                        tree.InsertBefore(new PDPage(), page);
+                        break;
+                    case "insert after":
+                        tree.InsertAfter(new PDPage(), page);
+                        break;
+                }
+
+                Assert.Equal(pages, document.NumberOfPages);
+                Assert.Equal(pages, tree.Count());
+                if (parent == "4 0 R") {
+                    Assert.Equal(pages, above.GetInt(COSName.Count));
+                }
+                using var saved = new MemoryStream();
+                document.Save(saved);
+                using var again = Load(saved.ToArray());
+                Assert.Equal(pages, again.NumberOfPages);
+            }
+        );
+    }
+
+    // Looking for the root of the page tree followed the parents for ever.
+    [Theory]
+    [InlineData("4 0 R", "null")]
+    [InlineData("5 0 R", "<</Parent 4 0 R>>")]
+    [InlineData("5 0 R", "<</Type/Pages/Kids[4 0 R]/Count 1/Parent 5 0 R>>")]
+    public void ADestinationWhoseParentsAreACycleHasNoPageNumber(string parent, string next) {
+        var pdf = Numbered([
+            Bytes("<</Type/Catalog/Pages 2 0 R/OpenAction[4 0 R/Fit]>>"),
+            Bytes("<</Type/Pages/Kids[3 0 R]/Count 1>>"),
+            Bytes("<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]>>"),
+            Bytes($"<</Type/Page/Parent {parent}>>"),
+            Bytes(next),
+        ]);
+
+        Within(Seconds, () => Assert.Equal(-1, OpenedPage(pdf)));
+    }
+
+    // Each node of the page tree lists the next one twice, so a page was looked for 2^depth times.
+    // The pages of the last node still count as often as they are listed, as they do for GetPage.
+    [Theory]
+    [InlineData(3, true, 8)]
+    [InlineData(20, true, 1 << 20)]
+    [InlineData(60, true, -1)]
+    [InlineData(100, true, -1)]
+    [InlineData(100, false, -1)]
+    public void APageIsFoundInNodesThatAreListedTwice(int depth, bool listed, int index) {
+        // The nodes are 5 and up. The last of them has the one page 3.
+        var pdf = Numbered([
+            Bytes("<</Type/Catalog/Pages 2 0 R/OpenAction[4 0 R/Fit]>>"),
+            Bytes($"<</Type/Pages/Kids[5 0 R {(listed ? "4 0 R" : "")}]/Count {(1L << Math.Min(depth, 20)) + 1}>>"),
+            Bytes("<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]>>"),
+            Bytes("<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]>>"),
+            .. Enumerable
+                .Range(0, depth)
+                .Select(i => Bytes(
+                    $"<</Type/Pages/Kids[{6 + i} 0 R {6 + i} 0 R]/Count {1L << Math.Min(depth - i, 20)}/Parent 2 0 R>>"
+                )),
+            Bytes("<</Type/Pages/Kids[3 0 R]/Count 1/Parent 2 0 R>>"),
+        ]);
+
+        Within(
+            Seconds,
+            () => {
+                Assert.Equal(index, OpenedPage(pdf));
+                if (index >= 0) {
+                    using var document = Load(pdf);
+                    var page = document.GetPage(index);
+                    Assert.Equal(index, document.Pages.IndexOf(page));
+                }
+            }
+        );
+    }
+
+    // Many nodes that share one array of kids, and a node that lists itself.
+    [Fact]
+    public void APageIsFoundAfterNodesThatShareTheirKids() {
+        const int count = 5_000;
+        var pdf = Numbered([
+            Bytes("<</Type/Catalog/Pages 2 0 R/OpenAction[4 0 R/Fit]>>"),
+            Bytes($"<</Type/Pages/Kids[{Repeat("<</Type/Pages/Kids 5 0 R/Count 5000>>", count)}2 0 R 4 0 R]/Count 1>>"),
+            Bytes("<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]>>"),
+            Bytes("<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]>>"),
+            Bytes($"[{Repeat("3 0 R ", count)}]"),
+        ]);
+
+        Within(Seconds, () => Assert.Equal(count * count, OpenedPage(pdf)));
+    }
+
+    static int OpenedPage(byte[] pdf) {
+        using var document = Load(pdf);
+        var destination = Assert.IsAssignableFrom<PDPageDestination>(document.DocumentCatalog.OpenAction);
+        return destination.RetrievePageNumber();
+    }
+
+    // Looking for the root of the structure tree followed the parents for ever.
+    [Theory]
+    [InlineData("5 0 R", "null", "P")]
+    [InlineData("6 0 R", "<</Type/StructElem/S/Div/P 5 0 R/K 5 0 R>>", "P")]
+    [InlineData("6 0 R", "<</Type/StructElem/S/Div/P 6 0 R/K 5 0 R>>", "P")]
+    [InlineData("6 0 R", "<</Type/StructElem/S/Div/P 4 0 R/K 5 0 R>>", "H1")]
+    public void AStructureElementWhoseParentsAreACycleHasItsOwnType(
+        string parent,
+        string next,
+        string type
+    ) {
+        var pdf = Numbered([
+            Bytes("<</Type/Catalog/Pages 2 0 R/StructTreeRoot 4 0 R>>"),
+            Bytes("<</Type/Pages/Kids[3 0 R]/Count 1>>"),
+            Bytes("<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]>>"),
+            Bytes("<</Type/StructTreeRoot/K 5 0 R/RoleMap<</P/H1>>>>"),
+            Bytes($"<</Type/StructElem/S/P/P {parent}>>"),
+            Bytes(next),
+        ]);
+
+        Within(
+            Seconds,
+            () => {
+                using var document = Load(pdf);
+                var kid = Assert.Single(document.DocumentCatalog.StructureTreeRoot.Kids);
+                Assert.Equal(type, Assert.IsType<PDStructureElement>(kid).StandardStructureType);
             }
         );
     }

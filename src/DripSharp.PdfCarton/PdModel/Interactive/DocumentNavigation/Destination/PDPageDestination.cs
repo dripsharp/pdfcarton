@@ -5,6 +5,7 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System.Collections.Generic;
 using DripSharp.PdfCarton.Cos;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination;
@@ -65,7 +66,12 @@ public abstract class PDPageDestination : PDDestination {
 
     int IndexOfPageTree(COSDictionary pageDict) {
         var parent = pageDict;
+        var seen = new HashSet<COSDictionary>();
         while (true) {
+            if (!seen.Add(parent)) {
+                // The parents are a cycle, so there is no root to count from.
+                return -1;
+            }
             var prevParent = parent.GetCOSDictionary(COSName.Parent, COSName.P);
             if (prevParent == null) {
                 break;

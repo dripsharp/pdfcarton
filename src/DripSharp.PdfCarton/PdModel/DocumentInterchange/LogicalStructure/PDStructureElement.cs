@@ -361,7 +361,12 @@ public class PDStructureElement : PDStructureNode {
     PDStructureTreeRoot StructureTreeRoot {
         get {
             var parent = Parent;
+            var seen = new HashSet<COSDictionary>();
             while (parent is PDStructureElement) {
+                if (!seen.Add(parent.COSObject)) {
+                    // The parents are a cycle, so there is no root.
+                    return null;
+                }
                 parent = ((PDStructureElement)parent).Parent;
             }
             if (parent is PDStructureTreeRoot) {

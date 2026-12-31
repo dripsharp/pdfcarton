@@ -262,14 +262,26 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
 
     public virtual int IndexOf(PDPage page) {
         var context = new SearchContext(page);
-        if (FindPage(context, this.root)) {
-            return context.index;
+        if (FindPage(context, this.root) && context.index <= int.MaxValue) {
+            return (int)context.index;
         }
         return -1;
     }
 
     bool FindPage(SearchContext context, COSDictionary node) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
+        var kids = node.GetCOSArray(COSName.Kids);
+        if (kids == null) {
+            return false;
+        }
+        // Kids that were searched before do not have the page, but their pages count again. Kids
+        // that contain themselves count as none there.
+        if (context.searchedKids.TryGetValue(kids, out var pages)) {
+            context.Skip(pages);
+            return false;
+        }
+        context.searchedKids.Add(kids, 0);
+        var start = context.index;
         foreach (var kid in GetKids(node)) {
             if (context.found) {
                 break;
@@ -280,13 +292,18 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
                 context.VisitPage(kid);
             }
         }
+        context.searchedKids[kids] = context.index - start;
         return context.found;
     }
 
     internal sealed class SearchContext {
         internal readonly COSDictionary searched = null;
 
-        internal int index = -1;
+        // One more than an int can hold when there are too many pages before this one.
+        internal long index = -1;
+
+        // The number of pages under each array of kids.
+        internal readonly Dictionary<COSArray, long> searchedKids = new Dictionary<COSArray, long>();
 
         internal bool found = default;
 
@@ -295,8 +312,12 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
         }
 
         internal void VisitPage(COSDictionary current) {
-            this.index++;
+            Skip(1);
             this.found = this.searched == current;
+        }
+
+        internal void Skip(long pages) {
+            this.index = Math.Min(this.index + pages, int.MaxValue + 1L);
         }
     }
 
@@ -317,12 +338,7 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
         var parent = node.GetCOSDictionary(COSName.Parent, COSName.P);
         var kids = parent.GetCOSArray(COSName.Kids);
         if (kids.RemoveObject(node)) {
-            do {
-                node = node.GetCOSDictionary(COSName.Parent, COSName.P);
-                if (node != null) {
-                    node.SetInt(COSName.Count, node.GetInt(COSName.Count) - 1);
-                }
-            } while (node != null);
+            ChangeCounts(node, -1);
         }
     }
 
@@ -331,12 +347,7 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
         node.SetItem(COSName.Parent, this.root);
         var kids = this.root.GetCOSArray(COSName.Kids);
         kids.Add(node);
-        do {
-            node = node.GetCOSDictionary(COSName.Parent, COSName.P);
-            if (node != null) {
-                node.SetInt(COSName.Count, node.GetInt(COSName.Count) + 1);
-            }
-        } while (node != null);
+        ChangeCounts(node, 1);
     }
 
     public virtual void InsertBefore(PDPage newPage, PDPage nextPage) {
@@ -356,7 +367,7 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
         if (!found) {
             throw new ArgumentException("attempted to insert before orphan page");
         }
-        IncreaseParents(parentDict);
+        ChangeCounts(newPage.COSObject, 1);
     }
 
     public virtual void InsertAfter(PDPage newPage, PDPage prevPage) {
@@ -376,15 +387,17 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
         if (!found) {
             throw new ArgumentException("attempted to insert before orphan page");
         }
-        IncreaseParents(parentDict);
+        ChangeCounts(newPage.COSObject, 1);
     }
 
-    void IncreaseParents(COSDictionary parentDict) {
-        do {
-            var cnt = parentDict.GetInt(COSName.Count);
-            parentDict.SetInt(COSName.Count, cnt + 1);
-            parentDict = parentDict.GetCOSDictionary(COSName.Parent, COSName.P);
-        } while (parentDict != null);
+    /// <summary>Changes the count of each node above the page once, also if they are a cycle.</summary>
+    static void ChangeCounts(COSDictionary page, int change) {
+        var seen = new HashSet<COSDictionary> { page };
+        var node = page.GetCOSDictionary(COSName.Parent, COSName.P);
+        while (node != null && seen.Add(node)) {
+            node.SetInt(COSName.Count, node.GetInt(COSName.Count) + change);
+            node = node.GetCOSDictionary(COSName.Parent, COSName.P);
+        }
     }
 
     COSBase ICOSObjectable.COSObject => COSObject;
