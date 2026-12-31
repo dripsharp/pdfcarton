@@ -97,6 +97,7 @@ sealed class Jbig2Decoder {
             memory.EndSegment();
             position++;
         }
+        page?.Trim();
         return page ?? throw new IOException("JBIG2 image has no page.");
     }
 
@@ -207,6 +208,7 @@ sealed class Jbig2Decoder {
 
     // 7.2
     Segment ReadHeader(Jbig2Reader reader) {
+        PageBudget.Check();
         var segment = new Segment { Number = reader.ReadInt32() };
         var flags = reader.ReadByte();
         segment.Type = flags & 0x3f;
@@ -349,7 +351,7 @@ sealed class Jbig2Decoder {
         if (heightUnknown) {
             GrowPage((long)region.Y + bitmap.Height);
         }
-        page.Draw(bitmap, region.X, region.Y, region.Combination);
+        page.Draw(memory, bitmap, region.X, region.Y, region.Combination);
         return null;
     }
 
@@ -374,7 +376,7 @@ sealed class Jbig2Decoder {
             return;
         }
         var oldSize = page.Size;
-        page.Resize(memory, (int)Math.Min(height, int.MaxValue), pageDefault);
+        page.Grow(memory, (int)Math.Min(height, int.MaxValue), pageDefault);
         memory.Keep(page.Size - oldSize);
     }
 
@@ -553,6 +555,10 @@ sealed class Jbig2Decoder {
         }
         var columns = reader.ReadSize();
         var rows = reader.ReadSize();
+        // With a single pattern, the grid has no bitmaps that would check this.
+        Jbig2Bitmap.CheckSize(columns, rows);
+        // One pixel for each place in the grid, and one for each row, which may have no places.
+        memory.Work(((long)columns + 1) * rows);
         long gridX = reader.ReadInt32();
         long gridY = reader.ReadInt32();
         long stepX = reader.ReadUInt16();
@@ -570,15 +576,17 @@ sealed class Jbig2Decoder {
         Jbig2Bitmap? skip = null;
         if ((flags & 8) != 0) {
             skip = new Jbig2Bitmap(memory, columns, rows);
-            for (var row = 0; row < rows; row++)
-            for (var column = 0; column < columns; column++) {
-                var (x, y) = (X(row, column), Y(row, column));
-                if (x + patterns[0].Width <= 0
-                    || x >= region.Width
-                    || y + patterns[0].Height <= 0
-                    || y >= region.Height
-                ) {
-                    skip.SetPixel(column, row);
+            for (var row = 0; row < rows; row++) {
+                PageBudget.Check();
+                for (var column = 0; column < columns; column++) {
+                    var (x, y) = (X(row, column), Y(row, column));
+                    if (x + patterns[0].Width <= 0
+                        || x >= region.Width
+                        || y + patterns[0].Height <= 0
+                        || y >= region.Height
+                    ) {
+                        skip.SetPixel(column, row);
+                    }
                 }
             }
         }
@@ -604,7 +612,7 @@ sealed class Jbig2Decoder {
                     skip: skip
                 );
             if (i > 0) {
-                planes[i].Draw(planes[i - 1], 0, 0, CombinationOperator.Xor);
+                planes[i].Draw(memory, planes[i - 1], 0, 0, CombinationOperator.Xor);
             }
         }
         for (var row = 0; row < rows; row++)
@@ -615,6 +623,7 @@ sealed class Jbig2Decoder {
                 number = number << 1 | plane.GetPixel(column, row);
             }
             bitmap.Draw(
+                memory,
                 patterns[Math.Min(number, patterns.Count - 1)],
                 X(row, column),
                 Y(row, column),

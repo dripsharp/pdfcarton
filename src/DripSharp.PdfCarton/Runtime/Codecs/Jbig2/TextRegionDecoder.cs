@@ -21,6 +21,9 @@ sealed class TextRegionDecoder(
     IReadOnlyList<Jbig2Bitmap> symbols,
     int symbolIdLength
 ) {
+    // What the numbers for one symbol take, in pixels decoded.
+    const int InstanceWork = 32;
+
     internal const int TopLeft = 1;
     const int BottomLeft = 0;
     const int BottomRight = 2;
@@ -87,6 +90,7 @@ sealed class TextRegionDecoder(
                 if (instance++ >= Instances) {
                     throw new IOException("JBIG2 text region has more symbols than it says.");
                 }
+                memory.Work(InstanceWork);
                 var t = stripT
                     + (LogStripSize == 0
                             ? 0
@@ -121,6 +125,7 @@ sealed class TextRegionDecoder(
         }
         var (x, y) = Transposed ? (t, s) : (s, t);
         region.Draw(
+            memory,
             symbol,
             (long)x - (isRight ? symbol.Width - 1 : 0),
             (long)y - (isBottom ? symbol.Height - 1 : 0),

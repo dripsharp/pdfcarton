@@ -18,6 +18,9 @@ enum CombinationOperator {
 
 /// <summary>A 1-bit image. Rows are packed from the high bit; 1 is black.</summary>
 sealed class Jbig2Bitmap {
+    // What drawing any image takes, however small, in pixels decoded.
+    const int DrawWork = 4;
+
     internal readonly int Width;
     internal readonly int Stride;
 
@@ -25,10 +28,7 @@ sealed class Jbig2Bitmap {
     internal int Holders;
 
     internal Jbig2Bitmap(Jbig2Memory memory, int width, int height) {
-        if (width < 0 || height < 0 || (long)width * height > int.MaxValue) {
-            throw new IOException($"JBIG2 image has an unsupported size of {width}x{height}.");
-        }
-        PdfCartonSettings.CheckImageSize(width, height);
+        CheckSize(width, height);
         memory.Take(Jbig2Memory.BitmapSize(width, height));
         Width = width;
         Height = height;
@@ -37,10 +37,20 @@ sealed class Jbig2Bitmap {
     }
 
     internal int Height { get; private set; }
+
+    /// <summary>The rows, and after <see cref="Grow" /> maybe some more below them.</summary>
     internal byte[] Data { get; private set; }
 
     /// <summary>What the image counts for in <see cref="Jbig2Memory" />.</summary>
-    internal long Size => Jbig2Memory.BitmapSize(Width, Height);
+    internal long Size => Jbig2Memory.BitmapSize(0, 0) + Data.Length;
+
+    /// <summary>Throws when an image, or the grid of a halftone, is too large.</summary>
+    internal static void CheckSize(int width, int height) {
+        if (width < 0 || height < 0 || (long)width * height > int.MaxValue) {
+            throw new IOException($"JBIG2 image has an unsupported size of {width}x{height}.");
+        }
+        PdfCartonSettings.CheckImageSize(width, height);
+    }
 
     /// <summary>The pixel, or 0 outside the image.</summary>
     internal int GetPixel(int x, int y) => (uint)x >= (uint)Width || (uint)y >= (uint)Height
@@ -64,22 +74,36 @@ sealed class Jbig2Bitmap {
 
     internal void Fill(bool black) => Fill(black, 0);
 
-    /// <summary>Changes the height; new rows get the given colour.</summary>
-    internal void Resize(Jbig2Memory memory, int height, bool black) {
-        if (height == Height) {
+    /// <summary>
+    /// Adds rows of the given colour, which must be the same each time. A file can add a row
+    /// at a time, so this makes room for twice as many as there were, up to the largest image.
+    /// </summary>
+    internal void Grow(Jbig2Memory memory, int height, bool black) {
+        if (height <= Height) {
             return;
         }
-        if (height < 0 || (long)Width * height > int.MaxValue) {
-            throw new IOException($"JBIG2 image has an unsupported size of {Width}x{height}.");
+        CheckSize(Width, height);
+        if ((long)Stride * height > Data.Length) {
+            var most =
+                Math.Min(PdfCartonSettings.MaxImagePixels ?? int.MaxValue, int.MaxValue) / Width;
+            var rows = (int)Math.Max(height, Math.Min(2L * Height, most));
+            memory.Take(Jbig2Memory.BitmapSize(Width, rows));
+            var data = Data;
+            var filled = data.Length;
+            Array.Resize(ref data, checked(Stride * rows));
+            Data = data;
+            Fill(black, filled);
         }
-        PdfCartonSettings.CheckImageSize(Width, height);
-        memory.Take(Jbig2Memory.BitmapSize(Width, height));
-        var data = Data;
-        var filled = Math.Min(data.Length, Stride * height);
-        Array.Resize(ref data, Stride * height);
-        Data = data;
         Height = height;
-        Fill(black, filled);
+    }
+
+    /// <summary>Drops what <see cref="Grow" /> left below the last row.</summary>
+    internal void Trim() {
+        if (Data.Length != Stride * Height) {
+            var data = Data;
+            Array.Resize(ref data, Stride * Height);
+            Data = data;
+        }
     }
 
     void Fill(bool black, int from) {
@@ -94,21 +118,29 @@ sealed class Jbig2Bitmap {
 
     internal Jbig2Bitmap Extract(Jbig2Memory memory, int x, int y, int width, int height) {
         var result = new Jbig2Bitmap(memory, width, height);
-        result.Draw(this, -(long)x, -(long)y, CombinationOperator.Replace);
+        result.Draw(memory, this, -(long)x, -(long)y, CombinationOperator.Replace);
         return result;
     }
 
     /// <summary>Draws another image with its top left corner at (x, y).</summary>
-    internal void Draw(Jbig2Bitmap source, long x, long y, CombinationOperator combination) {
+    internal void Draw(
+        Jbig2Memory memory,
+        Jbig2Bitmap source,
+        long x,
+        long y,
+        CombinationOperator combination
+    ) {
         var left = (int)Math.Max(0, x);
         var right = (int)Math.Min(Width, x + source.Width);
         var top = (int)Math.Max(0, y);
         var bottom = (int)Math.Min(Height, y + source.Height);
         if (left >= right || top >= bottom) {
+            memory.Work(DrawWork);
             return;
         }
         var firstByte = left >> 3;
         var lastByte = (right - 1) >> 3;
+        memory.Work(DrawWork + (long)(bottom - top) * (lastByte - firstByte + 1));
         var firstMask = 0xff >> (left & 7);
         var lastMask = 0xff << (7 - ((right - 1) & 7)) & 0xff;
         for (var row = top; row < bottom; row++) {

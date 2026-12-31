@@ -79,7 +79,7 @@ PdfCartonSettings.MaxImagePixels = 180_000_000;        // width x height of an i
 PdfCartonSettings.MaxPagePixels = 180_000_000;         // width x height of a rendered page
 PdfCartonSettings.MaxDecodedStreamBytes = 100_000_000; // a compressed stream, once decoded
 PdfCartonSettings.MaxPages = 100_000;                  // pages in a PDF
-PdfCartonSettings.MaxPageTime = TimeSpan.FromMinutes(2); // rendering a page, or extracting its text
+PdfCartonSettings.MaxPageTime = TimeSpan.FromMinutes(2); // rendering a page, extracting its text, or PDImageXObject.GetImage
 PdfCartonSettings.MaxPageCharacters = 1_000_000;       // text extraction from a page, or text it clips to
 ```
 
@@ -87,7 +87,7 @@ A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge i
 
 - Rendering leaves out images, tiling patterns and page contents that are over a limit, logs a warning and draws the rest. Reading one directly, or rendering a page that is too large, throws an `IOException` that names the setting.
 - A stream may always decode to 20 times its compressed size, so large attachments still open. An image may also decode to what its width and height need.
-- A JBIG2 image is made of smaller ones. Together, they may take the memory of four images of `MaxImagePixels` at one bit per pixel: 90 MB with the default limit, and never less than 16 MB.
+- A JBIG2 image is made of smaller ones. Together, they may take the memory of four images of `MaxImagePixels` at one bit per pixel: 90 MB with the default limit, and never less than 16 MB. Decoding them may also take about as much work as decoding four such images, or 134 million pixels if that is more.
 - An annotation without an appearance gets one when it is rendered. A cloudy border of more than 20,000 curls becomes a plain one, and a page gets no more appearances once they take `MaxDecodedStreamBytes`.
 - The generated appearance of a form field shows at most the first 100,000 characters of its value. The value itself stays whole.
 - A PDF with too many pages does not load. Lower this limit if you only expect small documents.

@@ -10,6 +10,8 @@ namespace DripSharp.Runtime.Codecs.Jbig2;
 /// Limits the memory for decoding one JBIG2 image. A few bytes can ask for a bitmap of
 /// the largest size, or for millions of tiny ones. What is taken counts until the end of
 /// the segment, unless it is released before that or kept for later segments.
+/// It also limits the work, which only ever adds up: pixels can be decoded from no data at
+/// all, any number of times. Unlike <see cref="PageBudget" />, that holds outside a page too.
 /// </summary>
 sealed class Jbig2Memory {
     /// <summary>A place in a list of symbols, and what decoding needs for each.</summary>
@@ -21,15 +23,23 @@ sealed class Jbig2Memory {
     // Enough for the symbols of any page, however small the largest image may be.
     const long Least = 16 << 20;
 
+    // Work is counted in pixels. Clearing or copying eight bytes is far less than one.
+    const int BytesPerPixel = 8;
+
     readonly long limit;
+    readonly long workLimit;
+    long work;
     long used;
     long kept;
 
     // Four of the largest image: the page, a region, the one it changes, and the symbols.
-    internal Jbig2Memory() =>
+    // As many pixels as fit in that may be decoded.
+    internal Jbig2Memory() {
         limit = PdfCartonSettings.MaxImagePixels is { } pixels
             ? Math.Max(Least, pixels / 8 * 4)
             : long.MaxValue;
+        workLimit = limit > long.MaxValue / 8 ? long.MaxValue : limit * 8;
+    }
 
     internal static long BitmapSize(int width, int height) =>
         BitmapObjects + ((long)width + 7) / 8 * height;
@@ -49,6 +59,19 @@ sealed class Jbig2Memory {
     internal void Take(long bytes) {
         Require(bytes);
         used += bytes;
+        Work(bytes / BytesPerPixel);
+    }
+
+    /// <summary>Call this before decoding this many pixels, or before work that takes as long.</summary>
+    internal void Work(long pixels) {
+        if (pixels > workLimit - work) {
+            throw new LimitExceededException(
+                FormattableString.Invariant(
+                    $"JBIG2 image needs more work to decode than {workLimit} pixels; raise {nameof(PdfCartonSettings)}.{nameof(PdfCartonSettings.MaxImagePixels)} to allow it."
+                )
+            );
+        }
+        work += pixels;
     }
 
     internal void Release(long bytes) => used -= bytes;

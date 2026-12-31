@@ -41,6 +41,8 @@ static class MmrDecoder {
         int height
     ) {
         var bitmap = new Jbig2Bitmap(memory, width, height);
+        // Pixels are set eight at a time, and each code takes a bit of the data at least.
+        memory.Work(RegionDecoder.WorkFor(width / 8, height));
         // The columns where the colour changes on the row above and on this one. Rows
         // start white, so changes at even indexes are to black.
         var above = new int[width + 5];

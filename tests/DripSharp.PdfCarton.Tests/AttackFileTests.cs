@@ -902,7 +902,7 @@ public sealed class AttackFileTests {
         .. values.SelectMany(value => (byte[])[(byte)(value >> 8), (byte)value]),
     ];
 
-    static byte[] BigEndian32(params int[] values) => [
+    internal static byte[] BigEndian32(params int[] values) => [
         .. values.SelectMany(value => BigEndian16(value >> 16, value)),
     ];
 
@@ -1287,10 +1287,11 @@ public sealed class AttackFileTests {
         ];
     }
 
-    static string Binary(int value, int length) => Convert.ToString(value, 2).PadLeft(length, '0');
+    internal static string Binary(int value, int length) =>
+        Convert.ToString(value, 2).PadLeft(length, '0');
 
     // The bits without the spaces, filled up with zeros to whole bytes.
-    static byte[] Bits(string bits) {
+    internal static byte[] Bits(string bits) {
         bits = bits.Replace(" ", "");
         var bytes = new byte[(bits.Length + 7) / 8];
         for (var i = 0; i < bits.Length; i++) {
@@ -1300,12 +1301,12 @@ public sealed class AttackFileTests {
     }
 
     // A page of one pixel, and a dictionary with one pattern of one pixel as segment 1.
-    static byte[] Jbig2Start() => [
+    internal static byte[] Jbig2Start() => [
         .. Jbig2Segment(0, 48, [], [.. BigEndian32(1, 1, 0, 0), 0, 0, 0]),
         .. Jbig2Segment(1, 16, [], [1, 1, 1, .. BigEndian32(0), 0x80]),
     ];
 
-    static byte[] Jbig2Segment(int number, int type, int[] referred, byte[] data) => [
+    internal static byte[] Jbig2Segment(int number, int type, int[] referred, byte[] data) => [
         .. BigEndian32(number),
         (byte)type,
         .. referred.Length < 5
@@ -1318,7 +1319,10 @@ public sealed class AttackFileTests {
         .. data,
     ];
 
-    static byte[] Jbig2Region(int width, int height) => [.. BigEndian32(width, height, 0, 0), 0];
+    internal static byte[] Jbig2Region(int width, int height) => [
+        .. BigEndian32(width, height, 0, 0),
+        0,
+    ];
 
     // 21 MB of black without any pattern on it.
     static byte[] LargeJbig2Halftone() => [
@@ -1328,7 +1332,7 @@ public sealed class AttackFileTests {
         .. BigEndian16(0, 0),
     ];
 
-    static byte[] Jbig2Page(byte[] data) => Pdf(
+    internal static byte[] Jbig2Page(byte[] data) => Pdf(
         "/MediaBox[0 0 100 100]/Resources<</XObject<</I 5 0 R>>>>",
         "4 0 R",
         Stream("", Bytes("1 0 0 rg 0 0 100 100 re f q 100 0 0 100 0 0 cm /I Do Q")),
@@ -1339,7 +1343,7 @@ public sealed class AttackFileTests {
         )
     );
 
-    static byte[] DecodeJbig2(byte[] data) {
+    internal static byte[] DecodeJbig2(byte[] data) {
         using var decoded = new MemoryStream();
         FilterFactory.Instance
             .GetFilter(COSName.Jbig2Decode)

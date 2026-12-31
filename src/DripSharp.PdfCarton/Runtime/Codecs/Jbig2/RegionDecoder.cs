@@ -28,6 +28,15 @@ static class RegionDecoder {
         [4],
     ];
 
+    // What a row takes, however short, in pixels decoded.
+    const int RowWork = 8;
+
+    // Refining a pixel takes longer than decoding one.
+    const int RefinementWork = 2;
+
+    /// <summary>What decoding an image takes, for <see cref="Jbig2Memory.Work" />.</summary>
+    internal static long WorkFor(int width, int height) => ((long)width + RowWork) * height;
+
     /// <summary>How many contexts a template needs.</summary>
     internal static int ContextCount(int template) => template switch {
         0 => 1 << 16,
@@ -58,6 +67,7 @@ static class RegionDecoder {
         Jbig2Bitmap? skip = null
     ) {
         var bitmap = new Jbig2Bitmap(memory, width, height);
+        memory.Work(WorkFor(width, height));
         var usual = UsualPixels[template];
         // Bits of the context that do not come from the usual places.
         var moved = 0;
@@ -158,6 +168,7 @@ static class RegionDecoder {
         bool predictsRows = false
     ) {
         var bitmap = new Jbig2Bitmap(memory, width, height);
+        memory.Work(WorkFor(width, height) * RefinementWork);
         var predicts = false;
         for (var y = 0; y < height; y++) {
             PageBudget.Check();

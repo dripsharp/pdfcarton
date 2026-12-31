@@ -20,7 +20,10 @@ using DripSharp.PdfCarton.PdfWriter.Compress;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Fixup;
 using DripSharp.PdfCarton.PdModel.Font;
+using DripSharp.PdfCarton.PdModel.Graphics.Image;
 using DripSharp.PdfCarton.PdModel.Interactive.Form;
+using DripSharp.PdfCarton.Preflight;
+using DripSharp.PdfCarton.Preflight.Parser;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using SkiaSharp;
@@ -45,6 +48,7 @@ public sealed class HostileFileTests : IDisposable {
     public void Dispose() {
         PdfCartonSettings.MaxPageTime = PdfCartonSettings.DefaultMaxPageTime;
         PdfCartonSettings.MaxPageCharacters = PdfCartonSettings.DefaultMaxPageCharacters;
+        PdfCartonSettings.MaxImagePixels = PdfCartonSettings.DefaultMaxImagePixels;
     }
 
     // Without a time limit, so these do not depend on it.
@@ -2475,6 +2479,206 @@ public sealed class HostileFileTests : IDisposable {
     }
 
     static string Repeat(string text, int count) => string.Concat(Enumerable.Repeat(text, count));
+
+    const int JbigSide = 5_600;
+
+    // Each image is limited to 32 million pixels, and 134 million may be decoded for it.
+    [Theory]
+    [InlineData(
+        "a halftone with a grid of 2^31-1 by 2^31-1",
+        "JBIG2 image has an unsupported size"
+    )]
+    [InlineData("a grid without columns", "JBIG2 image needs more work")]
+    [InlineData("halftones with a large grid", "JBIG2 image needs more work")]
+    [InlineData("regions without data", "JBIG2 image needs more work")]
+    [InlineData("refinements without data", "JBIG2 image needs more work")]
+    [InlineData("regions without columns", "JBIG2 image needs more work")]
+    [InlineData("a long symbol drawn many times", "JBIG2 image needs more work")]
+    public void Jbig2WorkIsLimitedOutsideAPage(string attack, string message) {
+        PdfCartonSettings.MaxImagePixels = 32_000_000;
+        PdfCartonSettings.MaxPageTime = null;
+        var data = Jbig2Work(attack);
+        Assert.InRange(data.Length, 1, 10_000);
+
+        Within(
+            Seconds,
+            () => {
+                var error = Assert.ThrowsAny<IOException>(() => DecodeJbig2(data));
+                Assert.StartsWith(message, error.InnerException!.Message);
+
+                using var document = Load(Jbig2Page(data));
+                var image = Jbig2Image(document);
+                Assert.ThrowsAny<IOException>(() => image.Image);
+                // The page leaves the image out and keeps what was drawn before it.
+                using var page = new PDFRenderer(document).RenderImage(0).ToSKBitmap();
+                Assert.Equal(SKColors.Red, page.GetPixel(50, 50));
+            }
+        );
+    }
+
+    static byte[] Jbig2Work(string attack) {
+        byte[] Halftone(int columns, int rows) => [
+            .. Jbig2Region(1, 1),
+            1,
+            .. BigEndian32(columns, rows, 0, 0),
+            .. new byte[4],
+        ];
+        // Template 3 with the usual pixel, and nothing after it.
+        byte[] Generic(int width, int height) => [.. Jbig2Region(width, height), 6, 2, 0xff];
+        const int symbolHeight = 13_000;
+        // Fax codes for white rows, one bit each.
+        var white = Bits(new string('1', symbolHeight));
+        IEnumerable<byte> Repeat(int count, int type, int[] referred, byte[] segment) =>
+            Enumerable.Range(2, count).SelectMany(i => Jbig2Segment(i, type, referred, segment));
+        return [
+            .. Jbig2Start(),
+            .. attack switch {
+                "a halftone with a grid of 2^31-1 by 2^31-1" => Repeat(
+                    1,
+                    22,
+                    [1],
+                    Halftone(int.MaxValue, int.MaxValue)
+                ),
+                "a grid without columns" => Repeat(1, 22, [1], Halftone(0, int.MaxValue)),
+                "halftones with a large grid" => Repeat(10, 22, [1], Halftone(JbigSide, JbigSide)),
+                "regions without data" => Repeat(10, 38, [], Generic(JbigSide, JbigSide)),
+                "refinements without data" => Repeat(
+                    10,
+                    42,
+                    [],
+                    [.. Jbig2Region(JbigSide, JbigSide), 1]
+                ),
+                "regions without columns" => Repeat(1, 38, [], Generic(0, int.MaxValue)),
+                "a long symbol drawn many times" => [
+                    .. Jbig2Segment(
+                        2,
+                        0,
+                        [],
+                        [
+                            .. (byte[])[0, 1],
+                            .. BigEndian32(1, 1),
+                            .. Bits($"11111{Binary(symbolHeight - 76, 32)} 10 111111 110{Binary(white.Length - 272, 16)}"),
+                            .. white,
+                            .. Bits("00000 00001"),
+                        ]
+                    ),
+                    // Huffman-coded. After the length of the only code, all numbers are zeros.
+                    .. Jbig2Segment(
+                        3,
+                        6,
+                        [2],
+                        [
+                            .. Jbig2Region(1, symbolHeight),
+                            .. (byte[])[0, 0x11, 0, 0],
+                            .. BigEndian32(12_000),
+                            1,
+                            .. new byte[17 + 6_100],
+                        ]
+                    ),
+                ],
+                _ => throw new ArgumentOutOfRangeException(nameof(attack)),
+            },
+        ];
+    }
+
+    static PDImageXObject Jbig2Image(PDDocument document) =>
+        (PDImageXObject)document.GetPage(0).Resources.GetXObject(COSName.GetPDFName("I"));
+
+    // The grid in an inline image of a Type 3 glyph, which preflight reads without a page.
+    [Fact]
+    public void PreflightEndsForAnEndlessJbig2Grid() {
+        var pdf = Pdf(
+            "/MediaBox[0 0 100 100]/Resources<</Font<</F 5 0 R>>>>",
+            "4 0 R",
+            Stream("", Bytes("BT /F 12 Tf 10 10 Td (a) Tj ET")),
+            Bytes(
+                "<</Type/Font/Subtype/Type3/FontBBox[0 0 1000 1000]/FontMatrix[.001 0 0 .001 0 0]/FirstChar 97/LastChar 97"
+                    + "/Widths[1000]/Encoding<</Type/Encoding/Differences[97/a]>>/CharProcs<</a 6 0 R>>/Resources<<>>>>"
+            ),
+            Stream(
+                "",
+                [
+                    .. Bytes("1000 0 d0\nBI /W 1 /H 1 /BPC 1 /IM true /F /JBIG2Decode ID "),
+                    .. Jbig2Work("a halftone with a grid of 2^31-1 by 2^31-1"),
+                    .. Bytes("\nEI\n"),
+                ]
+            )
+        );
+
+        Within(
+            Seconds,
+            () => {
+                using var input = new RandomAccessReadBuffer(pdf);
+                using var document = (PreflightDocument)new PreflightParser(input).Parse();
+                Assert.Contains(
+                    document.Validate().ErrorsList,
+                    error => error.Details.Contains("CharProcs references an element which can't be read")
+                );
+            }
+        );
+    }
+
+    // Copying the page for each of these took 11 GB in all.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AJbig2PageOfUnknownHeightGrowsInFewSteps(bool black) {
+        const int stripes = 1_000;
+        const int rows = 22_000;
+        byte[] data = [
+            .. Jbig2Segment(
+                0,
+                48,
+                [],
+                [.. BigEndian32(8, -1, 0, 0), (byte)(black ? 4 : 0), 0x80, 0]
+            ),
+            .. Enumerable
+                .Range(1, stripes)
+                .SelectMany(i => Jbig2Segment(i, 50, [], BigEndian32(i * rows - 1))),
+        ];
+
+        byte[] decoded = [];
+        var allocated = Allocated(() => decoded = DecodeJbig2(data));
+
+        // No rows are left over, and all have the colour of the page. In a PDF, 1 is white.
+        Assert.Equal(stripes * rows, decoded.Length);
+        Assert.Equal(-1, decoded.AsSpan().IndexOfAnyExcept((byte)(black ? 0 : 0xff)));
+        Assert.InRange(allocated, 0, 500_000_000);
+    }
+
+    [Fact]
+    public void Jbig2SegmentsEndWhenTheTimeOfThePageIsUp() {
+        // An empty page and a comment, which take no work.
+        byte[] data = [
+            .. Jbig2Segment(0, 48, [], [.. BigEndian32(1, 1, 0, 0), 0, 0, 0]),
+            .. Jbig2Segment(1, 62, [], []),
+        ];
+        Assert.Single(DecodeJbig2(data));
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromMilliseconds(1);
+        using var budget = PageBudget.Begin();
+        Thread.Sleep(100);
+
+        var error = Assert.ThrowsAny<IOException>(() => DecodeJbig2(data));
+        Assert.IsType<PageLimitException>(error.InnerException);
+    }
+
+    [Fact]
+    public void AnImageThatIsReadDirectlyHasTheTimeOfAPage() {
+        byte[] data = [
+            .. Jbig2Start(),
+            .. Jbig2Segment(2, 38, [], [.. Jbig2Region(JbigSide, JbigSide), 6, 2, 0xff]),
+        ];
+        using var document = Load(Jbig2Page(data));
+        var image = Jbig2Image(document);
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromMilliseconds(1);
+        var error = Assert.ThrowsAny<IOException>(() => image.Image);
+        Assert.IsType<PageLimitException>(error.InnerException);
+
+        // The time is not that of a page any more, and nothing was kept of the first try.
+        PageBudget.Check();
+        PdfCartonSettings.MaxPageTime = PdfCartonSettings.DefaultMaxPageTime;
+        Assert.NotNull(image.Image);
+    }
 
     static PDDocument Load(byte[] pdf) => Loader.LoadPDF(pdf);
 

@@ -219,6 +219,8 @@ public sealed class PDImageXObject : PDXObject, IPDImage {
                 return cached;
             }
         }
+        // A page has its own; this is for an image that is read directly.
+        using var budget = PageBudget.Begin();
         InitJPXValues();
         Bitmap image;
         var softMask = SoftMask;
@@ -254,6 +256,7 @@ public sealed class PDImageXObject : PDXObject, IPDImage {
                 }
             }
         }
+        budget.Complete();
         if (region == default && subsampling <= this.cachedImageSubsampling) {
             this.cachedImageSubsampling = subsampling;
             this.cachedImage = new JavaSoftReference<Bitmap>(image);

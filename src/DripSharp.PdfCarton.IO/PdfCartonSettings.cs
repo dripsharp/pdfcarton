@@ -74,6 +74,8 @@ public static class PdfCartonSettings {
     /// does not apply to the rendered page: see <see cref="MaxPagePixels"/>.
     /// A JBIG2 image is made of others. While it is decoded, all of them together may
     /// take the memory of four of the largest, at one bit per pixel, or 16 MB if that is more.
+    /// Decoding them may take about as much work as decoding four of the largest, or 134
+    /// million pixels if that is more.
     /// </remarks>
     /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
     public static long? MaxImagePixels {
@@ -119,6 +121,8 @@ public static class PdfCartonSettings {
     /// more at a high resolution.
     /// </summary>
     /// <remarks>
+    /// It also applies to <c>PDImageXObject.GetImage</c> and <c>Image</c> when they are called
+    /// outside a page, for each image.
     /// A page that takes longer ends with an <see cref="IOException"/>. The time is
     /// checked between steps, and a single step, such as filling one very long path or
     /// decoding one huge image, can take many seconds, so a page can run that much over.

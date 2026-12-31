@@ -353,7 +353,7 @@ public sealed class SettingsTests : IDisposable {
 
         Assert.ThrowsAny<IOException>(() => new Jbig2Bitmap(new Jbig2Memory(), 32, 32));
         Assert.ThrowsAny<IOException>(() =>
-            new Jbig2Bitmap(new Jbig2Memory(), 32, 1).Resize(new Jbig2Memory(), 32, false)
+            new Jbig2Bitmap(new Jbig2Memory(), 32, 1).Grow(new Jbig2Memory(), 32, false)
         );
     }
 
@@ -372,6 +372,23 @@ public sealed class SettingsTests : IDisposable {
         memory.Keep(bytes);
         memory.EndSegment();
         Assert.ThrowsAny<IOException>(() => memory.Take(1));
+    }
+
+    [Theory]
+    [InlineData(1_023L, 1 << 27)]
+    [InlineData(PdfCartonSettings.DefaultMaxImagePixels, 720_000_000)]
+    public void Jbig2WorkDependsOnTheLargestImage(long pixels, long work) {
+        PdfCartonSettings.MaxImagePixels = pixels;
+        var memory = new Jbig2Memory();
+
+        memory.Work(work - 1);
+        // Unlike memory, it is not given back.
+        memory.EndSegment();
+        memory.Work(1);
+        Assert.ThrowsAny<IOException>(() => memory.Work(1));
+
+        PdfCartonSettings.MaxImagePixels = null;
+        new Jbig2Memory().Work(long.MaxValue);
     }
 
     [Fact]
