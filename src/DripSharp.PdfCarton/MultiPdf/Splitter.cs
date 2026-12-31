@@ -50,7 +50,11 @@ public class Splitter {
 
     IDictionary<COSDictionary, COSDictionary> annotDictMap = null;
 
-    IDictionary<PDPageDestination, PDPage> destToFixMap = null;
+    // The destinations of the links on each imported page.
+    Dictionary<COSDictionary, List<PDPageDestination>> destsToFix = null;
+
+    // Of the source document, and made for the first link that needs it.
+    DestinationNames destinationNames = null;
 
     // These are of the source document, and made for the first part that needs them.
     StructureTreeIndex structureTreeIndex = null;
@@ -78,7 +82,8 @@ public class Splitter {
         this.sourceDocument = document;
         this.pageDictMaps = new List<IDictionary<COSDictionary, COSDictionary>>();
         this.annotDictMaps = new List<IDictionary<COSDictionary, COSDictionary>>();
-        this.destToFixMap = JavaCompat.NewJavaDictionary<PDPageDestination, PDPage>();
+        this.destsToFix = [];
+        this.destinationNames = null;
         this.structureTreeIndex = null;
         this.srcNumberTreeAsMap = null;
         this.srcIds = null;
@@ -95,20 +100,23 @@ public class Splitter {
     }
 
     void FixDestinations(PDDocument destinationDocument) {
-        var pageTree = destinationDocument.Pages;
-        foreach (var entry in JavaCompat.MapEntrySet(this.destToFixMap)) {
-            var pageDestination = entry.Key;
-            var srcPage = entry.Value;
-            if (pageTree.IndexOf(srcPage) < 0) {
+        if (this.destsToFix.Count == 0) {
+            return;
+        }
+        var pages = new HashSet<COSDictionary>();
+        foreach (var page in destinationDocument.Pages) {
+            pages.Add(page.COSObject);
+        }
+        foreach (var page in pages) {
+            if (!this.destsToFix.TryGetValue(page, out var pageDestinations)) {
                 continue;
             }
-            var srcPageDict = pageDestination.Page.COSObject;
-            var dstPageDict = JavaCompat.MapGet(this.pageDictMap, srcPageDict);
-            var dstPage = new PDPage(dstPageDict);
-            if (pageTree.IndexOf(dstPage) >= 0) {
-                pageDestination.Page = dstPage;
-            } else {
-                pageDestination.Page = (PDPage)null;
+            foreach (var pageDestination in pageDestinations) {
+                var srcPageDict = pageDestination.Page.COSObject;
+                var dstPageDict = JavaCompat.MapGet(this.pageDictMap, srcPageDict);
+                pageDestination.Page = dstPageDict != null && pages.Contains(dstPageDict)
+                    ? new PDPage(dstPageDict)
+                    : null;
             }
         }
     }
@@ -628,6 +636,7 @@ public class Splitter {
         if (annotations.Count == 0) {
             return;
         }
+        var pageDestinations = new List<PDPageDestination>();
         IList<PDAnnotation> clonedAnnotations = new List<PDAnnotation>(annotations.Count);
         foreach (var annotation in annotations) {
             var clonedDict = new COSDictionary(annotation.COSObject);
@@ -665,9 +674,7 @@ public class Splitter {
                     }
                 }
                 if (srcDestination is PDNamedDestination) {
-                    srcDestination = this.sourceDocument.DocumentCatalog.FindNamedDestinationPage(
-                        (PDNamedDestination)srcDestination
-                    );
+                    srcDestination = FindNamedDestinationPage((PDNamedDestination)srcDestination);
                 }
                 if (srcDestination is PDPageDestination) {
                     var destinationPage = ((PDPageDestination)srcDestination).Page;
@@ -679,7 +686,7 @@ public class Splitter {
                         );
                         var dstDestination =
                             (PDPageDestination)PDDestination.Create(clonedDestinationArray);
-                        this.destToFixMap[dstDestination] = imported;
+                        pageDestinations.Add(dstDestination);
                         if (action != null) {
                             var clonedActionDict = new COSDictionary(action.COSObject);
                             var dstAction = (PDActionGoTo)PDActionFactory.CreateAction(clonedActionDict);
@@ -733,6 +740,20 @@ public class Splitter {
             }
         }
         imported.Annotations = clonedAnnotations;
+        if (pageDestinations.Count > 0) {
+            this.destsToFix[imported.COSObject] = pageDestinations;
+        }
+    }
+
+    PDPageDestination FindNamedDestinationPage(PDNamedDestination destination) {
+        var catalog = this.sourceDocument.DocumentCatalog;
+        if (this.destinationNames == null) {
+            var root = catalog.Names?.Dests?.COSObject;
+            if (root != null) {
+                this.destinationNames = new DestinationNames(root);
+            }
+        }
+        return catalog.FindNamedDestinationPage(destination, this.destinationNames);
     }
 
     protected internal PDDocument SourceDocument => this.sourceDocument;

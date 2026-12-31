@@ -204,15 +204,15 @@ public class PDDocumentCatalog : ICOSObjectable {
         }
     }
 
-    public virtual PDPageDestination FindNamedDestinationPage(PDNamedDestination namedDest) {
-        PDPageDestination pageDestination = null;
-        var namesDict = Names;
-        if (namesDict != null) {
-            var destsTree = namesDict.Dests;
-            if (destsTree != null) {
-                pageDestination = destsTree.GetValue(namedDest.NamedDestination);
-            }
-        }
+    public virtual PDPageDestination FindNamedDestinationPage(PDNamedDestination namedDest) =>
+        FindNamedDestinationPage(namedDest, Names?.Dests);
+
+    /// <summary>Looks in this name tree, which can be null, and then in the /Dests dictionary.</summary>
+    internal PDPageDestination FindNamedDestinationPage(
+        PDNamedDestination namedDest,
+        PDDestinationNameTreeNode destsTree
+    ) {
+        var pageDestination = destsTree?.GetValue(namedDest.NamedDestination);
         if (pageDestination == null) {
             var nameDestDict = Dests;
             if (nameDestDict != null) {
