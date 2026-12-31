@@ -12,6 +12,10 @@ namespace DripSharp.PdfCarton.Drawing;
 #pragma warning disable CS0618 // SKPath stays mutable while a path is built.
 
 public sealed class Ellipse {
+    // Java's FlatteningPathIterator halves each of the four curves at most 10 times. The
+    // flatness of a huge ellipse would ask for more than 100 million lines.
+    const int MaxFlattenedLines = 4 * 1024;
+
     readonly double x;
     readonly double y;
     readonly double width;
@@ -44,7 +48,8 @@ public sealed class Ellipse {
             var ratio = JavaCompat.Clamp(1 - flatness / radius, -1, 1);
             var angle = 2 * Math.Acos(ratio);
             if (angle > 0) {
-                steps = Math.Max(4, (int)Math.Ceiling(2 * Math.PI / angle));
+                steps =
+                    (int)JavaCompat.Clamp(Math.Ceiling(2 * Math.PI / angle), 4, MaxFlattenedLines);
             }
         }
 
