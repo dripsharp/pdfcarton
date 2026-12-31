@@ -237,7 +237,7 @@ public class CatalogValidationProcess : AbstractProcess {
                     ctx,
                     new ValidationResult.ValidationError(
                         PreflightConstants.ErrorGraphicOutputIntentInvalidEntry,
-                        $"OutputIntent object should be a reference: {destOutputProfile}"
+                        $"OutputIntent object should be a reference: {destOutputProfile?.ShortText}"
                     )
                 );
                 return;

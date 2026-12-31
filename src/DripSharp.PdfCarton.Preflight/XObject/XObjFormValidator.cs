@@ -73,7 +73,7 @@ public class XObjFormValidator : AbstractXObjValidator {
                     base.Context.AddValidationError(
                         new ValidationResult.ValidationError(
                             PreflightConstants.ErrorGraphicTransparencyGroup,
-                            $"Group has a transparency S entry or the S entry is null [{base.Xobject.ToString()}]"
+                            $"Group has a transparency S entry or the S entry is null [{base.Xobject.ShortText}]"
                         )
                     );
                 }

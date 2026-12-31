@@ -598,14 +598,14 @@ public class COSDictionary : COSBase, ICOSUpdateInfo {
 
     public override string ToString() {
         try {
-            return GetDictionaryString(this, new List<COSBase>());
+            return GetDictionaryString(this, new HashSet<COSBase>());
         } catch (IOException e) {
             LOG.LogDebug(e, "An exception occurred trying - returning error message instead");
             return $"COSDictionary{{{e.Message}}}";
         }
     }
 
-    static string GetDictionaryString(COSBase @base, IList<COSBase> objs) {
+    static string GetDictionaryString(COSBase @base, ISet<COSBase> objs) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         if (@base == null) {
             return "null";

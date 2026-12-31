@@ -149,9 +149,9 @@ public sealed class PDInlineImage : IPDImage {
                 dstArray.Set(1, ToLongName(srcArray.Get(1)));
                 return PDColorSpace.Create(dstArray, this.resources);
             }
-            throw new IOException($"Illegal type of inline image color space: {csType}");
+            throw new IOException($"Illegal type of inline image color space: {csType?.ShortText}");
         }
-        throw new IOException($"Illegal type of object for inline image color space: {cs}");
+        throw new IOException($"Illegal type of object for inline image color space: {cs?.ShortText}");
     }
 
     public int Height {

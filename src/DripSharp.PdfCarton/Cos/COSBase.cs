@@ -52,6 +52,22 @@ public abstract class COSBase : ICOSObjectable {
 
     public abstract void Accept(ICOSVisitor visitor);
 
+    // For messages. The text of a dictionary or array has all that can be reached from it, which
+    // may be the whole file, so this only says what it is, with its key if it has one.
+    internal string ShortText {
+        get {
+            if (this is not (COSDictionary or COSArray)) {
+                return ToString();
+            }
+            var type = this is COSStream
+                ? nameof(COSStream)
+                : this is COSArray
+                    ? nameof(COSArray)
+                    : nameof(COSDictionary);
+            return Key != null ? $"{type}{{{Key}}}" : type;
+        }
+    }
+
     public virtual bool IsDirect {
         get => this.direct;
         set => this.direct = value;

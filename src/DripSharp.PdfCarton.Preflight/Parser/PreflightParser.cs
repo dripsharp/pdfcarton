@@ -323,7 +323,7 @@ public class PreflightParser : PDFParser {
             AddValidationError(
                 new ValidationResult.ValidationError(
                     PreflightConstants.ErrorSyntaxStreamLengthInvalid,
-                    $"Stream length is invalid [dic={dic}; defined length={length}; actual length={actualLength}, starting offset={startOffset}"
+                    $"Stream length is invalid [defined length={length}; actual length={actualLength}, starting offset={startOffset}"
                 )
             );
         }

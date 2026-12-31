@@ -385,7 +385,7 @@ public abstract class PreflightStreamEngine : PDFStreamEngine {
                 colorSpaceName = ((COSName)arguments[0]).Value;
             } else {
                 RegisterError(
-                    $"The operand {arguments[0]} for colorSpace operator {@operator.Name} doesn't have the expected type",
+                    $"The operand {arguments[0]?.ShortText} for colorSpace operator {@operator.Name} doesn't have the expected type",
                     PreflightConstants.ErrorGraphicUnexpectedValueForKey
                 );
                 return;

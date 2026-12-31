@@ -188,7 +188,9 @@ public sealed class PDIndexed : PDSpecialColorSpace {
                     if (lookupTable == null) {
                         this.lookupData = new byte[0];
                     } else {
-                        throw new IOException($"Error: Unknown type for lookup table {lookupTable}");
+                        throw new IOException(
+                            $"Error: Unknown type for lookup table {lookupTable.ShortText}"
+                        );
                     }
                 }
             }

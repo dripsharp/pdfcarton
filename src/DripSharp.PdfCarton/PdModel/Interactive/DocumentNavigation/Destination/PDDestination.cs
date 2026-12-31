@@ -51,7 +51,7 @@ public abstract class PDDestination : IPDDestinationOrAction {
                     if (@base is COSName) {
                         retval = new PDNamedDestination((COSName)@base);
                     } else {
-                        throw new IOException($"Error: can't convert to Destination {@base}");
+                        throw new IOException($"Error: can't convert to Destination {@base.ShortText}");
                     }
                 }
             }

@@ -58,7 +58,7 @@ public class PDSeparation : PDSpecialColorSpace {
             && numberOfOutputParameters < this.alternateColorSpace.NumberOfComponents
         ) {
             throw new IOException(
-                $"The tint transform function has less output parameters ({this.tintTransform.NumberOfOutputParameters}) than the alternate colorspace {this.alternateColorSpace} ({this.alternateColorSpace.NumberOfComponents})"
+                $"The tint transform function has less output parameters ({this.tintTransform.NumberOfOutputParameters}) than the alternate colorspace {this.alternateColorSpace.Name} ({this.alternateColorSpace.NumberOfComponents})"
             );
         }
     }

@@ -115,7 +115,7 @@ public abstract class FontDescriptorHelper<T>
                 this.FContainer.Push(
                     new ValidationResult.ValidationError(
                         PreflightConstants.ErrorFontsDescriptorInvalid,
-                        $"{this.Font.Name}: /Type in FontDescriptor must be /FontDescriptor, but is {type}"
+                        $"{this.Font.Name}: /Type in FontDescriptor must be /FontDescriptor, but is {type?.ShortText}"
                     )
                 );
                 result = false;

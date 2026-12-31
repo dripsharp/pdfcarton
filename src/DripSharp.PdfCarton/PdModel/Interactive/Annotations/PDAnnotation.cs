@@ -93,7 +93,7 @@ public abstract class PDAnnotation : ICOSObjectable {
                     return new PDAnnotationUnknown(annotDic);
             }
         } else {
-            throw new IOException($"Error: Unknown annotation type {@base}");
+            throw new IOException($"Error: Unknown annotation type {@base?.ShortText}");
         }
     }
 

@@ -25,7 +25,7 @@ public abstract class AbstractXObjValidator : IXObjectValidator {
             this.Context.AddValidationError(
                 new ValidationResult.ValidationError(
                     PreflightConstants.ErrorGraphicTransparencySmask,
-                    $"Soft Mask must be null or None [{this.Xobject.ToString()}]"
+                    $"Soft Mask must be null or None [{this.Xobject.ShortText}]"
                 )
             );
         }

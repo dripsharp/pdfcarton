@@ -155,7 +155,9 @@ public abstract class PDColorSpace : ICOSObjectable {
                         }
                         return Create(base2, resources, wasDefault);
                     } else {
-                        throw new IOException($"Expected a name or array but got: {colorSpace}");
+                        throw new IOException(
+                            $"Expected a name or array but got: {colorSpace?.ShortText}"
+                        );
                     }
                 }
             }

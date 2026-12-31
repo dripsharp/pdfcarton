@@ -117,7 +117,7 @@ public class BookmarkValidationProcess : AbstractProcess {
                 ctx,
                 new ValidationResult.ValidationError(
                     PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
-                    $"The value of /Prev of first object {firstObj} on a level is {inputItem.COSObject.GetItem(COSName.Prev)}, but shouldn't exist"
+                    $"The value of /Prev of first object {firstObj} on a level is {inputItem.COSObject.GetItem(COSName.Prev)?.ShortText}, but shouldn't exist"
                 )
             );
             result = false;
@@ -315,7 +315,9 @@ public class BookmarkValidationProcess : AbstractProcess {
             return null;
         }
         if (@base is not COSObject) {
-            throw new ArgumentException($"Parameter {@base} should be null, COSNull or a COSObject");
+            throw new ArgumentException(
+                $"Parameter {@base.ShortText} should be null, COSNull or a COSObject"
+            );
         }
         return (COSObject)@base;
     }

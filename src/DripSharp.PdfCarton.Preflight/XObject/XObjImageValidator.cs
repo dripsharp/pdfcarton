@@ -119,7 +119,7 @@ public class XObjImageValidator : AbstractXObjValidator {
                 );
                 csh.Validate();
             } catch (IOException e) {
-                LOGGER.LogDebug(e, "Couldn't create PDColorSpace {CsImg}", csImg);
+                LOGGER.LogDebug(e, "Couldn't create PDColorSpace {CsImg}", csImg?.ShortText);
                 base.Context.AddValidationError(
                     new ValidationResult.ValidationError(
                         PreflightConstants.ErrorGraphicInvalidUnknownColorSpace

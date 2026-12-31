@@ -92,7 +92,7 @@ public class GoToRemoteAction : GoToAction {
             base.Context.AddValidationError(
                 new ValidationResult.ValidationError(
                     PreflightConstants.ErrorActionInvalidType,
-                    $"First element in /D array entry of GoToRemoteAction must be a page number, but is {ar.Get(0)}"
+                    $"First element in /D array entry of GoToRemoteAction must be a page number, but is {ar.Get(0)?.ShortText}"
                 )
             );
             return false;

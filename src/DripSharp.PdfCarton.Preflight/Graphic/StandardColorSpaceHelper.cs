@@ -398,7 +398,7 @@ public class StandardColorSpaceHelper : IColorSpaceHelper {
             this.Context.AddValidationError(
                 new ValidationResult.ValidationError(
                     PreflightConstants.ErrorGraphicOutputIntentInvalidEntry,
-                    $"/N entry of ICC profile must be a number, but is {nValue}"
+                    $"/N entry of ICC profile must be a number, but is {nValue.ShortText}"
                 )
             );
             return false;

@@ -21,4 +21,7 @@
  {:area "IO"
   :row ["scratch-storage" "temp-file-has-a-name"]
   :os :macos
-  :reason "On Unix, a scratch file loses its name as soon as it is open, so that a process that is killed leaves none. Java deletes it when it is closed."}]
+  :reason "On Unix, a scratch file loses its name as soon as it is open, so that a process that is killed leaves none. Java deletes it when it is closed."}
+ {:area "Preflight"
+  :row ["image-xobject" "invalid-image-dictionary"]
+  :reason "The message about the soft mask names the image by its object number. Java puts all that can be reached from the image in it, which takes the cube of the file size when many images share a part of the file. The errors and their codes are the same."}]
