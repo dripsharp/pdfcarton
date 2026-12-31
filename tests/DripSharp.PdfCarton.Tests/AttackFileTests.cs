@@ -421,6 +421,40 @@ public sealed class AttackFileTests {
         Render(pdf);
     }
 
+    // /lenIV is the number of random bytes before each charstring, and -1 is for charstrings that are not encrypted.
+    // -20000000 is low enough that a failure does not use up the memory of the computer.
+    [Theory]
+    [InlineData(int.MinValue)]
+    [InlineData(-20000000)]
+    [InlineData(-2)]
+    [InlineData(2000000000)]
+    public void AType1FontWithAnImpossibleLenIVIsDamaged(int lenIV) {
+        var entries = $"/lenIV {lenIV} def\n/Subrs 1 array\ndup 0 5 RD 12345 NP\nND\n";
+        var (clear, encrypted) = Type1(Bytes(entries));
+        var pdf = Type1Page(clear, encrypted);
+
+        var allocated = Allocated(() => {
+            Assert.Throws<DamagedFontException>(() =>
+                Type1Font.CreateWithSegments(clear, encrypted)
+            );
+        });
+        Assert.InRange(allocated, 0, Megabyte);
+
+        // The page is read and drawn with another font.
+        var messages = new SettingsTests.Messages();
+        PdfCartonSettings.LoggerFactory = messages;
+        try {
+            Assert.Equal("A", Text(pdf));
+            Assert.Contains(
+                messages.All,
+                message => message.Contains("Can't read damaged embedded Type1 font X")
+            );
+            Render(pdf);
+        } finally {
+            PdfCartonSettings.LoggerFactory = null;
+        }
+    }
+
     // A file of a few kilobytes can hold a segment this large, so the size of the segment is no limit.
     [Fact]
     public void Type1SubroutinesAreNotAllocatedForALargeSegment() {

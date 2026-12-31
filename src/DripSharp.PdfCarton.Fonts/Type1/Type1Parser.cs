@@ -522,7 +522,7 @@ sealed class Type1Parser {
                 this.font.subrs.Add(null);
             }
             if (j < this.font.subrs.Count) {
-                this.font.subrs[j] = Decrypt(charstring.Data, CHARSTRING_KEY, lenIV);
+                this.font.subrs[j] = DecryptCharstring(charstring.Data, lenIV);
             }
             ReadPut();
         }
@@ -564,7 +564,7 @@ sealed class Type1Parser {
             var name = Read(Token.LITERAL).Text;
             Read(Token.INTEGER);
             var charstring = Read(Token.CHARSTRING);
-            this.font.charstrings[name] = Decrypt(charstring.Data, CHARSTRING_KEY, lenIV);
+            this.font.charstrings[name] = DecryptCharstring(charstring.Data, lenIV);
             ReadDef();
         }
         Read(Token.NAME, "end");
@@ -629,6 +629,14 @@ sealed class Type1Parser {
             return this.lexer.NextToken();
         }
         return null;
+    }
+
+    byte[] DecryptCharstring(byte[] data, int lenIV) {
+        // Java leaves a charstring that is too short empty, and allocates what a negative number asks for.
+        if (lenIV < -1 || (data.Length > 0 && lenIV > data.Length)) {
+            throw new DamagedFontException($"/lenIV is {lenIV} for a charstring of {data.Length} bytes");
+        }
+        return Decrypt(data, CHARSTRING_KEY, lenIV);
     }
 
     byte[] Decrypt(byte[] cipherBytes, int r, int n) {
