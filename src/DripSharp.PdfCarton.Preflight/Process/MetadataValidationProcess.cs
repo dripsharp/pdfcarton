@@ -250,7 +250,7 @@ public class MetadataValidationProcess : AbstractProcess {
                 )
             );
         }
-        if (DrawingHelpers.GetImageHeight(bim) != tb.Height.Value) {
+        if (DrawingHelpers.GetImageHeight(bim) != tb.Height) {
             AddValidationError(
                 ctx,
                 new ValidationResult.ValidationError(
@@ -259,7 +259,7 @@ public class MetadataValidationProcess : AbstractProcess {
                 )
             );
         }
-        if (DrawingHelpers.GetImageWidth(bim) != tb.Width.Value) {
+        if (DrawingHelpers.GetImageWidth(bim) != tb.Width) {
             AddValidationError(
                 ctx,
                 new ValidationResult.ValidationError(

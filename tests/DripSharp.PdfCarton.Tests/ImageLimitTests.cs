@@ -90,6 +90,22 @@ public sealed class ImageLimitTests : IDisposable {
         );
     }
 
+    [Theory]
+    [InlineData("height")]
+    [InlineData("width")]
+    public void PreflightReportsAThumbnailWithoutASize(string missing) {
+        var pdf = Encoding.Latin1.GetString(WithThumbnails(Jpeg(1, 1)));
+        // As long as before, so that the PDF stays as it is otherwise.
+        var element = $"<i:{missing}>1</i:{missing}>";
+        Assert.Contains(element, pdf);
+        pdf = pdf.Replace(element, new string(' ', element.Length));
+
+        Assert.Single(
+            ThumbnailErrors(Encoding.Latin1.GetBytes(pdf)),
+            error => error.Details.Contains($"xapGImg:{missing} does not match the actual")
+        );
+    }
+
     [Fact]
     public void ThumbnailsOverTheLimitCountForTheMostErrors() {
         PdfCartonSettings.MaxImagePixels = 1_000;
