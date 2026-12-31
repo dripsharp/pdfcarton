@@ -521,6 +521,59 @@ public sealed class HostileFileTests : IDisposable {
         }
     }
 
+    // Every group maps the same codes. The font is used if its cmap can be read, and left out if not.
+    [Theory]
+    [InlineData(4, 32767)]
+    [InlineData(12, 87000)]
+    [InlineData(13, 87000)]
+    public void CmapsWhoseGroupsOverlapEnd(int format, int groups) {
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromSeconds(10);
+        var font = TrueTypeFont(65535, Cmap(1, true, OverlappingCmap(format, groups)));
+
+        Within(
+            Seconds,
+            () => {
+                using var document =
+                    Load(TrueTypePage(font, "0041", 10, false, "1 0 0 rg 0 0 10 10 re f"));
+                new PDFTextStripper().GetText(document);
+                using var page = new PDFRenderer(document).RenderImage(0).ToSKBitmap();
+                Assert.Equal(SKColors.Red, page.GetPixel(5, 95));
+            }
+        );
+    }
+
+    [Theory]
+    [InlineData(4)]
+    [InlineData(12)]
+    [InlineData(13)]
+    public void ReadingACmapEndsWhenTheTimeOfThePageIsUp(int format) {
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromMilliseconds(1);
+        using var budget = PageBudget.Begin();
+        Thread.Sleep(100);
+
+        Assert.Throws<PageLimitException>(() => ReadCmap(OverlappingCmap(format, 2)));
+    }
+
+    [Fact]
+    public void ACmapMapsNoMoreCodesThanUnicodeHas() {
+        // 17 times 65535 codes is just below the limit.
+        Assert.Equal('A', ReadCmap(CmapSegments(17)).GetGlyphId('A'));
+        Assert.Throws<LimitExceededException>(() => ReadCmap(CmapSegments(18)));
+        foreach (var format in (int[])[12, 13]) {
+            var subtable = CmapGroups(format);
+            BinaryPrimitives.WriteInt32BigEndian(subtable.AsSpan(12), 0x110001);
+            Assert.Throws<LimitExceededException>(() => ReadCmap(subtable));
+        }
+    }
+
+    static byte[] OverlappingCmap(int format, int groups) => format == 4
+        ? CmapSegments(groups)
+        : CmapGroups(format, [.. Enumerable.Repeat((0, 0x10FFFF, 0), groups)]);
+
+    static CmapSubtable ReadCmap(byte[] subtable) => new TTFParser(true)
+        .Parse(new RandomAccessReadBuffer(TrueTypeFont(65535, Cmap(1, true, subtable))))
+        .Cmap.Cmaps.Single();
+
     /// <summary>A TrueType font whose maxp table allows any depth. Copy n of a glyph is moved by (n, -n).</summary>
     static byte[] CompositeGlyphs(
         int depth,

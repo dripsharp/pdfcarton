@@ -129,6 +129,7 @@ sealed class CmapRanges {
         var next = 0;
         var code = 0;
         while (true) {
+            PageBudget.Check();
             while (started.Count > 0 && groups[started.Max].Last < code) {
                 started.Remove(started.Max);
             }

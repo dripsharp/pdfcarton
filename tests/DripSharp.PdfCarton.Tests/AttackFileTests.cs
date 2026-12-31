@@ -525,6 +525,13 @@ public sealed class AttackFileTests {
         .. groups.SelectMany(group => BigEndian32(group.First, group.Last, group.Glyph)),
     ];
 
+    /// <summary>A cmap subtable of format 4 whose segments all map the codes 0 to 65534 to themselves.</summary>
+    internal static byte[] CmapSegments(int count) => [
+        .. BigEndian16(4, 0, 0, 2 * count, 0, 0, 0),
+        .. Enumerable.Repeat(BigEndian16(65534), count).SelectMany(end => end),
+        .. new byte[2 + 6 * count],
+    ];
+
     /// <summary>A TrueType font whose glyphs are all empty.</summary>
     internal static byte[] TrueTypeFont(int glyphs, byte[] cmap) {
         (string Tag, byte[] Data)[] tables = [

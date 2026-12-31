@@ -20,6 +20,9 @@ public class CmapSubtable : ICmapLookup {
 
     const long SURROGATE_OFFSET = unchecked(unchecked(65536L - (55296 << 10)) - 56320);
 
+    // As many as Unicode has. No valid subtable maps more codes, or has more groups.
+    const int MAX_CODES = 0x110000;
+
     int platformId = default;
 
     int platformEncodingId = default;
@@ -170,8 +173,10 @@ public class CmapSubtable : ICmapLookup {
             LOG.LogWarning("subtable has no glyphs");
             return;
         }
+        CheckCodes(nbGroups);
         var groups = new List<CmapRanges.Range>();
         for (long i = 0; i < nbGroups; ++i) {
+            PageBudget.Check();
             var firstCode = data.ReadUnsignedInt();
             var endCode = data.ReadUnsignedInt();
             var startGlyph = data.ReadUnsignedInt();
@@ -210,8 +215,10 @@ public class CmapSubtable : ICmapLookup {
             LOG.LogWarning("subtable has no glyphs");
             return;
         }
+        CheckCodes(nbGroups);
         var groups = new List<CmapRanges.Range>();
         for (long i = 0; i < nbGroups; ++i) {
+            PageBudget.Check();
             var firstCode = data.ReadUnsignedInt();
             var endCode = data.ReadUnsignedInt();
             var glyphId = data.ReadUnsignedInt();
@@ -274,10 +281,15 @@ public class CmapSubtable : ICmapLookup {
         var idRangeOffset = data.ReadUnsignedShortArray(segCount);
         this.characterCodeToGlyphId = JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
         int maxGlyphId = 0;
+        long codes = 0;
         for (int i = 0; i < segCount; i++) {
+            PageBudget.Check();
             var start = startCount[i];
             var end = endCount[i];
             if (start != 65535 && end != 65535) {
+                // Segments may overlap, so a few bytes for each could map all the codes again.
+                codes += Math.Max(0, end - start + 1);
+                CheckCodes(codes);
                 var delta = idDelta[i];
                 var rangeOffset = idRangeOffset[i];
                 var segmentRangeOffset = idRangeOffsetPosition + i * 2L + rangeOffset;
@@ -304,6 +316,12 @@ public class CmapSubtable : ICmapLookup {
             return;
         }
         BuildGlyphIdToCharacterCodeLookup(maxGlyphId);
+    }
+
+    static void CheckCodes(long count) {
+        if (count > MAX_CODES) {
+            throw new LimitExceededException($"cmap subtable maps more than {MAX_CODES} codes");
+        }
     }
 
     void BuildGlyphIdToCharacterCodeLookup(int maxGlyphId) {
