@@ -19,7 +19,7 @@ namespace DripSharp.PdfCarton.PdfParser;
 public abstract class BaseParser {
     static readonly ILogger LOG;
 
-    const long OBJECT_NUMBER_THRESHOLD = 10000000000L;
+    internal const long OBJECT_NUMBER_THRESHOLD = 10000000000L;
 
     const long GENERATION_NUMBER_THRESHOLD = 65535;
 

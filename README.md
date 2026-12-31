@@ -95,6 +95,8 @@ A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge i
 - A PDF with too many pages does not load. Lower this limit if you only expect small documents. A damaged file can claim more pages than it has. It loads if those that exist are within the limit, but `NumberOfPages` is still what the file claims, as in PDFBox, and can be up to two billion. `foreach` over `Pages` gives only the pages that exist.
 - A page that takes too long, or has too many characters, ends with an `IOException` that names the setting. The next page starts with the full time again.
 - Streams can lie inside each other, so that copying each one would write the file thousands of times. Once those that were read add up to more than four times the file, saving, merging or splitting throws an `IOException` when it gets to another one. What was written by then is not a complete PDF.
+- A save without compression lists the object numbers that are not in use, as Java does, but only up to 10,000 or four for each object. With more, the cross-reference table gets a section for each range in use.
+- Saving gives new numbers to objects, after the highest one in the file. If that is so high that a new number would have more than ten digits, saving throws an `IOException`.
 - A file that nests too deeply, or without end, throws an `InsufficientExecutionStackException`. A stack overflow would end the whole process. Tiling patterns painted with each other are left out after 8 levels instead.
 
 What the limits do not cover:

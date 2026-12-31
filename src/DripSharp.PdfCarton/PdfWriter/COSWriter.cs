@@ -86,6 +86,15 @@ public class COSWriter : ICOSVisitor {
     public static readonly byte[] Endstream =
         JavaCompat.StringGetBytes("endstream", JavaStandardCharsets.USASCII);
 
+    /// <summary>
+    /// Free entries that are always written, and how many more for each object. An object can
+    /// have any number up to ten digits, so the numbers without one can be billions. Writing
+    /// a file that was read leaves the numbers it had free, which is about one for each object.
+    /// </summary>
+    const int MinFreeEntryLimit = 10_000;
+
+    const int FreeEntriesPerObject = 4;
+
     static readonly JavaDecimalFormat formatXrefOffset = new JavaDecimalFormat(
         "0000000000",
         JavaCompat.DecimalFormatSymbols(CultureInfo.InvariantCulture)
@@ -338,6 +347,11 @@ public class COSWriter : ICOSVisitor {
         if (obj == null || (obj is COSObject && ((COSObject)obj).GetObject() == null)) {
             return;
         }
+        if (key.Number >= BaseParser.OBJECT_NUMBER_THRESHOLD) {
+            throw new IOException(
+                $"Object number {key.Number} has more than 10 digits: the document has no numbers left for new objects"
+            );
+        }
         AddXRefEntry(new NormalXReference(StandardOutput.Pos, key, obj));
         StandardOutput.Write(
             JavaCompat.StringGetBytes(
@@ -493,8 +507,15 @@ public class COSWriter : ICOSVisitor {
         );
         long last = 0;
         IList<long> freeNumbers = new List<long>();
+        var maxFreeNumbers =
+            Math.Max(MinFreeEntryLimit, (long)FreeEntriesPerObject * normalXReferences.Count);
         foreach (var entry in normalXReferences) {
             var nr = entry.ReferencedKey.Number;
+            if (nr - last > maxFreeNumbers - freeNumbers.Count) {
+                // The table gets a section for each range of numbers in use instead.
+                AddXRefEntry(FreeXReference.NullEntry);
+                return;
+            }
             if (nr != last) {
                 for (long i = last; i < nr; i++) {
                     freeNumbers.Add(i);

@@ -2650,6 +2650,97 @@ public sealed class HostileFileTests : IDisposable {
         );
     }
 
+    // Each number that no object has got an entry in the table: 333 bytes became 100 MB.
+    [Theory]
+    [InlineData(1, 100_000)]
+    [InlineData(1, 2_000_000_000)]
+    [InlineData(100, 1_000)]
+    public void UnusedObjectNumbersDoNotFillTheSavedFile(int pages, long step) {
+        var pdf = PagesNumbered(pages, step);
+
+        Within(
+            Seconds,
+            () => {
+                var saved = SaveWithoutCompression(pdf);
+                Assert.InRange(saved.Length, 1, 2 * pdf.Length);
+                using var again = Load(saved);
+                Assert.Equal(pages, again.NumberOfPages);
+                // The catalog, the page tree and the pages get the numbers after the last one.
+                Assert.Equal(
+                    pages * step + 2 + pages,
+                    again.GetPage(pages - 1).COSObject.Key.Number
+                );
+            }
+        );
+    }
+
+    // New objects get the numbers after the highest one. One of 11 digits cannot be read again.
+    [Fact]
+    public void ADocumentWithoutNumbersForNewObjectsIsNotSaved() {
+        using var document = Load(PagesNumbered(1, 9_999_999_999));
+        CompressParameters[] both = [
+            CompressParameters.NoCompression,
+            CompressParameters.DefaultCompression,
+        ];
+        foreach (var compression in both) {
+            for (var attempt = 0; attempt < 2; attempt++) {
+                var error = Assert.Throws<IOException>(() =>
+                    document.Save(new MemoryStream(), compression)
+                );
+                Assert.Contains("no numbers left", error.Message);
+            }
+        }
+
+        // This adds a table, which needs no number.
+        using var unchanged = Load(PagesNumbered(1, 9_999_999_999));
+        using var saved = new MemoryStream();
+        unchanged.SaveIncremental(saved);
+        using var again = Load(saved.ToArray());
+        Assert.Equal(1, again.NumberOfPages);
+    }
+
+    // As Java PDFBox does, since the table of a new file should be in one piece.
+    [Fact]
+    public void AFewUnusedObjectNumbersAreFreeInTheSavedFile() {
+        var saved = Encoding.Latin1.GetString(SaveWithoutCompression(PagesNumbered(2, 5)));
+        var table = saved[saved.IndexOf("xref\n", StringComparison.Ordinal)..].Split('\n');
+        Assert.Equal("0 15", table[1]);
+        Assert.Equal(
+            Enumerable.Range(1, 11).Select(next => $"{next % 11:D10} 65535 f\r"),
+            table[2..13]
+        );
+        Assert.All(table[13..17], entry => Assert.EndsWith(" 00000 n\r", entry));
+        Assert.Equal("trailer", table[17]);
+    }
+
+    static byte[] SaveWithoutCompression(byte[] pdf) {
+        using var document = Load(pdf);
+        using var saved = new MemoryStream();
+        document.Save(saved, CompressParameters.NoCompression);
+        return saved.ToArray();
+    }
+
+    // The object numbers of the pages are step, two times step, and so on.
+    static byte[] PagesNumbered(int count, long step) {
+        var pages = Enumerable.Range(1, count).Select(i => i * step).ToArray();
+        var kids = string.Join(' ', pages.Select(number => $"{number} 0 R"));
+        var pdf = new StringBuilder("%PDF-1.7\n");
+        var table = new StringBuilder("xref\n0 1\n0000000000 65535 f \n");
+        void Add(long number, string body) {
+            table.Append(CultureInfo.InvariantCulture, $"{number} 1\n{pdf.Length:D10} 00000 n \n");
+            pdf.Append(CultureInfo.InvariantCulture, $"{number} 0 obj\n{body}\nendobj\n");
+        }
+        Add(1, "<</Type/Catalog/Pages 2 0 R>>");
+        Add(2, $"<</Type/Pages/Kids[{kids}]/Count {count}>>");
+        foreach (var number in pages) {
+            Add(number, "<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]>>");
+        }
+        var start = pdf.Length;
+        return Bytes(
+            $"{pdf}{table}trailer\n<</Size {pages[^1] + 1}/Root 1 0 R>>\nstartxref\n{start}\n%%EOF"
+        );
+    }
+
     // Looking for the field of a widget followed its parents for ever.
     [Theory]
     [InlineData("<</T(a)/FT/Tx/Parent 4 0 R>>", "null")]
