@@ -1433,7 +1433,15 @@ public sealed class HostileFileTests : IDisposable {
     [InlineData("arrays used twice")]
     [InlineData("array that contains itself")]
     [InlineData("streams inside each other", true)]
-    public void MergedAndSplitFilesStaySmall(string attack, bool refused = false) {
+    [InlineData("structure tree with arrays used twice")]
+    [InlineData("structure tree with an array that contains itself")]
+    // It has 2,000 pages and 30,000 structure elements, which are all in the first part.
+    [InlineData("structure tree of a file with many pages", false, 3_000_000)]
+    public void MergedAndSplitFilesStaySmall(
+        string attack,
+        bool refused = false,
+        int maxLength = 100_000
+    ) {
         var pdf = Build(attack);
 
         void Write(Action<Stream> write) {
@@ -1444,7 +1452,7 @@ public sealed class HostileFileTests : IDisposable {
             } else {
                 write(output);
             }
-            Assert.InRange(output.Length, refused ? 0 : 1, 100_000);
+            Assert.InRange(output.Length, refused ? 0 : 1, maxLength);
         }
 
         Within(
@@ -1549,6 +1557,47 @@ public sealed class HostileFileTests : IDisposable {
         return Bytes(
             $"{pdf}{table}trailer\n<</Size {objects.Length + 1}/Root 1 0 R>>\nstartxref\n{start}\n%%EOF"
         );
+    }
+
+    [Fact]
+    public void EachPartHasTheStructureElementsOfItsPages() {
+        // The parts are written and read again.
+        using var document = Load(
+            Numbered([
+                Bytes("<</Type/Catalog/Pages 2 0 R/StructTreeRoot 5 0 R>>"),
+                Bytes("<</Type/Pages/Kids[3 0 R 4 0 R]/Count 2>>"),
+                Bytes("<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]/StructParents 0>>"),
+                Bytes("<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]/StructParents 1>>"),
+                Bytes(
+                    "<</Type/StructTreeRoot/K 6 0 R/ParentTree<</Nums[0[7 0 R]1[8 0 R]]>>"
+                        + "/IDTree<</Names[(a)7 0 R(b)8 0 R]>>/RoleMap<</A/P/B/P/C/P>>>>"
+                ),
+                Bytes("<</S/Document/P 5 0 R/K[[7 0 R]8 0 R]>>"),
+                Bytes("<</S/A/ID(a)/P 6 0 R/Pg 3 0 R/K[<</Type/MCR/MCID 0>>]>>"),
+                Bytes("<</S/B/ID(b)/P 6 0 R/Pg 4 0 R/K[<</Type/MCR/MCID 0>>]>>"),
+            ])
+        );
+        var parts = new Splitter().Split(document);
+        Assert.Equal(2, parts.Count);
+        foreach (var (part, name) in parts.Zip(["A", "B"])) {
+            using var saved = new MemoryStream();
+            part.Save(saved);
+            part.Dispose();
+            using var again = Load(saved.ToArray());
+            var root = again.DocumentCatalog.StructureTreeRoot;
+            var kids = ((COSDictionary)root.K).GetCOSArray(COSName.K);
+            Assert.Equal(1, kids.Count);
+            var kid = kids.GetObject(0);
+            var element = (COSDictionary)(kid is COSArray array ? array.GetObject(0) : kid);
+            Assert.Equal(name, element.GetNameAsString(COSName.S));
+            Assert.Same(again.GetPage(0).COSObject, element.GetCOSDictionary(COSName.Pg));
+            var content = element.GetCOSArray(COSName.K);
+            Assert.Equal(0, ((COSDictionary)content.GetObject(0)).GetInt(COSName.Mcid));
+            Assert.Equal([name.ToLowerInvariant()], root.IDTree.Names.Keys);
+            Assert.Same(element, root.IDTree.Names.Values.Single().COSObject);
+            Assert.Contains(name, root.RoleMap.Keys);
+            Assert.Equal([again.GetPage(0).StructParents], root.ParentTree.Numbers.Keys);
+        }
     }
 
     // Each stream asked for the next one's data before it decoded its own.
@@ -2819,10 +2868,39 @@ public sealed class HostileFileTests : IDisposable {
                     "null",
                     Bytes("[4 0 R[4 0 R]]")
                 );
+            case "structure tree with arrays used twice":
+                return Structured(
+                    1,
+                    Doubled(
+                        60,
+                        5,
+                        next => Bytes(next == 0 ? "[<</S/P/Pg 4 0 R/K 0>>]" : $"[{next} 0 R {next} 0 R]")
+                    )
+                );
+            case "structure tree with an array that contains itself":
+                return Structured(1, Bytes("[<</S/P/Pg 4 0 R/K 0>>5 0 R[5 0 R]]"));
+            case "structure tree of a file with many pages":
+                return Structured(2_000, Bytes($"[{Repeat("<</S/P/Pg 4 0 R>>", 30_000)}]"));
             default:
                 throw new ArgumentOutOfRangeException(nameof(attack));
         }
     }
+
+    /// <summary>
+    /// A PDF with a structure tree. Its pages are numbered from 4, and the objects from there on.
+    /// The first one is the /K entry of the root.
+    /// </summary>
+    static byte[] Structured(int pages, params byte[][] objects) => Numbered([
+        Bytes("<</Type/Catalog/Pages 2 0 R/StructTreeRoot 3 0 R>>"),
+        Bytes(
+            $"<</Type/Pages/Count {pages}/Kids["
+                + string.Concat(Enumerable.Range(4, pages).Select(number => $"{number} 0 R "))
+                + "]>>"
+        ),
+        Bytes($"<</Type/StructTreeRoot/K {4 + pages} 0 R>>"),
+        .. Enumerable.Repeat(Bytes("<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]>>"), pages),
+        .. objects,
+    ]);
 
     /// <summary>So many objects from the given number on, each made with the number of the next, or 0 for the last.</summary>
     static byte[][] Doubled(int count, int first, Func<int, byte[]> make) => [

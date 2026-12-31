@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.IO;
@@ -51,6 +52,13 @@ public class Splitter {
 
     IDictionary<PDPageDestination, PDPage> destToFixMap = null;
 
+    // These are of the source document, and made for the first part that needs them.
+    StructureTreeIndex structureTreeIndex = null;
+
+    IDictionary<int, ICOSObjectable> srcNumberTreeAsMap = null;
+
+    Dictionary<COSDictionary, List<(int Order, string Id)>> srcIds = null;
+
     ISet<string> idSet = null;
 
     ISet<COSName> roleSet = null;
@@ -71,7 +79,9 @@ public class Splitter {
         this.pageDictMaps = new List<IDictionary<COSDictionary, COSDictionary>>();
         this.annotDictMaps = new List<IDictionary<COSDictionary, COSDictionary>>();
         this.destToFixMap = JavaCompat.NewJavaDictionary<PDPageDestination, PDPage>();
-        this.idSet = new HashSet<string>();
+        this.structureTreeIndex = null;
+        this.srcNumberTreeAsMap = null;
+        this.srcIds = null;
         this.roleSet = new HashSet<COSName>();
         ProcessPages();
         for (int i = 0; i < this.destinationDocuments.Count; ++i) {
@@ -109,46 +119,52 @@ public class Splitter {
             return;
         }
         this.structDictMap = JavaCompat.NewJavaDictionary<COSDictionary, COSDictionary>();
-        var dstStructureTreeRoot = new PDStructureTreeRoot();
-        var dstPageTree = destinationDocument.Pages;
-        var k1 = srcStructureTreeRoot.K;
-        var k2 = new KCloner(dstPageTree, this).CreateClone(
-            k1,
-            dstStructureTreeRoot.COSObject,
-            (COSDictionary)null
+        // Of this part only. Java keeps those of the earlier parts too, and then names elements in the
+        // ID tree that are not in the structure tree.
+        this.idSet = new HashSet<string>();
+        this.structureTreeIndex ??= new StructureTreeIndex(
+            srcStructureTreeRoot.COSObject,
+            [.. this.pageDictMaps.SelectMany(map => map.Keys)]
         );
-        dstStructureTreeRoot.K = k2;
-        var srcParentTree = srcStructureTreeRoot.ParentTree;
-        var srcNumberTreeAsMap = PDFMergerUtility.GetNumberTreeAsMap(srcParentTree);
-        IDictionary<int, ICOSObjectable> dstNumberTreeAsMap = new JavaLinkedHashMap<int, ICOSObjectable>();
-        var dstPageTreeCount = dstPageTree.Count;
-        for (int p = 0; p < dstPageTreeCount; ++p) {
-            var page = dstPageTree.Get(p);
+        this.srcNumberTreeAsMap ??= PDFMergerUtility.GetNumberTreeAsMap(srcStructureTreeRoot.ParentTree);
+        var dstPages = new HashSet<COSDictionary>();
+        var structParents = new HashSet<int>();
+        foreach (var page in destinationDocument.Pages) {
+            dstPages.Add(page.COSObject);
             var sp1 = page.StructParents;
             if (sp1 != -1) {
-                CloneTreeElement(srcNumberTreeAsMap, dstNumberTreeAsMap, sp1);
+                structParents.Add(sp1);
             }
             foreach (var ann in page.Annotations) {
                 var sp2 = ann.StructParent;
                 if (sp2 != -1) {
-                    CloneTreeElement(srcNumberTreeAsMap, dstNumberTreeAsMap, sp2);
+                    structParents.Add(sp2);
                 }
                 var normalAppearanceStream = ann.GetNormalAppearanceStream();
                 if (normalAppearanceStream != null) {
                     ProcessResources(
                         normalAppearanceStream.Resources,
-                        srcNumberTreeAsMap,
-                        dstNumberTreeAsMap,
+                        structParents,
                         new HashSet<COSDictionary>()
                     );
                 }
             }
-            ProcessResources(
-                page.Resources,
-                srcNumberTreeAsMap,
-                dstNumberTreeAsMap,
-                new HashSet<COSDictionary>()
-            );
+            ProcessResources(page.Resources, structParents, new HashSet<COSDictionary>());
+        }
+        var dstStructureTreeRoot = new PDStructureTreeRoot();
+        var selection = this.structureTreeIndex.Select(
+            this.pageDictMap.Keys,
+            structParents.SelectMany(ParentTreeEntries)
+        );
+        dstStructureTreeRoot.K = new KCloner(dstPages, selection, this).CreateKidClone(
+            srcStructureTreeRoot.COSObject,
+            srcStructureTreeRoot.K,
+            dstStructureTreeRoot.COSObject,
+            (COSDictionary)null
+        );
+        IDictionary<int, ICOSObjectable> dstNumberTreeAsMap = new JavaLinkedHashMap<int, ICOSObjectable>();
+        foreach (var sp in structParents) {
+            CloneTreeElement(dstNumberTreeAsMap, sp);
         }
         var dstNumberTreeNode = new PDNumberTreeNode(typeof(PDParentTreeValue));
         dstNumberTreeNode.Numbers = JavaCompat.CastDictionary<int, ICOSObjectable>(dstNumberTreeAsMap);
@@ -168,21 +184,34 @@ public class Splitter {
         if (srcIDTree == null) {
             return;
         }
-        var srcIDTreeAsMap = PDFMergerUtility.GetIDTreeAsMap(srcIDTree);
-        IDictionary<string, PDStructureElement> destNames =
-            JavaCompat.NewJavaDictionary<string, PDStructureElement>();
-        JavaCompat.ForEach(
-            srcIDTreeAsMap,
-            (key, val) => {
-                if (!this.idSet.Contains(key)) {
-                    return;
-                }
-                var dstDict = JavaCompat.MapGet(this.structDictMap, val.COSObject);
-                if (dstDict != null) {
-                    destNames[key] = new PDStructureElement(dstDict);
+        if (this.srcIds == null) {
+            this.srcIds = [];
+            var order = 0;
+            foreach (var entry in PDFMergerUtility.GetIDTreeAsMap(srcIDTree)) {
+                var element = entry.Value?.COSObject;
+                if (element != null) {
+                    if (!this.srcIds.TryGetValue(element, out var ids)) {
+                        this.srcIds[element] = ids = [];
+                    }
+                    ids.Add((order++, entry.Key));
                 }
             }
-        );
+        }
+        var found = new List<(int Order, string Id, COSDictionary Element)>();
+        foreach (var entry in this.structDictMap) {
+            if (this.srcIds.TryGetValue(entry.Key, out var ids)) {
+                foreach (var (order, id) in ids) {
+                    if (this.idSet.Contains(id)) {
+                        found.Add((order, id, entry.Value));
+                    }
+                }
+            }
+        }
+        IDictionary<string, PDStructureElement> destNames =
+            JavaCompat.NewJavaDictionary<string, PDStructureElement>();
+        foreach (var (_, id, element) in found.OrderBy(entry => entry.Order)) {
+            destNames[id] = new PDStructureElement(element);
+        }
         PDNameTreeNode<PDStructureElement> destIDTree = new PDStructureElementNameTreeNode();
         destIDTree.Names = destNames;
         destStructTree.IDTree = destIDTree;
@@ -194,20 +223,23 @@ public class Splitter {
             return;
         }
         var dstDict = new COSDictionary();
-        foreach (var entry in srcDict.Items) {
-            if (this.roleSet.Contains(entry.Key)) {
-                dstDict.SetItem(entry.Key, entry.Value);
-            }
+        foreach (var role in this.roleSet) {
+            dstDict.SetItem(role, srcDict.GetItem(role));
         }
         destStructTree.COSObject.SetItem(COSName.RoleMap, dstDict);
     }
 
-    void CloneTreeElement(
-        IDictionary<int, ICOSObjectable> srcNumberTreeAsMap,
-        IDictionary<int, ICOSObjectable> dstNumberTreeAsMap,
-        int sp
-    ) {
-        var srcObj = JavaCompat.MapGet(srcNumberTreeAsMap, sp);
+    /// <summary>The structure elements that the source's parent tree has under this number.</summary>
+    IEnumerable<COSBase> ParentTreeEntries(int sp) {
+        var entry = JavaCompat.MapGet(this.srcNumberTreeAsMap, sp)?.COSObject;
+        IEnumerable<COSBase> entries = entry is COSArray array
+            ? Enumerable.Range(0, array.Count).Select(array.GetObject)
+            : [entry];
+        return entries.Where(element => element is COSDictionary);
+    }
+
+    void CloneTreeElement(IDictionary<int, ICOSObjectable> dstNumberTreeAsMap, int sp) {
+        var srcObj = JavaCompat.MapGet(this.srcNumberTreeAsMap, sp);
         ICOSObjectable dstObj = null;
         if (srcObj != null) {
             var actualSrcObj = srcObj.COSObject;
@@ -239,13 +271,44 @@ public class Splitter {
     }
 
     internal class KCloner {
-        internal PDPageTree dstPageTree = null;
+        readonly HashSet<COSDictionary> dstPages;
 
-        internal KCloner(PDPageTree dstPageTree, Splitter outer) {
+        readonly StructureTreeIndex.Selection selection;
+
+        // Null for an array that nothing is left of. What is left depends on the page as well: a
+        // reference without one is kept only in an element that has its page.
+        readonly Dictionary<
+            (COSBase Array, bool IsBelowPage, bool ParentHasPage),
+            COSArray
+        > arrayClones = [];
+
+        internal KCloner(
+            HashSet<COSDictionary> dstPages,
+            StructureTreeIndex.Selection selection,
+            Splitter outer
+        ) {
             this.outer = outer;
 
-            this.dstPageTree = dstPageTree;
+            this.dstPages = dstPages;
+            this.selection = selection;
         }
+
+        /// <summary>Clones the /K entry of a dictionary, unless nothing would be left of it.</summary>
+        internal COSBase CreateKidClone(
+            COSDictionary src,
+            COSBase kid,
+            COSDictionary dst,
+            COSDictionary currentPageDict
+        ) => Positions(src, currentPageDict).Count > 0
+            ? CreateClone(kid, dst, currentPageDict)
+            : null;
+
+        IReadOnlyList<int> Positions(COSBase container, COSDictionary currentPageDict) =>
+            this.outer.structureTreeIndex.Positions(
+                container,
+                this.selection,
+                currentPageDict != null
+            );
 
         internal virtual COSBase CreateClone(
             COSBase src,
@@ -269,8 +332,20 @@ public class Splitter {
             COSBase dstParent,
             COSDictionary currentPageDict
         ) {
-            var dst = new COSArray();
-            foreach (var base2 in (COSArray)src) {
+            var parentHasPage = (dstParent as COSDictionary)?.GetCOSDictionary(COSName.Pg) != null;
+            var key = (src, currentPageDict != null, parentHasPage);
+            if (this.arrayClones.TryGetValue(key, out var dst)) {
+                if (dst != null) {
+                    // Written out at each place, nested arrays could double the size at every level.
+                    dst.IsDirect = false;
+                }
+                return dst;
+            }
+            dst = new COSArray();
+            // First, because an array can contain itself further down.
+            this.arrayClones[key] = dst;
+            foreach (var position in Positions(src, currentPageDict)) {
+                var base2 = ((COSArray)src).Get(position);
                 COSBase rc;
                 if (base2 is COSObject) {
                     rc = CreateClone(((COSObject)base2).GetObject(), dstParent, currentPageDict);
@@ -281,7 +356,11 @@ public class Splitter {
                     dst.Add(rc);
                 }
             }
-            return dst.Count > 0 ? (COSBase)dst : (COSBase)null;
+            if (dst.Count == 0) {
+                this.arrayClones[key] = null;
+                return null;
+            }
+            return dst;
         }
 
         internal COSBase CreateDictionaryClone(
@@ -301,12 +380,14 @@ public class Splitter {
             if (srcPageDict != null) {
                 dstPageDict = JavaCompat.MapGet(this.outer.pageDictMap, srcPageDict);
                 if (dstPageDict != null) {
-                    var dstPage = new PDPage(dstPageDict);
-                    if (this.dstPageTree.IndexOf(dstPage) == -1) {
+                    if (!this.dstPages.Contains(dstPageDict)) {
                         return null;
                     }
                 } else {
-                    if (COSName.Mcr.Equals(type) || COSName.Objr.Equals(type) || HasMCIDs(kid)) {
+                    if (COSName.Mcr.Equals(type)
+                        || COSName.Objr.Equals(type)
+                        || this.outer.structureTreeIndex.HasMCIDs(kid)
+                    ) {
                         return null;
                     }
                 }
@@ -350,8 +431,12 @@ public class Splitter {
                 dstDict.SetItem(COSName.P, dstParent);
             }
             dstDict.SetItem(COSName.Pg, dstPageDict);
-            var cloneKid =
-                CreateClone(kid, dstDict, dstPageDict != null ? dstPageDict : currentPageDict);
+            var cloneKid = CreateKidClone(
+                srcDict,
+                kid,
+                dstDict,
+                dstPageDict != null ? dstPageDict : currentPageDict
+            );
             if (cloneKid == null && kid != null) {
                 return null;
             }
@@ -368,21 +453,6 @@ public class Splitter {
                 this.outer.roleSet.Add(s);
             }
             return dstDict;
-        }
-
-        internal bool HasMCIDs(COSBase kid) {
-            if (kid is COSInteger) {
-                return true;
-            }
-            if (kid is COSArray) {
-                var ar = (COSArray)kid;
-                for (int i = 0; i < ar.Count; ++i) {
-                    if (ar.GetObject(i) is COSInteger) {
-                        return true;
-                    }
-                }
-            }
-            return false;
         }
 
         internal void RemovePossibleOrphanAnnotation(
@@ -413,12 +483,7 @@ public class Splitter {
         readonly Splitter outer;
     }
 
-    void ProcessResources(
-        PDResources res,
-        IDictionary<int, ICOSObjectable> srcNumberTreeAsMap,
-        IDictionary<int, ICOSObjectable> dstNumberTreeAsMap,
-        ISet<COSDictionary> visited
-    ) {
+    void ProcessResources(PDResources res, ISet<int> structParents, ISet<COSDictionary> visited) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         if (res == null) {
             return;
@@ -432,19 +497,14 @@ public class Splitter {
             int sp2 = -1;
             if (xObject is PDFormXObject) {
                 sp2 = ((PDFormXObject)xObject).StructParents;
-                ProcessResources(
-                    ((PDFormXObject)xObject).Resources,
-                    srcNumberTreeAsMap,
-                    dstNumberTreeAsMap,
-                    visited
-                );
+                ProcessResources(((PDFormXObject)xObject).Resources, structParents, visited);
             } else {
                 if (xObject is PDImageXObject) {
                     sp2 = ((PDImageXObject)xObject).StructParent;
                 }
             }
             if (sp2 != -1) {
-                CloneTreeElement(srcNumberTreeAsMap, dstNumberTreeAsMap, sp2);
+                structParents.Add(sp2);
             }
         }
     }
