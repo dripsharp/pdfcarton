@@ -67,8 +67,8 @@ public class PDDocumentCatalog : ICOSObjectable {
             this.LacksFieldAppearances = false;
             try {
                 return GetAcroForm(new AcroFormDefaultFixup(this.document));
-            } catch {
-                // The page that this was part of ran out of time, for example. The next call tries again.
+            } catch (PageLimitException) {
+                // The page that this was part of ran out of time. The next call tries again.
                 this.defaultFixupApplied = null;
                 throw;
             }

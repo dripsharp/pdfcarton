@@ -212,6 +212,23 @@ public sealed class FormAppearanceLimitTests : IDisposable {
         }
     }
 
+    // Trying the appearances again would only repeat the error, so the next call returns the form.
+    [Fact]
+    public void AnUnexpectedErrorDoesNotKeepTheFormFromBeingRead() {
+        using var document = Loader.LoadPDF(
+            OneField(
+                "/T 9 Tf",
+                "/T<</Type/Font/Subtype/Type3/FontBBox[0 0 1 1]/FontMatrix[1 0 0 1 0 0]/FirstChar 0/LastChar 0"
+                    + "/Widths[1]/CharProcs<<>>/Encoding<</Differences[0/a]>>>>",
+                $"5 0 R]/Ff {1 << 24}/MaxLen 3/X[",
+                ""
+            )
+        );
+        var catalog = document.DocumentCatalog;
+        Assert.Throws<NullReferenceException>(() => catalog.AcroForm);
+        AssertNothingChanged(catalog.AcroForm);
+    }
+
     [Fact]
     public void OrdinaryFormsGetAllTheirAppearances() {
         var words = string.Concat(Enumerable.Repeat("Some words of an ordinary answer. ", 8));
