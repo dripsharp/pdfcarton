@@ -5,8 +5,11 @@ using System.Buffers.Binary;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO.Compression;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
+using System.Runtime.InteropServices;
+using System.Runtime.Loader;
 using System.Text;
 using DripSharp.PdfCarton.ContentStream.Operators;
 using DripSharp.PdfCarton.Cos;
@@ -3124,6 +3127,75 @@ public sealed class NameLifetimeTests {
         // The names were there: those of a content stream only one at a time.
         Assert.True(inContent || open - start > 100 << 20, $"{open - start:N0} bytes were used");
         GC.KeepAlive(pdf);
+    }
+
+    // The names used lately are alive until then, so some tables are still large and watched.
+    [Theory]
+    [InlineData(20_000, 0)]
+    [InlineData(20_000, 20_000)]
+    public void NamesDoNotKeepACollectibleLoadContextAlive(int before, int after) {
+        var context = UseInCollectibleContext(before, after);
+        for (var i = 0; i < 20 && context.IsAlive; i++) {
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+        }
+        Assert.False(context.IsAlive);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static WeakReference UseInCollectibleContext(int before, int after) {
+        var context = new ProductContext();
+        var product = context.LoadFromAssemblyName(typeof(Loader).Assembly.GetName());
+        Assert.NotSame(typeof(Loader).Assembly, product);
+        var load = product
+            .GetType(typeof(Loader).FullName!, true)!
+            .GetMethod(nameof(Loader.LoadPDF), [typeof(byte[])])!;
+        LoadAndDispose(load, before);
+        context.Unload();
+        if (after > 0) {
+            // Code of the context may still run.
+            LoadAndDispose(load, after);
+        }
+        return new WeakReference(context);
+    }
+
+    // Leaves nothing of the document on the stack of the caller.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static void LoadAndDispose(MethodInfo load, int count) =>
+        ((IDisposable)load.Invoke(null, [File(count, false)])!).Dispose();
+
+    // The handles are not memory of the heap, and stay until they are freed.
+    [Theory]
+    [InlineData(10)]
+    [InlineData(1000)]
+    public void ATableThatIsNotUsedFreesItsHandles(int count) {
+        var slots = SlotsOfAnUnusedTable(count);
+        Heap();
+        foreach (var slot in slots) {
+            var name = slot!.GetType().GetField("Name", Fields)!.GetValue(slot)!;
+            Assert.False(((GCHandle)name).IsAllocated);
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static Array SlotsOfAnUnusedTable(int count) {
+        var table = new WeakNames();
+        for (var i = 0; i < count; i++) {
+            table.GetOrAdd(Bytes($"Unused{i}"), i);
+        }
+        return (Array)typeof(WeakNames).GetField("slots", Fields)!.GetValue(table)!;
+    }
+
+    const BindingFlags Fields = BindingFlags.Instance | BindingFlags.NonPublic;
+
+    /// <summary>Has its own copy of all of the product.</summary>
+    sealed class ProductContext() : AssemblyLoadContext("names", isCollectible: true) {
+        protected override Assembly? Load(AssemblyName name) {
+            var path = Path.Combine(AppContext.BaseDirectory, $"{name.Name}.dll");
+            return name.Name!.StartsWith("DripSharp.", StringComparison.Ordinal)
+                ? LoadFromAssemblyPath(path)
+                : null;
+        }
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

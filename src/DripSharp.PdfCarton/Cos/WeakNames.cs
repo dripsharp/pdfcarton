@@ -65,6 +65,16 @@ sealed class WeakNames {
         }
     }
 
+    // Only a table of a load context that was unloaded gets here, and its names are collected.
+    // Other finalizers may still use the table. It has no names if the constructor failed.
+    ~WeakNames() {
+        if (!Environment.HasShutdownStarted && this.used > 0) {
+            lock (this.gate) {
+                RemoveCollected();
+            }
+        }
+    }
+
     void Link(int index) {
         ref var bucket = ref this.buckets[this.slots[index].Hash & (this.buckets.Length - 1)];
         this.slots[index].Next = bucket;
@@ -141,6 +151,10 @@ sealed class WeakNames {
     /// Nothing refers to this object, so its finalizer runs after a garbage collection. After
     /// the first few, only full collections find it.
     /// </summary>
+    /// <remarks>
+    /// It ends by itself after its load context is unloaded. A collection clears weak handles
+    /// before it keeps anything for a finalizer, so the table is then empty and gets small.
+    /// </remarks>
     sealed class Watcher(WeakNames names) {
         ~Watcher() {
             if (!Environment.HasShutdownStarted && names.Shrink()) {
