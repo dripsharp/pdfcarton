@@ -40,8 +40,9 @@ public class ICCProfileWrapper {
             return null;
         }
         for (int i = 0; i < outputIntents.Count; ++i) {
-            var outputIntentDict = (COSDictionary)outputIntents.GetObject(i);
-            var destOutputProfile = outputIntentDict.GetDictionaryObject(COSName.DestOutputProfile);
+            // The validation of the catalog reports one that is not a dictionary.
+            var outputIntentDict = outputIntents.GetObject(i) as COSDictionary;
+            var destOutputProfile = outputIntentDict?.GetDictionaryObject(COSName.DestOutputProfile);
             if (destOutputProfile is COSStream) {
                 try {
                     using (Stream @is = ((COSStream)destOutputProfile).CreateInputStream()) {

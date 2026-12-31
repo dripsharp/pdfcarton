@@ -99,6 +99,9 @@ public class PreflightContext : IDisposable {
     internal Dictionary<COSDictionary, (COSBase Type, bool IsCycle)> FieldTypes { get; } =
         new Dictionary<COSDictionary, (COSBase Type, bool IsCycle)>();
 
+    /// <summary>The annotations whose popup is being validated now, each the popup of another.</summary>
+    internal HashSet<COSDictionary> AnnotationsOfPopup { get; } = new HashSet<COSDictionary>();
+
     public virtual void AddValidationError(ValidationResult.ValidationError error) {
         var pfDoc = this.document;
         error.PageNumber = this.currentPageNumber;

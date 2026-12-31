@@ -20,6 +20,9 @@ public class BookmarkValidationProcess : AbstractProcess {
     readonly Dictionary<COSDictionary, OutlineLevel> levelOfItem =
         new Dictionary<COSDictionary, OutlineLevel>();
 
+    // The number of levels that are being validated now.
+    int depth;
+
     /// <summary>What is known of the items that follow each other on a level.</summary>
     sealed class OutlineLevel {
         /// <summary>False while the items or their descendants are being validated.</summary>
@@ -44,6 +47,7 @@ public class BookmarkValidationProcess : AbstractProcess {
 
     public override void Validate(PreflightContext ctx) {
         this.levelOfItem.Clear();
+        this.depth = 0;
         var catalog = ctx.Document.DocumentCatalog;
         if (catalog != null) {
             var outlineHierarchy = catalog.DocumentOutline;
@@ -122,8 +126,23 @@ public class BookmarkValidationProcess : AbstractProcess {
             );
             result = false;
         }
+        if (this.depth >= Nesting.Limit) {
+            AddValidationError(
+                ctx,
+                new ValidationResult.ValidationError(
+                    PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                    Nesting.Message("Outline items")
+                )
+            );
+            return false;
+        }
         var level = new OutlineLevel();
-        ExploreOutlineItems(ctx, inputItem, firstObj, level);
+        this.depth++;
+        try {
+            ExploreOutlineItems(ctx, inputItem, firstObj, level);
+        } finally {
+            this.depth--;
+        }
         level.IsFinished = true;
         if (level.HasEnd && !object.Equals(level.LastObject, lastObj)) {
             AddValidationError(
@@ -170,7 +189,13 @@ public class BookmarkValidationProcess : AbstractProcess {
             if (!ValidateItem(ctx, currentItem)) {
                 level.IsValid = false;
             }
-            currentObj = ToCOSObject(currentItem.COSObject.GetItem(COSName.Next));
+            var next = currentItem.COSObject.GetItem(COSName.Next);
+            if (IsDirect(next)) {
+                // ValidateItem has reported that the item has a direct entry.
+                level.IsValid = false;
+                return;
+            }
+            currentObj = ToCOSObject(next);
             if (levelObjects.Contains(currentObj)) {
                 AddValidationError(
                     ctx,
@@ -201,7 +226,9 @@ public class BookmarkValidationProcess : AbstractProcess {
                 level.NextOfLast = currentObj;
                 return;
             }
-            var prevObject = ToCOSObject(currentItem.COSObject.GetItem(COSName.Prev));
+            var prev = currentItem.COSObject.GetItem(COSName.Prev);
+            // ValidateItem reports a direct entry when it gets to the item.
+            var prevObject = IsDirect(prev) ? realPrevObject : ToCOSObject(prev);
             if (!object.Equals(realPrevObject, prevObject)) {
                 AddValidationError(
                     ctx,
@@ -297,7 +324,7 @@ public class BookmarkValidationProcess : AbstractProcess {
 
     bool CheckIndirectObject(PreflightContext ctx, COSDictionary dictionary, COSName name) {
         var item = dictionary.GetItem(name);
-        if (item == null || item is COSNull || item is COSObject) {
+        if (!IsDirect(item)) {
             return true;
         }
         AddValidationError(
@@ -309,6 +336,8 @@ public class BookmarkValidationProcess : AbstractProcess {
         );
         return false;
     }
+
+    static bool IsDirect(COSBase item) => item is not (null or COSNull or COSObject);
 
     COSObject ToCOSObject(COSBase @base) {
         if (@base == null || @base is COSNull) {

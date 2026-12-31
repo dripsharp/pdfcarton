@@ -27,10 +27,14 @@ public class AcroFormValidationProcess : AbstractProcess {
 
     readonly HashSet<COSBase> exploredWidgets = new HashSet<COSBase>();
 
+    // The number of fields inside each other that are being validated now.
+    int depth;
+
     public override void Validate(PreflightContext ctx) {
         this.visited.Clear();
         this.checkedWidgets.Clear();
         this.exploredWidgets.Clear();
+        this.depth = 0;
         var catalog = ctx.Document.DocumentCatalog;
         if (catalog != null) {
             var acroForm = catalog.GetAcroForm((IPDDocumentFixup)null);
@@ -43,6 +47,7 @@ public class AcroFormValidationProcess : AbstractProcess {
                         () => ExploreFields(
                             ctx,
                             NewFields(
+                                ctx,
                                 acroForm,
                                 acroForm.COSObject.GetCOSArray(COSName.Fields),
                                 (PDNonTerminalField)null
@@ -109,10 +114,27 @@ public class AcroFormValidationProcess : AbstractProcess {
         if (!Enter(ctx, field.COSObject)) {
             return true;
         }
-        var result = ValidateNewField(ctx, field);
-        this.visited[field.COSObject] = false;
-        return result;
+        if (this.depth >= Nesting.Limit) {
+            this.visited[field.COSObject] = false;
+            ReportNesting(ctx);
+            return true;
+        }
+        this.depth++;
+        try {
+            return ValidateNewField(ctx, field);
+        } finally {
+            this.depth--;
+            this.visited[field.COSObject] = false;
+        }
     }
+
+    void ReportNesting(PreflightContext ctx) => AddValidationError(
+        ctx,
+        new ValidationResult.ValidationError(
+            PreflightConstants.ErrorPdfProcessing,
+            Nesting.Message("Fields")
+        )
+    );
 
     bool ValidateNewField(PreflightContext ctx, PDField field) {
         bool res = true;
@@ -159,7 +181,7 @@ public class AcroFormValidationProcess : AbstractProcess {
         if (kids == null || !Enter(ctx, kids)) {
             return true;
         }
-        var result = ExploreFields(ctx, NewFields(field.AcroForm, kids, field));
+        var result = ExploreFields(ctx, NewFields(ctx, field.AcroForm, kids, field));
         this.visited[kids] = false;
         return result;
     }
@@ -183,7 +205,12 @@ public class AcroFormValidationProcess : AbstractProcess {
     }
 
     // As PDAcroForm.Fields and PDNonTerminalField.Children, without the fields that are done.
-    IList<PDField> NewFields(PDAcroForm form, COSArray array, PDNonTerminalField parent) {
+    IList<PDField> NewFields(
+        PreflightContext ctx,
+        PDAcroForm form,
+        COSArray array,
+        PDNonTerminalField parent
+    ) {
         var fields = new List<PDField>();
         var listed = new HashSet<COSDictionary>();
         for (int i = 0; array != null && i < array.Count; i++) {
@@ -192,6 +219,10 @@ public class AcroFormValidationProcess : AbstractProcess {
                 && (!this.visited.TryGetValue(dictionary, out var isInside) || isInside)
                 && listed.Add(dictionary)
             ) {
+                if (HasTooManyParents(dictionary)) {
+                    ReportNesting(ctx);
+                    continue;
+                }
                 var field = PDField.FromDictionary(form, dictionary, parent);
                 if (field != null) {
                     fields.Add(field);
@@ -199,6 +230,18 @@ public class AcroFormValidationProcess : AbstractProcess {
             }
         }
         return fields;
+    }
+
+    // Whether the type of the field, which can be in a parent, is too far away to look for.
+    static bool HasTooManyParents(COSDictionary field) {
+        var node = field;
+        for (int level = 0; node != null && node.GetNameAsString(COSName.Ft) == null; level++) {
+            if (level >= Nesting.Limit) {
+                return true;
+            }
+            node = node.GetCOSDictionary(COSName.Parent, COSName.P);
+        }
+        return false;
     }
 
     static IList<PDAnnotationWidget> NewWidgets(PDField field, HashSet<COSBase> seen) {

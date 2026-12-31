@@ -71,6 +71,14 @@ public class SinglePageValidationProcess : AbstractProcess {
                         ColorSpaceHelperFactory.ColorSpaceRestriction.NoRestriction
                     );
                     csHelper.Validate();
+                } catch (ColorSpaceNestingException e) {
+                    context.AddValidationError(
+                        new ValidationResult.ValidationError(
+                            PreflightConstants.ErrorGraphicInvalidColorSpace,
+                            e.Message,
+                            e
+                        )
+                    );
                 } catch (IOException e) {
                     LOGGER.LogDebug(e, "Unable to create colorspace");
                 }

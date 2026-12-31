@@ -5,6 +5,7 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System.Collections.Generic;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.Runtime;
@@ -96,25 +97,25 @@ public class TrailerValidationProcess : AbstractProcess {
         var idFirst = first.GetDictionaryObject(COSName.Id);
         var idLast = last.GetDictionaryObject(COSName.Id);
         if (idFirst != null && idLast != null) {
-            if (idFirst is not COSArray || idLast is not COSArray) {
+            if (idFirst is not COSArray firstArray || idLast is not COSArray lastArray) {
                 return false;
             }
-            bool isEqual = true;
-            foreach (var of in (COSArray)idFirst) {
-                bool oneIsEquals = false;
-                var ofString = ((COSString)of).String;
-                foreach (var ol in (COSArray)idLast) {
-                    if (oneIsEquals) {
-                        break;
-                    }
-                    oneIsEquals = ((COSString)ol).String == ofString;
+            // An array can have any number of elements, so not each is compared with each.
+            var lastStrings = new HashSet<string>();
+            for (int i = 0; i < lastArray.Count; i++) {
+                if (lastArray.GetObject(i) is not COSString lastString) {
+                    return false;
                 }
-                isEqual &= oneIsEquals;
-                if (!isEqual) {
-                    break;
+                lastStrings.Add(lastString.String);
+            }
+            for (int i = 0; i < firstArray.Count; i++) {
+                if (firstArray.GetObject(i) is not COSString firstString
+                    || !lastStrings.Contains(firstString.String)
+                ) {
+                    return false;
                 }
             }
-            return isEqual;
+            return true;
         } else {
             return true;
         }

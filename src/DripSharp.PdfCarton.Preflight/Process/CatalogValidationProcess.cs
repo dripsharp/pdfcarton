@@ -175,7 +175,7 @@ public class CatalogValidationProcess : AbstractProcess {
             return;
         }
         for (int i = 0; i < outputIntents.Count; ++i) {
-            var outputIntentDict = (COSDictionary)outputIntents.GetObject(i);
+            var outputIntentDict = outputIntents.GetObject(i) as COSDictionary;
             if (outputIntentDict == null) {
                 AddValidationError(
                     ctx,

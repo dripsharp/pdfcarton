@@ -833,7 +833,7 @@ public class DomXmpParser {
     void ParseEndPacket(XMPMetadata metadata, XmlProcessingInstruction pi) {
         var xpackData = pi.Data;
         if (xpackData.StartsWith("end=", StringComparison.Ordinal)) {
-            var end = xpackData[5];
+            var end = xpackData.Length > 5 ? xpackData[5] : '\0';
             if ((int)end != (int)'r' && (int)end != (int)'w') {
                 throw new XmpParsingException(
                     XmpErrorType.XpacketBadEnd,

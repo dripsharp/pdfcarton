@@ -230,8 +230,29 @@ public abstract class AnnotationValidator {
                 );
                 return false;
             }
-            var popupVal = this.annotFact.GetAnnotationValidator(this.Ctx, (COSDictionary)cosPopup);
-            return popupVal.Validate();
+            var annotations = this.Ctx.AnnotationsOfPopup;
+            var added = annotations.Add(this.AnnotDictionary);
+            try {
+                var isCycle = annotations.Contains((COSDictionary)cosPopup);
+                if (isCycle || annotations.Count >= Nesting.Limit) {
+                    this.Ctx.AddValidationError(
+                        new ValidationResult.ValidationError(
+                            PreflightConstants.ErrorSyntaxDictInvalid,
+                            isCycle
+                                ? "The Popup entries of an Annotation are a cycle"
+                                : Nesting.Message("Popup annotations")
+                        )
+                    );
+                    return false;
+                }
+                var popupVal =
+                    this.annotFact.GetAnnotationValidator(this.Ctx, (COSDictionary)cosPopup);
+                return popupVal.Validate();
+            } finally {
+                if (added) {
+                    annotations.Remove(this.AnnotDictionary);
+                }
+            }
         }
         return true;
     }

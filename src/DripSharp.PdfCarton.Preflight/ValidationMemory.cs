@@ -34,6 +34,8 @@ sealed class ValidationMemory(PreflightContext context) {
 
     readonly Dictionary<COSStream, (Profile Profile, Exception? Error)> profiles = [];
 
+    readonly ColorSpaceNesting nesting = new();
+
     // Null outside a page.
     PageOutcomes? page;
 
@@ -81,7 +83,7 @@ sealed class ValidationMemory(PreflightContext context) {
         var key = ProfileOf(found) is { } profile
             ? ((COSDictionary?)null, (COSBase)profile, true)
             : (resources.COSObject, name, false);
-        return ReadColorSpace(key, () => resources.GetColorSpace(name));
+        return ReadColorSpace(key, found ?? name, resources, () => resources.GetColorSpace(name));
     }
 
     /// <summary>As <see cref="PDColorSpace.Create(COSBase)"/>.</summary>
@@ -93,6 +95,8 @@ sealed class ValidationMemory(PreflightContext context) {
         var profile = ProfileOf(found);
         return ReadColorSpace(
             (null, profile ?? found, profile != null),
+            found,
+            null,
             () => PDColorSpace.Create(colorSpace)
         );
     }
@@ -104,6 +108,8 @@ sealed class ValidationMemory(PreflightContext context) {
 
     PDColorSpace ReadColorSpace(
         (COSDictionary? Resources, COSBase Object, bool IsProfile) key,
+        COSBase colorSpaceObject,
+        PDResources? resources,
         Func<PDColorSpace> read
     ) {
         if (colorSpaces.TryGetValue(key, out var known)) {
@@ -117,6 +123,7 @@ sealed class ValidationMemory(PreflightContext context) {
         ColorSpacesRead++;
         using var budget = PageBudget.Begin();
         try {
+            nesting.Check(colorSpaceObject, resources);
             var colorSpace = read();
             // Without time left, a color space can become its alternate one.
             if (colorSpace != null && !budget.Exceeded) {

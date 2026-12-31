@@ -49,7 +49,17 @@ public class ResourcesValidationProcess : AbstractProcess {
 
     IDictionary<string, PDFont> GetFonts(COSDictionary resources, PreflightContext context) {
         IDictionary<string, PDFont> fonts = JavaCompat.NewJavaDictionary<string, PDFont>();
-        var fontsDictionary = (COSDictionary)resources.GetDictionaryObject(COSName.Font);
+        var fontsObject = resources.GetDictionaryObject(COSName.Font);
+        var fontsDictionary = fontsObject as COSDictionary;
+        if (fontsObject != null && fontsDictionary == null) {
+            context.AddValidationError(
+                new ValidationResult.ValidationError(
+                    PreflightConstants.ErrorFontsInvalidData,
+                    $"The Font entry of the resources must be a dictionary, but is {fontsObject.ShortText}"
+                )
+            );
+            return fonts;
+        }
         if (fontsDictionary == null) {
             fontsDictionary = new COSDictionary();
             resources.SetItem(COSName.Font, fontsDictionary);

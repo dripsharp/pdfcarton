@@ -28,7 +28,12 @@ public class PreflightParser : PDFParser {
 
     ValidationResult validationResult = null;
 
-    public PreflightParser(FileInfo file) : base(new RandomAccessReadBufferedFile(file)) { }
+    // Whether the file was opened here, so that nobody else can close it.
+    readonly bool ownsSource;
+
+    public PreflightParser(FileInfo file) : base(new RandomAccessReadBufferedFile(file)) {
+        this.ownsSource = true;
+    }
 
     public PreflightParser(IRandomAccessRead rar) : base(rar) { }
 
@@ -50,6 +55,25 @@ public class PreflightParser : PDFParser {
         this.format = format;
         this.config = config ?? PreflightConfiguration.CreatePdfA1BConfiguration();
         this.validationResult = new ValidationResult(true, this.config);
+        var parsed = false;
+        try {
+            var document = ParseSource();
+            parsed = true;
+            return document;
+        } finally {
+            if (!parsed && this.ownsSource) {
+                // There is no document to close it with.
+                Close();
+            }
+        }
+    }
+
+    void Close() {
+        IOUtils.CloseQuietly(this.preflightDocument);
+        IOUtils.CloseQuietly(base.Source);
+    }
+
+    PDDocument ParseSource() {
         PDDocument pdDocument = null;
         CheckPdfHeader();
         try {
@@ -639,16 +663,43 @@ public class PreflightParser : PDFParser {
         return offset;
     }
 
+    /// <summary>
+    /// Validates a file as PDF/A-1b. An unexpected exception becomes an error of the result, which
+    /// has the errors that were found before it, and the file is always closed. Only what
+    /// <see cref="ExceptionFilters"/> lets through reaches the caller.
+    /// </summary>
     public static ValidationResult Validate(FileInfo file) {
-        ValidationResult result;
+        return Validate(file, (PreflightConfiguration)null);
+    }
+
+    internal static ValidationResult Validate(FileInfo file, PreflightConfiguration config) {
         var parser = new PreflightParser(file);
         try {
-            using (var document = (PreflightDocument)parser.Parse()) {
-                result = document.Validate();
-            }
+            return ((PreflightDocument)parser.Parse(Format.PdfA1b, config)).Validate();
         } catch (SyntaxValidationException e) {
-            result = e.Result;
+            return e.Result;
+        } catch (Exception e) when (ExceptionFilters.CanHandle(e)) {
+            return parser.Failed(e);
+        } finally {
+            parser.Close();
         }
-        return result;
+    }
+
+    ValidationResult Failed(Exception e) {
+        // Without a context, the document was not complete, and has no errors of its own.
+        var context = this.preflightDocument?.Context;
+        var error = new ValidationResult.ValidationError(
+            context == null
+                ? PreflightConstants.ErrorSyntaxCommon
+                : PreflightConstants.ErrorUnknownError,
+            $"The validation ended early with {e.GetType().Name}: {e.Message}",
+            e
+        );
+        if (context == null) {
+            AddValidationError(error);
+            return this.validationResult;
+        }
+        context.AddValidationError(error);
+        return this.preflightDocument.Result;
     }
 }

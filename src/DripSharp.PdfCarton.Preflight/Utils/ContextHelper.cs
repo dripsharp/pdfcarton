@@ -45,6 +45,15 @@ public sealed class ContextHelper {
         if (HasRecursion(context, element, validationPath)) {
             return;
         }
+        if (validationPath.Count >= Nesting.Limit) {
+            context.AddValidationError(
+                new ValidationResult.ValidationError(
+                    PreflightConstants.ErrorPdfProcessing,
+                    Nesting.Message("Objects")
+                )
+            );
+            return;
+        }
         if (element is ICOSObjectable
             && (PreflightConfiguration.GraphicProcess == processName
                 || PreflightConfiguration.FontProcess == processName
