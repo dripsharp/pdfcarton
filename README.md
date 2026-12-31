@@ -85,7 +85,7 @@ PdfCartonSettings.MaxPageCharacters = 1_000_000;       // text extraction from a
 
 A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge image or page or with data that decompresses to thousands of times its size. It can also ask for years of work, with forms that each draw the next one ten times. Java PDFBox mostly allows this; PdfCarton does not:
 
-- Rendering leaves out images, tiling patterns and page contents that are over a limit, logs a warning and draws the rest. Reading one directly, or rendering a page that is too large, throws an `IOException` that names the setting.
+- Rendering leaves out images, tiling patterns and page contents that are over a limit, logs a warning and draws the rest. Reading one directly, or rendering a page that is too large (also to print it at a raster DPI), throws an `IOException` that names the setting.
 - A stream may always decode to 20 times its compressed size, so large attachments still open. An image may also decode to what its width and height need.
 - A JBIG2 image is made of smaller ones. Together, they may take the memory of four images of `MaxImagePixels` at one bit per pixel: 90 MB with the default limit, and never less than 16 MB. Decoding them may also take about as much work as decoding four such images, or 134 million pixels if that is more.
 - An inline image is left out if it uses `JBIG2Decode` or `JPXDecode`, which PDF allows only for other images. A filter that it repeats is applied once.

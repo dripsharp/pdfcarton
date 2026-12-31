@@ -87,7 +87,9 @@ public static class PdfCartonSettings {
     /// The most pixels (width times height) a page may be rendered to, or null
     /// for no limit of our own. Rendering a larger one throws an
     /// <see cref="IOException"/>. A PDF states the size of its pages, so a tiny
-    /// file can ask for a huge picture. A pixel takes up to 4 bytes.
+    /// file can ask for a huge picture. A pixel takes up to 4 bytes. Printing
+    /// a page at a raster DPI renders it to a picture first, so the limit
+    /// applies there too.
     /// </summary>
     /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
     public static long? MaxPagePixels {

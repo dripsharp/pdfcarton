@@ -5,6 +5,7 @@ using System.Buffers.Binary;
 using System.IO.Compression;
 using System.Text;
 using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.Fonts.Type1;
 using DripSharp.PdfCarton.Imaging;
@@ -15,6 +16,7 @@ using DripSharp.PdfCarton.PdModel.Encryption;
 using DripSharp.PdfCarton.PdModel.Font;
 using DripSharp.PdfCarton.PdModel.Graphics.Image;
 using DripSharp.PdfCarton.PdModel.Graphics.State;
+using DripSharp.PdfCarton.Printing;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using SkiaSharp;
@@ -522,6 +524,32 @@ public sealed class AttackFileTests {
         var peak = PeakMemory(() => Assert.ThrowsAny<IOException>(() => Render(pdf)));
 
         Assert.InRange(peak, 0, 500 * Megabyte);
+    }
+
+    // At 72 dpi the page takes about 1 GB, and at 300 dpi more than an array can hold.
+    [Theory]
+    [InlineData(72)]
+    [InlineData(300)]
+    [InlineData(PDFPrintable.RasterizeDpiAuto)]
+    public void PrintingAHugePageIsRefusedBeforeItIsAllocated(float dpi) {
+        using var document =
+            Loader.LoadPDF(Pdf("/MediaBox[0 0 14400 14400]", "4 0 R", Stream("", [])));
+        var paper = DrawingHelpers.CreateBitmap(100, 100, DrawingHelpers.TYPE_INT_ARGB);
+        using var graphics = DrawingHelpers.CreateGraphics(paper);
+        var pages = new PDFPageable(document, Orientation.Auto, false, dpi);
+
+        foreach (var (printable, format) in new (IPrintable, PageFormat)[] {
+            (new PDFPrintable(document, Scaling.ShrinkToFit, false, dpi), new PageFormat()),
+            (pages.GetPrintable(0), pages.GetPageFormat(0)),
+        }) {
+            IOException? error = null;
+            var peak = PeakMemory(() =>
+                error = Assert.ThrowsAny<IOException>(() => printable.Print(graphics, format, 0))
+            );
+
+            Assert.Contains("PdfCartonSettings.MaxPagePixels", error!.Message);
+            Assert.InRange(peak, 0, 100 * Megabyte);
+        }
     }
 
     // Every object in the table took about 300 bytes. The page is still found without the table.

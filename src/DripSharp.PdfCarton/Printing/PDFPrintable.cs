@@ -147,11 +147,13 @@ public sealed class PDFPrintable : IPrintable {
                         dpiScale
                     );
                 }
-                image = DrawingHelpers.CreateBitmap(
-                    Math.Max(1, JavaCompat.NumberIntValue(imageableWidth * dpiScale / scale)),
-                    Math.Max(1, JavaCompat.NumberIntValue(imageableHeight * dpiScale / scale)),
-                    DrawingHelpers.TYPE_INT_ARGB
-                );
+                var widthPx =
+                    Math.Max(1, JavaCompat.NumberIntValue(imageableWidth * dpiScale / scale));
+                var heightPx =
+                    Math.Max(1, JavaCompat.NumberIntValue(imageableHeight * dpiScale / scale));
+                PdfCartonSettings.CheckPageSize(widthPx, heightPx);
+                image =
+                    DrawingHelpers.CreateBitmap(widthPx, heightPx, DrawingHelpers.TYPE_INT_ARGB);
                 graphics2D = DrawingHelpers.CreateGraphics(image);
                 printerGraphics.Scale(scale / dpiScale, scale / dpiScale);
                 scale = dpiScale;
@@ -196,7 +198,8 @@ public sealed class PDFPrintable : IPrintable {
             }
             return PrintConstants.PAGE_EXISTS;
         } catch (IOException e) {
-            throw new IOException(null, e);
+            // The message names the setting when the page is over a limit.
+            throw new IOException(e.Message, e);
         } finally {
             if (graphics2D != printerGraphics) {
                 graphics2D.Dispose();

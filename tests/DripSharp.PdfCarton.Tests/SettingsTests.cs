@@ -4,11 +4,13 @@
 using System.Text;
 using CoreJ2K.j2k.util;
 using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.PdModel.Graphics.Color;
 using DripSharp.PdfCarton.PdModel.Graphics.Image;
+using DripSharp.PdfCarton.Printing;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using DripSharp.Runtime.Codecs.Jbig2;
@@ -416,6 +418,48 @@ public sealed class SettingsTests : IDisposable {
         PdfCartonSettings.MaxPagePixels = null;
         Assert.Equal(200, renderer.RenderImage(0, 2).Width);
         Assert.Throws<ArgumentOutOfRangeException>(() => PdfCartonSettings.MaxPagePixels = -1);
+    }
+
+    // A page that is refused leaves nothing on the paper, and the others still print.
+    [Fact]
+    public void PrintingAPageOverTheLimitIsRefused() {
+        using var document = new PDDocument();
+        foreach (var size in new[] { 100, 50 }) {
+            var page = new PDPage(new PDRectangle(size, size));
+            page.COSObject.SetItem(
+                COSName.Contents,
+                Compressed(Encoding.ASCII.GetBytes("1 0 0 rg 0 0 100 100 re f"))
+            );
+            document.AddPage(page);
+        }
+
+        PdfCartonSettings.MaxPagePixels = 9_999;
+        var error = Assert.ThrowsAny<IOException>(() => Print(document, 0, 72));
+        Assert.StartsWith("Page of 100x100 pixels is over the limit of 9999 pixels", error.Message);
+        Assert.Equal(SKColors.Red, Print(document, 1, 72));
+        // Without a bitmap of its own there is nothing to limit.
+        Assert.Equal(SKColors.Red, Print(document, 0, PDFPrintable.RasterizeOff));
+        PdfCartonSettings.MaxPagePixels = 10_000;
+        Assert.Equal(SKColors.Red, Print(document, 0, 72));
+        PdfCartonSettings.MaxPagePixels = null;
+        Assert.Equal(SKColors.Red, Print(document, 0, 144));
+    }
+
+    static SKColor Print(PDDocument document, int page, float dpi) {
+        var pages = new PDFPageable(document, Orientation.Auto, false, dpi);
+        var paper = DrawingHelpers.CreateBitmap(100, 100, DrawingHelpers.TYPE_INT_ARGB);
+        using var graphics = DrawingHelpers.CreateGraphics(paper);
+        var transform = graphics.Transform;
+        try {
+            var result = pages.GetPrintable(page).Print(graphics, pages.GetPageFormat(page), page);
+            Assert.Equal(PrintConstants.PAGE_EXISTS, result);
+        } catch (IOException) {
+            Assert.Equal(SKColors.Empty, paper.GetPixel(25, 25));
+            throw;
+        } finally {
+            Assert.Equal(transform, graphics.Transform);
+        }
+        return paper.GetPixel(25, 25);
     }
 
     [Theory]
