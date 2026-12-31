@@ -147,6 +147,9 @@ namespace CoreJ2K.Color.Boxes
                 case 2:
                     Method = Color.ColorSpace.MethodEnum.ICC_PROFILED;
                     var size = Icc.ICCProfile.GetInt(boxHeader, 3);
+                    // The box itself is within the data.
+                    if (size < 0 || size > boxEnd - (dataStart + 3))
+                        throw new System.IO.IOException($"ICC profile of {size} bytes is longer than its JPEG 2000 box.");
                     ICCProfile = new byte[size];
                     inStream.seek(dataStart + 3);
                     inStream.readFully(ICCProfile, 0, size);

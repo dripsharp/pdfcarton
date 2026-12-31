@@ -26,8 +26,9 @@ namespace CoreJ2K.Icc.Tags
         public new int type;
         /// <summary>Tag fields </summary>
         public int reserved;
-        /// <summary>Tag fields </summary>
-        public byte[] ascii;
+        /// <summary>Where the text is in the data. It is not copied: many tags can share the same one. </summary>
+        private readonly int text;
+        private readonly int size;
 
         /// <summary> Construct this tag from its constituent parts</summary>
         /// <param name="signature">tag id</param>
@@ -40,17 +41,15 @@ namespace CoreJ2K.Icc.Tags
             offset += ICCProfile.int_size;
             reserved = ICCProfile.GetInt(data, offset);
             offset += ICCProfile.int_size;
-            var size = 0;
             while (data[offset + size] != 0)
                 ++size;
-            ascii = new byte[size];
-            Array.Copy(data, offset, ascii, 0, size);
+            text = offset;
         }
 
         /// <summary>Return the string rep of this tag. </summary>
         public override string ToString()
         {
-            return $"[{base.ToString()} \"{System.Text.Encoding.UTF8.GetString(ascii, 0, ascii.Length)}\"]";
+            return $"[{base.ToString()} \"{System.Text.Encoding.UTF8.GetString(data, text, size)}\"]";
         }
     }
 }

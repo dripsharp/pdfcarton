@@ -67,6 +67,9 @@ namespace CoreJ2K.Color.Boxes
                 bitdepth[i] = (short)(bfr[i] & 0x00fff);
             }
 
+            // Each column of an entry has at least one byte.
+            if ((long)NumEntries * NumColumns > inStream.length() - inStream.Pos)
+                throw new System.IO.IOException($"JPEG 2000 palette of {NumEntries} entries is longer than the data.");
             entries = new int[NumEntries][];
 
             bfr = new byte[2];

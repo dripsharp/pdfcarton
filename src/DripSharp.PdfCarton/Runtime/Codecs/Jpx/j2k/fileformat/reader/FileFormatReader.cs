@@ -382,7 +382,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 
                 inStream.seek(savedPos);
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Could not validate codestream markers: {e.Message}");
@@ -477,6 +477,11 @@ namespace CoreJ2K.j2k.fileformat.reader
                 
                 throw new System.IO.IOException("File too long.");
             }
+
+            // The brand, the version and the compatibility list
+            CheckBoxLength(inStream, pos, length);
+            if (length < 16)
+                throw new System.IO.IOException($"JPEG 2000 box at {pos} has an invalid length of {length}.");
 
             // Read Brand field
             var brand = inStream.readInt();
@@ -682,7 +687,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                     currentPos += boxLen;
                 }
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 // Don't fail the whole operation if we can't read metadata
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
@@ -820,7 +825,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Channel Definition Box: {nDef} channels{alphaInfo}");
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Channel Definition Box: {e.Message}");
@@ -896,7 +901,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 inStream.readFully(data, 0, dataLength);
 
                 string? text = null;
-                try { text = Encoding.UTF8.GetString(data); } catch { /* leave as binary */ }
+                try { text = Encoding.UTF8.GetString(data); } catch (Exception e) when (e is not OutOfMemoryException) { /* leave as binary */ }
 
                 Metadata.IntellectualPropertyBoxes.Add(new IntellectualPropertyBox
                 {
@@ -907,7 +912,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found JP2 Intellectual Property (jp2i) box ({dataLength} bytes)");
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading JP2 Intellectual Property (jp2i) box: {e.Message}");
@@ -937,7 +942,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found XML box ({dataLength} bytes)");
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading XML box: {e.Message}");
@@ -969,7 +974,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found UUID box: {uuid} ({dataLength} bytes)");
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading UUID box: {e.Message}");
@@ -992,6 +997,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 // UUID Info is a superbox containing UUID List and optionally URL box
                 while (inStream.Pos < endPos)
                 {
+                    var boxStart = inStream.Pos;
                     var boxHeader = new byte[8];
                     inStream.readFully(boxHeader, 0, 8);
 
@@ -999,6 +1005,9 @@ namespace CoreJ2K.j2k.fileformat.reader
                                  (boxHeader[2] << 8) | boxHeader[3];
                     var boxType = (boxHeader[4] << 24) | (boxHeader[5] << 16) |
                                   (boxHeader[6] << 8) | boxHeader[7];
+
+                    if (boxLen < 8 || boxLen > endPos - boxStart)
+                        throw new System.IO.IOException($"JPEG 2000 box at {boxStart} has an invalid length of {boxLen}.");
 
                     if (boxType == FileFormatBoxes.UUID_LIST_BOX)
                     {
@@ -1052,7 +1061,7 @@ namespace CoreJ2K.j2k.fileformat.reader
 
                 Metadata.UuidInfo = uuidInfo;
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading UUID Info box: {e.Message}");
@@ -1114,7 +1123,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Reader Requirements: {numStdFeatures} standard feature(s), {numVendorFeatures} vendor feature(s)");
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Reader Requirements box: {e.Message}");
@@ -1148,7 +1157,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                     FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                         $"Found Intellectual Property Rights (JPR) box ({dataLength} bytes): {jprText.Substring(0, Math.Min(50, jprText.Length))}...");
                 }
-                catch
+                catch (Exception e) when (e is not OutOfMemoryException)
                 {
                     // If not valid UTF-8, store as binary
                     Metadata.IntellectualPropertyRights.Add(new JprBox { RawData = jprBytes });
@@ -1157,7 +1166,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                         $"Found Intellectual Property Rights (JPR) box ({dataLength} bytes, binary data)");
                 }
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Intellectual Property Rights (JPR) box: {e.Message}");
@@ -1191,7 +1200,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                     FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                         $"Found Label (LBL) box ({dataLength} bytes): {labelText.Substring(0, Math.Min(50, labelText.Length))}...");
                 }
-                catch
+                catch (Exception e) when (e is not OutOfMemoryException)
                 {
                     // If not valid UTF-8, store as binary
                     Metadata.Labels.Add(new LabelBox { RawData = labelBytes });
@@ -1200,7 +1209,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                         $"Found Label (LBL) box ({dataLength} bytes, binary data)");
                 }
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Label (LBL) box: {e.Message}");
@@ -1238,7 +1247,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                     $"Found Association (asoc) box: {asoc.Children.Count} child box(es)" +
                     (asoc.NumberList != null ? $", {asoc.NumberList.Entries.Count} entity ref(s)" : ""));
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Association (asoc) box: {e.Message}");
@@ -1258,7 +1267,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Data Reference (dtbl) box: {Metadata.DataReference.Entries.Count} URL(s)");
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Data Reference (dtbl) box: {e.Message}");
@@ -1279,7 +1288,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Fragment Table (ftbl) box: {ftbl.FragmentList?.Fragments.Count ?? 0} fragment(s)");
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Fragment Table (ftbl) box: {e.Message}");
@@ -1300,7 +1309,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Cross Reference (cref) box: {cref.FragmentList?.Fragments.Count ?? 0} fragment(s)");
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Cross Reference (cref) box: {e.Message}");
@@ -1321,7 +1330,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Codestream Header (jpch) box: {jpch.Children.Count} child box(es)");
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Codestream Header (jpch) box: {e.Message}");
@@ -1342,7 +1351,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Compositing Layer Header (jplh) box: {jplh.Children.Count} child box(es)");
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Compositing Layer Header (jplh) box: {e.Message}");
@@ -1381,7 +1390,9 @@ namespace CoreJ2K.j2k.fileformat.reader
                     bitDepths[i] = (short)(inStream.readByte() & 0xFF);
                 }
 
-                // Read palette entries
+                // Read palette entries, each column of which has at least one byte
+                if ((long)numEntries * numColumns > inStream.length() - inStream.Pos)
+                    throw new System.IO.IOException($"JPEG 2000 palette of {numEntries} entries is longer than the data.");
                 var entries = new int[numEntries][];
                 for (int entryIdx = 0; entryIdx < numEntries; entryIdx++)
                 {
@@ -1430,7 +1441,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Palette Box: {numEntries} entries, {numColumns} columns");
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Palette Box: {e.Message}");
@@ -1487,7 +1498,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Component Mapping Box: {numChannels} channels{paletteInfo}");
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OutOfMemoryException)
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Component Mapping Box: {e.Message}");

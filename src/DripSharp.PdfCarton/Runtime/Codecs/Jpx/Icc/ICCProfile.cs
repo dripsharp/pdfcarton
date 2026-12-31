@@ -538,6 +538,16 @@ namespace CoreJ2K.Icc
         }
 
 
+        /// <summary>
+        /// Throws unless the data has the given count of items of the given size at the offset.
+        /// </summary>
+        internal static void CheckCount(byte[] data, int offset, int count, int itemSize)
+        {
+            if (count < 0 || (long)count * itemSize > data.Length - (long)offset)
+                throw new System.IO.IOException($"ICC tag states {count} items at {offset}, which is more than the profile has.");
+        }
+
+
         /// <summary>signature    </summary>
         // Define the set of standard signature and type values
         // Because of the endian issues and byte swapping, the profile codes must

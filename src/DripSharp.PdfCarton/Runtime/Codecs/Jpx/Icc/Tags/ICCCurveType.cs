@@ -27,14 +27,16 @@ namespace CoreJ2K.Icc.Tags
         public int reserved;
         /// <summary>Tag fields </summary>
         public int nEntries;
-        /// <summary>Tag fields </summary>
-        public int[] entry_Renamed_Field;
+        /// <summary>
+        /// Where the entries are in the data. They are not copied: many tags can share the same ones.
+        /// </summary>
+        private readonly int entries;
 
         /// <summary>Return the string rep of this tag. </summary>
         public override string ToString()
         {
             var rep = new System.Text.StringBuilder("[").Append(base.ToString()).Append(" nentries = ").Append(Convert.ToString(nEntries)).Append(
-                $", length = {Convert.ToString(entry_Renamed_Field.Length)} ... ");
+                $", length = {Convert.ToString(nEntries)} ... ");
             return rep.Append("]").ToString();
         }
 
@@ -71,16 +73,17 @@ namespace CoreJ2K.Icc.Tags
             type = ICCProfile.GetInt(data, offset);
             reserved = ICCProfile.GetInt(data, offset + ICCProfile.int_size);
             nEntries = ICCProfile.GetInt(data, offset + 2 * ICCProfile.int_size);
-            entry_Renamed_Field = new int[nEntries];
-            for (var i = 0; i < nEntries; ++i)
-                entry_Renamed_Field[i] = ICCProfile.GetShort(data, offset + 3 * ICCProfile.int_size + i * ICCProfile.short_size) & 0xFFFF;
+            entries = offset + 3 * ICCProfile.int_size;
+            ICCProfile.CheckCount(data, entries, nEntries, ICCProfile.short_size);
         }
 
 
         /// <summary>Accessor for curve entry at index. </summary>
         public int entry(int i)
         {
-            return entry_Renamed_Field[i];
+            if ((uint)i >= (uint)nEntries)
+                throw new IndexOutOfRangeException();
+            return ICCProfile.GetShort(data, entries + i * ICCProfile.short_size) & 0xFFFF;
         }
     }
 }

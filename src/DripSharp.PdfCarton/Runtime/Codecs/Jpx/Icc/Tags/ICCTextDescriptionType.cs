@@ -28,8 +28,8 @@ namespace CoreJ2K.Icc.Tags
         public int reserved;
         /// <summary>Tag fields </summary>
         public int size;
-        /// <summary>Tag fields </summary>
-        public byte[] ascii;
+        /// <summary>Where the text is in the data. It is not copied: many tags can share the same one. </summary>
+        private readonly int text;
 
         /// <summary> Construct this tag from its constituent parts</summary>
         /// <param name="signature">tag id</param>
@@ -48,14 +48,16 @@ namespace CoreJ2K.Icc.Tags
             size = ICCProfile.GetInt(data, offset);
             offset += ICCProfile.int_size;
 
-            ascii = new byte[size - 1];
-            Array.Copy(data, offset, ascii, 0, size - 1);
+            if (size < 1)
+                throw new System.IO.IOException($"ICC text states a size of {size}.");
+            ICCProfile.CheckCount(data, offset, size - 1, 1);
+            text = offset;
         }
 
         /// <summary>Return the string rep of this tag. </summary>
         public override string ToString()
         {
-            return $"[{base.ToString()} \"{System.Text.Encoding.UTF8.GetString(ascii, 0, ascii.Length)}\"]";
+            return $"[{base.ToString()} \"{System.Text.Encoding.UTF8.GetString(data, text, size - 1)}\"]";
         }
     }
 }

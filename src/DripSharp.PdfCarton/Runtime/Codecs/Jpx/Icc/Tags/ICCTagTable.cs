@@ -115,6 +115,7 @@ namespace CoreJ2K.Icc.Tags
             System.Collections.Generic.IEnumerator<Triplet> Enum = trios.GetEnumerator();
             while (Enum.MoveNext())
             {
+                global::DripSharp.PdfCarton.PageBudget.Check();
                 var trio = Enum.Current;
                 var tag = ICCTag.createInstance(trio.signature, data, trio.offset, trio.count);
                 this[tag.signature] = tag;

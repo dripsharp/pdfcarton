@@ -1728,6 +1728,208 @@ public sealed class HostileFileTests : IDisposable {
         Assert.Equal(16, ImageCodecs.Decode("JPX", data).Width);
     }
 
+    // The lengths and counts in these were allocated before anything was read, up to 8 GB.
+    [Theory]
+    [InlineData("file type of 788529172", "JPEG 2000 box at 12")]
+    [InlineData("file type of 2147483647", "JPEG 2000 box at 12")]
+    [InlineData("file type of -20", "JPEG 2000 box at 12")]
+    [InlineData("file type of 12", "JPEG 2000 box at 12")]
+    [InlineData("box jp2i", "JPEG 2000 box")]
+    [InlineData("box xml ", "JPEG 2000 box")]
+    [InlineData("box uuid", "JPEG 2000 box")]
+    [InlineData("box uinf", "JPEG 2000 box")]
+    [InlineData("box jpr ", "JPEG 2000 box")]
+    [InlineData("box lbl ", "JPEG 2000 box")]
+    [InlineData("box asoc", "JPEG 2000 box")]
+    [InlineData("box dtbl", "JPEG 2000 box")]
+    [InlineData("box ftbl", "JPEG 2000 box")]
+    [InlineData("box cref", "JPEG 2000 box")]
+    [InlineData("box jpch", "JPEG 2000 box")]
+    [InlineData("box jplh", "JPEG 2000 box")]
+    [InlineData("palette of 65535", "JPEG 2000 palette of 65535 entries")]
+    [InlineData("profile of 700000000", "ICC profile of 700000000 bytes")]
+    [InlineData("profile of -1", "ICC profile of -1 bytes")]
+    [InlineData("curv of 200000000", "ICC tag states 200000000 items")]
+    [InlineData("curv of 3", "ICC tag states 3 items")]
+    [InlineData("curv of -1", "ICC tag states -1 items")]
+    [InlineData("vruc of 200000000", "ICC tag states 200000000 items")]
+    [InlineData("desc of 700000000", "ICC tag states 699999999 items")]
+    [InlineData("desc of 0", "ICC text states a size of 0")]
+    public void LengthsInJpeg2000FilesAreCheckedBeforeTheyAreAllocated(
+        string attack,
+        string message
+    ) {
+        var words = attack.Split(" of ");
+        var number = words.Length == 2 ? int.Parse(words[1], CultureInfo.InvariantCulture) : 0;
+        byte[] Number() {
+            var bytes = new byte[4];
+            BinaryPrimitives.WriteInt32BigEndian(bytes, number);
+            return bytes;
+        }
+        byte[] data;
+        switch (words[0]) {
+            case "file type":
+                data = Jp2([], []);
+                Number().CopyTo(data, 12);
+                break;
+            case "palette":
+                data = Jp2(Box("pclr", [255, 255, 255, 7]), []);
+                break;
+            case "profile":
+                data = Jp2(Box("colr", [2, 0, 0, .. Number(), .. new byte[200]]), []);
+                break;
+            case "curv" or "vruc" or "desc":
+                // The last tag of the profile, with room for two entries of a curve
+                data = Jp2(
+                    IccBox(("rTRC", [.. Bytes(words[0]), 0, 0, 0, 0, .. Number(), 0, 0, 0, 0])),
+                    []
+                );
+                break;
+            default:
+                data = Jp2([], Boxes($"{attack["box ".Length..].Replace(' ', '_')} 2000000000"));
+                data.AsSpan().Replace((byte)'_', (byte)' ');
+                break;
+        }
+
+        var allocated = Allocated(() => {
+            var error = Assert.ThrowsAny<IOException>(() => ImageCodecs.Decode("JPX", data));
+            Assert.Contains(message, error.Message);
+        });
+
+        Assert.InRange(allocated, 0, 500_000);
+        // The image is left out and the rest of the page is drawn.
+        Assert.Equal(SKColors.Red, DrawnUnderRed(data));
+    }
+
+    // The address in a box with information about a UUID is not needed to decode the image.
+    [Theory]
+    [InlineData(2_000_000_000)]
+    [InlineData(-8)]
+    public void AJpeg2000AddressWithSuchALengthIsPassedOver(int length) {
+        var data = Jp2([], Box("uinf", [.. Box("url ", new byte[8]), .. new byte[8]]));
+        BinaryPrimitives.WriteInt32BigEndian(
+            data.AsSpan(data.AsSpan().IndexOf("url "u8) - 4),
+            length
+        );
+
+        Assert.InRange(
+            Allocated(() => Assert.Equal(16, ImageCodecs.Decode("JPX", data).Width)),
+            0,
+            5_000_000
+        );
+    }
+
+    // Each tag had a copy of its curve or text, though all can be the same one: 10 to 20 GB for these.
+    [Theory]
+    [InlineData("curv")]
+    [InlineData("desc")]
+    [InlineData("text")]
+    public void TagsOfAnIccProfileThatShareTheirDataStayWithinMemory(string type) {
+        const int count = 20_000, size = 500_000;
+        var data = Jp2(
+            IccBox([
+                .. Enumerable.Range(0, count).Select(i => ($"{i:x4}", Array.Empty<byte>())),
+                (
+                    "last",
+                    [
+                        .. Bytes(type),
+                        0,
+                        0,
+                        0,
+                        0,
+                        .. type == "text" ? [] : new byte[] { 0, 3, 0xd0, 0x90 },
+                        .. Enumerable.Repeat((byte)'a', size),
+                        0,
+                    ]
+                ),
+            ]),
+            []
+        );
+        Assert.InRange(data.Length, 1, 1_000_000);
+
+        Within(
+            Seconds,
+            () => {
+                PdfCartonSettings.MaxPageTime = null;
+                // It has none of the tags that the decoder needs.
+                var allocated = Allocated(() =>
+                    Assert.ThrowsAny<IOException>(() => ImageCodecs.Decode("JPX", data))
+                );
+                Assert.InRange(allocated, 0, 30_000_000);
+            }
+        );
+    }
+
+    // A curve of the two ends is a straight line, as is one with an exponent of 1.
+    [Fact]
+    public void CurvesOfAnIccProfileInAJpeg2000FileAreRead() {
+        var line = Decoded([0, 0, 0, 2, 0, 0, 255, 255]);
+        Assert.Equal(Decoded([0, 0, 0, 1, 1, 0, 0, 0]), line);
+        Assert.NotEqual(Decoded([0, 0, 0, 1, 2, 0, 0, 0]), line);
+
+        static int[] Decoded(byte[] entries) {
+            byte[] curve = [.. Bytes("curv"), 0, 0, 0, 0, .. entries];
+            static byte[] Xyz(byte x, byte y, byte z) => [
+                .. Bytes("XYZ "),
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                x,
+                0,
+                0,
+                0,
+                y,
+                0,
+                0,
+                0,
+                z,
+                0,
+            ];
+            var image = ImageCodecs.Decode(
+                "JPX",
+                Jp2(
+                    IccBox(
+                        ("rXYZ", Xyz(0x6f, 0x38, 0x03)),
+                        ("gXYZ", Xyz(0x62, 0xb7, 0x18)),
+                        ("bXYZ", Xyz(0x24, 0x0f, 0xb6)),
+                        ("rTRC", curve),
+                        ("gTRC", curve),
+                        ("bTRC", curve)
+                    ),
+                    []
+                )
+            );
+            var raster = Drawing.DrawingHelpers.GetRaster(image);
+            return raster.GetPixels(0, 0, 16, 16, (int[]?)null);
+        }
+    }
+
+    /// <summary>A header box with an ICC profile of the given tags. Those without data have that of the next.</summary>
+    static byte[] IccBox(params (string Name, byte[] Data)[] tags) {
+        using var table = new MemoryStream();
+        using var contents = new MemoryStream();
+        void Write(int value) {
+            var bytes = new byte[4];
+            BinaryPrimitives.WriteInt32BigEndian(bytes, value);
+            table.Write(bytes);
+        }
+        Write(tags.Length);
+        foreach (var (name, data) in tags) {
+            table.Write(Bytes(name));
+            Write(132 + 12 * tags.Length + (int)contents.Length);
+            Write(data.Length);
+            contents.Write(data);
+        }
+        var header = new byte[128];
+        BinaryPrimitives.WriteInt32BigEndian(header, 128 + (int)(table.Length + contents.Length));
+        Bytes("scnrRGB XYZ ").CopyTo(header, 12);
+        Bytes("acsp").CopyTo(header, 36);
+        return Box("colr", [2, 0, 0, .. header, .. table.ToArray(), .. contents.ToArray()]);
+    }
+
     static SKColor DrawnUnderRed(byte[] jpx) {
         using var document = Load(
             Page(

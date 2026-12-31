@@ -75,6 +75,7 @@ namespace CoreJ2K.Icc.Tags
             type = ICCProfile.GetInt(data, offset);
             reserved = ICCProfile.GetInt(data, offset + ICCProfile.int_size);
             nEntries = ICCProfile.GetInt(data, offset + 2 * ICCProfile.int_size);
+            ICCProfile.CheckCount(data, offset + 3 * ICCProfile.int_size, nEntries, ICCProfile.short_size);
             entry_Renamed_Field = new int[nEntries];
             for (var i = 0; i < nEntries; ++i)
                 // Reverse the storage order.
