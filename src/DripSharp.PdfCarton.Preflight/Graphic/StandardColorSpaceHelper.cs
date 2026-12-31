@@ -9,7 +9,6 @@ using System;
 using System.IO;
 using System.Runtime.CompilerServices;
 using DripSharp.PdfCarton.Cos;
-using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Graphics.Color;
 using DripSharp.PdfCarton.Preflight.Exceptions;
@@ -34,7 +33,11 @@ public class StandardColorSpaceHelper : IColorSpaceHelper {
             throw new ValidationException("Unable to create a PDColorSpace with the value null");
         }
         this.Iccpw = ICCProfileWrapper.GetOrSearchICCProfile(this.Context);
-        ProcessAllColorSpace(this.Pdcs);
+        this.Context.Memory.ValidateColorSpace(
+            this.Pdcs,
+            GetType(),
+            () => ProcessAllColorSpace(this.Pdcs)
+        );
     }
 
     protected internal void ProcessAllColorSpace(PDColorSpace colorSpace) {
@@ -156,10 +159,7 @@ public class StandardColorSpaceHelper : IColorSpaceHelper {
     protected internal virtual void ProcessICCBasedColorSpace(PDColorSpace colorSpace) {
         var iccBased = (PDICCBased)colorSpace;
         try {
-            IccProfile iccp;
-            using (Stream @is = iccBased.PDStream.CreateInputStream()) {
-                iccp = DrawingHelpers.GetIccProfile(@is);
-            }
+            var iccp = this.Context.Memory.GetProfile(iccBased.PDStream);
             var alternateColorSpace = iccBased.AlternateColorSpace;
             if (alternateColorSpace != null) {
                 var altCsId = EnumNames.Parse<ColorSpaces>(alternateColorSpace.Name);
@@ -211,7 +211,7 @@ public class StandardColorSpaceHelper : IColorSpaceHelper {
                 return;
             }
             var cosAlt = ((COSArray)colorSpace.COSObject).GetObject(2);
-            var altColor = PDColorSpace.Create(cosAlt);
+            var altColor = this.Context.Memory.CreateColorSpace(cosAlt);
             if (altColor != null) {
                 ProcessAllColorSpace(altColor);
             }
@@ -282,7 +282,7 @@ public class StandardColorSpaceHelper : IColorSpaceHelper {
     protected internal virtual void ProcessSeparationColorSpace(PDColorSpace colorSpace) {
         try {
             var cosAlt = ((COSArray)colorSpace.COSObject).GetObject(2);
-            var altCol = PDColorSpace.Create(cosAlt);
+            var altCol = this.Context.Memory.CreateColorSpace(cosAlt);
             if (altCol != null) {
                 var acs = EnumNames.Parse<ColorSpaces>(altCol.Name);
                 switch (acs) {
@@ -324,17 +324,19 @@ public class StandardColorSpaceHelper : IColorSpaceHelper {
                 if (colorSpace.Name == nameof(ColorSpaces.DeviceCMYK)
                     && resources.HasColorSpace(COSName.DefaultCmyk)
                 ) {
-                    defaultCS = resources.GetColorSpace(COSName.DefaultCmyk);
+                    defaultCS = this.Context.Memory.GetColorSpace(resources, COSName.DefaultCmyk);
                 } else {
                     if (colorSpace.Name == nameof(ColorSpaces.DeviceRGB)
                         && resources.HasColorSpace(COSName.DefaultRgb)
                     ) {
-                        defaultCS = resources.GetColorSpace(COSName.DefaultRgb);
+                        defaultCS =
+                            this.Context.Memory.GetColorSpace(resources, COSName.DefaultRgb);
                     } else {
                         if (colorSpace.Name == nameof(ColorSpaces.DeviceGray)
                             && resources.HasColorSpace(COSName.DefaultGray)
                         ) {
-                            defaultCS = resources.GetColorSpace(COSName.DefaultGray);
+                            defaultCS =
+                                this.Context.Memory.GetColorSpace(resources, COSName.DefaultGray);
                         }
                     }
                 }
@@ -357,7 +359,7 @@ public class StandardColorSpaceHelper : IColorSpaceHelper {
         return result;
     }
 
-    bool ValidateICCProfileVersion(IccProfile iccp) {
+    bool ValidateICCProfileVersion(ValidationMemory.Profile iccp) {
         var config = this.Context.Config;
         if (iccp.MajorVersion == 2) {
             if (iccp.MinorVersion > 64) {
@@ -383,7 +385,7 @@ public class StandardColorSpaceHelper : IColorSpaceHelper {
         return true;
     }
 
-    bool ValidateICCProfileNEntry(COSStream stream, IccProfile iccp) {
+    bool ValidateICCProfileNEntry(COSStream stream, ValidationMemory.Profile iccp) {
         var nValue = stream.GetItem(COSName.N);
         if (nValue == null) {
             this.Context.AddValidationError(
@@ -413,11 +415,11 @@ public class StandardColorSpaceHelper : IColorSpaceHelper {
             );
             return false;
         }
-        if (iccp.NumberOfComponents != nNumberValue) {
+        if (iccp.Components != nNumberValue) {
             this.Context.AddValidationError(
                 new ValidationResult.ValidationError(
                     PreflightConstants.ErrorGraphicOutputIntentInvalidEntry,
-                    $"/N entry of ICC profile is {nNumberValue} but the ICC profile has {iccp.NumberOfComponents} components"
+                    $"/N entry of ICC profile is {nNumberValue} but the ICC profile has {iccp.Components} components"
                 )
             );
             return false;

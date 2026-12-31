@@ -108,6 +108,8 @@ public class ValidationResult {
         EndWith(error);
     }
 
+    internal bool LeavesOutErrors => this.leftOut > 0;
+
     // How many errors there were, with those that were left out.
     internal long ErrorCount => this.lErrors.Count + this.leftOut;
 
@@ -325,6 +327,8 @@ public class ValidationResult {
             : this(errorCode, details, (Exception)null) { }
 
         public virtual string ErrorCode => this.errorCode;
+
+        internal ValidationError Copy() => (ValidationError)MemberwiseClone();
 
         public virtual string Details {
             get => this.details;

@@ -45,12 +45,14 @@ public class PreflightContext : IDisposable {
     // How often the resources of Type 3 fonts name an invalid font. Each is an error of the font.
     internal long InvalidFontsInType3Fonts = 0;
 
-    public PreflightContext() {
-        this.config = null;
-    }
+    /// <summary>What was read and validated, and does not have to be again.</summary>
+    internal ValidationMemory Memory { get; }
+
+    public PreflightContext() : this(null) { }
 
     public PreflightContext(PreflightConfiguration configuration) {
         this.config = configuration;
+        this.Memory = new ValidationMemory(this);
     }
 
     public virtual XMPMetadata Metadata {
@@ -101,10 +103,12 @@ public class PreflightContext : IDisposable {
         var pfDoc = this.document;
         error.PageNumber = this.currentPageNumber;
         pfDoc.AddValidationError(error);
+        Memory.Record(error);
     }
 
     public virtual void AddValidationErrors(IList<ValidationResult.ValidationError> errors) {
         JavaCompat.ForEach(errors, this.document.AddValidationError);
+        JavaCompat.ForEach(errors, Memory.Record);
     }
 
     public virtual PreflightPath ValidationPath {

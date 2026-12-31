@@ -45,7 +45,9 @@ public class ShadingPatternValidationProcess : AbstractProcess {
         PDShading shadingRes
     ) {
         try {
-            var pColorSpace = shadingRes.ColorSpace;
+            var pColorSpace = context.Memory.CreateColorSpace(
+                shadingRes.COSObject.GetDictionaryObject(COSName.Cs, COSName.Colorspace)
+            );
             var config = context.Config;
             var csFact = config.ColorSpaceHelperFact;
             var csh = csFact.GetColorSpaceHelper(

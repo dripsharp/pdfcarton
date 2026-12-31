@@ -111,7 +111,7 @@ public class XObjImageValidator : AbstractXObjValidator {
             try {
                 var config = base.Context.Config;
                 var csFact = config.ColorSpaceHelperFact;
-                var pdCS = PDColorSpace.Create(csImg);
+                var pdCS = base.Context.Memory.CreateColorSpace(csImg);
                 var csh = csFact.GetColorSpaceHelper(
                     base.Context,
                     pdCS,

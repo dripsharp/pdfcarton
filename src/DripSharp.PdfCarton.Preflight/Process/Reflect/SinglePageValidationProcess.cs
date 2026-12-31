@@ -64,7 +64,7 @@ public class SinglePageValidationProcess : AbstractProcess {
             var colorSpaceFactory = config.ColorSpaceHelperFact;
             foreach (var name in resources.ColorSpaceNames) {
                 try {
-                    var pdCS = resources.GetColorSpace(name);
+                    var pdCS = context.Memory.GetColorSpace(resources, name);
                     var csHelper = colorSpaceFactory.GetColorSpaceHelper(
                         context,
                         pdCS,

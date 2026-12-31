@@ -103,20 +103,23 @@ public sealed class ContextHelper {
                 return (processName, objectable.COSObject, null);
             case PreflightConfiguration.ShadingPatternProcess:
             case PreflightConfiguration.TilingPatternProcess:
-                var resources = validationPath.GetClosestPathElement<PDResources>(typeof(PDResources));
-                var hasDefault = resources != null
-                    && (resources.HasColorSpace(COSName.DefaultGray)
-                        || resources.HasColorSpace(COSName.DefaultRgb)
-                        || resources.HasColorSpace(COSName.DefaultCmyk)
-                    );
-                return (
-                    processName,
-                    objectable.COSObject,
-                    hasDefault ? resources.COSObject.GetCOSDictionary(COSName.Colorspace) : null
-                );
+                return (processName, objectable.COSObject, DefaultColorSpaces(validationPath));
             default:
                 return null;
         }
+    }
+
+    /// <summary>
+    /// The color spaces of the resources that something is validated in, if they have a default one.
+    /// </summary>
+    internal static COSDictionary DefaultColorSpaces(PreflightPath validationPath) {
+        var resources = validationPath.GetClosestPathElement<PDResources>(typeof(PDResources));
+        var hasDefault = resources != null
+            && (resources.HasColorSpace(COSName.DefaultGray)
+                || resources.HasColorSpace(COSName.DefaultRgb)
+                || resources.HasColorSpace(COSName.DefaultCmyk)
+            );
+        return hasDefault ? resources.COSObject.GetCOSDictionary(COSName.Colorspace) : null;
     }
 
     /// <summary>
@@ -126,6 +129,7 @@ public sealed class ContextHelper {
     internal static void ValidateInPageTime(PreflightContext context, Action validate) {
         using var budget = PageBudget.Begin();
         context.ValidatedOnPage = new HashSet<(string, COSBase, COSDictionary)>();
+        context.Memory.StartPage();
         try {
             try {
                 validate();
@@ -141,6 +145,7 @@ public sealed class ContextHelper {
             );
         } finally {
             context.ValidatedOnPage = null;
+            context.Memory.EndPage();
         }
     }
 

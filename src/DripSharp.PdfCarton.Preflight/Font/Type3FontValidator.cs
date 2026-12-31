@@ -291,6 +291,11 @@ public class Type3FontValidator : FontValidator<Type3Container> {
     }
 
     float GetWidthFromCharProc(PDType3CharProc charProc) {
+        // Many character codes can have the same glyph.
+        return base.Context.Memory.ValidateGlyph(charProc, () => ReadWidth(charProc));
+    }
+
+    float ReadWidth(PDType3CharProc charProc) {
         var vPath = base.Context.ValidationPath;
         var parser = new PreflightType3Stream(
             base.Context,

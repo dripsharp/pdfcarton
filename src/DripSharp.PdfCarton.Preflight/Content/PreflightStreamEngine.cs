@@ -44,8 +44,8 @@ public abstract class PreflightStreamEngine : PDFStreamEngine {
         this.ProcessedPage = page;
         AddOperator(new SetLineWidth(this));
         AddOperator(new Concatenate(this));
-        AddOperator(new SetStrokingColorSpace(this));
-        AddOperator(new SetNonStrokingColorSpace(this));
+        AddOperator(new SetColorSpace(this, context, true));
+        AddOperator(new SetColorSpace(this, context, false));
         AddOperator(new SetLineDashPattern(this));
         AddOperator(new DrawObject(this));
         AddOperator(new SetLineJoinStyle(this));
@@ -161,7 +161,10 @@ public abstract class PreflightStreamEngine : PDFStreamEngine {
             if (csInlinedBase is COSName) {
                 var colorSpace = ((COSName)csInlinedBase).Value;
                 if (!EnumNames.TryParse(colorSpace, out ColorSpaces _)) {
-                    var pdCS = Resources.GetColorSpace(COSName.GetPDFName(colorSpace));
+                    var pdCS = this.Context.Memory.GetColorSpace(
+                        Resources,
+                        COSName.GetPDFName(colorSpace)
+                    );
                     if (pdCS == null) {
                         RegisterError(
                             $"The ColorSpace {colorSpace} is unknown",
@@ -393,7 +396,8 @@ public abstract class PreflightStreamEngine : PDFStreamEngine {
         }
         IColorSpaceHelper csHelper = null;
         if (!EnumNames.TryParse(colorSpaceName, out ColorSpaces _)) {
-            var pdCS = Resources.GetColorSpace(COSName.GetPDFName(colorSpaceName));
+            var pdCS =
+                this.Context.Memory.GetColorSpace(Resources, COSName.GetPDFName(colorSpaceName));
             if (pdCS == null) {
                 RegisterError(
                     $"The ColorSpace {colorSpaceName} is unknown",

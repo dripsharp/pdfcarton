@@ -72,7 +72,7 @@ public class ICCProfileWrapper {
     public static ICCProfileWrapper GetOrSearchICCProfile(PreflightContext context) {
         var profileWrapper = context.IccProfileWrapper;
         if (profileWrapper == null && !context.IsIccProfileAlreadySearched) {
-            profileWrapper = SearchFirstICCProfile(context);
+            profileWrapper = context.Memory.DoOnce(() => SearchFirstICCProfile(context));
             context.IsIccProfileAlreadySearched = true;
         }
         return profileWrapper;
