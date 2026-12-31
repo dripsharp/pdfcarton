@@ -6,6 +6,7 @@
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using DripSharp.PdfCarton.Drawing;
@@ -19,14 +20,15 @@ namespace DripSharp.PdfCarton.PdModel.Font;
 public static class Standard14Fonts {
     static readonly IDictionary<string, FontName> ALIASES;
 
-    static readonly IDictionary<FontName, FontMetrics> FONTS;
+    // Fonts are added under a lock, so each is loaded once, but they are read without it.
+    static readonly ConcurrentDictionary<FontName, FontMetrics> FONTS;
 
-    static readonly IDictionary<FontName, IFontBoxFont> GENERIC_FONTS;
+    static readonly ConcurrentDictionary<FontName, IFontBoxFont> GENERIC_FONTS;
 
     static Standard14Fonts() {
         ALIASES = JavaCompat.NewJavaDictionary<string, FontName>(38);
-        FONTS = new Dictionary<FontName, FontMetrics>();
-        GENERIC_FONTS = new Dictionary<FontName, IFontBoxFont>();
+        FONTS = new ConcurrentDictionary<FontName, FontMetrics>();
+        GENERIC_FONTS = new ConcurrentDictionary<FontName, IFontBoxFont>();
         {
             MapName(FontName.Courier);
             MapName(FontName.CourierBold);
