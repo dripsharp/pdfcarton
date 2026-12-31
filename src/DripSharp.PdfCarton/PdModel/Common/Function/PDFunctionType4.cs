@@ -5,6 +5,7 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System;
 using System.IO;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdModel.Common.Function.Type4;
@@ -21,14 +22,27 @@ public class PDFunctionType4 : PDFunction {
     ExecutionContext spareContext;
 
     public PDFunctionType4(COSBase functionStream) : base(functionStream) {
-        var bytes = PDStream.ToByteArray();
-        var @string = JavaCompat.NewString(bytes, JavaStandardCharsets.ISO88591);
-        this.instructions = InstructionSequenceBuilder.Parse(@string);
+        try {
+            var bytes = PDStream.ToByteArray();
+            var @string = JavaCompat.NewString(bytes, JavaStandardCharsets.ISO88591);
+            this.instructions = InstructionSequenceBuilder.Parse(@string);
+        } catch (Exception e) when (ExceptionFilters.ShouldWrap(e)) {
+            throw new IOException($"Damaged calculator function: {e.Message}", e);
+        }
     }
 
     public override int FunctionType => 4;
 
     public override float[] Eval(float[] input) {
+        // The operators throw what Java does: an InvalidCastException, ArgumentException and others.
+        try {
+            return Calculate(input);
+        } catch (Exception e) when (ExceptionFilters.CanHandle(e)) {
+            throw new CalculatorFunctionException(e);
+        }
+    }
+
+    float[] Calculate(float[] input) {
         var context = System.Threading.Interlocked.Exchange(ref this.spareContext, null)
             ?? new ExecutionContext(OPERATORS);
         context.Stack.Clear();

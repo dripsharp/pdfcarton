@@ -17,6 +17,7 @@ using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.PdfParser;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 using DripSharp.PdfCarton.PdModel.Font;
 using DripSharp.PdfCarton.PdModel.Graphics;
 using DripSharp.PdfCarton.PdModel.Graphics.Blend;
@@ -582,9 +583,10 @@ public abstract class PDFStreamEngine {
             if (exception is EmptyGraphicsStackException) {
                 LOG.LogWarning(exception, "{Message}", exception.Message);
             } else {
-                // Images fail in "Do" for many reasons. Going over one of our limits never ends the page.
+                // Images fail in "Do" for many reasons. Going over one of our limits never ends the page,
+                // and neither does a calculator function that fails.
                 if (@operator.Name == "Do"
-                    || exception is LimitExceededException
+                    || exception is LimitExceededException or CalculatorFunctionException
                     || exception.InnerException is LimitExceededException or MatrixOverflowException
                 ) {
                     LOG.LogWarning(exception, "{Message}", exception.Message);

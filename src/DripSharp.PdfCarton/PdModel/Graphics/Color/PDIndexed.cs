@@ -10,6 +10,7 @@ using System.IO;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Color;
@@ -47,7 +48,12 @@ public sealed class PDIndexed : PDSpecialColorSpace {
         base.Array = indexedArray;
         this.baseColorSpace = PDColorSpace.Create(base.Array.Get(1), resources);
         ReadColorTable();
-        InitRgbColorTable();
+        try {
+            InitRgbColorTable();
+        } catch (CalculatorFunctionException) {
+            // It fails again when something is painted, which is then left out. If the space were
+            // refused here, that would be painted in the color before it.
+        }
     }
 
     public static PDIndexed Create(PDColorSpace @base, int hival, byte[] lookupData) {
@@ -88,6 +94,15 @@ public sealed class PDIndexed : PDSpecialColorSpace {
 
     public override PDColor InitialColor => this.initialColor;
 
+    int[][] RgbColorTable {
+        get {
+            if (this.rgbColorTable == null) {
+                InitRgbColorTable();
+            }
+            return this.rgbColorTable;
+        }
+    }
+
     void InitRgbColorTable() {
         var numBaseComponents = this.baseColorSpace.NumberOfComponents;
         Raster baseRaster;
@@ -125,7 +140,7 @@ public sealed class PDIndexed : PDSpecialColorSpace {
         var index = JavaCompat.MathRoundFloat(value[0]);
         index = Math.Max(index, 0);
         index = Math.Min(index, this.actualMaxIndex);
-        var rgb = this.rgbColorTable[index];
+        var rgb = RgbColorTable[index];
         return new float[] { rgb[0] / 255.0F, rgb[1] / 255.0F, rgb[2] / 255.0F };
     }
 
@@ -135,11 +150,12 @@ public sealed class PDIndexed : PDSpecialColorSpace {
         var rgbImage = DrawingHelpers.CreateBitmap(width, height, DrawingHelpers.TYPE_INT_RGB);
         var rgbRaster = DrawingHelpers.GetRaster(rgbImage);
         var src = new int[width];
+        var colors = RgbColorTable;
         for (int y = 0; y < height; y++) {
             raster.GetPixels(0, y, width, 1, src);
             for (int x = 0; x < width; x++) {
                 var index = Math.Min(src[x], this.actualMaxIndex);
-                rgbRaster.SetPixel(x, y, this.rgbColorTable[index]);
+                rgbRaster.SetPixel(x, y, colors[index]);
             }
         }
         return rgbImage;
