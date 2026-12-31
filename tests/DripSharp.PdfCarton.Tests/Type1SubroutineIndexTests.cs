@@ -3,9 +3,14 @@
 
 using System.Buffers.Binary;
 using System.Text;
+using DripSharp.PdfCarton.Fonts;
+using DripSharp.PdfCarton.Fonts.Ttf;
 using DripSharp.PdfCarton.Fonts.Type1;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Font;
+using DripSharp.PdfCarton.Preflight;
+using DripSharp.PdfCarton.Preflight.Font.Container;
+using DripSharp.PdfCarton.Preflight.Font.Util;
 using DripSharp.PdfCarton.Text;
 using SkiaSharp;
 using Xunit;
@@ -98,6 +103,67 @@ public sealed class Type1SubroutineIndexTests : IDisposable {
         Assert.Equal(SKColors.Black, page.GetPixel(20, 80));
     }
 
+    // Each leaves subroutine 0 empty. The last two are also in fonts without damage.
+    public static TheoryData<string> EmptySlots => [
+        "dup -1 5 RD abcde NP\n",
+        "dup 2 5 RD abcde NP\n",
+        "",
+    ];
+
+    // Without widths in the PDF font, the width comes from the glyph, which cannot be read.
+    [Theory]
+    [MemberData(nameof(EmptySlots))]
+    public void AGlyphThatNeedsAnEmptySubroutineCanBeShownWithoutWidths(string entries) {
+        var (clear, encrypted) = GlyphThatCallsSubroutine0(entries);
+        var pdf = Page("", clear, encrypted);
+
+        using (var document = Loader.LoadPDF(pdf)) {
+            // The second A would be dropped as a copy if the first had no width.
+            Assert.Equal("AA", new PDFTextStripper().GetText(document).Trim());
+            AssertEmbedded(document);
+        }
+        Assert.Single(messages.All, message => message.Contains("No width for damaged glyph A"));
+        using var page = RenderPage(pdf);
+        Assert.Equal(SKColors.Black, page.GetPixel(20, 80));
+    }
+
+    [Theory]
+    [MemberData(nameof(EmptySlots))]
+    public void TheFontStillTellsThatTheGlyphIsDamaged(string entries) {
+        var (clear, encrypted) = GlyphThatCallsSubroutine0(entries);
+        using var document = Loader.LoadPDF(Page("", clear, encrypted));
+        var font = OnlyFont(document);
+
+        Assert.Equal(250, font.GetWidth('A'));
+        Assert.Equal(0, font.GetHeight('A'));
+        Assert.Throws<IOException>(() => font.GetWidthFromFont('A'));
+        // Preflight must not accept the glyph because of the width that replaces its own.
+        var error =
+            Assert.Throws<GlyphException>(() => new Type1Container(font).CheckGlyphWidth('A'));
+        Assert.Equal(PreflightConstants.ErrorFontsGlyph, error.ErrorCode);
+    }
+
+    // Drawing compares the widths of the PDF font with those of a font of the computer.
+    [Theory]
+    [InlineData("")]
+    [InlineData("/FirstChar 65/LastChar 65/Widths[500]")]
+    public void AFontOfTheComputerCanHaveAnEmptySubroutine(string widths) {
+        var (clear, encrypted) = GlyphThatCallsSubroutine0("dup -1 5 RD abcde NP\n");
+        var pdf = Page(widths, clear, encrypted, embedded: false);
+        var mapper = FontMappers.Instance;
+        FontMappers.Set(new OneFontMapper(Type1Font.CreateWithSegments(clear, encrypted)));
+        try {
+            using (var document = Loader.LoadPDF(pdf)) {
+                Assert.False(OnlyFont(document).IsEmbedded);
+                Assert.Equal("AA", new PDFTextStripper().GetText(document).Trim());
+            }
+            using var page = RenderPage(pdf);
+            Assert.Equal(SKColors.Black, page.GetPixel(20, 80));
+        } finally {
+            FontMappers.Set(mapper);
+        }
+    }
+
     // A file can have very many of them.
     [Fact]
     public void OneWarningIsForAllSubroutinesOfTheArray() {
@@ -128,9 +194,58 @@ public sealed class Type1SubroutineIndexTests : IDisposable {
         AssertEmbedded(document);
     }
 
-    static void AssertEmbedded(PDDocument document) {
+    static PDType1Font OnlyFont(PDDocument document) {
         var resources = document.GetPage(0).Resources;
-        var font = Assert.IsType<PDType1Font>(resources.GetFont(resources.FontNames.Single()));
+        return Assert.IsType<PDType1Font>(resources.GetFont(resources.FontNames.Single()));
+    }
+
+    /// <summary>A font of two subroutines with the glyph A: 0 500 hsbw, 0 callsubr, endchar.</summary>
+    static (byte[] Clear, byte[] Encrypted) GlyphThatCallsSubroutine0(string entries) {
+        byte[] glyph = [139, 248, 136, 13, 139, 10, 14];
+        return Type1([
+            .. Bytes($"/lenIV -1 def\n/Subrs 2 array\n{entries}ND\n"),
+            .. Bytes($"2 index /CharStrings 1 dict dup begin\n/A {glyph.Length} RD "),
+            .. glyph,
+            .. Bytes(" ND\nend\n"),
+        ]);
+    }
+
+    /// <summary>Shows A twice, and then fills a square.</summary>
+    static byte[] Page(string widths, byte[] clear, byte[] encrypted, bool embedded = true) => Pdf(
+        "/MediaBox[0 0 100 100]/Resources<</Font<</F 5 0 R>>>>",
+        "4 0 R",
+        Stream("", Bytes("BT /F 9 Tf 10 60 Td (AA) Tj ET 0 0 50 50 re f")),
+        Bytes(
+            $"<</Type/Font/Subtype/Type1/BaseFont/X{widths}/FontDescriptor"
+                + "<</Type/FontDescriptor/FontName/X/Flags 32"
+                + (embedded ? "/FontFile 6 0 R>>>>" : ">>>>")
+        ),
+        Stream(
+            $"/Length1 {clear.Length}/Length2 {encrypted.Length}/Length3 0",
+            [.. clear, .. encrypted]
+        )
+    );
+
+    sealed class OneFontMapper(IFontBoxFont font) : IFontMapper {
+        public FontMapping<IFontBoxFont> GetFontBoxFont(
+            string baseFont,
+            PDFontDescriptor descriptor
+        ) => new(font, false);
+
+        public FontMapping<TrueTypeFont> GetTrueTypeFont(
+            string baseFont,
+            PDFontDescriptor descriptor
+        ) => throw new NotSupportedException();
+
+        public CIDFontMapping GetCIDFont(
+            string baseFont,
+            PDFontDescriptor descriptor,
+            PDCIDSystemInfo systemInfo
+        ) => throw new NotSupportedException();
+    }
+
+    static void AssertEmbedded(PDDocument document) {
+        var font = OnlyFont(document);
         Assert.True(font.IsEmbedded);
         Assert.False(font.IsDamaged);
     }

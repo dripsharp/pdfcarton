@@ -198,10 +198,16 @@ public abstract class PDFont : ICOSObjectable, IPDFontLike {
             this.codeToWidthMap[code] = width.Value;
             return JavaCompat.UnboxObject<float>(width);
         }
-        width = GetWidthFromFont(code);
+        width = GetWidthToShow(code);
         this.codeToWidthMap[code] = width.Value;
         return JavaCompat.UnboxObject<float>(width);
     }
+
+    /// <summary>
+    /// The width of the font program for text whose PDF font has no widths. A font can give one for a
+    /// damaged glyph, so that the page goes on. GetWidthFromFont fails for it, as Preflight reports that.
+    /// </summary>
+    private protected virtual float GetWidthToShow(int code) => GetWidthFromFont(code);
 
     protected internal abstract float GetStandard14Width(int code);
 

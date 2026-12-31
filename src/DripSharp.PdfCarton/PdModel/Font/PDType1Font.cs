@@ -29,6 +29,9 @@ public class PDType1Font : PDSimpleFont, IPDVectorFont {
 
     const int PFB_START_MARKER = 128;
 
+    // Not 0, as text extraction drops equal glyphs at the same place.
+    const float DefaultWidth = 250;
+
     static PDType1Font() {
         LOG = PdfCartonLogger.For(typeof(PDType1Font));
         ALT_NAMES = JavaCompat.NewJavaDictionary<string, string>();
@@ -253,7 +256,17 @@ public class PDType1Font : PDSimpleFont, IPDVectorFont {
             return Standard14AFM.GetCharacterHeight(afmName);
         } else {
             var name = CodeToName(code);
-            return (float)DrawingHelpers.PathBounds(this.genericFont.GetPath(name)).Height;
+            try {
+                return (float)DrawingHelpers.PathBounds(this.genericFont.GetPath(name)).Height;
+            } catch (Exception e) when (ExceptionFilters.CanHandle(e)) {
+                LOG.LogWarning(
+                    e,
+                    "No height for damaged glyph {GlyphName} of font {FontName}, 0 is used",
+                    name,
+                    Name
+                );
+                return 0;
+            }
         }
     }
 
@@ -327,12 +340,37 @@ public class PDType1Font : PDSimpleFont, IPDVectorFont {
     public override float GetWidthFromFont(int code) {
         var name = CodeToName(code);
         if (!this.isEmbedded && name == ".notdef") {
-            return 250;
+            return DefaultWidth;
         }
-        var width = this.genericFont.GetWidth(name);
+        float width;
+        try {
+            width = this.genericFont.GetWidth(name);
+        } catch (Exception e) when (!this.isEmbedded && ExceptionFilters.CanHandle(e)) {
+            // Drawing asks for this width even if the PDF font has widths.
+            return WidthOfDamagedGlyph(code, e);
+        }
         var p = new Point2D(width, (float)0);
         DrawingHelpers.TransformPoint(this.fontMatrixTransform, p, p);
         return (float)p.X;
+    }
+
+    private protected override float GetWidthToShow(int code) {
+        try {
+            return GetWidthFromFont(code);
+        } catch (Exception e) when (ExceptionFilters.CanHandle(e)) {
+            return WidthOfDamagedGlyph(code, e);
+        }
+    }
+
+    float WidthOfDamagedGlyph(int code, Exception error) {
+        LOG.LogWarning(
+            error,
+            "No width for damaged glyph {GlyphName} of font {FontName}, {Width} is used",
+            CodeToName(code),
+            Name,
+            DefaultWidth
+        );
+        return DefaultWidth;
     }
 
     public override bool IsEmbedded => this.isEmbedded;
