@@ -99,6 +99,18 @@ public sealed class StandardSecurityHandler : SecurityHandler<StandardProtection
         COSArray documentIDArray,
         DecryptionMaterial decryptionMaterial
     ) {
+        try {
+            PrepareKey(encryption, documentIDArray, decryptionMaterial);
+        } catch (Exception e) when (e is not IOException && ExceptionFilters.CanHandle(e)) {
+            throw new IOException($"Error ({e.GetType().Name}) while preparing decryption", e);
+        }
+    }
+
+    void PrepareKey(
+        PDEncryption encryption,
+        COSArray documentIDArray,
+        DecryptionMaterial decryptionMaterial
+    ) {
         if (decryptionMaterial is not StandardDecryptionMaterial) {
             throw new IOException("Decryption material is not compatible with the document");
         }
@@ -115,43 +127,58 @@ public sealed class StandardSecurityHandler : SecurityHandler<StandardProtection
         }
         var dicPermissions = encryption.Permissions;
         var dicRevision = encryption.Revision;
-        int dicLength = encryptionVersion == 1 ? 5 : encryption.Length / 8;
+        if (dicRevision < REVISION_2 || dicRevision > REVISION_6) {
+            throw new IOException($"Unknown Encryption Revision {dicRevision}");
+        }
+        int keyBits = encryptionVersion == 1 ? 40 : encryption.Length;
         if (encryptionVersion == REVISION_4 || encryptionVersion == REVISION_5) {
             var stdCryptFilterDictionary = encryption.StdCryptFilterDictionary;
             if (stdCryptFilterDictionary != null) {
                 var cryptFilterMethod = stdCryptFilterDictionary.CryptFilterMethod;
                 if (COSName.Aesv2.Equals(cryptFilterMethod)) {
-                    dicLength = 128 / 8;
+                    keyBits = 128;
                     IsAES = true;
                     if (encryption.COSObject.ContainsKey(COSName.Length)) {
-                        var newLength = encryption.Length / 8;
-                        if (newLength < dicLength) {
+                        var newBits = encryption.Length;
+                        if (newBits < keyBits) {
                             LOG.LogWarning(
                                 "Using {NewLength} bytes key length instead of {DicLength} in AESV2 encryption?!",
-                                newLength,
-                                dicLength
+                                newBits / 8,
+                                keyBits / 8
                             );
-                            dicLength = newLength;
+                            keyBits = newBits;
                         }
                     }
                 }
                 if (COSName.Aesv3.Equals(cryptFilterMethod)) {
-                    dicLength = 256 / 8;
+                    keyBits = 256;
                     IsAES = true;
                     if (encryption.COSObject.ContainsKey(COSName.Length)) {
-                        var newLength = encryption.Length / 8;
-                        if (newLength < dicLength) {
+                        var newBits = encryption.Length;
+                        if (newBits < keyBits) {
                             LOG.LogWarning(
                                 "Using {NewLength} bytes key length instead of {DicLength} in AESV3 encryption?!",
-                                newLength,
-                                dicLength
+                                newBits / 8,
+                                keyBits / 8
                             );
-                            dicLength = newLength;
+                            keyBits = newBits;
                         }
                     }
                 }
             }
         }
+        var usesFileKey = dicRevision == REVISION_5 || dicRevision == REVISION_6;
+        // Revisions 5 and 6 have a key of 256 bits, whatever /Length says. The others take the
+        // key from an MD5 digest, which has 128 bits.
+        if (!usesFileKey && (keyBits < 40 || keyBits > 128 || keyBits % 8 != 0)) {
+            throw new IOException($"Unsupported encryption key length of {keyBits} bits");
+        }
+        var dicLength = keyBits / 8;
+        // Java PDFBox opens files of older revisions with short strings, so only revisions 5
+        // and 6 need all bytes: a digest and two salts.
+        var hashLength = usesFileKey ? 48 : 0;
+        encryption.GetRequiredBytes(COSName.U, hashLength);
+        encryption.GetRequiredBytes(COSName.O, hashLength);
         var documentIDBytes = GetDocumentIDBytes(documentIDArray);
         var encryptMetadata = encryption.IsEncryptMetaData;
         var userKey = encryption.UserKey;
@@ -159,7 +186,7 @@ public sealed class StandardSecurityHandler : SecurityHandler<StandardProtection
         byte[] ue = null;
         byte[] oe = null;
         var passwordCharset = JavaStandardCharsets.ISO88591;
-        if (dicRevision == REVISION_5 || dicRevision == REVISION_6) {
+        if (usesFileKey) {
             passwordCharset = JavaStandardCharsets.UTF8;
             ue = encryption.UserEncryptionKey;
             oe = encryption.OwnerEncryptionKey;
@@ -183,7 +210,7 @@ public sealed class StandardSecurityHandler : SecurityHandler<StandardProtection
         )) {
             currentAccessPermission = AccessPermission.OwnerAccessPermission;
             CurrentAccessPermission = currentAccessPermission;
-            if (dicRevision != REVISION_5 && dicRevision != REVISION_6) {
+            if (!usesFileKey) {
                 passwordBytes = GetUserPassword234(passwordBytes, ownerKey, dicRevision, dicLength);
             }
             isOwnerPassword = true;
@@ -206,6 +233,9 @@ public sealed class StandardSecurityHandler : SecurityHandler<StandardProtection
                 throw new InvalidPasswordException("Cannot decrypt PDF, the password is incorrect");
             }
         }
+        if (usesFileKey) {
+            encryption.GetRequiredBytes(isOwnerPassword ? COSName.Oe : COSName.Ue, 32);
+        }
         encryptedKey = ComputeEncryptedKey(
             passwordBytes,
             ownerKey,
@@ -224,7 +254,7 @@ public sealed class StandardSecurityHandler : SecurityHandler<StandardProtection
             encryptedKey = JavaCompat.CopyOf(encryptedKey, 16);
         }
         EncryptionKey = encryptedKey;
-        if (dicRevision == REVISION_5 || dicRevision == REVISION_6) {
+        if (usesFileKey) {
             ValidatePerms(encryption, dicPermissions, encryptMetadata);
         }
     }
@@ -232,7 +262,9 @@ public sealed class StandardSecurityHandler : SecurityHandler<StandardProtection
     byte[] GetDocumentIDBytes(COSArray documentIDArray) {
         byte[] documentIDBytes;
         if (documentIDArray != null && documentIDArray.Count >= 1) {
-            var id = (COSString)documentIDArray.GetObject(0);
+            if (documentIDArray.GetObject(0) is not COSString id) {
+                throw new IOException("The first element of /ID is not a string");
+            }
             documentIDBytes = id.GetBytes();
         } else {
             documentIDBytes = new byte[0];
@@ -244,7 +276,7 @@ public sealed class StandardSecurityHandler : SecurityHandler<StandardProtection
         try {
             var cipher = JavaCipher.GetInstance("AES/ECB/NoPadding");
             cipher.Init(JavaCipher.DECRYPT_MODE, new JavaSecretKeySpec(EncryptionKey, "AES"));
-            var perms = cipher.DoFinal(encryption.Perms);
+            var perms = cipher.DoFinal(encryption.GetRequiredBytes(COSName.Perms, 16));
             if (perms[9] != (int)'a' || perms[10] != (int)'d' || perms[11] != (int)'b') {
                 LOG.LogWarning("Verification of permissions failed (constant)");
             }

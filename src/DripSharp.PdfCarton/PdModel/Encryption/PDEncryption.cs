@@ -87,10 +87,8 @@ public class PDEncryption : ICOSObjectable {
 
     public virtual byte[] OwnerKey {
         get {
-            byte[] o = null;
-            var owner = (COSString)this.dictionary.GetDictionaryObject(COSName.O);
-            if (owner != null) {
-                o = owner.GetBytes();
+            var o = GetBytes(COSName.O);
+            if (o != null) {
                 var r = Revision;
                 if (r <= 4) {
                     o = JavaCompat.CopyOf(o, 32);
@@ -107,10 +105,8 @@ public class PDEncryption : ICOSObjectable {
 
     public virtual byte[] UserKey {
         get {
-            byte[] u = null;
-            var user = (COSString)this.dictionary.GetDictionaryObject(COSName.U);
-            if (user != null) {
-                u = user.GetBytes();
+            var u = GetBytes(COSName.U);
+            if (u != null) {
                 var r = Revision;
                 if (r <= 4) {
                     u = JavaCompat.CopyOf(u, 32);
@@ -127,24 +123,16 @@ public class PDEncryption : ICOSObjectable {
 
     public virtual byte[] OwnerEncryptionKey {
         get {
-            byte[] oe = null;
-            var ownerEncryptionKey = (COSString)this.dictionary.GetDictionaryObject(COSName.Oe);
-            if (ownerEncryptionKey != null) {
-                oe = JavaCompat.CopyOf(ownerEncryptionKey.GetBytes(), 32);
-            }
-            return oe;
+            var oe = GetBytes(COSName.Oe);
+            return oe == null ? null : JavaCompat.CopyOf(oe, 32);
         }
         set => this.dictionary.SetItem(COSName.Oe, new COSString(value));
     }
 
     public virtual byte[] UserEncryptionKey {
         get {
-            byte[] ue = null;
-            var userEncryptionKey = (COSString)this.dictionary.GetDictionaryObject(COSName.Ue);
-            if (userEncryptionKey != null) {
-                ue = JavaCompat.CopyOf(userEncryptionKey.GetBytes(), 32);
-            }
-            return ue;
+            var ue = GetBytes(COSName.Ue);
+            return ue == null ? null : JavaCompat.CopyOf(ue, 32);
         }
         set => this.dictionary.SetItem(COSName.Ue, new COSString(value));
     }
@@ -236,15 +224,32 @@ public class PDEncryption : ICOSObjectable {
     }
 
     public virtual byte[] Perms {
-        get {
-            byte[] perms = null;
-            var permsCosString = (COSString)this.dictionary.GetDictionaryObject(COSName.Perms);
-            if (permsCosString != null) {
-                perms = permsCosString.GetBytes();
-            }
-            return perms;
-        }
+        get => GetBytes(COSName.Perms);
         set => this.dictionary.SetItem(COSName.Perms, new COSString(value));
+    }
+
+    /// <summary>The bytes of a string as the file has them, or null if there is no such entry.</summary>
+    internal byte[] GetBytes(COSName key) => this.dictionary.GetDictionaryObject(key) switch {
+        null => null,
+        COSString value => value.GetBytes(),
+        _ => throw new IOException($"/Encrypt/{key.Value} entry is not a string"),
+    };
+
+    /// <summary>
+    /// The bytes of a string that decryption cannot do without. The properties fill up a short
+    /// one with zeros.
+    /// </summary>
+    internal byte[] GetRequiredBytes(COSName key, int minimumLength) {
+        var bytes = GetBytes(key);
+        if (bytes == null) {
+            throw new IOException($"/Encrypt/{key.Value} entry is missing");
+        }
+        if (bytes.Length < minimumLength) {
+            throw new IOException(
+                $"/Encrypt/{key.Value} entry has {bytes.Length} bytes instead of {minimumLength}"
+            );
+        }
+        return bytes;
     }
 
     public virtual void RemoveV45filters() {

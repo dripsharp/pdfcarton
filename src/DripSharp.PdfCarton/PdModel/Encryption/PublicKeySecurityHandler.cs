@@ -43,12 +43,12 @@ public sealed class PublicKeySecurityHandler : SecurityHandler<PublicKeyProtecti
         }
         var defaultCryptFilterDictionary = encryption.DefaultCryptFilterDictionary;
         if (defaultCryptFilterDictionary != null && defaultCryptFilterDictionary.Length != 0) {
-            KeyLength = defaultCryptFilterDictionary.Length;
+            KeyLength = CheckKeyLength(defaultCryptFilterDictionary.Length, encryption.Version);
             IsDecryptMetadata = defaultCryptFilterDictionary.IsEncryptMetaData;
         } else {
             var encryptionLength = encryption.Length;
             if (encryptionLength != 0) {
-                KeyLength = encryptionLength;
+                KeyLength = CheckKeyLength(encryptionLength, encryption.Version);
                 IsDecryptMetadata = encryption.IsEncryptMetaData;
             }
         }
@@ -71,7 +71,9 @@ public sealed class PublicKeySecurityHandler : SecurityHandler<PublicKeyProtecti
             int recipientFieldsLength = 0;
             var extraInfo = new StringBuilder();
             for (int i = 0; i < array.Count; i++) {
-                var recipientFieldString = (COSString)array.GetObject(i);
+                if (array.GetObject(i) is not COSString recipientFieldString) {
+                    throw new IOException($"Element {i} of /Recipients is not a string");
+                }
                 var recipientBytes = recipientFieldString.GetBytes();
                 var data = new CmsEnvelopedData(recipientBytes);
                 var recipCertificatesIt = data.RecipientInfos.GetRecipients();
@@ -164,7 +166,17 @@ public sealed class PublicKeySecurityHandler : SecurityHandler<PublicKeyProtecti
             JavaCompat.ArrayCopy(mdResult, 0, EncryptionKey, 0, KeyLength / 8);
         } catch (CryptographicException e) {
             throw new IOException(null, e);
+        } catch (Exception e) when (e is not IOException && ExceptionFilters.CanHandle(e)) {
+            throw new IOException($"Error ({e.GetType().Name}) while preparing decryption", e);
         }
+    }
+
+    // The key is the start of a SHA-256 digest in version 5, and of a SHA-1 digest in others.
+    static int CheckKeyLength(int bits, int version) {
+        if (bits < 40 || bits > (version == 5 ? 256 : 160) || bits % 8 != 0) {
+            throw new IOException($"Unsupported encryption key length of {bits} bits");
+        }
+        return bits;
     }
 
     void AppendCertInfo(
