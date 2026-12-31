@@ -134,6 +134,11 @@ public static class PdfCartonSettings {
     /// in memory until the page ends, at a few hundred bytes per character, and a
     /// small file can repeat the same text any number of times.
     /// </summary>
+    /// <remarks>
+    /// Rendering counts only the characters that become part of the clipping path (text
+    /// rendering modes 4 to 7), since it keeps their outlines. Those may also have no more
+    /// than 5 million points together, or 5 for each character allowed if that is more.
+    /// </remarks>
     /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
     public static long? MaxPageCharacters {
         get => Get(ref maxPageCharacters);
@@ -200,6 +205,26 @@ public static class PdfCartonSettings {
             throw new PageLimitException(
                 FormattableString.Invariant(
                     $"Page has more than {limit} characters; raise {nameof(PdfCartonSettings)}.{nameof(MaxPageCharacters)} to allow it."
+                )
+            );
+        }
+    }
+
+    // An "a" of Helvetica has about 70 points, and a glyph of a Chinese font can have a few hundred, so
+    // a full page of text stays far below this. A point takes about 100 bytes at the end of the text.
+    const int ClipPointsPerCharacter = 5;
+
+    /// <summary>
+    /// Throws when the text that a page clips to has more characters, or more points in
+    /// their outlines, than allowed.
+    /// </summary>
+    internal static void CheckTextClip(long characters, long points) {
+        CheckPageCharacters(characters);
+        var limit = Math.Max(Interlocked.Read(ref maxPageCharacters), DefaultMaxPageCharacters);
+        if (points / ClipPointsPerCharacter >= limit) {
+            throw new PageLimitException(
+                FormattableString.Invariant(
+                    $"Text that the page clips to has {limit * ClipPointsPerCharacter} points or more; raise {nameof(PdfCartonSettings)}.{nameof(MaxPageCharacters)} to allow it."
                 )
             );
         }

@@ -68,6 +68,11 @@ public class PageDrawer : PDFGraphicsStreamEngine {
 
     IList<object> textClippings = null;
 
+    // Glyphs added to the clipping path on this page, and the points of their outlines.
+    long clipGlyphs;
+
+    long clipPoints;
+
     readonly IDictionary<PDFont, GlyphCache> glyphCaches;
 
     readonly TilingPaintFactory tilingPaintFactory;
@@ -139,6 +144,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
 
     public virtual void DrawPage(Graphics2D g, PDRectangle pageSize) {
         using var budget = PageBudget.Begin();
+        this.clipGlyphs = this.clipPoints = 0;
         this.graphics = g;
         this.xform = this.graphics.Transform;
         var m = new Matrix(this.xform);
@@ -375,6 +381,9 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                 }
             }
             if (renderingMode.IsClip()) {
+                // Kept until the text ends, and then by each graphics state saved with this clip.
+                this.clipPoints += path.TotalPoints;
+                PdfCartonSettings.CheckTextClip(++this.clipGlyphs, this.clipPoints);
                 this.textClippings.Add(glyph);
             }
         }

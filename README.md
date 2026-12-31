@@ -80,7 +80,7 @@ PdfCartonSettings.MaxPagePixels = 180_000_000;         // width x height of a re
 PdfCartonSettings.MaxDecodedStreamBytes = 100_000_000; // a compressed stream, once decoded
 PdfCartonSettings.MaxPages = 100_000;                  // pages in a PDF
 PdfCartonSettings.MaxPageTime = TimeSpan.FromMinutes(2); // rendering a page, or extracting its text
-PdfCartonSettings.MaxPageCharacters = 1_000_000;       // text extraction from a page
+PdfCartonSettings.MaxPageCharacters = 1_000_000;       // text extraction from a page, or text it clips to
 ```
 
 A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge image or page or with data that decompresses to thousands of times its size. It can also ask for years of work, with forms that each draw the next one ten times. Java PDFBox mostly allows this; PdfCarton does not:

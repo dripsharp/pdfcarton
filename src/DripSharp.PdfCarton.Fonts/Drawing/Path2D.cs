@@ -134,6 +134,8 @@ public class Path2D {
 
     internal int SegmentCount => typeCount;
 
+    internal int TotalPoints => coordinateCount / 2;
+
     // getBounds2D: the bounds of every point, control points included, as
     // Skia bounds a path; empty when a coordinate is not finite.
     public SKRect Bounds {

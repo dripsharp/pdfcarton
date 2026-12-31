@@ -1203,6 +1203,63 @@ public sealed class AttackFileTests {
         Assert.Equal(SKColors.Lime, page.GetPixel(20, 20));
     }
 
+    // The outline of each glyph is kept until the text ends, and copied then. At 1,000,000
+    // glyphs, the copies did not fit in 3 GB.
+    [Theory]
+    [InlineData(4, "")]
+    [InlineData(5, "")]
+    [InlineData(6, "")]
+    [InlineData(7, "")]
+    [InlineData(7, " ET")]
+    public void TextThatIsClippedToStaysWithinMemory(int mode, string end) {
+        var pdf = TextPage(
+            $"BT {mode} Tr /F 1 Tf ({string.Concat(Enumerable.Repeat("a", 1_000_000))}) Tj{end}"
+        );
+        Assert.InRange(pdf.Length, 1, 5000);
+
+        IOException? error = null;
+        var peak = PeakMemory(() => error = Assert.ThrowsAny<IOException>(() => Render(pdf)));
+
+        Assert.Contains("PdfCartonSettings.MaxPageCharacters", error!.Message);
+        Assert.InRange(peak, 0, 300 * Megabyte);
+    }
+
+    // The clips of saved states are kept too, so the characters of all text objects count.
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(3, false)]
+    [InlineData(4, true)]
+    [InlineData(5, true)]
+    [InlineData(6, true)]
+    [InlineData(7, true)]
+    public void TheCharactersAPageClipsToAreLimited(int mode, bool clips) {
+        var pdf = TextPage(
+            $"q BT {mode} Tr /F 9 Tf (abc de) Tj ET Q q BT {mode} Tr /F 9 Tf (fghi) Tj ET Q "
+                + "1 0 0 rg 0 0 100 100 re f"
+        );
+        try {
+            PdfCartonSettings.MaxPageCharacters = 10;
+            Assert.Equal(SKColors.Red, Render(pdf));
+            PdfCartonSettings.MaxPageCharacters = 9;
+            if (clips) {
+                var error = Assert.ThrowsAny<IOException>(() => Render(pdf));
+                Assert.StartsWith("Page has more than 9 characters", error.Message);
+            } else {
+                Assert.Equal(SKColors.Red, Render(pdf));
+            }
+            PdfCartonSettings.MaxPageCharacters = null;
+            Assert.Equal(SKColors.Red, Render(pdf));
+        } finally {
+            PdfCartonSettings.MaxPageCharacters = PdfCartonSettings.DefaultMaxPageCharacters;
+        }
+    }
+
+    static byte[] TextPage(string contents) => Pdf(
+        "/MediaBox[0 0 100 100]/Resources<</Font<</F<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>>>>>",
+        "4 0 R",
+        Stream("/Filter/FlateDecode", Compressed(Bytes(contents)))
+    );
+
     // One curl for less than each unit of the border: up to 3 GB from about 400 bytes.
     // A border without its cloud still paints the inside, as Java does for a cloud of intensity 0.
     [Theory]
