@@ -38,6 +38,9 @@ namespace CoreJ2K.Icc
         private static readonly int GREEN;
         private static readonly int BLUE;
 
+        // Enough for samples of 16 bits.
+        private const int MaxSmallTable = 1 << 16;
+
         // ICCProfiles.
         internal RestrictedICCProfile? ricc = null;
         internal ICCProfile? icc = null;
@@ -87,13 +90,20 @@ namespace CoreJ2K.Icc
             initialize();
 
             iccp = GetICCProfile(csMap);
+
+            // A sample can have up to 31 bits, whatever the size of the file. Tables for all its
+            // values are kept only if they are small or have no more entries than the image has pixels.
+            var entries = 1L;
+            foreach (var maxValue in maxValueArray)
+                entries = Math.Max(entries, maxValue + 1L);
+            var keepTables = entries <= Math.Max(MaxSmallTable, (long)src.ImgWidth * src.ImgHeight);
             if (ncomps == 1)
             {
-                xform = new MonochromeTransformTosRGB(iccp, maxValueArray[0], shiftValueArray[0]);
+                xform = new MonochromeTransformTosRGB(iccp, maxValueArray[0], shiftValueArray[0], keepTables);
             }
             else
             {
-                xform = new MatrixBasedTransformTosRGB(iccp, maxValueArray, shiftValueArray);
+                xform = new MatrixBasedTransformTosRGB(iccp, maxValueArray, shiftValueArray, keepTables);
             }
         }
 
@@ -196,6 +206,8 @@ namespace CoreJ2K.Icc
         /// <seealso cref="GetInternCompData" />
         public override DataBlk GetCompData(DataBlk outblk, int c)
         {
+            // A small file can have many samples, which are computed one by one without the tables.
+            global::DripSharp.PdfCarton.PageBudget.Check();
 
             try
             {

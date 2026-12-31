@@ -26,16 +26,14 @@ namespace CoreJ2K.Icc.Lut
 
         internal double dfE = -1;
 
-        public LookUpTableFPGamma(Tags_ICCCurveType curve, int dwNumInput) : base(curve, dwNumInput)
+        public LookUpTableFPGamma(Tags_ICCCurveType curve, int maxInput) : base(curve, maxInput)
         {
 
             // Gamma exponent for inverse transformation
             dfE = Tags_ICCCurveType.CurveGammaToDouble(curve.entry(0));
-            for (var i = 0; i < dwNumInput; i++)
-            {
-                lut[i] = (float)Math.Pow((double)i / (dwNumInput - 1), dfE);
-            }
         }
+
+        protected override float Compute(int index) => (float)Math.Pow((double)index / maxInput, dfE);
 
         /// <summary> Create an abbreviated string representation of a 16 bit lut.</summary>
         /// <returns> the lut as a String
@@ -45,7 +43,7 @@ namespace CoreJ2K.Icc.Lut
             var rep = new System.Text.StringBuilder("[LookUpTableGamma ");
             //int row, col;
             rep.Append($"dfe= {dfE}");
-            rep.Append($", nentries= {lut.Length}");
+            rep.Append($", nentries= {maxInput + 1L}");
             return rep.Append("]").ToString();
         }
     }

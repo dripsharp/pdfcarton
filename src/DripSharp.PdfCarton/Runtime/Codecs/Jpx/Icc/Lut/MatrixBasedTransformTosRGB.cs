@@ -137,7 +137,9 @@ namespace CoreJ2K.Icc.Lut
         /// </param>
         /// <param name="dwMaxRows">number of rows to transform
         /// </param>
-        public MatrixBasedTransformTosRGB(RestrictedICCProfile ricc, int[] dwMaxValue, int[] dwShiftValue)
+        /// <param name="keepTables">whether to keep tables with an entry for each possible sample
+        /// </param>
+        public MatrixBasedTransformTosRGB(RestrictedICCProfile ricc, int[] dwMaxValue, int[] dwShiftValue, bool keepTables)
         {
 
             // Assure the proper type profile for this xform.
@@ -151,14 +153,14 @@ namespace CoreJ2K.Icc.Lut
             // Create the LUTFP from the input profile.
             for (c = 0; c < 3; ++c)
             {
-                fLut[c] = LookUpTableFP.createInstance(ricc.trc[c], dwMaxValue[c] + 1);
+                fLut[c] = LookUpTableFP.createInstance(ricc.trc[c], dwMaxValue[c], keepTables);
             }
 
             // Create the Input linear to PCS matrix
             matrix = createMatrix(ricc, dwMaxValue); // Create and matrix from the ICC profile.
 
             // Create the final LUT32
-            lut = LookUpTable32LinearSRGBtoSRGB.createInstance(dwMaxValue[0], dwMaxValue[0], ksRGBShadowCutoff, ksRGBShadowSlope, ksRGBScaleAfterExp, ksRGBExponent, ksRGBReduceAfterExp);
+            lut = LookUpTable32LinearSRGBtoSRGB.createInstance(dwMaxValue[0], dwMaxValue[0], ksRGBShadowCutoff, ksRGBShadowSlope, ksRGBScaleAfterExp, ksRGBExponent, ksRGBReduceAfterExp, keepTables);
         }
 
 
@@ -252,10 +254,9 @@ namespace CoreJ2K.Icc.Lut
             var ro = output[RED];
             var go = output[GREEN];
             var bo = output[BLUE];
-            var lut32 = lut.lut;
 
             double r, g, b;
-            int val, index = 0;
+            var index = 0;
             for (var y = 0; y < inb[0].h; ++y)
             {
                 var end = index + inb[0].w;
@@ -267,33 +268,12 @@ namespace CoreJ2K.Icc.Lut
                     b = ba[index];
 
                     // Apply the matrix to the intermediate floating point data in order to index the 
-                    // final LUT.
-                    val = (int)(matrix[M00] * r + matrix[M01] * g + matrix[M02] * b + 0.5);
-                    // Clip the calculated value if necessary..
-                    if (val < 0)
-                        ro[index] = lut32[0];
-                    else if (val >= lut32.Length)
-                        ro[index] = lut32[lut32.Length - 1];
-                    else
-                        ro[index] = lut32[val];
+                    // final LUT, which clips the value if necessary.
+                    ro[index] = lut.Convert(matrix[M00] * r + matrix[M01] * g + matrix[M02] * b);
 
-                    val = (int)(matrix[M10] * r + matrix[M11] * g + matrix[M12] * b + 0.5);
-                    // Clip the calculated value if necessary..
-                    if (val < 0)
-                        go[index] = lut32[0];
-                    else if (val >= lut32.Length)
-                        go[index] = lut32[lut32.Length - 1];
-                    else
-                        go[index] = lut32[val];
+                    go[index] = lut.Convert(matrix[M10] * r + matrix[M11] * g + matrix[M12] * b);
 
-                    val = (int)(matrix[M20] * r + matrix[M21] * g + matrix[M22] * b + 0.5);
-                    // Clip the calculated value if necessary..
-                    if (val < 0)
-                        bo[index] = lut32[0];
-                    else if (val >= lut32.Length)
-                        bo[index] = lut32[lut32.Length - 1];
-                    else
-                        bo[index] = lut32[val];
+                    bo[index] = lut.Convert(matrix[M20] * r + matrix[M21] * g + matrix[M22] * b);
 
                     index++;
                 }
@@ -354,10 +334,8 @@ namespace CoreJ2K.Icc.Lut
                 standardizeMatrixLineThroughLut(inb[c], fBuf[c], dwMaxValue[c], fLut[c]);
             }
 
-            var lut32 = lut.lut;
-
             // For each row and column 
-            int index = 0, val;
+            var index = 0;
             for (var y = 0; y < inb[0].h; ++y)
             {
                 var end = index + inb[0].w;
@@ -366,33 +344,12 @@ namespace CoreJ2K.Icc.Lut
                     // Calculate the rgb pixel indices for this row / column
 
                     // Apply the matrix to the intermediate floating point data inorder to index the 
-                    // final LUT.
-                    val = (int)(matrix[M00] * fBuf[RED][index] + matrix[M01] * fBuf[GREEN][index] + matrix[M02] * fBuf[BLUE][index] + 0.5);
-                    // Clip the calculated value if necessary..
-                    if (val < 0)
-                        output[0][index] = lut32[0];
-                    else if (val >= lut32.Length)
-                        output[0][index] = lut32[lut32.Length - 1];
-                    else
-                        output[0][index] = lut32[val];
+                    // final LUT, which clips the value if necessary.
+                    output[0][index] = lut.Convert(matrix[M00] * fBuf[RED][index] + matrix[M01] * fBuf[GREEN][index] + matrix[M02] * fBuf[BLUE][index]);
 
-                    val = (int)(matrix[M10] * fBuf[RED][index] + matrix[M11] * fBuf[GREEN][index] + matrix[M12] * fBuf[BLUE][index] + 0.5);
-                    // Clip the calculated value if necessary..
-                    if (val < 0)
-                        output[1][index] = lut32[0];
-                    else if (val >= lut32.Length)
-                        output[1][index] = lut32[lut32.Length - 1];
-                    else
-                        output[1][index] = lut32[val];
+                    output[1][index] = lut.Convert(matrix[M10] * fBuf[RED][index] + matrix[M11] * fBuf[GREEN][index] + matrix[M12] * fBuf[BLUE][index]);
 
-                    val = (int)(matrix[M20] * fBuf[RED][index] + matrix[M21] * fBuf[GREEN][index] + matrix[M22] * fBuf[BLUE][index] + 0.5);
-                    // Clip the calculated value if necessary..
-                    if (val < 0)
-                        output[2][index] = lut32[0];
-                    else if (val >= lut32.Length)
-                        output[2][index] = lut32[lut32.Length - 1];
-                    else
-                        output[2][index] = lut32[val];
+                    output[2][index] = lut.Convert(matrix[M20] * fBuf[RED][index] + matrix[M21] * fBuf[GREEN][index] + matrix[M22] * fBuf[BLUE][index]);
 
                     index++;
                 }
@@ -403,7 +360,6 @@ namespace CoreJ2K.Icc.Lut
         {
             int wTemp, j = 0;
             var inputData = (int[])inb.Data; // input pixel reference
-            var lutFP = lut.lut;
             for (var y = inb.uly; y < inb.uly + inb.h; ++y)
             {
                 for (var x = inb.ulx; x < inb.ulx + inb.w; ++x)
@@ -415,7 +371,7 @@ namespace CoreJ2K.Icc.Lut
                         wTemp = 0;
                     else
                         wTemp = inputData[i];
-                    output[j++] = lutFP[wTemp];
+                    output[j++] = lut[wTemp];
                 }
             }
         }
@@ -426,7 +382,6 @@ namespace CoreJ2K.Icc.Lut
             var j = 0;
             float wTemp;
             var inputData = (float[])inb.Data!; // input pixel reference
-            var lutFP = lut.lut;
 
             for (var y = inb.uly; y < inb.uly + inb.h; ++y)
             {
@@ -439,7 +394,7 @@ namespace CoreJ2K.Icc.Lut
                         wTemp = 0;
                     else
                         wTemp = inputData[i];
-                    output[j++] = lutFP[(int)wTemp];
+                    output[j++] = lut[(int)wTemp];
                 }
             }
         }

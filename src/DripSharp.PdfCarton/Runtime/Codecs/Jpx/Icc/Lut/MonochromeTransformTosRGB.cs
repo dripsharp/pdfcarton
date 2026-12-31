@@ -46,8 +46,9 @@ namespace CoreJ2K.Icc.Lut
         /// <summary>Transform parameter. </summary>
         public const double ksRGB8ReduceAfterExp = 14.025;
 
-        private readonly short[]? lut = null;
+        private readonly short[]? lut = null; // Null if each value is computed when it is used.
         private readonly int dwInputMaxValue = 0;
+        private readonly int dwInputShiftValue;
         private readonly LookUpTableFP? fLut = null;
 
 
@@ -70,7 +71,7 @@ namespace CoreJ2K.Icc.Lut
             body.Append(Environment.NewLine).Append("dwInputMaxValue= ").Append(Convert.ToString(dwInputMaxValue));
 
             // Print the LinearSRGBtoSRGB lut.
-            body.Append(Environment.NewLine).Append($"[lut = [short[{lut.Length}]]]");
+            body.Append(Environment.NewLine).Append($"[lut = [short[{lut?.Length ?? 0}]]]");
 
             // Print the FP luts.
             body.Append(Environment.NewLine).Append($"fLut=  {fLut}");
@@ -88,28 +89,49 @@ namespace CoreJ2K.Icc.Lut
         /// </param>
         /// <param name="dwInputShiftValue">value used to shift samples to positive
         /// </param>
-        public MonochromeTransformTosRGB(RestrictedICCProfile ricc, int dwInputMaxValue, int dwInputShiftValue)
+        /// <param name="keepTables">whether to keep tables with an entry for each possible sample
+        /// </param>
+        public MonochromeTransformTosRGB(RestrictedICCProfile ricc, int dwInputMaxValue, int dwInputShiftValue, bool keepTables)
         {
 
             if (ricc.Type != RestrictedICCProfile.kMonochromeInput)
                 throw new ArgumentException("MonochromeTransformTosRGB: wrong type ICCProfile supplied");
 
             this.dwInputMaxValue = dwInputMaxValue;
+            this.dwInputShiftValue = dwInputShiftValue;
+            fLut = LookUpTableFP.createInstance(ricc.trc[ICCProfile.GRAY], dwInputMaxValue, keepTables);
+            if (!keepTables)
+                return;
             lut = new short[dwInputMaxValue + 1];
-            fLut = LookUpTableFP.createInstance(ricc.trc[ICCProfile.GRAY], dwInputMaxValue + 1);
 
             // First calculate the value for the shadow region
             int i;
-            for (i = 0; ((i <= dwInputMaxValue) && (fLut.lut[i] <= ksRGBShadowCutoff)); i++)
+            for (i = 0; ((i <= dwInputMaxValue) && (fLut[i] <= ksRGBShadowCutoff)); i++)
             {
-                lut[i] = (short)(Math.Floor(ksRGB8ShadowSlope * fLut.lut[i] + 0.5) - dwInputShiftValue);
+                lut[i] = Shadow(fLut[i]);
             }
 
             // Now calculate the rest   
             for (; i <= dwInputMaxValue; i++)
             {
-                lut[i] = (short)(Math.Floor(ksRGB8ScaleAfterExp * Math.Pow(fLut.lut[i], ksRGBExponent) - ksRGB8ReduceAfterExp + 0.5) - dwInputShiftValue);
+                lut[i] = AfterShadow(fLut[i]);
             }
+        }
+
+        private short Shadow(float value) =>
+            (short)(Math.Floor(ksRGB8ShadowSlope * value + 0.5) - dwInputShiftValue);
+
+        private short AfterShadow(float value) =>
+            (short)(Math.Floor(ksRGB8ScaleAfterExp * Math.Pow(value, ksRGBExponent) - ksRGB8ReduceAfterExp + 0.5) - dwInputShiftValue);
+
+        private short Map(int sample)
+        {
+            if (lut != null)
+                return lut[sample];
+            // As in the lut, a falling curve does not use the formula of the shadow region. Only one that
+            // starts there, leaves it and comes back differs: here it uses that formula again.
+            var value = fLut[sample];
+            return value <= ksRGBShadowCutoff && fLut[0] <= ksRGBShadowCutoff ? Shadow(value) : AfterShadow(value);
         }
 
         /// <summary> Populate the output block by looking up the values in the lut, using the input
@@ -150,7 +172,7 @@ namespace CoreJ2K.Icc.Lut
                     j = 0;
                 else if (j > dwInputMaxValue)
                     j = dwInputMaxValue;
-                output[i] = lut[j];
+                output[i] = Map(j);
             }
         }
 
@@ -193,7 +215,7 @@ namespace CoreJ2K.Icc.Lut
                     j = 0;
                 else if (j > dwInputMaxValue)
                     j = dwInputMaxValue;
-                output[i] = lut[j];
+                output[i] = Map(j);
             }
         }
     }
