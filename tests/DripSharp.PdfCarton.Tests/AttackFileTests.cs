@@ -1156,6 +1156,53 @@ public sealed class AttackFileTests {
         };
     }
 
+    // Each patch has 512 triangles, so to keep those of all the patches takes more than 700 MB.
+    [Theory]
+    [InlineData(6)]
+    [InlineData(7)]
+    public void PatchMeshesStayWithinMemory(int type) {
+        byte[] outline = [
+            .. (byte[])[0, 0, 60, 85, 60, 170, 0, 255, 85, 195, 170, 195],
+            .. (byte[])[255, 255, 195, 170, 195, 85, 255, 0, 170, 60, 85, 60],
+        ];
+        byte[] inside = type == 7 ? [85, 85, 85, 170, 170, 170, 170, 85] : [];
+        byte[] Patch(params byte[] color) => [
+            0,
+            .. outline,
+            .. inside,
+            .. color,
+            .. color,
+            .. color,
+            .. color,
+        ];
+        byte[] patches = [
+            .. Enumerable.Repeat(Patch(255, 0, 0), 5000).SelectMany(patch => patch),
+            .. Patch(0, 0, 255),
+        ];
+        var pdf = Pdf(
+            "/MediaBox[0 0 100 100]/Resources<</Shading<</S 5 0 R>>>>",
+            "4 0 R",
+            Stream("", Bytes("0 1 0 rg 0 0 100 100 re f /S sh")),
+            Stream(
+                $"/ShadingType {type}/ColorSpace/DeviceRGB/BitsPerCoordinate 8/BitsPerComponent 8"
+                    + "/BitsPerFlag 8/Decode[40 60 40 60 0 1 0 1 0 1]/Filter/FlateDecode",
+                Compressed(patches)
+            )
+        );
+        Assert.InRange(pdf.Length, 1, 3000);
+
+        using var page = new SKBitmap(100, 100);
+        var peak = PeakMemory(() => {
+            using var rendered = RenderPage(pdf);
+            rendered.CopyTo(page);
+        });
+
+        Assert.InRange(peak, 0, 300 * Megabyte);
+        // The last patch is on top, and the page around the mesh is drawn.
+        Assert.Equal(SKColors.Blue, page.GetPixel(50, 50));
+        Assert.Equal(SKColors.Lime, page.GetPixel(20, 20));
+    }
+
     // One curl for less than each unit of the border: up to 3 GB from about 400 bytes.
     // A border without its cloud still paints the inside, as Java does for a cloud of intensity 0.
     [Theory]

@@ -14,7 +14,10 @@ using SkiaSharp;
 namespace DripSharp.PdfCarton.PdModel.Graphics.Shading;
 
 abstract class PatchMeshesShadingContext : TriangleBasedShadingContext {
-    IList<Patch> patchList = null;
+    // Read as they are drawn, never kept.
+    readonly IEnumerable<Patch> patches;
+
+    bool isDataEmpty = true;
 
     protected internal PatchMeshesShadingContext(
         PDMeshBasedShadingType shading,
@@ -25,7 +28,7 @@ abstract class PatchMeshesShadingContext : TriangleBasedShadingContext {
         int controlPoints
     )
         : base(shading, colorModel, xform, matrix) {
-        this.patchList = shading.CollectPatches(xform, matrix, controlPoints);
+        this.patches = shading.ReadPatches(xform, matrix, controlPoints);
         CreatePixelTable(deviceBounds);
     }
 
@@ -39,17 +42,12 @@ abstract class PatchMeshesShadingContext : TriangleBasedShadingContext {
         for (int i = 0; i < deviceBounds.Width + 1; i++) {
             JavaCompat.Fill(array[i], initialValue);
         }
-        foreach (var it in this.patchList) {
-            PageBudget.Check();
+        foreach (var it in this.patches) {
+            this.isDataEmpty = false;
             CalcPixelTable(it.ListOfTriangles, array, deviceBounds);
         }
         return array;
     }
 
-    public override void Dispose() {
-        this.patchList = null;
-        base.Dispose();
-    }
-
-    protected internal override bool IsDataEmpty => this.patchList.Count == 0;
+    protected internal override bool IsDataEmpty => this.isDataEmpty;
 }

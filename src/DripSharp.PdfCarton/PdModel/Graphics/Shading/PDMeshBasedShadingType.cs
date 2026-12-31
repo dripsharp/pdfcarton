@@ -24,10 +24,14 @@ public abstract class PDMeshBasedShadingType : PDShadingType4 {
 
     internal PDMeshBasedShadingType(COSDictionary shadingDictionary) : base(shadingDictionary) { }
 
-    internal IList<Patch> CollectPatches(SKMatrix xform, Matrix matrix, int controlPoints) {
+    /// <summary>
+    /// Reads the patches one at a time. Each has up to 512 triangles, about 150 KB, for a few
+    /// bytes of data, so a caller must not keep them.
+    /// </summary>
+    internal IEnumerable<Patch> ReadPatches(SKMatrix xform, Matrix matrix, int controlPoints) {
         var dict = COSObject;
         if (dict is not COSStream) {
-            return Array.Empty<Patch>();
+            yield break;
         }
         var rangeX = GetDecodeForParameter(0);
         var rangeY = GetDecodeForParameter(1);
@@ -36,7 +40,7 @@ public abstract class PDMeshBasedShadingType : PDShadingType4 {
             || JavaCompat.CompareFloat(rangeX.Min, rangeX.Max) == 0
             || JavaCompat.CompareFloat(rangeY.Min, rangeY.Max) == 0
         ) {
-            return Array.Empty<Patch>();
+            yield break;
         }
         var bitsPerFlag = BitsPerFlag;
         // Without any bits the end of the data is never reached.
@@ -50,7 +54,6 @@ public abstract class PDMeshBasedShadingType : PDShadingType4 {
                 throw new IOException("Range missing in shading /Decode entry");
             }
         }
-        IList<Patch> list = new List<Patch>();
         var maxSrcCoord = JavaCompat.NumberLongValue(Math.Pow(2, BitsPerCoordinate)) - 1;
         var maxSrcColor = JavaCompat.NumberLongValue(Math.Pow(2, BitsPerComponent)) - 1;
         using (Stream imageStream = ((COSStream)dict).CreateInputStream())
@@ -62,57 +65,55 @@ public abstract class PDMeshBasedShadingType : PDShadingType4 {
                 flag = (byte)(mciis.ReadBits(bitsPerFlag) & 3);
             } catch (EndOfStreamException ex) {
                 LOG.LogError("{Ex}", ex);
-                return list;
+                yield break;
             }
-            bool eof = false;
-            while (!eof) {
+            while (true) {
                 PageBudget.Check();
+                var isFree = flag == 0;
+                var current = ReadPatch(
+                    mciis,
+                    isFree,
+                    implicitEdge,
+                    implicitCornerColor,
+                    maxSrcCoord,
+                    maxSrcColor,
+                    rangeX,
+                    rangeY,
+                    colRange,
+                    matrix,
+                    xform,
+                    controlPoints
+                );
+                if (current == null) {
+                    yield break;
+                }
+                yield return current;
                 try {
-                    var isFree = flag == 0;
-                    var current = ReadPatch(
-                        mciis,
-                        isFree,
-                        implicitEdge,
-                        implicitCornerColor,
-                        maxSrcCoord,
-                        maxSrcColor,
-                        rangeX,
-                        rangeY,
-                        colRange,
-                        matrix,
-                        xform,
-                        controlPoints
-                    );
-                    if (current == null) {
-                        break;
-                    }
-                    list.Add(current);
                     flag = (byte)(mciis.ReadBits(bitsPerFlag) & 3);
-                    switch (flag) {
-                        case (byte)0:
-                            break;
-                        case (byte)1:
-                            implicitEdge = current.GetFlag1Edge();
-                            implicitCornerColor = current.GetFlag1Color();
-                            break;
-                        case (byte)2:
-                            implicitEdge = current.GetFlag2Edge();
-                            implicitCornerColor = current.GetFlag2Color();
-                            break;
-                        case (byte)3:
-                            implicitEdge = current.GetFlag3Edge();
-                            implicitCornerColor = current.GetFlag3Color();
-                            break;
-                        default:
-                            LOG.LogWarning("bad flag: {Flag}", (sbyte)flag);
-                            break;
-                    }
                 } catch (EndOfStreamException) {
-                    eof = true;
+                    yield break;
+                }
+                switch (flag) {
+                    case (byte)0:
+                        break;
+                    case (byte)1:
+                        implicitEdge = current.GetFlag1Edge();
+                        implicitCornerColor = current.GetFlag1Color();
+                        break;
+                    case (byte)2:
+                        implicitEdge = current.GetFlag2Edge();
+                        implicitCornerColor = current.GetFlag2Color();
+                        break;
+                    case (byte)3:
+                        implicitEdge = current.GetFlag3Edge();
+                        implicitCornerColor = current.GetFlag3Color();
+                        break;
+                    default:
+                        LOG.LogWarning("bad flag: {Flag}", (sbyte)flag);
+                        break;
                 }
             }
         }
-        return list;
     }
 
     internal virtual Patch ReadPatch(
@@ -178,7 +179,7 @@ public abstract class PDMeshBasedShadingType : PDShadingType4 {
 
     internal virtual SKRect GetBounds(SKMatrix xform, Matrix matrix, int controlPoints) {
         SKRect bounds = default;
-        foreach (var patch in CollectPatches(xform, matrix, controlPoints)) {
+        foreach (var patch in ReadPatches(xform, matrix, controlPoints)) {
             foreach (var shadedTriangle in patch.ListOfTriangles) {
                 if (bounds == default) {
                     bounds = DrawingHelpers.Rectangle(
