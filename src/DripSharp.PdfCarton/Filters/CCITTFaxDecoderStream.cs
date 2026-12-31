@@ -22,6 +22,9 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
     // The longest array that .NET allows.
     internal const int LongestArray = 0x7FFFFFC7;
 
+    // The changes of the row above are searched in blocks of this many. It is even.
+    const int BlockLength = 64;
+
     readonly int columns = default;
 
     readonly byte[] decodedRow = null;
@@ -49,6 +52,10 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
     int changesCurrentRowCount = default;
 
     int lastChangingElement;
+
+    // For each block of the row above but the first: the greatest change from its start to the end
+    // of the row, first of those with an even index, then of those with an odd one.
+    int[] greatestChanges = [];
 
     internal CCITTFaxDecoderStream(
         Stream stream,
@@ -150,6 +157,7 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
         var tmp = this.changesCurrentRow;
         this.changesCurrentRow = this.changesReferenceRow;
         this.changesReferenceRow = tmp;
+        FindGreatestChanges();
         bool white = true;
         int index = 0;
         this.changesCurrentRowCount = 0;
@@ -201,6 +209,34 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
         }
     }
 
+    // The changes of a damaged row need not be in order, so the last one is not always the greatest.
+    void FindGreatestChanges() {
+        var count = this.changesReferenceRowCount;
+        if (count <= BlockLength) {
+            return;
+        }
+        var length = ((count - 1) / BlockLength + 1) * 2;
+        if (this.greatestChanges.Length < length) {
+            this.greatestChanges = new int[Math.Max(length, this.greatestChanges.Length * 2)];
+        }
+        var even = int.MinValue;
+        var odd = int.MinValue;
+        for (var i = count - 1; i >= BlockLength; i--) {
+            if ((i & 1) == 0) {
+                even = Math.Max(even, this.changesReferenceRow[i]);
+            } else {
+                odd = Math.Max(odd, this.changesReferenceRow[i]);
+            }
+            if (i % BlockLength == 0) {
+                this.greatestChanges[i / BlockLength * 2] = even;
+                this.greatestChanges[i / BlockLength * 2 + 1] = odd;
+            }
+        }
+    }
+
+    // A search that finds a change starts the next one near it, so all of these together take time
+    // linear in the codes. One that finds none must not go through the rest of the row, because
+    // every code can start the same search again.
     int GetNextChangingElement(int a0, bool white) {
         var start = (this.lastChangingElement & -2) + (white ? 0 : 1);
         if (start > 2) {
@@ -213,6 +249,13 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
             if (a0 < this.changesReferenceRow[i]) {
                 this.lastChangingElement = i;
                 return i;
+            }
+            var next = i + 2;
+            if (next % BlockLength < 2
+                && next < this.changesReferenceRowCount
+                && a0 >= this.greatestChanges[next / BlockLength * 2 + (next & 1)]
+            ) {
+                return -1;
             }
         }
         return -1;
