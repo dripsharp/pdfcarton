@@ -27,6 +27,10 @@ class TilingPaintFactory {
     readonly IDictionary<TilingPaintParameter, JavaWeakReference<IPaint>> weakCache =
         new JavaWeakHashMap<TilingPaintParameter, JavaWeakReference<IPaint>>();
 
+    // Patterns whose contents are over a limit. Every glyph painted with one asks for it, and each
+    // time the contents would be decoded up to the limit.
+    readonly HashSet<COSDictionary> leftOut = new HashSet<COSDictionary>();
+
     internal TilingPaintFactory(PageDrawer drawer) {
         this.drawer = drawer;
     }
@@ -38,6 +42,9 @@ class TilingPaintFactory {
         PDColor color,
         SKMatrix xform
     ) {
+        if (this.leftOut.Contains(pattern.COSObject)) {
+            return null;
+        }
         IPaint paint = null;
         var tilingPaintParameter = new TilingPaintParameter(
             this.drawer.InitialMatrix,
@@ -53,7 +60,10 @@ class TilingPaintFactory {
         if (paint == null) {
             var created = new TilingPaint(this.drawer, pattern, colorSpace, color, xform);
             if (created.IsLeftOut) {
-                // Not kept: it can fit where fewer cells are open.
+                if (created.AreContentsLeftOut) {
+                    this.leftOut.Add(pattern.COSObject);
+                }
+                // A cell that is too large is not kept: it can fit where fewer cells are open.
                 return null;
             }
             paint = created;

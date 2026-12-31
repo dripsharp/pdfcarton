@@ -61,8 +61,11 @@ class TilingPaint : IPaint {
         }
     }
 
-    /// <summary>The cell is over a limit, so there is nothing to paint with.</summary>
+    /// <summary>The cell or its contents are over a limit, so there is nothing to paint with.</summary>
     internal bool IsLeftOut => this.paint == null;
+
+    /// <summary>The contents are over a limit, and would be again.</summary>
+    internal bool AreContentsLeftOut { get; private set; }
 
     public virtual IPaintContext CreateContext(
         ColorModel cm,
@@ -121,6 +124,12 @@ class TilingPaint : IPaint {
                 xScale,
                 yScale
             );
+        } catch (IOException e)
+            when (e is LimitExceededException || e.InnerException is LimitExceededException) {
+            // What the contents draw is checked by their own operators, so this is their stream.
+            LOG.LogWarning(e, "Tiling pattern is left out: {Message}", e.Message);
+            this.AreContentsLeftOut = true;
+            return null;
         } finally {
             drawer.CloseTilingCell(pixels);
         }

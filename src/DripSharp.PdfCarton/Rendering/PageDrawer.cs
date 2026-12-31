@@ -69,7 +69,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
 
     object initialClip = null;
 
-    IList<object> textClippings = null;
+    IList<object> textClippings = new List<object>();
 
     // Glyphs added to the clipping path on this page, and the points of their outlines.
     long clipGlyphs;
@@ -214,11 +214,21 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         this.initialClip = null;
         var savedFlipTG = this.flipTG;
         this.flipTG = true;
+        var savedTextClippings = this.textClippings;
+        this.textClippings = new List<object>();
+        var savedHiddenOCGCount = this.nestedHiddenOCGCount;
+        var savedGroups = this.transparencyGroupStack.Count;
         try {
             SetRenderingHints();
             ProcessTilingPattern(pattern, color, colorSpace, patternMatrix);
         } finally {
-            // The page can go on without the pattern.
+            // The page can go on without the pattern. Its contents can also end inside text or
+            // hidden content, or have a group that failed.
+            while (this.transparencyGroupStack.Count > savedGroups) {
+                this.transparencyGroupStack.Pop();
+            }
+            this.nestedHiddenOCGCount = savedHiddenOCGCount;
+            this.textClippings = savedTextClippings;
             this.flipTG = savedFlipTG;
             this.graphics = savedGraphics;
             this.linePath = savedLinePath;
