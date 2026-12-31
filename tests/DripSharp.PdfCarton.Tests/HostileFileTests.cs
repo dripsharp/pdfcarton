@@ -2258,6 +2258,110 @@ public sealed class HostileFileTests : IDisposable {
         );
     }
 
+    // For each field of the second file, all fields of the first were read again.
+    [Theory]
+    [InlineData("fields")]
+    [InlineData("fields of one parent")]
+    [InlineData("parents that share their kids")]
+    public void FormsWithManyFieldsAreMergedInLinearTime(string attack) {
+        const int count = 16_000;
+        var pdf = attack switch {
+            "fields" => FormFile(Fields(count, "")),
+            "fields of one parent" => FormFile(
+                $"{Fields(count / 2, "")}<</T(p)/Kids[{Fields(count / 2, "")}]>>"
+            ),
+            _ => FormFile(Fields(count / 16, "/Kids 5 0 R"), Bytes($"[{Fields(count / 16, "")}]")),
+        };
+
+        Within(
+            Seconds,
+            () => {
+                using var merged = Merge(pdf, pdf);
+                var names = merged.DocumentCatalog.AcroForm.Fields
+                    .Select(field => field.PartialName)
+                    .ToList();
+                Assert.Equal(names.Count, names.Distinct().Count());
+                Assert.Equal(
+                    names.Count / 2,
+                    names.Count(name => name.StartsWith("dummyFieldName", StringComparison.Ordinal))
+                );
+            }
+        );
+    }
+
+    // The full names of the nested fields are 600 million characters together.
+    [Fact]
+    public void MergingFormsDoesNotBuildTheLongNamesOfNestedFields() {
+        const int depth = 200;
+        var nested = FormFile(
+            "6 0 R",
+            [
+                Bytes($"({Repeat("n", 30_000)})"),
+                .. Enumerable
+                    .Range(1, depth)
+                    .Select(i => Bytes($"<</FT/Tx/T 5 0 R{(i < depth ? $"/Kids[{i + 6} 0 R]" : "")}>>")),
+            ]
+        );
+
+        Within(
+            Seconds,
+            () => {
+                using var merged = Merge(nested, FormFile(Fields(500, "")));
+                Assert.Equal(501, merged.DocumentCatalog.AcroForm.Fields.Count);
+            }
+        );
+    }
+
+    // A nested field can have the full name of a top field if a name has a period or is missing.
+    [Theory]
+    [InlineData("<</FT/Tx/T(a)>>", "<</FT/Tx/T(a)>><</FT/Tx/T(b)>>", "a|dummyFieldName1|b")]
+    [InlineData("<</FT/Tx/T(b)>>", "<</FT/Tx/T(a)>><</FT/Tx/T(a)>>", "b|a|dummyFieldName1")]
+    [InlineData(
+        "<</T(a)/Kids[<</FT/Tx/T(b)>>]>>",
+        "<</FT/Tx/T(b)>><</FT/Tx/T(a.b)>>",
+        "a|b|dummyFieldName1"
+    )]
+    [InlineData(
+        "<</Kids[<</FT/Tx/T(b)>>]>>",
+        "<</FT/Tx/T(b)>><</FT/Tx>>",
+        "|dummyFieldName1|dummyFieldName2"
+    )]
+    [InlineData(
+        "<</T(a)/Kids[<</FT/Tx/T()>>]>>",
+        "<</FT/Tx/T(a.)>><</FT/Tx/T()>>",
+        "a|dummyFieldName1|"
+    )]
+    [InlineData(
+        "<</T(p)/Kids[<</FT/Tx/T(dummyFieldName7)>>]>>",
+        "<</FT/Tx/T(p)>>",
+        "p|dummyFieldName8"
+    )]
+    [InlineData(
+        "<</FT/Tx/T(a)>>",
+        "<</FT/Tx/T(a)>><</FT/Tx/T(dummyFieldName1)>>",
+        "a|dummyFieldName1|dummyFieldName2"
+    )]
+    [InlineData(
+        "<</FT/Tx/T(b)>>",
+        "<</T(a)/Kids[<</FT/Tx/T(b)>>]>><</FT/Tx/T(a.b)>>",
+        "b|a|dummyFieldName1"
+    )]
+    [InlineData("<</T(a)>>", "<</FT/Tx/T(a)>>", "a")]
+    public void MergedFormsRenameOnlyFieldsWhoseFullNameIsUsed(
+        string first,
+        string second,
+        string expected
+    ) {
+        using var merged = Merge(FormFile(first), FormFile(second));
+        Assert.Equal(
+            expected,
+            string.Join(
+                '|',
+                merged.DocumentCatalog.AcroForm.Fields.Select(field => field.PartialName)
+            )
+        );
+    }
+
     // The default fixup rebuilds the fields and generates their appearances, with no page to limit it.
     [Theory]
     [InlineData("/DA(/Helv 9 Tf 0 g)")]
@@ -2383,6 +2487,28 @@ public sealed class HostileFileTests : IDisposable {
             .OfType<COSString>()
             .Select(text => text.String),
     ];
+
+    static string Fields(int count, string entries) =>
+        string.Concat(Enumerable.Range(0, count).Select(i => $"<</FT/Tx/T(f{i}){entries}>>"));
+
+    static byte[] FormFile(string fields, params byte[][] objects) => Numbered([
+        Bytes("<</Type/Catalog/Pages 2 0 R/AcroForm 4 0 R>>"),
+        Bytes("<</Type/Pages/Kids[3 0 R]/Count 1>>"),
+        Bytes("<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]>>"),
+        Bytes($"<</Fields[{fields}]>>"),
+        .. objects,
+    ]);
+
+    static PDDocument Merge(params byte[][] files) {
+        var merger = new PDFMergerUtility();
+        foreach (var file in files) {
+            merger.AddSource(new RandomAccessReadBuffer(file));
+        }
+        using var merged = new MemoryStream();
+        merger.DestinationStream = merged;
+        merger.MergeDocuments(null!);
+        return Load(merged.ToArray());
+    }
 
     static string Widget(int parent) =>
         $"<</Type/Annot/Subtype/Widget/Rect[0 0 9 9]/Parent {parent} 0 R>>";

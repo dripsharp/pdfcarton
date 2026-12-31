@@ -821,8 +821,8 @@ public class PDFMergerUtility {
         if (srcFields.Count > 0) {
             string prefix = "dummyFieldName";
             var prefixLength = prefix.Length;
-            foreach (var destField in destAcroForm.FieldTree) {
-                var fieldName = destField.PartialName;
+            var usedNames = new UsedFieldNames(destAcroForm, srcFields);
+            foreach (var fieldName in usedNames.AddDestinationFields()) {
                 if (fieldName != null && fieldName.StartsWith(prefix, StringComparison.Ordinal)) {
                     var suffix = fieldName.Substring(prefixLength);
                     if (JavaCompat.StringMatches(suffix, "\\d+")) {
@@ -832,19 +832,201 @@ public class PDFMergerUtility {
                 }
             }
             var @base = destAcroForm.COSObject.GetItem(COSName.Fields);
-            if (@base is COSArray) {
+            bool addsToForm = @base is COSArray;
+            if (addsToForm) {
                 destFields = (COSArray)@base;
             } else {
                 destFields = new COSArray();
             }
-            foreach (var srcField in srcAcroForm.Fields) {
+            foreach (var srcField in srcFields) {
                 var dstField = cloner.CloneForNewDocument(srcField.COSObject);
-                if (destAcroForm.GetField(srcField.FullyQualifiedName) != null) {
+                if (usedNames.Contains(srcField.FullyQualifiedName)) {
                     dstField.SetString(COSName.T, $"{prefix}{this.nextFieldNum++}");
                 }
                 destFields.Add(dstField);
+                if (addsToForm) {
+                    usedNames.Add(dstField);
+                }
             }
             destAcroForm.COSObject.SetItem(COSName.Fields, destFields);
+        }
+    }
+
+    // Which full names of the source's top fields the destination's fields already have. PDFBox looks
+    // through all fields of the destination again for each field of the source. This looks at each
+    // field once, and builds no full names, because those of nested fields can be far longer than the
+    // file.
+    sealed class UsedFieldNames {
+        readonly PDAcroForm form;
+
+        // The source's names, sorted, so that those with the same start are next to each other.
+        readonly string[] names;
+
+        readonly bool[] used;
+
+        bool namelessUsed;
+
+        // The dictionaries seen so far, and whether each is a field.
+        readonly Dictionary<COSDictionary, bool> seen = new Dictionary<COSDictionary, bool>();
+
+        // Fields can share an array of kids. Only the first field that gets to a kid has it, as in
+        // PDFieldTree, so each array is read once.
+        readonly Dictionary<COSArray, Kids> kidsOf = new Dictionary<COSArray, Kids>();
+
+        internal UsedFieldNames(PDAcroForm form, IEnumerable<PDField> sourceFields) {
+            this.form = form;
+            var distinct = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var field in sourceFields) {
+                var name = field.FullyQualifiedName;
+                if (name != null) {
+                    distinct.Add(name);
+                }
+            }
+            this.names = new string[distinct.Count];
+            distinct.CopyTo(this.names);
+            Array.Sort(this.names, StringComparer.Ordinal);
+            this.used = new bool[this.names.Length];
+        }
+
+        internal bool Contains(string name) {
+            if (name == null) {
+                return this.namelessUsed;
+            }
+            int index = Array.BinarySearch(this.names, name, StringComparer.Ordinal);
+            return index >= 0 && this.used[index];
+        }
+
+        // Adds the fields that the form has now, and returns their partial names.
+        internal IEnumerable<string> AddDestinationFields() {
+            var fields = this.form.COSObject.GetCOSArray(COSName.Fields);
+            for (int i = 0; fields != null && i < fields.Count; i++) {
+                if (fields.GetObject(i) is COSDictionary field) {
+                    foreach (var name in AddTree(field)) {
+                        yield return name;
+                    }
+                }
+            }
+        }
+
+        internal void Add(COSDictionary topField) {
+            foreach (var _ in AddTree(topField)) { }
+        }
+
+        IEnumerable<string> AddTree(COSDictionary topField) {
+            bool isNew = !this.seen.ContainsKey(topField);
+            var field = isNew ? See(topField) : null;
+            if (!this.seen[topField]) {
+                yield break;
+            }
+            var partialName = topField.GetString(COSName.T);
+            var start = Use(new NameStart(0, this.names.Length, -1), partialName);
+            yield return partialName;
+            var open = new Stack<(Kids Kids, NameStart Parent)>();
+            Open(field, start, open);
+            while (open.Count > 0) {
+                var (kids, parent) = open.Peek();
+                if (kids.Next >= kids.Array.Count) {
+                    open.Pop();
+                    continue;
+                }
+                if (kids.Array.GetObject(kids.Next++) is COSDictionary kid
+                    && !this.seen.ContainsKey(kid)
+                ) {
+                    field = See(kid);
+                    if (field != null) {
+                        partialName = kid.GetString(COSName.T);
+                        start = Use(parent, partialName);
+                        yield return partialName;
+                        Open(field, start, open);
+                    }
+                }
+            }
+        }
+
+        PDField See(COSDictionary dictionary) {
+            var field = PDField.FromDictionary(this.form, dictionary, (PDNonTerminalField)null);
+            this.seen[dictionary] = field != null;
+            return field;
+        }
+
+        void Open(PDField field, NameStart name, Stack<(Kids, NameStart)> open) {
+            if (field is PDNonTerminalField
+                && field.COSObject.GetCOSArray(COSName.Kids) is COSArray array
+            ) {
+                if (!this.kidsOf.TryGetValue(array, out var kids)) {
+                    this.kidsOf[array] = kids = new Kids(array);
+                }
+                open.Push((kids, name));
+            }
+        }
+
+        // Marks the full name of a field as used. See PDField.FullyQualifiedName.
+        NameStart Use(NameStart parent, string partialName) {
+            var name = parent;
+            if (partialName != null) {
+                name = parent.Length < 0
+                    ? new NameStart(parent.First, parent.End, 0)
+                    : Append(parent, ".");
+                name = Append(name, partialName);
+            }
+            if (name.Length < 0) {
+                this.namelessUsed = true;
+            } else if (name.First < name.End && this.names[name.First].Length == name.Length) {
+                // The shortest of the names with the same start is the first.
+                this.used[name.First] = true;
+            }
+            return name;
+        }
+
+        NameStart Append(NameStart start, string text) {
+            if (start.First == start.End) {
+                return start;
+            }
+            int first = Find(start.First, start.End, start.Length, text, 0);
+            return new NameStart(
+                first,
+                Find(first, start.End, start.Length, text, 1),
+                start.Length + text.Length
+            );
+        }
+
+        // The first of the names whose part at an index compares to a text as given, or higher.
+        int Find(int low, int high, int index, string text, int comparison) {
+            while (low < high) {
+                int middle = low + (high - low) / 2;
+                if (string.CompareOrdinal(this.names[middle], index, text, 0, text.Length) < comparison) {
+                    low = middle + 1;
+                } else {
+                    high = middle;
+                }
+            }
+            return low;
+        }
+
+        // The full name of a field, as the names from First to End that start with it. Length is -1
+        // if the field has no name.
+        readonly struct NameStart {
+            internal readonly int First;
+
+            internal readonly int End;
+
+            internal readonly int Length;
+
+            internal NameStart(int first, int end, int length) {
+                this.First = first;
+                this.End = end;
+                this.Length = length;
+            }
+        }
+
+        sealed class Kids {
+            internal readonly COSArray Array;
+
+            internal int Next;
+
+            internal Kids(COSArray array) {
+                this.Array = array;
+            }
         }
     }
 
