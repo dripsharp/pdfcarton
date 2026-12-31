@@ -740,36 +740,74 @@ public class COSParser : BaseParser, ICOSParser {
         stream.OverlapsTooMuch = this.streamBytes > MaxStreamBytesPerFileByte * this.FileLen;
     }
 
-    // The last search for the end of a stream: from where, where the contents end, and
-    // where it left the source. Every stream that starts in between ends there too.
-    long endSearchStart = -1;
+    // What the searches for the end of a stream have found, in the order of the file. These
+    // do not overlap: a search that comes to one of them ends there, so that no part of the
+    // file is searched again for every stream, in whatever order they are read.
+    readonly List<EndSearch> endSearches = new List<EndSearch>();
 
-    long endSearchContentEnd = -1;
+    // Shorter searches are not kept, so that a file with many streams does not keep them all.
+    const int MinEndSearchLength = 4 * STRMBUFLEN;
 
-    long endSearchPosition;
+    // Every stream that starts from Start to ContentEnd has its contents end at ContentEnd,
+    // and leaves the source at Position.
+    readonly struct EndSearch {
+        internal EndSearch(long start, long contentEnd, long position) {
+            Start = start;
+            ContentEnd = contentEnd;
+            Position = position;
+        }
+
+        internal long Start { get; }
+
+        internal long ContentEnd { get; }
+
+        internal long Position { get; }
+    }
 
     long ReadUntilEndStream(EndstreamFilterStream @out) {
         var start = base.Source.Position;
-        if (this.endSearchStart >= 0
-            && start >= this.endSearchStart
-            && start + 4 * STRMBUFLEN < this.endSearchContentEnd
-        ) {
-            // Whether the end of the contents is a line end to leave out depends on the
-            // first bytes and the last ones only.
-            ReadFully(STRMBUFLEN);
-            @out.Filter(this.strmBuf, 0, STRMBUFLEN);
-            @out.Skip(this.endSearchContentEnd - start - 2 * STRMBUFLEN);
-            base.Source.Seek(this.endSearchContentEnd - STRMBUFLEN);
-            ReadFully(STRMBUFLEN);
-            @out.Filter(this.strmBuf, 0, STRMBUFLEN);
-            base.Source.Seek(this.endSearchPosition);
-            return @out.CalculateLength();
+        var index = FindEndSearch(start);
+        var isKnown = index < this.endSearches.Count;
+        var known = isKnown ? this.endSearches[index] : default;
+        var contentEnd =
+            start + SearchEndStream(@out, isKnown ? known.Start - start : long.MaxValue);
+        if (isKnown && contentEnd >= known.Start) {
+            // There is no end before the known one.
+            if (contentEnd < known.ContentEnd) {
+                // Whether the end of the contents is a line end to leave out depends on the
+                // first bytes and the last ones only.
+                var last = Math.Max(contentEnd, known.ContentEnd - STRMBUFLEN);
+                if (last > contentEnd) {
+                    @out.Skip(last - contentEnd);
+                }
+                base.Source.Seek(last);
+                var length = (int)(known.ContentEnd - last);
+                ReadFully(length);
+                @out.Filter(this.strmBuf, 0, length);
+            }
+            base.Source.Seek(known.Position);
+            if (start < known.Start) {
+                this.endSearches[index] = new EndSearch(start, known.ContentEnd, known.Position);
+            }
+        } else if (contentEnd - start >= MinEndSearchLength) {
+            this.endSearches.Insert(index, new EndSearch(start, contentEnd, base.Source.Position));
         }
-        var contentLength = SearchEndStream(@out);
-        this.endSearchStart = start;
-        this.endSearchContentEnd = start + contentLength;
-        this.endSearchPosition = base.Source.Position;
         return @out.CalculateLength();
+    }
+
+    // The index of the first search that ends after the position, or their count.
+    int FindEndSearch(long position) {
+        var low = 0;
+        var high = this.endSearches.Count;
+        while (low < high) {
+            var middle = low + (high - low) / 2;
+            if (this.endSearches[middle].ContentEnd > position) {
+                high = middle;
+            } else {
+                low = middle + 1;
+            }
+        }
+        return low;
     }
 
     void ReadFully(int length) {
@@ -783,7 +821,8 @@ public class COSParser : BaseParser, ICOSParser {
     }
 
     // Passes the bytes before the next endstream or endobj, or all that are left, to out.
-    long SearchEndStream(EndstreamFilterStream @out) {
+    // Stops early, with the source anywhere, once it has passed on enough bytes.
+    long SearchEndStream(EndstreamFilterStream @out, long enough) {
         long contentLength = 0;
         int bufSize;
         int charMatchCount = 0;
@@ -829,6 +868,9 @@ public class COSParser : BaseParser, ICOSParser {
                 base.Source.Rewind(bufSize - contentBytes);
                 break;
             } else {
+                if (contentLength > 0 && contentLength >= enough) {
+                    break;
+                }
                 JavaCompat.ArrayCopy(keyw, 0, this.strmBuf, 0, charMatchCount);
             }
         }

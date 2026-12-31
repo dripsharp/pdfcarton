@@ -233,19 +233,109 @@ public sealed class HostileFileTests : IDisposable {
         ) => this.Found.Add((@operator.Name, new WeakReference(@operator)));
     }
 
-    // Each stream without an end was searched for up to the end of the file.
-    [Fact]
-    public void StreamsWithoutAnEndLoadInLinearTime() {
-        const int count = 200_000;
-        var pages = Enumerable.Range(3, count);
-        var pdf = Bytes(
-            "%PDF-1.7\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids["
-                + string.Concat(pages.Select(page => $"{page} 0 R "))
-                + "]>>endobj\n"
-                + string.Concat(pages.Select(page => $"{page} 0 obj<</Type/Page>>stream\n"))
-        );
+    // Each stream without an end was searched for up to the end of the file. Loading reads
+    // them all if there is no cross-reference table, and else the walk does, in the order of /Kids.
+    [Theory]
+    [InlineData("no table", 200_000, 0)]
+    [InlineData("first to last", 30_000, 30_000)]
+    [InlineData("last to first", 30_000, 30_000)]
+    [InlineData("last to first, from each half in turn", 30_000, 30_000)]
+    public void StreamsWithoutAnEndLoadInLinearTime(string order, int count, int found) {
+        var pages = Enumerable.Range(3, count).ToArray();
+        // Fewer pages with more data take as long to search, and less memory. Every e could be an end.
+        var data = new string('e', order == "no table" ? 0 : 400);
+        var bodies = pages.Select(page => $"<</Type/Page>>stream\n{data}").ToArray();
+        if (order != "no table") {
+            // The streams of the first half end here, and those of the second one nowhere.
+            bodies[count / 2 - 1] += "\nendstream\nendobj\n";
+        }
+        var kids = order switch {
+            "no table" or "first to last" => pages,
+            "last to first" => pages.Reverse(),
+            _ => Enumerable
+                .Range(1, count / 2)
+                .SelectMany(back => new[] { pages[count / 2 - back], pages[count - back] }),
+        };
+        var pdf = StreamsPdf(string.Concat(kids.Select(page => $"{page} 0 R ")), bodies);
+        if (order == "no table") {
+            pdf = pdf[..pdf.AsSpan().LastIndexOf("xref\n0 "u8)];
+        }
 
-        Within(Seconds, () => TryRead(() => Load(pdf).Dispose()));
+        Within(
+            Seconds,
+            () => {
+                using var document = Load(pdf);
+                Assert.Equal(found, document.Pages.Count());
+            }
+        );
+    }
+
+    // What was found for one stream is used for others, which must not change their lengths.
+    [Fact]
+    public void TheLengthOfAStreamDoesNotDependOnTheOrderOfReading() {
+        const int count = 60;
+        string[] starts = ["", "\0binary", "text, long enough", "\r\n", "e", "ends"];
+        string[] ends = [
+            "\nendstream\nendobj\n",
+            "\r\nendstream\nendobj\n",
+            "\rendobj\n",
+            "endendstream\nendobj\n",
+            "\n\nendobj\n",
+        ];
+        var random = new Random(44);
+        var bodies = Enumerable
+            .Range(0, count)
+            .Select(index =>
+                $"<<{(index % 2 == 0 ? "/Length 7" : "")}>>stream\n{starts[index % starts.Length]}"
+                    + string.Concat(Enumerable.Repeat("send \r\n", random.Next(700)))
+                    // Nothing ends the last ones.
+                    + (index % 8 == 7 && index < 50 ? ends[index / 8 % ends.Length] : "")
+            )
+            .ToArray();
+        var pdf = StreamsPdf("", bodies);
+        var keys = Enumerable.Range(3, count).ToArray();
+        // Each from a document of its own, so that nothing was found before.
+        var expected = keys.ToDictionary(key => key, key => ReadLengths(pdf, [key])[key]);
+        Assert.Contains(expected.Values, length => length > 20_000);
+        Assert.Contains(null, expected.Values);
+
+        Assert.Equal(expected, ReadLengths(pdf, keys));
+        Assert.Equal(expected, ReadLengths(pdf, keys.Reverse()));
+        for (var i = 0; i < 50; i++) {
+            Assert.Equal(expected, ReadLengths(pdf, keys.OrderBy(_ => random.Next()).ToArray()));
+        }
+    }
+
+    // The length of each stream, or null if it cannot be read.
+    static Dictionary<int, long?> ReadLengths(byte[] pdf, IEnumerable<int> keys) {
+        using var document = Load(pdf);
+        return keys.ToDictionary(
+            key => key,
+            key => (document.Document.GetObjectFromPool(new COSObjectKey(key, 0)).GetObject()
+                    as COSStream
+                )?.LengthInSource
+        );
+    }
+
+    /// <summary>A PDF with a valid table. The bodies are numbered from 3, and nothing is added to end them.</summary>
+    static byte[] StreamsPdf(string kids, string[] bodies) {
+        var pdf = new StringBuilder("%PDF-1.7\n");
+        var entries = new StringBuilder("0000000000 65535 f \n");
+        var number = 0;
+        foreach (var body in (string[])
+            [
+                "<</Type/Catalog/Pages 2 0 R>>\nendobj\n",
+                $"<</Type/Pages/Count {bodies.Length}/Kids[{kids}]>>\nendobj\n",
+                .. bodies,
+            ]
+        ) {
+            entries.Append($"{pdf.Length:D10} 00000 n \n");
+            pdf.Append($"{++number} 0 obj").Append(body);
+        }
+        var table = pdf.Length;
+        pdf.Append($"xref\n0 {number + 1}\n{entries}");
+        pdf.Append($"trailer\n<</Size {number + 1}/Root 1 0 R>>\nstartxref\n{table}\n%%EOF");
+        return Bytes(pdf.ToString());
     }
 
     // The whole file was searched again for each wrong offset of a cross-reference section.
