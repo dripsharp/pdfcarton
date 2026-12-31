@@ -26,8 +26,7 @@ public sealed class PdfaExtensionHelper {
 
     public static void ValidateNaming(XMPMetadata meta, XmlElement description) {
         var nnm = description.Attributes;
-        for (int i = 0; i < nnm.Count; i++) {
-            var attr = JavaCompat.XmlAttributeItem(nnm, i);
+        foreach (var attr in JavaCompat.XmlAttributesByName(nnm)) {
             CheckNamespaceDeclaration(attr, typeof(PDFAExtensionSchema));
             CheckNamespaceDeclaration(attr, typeof(PDFAFieldType));
             CheckNamespaceDeclaration(attr, typeof(PDFAPropertyType));

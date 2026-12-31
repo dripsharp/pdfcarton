@@ -505,8 +505,7 @@ public abstract class FDFAnnotation : ICOSObjectable {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         var sb = new StringBuilder();
         var nodelist = node.ChildNodes;
-        for (int i = 0; i < nodelist.Count; i++) {
-            var child = nodelist.Item(i);
+        foreach (XmlNode child in nodelist) {
             if (child is XmlElement) {
                 sb.Append(RichContentsToString(child, false));
             } else {
@@ -532,8 +531,7 @@ public abstract class FDFAnnotation : ICOSObjectable {
         }
         var attributes = node.Attributes;
         var builder = new StringBuilder();
-        for (int i = 0; i < attributes.Count; i++) {
-            XmlNode attribute = JavaCompat.XmlAttributeItem(attributes, i);
+        foreach (var attribute in JavaCompat.XmlAttributesByName(attributes)) {
             var attributeNodeValue = attribute.Value;
             if (attributeNodeValue != null) {
                 attributeNodeValue = JavaCompat.ReplaceOrdinal(attributeNodeValue, "\"", "&quot;");

@@ -110,7 +110,7 @@ public sealed class TypeMapping {
     ) {
         var propDescList = JavaCompat.MapGet(this.definedStructuredNamespaces2, @namespace);
         foreach (var propDesc in propDescList) {
-            if (propDesc.PropertiesNames.Contains(pdfaFieldName)) {
+            if (propDesc.GetPropertyType(pdfaFieldName) != null) {
                 return propDesc;
             }
         }
@@ -260,7 +260,7 @@ public sealed class TypeMapping {
             if (list.Count == 1) {
                 var st = list[0];
                 var propDesc = JavaCompat.MapGet(this.structuredMappings, st);
-                if (factory == null || propDesc.PropertiesNames.Contains(qName.Name)) {
+                if (factory == null || propDesc.GetPropertyType(qName.Name) != null) {
                     return CreatePropertyType(st, Cardinality.Simple);
                 }
                 return null;
@@ -273,7 +273,7 @@ public sealed class TypeMapping {
                 }
                 foreach (var type2 in list) {
                     var propDesc = JavaCompat.MapGet(this.structuredMappings, type2);
-                    if (propDesc.PropertiesNames.Contains(qName.Name)) {
+                    if (propDesc.GetPropertyType(qName.Name) != null) {
                         return CreatePropertyType(type2, Cardinality.Simple);
                     }
                 }

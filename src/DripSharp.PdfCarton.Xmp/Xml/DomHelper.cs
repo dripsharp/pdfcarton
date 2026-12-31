@@ -15,39 +15,36 @@ public sealed class DomHelper {
     DomHelper() { }
 
     public static XmlElement GetUniqueElementChild(XmlElement description) {
-        var nl = description.ChildNodes;
-        int pos = -1;
-        for (int i = 0; i < nl.Count; i++) {
-            if (nl.Item(i) is XmlElement) {
-                if (pos >= 0) {
+        XmlElement found = null;
+        foreach (XmlNode node in description.ChildNodes) {
+            if (node is XmlElement element) {
+                if (found != null) {
                     throw new XmpParsingException(
                         XmpErrorType.Undefined,
                         $"Found two child elements in {JavaCompat.StringValueOf(description)}"
                     );
                 } else {
-                    pos = i;
+                    found = element;
                 }
             }
         }
-        return (XmlElement)nl.Item(pos);
+        return found;
     }
 
     public static XmlElement GetFirstChildElement(XmlElement description) {
-        var nl = description.ChildNodes;
-        for (int i = 0; i < nl.Count; i++) {
-            if (nl.Item(i) is XmlElement) {
-                return (XmlElement)nl.Item(i);
+        foreach (XmlNode node in description.ChildNodes) {
+            if (node is XmlElement element) {
+                return element;
             }
         }
         return null;
     }
 
     public static IList<XmlElement> GetElementChildren(XmlElement description) {
-        var nl = description.ChildNodes;
-        IList<XmlElement> ret = new List<XmlElement>(nl.Count);
-        for (int i = 0; i < nl.Count; i++) {
-            if (nl.Item(i) is XmlElement) {
-                ret.Add((XmlElement)nl.Item(i));
+        IList<XmlElement> ret = new List<XmlElement>();
+        foreach (XmlNode node in description.ChildNodes) {
+            if (node is XmlElement element) {
+                ret.Add(element);
             }
         }
         return ret;

@@ -2059,6 +2059,223 @@ public sealed class HostileFileTests : IDisposable {
         Assert.IsType<InsufficientExecutionStackException>(thrown);
     }
 
+    // Each of these took at least 3 seconds, mostly because the nodes before a child were walked to
+    // find it. The time grew with the square of the count, or with its cube.
+    [Theory]
+    [InlineData(20_000, "", "<rdf:Description rdf:about=''/>", "")]
+    [InlineData(12_000, "", "<rdf:Description rdf:about=''/>\n", "")]
+    [InlineData(20_000, "<rdf:Description>", "<dc:format>x</dc:format>", "</rdf:Description>")]
+    [InlineData(
+        25_000,
+        "<rdf:Description><dc:creator><rdf:Seq>",
+        "<rdf:li>x</rdf:li>",
+        "</rdf:Seq></dc:creator></rdf:Description>"
+    )]
+    [InlineData(
+        2_500,
+        "<rdf:Description><dc:creator><rdf:Seq><rdf:li>x</rdf:li>",
+        "<!----> ",
+        "</rdf:Seq></dc:creator></rdf:Description>"
+    )]
+    [InlineData(
+        10_000,
+        "<rdf:Description>",
+        "<pdfaExtension:schemas><rdf:Bag/></pdfaExtension:schemas>",
+        "<dc:format>x</dc:format></rdf:Description>"
+    )]
+    public void ManySiblingsInXmpAreReadInLinearTime(
+        int count,
+        string start,
+        string sibling,
+        string end
+    ) {
+        var xmp = XmpWith(start + string.Concat(Enumerable.Repeat(sibling, count)) + end);
+        Within(2, () => new DomXmpParser().Parse(xmp));
+    }
+
+    [Theory]
+    [InlineData(8_000, "<fields>", "<field name='a'><value>v</value></field>\n", "</fields>")]
+    [InlineData(25_000, "<fields><field name='a'>", "<field name='b'/>", "</field></fields>")]
+    [InlineData(30_000, "<fields><field name='a'><value>", "x<!---->", "</value></field></fields>")]
+    [InlineData(
+        32_000,
+        "<annots><square page='0' rect='0,0,9,9'><contents-richtext>",
+        "<p/>",
+        "</contents-richtext></square></annots>"
+    )]
+    [InlineData(32_000, "", "<a/>", "")]
+    public void ManySiblingsInXfdfAreReadInLinearTime(
+        int count,
+        string start,
+        string sibling,
+        string end
+    ) {
+        var xfdf = Bytes($"<xfdf>{start}{string.Concat(Enumerable.Repeat(sibling, count))}{end}</xfdf>");
+        Within(2, () => Loader.LoadXFDF(new MemoryStream(xfdf)).Dispose());
+    }
+
+    [Theory]
+    [InlineData("<ARRAY KEY='A'>", "</ARRAY>")]
+    [InlineData("<DICT KEY='A'>", "</DICT>")]
+    [InlineData("", "")]
+    public void ManySiblingsInAStampAreReadInLinearTime(string start, string end) {
+        var numbers = string.Concat(Enumerable.Repeat("<INT KEY='B' VAL='1'/>", 25_000));
+        var stamp = Convert.ToBase64String(
+            Bytes($"<DICT KEY='AP'><STREAM KEY='N'>{start}{numbers}{end}</STREAM></DICT>")
+        );
+        var xfdf = Bytes(
+            $"<xfdf><annots><stamp page='0' rect='0,0,9,9'><appearance>{stamp}</appearance>"
+                + "</stamp></annots></xfdf>"
+        );
+        Within(
+            2,
+            () => {
+                using var document = Loader.LoadXFDF(new MemoryStream(xfdf));
+                Assert.Single(document.Catalog.FDF.Annotations);
+            }
+        );
+    }
+
+    // All attributes were sorted again for each one.
+    [Fact]
+    public void ManyAttributesAreReadInLinearTime() {
+        var attributes = string.Concat(Enumerable.Range(0, 999).Select(i => $" rdf:a{i}=''"));
+        var xmp = XmpWith(string.Concat(Enumerable.Repeat($"<rdf:Description{attributes}/>", 40)));
+        Within(2, () => new DomXmpParser().Parse(xmp));
+
+        attributes = string.Concat(Enumerable.Range(0, 1000).Select(i => $" a{i}=''"));
+        var xfdf = Bytes(
+            "<xfdf><annots><square page='0' rect='0,0,9,9'><contents-richtext>"
+                + string.Concat(Enumerable.Repeat($"<p{attributes}/>", 80))
+                + "</contents-richtext></square></annots></xfdf>"
+        );
+        Within(
+            2,
+            () => {
+                using var document = Loader.LoadXFDF(new MemoryStream(xfdf));
+                var text = Assert.Single(document.Catalog.FDF.Annotations).RichContents;
+                Assert.StartsWith("<p a0=\"\" a1=\"\" a10=\"\" a100=\"\" a101=\"\"", text);
+            }
+        );
+    }
+
+    // XmlDocument itself takes too long for these.
+    [Theory]
+    [InlineData("more than 1000 attributes", 1000)]
+    [InlineData("more than 1000 CDATA sections and texts in a row", 1000)]
+    [InlineData("more than 1000 namespaces", 996)] // and the 4 of XmpWith
+    [InlineData("more than 1000 nodes outside the root element", 996)] // and <?xpacket?>, the root
+    public void XmlWithTooManyNodesOfAKindIsRefused(string message, int most) {
+        Within(
+            5,
+            () => {
+                Assert.Null(
+                    Record.Exception(() => new DomXmpParser().Parse(XmpWithMany(message, most)))
+                );
+                foreach (var count in new[] { most + 1, 20_000 }) {
+                    var xmp = XmpWithMany(message, count);
+                    Assert.Contains(
+                        message,
+                        Assert
+                            .Throws<XmpParsingException>(() => new DomXmpParser().Parse(xmp))
+                            .Message
+                    );
+
+                    using var input = new RandomAccessReadBuffer(PdfWithMetadata(xmp));
+                    using var document = (PreflightDocument)new PreflightParser(input).Parse();
+                    Assert.Contains(
+                        document.Validate().ErrorsList,
+                        error => error.ErrorCode == PreflightConstants.ErrorMetadataFormat
+                            && error.Details.Contains(message)
+                    );
+                }
+            }
+        );
+    }
+
+    [Theory]
+    [InlineData("more than 1000 attributes")]
+    [InlineData("more than 1000 CDATA sections and texts in a row")]
+    [InlineData("more than 1000 nodes outside the root element")]
+    public void XfdfWithTooManyNodesOfAKindIsRefused(string message) {
+        Within(
+            5,
+            () => {
+                using (Loader.LoadXFDF(new MemoryStream(XfdfWithMany(message, 990)))) { }
+                foreach (var count in new[] { 1001, 20_000 }) {
+                    using var input = new MemoryStream(XfdfWithMany(message, count));
+                    Assert.Contains(
+                        message,
+                        Assert.Throws<IOException>(() => Loader.LoadXFDF(input)).Message
+                    );
+                }
+            }
+        );
+    }
+
+    // As in Java, where a comment that is ignored does not split the text around it.
+    [Fact]
+    public void XmpKeepsTheTextAroundCommentsAndTheOrderOfElements() {
+        var schema = new DomXmpParser()
+            .Parse(
+                XmpWith(
+                    "<rdf:Description>\n<dc:format>x<!--c--> <!--c-->y</dc:format>\n<dc:creator> <rdf:Seq>"
+                        + "\n<rdf:li>a</rdf:li> <!--c-->\n<rdf:li> b </rdf:li><rdf:li><![CDATA[c]]> </rdf:li>"
+                        + "\n</rdf:Seq> </dc:creator>\n</rdf:Description>"
+                )
+            )
+            .DublinCoreSchema;
+        Assert.Equal("x y", schema.Format);
+        Assert.Equal(["a", " b ", "c"], schema.Creators);
+    }
+
+    static byte[] XmpWithMany(string message, int count) {
+        string Repeat(Func<int, string> part) =>
+            string.Concat(Enumerable.Range(0, count).Select(part));
+
+        if (message.Contains("attributes")) {
+            return XmpWith($"<rdf:Description{Repeat(i => $" rdf:a{i}=''")}/>");
+        }
+        if (message.Contains("CDATA")) {
+            return XmpWith(
+                "<rdf:Description><dc:format>"
+                    + Repeat(_ => "<![CDATA[x]]>")
+                    + "</dc:format></rdf:Description>"
+            );
+        }
+        // Each element declares one, so that none has too many attributes.
+        return message.Contains("namespaces")
+            ? XmpWith(Repeat(i => $"<rdf:Description xmlns:a='{i}'/>"))
+            : XmpWith("", Repeat(_ => "<?a?>\n"));
+    }
+
+    static byte[] XfdfWithMany(string message, int count) {
+        string Repeat(Func<int, string> part) =>
+            string.Concat(Enumerable.Range(0, count).Select(part));
+
+        return Bytes(
+            message.Contains("attributes")
+                ? $"<xfdf{Repeat(i => $" a{i}=''")}/>"
+                : message.Contains("CDATA")
+                    ? "<xfdf><fields><field name='a'><value>"
+                        + Repeat(_ => "<![CDATA[x]]>")
+                        + "</value></field></fields></xfdf>"
+                    : Repeat(_ => "<!---->\n") + "<xfdf/>"
+        );
+    }
+
+    static byte[] XmpWith(string descriptions, string beforeRoot = "") => Bytes(
+        "<?xpacket begin=\"\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>"
+            + beforeRoot
+            // Blank text is only removed below elements with more than one child.
+            + "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\">\n"
+            + "<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\""
+            + " xmlns:dc=\"http://purl.org/dc/elements/1.1/\""
+            + " xmlns:pdfaExtension=\"http://www.aiim.org/pdfa/ns/extension/\">\n"
+            + descriptions
+            + "</rdf:RDF>\n</x:xmpmeta><?xpacket end=\"w\"?>"
+    );
+
     /// <summary>XML with so many levels, including those of the start.</summary>
     static byte[] Nested(string start, string element, int depth, string end) {
         var levels = depth - Regex.Count(start, "<[a-z]");

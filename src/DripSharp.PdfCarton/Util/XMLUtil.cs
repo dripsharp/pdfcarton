@@ -54,10 +54,7 @@ public sealed class XMLUtil {
 
     public static string GetNodeValue(XmlElement node) {
         var sb = new StringBuilder();
-        var children = node.ChildNodes;
-        var numNodes = children.Count;
-        for (int i = 0; i < numNodes; i++) {
-            var next = children.Item(i);
+        foreach (XmlNode next in node.ChildNodes) {
             if (next is XmlText) {
                 sb.Append(next.Value);
             }

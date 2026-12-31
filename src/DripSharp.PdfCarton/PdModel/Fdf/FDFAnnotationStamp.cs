@@ -85,8 +85,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
             );
             return dictionary;
         }
-        for (int i = 0; i < nodeList.Count; i++) {
-            var node = nodeList.Item(i);
+        foreach (XmlNode node in nodeList) {
             if (node is XmlElement) {
                 var child = (XmlElement)node;
                 var childTagName = child.Name;
@@ -120,8 +119,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
         var stream = new COSStream();
         var nodeList = streamEl.ChildNodes;
         var parentAttrKey = streamEl.GetAttribute("KEY");
-        for (int i = 0; i < nodeList.Count; i++) {
-            var node = nodeList.Item(i);
+        foreach (XmlNode node in nodeList) {
             if (node is XmlElement) {
                 var child = (XmlElement)node;
                 var childAttrKey = child.GetAttribute("KEY");
@@ -279,8 +277,9 @@ public class FDFAnnotationStamp : FDFAnnotation {
                 );
             }
         }
-        for (int i = 0; i < nodeList.Count; i++) {
-            var node = nodeList.Item(i);
+        int i = -1;
+        foreach (XmlNode node in nodeList) {
+            i++;
             if (node is XmlElement) {
                 var child = (XmlElement)node;
                 var childAttrKey = child.GetAttribute("KEY");
@@ -374,8 +373,7 @@ public class FDFAnnotationStamp : FDFAnnotation {
         var dict = new COSDictionary();
         var nodeList = dictEl.ChildNodes;
         var parentAttrKey = dictEl.GetAttribute("KEY");
-        for (int i = 0; i < nodeList.Count; i++) {
-            var node = nodeList.Item(i);
+        foreach (XmlNode node in nodeList) {
             if (node is XmlElement) {
                 var child = (XmlElement)node;
                 var childAttrKey = child.GetAttribute("KEY");

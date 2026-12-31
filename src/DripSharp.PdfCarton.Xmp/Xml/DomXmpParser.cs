@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Xml;
 using DripSharp.PdfCarton.Xmp.Schema;
@@ -22,6 +23,9 @@ public class DomXmpParser {
     NamespaceFinder nsFinder = null;
 
     bool strictParsing = true;
+
+    // The first schema of each namespace. XMPMetadata.GetSchema looks through all of them.
+    readonly Dictionary<string, XMPSchema> schemas = new Dictionary<string, XMPSchema>();
 
     public DomXmpParser() {
         try {
@@ -80,6 +84,7 @@ public class DomXmpParser {
             );
         }
         XMPMetadata xmp = null;
+        this.schemas.Clear();
         RemoveCommentsAndBlanks(document);
         var node = document.FirstChild;
         if (node is not XmlProcessingInstruction) {
@@ -135,8 +140,7 @@ public class DomXmpParser {
         this.nsFinder.Push(rdfRdf);
         if (!this.strictParsing) {
             var nnm = rdfRdf.Attributes;
-            for (int i = 0; i < nnm.Count; i++) {
-                var attr = JavaCompat.XmlAttributeItem(nnm, i);
+            foreach (var attr in JavaCompat.XmlAttributesByName(nnm)) {
                 if ("xmlns" == JavaCompat.XmlNodePrefix(attr)) {
                     MaybeAddNonStandardNamespace(xmp, attr);
                 }
@@ -160,11 +164,22 @@ public class DomXmpParser {
         var @namespace = attr.Value;
         if (XmpConstants.RdfNamespace != @namespace
             && !tm.IsStructuredTypeNamespace(@namespace)
-            && xmp.GetSchema(@namespace) == null
+            && FindSchema(@namespace) == null
             && tm.GetSchemaFactory(@namespace) == null
         ) {
             tm.AddNewNameSpace(@namespace, attr.LocalName);
         }
+    }
+
+    XMPSchema FindSchema(string @namespace) =>
+        @namespace != null && this.schemas.TryGetValue(@namespace, out var schema) ? schema : null;
+
+    XMPSchema CreateSchema(XMPMetadata xmp, string @namespace, string prefix) {
+        var schema = xmp.TypeMapping.GetSchemaFactory(@namespace).CreateXMPSchema(xmp, prefix);
+        if (!this.schemas.ContainsKey(@namespace)) {
+            this.schemas.Add(@namespace, schema);
+        }
+        return schema;
     }
 
     bool IsSchemaExtensionProperty(XmlElement element) {
@@ -194,9 +209,8 @@ public class DomXmpParser {
                 }
                 var type =
                     CheckPropertyDefinition(tm, DomHelper.GetQName(schemaExtension), (string)null);
-                var schema = tm
-                    .GetSchemaFactory(@namespace)
-                    .CreateXMPSchema(xmp, JavaCompat.XmlNodePrefix(schemaExtension));
+                var schema =
+                    CreateSchema(xmp, @namespace, JavaCompat.XmlNodePrefix(schemaExtension));
                 LoadAttributes(schema, description);
                 var container = schema.Container;
                 CreateProperty(xmp, schemaExtension, type, container);
@@ -214,8 +228,7 @@ public class DomXmpParser {
         try {
             var properties = DomHelper.GetElementChildren(description);
             var nnm = description.Attributes;
-            for (int i = 0; i < nnm.Count; i++) {
-                var attr = JavaCompat.XmlAttributeItem(nnm, i);
+            foreach (var attr in JavaCompat.XmlAttributesByName(nnm)) {
                 if ((XmpConstants.AboutName == attr.LocalName
                         && JavaCompat.XmlNodePrefix(attr) == null
                     )
@@ -245,11 +258,9 @@ public class DomXmpParser {
         TypeMapping tm
     ) {
         var @namespace = JavaCompat.XmlNodeNamespaceUri(attr);
-        var schema = xmp.GetSchema(@namespace);
+        var schema = FindSchema(@namespace);
         if (schema == null && tm.GetSchemaFactory(@namespace) != null) {
-            schema = tm
-                .GetSchemaFactory(@namespace)
-                .CreateXMPSchema(xmp, JavaCompat.XmlNodePrefix(attr));
+            schema = CreateSchema(xmp, @namespace, JavaCompat.XmlNodePrefix(attr));
             LoadAttributes(schema, description);
         }
         if (schema != null) {
@@ -294,7 +305,7 @@ public class DomXmpParser {
                     attr.Value,
                     type.Type
                 );
-                container.AddProperty(sp);
+                container.AddNewProperty(sp);
             } catch (ArgumentException e) {
                 throw new XmpParsingException(
                     XmpErrorType.Format,
@@ -324,11 +335,9 @@ public class DomXmpParser {
             if (IsSchemaExtensionProperty(property)) {
                 continue;
             }
-            var schema = xmp.GetSchema(@namespace);
+            var schema = FindSchema(@namespace);
             if (schema == null) {
-                schema = tm
-                    .GetSchemaFactory(@namespace)
-                    .CreateXMPSchema(xmp, JavaCompat.XmlNodePrefix(property));
+                schema = CreateSchema(xmp, @namespace, JavaCompat.XmlNodePrefix(property));
                 LoadAttributes(schema, description);
             }
             var container = schema.Container;
@@ -404,7 +413,7 @@ public class DomXmpParser {
                 );
             }
             ast.SetPrefix(prefix);
-            container.AddProperty(ast);
+            container.AddNewProperty(ast);
         } else {
             var inner = DomHelper.GetFirstChildElement(property);
             if (inner == null) {
@@ -421,7 +430,7 @@ public class DomXmpParser {
                 );
             }
             ast.SetPrefix(prefix);
-            container.AddProperty(ast);
+            container.AddNewProperty(ast);
         }
     }
 
@@ -435,7 +444,7 @@ public class DomXmpParser {
             var ast = ParseLiDescription(xmp, DomHelper.GetQName(property), property);
             if (ast != null) {
                 ast.SetPrefix(prefix);
-                container.AddProperty(ast);
+                container.AddNewProperty(ast);
             }
         } else {
             var inner = DomHelper.GetFirstChildElement(property);
@@ -450,7 +459,7 @@ public class DomXmpParser {
                         );
                     }
                     ast.SetPrefix(prefix);
-                    container.AddProperty(ast);
+                    container.AddNewProperty(ast);
                 } finally {
                     this.nsFinder.Pop();
                 }
@@ -470,7 +479,7 @@ public class DomXmpParser {
         var @namespace = JavaCompat.XmlNodeNamespaceUri(property);
         var sp = tm.InstanciateSimpleProperty(@namespace, prefix, name, property.InnerText, type);
         LoadAttributes(sp, property);
-        container.AddProperty(sp);
+        container.AddNewProperty(sp);
     }
 
     void ManageArray(
@@ -517,13 +526,13 @@ public class DomXmpParser {
             );
         }
         var array = tm.CreateArrayProperty(@namespace, prefix, name, type.Card());
-        container.AddProperty(array);
+        container.AddNewProperty(array);
         var lis = DomHelper.GetElementChildren(bagOrSeq);
         foreach (var element in lis) {
             var propertyQName = JavaCompat.NewXmlQualifiedName(element.LocalName);
             var ast = ParseLiElement(xmp, propertyQName, element, type.Type);
             if (ast != null) {
-                array.AddProperty(ast);
+                array.Container.AddNewProperty(ast);
             }
         }
     }
@@ -620,9 +629,11 @@ public class DomXmpParser {
     }
 
     void LoadAttributes(AbstractField sp, XmlElement element) {
-        var nnm = element.Attributes;
-        for (int i = 0; i < nnm.Count; i++) {
-            var attr = JavaCompat.XmlAttributeItem(nnm, i);
+        // An element with many other attributes can be read for many schemas.
+        var used = element.Attributes
+            .Cast<XmlAttribute>()
+            .Where((attr) => JavaCompat.XmlNodePrefix(attr) is "xml" or XmpConstants.DefaultRdfPrefix);
+        foreach (var attr in JavaCompat.XmlAttributesByName(used)) {
             if ("xmlns" == JavaCompat.XmlNodePrefix(attr)) { } else {
                 if (XmpConstants.DefaultRdfPrefix == JavaCompat.XmlNodePrefix(attr)
                     && XmpConstants.AboutName == attr.LocalName
@@ -708,13 +719,13 @@ public class DomXmpParser {
             }
             if (type.Card().IsArray()) {
                 var array = tm.CreateArrayProperty(@namespace, prefix, name, type.Card());
-                ast.Container.AddProperty(array);
+                ast.Container.AddNewProperty(array);
                 var bagOrSeq = DomHelper.GetUniqueElementChild(liDescriptionElementChild);
                 var lis = DomHelper.GetElementChildren(bagOrSeq);
                 foreach (var element2 in lis) {
                     var ast2 = ParseLiElement(xmp, parentQName, element2, type.Type);
                     if (ast2 != null) {
-                        array.AddProperty(ast2);
+                        array.Container.AddNewProperty(ast2);
                     }
                 }
             } else {
@@ -727,13 +738,13 @@ public class DomXmpParser {
                         type.Type
                     );
                     LoadAttributes(sp, liDescriptionElementChild);
-                    ast.Container.AddProperty(sp);
+                    ast.Container.AddNewProperty(sp);
                 } else {
                     if (type.Type.IsStructured()) {
                         var inner = InstanciateStructured(tm, type.Type, name, (string)null);
                         inner.SetNamespace(@namespace);
                         inner.SetPrefix(prefix);
-                        ast.Container.AddProperty(inner);
+                        ast.Container.AddNewProperty(inner);
                         var cpc = inner.Container;
                         if (DomHelper.IsParseTypeResource(liDescriptionElementChild)) {
                             ParseDescriptionInner(xmp, liDescriptionElementChild, cpc);
@@ -906,13 +917,13 @@ public class DomXmpParser {
 
     void RemoveCommentsAndBlanks(XmlNode root) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
-        IList<XmlNode> forDeletion = new List<XmlNode>();
+        var forDeletion = new HashSet<XmlNode>();
         var nl = root.ChildNodes;
         if (root is not XmlDocument && nl.Count <= 1) {
             return;
         }
-        for (int i = 0; i < nl.Count; i++) {
-            var node = nl.Item(i);
+        var nodes = nl.Cast<XmlNode>().ToList();
+        foreach (var node in nodes) {
             if (node is XmlComment) {
                 forDeletion.Add(node);
             } else {
@@ -927,7 +938,17 @@ public class DomXmpParser {
                 }
             }
         }
-        JavaCompat.ForEach(forDeletion, (value0) => { root.RemoveChild(value0); });
+        if (forDeletion.Count > 0) {
+            // XmlNode walks its list of children to remove any other than the first.
+            foreach (var node in nodes) {
+                root.RemoveChild(node);
+            }
+            foreach (var node in nodes) {
+                if (!forDeletion.Contains(node)) {
+                    root.AppendChild(node);
+                }
+            }
+        }
     }
 
     AbstractStructuredType InstanciateStructured(
@@ -991,8 +1012,7 @@ public class DomXmpParser {
         XmlQualifiedName qName
     ) {
         var attributes = liElement.Attributes;
-        for (int i = 0; i < attributes.Count; ++i) {
-            var attr = JavaCompat.XmlAttributeItem(attributes, i);
+        foreach (var attr in JavaCompat.XmlAttributesByName(attributes)) {
             if ("xmlns" == JavaCompat.XmlNodePrefix(attr)
                 || "http://www.w3.org/XML/1998/namespace" == JavaCompat.XmlNodeNamespaceUri(attr)
                 || XmpConstants.DefaultRdfPrefix == JavaCompat.XmlNodePrefix(attr)
@@ -1055,7 +1075,7 @@ public class DomXmpParser {
                     attr.Value,
                     type.Type
                 );
-                ast.Container.AddProperty(asp);
+                ast.Container.AddNewProperty(asp);
             }
         }
         return ast;
@@ -1065,27 +1085,34 @@ public class DomXmpParser {
         internal readonly JavaDeque<IDictionary<string, string>> stack =
             new JavaDeque<IDictionary<string, string>>();
 
+        // How often each namespace is in the stack.
+        readonly Dictionary<string, int> declared = new Dictionary<string, int>();
+
         protected internal virtual void Push(XmlElement description) {
             var nnm = description.Attributes;
             IDictionary<string, string> map = JavaCompat.NewJavaDictionary<string, string>(nnm.Count);
-            for (int j = 0; j < nnm.Count; j++) {
-                var no = JavaCompat.XmlAttributeItem(nnm, j);
+            foreach (XmlAttribute no in nnm) {
                 if ("http://www.w3.org/2000/xmlns/" == JavaCompat.XmlNodeNamespaceUri(no)) {
                     map[no.LocalName] = no.Value;
                 }
             }
             JavaCompat.DequePush(this.stack, map);
+            foreach (var @namespace in map.Values) {
+                this.declared.TryGetValue(@namespace, out var count);
+                this.declared[@namespace] = count + 1;
+            }
         }
 
         protected internal virtual IDictionary<string, string> Pop() {
-            return this.stack.Pop();
+            var map = this.stack.Pop();
+            foreach (var @namespace in map.Values) {
+                this.declared[@namespace]--;
+            }
+            return map;
         }
 
         protected internal virtual bool ContainsNamespace(string @namespace) {
-            return JavaCompat.Any(
-                JavaCompat.Stream(this.stack),
-                (map) => JavaCompat.MapContainsValue(map, @namespace)
-            );
+            return this.declared.TryGetValue(@namespace, out var count) && count > 0;
         }
 
         protected internal NamespaceFinder() { }

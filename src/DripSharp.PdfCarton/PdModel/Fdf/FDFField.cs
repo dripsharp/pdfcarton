@@ -38,8 +38,7 @@ public class FDFField : ICOSObjectable {
         PartialFieldName = fieldXML.GetAttribute("name");
         var nodeList = fieldXML.ChildNodes;
         IList<FDFField> kids = new List<FDFField>();
-        for (int i = 0; i < nodeList.Count; i++) {
-            var node = nodeList.Item(i);
+        foreach (XmlNode node in nodeList) {
             if (node is XmlElement) {
                 var child = (XmlElement)node;
                 switch (child.Name) {

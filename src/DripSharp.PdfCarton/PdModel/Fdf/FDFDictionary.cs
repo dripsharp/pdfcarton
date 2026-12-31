@@ -32,8 +32,7 @@ public class FDFDictionary : ICOSObjectable {
 
     public FDFDictionary(XmlElement fdfXML) : this() {
         var nodeList = fdfXML.ChildNodes;
-        for (int i = 0; i < nodeList.Count; i++) {
-            var node = nodeList.Item(i);
+        foreach (XmlNode node in nodeList) {
             if (node is XmlElement) {
                 var child = (XmlElement)node;
                 switch (child.Name) {
@@ -69,8 +68,7 @@ public class FDFDictionary : ICOSObjectable {
                     case "fields":
                         var fields = child.ChildNodes;
                         IList<FDFField> fieldList = new List<FDFField>();
-                        for (int f = 0; f < fields.Count; f++) {
-                            var currentNode = fields.Item(f);
+                        foreach (XmlNode currentNode in fields) {
                             if (currentNode is XmlElement && ((XmlElement)currentNode).Name == "field") {
                                 try {
                                     fieldList.Add(new FDFField((XmlElement)currentNode));
@@ -88,8 +86,7 @@ public class FDFDictionary : ICOSObjectable {
                     case "annots":
                         var annots = child.ChildNodes;
                         IList<FDFAnnotation> annotList = new List<FDFAnnotation>();
-                        for (int j = 0; j < annots.Count; j++) {
-                            var annotNode = annots.Item(j);
+                        foreach (XmlNode annotNode in annots) {
                             if (annotNode is XmlElement) {
                                 var annot = (XmlElement)annotNode;
                                 var annotationName = annot.Name;

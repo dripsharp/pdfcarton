@@ -51,28 +51,112 @@ sealed class JavaXPath {
 }
 
 /// <summary>
-/// Refuses elements that nest deeper than <see cref="MaxDepth"/>. The code that walks a parsed
-/// document, here and in XmlDocument itself, calls itself for each level.
+/// Reads XML as Java's DOM parser does, for <see cref="XmlDocument.Load(XmlReader)"/>. Whitespace
+/// is text, text that belongs together is one node, and there is no text around the root element.
+/// Refuses XML that takes the document, or the code that walks it, too long or too deep:
+/// XmlDocument finds a node's parent through all the texts before it, or, outside the root element,
+/// through all the nodes there, and a name through all those that differ only in their namespace.
 /// </summary>
-sealed class DepthLimitedXmlReader(XmlReader reader) : XmlReader {
+sealed class JavaDomXmlReader(XmlReader reader) : XmlReader {
     // As in Java 25 (jdk.xml.maxElementDepth). XmlReaderSettings has no such setting.
     internal const int MaxDepth = 100;
 
+    // Java 25 allows 200 (jdk.xml.elementAttributeLimit), but earlier versions 10,000.
+    internal const int MaxAttributes = 1000;
+
+    internal const int MaxAdjacentTexts = 1000;
+
+    internal const int MaxNodesOutsideRoot = 1000;
+
+    internal const int MaxNamespaces = 1000;
+
+    // Each prefix with each namespace that it was declared for.
+    readonly HashSet<(string Prefix, string Namespace)> namespaces = [];
+
+    // The text that was read last. The inner reader is then at the node after it.
+    string? text;
+    int textDepth;
+    int adjacentTexts;
+    int nodesOutsideRoot;
+
     public override bool Read() {
-        if (!reader.Read()) {
+        if (this.text != null) {
+            this.text = null;
+        } else if (!reader.Read()) {
             return false;
         }
-        // The root element has a depth of 0.
-        if (reader.NodeType == XmlNodeType.Element && reader.Depth >= MaxDepth) {
-            throw new XmlException($"The XML has more than {MaxDepth} elements inside each other.");
+        while (reader.Depth == 0 && IsText(reader.NodeType)) {
+            if (!reader.Read()) {
+                return false;
+            }
         }
+        if (IsText(reader.NodeType)) {
+            ReadText();
+        }
+        CheckLimits();
         return true;
     }
+
+    // An element's end follows its last text, so there is always another node.
+    void ReadText() {
+        this.textDepth = reader.Depth;
+        var first = reader.Value;
+        StringBuilder? joined = null;
+        while (reader.Read() && IsText(reader.NodeType)) {
+            joined ??= new StringBuilder(first);
+            joined.Append(reader.Value);
+        }
+        this.text = joined?.ToString() ?? first;
+    }
+
+    void CheckLimits() {
+        if (NodeType is XmlNodeType.Text or XmlNodeType.CDATA) {
+            if (++this.adjacentTexts > MaxAdjacentTexts) {
+                throw new XmlException(
+                    $"The XML has more than {MaxAdjacentTexts} CDATA sections and texts in a row."
+                );
+            }
+        } else {
+            this.adjacentTexts = 0;
+        }
+        if (NodeType == XmlNodeType.Element) {
+            // The root element has a depth of 0.
+            if (reader.Depth >= MaxDepth) {
+                throw new XmlException($"The XML has more than {MaxDepth} elements inside each other.");
+            }
+            if (reader.AttributeCount > MaxAttributes) {
+                throw new XmlException(
+                    $"The XML has an element with more than {MaxAttributes} attributes."
+                );
+            }
+            CheckNamespaces();
+        }
+        if (Depth == 0 && ++this.nodesOutsideRoot > MaxNodesOutsideRoot) {
+            throw new XmlException(
+                $"The XML has more than {MaxNodesOutsideRoot} nodes outside the root element."
+            );
+        }
+    }
+
+    void CheckNamespaces() {
+        while (reader.MoveToNextAttribute()) {
+            if (reader.NamespaceURI == "http://www.w3.org/2000/xmlns/"
+                && this.namespaces.Add((reader.LocalName, reader.Value))
+                && this.namespaces.Count > MaxNamespaces
+            ) {
+                throw new XmlException($"The XML has more than {MaxNamespaces} namespaces.");
+            }
+        }
+        reader.MoveToElement();
+    }
+
+    static bool IsText(XmlNodeType type) =>
+        type is XmlNodeType.Text or XmlNodeType.Whitespace or XmlNodeType.SignificantWhitespace;
 
     public override int AttributeCount => reader.AttributeCount;
     public override string BaseURI => reader.BaseURI;
     public override bool CanResolveEntity => reader.CanResolveEntity;
-    public override int Depth => reader.Depth;
+    public override int Depth => this.text != null ? this.textDepth : reader.Depth;
     public override bool EOF => reader.EOF;
     public override bool IsDefault => reader.IsDefault;
     public override bool IsEmptyElement => reader.IsEmptyElement;
@@ -80,11 +164,11 @@ sealed class DepthLimitedXmlReader(XmlReader reader) : XmlReader {
     public override string Name => reader.Name;
     public override string NamespaceURI => reader.NamespaceURI;
     public override XmlNameTable NameTable => reader.NameTable;
-    public override XmlNodeType NodeType => reader.NodeType;
+    public override XmlNodeType NodeType => this.text != null ? XmlNodeType.Text : reader.NodeType;
     public override string Prefix => reader.Prefix;
     public override ReadState ReadState => reader.ReadState;
     public override XmlReaderSettings? Settings => reader.Settings;
-    public override string Value => reader.Value;
+    public override string Value => this.text ?? reader.Value;
     public override string XmlLang => reader.XmlLang;
     public override XmlSpace XmlSpace => reader.XmlSpace;
 
@@ -152,14 +236,13 @@ static partial class JavaCompat {
     internal static string? XmlNodeNamespaceUri(System.Xml.XmlNode node) =>
         string.IsNullOrEmpty(node.NamespaceURI) ? null : node.NamespaceURI;
 
-    internal static System.Xml.XmlAttribute XmlAttributeItem(
-        System.Xml.XmlAttributeCollection attributes,
-        int index
-    ) =>
-        attributes
-            .Cast<System.Xml.XmlAttribute>()
-            .OrderBy(attribute => attribute.Name, StringComparer.Ordinal)
-            .ElementAtOrDefault(index)!;
+    /// <summary>The attributes in the order of Java's NamedNodeMap.</summary>
+    internal static System.Xml.XmlAttribute[] XmlAttributesByName(
+        System.Collections.IEnumerable attributes
+    ) => attributes
+        .Cast<System.Xml.XmlAttribute>()
+        .OrderBy(attribute => attribute.Name, StringComparer.Ordinal)
+        .ToArray();
 
     internal static System.Xml.XmlReaderSettings NewXmlReaderSettings() => new() {
         DtdProcessing = System.Xml.DtdProcessing.Prohibit,
@@ -249,7 +332,7 @@ static partial class JavaCompat {
         System.Xml.XmlReaderSettings settings,
         Stream input
     ) {
-        using var reader = new DepthLimitedXmlReader(
+        using var reader = new JavaDomXmlReader(
             GetXmlReaderBehavior(settings).Value
                 ? System.Xml.XmlReader.Create(input, settings)
                 : CreateNamespaceUnawareXmlReader(settings, input)
@@ -259,7 +342,6 @@ static partial class JavaCompat {
         if (document.FirstChild is System.Xml.XmlDeclaration declaration) {
             document.RemoveChild(declaration);
         }
-        NormalizeJavaDomWhitespace(document, document);
         return document;
     }
 
@@ -275,27 +357,6 @@ static partial class JavaCompat {
                 ? System.Xml.WhitespaceHandling.None
                 : System.Xml.WhitespaceHandling.All,
         };
-
-    static void NormalizeJavaDomWhitespace(
-        System.Xml.XmlDocument document,
-        System.Xml.XmlNode parent
-    ) {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
-        foreach (System.Xml.XmlNode child in parent.ChildNodes.Cast<System.Xml.XmlNode>().ToArray()) {
-            if (child.NodeType
-                is System.Xml.XmlNodeType.Whitespace
-                    or System.Xml.XmlNodeType.SignificantWhitespace
-            ) {
-                if (parent is System.Xml.XmlDocument) {
-                    parent.RemoveChild(child);
-                } else {
-                    parent.ReplaceChild(document.CreateTextNode(child.Value ?? ""), child);
-                }
-            } else {
-                NormalizeJavaDomWhitespace(document, child);
-            }
-        }
-    }
 
     internal static System.Xml.XmlWriterSettings XmlWriterSettingsClone(
         System.Xml.XmlWriterSettings settings

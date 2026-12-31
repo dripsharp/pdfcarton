@@ -38,6 +38,14 @@ public class ComplexPropertyContainer {
         this.properties.Add(obj);
     }
 
+    /// <summary>
+    /// Adds a property that was just created. <see cref="AddProperty"/> first looks through all the
+    /// others for it.
+    /// </summary>
+    internal void AddNewProperty(AbstractField obj) {
+        this.properties.Add(obj);
+    }
+
     public virtual IList<AbstractField> AllProperties => this.properties;
 
     public virtual IList<AbstractField> GetPropertiesByLocalName(string localName) {
