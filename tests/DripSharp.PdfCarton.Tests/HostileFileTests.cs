@@ -295,20 +295,120 @@ public sealed class HostileFileTests : IDisposable {
         var pdf = StreamsPdf("", bodies);
         var keys = Enumerable.Range(3, count).ToArray();
         // Each from a document of its own, so that nothing was found before.
-        var expected = keys.ToDictionary(key => key, key => ReadLengths(pdf, [key])[key]);
+        var expected =
+            keys.ToDictionary(key => key, key => ReadLengths(() => Load(pdf), [key])[key]);
         Assert.Contains(expected.Values, length => length > 20_000);
         Assert.Contains(null, expected.Values);
 
-        Assert.Equal(expected, ReadLengths(pdf, keys));
-        Assert.Equal(expected, ReadLengths(pdf, keys.Reverse()));
+        Assert.Equal(expected, ReadLengths(() => Load(pdf), keys));
+        Assert.Equal(expected, ReadLengths(() => Load(pdf), keys.Reverse()));
         for (var i = 0; i < 50; i++) {
-            Assert.Equal(expected, ReadLengths(pdf, keys.OrderBy(_ => random.Next()).ToArray()));
+            Assert.Equal(
+                expected,
+                ReadLengths(() => Load(pdf), keys.OrderBy(_ => random.Next()).ToArray())
+            );
         }
     }
 
+    // A file is read up to the end of a page of 4096 bytes at a time, so the first read of a
+    // stream can be too short to tell whether the line end before endstream is part of it.
+    [Fact]
+    public void TheLengthOfAStreamAtTheEndOfAPageOfAFileDoesNotDependOnTheOrderOfReading() {
+        // Binary data, so the line end after it is not part of it.
+        var data = "\n\0" + new string('x', 12_000);
+        var pdf = StreamsPdfAt([(0, "x"), (4095, $"{data}\nendstream\nendobj\n")]);
+
+        FromFile(
+            pdf,
+            file => {
+                Assert.Equal(data.Length, ReadLengths(() => Loader.LoadPDF(file), [4])[4]);
+                Assert.Equal(data.Length, ReadLengths(() => Loader.LoadPDF(file), [3, 4])[4]);
+            }
+        );
+        Assert.Equal(data.Length, ReadLengths(() => Load(pdf), [3, 4])[4]);
+    }
+
+    // The other sources cannot make the views that streams need.
+    [Theory]
+    [InlineData("array")]
+    [InlineData("stream")]
+    [InlineData("file")]
+    [InlineData("mapped file")]
+    public void TheLengthOfAStreamDoesNotDependOnTheOrderOfReadingWithAnySource(string source) {
+        int[] offsets = [2046, 2047, 2048, 4084, 4085, 4086, 4094, 4095, 0];
+        string[] starts = [
+            "\n\0",
+            "\0",
+            "text, long enough",
+            "\n\ntext, long enough",
+            "\r\ntext, long enough",
+        ];
+        var random = new Random(44);
+        foreach (var end in new[] { "\n", "\r\n", "\r" }) {
+            var streams = starts
+                .SelectMany(start => offsets.Select(offset => {
+                    // Every page of the file that is in the data ends in \r\n.
+                    var lines = string.Concat(Enumerable.Repeat("\r\n", 2100));
+                    return (offset, data: start + lines[((offset + start.Length) % 2)..]);
+                }))
+                .ToArray();
+            streams[^1].data += $"{new string('x', 9_000)}{end}endstream\nendobj\n";
+            var pdf = StreamsPdfAt(streams);
+            var keys = Enumerable.Range(3, streams.Length).ToArray();
+
+            FromFile(
+                pdf,
+                file => {
+                    PDDocument Open() => Loader.LoadPDF(source switch {
+                        "array" => new RandomAccessReadBuffer(pdf),
+                        "stream" => new RandomAccessReadBuffer(new MemoryStream(pdf)),
+                        "file" => new RandomAccessReadBufferedFile(file),
+                        _ => new RandomAccessReadMemoryMappedFile(file),
+                    });
+                    // Each from a document of its own, so that nothing was found before.
+                    var expected =
+                        keys.ToDictionary(key => key, key => ReadLengths(Open, [key])[key]);
+                    Assert.DoesNotContain(null, expected.Values);
+
+                    Assert.Equal(expected, ReadLengths(Open, keys));
+                    Assert.Equal(expected, ReadLengths(Open, keys.Reverse()));
+                    for (var i = 0; i < 5; i++) {
+                        Assert.Equal(
+                            expected,
+                            ReadLengths(Open, keys.OrderBy(_ => random.Next()).ToArray())
+                        );
+                    }
+                }
+            );
+        }
+    }
+
+    static void FromFile(byte[] pdf, Action<FileInfo> action) {
+        var path = Path.GetTempFileName();
+        try {
+            File.WriteAllBytes(path, pdf);
+            action(new FileInfo(path));
+        } finally {
+            File.Delete(path);
+        }
+    }
+
+    /// <summary>Like StreamsPdf, with the data of each stream at an offset in a page of 4096 bytes.</summary>
+    static byte[] StreamsPdfAt((int Offset, string Data)[] streams) {
+        var bodies = new string[streams.Length];
+        var position = StreamsPdf("", bodies).AsSpan().IndexOf("3 0 obj"u8);
+        for (var i = 0; i < bodies.Length; i++) {
+            var start = position + $"{i + 3} 0 obj<<>>stream\n".Length;
+            var padding = (streams[i].Offset - start % 4096 + 4096) % 4096;
+            bodies[i] = $"<<{new string(' ', padding)}>>stream\n{streams[i].Data}";
+            position = start + padding + streams[i].Data.Length;
+        }
+        return StreamsPdf("", bodies);
+    }
+
     // The length of each stream, or null if it cannot be read.
-    static Dictionary<int, long?> ReadLengths(byte[] pdf, IEnumerable<int> keys) {
-        using var document = Load(pdf);
+    static Dictionary<int, long?> ReadLengths(Func<PDDocument> load, IEnumerable<int> keys) {
+        using var document = load();
         return keys.ToDictionary(
             key => key,
             key => (document.Document.GetObjectFromPool(new COSObjectKey(key, 0)).GetObject()

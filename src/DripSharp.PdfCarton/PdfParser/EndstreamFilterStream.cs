@@ -30,10 +30,12 @@ class EndstreamFilterStream {
         }
         if (this.mustFilter) {
             if (this.hasCR) {
-                this.hasCR = false;
                 if (!this.hasLF && len == 1 && b[off] == (int)'\n') {
+                    // Left out only if nothing follows.
+                    this.hasLF = true;
                     return;
                 }
+                this.hasCR = false;
                 this.length++;
             }
             if (this.hasLF) {
@@ -60,16 +62,21 @@ class EndstreamFilterStream {
         this.pos += len;
     }
 
-    // The same as filtering count bytes, whatever they are, with more to come.
+    // Whether the first bytes have decided if a line end at the end is left out.
+    internal bool IsDecided => this.pos > 0;
+
+    // The same as filtering count bytes, whatever they are, with more to come. Only once decided.
     internal void Skip(long count) {
-        if (this.hasCR) {
-            this.length++;
+        if (this.mustFilter) {
+            if (this.hasCR) {
+                this.length++;
+            }
+            if (this.hasLF) {
+                this.length++;
+            }
+            this.hasCR = false;
+            this.hasLF = false;
         }
-        if (this.hasLF) {
-            this.length++;
-        }
-        this.hasCR = false;
-        this.hasLF = false;
         this.length += count;
     }
 

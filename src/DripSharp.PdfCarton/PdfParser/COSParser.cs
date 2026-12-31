@@ -821,7 +821,8 @@ public class COSParser : BaseParser, ICOSParser {
     }
 
     // Passes the bytes before the next endstream or endobj, or all that are left, to out.
-    // Stops early, with the source anywhere, once it has passed on enough bytes.
+    // Stops early, with the source anywhere, once it has passed on enough bytes and the
+    // first ones have decided what out does. A read can return as little as one byte.
     long SearchEndStream(EndstreamFilterStream @out, long enough) {
         long contentLength = 0;
         int bufSize;
@@ -868,7 +869,7 @@ public class COSParser : BaseParser, ICOSParser {
                 base.Source.Rewind(bufSize - contentBytes);
                 break;
             } else {
-                if (contentLength > 0 && contentLength >= enough) {
+                if (@out.IsDecided && contentLength >= enough) {
                     break;
                 }
                 JavaCompat.ArrayCopy(keyw, 0, this.strmBuf, 0, charMatchCount);
