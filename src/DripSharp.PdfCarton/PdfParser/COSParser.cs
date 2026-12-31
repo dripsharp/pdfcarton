@@ -72,6 +72,16 @@ public class COSParser : BaseParser, ICOSParser {
 
     int dereferenceDepth;
 
+    /// <summary>
+    /// The data of a stream can be the whole of the next object, and so on, so that copying each
+    /// of them writes the file thousands of times. Streams that do not overlap add up to less
+    /// than the file. Those of a PDF attached without compression can count again, if a
+    /// damaged table makes the parser search for objects, and PDFs can be attached to that one.
+    /// </summary>
+    internal const int MaxStreamBytesPerFileByte = 4;
+
+    long streamBytes;
+
     readonly byte[] strmBuf;
 
     AccessPermission accessPermission = null;
@@ -526,6 +536,7 @@ public class COSParser : BaseParser, ICOSParser {
             );
             if (parsedObject is COSDictionary) {
                 var stream = ParseCOSStream((COSDictionary)parsedObject);
+                CountStream(stream);
                 if (this.SecurityHandler != null) {
                     this.SecurityHandler.DecryptStream(stream, objKey.Number, objKey.Generation);
                 }
@@ -718,6 +729,15 @@ public class COSParser : BaseParser, ICOSParser {
             }
         }
         return base.Document.CreateCOSStream(dic, streamStartPosition, streamLength);
+    }
+
+    /// <summary>
+    /// Marks the stream if it and the ones before it have too many bytes for the file. For
+    /// objects of the document only, each of which is read once.
+    /// </summary>
+    internal void CountStream(COSStream stream) {
+        this.streamBytes += stream.LengthInSource;
+        stream.OverlapsTooMuch = this.streamBytes > MaxStreamBytesPerFileByte * this.FileLen;
     }
 
     // The last search for the end of a stream: from where, where the contents end, and

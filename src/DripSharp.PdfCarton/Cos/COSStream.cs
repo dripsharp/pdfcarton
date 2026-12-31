@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.IO;
 using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.PdfParser;
 using DripSharp.PdfCarton.PdModel.Encryption;
 using DripSharp.Runtime;
 using Microsoft.Extensions.Logging;
@@ -75,6 +76,24 @@ public class COSStream : COSDictionary, IDisposable {
     internal long SourceLength => this.randomAccess == null && this.randomAccessReadView != null
         ? this.randomAccessReadView.SourceLength
         : 0;
+
+    /// <summary>The length of the data in the file, as it is there, or 0 if it is not from one.</summary>
+    internal long LengthInSource => this.randomAccessReadView?.Length ?? 0;
+
+    /// <summary>
+    /// Whether the streams of the file lie inside each other so often that copying this one
+    /// too would write far more than the file has. It can still be read.
+    /// </summary>
+    internal bool OverlapsTooMuch { get; set; }
+
+    /// <summary>Throws if the data is still that of the file and OverlapsTooMuch.</summary>
+    internal void CheckCanBeCopied() {
+        if (OverlapsTooMuch && this.randomAccess == null) {
+            throw new IOException(
+                $"Stream {Key} is not copied: the streams of the file lie inside each other and add up to more than {COSParser.MaxStreamBytesPerFileByte} times its length"
+            );
+        }
+    }
 
     IRandomAccessStreamCache StreamCache {
         get {

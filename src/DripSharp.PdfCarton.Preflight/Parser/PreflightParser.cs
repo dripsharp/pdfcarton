@@ -552,6 +552,7 @@ public class PreflightParser : PDFParser {
             base.Source.Seek(endObjectOffset);
             if (referencedObject is COSDictionary) {
                 var stream = ParseCOSStream((COSDictionary)referencedObject);
+                CountStream(stream);
                 if (base.SecurityHandler != null) {
                     base.SecurityHandler.DecryptStream(stream, readObjNr, readObjGen);
                 }

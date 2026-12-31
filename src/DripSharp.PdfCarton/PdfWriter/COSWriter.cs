@@ -901,6 +901,7 @@ public class COSWriter : ICOSVisitor {
     }
 
     public virtual void VisitFromStream(COSStream obj) {
+        obj.CheckCanBeCopied();
         if (this.willEncrypt) {
             this.pdDocument.Encryption.SecurityHandler.EncryptStream(
                 obj,

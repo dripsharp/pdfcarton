@@ -1434,28 +1434,122 @@ public sealed class HostileFileTests : IDisposable {
     [InlineData("objects used twice")]
     [InlineData("arrays used twice")]
     [InlineData("array that contains itself")]
-    public void MergedAndSplitFilesStaySmall(string attack) {
+    [InlineData("streams inside each other", true)]
+    public void MergedAndSplitFilesStaySmall(string attack, bool refused = false) {
         var pdf = Build(attack);
+
+        void Write(Action<Stream> write) {
+            using var output = new MemoryStream();
+            if (refused) {
+                var error = Assert.ThrowsAny<IOException>(() => write(output));
+                Assert.Contains("lie inside each other", error.Message);
+            } else {
+                write(output);
+            }
+            Assert.InRange(output.Length, refused ? 0 : 1, 100_000);
+        }
 
         Within(
             Seconds,
             () => {
-                using var merged = new MemoryStream();
-                var merger = new PDFMergerUtility();
-                merger.AddSource(new RandomAccessReadBuffer(pdf));
-                merger.AddSource(new RandomAccessReadBuffer(pdf));
-                merger.DestinationStream = merged;
-                merger.MergeDocuments(null!);
-                Assert.InRange(merged.Length, 1, 100_000);
+                foreach (var mode in Enum.GetValues<DocumentMergeMode>()) {
+                    Write(merged => {
+                        var merger = new PDFMergerUtility { DocumentMergeMode = mode };
+                        merger.AddSource(new RandomAccessReadBuffer(pdf));
+                        merger.AddSource(new RandomAccessReadBuffer(pdf));
+                        merger.DestinationStream = merged;
+                        merger.MergeDocuments(null!);
+                    });
+                }
 
                 using var document = Load(pdf);
                 foreach (var part in new Splitter().Split(document)) {
-                    using var saved = new MemoryStream();
-                    part.Save(saved);
+                    Write(part.Save);
                     part.Dispose();
-                    Assert.InRange(saved.Length, 1, 100_000);
+                }
+
+                foreach (var compression in new[] {
+                    CompressParameters.DefaultCompression,
+                    CompressParameters.NoCompression,
+                }) {
+                    using var whole = Load(pdf);
+                    Write(saved => whole.Save(saved, compression));
+                    using var input = new RandomAccessReadBuffer(pdf);
+                    using var preflight = (PreflightDocument)new PreflightParser(input).Parse();
+                    Write(saved => preflight.Save(saved, compression));
                 }
             }
+        );
+    }
+
+    // As in a damaged file with a PDF attached, whose objects are found by searching for them.
+    [Fact]
+    public void AFewStreamsInsideEachOtherAreCopied() {
+        var pdf = StreamsInsideEachOther(3);
+        using var document = Load(pdf);
+        using var saved = new MemoryStream();
+        document.Save(saved);
+        using var merged = new MemoryStream();
+        var merger = new PDFMergerUtility { DestinationStream = merged };
+        merger.AddSource(new RandomAccessReadBuffer(pdf));
+        merger.MergeDocuments(null!);
+
+        foreach (var copy in new[] { saved, merged }) {
+            using var again = Load(copy.ToArray());
+            var streams = StreamsOf(again);
+            Assert.Equal(3, streams.Length);
+            Assert.Equal(StreamsOf(document), streams);
+            Assert.Equal("x", streams[2]);
+        }
+    }
+
+    // Reading the streams does not add up like copying them.
+    [Fact]
+    public void ManyStreamsInsideEachOtherCanBeRead() {
+        using var document = Load(StreamsInsideEachOther(100));
+        var streams = StreamsOf(document);
+        Assert.Equal(100, streams.Length);
+        Assert.Equal("x", streams[99]);
+    }
+
+    static string[] StreamsOf(PDDocument document) {
+        var array = document
+            .GetPage(0)
+            .COSObject.GetCOSDictionary(COSName.GetPDFName("PieceInfo"))
+            .GetCOSArray(COSName.A);
+        return [
+            .. Enumerable
+                .Range(0, array.Count)
+                .Select(i => ((COSStream)array.GetObject(i)).ToTextString()),
+        ];
+    }
+
+    // The data of each stream is the whole of the next object, and that of the last is x.
+    static byte[] StreamsInsideEachOther(int count) {
+        const string tail = "\nendstream\nendobj\n";
+        var heads = new string[count];
+        var length = 1;
+        for (var i = count - 1; i >= 0; i--) {
+            heads[i] = $"{4 + i} 0 obj\n<</Length {length}>>\nstream\n";
+            length += heads[i].Length + tail.Length;
+        }
+        var references = string.Concat(Enumerable.Range(4, count).Select(i => $"{i} 0 R "));
+        string[] objects = [
+            "1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n",
+            "2 0 obj\n<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n",
+            $"3 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]/PieceInfo<</A[{references}]>>>>\nendobj\n",
+            .. heads,
+        ];
+        var pdf = new StringBuilder("%PDF-1.7\n");
+        var table = new StringBuilder($"xref\n0 {objects.Length + 1}\n0000000000 65535 f \n");
+        foreach (var item in objects) {
+            table.Append(CultureInfo.InvariantCulture, $"{pdf.Length:D10} 00000 n \n");
+            pdf.Append(item);
+        }
+        pdf.Append('x').Insert(pdf.Length, tail, count);
+        var start = pdf.Length;
+        return Bytes(
+            $"{pdf}{table}trailer\n<</Size {objects.Length + 1}/Root 1 0 R>>\nstartxref\n{start}\n%%EOF"
         );
     }
 
@@ -2593,6 +2687,8 @@ public sealed class HostileFileTests : IDisposable {
                     "null",
                     Doubled(60, 4, next => Bytes(next == 0 ? "[]" : $"[{next} 0 R {next} 0 R]"))
                 );
+            case "streams inside each other":
+                return StreamsInsideEachOther(100);
             case "array that contains itself":
                 return Pdf(
                     "/MediaBox[0 0 100 100]/PieceInfo<</A 4 0 R>>",

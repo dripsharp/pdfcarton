@@ -98,6 +98,7 @@ public class PDFCloneUtility {
     }
 
     COSStream CloneCOSStream(COSStream stream) {
+        stream.CheckCanBeCopied();
         var newStream = this.destination.Document.CreateCOSStream();
         using (var output = newStream.CreateRawOutputStream())
         using (var input = stream.CreateRawInputStream()) {

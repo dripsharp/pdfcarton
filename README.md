@@ -93,6 +93,7 @@ A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge i
 - The generated appearance of a form field shows at most the first 100,000 characters of its value. The value itself stays whole.
 - A PDF with too many pages does not load. Lower this limit if you only expect small documents.
 - A page that takes too long, or has too many characters, ends with an `IOException` that names the setting. The next page starts with the full time again.
+- Streams can lie inside each other, so that copying each one would write the file thousands of times. Once those that were read add up to more than four times the file, saving, merging or splitting throws an `IOException` when it gets to another one. What was written by then is not a complete PDF.
 - A file that nests too deeply, or without end, throws an `InsufficientExecutionStackException`. A stack overflow would end the whole process. Tiling patterns painted with each other are left out after 8 levels instead.
 
 What the limits do not cover:
