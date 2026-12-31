@@ -8,8 +8,10 @@ using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Fonts.Type1;
 using DripSharp.PdfCarton.Imaging;
 using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.PdModel.Encryption;
 using DripSharp.PdfCarton.PdModel.Font;
+using DripSharp.PdfCarton.PdModel.Graphics.State;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using SkiaSharp;
@@ -45,6 +47,43 @@ public sealed class AttackFileTests {
         if (attack.Contains("image")) {
             Assert.Equal(SKColors.Red, center);
         }
+    }
+
+    // With a copy of the clipping paths for each state, 20,000 states need more than 3 GB.
+    [Theory]
+    [InlineData("0 0 60 60 re W n q ")]
+    [InlineData("q 0 0 60 60 re W n Q 0 0 60 60 re W n q ")]
+    public void ClippingPathsOfNestedStatesStayWithinMemory(string level) {
+        var contents =
+            string.Concat(Enumerable.Repeat(level, 20_000)) + "1 0 0 rg 0 0 100 100 re f";
+        var pdf = Pdf(
+            "/MediaBox[0 0 100 100]",
+            "4 0 R",
+            Stream("/Filter/FlateDecode", Compressed(Bytes(contents)))
+        );
+
+        SKColor center = default;
+        var peak = PeakMemory(() => center = Render(pdf));
+
+        Assert.InRange(peak, 0, 200 * Megabyte);
+        Assert.Equal(SKColors.Red, center);
+    }
+
+    [Fact]
+    public void SavedStatesKeepTheirOwnClippingPaths() {
+        var parent = new PDGraphicsState(new PDRectangle(0, 0, 100, 100));
+        parent.IntersectClippingPath(new PDRectangle(0, 0, 80, 80).ToGeneralPath());
+        var first = parent.Clone();
+        first.IntersectClippingPath(new PDRectangle(0, 0, 50, 50).ToGeneralPath());
+        var second = parent.Clone();
+        second.IntersectClippingPath(new PDRectangle(20, 20, 80, 80).ToGeneralPath());
+
+        Assert.Equal([100, 80, 50], first.CurrentClippingPaths.Select(path => path.Bounds.Right));
+        Assert.Equal(new SKRect(0, 0, 50, 50), first.GetCurrentClippingPath().Bounds);
+        Assert.Single(first.CurrentClippingPaths);
+        Assert.Equal(new SKRect(20, 20, 80, 80), second.GetCurrentClippingPath().Bounds);
+        Assert.Equal(2, parent.CurrentClippingPaths.Count);
+        Assert.Equal(new SKRect(0, 0, 80, 80), parent.GetCurrentClippingPath().Bounds);
     }
 
     // A seac adds two other glyphs of the font to a glyph.

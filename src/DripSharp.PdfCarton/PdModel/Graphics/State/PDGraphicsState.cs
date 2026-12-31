@@ -17,9 +17,9 @@ using DripSharp.PdfCarton.Util;
 namespace DripSharp.PdfCarton.PdModel.Graphics.State;
 
 public class PDGraphicsState {
-    bool isClippingPathDirty = default;
-
-    IList<Path2D> clippingPaths = new List<Path2D>(1);
+    // Not a list for each state, as in Java: many nested states that each add a path
+    // would hold copies whose size is quadratic.
+    ClippingPath lastClippingPath;
 
     Area clippingPathCache = null;
 
@@ -76,7 +76,8 @@ public class PDGraphicsState {
     double smoothness = 0;
 
     public PDGraphicsState(PDRectangle page) {
-        this.clippingPaths.Add(PathHelpers.CreateDoublePath(page.ToGeneralPath()));
+        this.lastClippingPath =
+            new ClippingPath(PathHelpers.CreateDoublePath(page.ToGeneralPath()), null);
     }
 
     public virtual Matrix CurrentTransformationMatrix {
@@ -187,9 +188,8 @@ public class PDGraphicsState {
             clone.strokingColor = this.strokingColor;
             clone.nonStrokingColor = this.nonStrokingColor;
             clone.lineDashPattern = this.lineDashPattern;
-            clone.clippingPaths = this.clippingPaths;
+            clone.lastClippingPath = this.lastClippingPath;
             clone.clippingPathCache = this.clippingPathCache;
-            clone.isClippingPathDirty = false;
             clone.textLineMatrix =
                 this.textLineMatrix == null ? (Matrix)null : this.textLineMatrix.Clone();
             clone.textMatrix = this.textMatrix == null ? (Matrix)null : this.textMatrix.Clone();
@@ -224,11 +224,8 @@ public class PDGraphicsState {
     }
 
     void IntersectClippingPath(Path2D path, bool clonePath) {
-        if (!this.isClippingPathDirty) {
-            this.clippingPaths = new List<Path2D>(this.clippingPaths);
-            this.isClippingPathDirty = true;
-        }
-        this.clippingPaths.Add(clonePath ? PathHelpers.ClonePath(path) : path);
+        this.lastClippingPath =
+            new ClippingPath(clonePath ? PathHelpers.ClonePath(path) : path, this.lastClippingPath);
         this.clippingPathCache = null;
     }
 
@@ -237,33 +234,42 @@ public class PDGraphicsState {
     }
 
     public virtual Area GetCurrentClippingPath() {
-        if (this.clippingPaths.Count == 1) {
+        if (this.lastClippingPath.Count == 1) {
             if (this.clippingPathCache == null) {
-                this.clippingPathCache = PathHelpers.CreateArea(this.clippingPaths[0]);
+                this.clippingPathCache = PathHelpers.CreateArea(this.lastClippingPath.Path);
             }
             return this.clippingPathCache;
         }
-        var boundingBox = DrawingHelpers.ShapeBounds(this.clippingPaths[0]);
-        for (int i = 1; i < this.clippingPaths.Count; i++) {
+        var clippingPaths = this.lastClippingPath.ToArray();
+        var boundingBox = DrawingHelpers.ShapeBounds(clippingPaths[0]);
+        for (int i = 1; i < clippingPaths.Length; i++) {
             DrawingHelpers.IntersectRectangles(
                 boundingBox,
-                DrawingHelpers.ShapeBounds(this.clippingPaths[i]),
+                DrawingHelpers.ShapeBounds(clippingPaths[i]),
                 ref boundingBox
             );
         }
         var clippingArea = PathHelpers.CreateArea(boundingBox);
-        for (int i = 0; i < this.clippingPaths.Count; i++) {
-            var nextArea = PathHelpers.CreateArea(this.clippingPaths[i]);
+        for (int i = 0; i < clippingPaths.Length; i++) {
+            var nextArea = PathHelpers.CreateArea(clippingPaths[i]);
             clippingArea.Intersect(nextArea);
             nextArea.Reset();
         }
         this.clippingPathCache = clippingArea;
-        this.clippingPaths = new List<Path2D>(1);
-        this.clippingPaths.Add(PathHelpers.CreateDoublePath(clippingArea));
+        this.lastClippingPath = new ClippingPath(PathHelpers.CreateDoublePath(clippingArea), null);
         return clippingArea;
     }
 
-    public virtual IList<Path2D> CurrentClippingPaths => this.clippingPaths;
+    /// <summary>
+    /// The paths whose intersection is the clipping path, in a new list for each call.
+    /// </summary>
+    public virtual IList<Path2D> CurrentClippingPaths =>
+        new List<Path2D>(this.lastClippingPath.ToArray());
+
+    /// <summary>
+    /// An object that stays the same until the clipping paths change. A saved state shares it.
+    /// </summary>
+    internal object ClippingPathsIdentity => this.lastClippingPath;
 
     public virtual IComposite StrokingJavaComposite =>
         BlendComposite.GetInstance(this.blendMode, (float)this.alphaConstant);
@@ -284,5 +290,29 @@ public class PDGraphicsState {
     public virtual Matrix TextMatrix {
         get => this.textMatrix;
         set => this.textMatrix = value;
+    }
+
+    /// <summary>A clipping path and those before it, which the states saved earlier share.</summary>
+    sealed class ClippingPath {
+        readonly ClippingPath previous;
+
+        internal ClippingPath(Path2D path, ClippingPath previous) {
+            this.Path = path;
+            this.previous = previous;
+            this.Count = previous == null ? 1 : previous.Count + 1;
+        }
+
+        internal Path2D Path { get; }
+
+        internal int Count { get; }
+
+        /// <summary>The paths, with the oldest first.</summary>
+        internal Path2D[] ToArray() {
+            var paths = new Path2D[this.Count];
+            for (var path = this; path != null; path = path.previous) {
+                paths[path.Count - 1] = path.Path;
+            }
+            return paths;
+        }
     }
 }

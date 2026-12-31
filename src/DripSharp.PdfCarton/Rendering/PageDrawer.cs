@@ -61,7 +61,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
 
     Path2D linePath;
 
-    IList<Path2D> lastClips = null;
+    object lastClips = null;
 
     object initialClip = null;
 
@@ -231,7 +231,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
     }
 
     protected internal void SetClip() {
-        var clippingPaths = GraphicsState.CurrentClippingPaths;
+        var clippingPaths = GraphicsState.ClippingPathsIdentity;
         if (clippingPaths != this.lastClips) {
             TransferClip(this.graphics);
             if (this.initialClip != null) { }
