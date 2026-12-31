@@ -66,7 +66,7 @@ public sealed class SettingsTests : IDisposable {
         // As in PDFBox, this is what the file claims, even over the limit.
         Assert.Equal(213_804_087, document.NumberOfPages);
         var pages = document.Pages;
-        Assert.Throws<InvalidOperationException>(() => pages.Get(4));
+        Assert.Throws<IOException>(() => pages.Get(4));
         Assert.NotNull(pages.Get(3));
     }
 

@@ -8,6 +8,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Runtime.CompilerServices;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdModel.Common;
@@ -198,10 +199,11 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
             return;
         }
         if (!COSName.Page.Equals(type)) {
-            throw new InvalidOperationException($"Expected 'Page' but found {type}");
+            throw new IOException($"Expected 'Page' but found {type}");
         }
     }
 
+    // A damaged page tree is an IOException, where Java throws an IllegalStateException.
     // Each search has its own set, so one that fails leaves nothing behind for the next.
     COSDictionary GetNode(int pageNum) => Get(pageNum, this.root, 0, new HashSet<COSDictionary>());
 
@@ -216,9 +218,7 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
             throw new ArgumentOutOfRangeException($"Index out of bounds: {pageNum}");
         }
         if (!visited.Add(node)) {
-            throw new InvalidOperationException(
-                $"Possible recursion found when searching for page {pageNum}"
-            );
+            throw new IOException($"Possible recursion found when searching for page {pageNum}");
         }
         if (IsPageTreeNode(node)) {
             var count = node.GetInt(COSName.Count, 0);
@@ -238,7 +238,7 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
                         }
                     }
                 }
-                throw new InvalidOperationException($"1-based index not found: {pageNum}");
+                throw new IOException($"1-based index not found: {pageNum}");
             } else {
                 throw new ArgumentOutOfRangeException($"1-based index out of bounds: {pageNum}");
             }
@@ -246,7 +246,7 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
             if (encountered == pageNum) {
                 return node;
             } else {
-                throw new InvalidOperationException($"1-based index not found: {pageNum}");
+                throw new IOException($"1-based index not found: {pageNum}");
             }
         }
     }
@@ -325,6 +325,10 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
 
     public virtual void Remove(int index) {
         var node = GetNode(index + 1);
+        var parent = node.GetCOSDictionary(COSName.Parent, COSName.P);
+        if (parent?.GetCOSArray(COSName.Kids) == null) {
+            throw new IOException($"The parent of the page at index {index} is missing or has no /Kids");
+        }
         Remove(node);
     }
 

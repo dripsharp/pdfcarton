@@ -2633,9 +2633,10 @@ public sealed class HostileFileTests : IDisposable {
     }
 
     [Theory]
-    [InlineData(1, "[3 0 R]", typeof(InvalidOperationException))]
-    [InlineData(1, "[3 0 R <</Type/Pages/Count 1/Kids[]>>]", typeof(InvalidOperationException))]
-    [InlineData(1, "[3 0 R 2 0 R]", typeof(InvalidOperationException))]
+    [InlineData(1, "[3 0 R]", typeof(IOException))]
+    [InlineData(1, "[3 0 R <</Type/Pages/Count 1/Kids[]>>]", typeof(IOException))]
+    [InlineData(1, "[3 0 R 2 0 R]", typeof(IOException))]
+    [InlineData(1, "[3 0 R<</Type/Font>>]", typeof(IOException))]
     [InlineData(3, "[3 0 R]", typeof(ArgumentOutOfRangeException))]
     [InlineData(-1, "[3 0 R]", typeof(ArgumentOutOfRangeException))]
     public void APageThatIsNotFoundDoesNotHideTheOthers(int index, string kids, Type error) {
@@ -2660,6 +2661,22 @@ public sealed class HostileFileTests : IDisposable {
         Assert.Equal(3, pages.Count);
         pages.Remove(0);
         Assert.Equal(2, pages.Count);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("/Parent 1 0 R")] // which has no /Kids
+    public void APageWithoutAParentIsNotRemoved(string parent) {
+        using var document = Loader.LoadPDF(
+            Numbered([
+                Bytes("<</Type/Catalog/Pages 2 0 R>>"),
+                Bytes("<</Type/Pages/Kids[3 0 R]/Count 1>>"),
+                Bytes($"<</Type/Page{parent}/MediaBox[0 0 9 9]>>"),
+            ])
+        );
+
+        Assert.Throws<IOException>(() => document.RemovePage(0));
+        Assert.NotNull(document.GetPage(0));
     }
 
     [Fact]

@@ -280,7 +280,7 @@ static class Program {
             "page-tree-malformed",
             "cycle",
             PageOrder(cyclic),
-            Fails<InvalidOperationException>(() => cyclic.Get(0))
+            Fails<IOException>(() => cyclic.Get(0))
         );
 
         var empty = new PDPageTree();
