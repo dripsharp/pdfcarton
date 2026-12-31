@@ -88,6 +88,7 @@ A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge i
 - Rendering leaves out images, tiling patterns and page contents that are over a limit, logs a warning and draws the rest. Reading one directly, or rendering a page that is too large, throws an `IOException` that names the setting.
 - A stream may always decode to 20 times its compressed size, so large attachments still open. An image may also decode to what its width and height need.
 - An annotation without an appearance gets one when it is rendered. A cloudy border of more than 20,000 curls becomes a plain one, and a page gets no more appearances once they take `MaxDecodedStreamBytes`.
+- The generated appearance of a form field shows at most the first 100,000 characters of its value. The value itself stays whole.
 - A PDF with too many pages does not load. Lower this limit if you only expect small documents.
 - A page that takes too long, or has too many characters, ends with an `IOException` that names the setting. The next page starts with the full time again.
 - A file that nests too deeply, or without end, throws an `InsufficientExecutionStackException`. A stack overflow would end the whole process. Tiling patterns painted with each other are left out after 8 levels instead.

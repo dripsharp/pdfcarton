@@ -56,6 +56,9 @@ class AppearanceGeneratorHelper {
 
     const float DEFAULT_PADDING = 0.5F;
 
+    // More than fits on an A4 page at the smallest automatic font size, about 55,000.
+    const int MAX_VALUE_LENGTH = 100_000;
+
     internal AppearanceGeneratorHelper(PDVariableText field) {
         this.field = field;
         ValidateAndEnsureAcroFormResources();
@@ -105,7 +108,7 @@ class AppearanceGeneratorHelper {
     }
 
     public virtual void SetAppearanceValue(string apValue) {
-        this.value = GetFormattedValue(apValue);
+        this.value = LimitLength(GetFormattedValue(apValue));
         if (this.field is PDTextField && !((PDTextField)this.field).IsMultiline) {
             this.value = JavaCompat.RegexMatcher(PATTERN, this.value).ReplaceAll(" ");
         }
@@ -150,6 +153,22 @@ class AppearanceGeneratorHelper {
             SetAppearanceContent(widget, appearanceStream);
             this.defaultAppearance = acroFormAppearance;
         }
+    }
+
+    string LimitLength(string text) {
+        if (text == null || text.Length <= MAX_VALUE_LENGTH) {
+            return text;
+        }
+        LOG.LogWarning(
+            "Value of field {FullyQualifiedName} has {Length} characters, its appearance shows the first {Limit}",
+            this.field.FullyQualifiedName,
+            text.Length,
+            MAX_VALUE_LENGTH
+        );
+        var length = char.IsHighSurrogate(text[MAX_VALUE_LENGTH - 1])
+            ? MAX_VALUE_LENGTH - 1
+            : MAX_VALUE_LENGTH;
+        return text.Substring(0, length);
     }
 
     string GetFormattedValue(string apValue) {

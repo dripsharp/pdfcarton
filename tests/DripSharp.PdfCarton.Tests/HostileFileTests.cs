@@ -20,6 +20,7 @@ using DripSharp.PdfCarton.PdfWriter.Compress;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Fixup;
 using DripSharp.PdfCarton.PdModel.Font;
+using DripSharp.PdfCarton.PdModel.Interactive.Form;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using SkiaSharp;
@@ -1894,6 +1895,116 @@ public sealed class HostileFileTests : IDisposable {
         Assert.Empty(form.Fields);
         Assert.Equal("a", Assert.Single(document.DocumentCatalog.AcroForm.Fields).PartialName);
     }
+
+    // Each line measured the whole rest of the word again, and copied it, for each font size, and then
+    // looked for itself among the lines before it. The box shows only the start of the value.
+    [Theory]
+    [InlineData(0, 90)]
+    [InlineData(2, 90)]
+    [InlineData(4, 90)]
+    [InlineData(0, 14_000_000)]
+    public void AFieldWithOneLongWordIsLaidOutInLinearTime(int alignment, int height) {
+        using var document =
+            LoadField(new string('a', 1_000_000), $"/Q {alignment}/Rect[0 0 20 {height}]");
+        Within(
+            Seconds,
+            () => {
+                var form = document.DocumentCatalog.AcroForm;
+                Assert.False(form.NeedAppearances);
+                var field = (PDTextField)Assert.Single(form.Fields);
+                Assert.Equal(1_000_000, field.Value.Length);
+                Assert.Equal(100_000, Shown(field).Sum(text => text.Length));
+            }
+        );
+    }
+
+    [Theory]
+    [InlineData("aaaaaaaaaaaaaaaa", "aaaaa aaaaa aaaaa a")]
+    [InlineData("b aaaaaaaaaaa c", "b_ aaaaa aaaaa a_ c")]
+    [InlineData("aaaaaaaaaa b", "aaaaa aaaaa _ b")]
+    [InlineData("WWWW", "WWW W")]
+    public void ALongWordIsSplitWhereTheLineIsFull(string value, string shown) {
+        // The text has a width of 23 points: 5 times 4.448 for a, or 3 times 7.552 for W.
+        using var document = LoadField(value, "/DA(/Helv 8 Tf)/Rect[0 0 27 90]");
+        var field = (PDTextField)Assert.Single(document.DocumentCatalog.AcroForm.Fields);
+        Assert.Equal(shown.Split(' ').Select(text => text.Replace('_', ' ')), Shown(field));
+    }
+
+    [Fact]
+    public void LayingOutAFieldStopsWhenTheTimeOfThePageIsUp() {
+        using var document = LoadField("x", "/Rect[0 0 20 14000000]");
+        var field = Assert.Single(document.DocumentCatalog.AcroForm.Fields);
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromMilliseconds(1);
+        Within(
+            Seconds,
+            () => {
+                using var budget = PageBudget.Begin();
+                Assert.Contains(
+                    "MaxPageTime",
+                    Assert
+                        .ThrowsAny<IOException>(() => field.SetValue(new string('a', 100_000)))
+                        .Message
+                );
+            }
+        );
+    }
+
+    // The appearances were generated again on each access if one of them could not be.
+    [Fact]
+    public void TheDefaultFixupIsAppliedOnceToAForm() {
+        using var document = LoadField("x", "/Rect[0 0 20 90]");
+        var catalog = document.DocumentCatalog;
+        var fields =
+            catalog.COSObject.GetCOSDictionary(COSName.AcroForm).GetCOSArray(COSName.Fields);
+        var widget = (COSDictionary)fields.GetObject(0);
+        var broken = new COSDictionary(widget);
+        broken.SetString(COSName.Da, "/Missing 9 Tf");
+        fields.Add(broken);
+
+        var form = catalog.AcroForm;
+        Assert.True(form.NeedAppearances);
+        Assert.True(widget.ContainsKey(COSName.Ap));
+        widget.RemoveItem(COSName.Ap);
+        Assert.Same(form, catalog.AcroForm);
+        Assert.False(widget.ContainsKey(COSName.Ap));
+
+        // Another form gets it too, however it came into the document.
+        catalog.COSObject.SetItem(COSName.AcroForm, new COSDictionary(form.COSObject));
+        Assert.NotSame(form, catalog.AcroForm);
+        Assert.True(widget.ContainsKey(COSName.Ap));
+        widget.RemoveItem(COSName.Ap);
+        catalog.AcroForm = form;
+        Assert.NotNull(catalog.AcroForm);
+        Assert.True(widget.ContainsKey(COSName.Ap));
+        catalog.COSObject.RemoveItem(COSName.AcroForm);
+        Assert.Null(catalog.AcroForm);
+    }
+
+    /// <summary>A page with a text field of several lines that has no appearance yet.</summary>
+    static PDDocument LoadField(string value, string entries) {
+        var document = Load(
+            Pdf(
+                "/MediaBox[0 0 100 100]/Annots[4 0 R]",
+                "null",
+                Bytes($"<</Type/Annot/Subtype/Widget/FT/Tx/Ff 4096/T(a)/V({value}){entries}>>")
+            )
+        );
+        var fields = new COSArray();
+        fields.Add(document.GetPage(0).COSObject.GetCOSArray(COSName.Annots).GetObject(0));
+        var form = new COSDictionary();
+        form.SetBoolean(COSName.NeedAppearances, true);
+        form.SetItem(COSName.Fields, fields);
+        document.DocumentCatalog.COSObject.SetItem(COSName.AcroForm, form);
+        return document;
+    }
+
+    /// <summary>The strings in the appearance of a field.</summary>
+    static List<string> Shown(PDTextField field) => [
+        .. new PDFStreamParser(field.Widgets[0].GetNormalAppearanceStream())
+            .Parse()
+            .OfType<COSString>()
+            .Select(text => text.String),
+    ];
 
     static string Widget(int parent) =>
         $"<</Type/Annot/Subtype/Widget/Rect[0 0 9 9]/Parent {parent} 0 R>>";

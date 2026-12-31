@@ -158,7 +158,9 @@ class PlainTextFormatter {
         float lastPos = 0.0F;
         float startOffset = 0.0F;
         float interWordSpacing = 0.0F;
-        foreach (var line in lines) {
+        for (int lineIndex = 0; lineIndex < lines.Count; lineIndex++) {
+            PageBudget.Check();
+            var line = lines[lineIndex];
             switch (this.textAlignment) {
                 case TextAlign.Center:
                     startOffset = (this.width - line.Width) / 2;
@@ -167,7 +169,7 @@ class PlainTextFormatter {
                     startOffset = this.width - line.Width;
                     break;
                 case TextAlign.Justify:
-                    if (JavaCompat.ListIndexOf(lines, line) != lines.Count - 1) {
+                    if (lineIndex != lines.Count - 1) {
                         interWordSpacing = line.GetInterWordSpacing(this.width);
                     }
                     break;
@@ -176,7 +178,7 @@ class PlainTextFormatter {
                     break;
             }
             var offset = -lastPos + startOffset + this.horizontalOffset;
-            if (JavaCompat.ListIndexOf(lines, line) == 0 && isFirstParagraph) {
+            if (lineIndex == 0 && isFirstParagraph) {
                 this.contents.NewLineAtOffset(offset, this.verticalOffset);
             } else {
                 this.verticalOffset = this.verticalOffset - this.appearanceStyle.Leading;

@@ -35,6 +35,8 @@ public class PDDocumentCatalog : ICOSObjectable {
 
     PDAcroForm cachedAcroForm = null;
 
+    COSDictionary defaultFixupApplied = null;
+
     protected internal PDDocumentCatalog(PDDocument doc) {
         this.document = doc;
         this.root = new COSDictionary();
@@ -50,10 +52,21 @@ public class PDDocumentCatalog : ICOSObjectable {
     public virtual COSDictionary COSObject => this.root;
 
     public virtual PDAcroForm AcroForm {
-        get => GetAcroForm(new AcroFormDefaultFixup(this.document));
+        get {
+            // PDFBox applies the default fixup on every call, which generates the appearances of all
+            // fields again if that failed before. Here it is applied once to each form.
+            var form = this.root.GetCOSDictionary(COSName.AcroForm);
+            if (form != null && form == this.defaultFixupApplied) {
+                return GetAcroForm((IPDDocumentFixup)null);
+            }
+            this.cachedAcroForm = null;
+            this.defaultFixupApplied = form;
+            return GetAcroForm(new AcroFormDefaultFixup(this.document));
+        }
         set {
             this.root.SetItem(COSName.AcroForm, value);
             this.cachedAcroForm = null;
+            this.defaultFixupApplied = null;
         }
     }
 

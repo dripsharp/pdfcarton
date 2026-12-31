@@ -80,40 +80,39 @@ class PlainText {
             float lineWidth = 0;
             IList<Line> textLines = new List<Line>();
             var textLine = new Line();
+            bool isRestOfWord = false;
             while (end != LineBreakIterator.DONE) {
-                var word = this.textContent.Substring(start, end - start);
-                var wordWidth = font.GetStringWidth(word) * scale;
-                bool wordNeedsSplit = false;
-                var splitOffset = end - start;
+                PageBudget.Check();
+                var wordWidth = isRestOfWord
+                    ? MeasureRest(this.textContent, start, end, font, scale, width)
+                    : font.GetStringWidth(this.textContent.Substring(start, end - start)) * scale;
+                var wordEnd = end;
                 lineWidth = lineWidth + wordWidth;
-                if (lineWidth >= width && JavaCompat.IsWhitespace(word[word.Length - 1])) {
+                if (lineWidth >= width && JavaCompat.IsWhitespace(this.textContent[end - 1])) {
                     var whitespaceWidth =
-                        font.GetStringWidth(word.Substring(word.Length - 1)) * scale;
+                        font.GetStringWidth(this.textContent.Substring(end - 1, 1)) * scale;
                     lineWidth = lineWidth - whitespaceWidth;
                 }
                 if (lineWidth >= width && textLine.Words.Count > 0) {
                     textLine.Width = textLine.CalculateWidth(font, fontSize);
                     textLines.Add(textLine);
                     textLine = new Line();
-                    lineWidth = font.GetStringWidth(word) * scale;
-                }
-                if (word.Length > 1 && wordWidth > width && textLine.Words.Count == 0) {
-                    wordNeedsSplit = true;
-                    var prefixWidth = BuildPrefixWidths(word, font, scale);
-                    splitOffset = FindMaxFittingChars(prefixWidth, width);
-                    word = word.Substring(0, splitOffset);
-                    wordWidth = prefixWidth[splitOffset];
                     lineWidth = wordWidth;
                 }
+                if (end - start > 1 && wordWidth > width && textLine.Words.Count == 0) {
+                    wordEnd =
+                        FindSplit(this.textContent, start, end, font, scale, width, out wordWidth);
+                    lineWidth = wordWidth;
+                }
+                var word = this.textContent.Substring(start, wordEnd - start);
                 var @as = new AttributedString(word);
                 @as.AddAttribute(TextAttribute.Width, wordWidth);
                 var wordInstance = new Word(word);
                 wordInstance.Attributes = @as;
                 textLine.AddWord(wordInstance);
-                if (wordNeedsSplit) {
-                    start = start + splitOffset;
-                } else {
-                    start = end;
+                isRestOfWord = wordEnd < end;
+                start = wordEnd;
+                if (!isRestOfWord) {
                     end = iterator.Next();
                 }
             }
@@ -122,35 +121,65 @@ class PlainText {
             return textLines;
         }
 
-        internal static float[] BuildPrefixWidths(string word, PDFont font, float scale) {
-            var wordLen = word.Length;
-            var prefixWidth = new float[(wordLen + 1)];
-            int i = 0;
-            while (i < wordLen) {
-                var codePoint = JavaCompat.CodePointAt(word, i);
-                var charCount = JavaCompat.CharacterCharCount(codePoint);
-                var cpWidth = font.GetStringWidth(word.Substring(i, i + charCount - i)) * scale;
-                for (int j = 0; j < charCount; j++) {
-                    prefixWidth[i + j + 1] = prefixWidth[i + j] + (j == 0 ? cpWidth : 0.0F);
+        // The width of what is left of a word that was split. It is measured only until it is clearly
+        // too wide for a line: measuring all of it for each line takes quadratic time. A space at
+        // the end always counts, as the caller takes its width off again.
+        static float MeasureRest(
+            string text,
+            int start,
+            int end,
+            PDFont font,
+            float scale,
+            float lineWidth
+        ) {
+            float width = 0;
+            while (start < end) {
+                var next = NextCodePoint(text, start, end);
+                width += font.GetStringWidth(text.Substring(start, next - start));
+                start = next;
+                if (width * scale > 2 * lineWidth && start < end - 1) {
+                    if (JavaCompat.IsWhitespace(text[end - 1])) {
+                        width += font.GetStringWidth(text.Substring(end - 1, 1));
+                    }
+                    break;
                 }
-                i += charCount;
             }
-            return prefixWidth;
+            return width * scale;
         }
 
-        internal static int FindMaxFittingChars(float[] prefixWidth, float width) {
-            int lo = 1;
-            var hi = prefixWidth.Length - 1;
-            while (lo < hi) {
-                var mid = (lo + hi + 1) >>> 1;
-                if (prefixWidth[mid] < width) {
-                    lo = mid;
-                } else {
-                    hi = mid - 1;
+        // Where the part of a word ends that fits on a line. It has at least one character.
+        static int FindSplit(
+            string text,
+            int start,
+            int end,
+            PDFont font,
+            float scale,
+            float lineWidth,
+            out float width
+        ) {
+            width = 0;
+            var split = start;
+            while (split < end) {
+                var next = NextCodePoint(text, split, end);
+                var nextWidth =
+                    width + font.GetStringWidth(text.Substring(split, next - split)) * scale;
+                if (!(nextWidth < lineWidth)) {
+                    if (split == start) {
+                        width = nextWidth;
+                        split++;
+                    }
+                    break;
                 }
+                width = nextWidth;
+                split = next;
             }
-            return lo;
+            return split;
         }
+
+        static int NextCodePoint(string text, int index, int end) => Math.Min(
+            end,
+            index + JavaCompat.CharacterCharCount(JavaCompat.CodePointAt(text, index))
+        );
     }
 
     internal class Line {
