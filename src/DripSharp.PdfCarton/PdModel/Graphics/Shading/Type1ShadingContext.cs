@@ -24,6 +24,10 @@ class Type1ShadingContext : ShadingContext {
 
     readonly float[] domain = null;
 
+    // Once the function or the color space fails, the rest is left out. An exception for each pixel
+    // took 38 seconds for a page at 300 DPI.
+    bool failed;
+
     internal Type1ShadingContext(
         PDShadingType1 shading,
         ColorModel colorModel,
@@ -57,6 +61,9 @@ class Type1ShadingContext : ShadingContext {
 
     public override Raster GetRaster(int x, int y, int w, int h) {
         var raster = ColorModel.CreateCompatibleWritableRaster(w, h);
+        if (this.failed) {
+            return raster;
+        }
         var data = new int[(w * h * 4)];
         var values = new float[2];
         for (int j = 0; j < h; j++) {
@@ -83,18 +90,20 @@ class Type1ShadingContext : ShadingContext {
                 } else {
                     try {
                         tmpValues = this.type1ShadingType.EvalFunction(values);
-                    } catch (IOException e) when (e is not PageLimitException) {
+                    } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
                         LOG.LogError(e, "error while processing a function");
-                        continue;
+                        this.failed = true;
+                        return raster;
                     }
                 }
                 var shadingColorSpace = ShadingColorSpace;
                 if (shadingColorSpace != null) {
                     try {
                         tmpValues = shadingColorSpace.ToRGB(tmpValues);
-                    } catch (IOException e) {
+                    } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
                         LOG.LogError(e, "error processing color space");
-                        continue;
+                        this.failed = true;
+                        return raster;
                     }
                 }
                 data[index] = JavaCompat.NumberIntValue(tmpValues[0] * 255);

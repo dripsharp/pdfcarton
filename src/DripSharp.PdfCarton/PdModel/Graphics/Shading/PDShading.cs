@@ -188,7 +188,7 @@ public abstract class PDShading : ICOSObjectable {
                     for (int i = 0; i < numberOfFunctions; i++) {
                         created[i] = PDFunction.Create(functionCOSArray.Get(i));
                     }
-                    // Not before all are there, as a damaged one is asked for again for the next pixel.
+                    // Not before all are there, as a damaged one is asked for again when this is next used.
                     this.functionArray = created;
                 } else {
                     throw new IOException("mandatory /Function element must be a dictionary or an array");

@@ -892,10 +892,8 @@ public class PageDrawer : PDFGraphicsStreamEngine {
             if (graphicsState.NonStrokingColor.ColorSpace is PDPattern) {
                 var paint = GetPaint(graphicsState.NonStrokingColor);
                 if (ReferenceEquals(paint, LeftOutPaint)) {
-                    // The mask below replaces the alpha of the paint, which would make it black.
                     return;
                 }
-                paint = ApplySoftMaskToPaint(paint, graphicsState.SoftMask);
                 var unitRect = DrawingHelpers.Rectangle((float)0, (float)0, (float)1, (float)1);
                 var bounds = DrawingHelpers.TransformedShapeBounds(at, unitRect);
                 var w = JavaCompat.NumberIntValue(Math.Ceiling(bounds.Width));
@@ -908,7 +906,8 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                 g.SetRenderingHints(
                     JavaCompat.CastDictionary<object, object>(this.graphics.RenderingHints)
                 );
-                g.Fill(bounds);
+                // Whole pixels, as the mask has the partly covered ones at the edges.
+                g.Fill(DrawingHelpers.Rectangle(bounds.Left, bounds.Top, (float)w, (float)h));
                 g.Dispose();
                 var mask = pdImage.Image;
                 var imageTransform = at;
@@ -977,15 +976,20 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                     for (int x = 0; x < w; x++) {
                         alphaPixel = alpha.GetPixel(x, y, alphaPixel);
                         rasterPixel = raster.GetPixel(x, y, rasterPixel);
-                        rasterPixel[3] = alphaPixel[0];
+                        // Java replaces the alpha, which makes black what the pattern leaves out.
+                        rasterPixel[3] = rasterPixel[3] * alphaPixel[0] / 255;
                         raster.SetPixel(x, y, rasterPixel);
                     }
                 }
-                this.graphics.DrawImage(
-                    renderedPaint,
-                    PathHelpers.Translation(bounds.Left, bounds.Top),
-                    (object)null
-                );
+                var placement = PathHelpers.Translation(bounds.Left, bounds.Top);
+                if (graphicsState.SoftMask == null) {
+                    this.graphics.DrawImage(renderedPaint, placement, (object)null);
+                } else {
+                    // The soft mask is in the pixels of the page. An image is upside down in its square.
+                    DrawingHelpers.TranslateInPlace(ref placement, 0, h);
+                    DrawingHelpers.ScaleInPlace(ref placement, w, -h);
+                    DrawBufferedImage(pdImage, renderedPaint, placement);
+                }
             } else {
                 var image = pdImage.GetStencilImage(NonStrokingPaint);
                 DrawBufferedImage(pdImage, image, at);
