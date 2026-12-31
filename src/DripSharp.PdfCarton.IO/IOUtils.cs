@@ -24,8 +24,6 @@ public sealed class IOUtils {
 
     static readonly JavaFileAttribute<ISet<JavaUnixFileMode>> POSIX_DIR_PERMISSIONS;
 
-    static readonly JavaFileAttribute<ISet<JavaUnixFileMode>> POSIX_FILE_PERMISSIONS;
-
     static readonly IList<JavaPath> TEMP_DIRS_TO_DELETE;
 
     static readonly JavaAtomicBoolean SHUTDOWN_HOOK_REGISTERED;
@@ -36,7 +34,6 @@ public sealed class IOUtils {
         POSIX_DIR_PERMS = JavaCompat.fromString("rwx------");
         POSIX_FILE_PERMS = JavaCompat.fromString("rw-------");
         POSIX_DIR_PERMISSIONS = JavaCompat.asFileAttribute(POSIX_DIR_PERMS);
-        POSIX_FILE_PERMISSIONS = JavaCompat.asFileAttribute(POSIX_FILE_PERMS);
         TEMP_DIRS_TO_DELETE = JavaCompat.SynchronizedList(new List<JavaPath>());
         SHUTDOWN_HOOK_REGISTERED = new JavaAtomicBoolean(false);
     }
@@ -163,9 +160,7 @@ public sealed class IOUtils {
 
     internal static JavaPath CreateProtectedTempFile(JavaPath dir, string prefix, string suffix) {
         if (JavaFileSystems.GetDefault().SupportedFileAttributeViews().Contains("posix")) {
-            return dir == null
-                ? JavaCompat.createTempFile(prefix, suffix, POSIX_FILE_PERMISSIONS)
-                : JavaCompat.createTempFile(dir, prefix, suffix, POSIX_FILE_PERMISSIONS);
+            return JavaCompat.CreateOwnerOnlyTempFile(dir ?? Path.GetTempPath(), prefix, suffix);
         }
         JavaPath tempFile = dir == null
             ? JavaCompat.createTempFile(prefix, suffix)

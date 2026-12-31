@@ -11,6 +11,7 @@ using System.IO.MemoryMappedFiles;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
+using Microsoft.Win32.SafeHandles;
 
 namespace DripSharp.Runtime;
 
@@ -861,25 +862,44 @@ static partial class JavaCompat {
         return path;
     }
 
-    internal static string createTempFile(
-        string prefix,
-        string suffix,
-        params JavaFileAttribute<ISet<JavaUnixFileMode>>[] attributes
-    ) => createTempFile(Path.GetTempPath(), prefix, suffix, attributes);
+    internal static string createTempFile(string prefix, string suffix) =>
+        createTempFile(Path.GetTempPath(), prefix, suffix);
 
-    internal static string createTempFile(
-        string directory,
-        string prefix,
-        string suffix,
-        params JavaFileAttribute<ISet<JavaUnixFileMode>>[] attributes
-    ) {
+    internal static string createTempFile(string directory, string prefix, string suffix) {
         var path = Path.Combine(directory, prefix + Guid.NewGuid().ToString("N") + suffix);
-        using (File.Create(path)) { }
-        if (attributes.Length > 0) {
-            SetPosixFilePermissions(path, attributes[0].Value);
-        }
+        using (new FileStream(path, FileMode.CreateNew, FileAccess.Write)) { }
         return path;
     }
+
+    /// <summary>
+    /// Creates a new file with mode 0600 in one step, so that no other user can open it before its
+    /// permissions are set. FileStreamOptions.UnixCreateMode does this too, but only from .NET 7,
+    /// and these libraries are netstandard2.0. Not for Windows, which has no mkstemps.
+    /// </summary>
+    internal static string CreateOwnerOnlyTempFile(string directory, string prefix, string suffix) {
+        suffix ??= "";
+        var template =
+            Encoding.UTF8.GetBytes(Path.Combine(directory, prefix + "XXXXXX" + suffix) + "\0");
+        var descriptor = MakeTempFile(template, Encoding.UTF8.GetByteCount(suffix));
+        if (descriptor < 0) {
+            const int NotPermitted = 1;
+            const int NoSuchEntry = 2;
+            const int AccessDenied = 13;
+            var error = Marshal.GetLastWin32Error();
+            var message = $"Creating a temporary file in `{directory}` failed with native error {error}.";
+            // The exceptions that File.Create throws for these.
+            throw error switch {
+                NotPermitted or AccessDenied => new UnauthorizedAccessException(message),
+                NoSuchEntry => new DirectoryNotFoundException(message),
+                _ => new IOException(message),
+            };
+        }
+        new SafeFileHandle((IntPtr)descriptor, ownsHandle: true).Dispose();
+        return Encoding.UTF8.GetString(template, 0, template.Length - 1);
+    }
+
+    [DllImport("libc", EntryPoint = "mkstemps", SetLastError = true)]
+    static extern int MakeTempFile([In, Out] byte[] template, int suffixLength);
 
     internal static JavaAclFileAttributeView? getFileAttributeView(
         string _,

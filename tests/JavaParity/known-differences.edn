@@ -13,4 +13,12 @@
   :reason "The same default for certificates: AES-256 instead of RC4 with a 40-bit key."}
  {:area "Security"
   :row ["default-policy" "certificate-envelope"]
-  :reason "What each recipient decrypts with their private key uses AES-256, for every key length. Java always uses RC2 there."}]
+  :reason "What each recipient decrypts with their private key uses AES-256, for every key length. Java always uses RC2 there."}
+ {:area "IO"
+  :row ["scratch-storage" "temp-file-has-a-name"]
+  :os :linux
+  :reason "On Unix, a scratch file loses its name as soon as it is open, so that a process that is killed leaves none. Java deletes it when it is closed."}
+ {:area "IO"
+  :row ["scratch-storage" "temp-file-has-a-name"]
+  :os :macos
+  :reason "On Unix, a scratch file loses its name as soon as it is open, so that a process that is killed leaves none. Java deletes it when it is closed."}]

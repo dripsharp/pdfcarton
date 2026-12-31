@@ -138,30 +138,7 @@ public class ScratchFile : IRandomAccessStreamCache {
             }
             if (this.useScratchFile) {
                 if (this.raf == null) {
-                    if (this.scratchFileDirectory == null) {
-                        this.file = JavaCompat.NewJavaFile(
-                            IOUtils.CreateProtectedTempFile((JavaPath)null, "PDFBox", ".tmp")
-                        );
-                    } else {
-                        this.file = JavaCompat.NewJavaFile(
-                            IOUtils.CreateProtectedTempFile(
-                                JavaCompat.FileToPath(this.scratchFileDirectory),
-                                "PDFBox",
-                                ".tmp"
-                            )
-                        );
-                    }
-                    try {
-                        this.raf = new JavaRandomAccessFile(this.file, "rw");
-                    } catch (FileNotFoundException) {
-                        if (!JavaCompat.FileDelete(this.file)) {
-                            LOG.LogWarning(
-                                "Error deleting scratch file: {File}",
-                                JavaCompat.FileGetAbsolutePath(this.file)
-                            );
-                        }
-                        throw;
-                    }
+                    OpenScratchFile();
                 }
                 var fileLen = this.raf.length();
                 var expectedFileLen = ((long)this.pageCount - this.inMemoryMaxPageCount) * PAGE_SIZE;
@@ -186,6 +163,53 @@ public class ScratchFile : IRandomAccessStreamCache {
                         this.freePages.set(oldSize, newSize);
                     }
                 }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Opens a new file that only this object can use, and that goes away with its handle: in
+    /// Dispose, or when the process ends without it. Java deletes the file only in close().
+    /// </summary>
+    void OpenScratchFile() {
+        JavaPath directory = this.scratchFileDirectory == null
+            ? Path.GetTempPath()
+            : JavaCompat.FileToPath(this.scratchFileDirectory);
+        if (JavaCompat.IsWindows()) {
+            this.raf = new JavaRandomAccessFile(
+                new FileStream(
+                    Path.Combine(directory, $"PDFBox{Guid.NewGuid():N}.tmp"),
+                    FileMode.CreateNew,
+                    FileAccess.ReadWrite,
+                    FileShare.None,
+                    PAGE_SIZE,
+                    FileOptions.DeleteOnClose
+                )
+            );
+            return;
+        }
+        // On Unix, .NET itself deletes a DeleteOnClose file, and only when the stream is disposed.
+        // A file without a name stays usable until its handle is closed, also by a kill.
+        this.file =
+            JavaCompat.NewJavaFile(IOUtils.CreateProtectedTempFile(directory, "PDFBox", ".tmp"));
+        try {
+            this.raf = new JavaRandomAccessFile(
+                new FileStream(
+                    this.file.FullName,
+                    FileMode.Open,
+                    FileAccess.ReadWrite,
+                    FileShare.None
+                )
+            );
+        } finally {
+            if (JavaCompat.FileDelete(this.file)) {
+                this.file = null;
+            } else {
+                // Dispose tries again.
+                LOG.LogWarning(
+                    "Error deleting scratch file: {File}",
+                    JavaCompat.FileGetAbsolutePath(this.file)
+                );
             }
         }
     }

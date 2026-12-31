@@ -346,37 +346,7 @@ sealed class JavaRandomAccessFile : IDisposable {
     readonly FileStream stream;
     bool disposed;
 
-    internal JavaRandomAccessFile(JavaFile file, string mode)
-        : this(RandomAccessPath(file, mode), mode) { }
-
-    static FileInfo RandomAccessPath(JavaFile file, string mode) {
-        if (mode != "r" && mode != "rw") {
-            throw new ArgumentException($"Unsupported random-access mode `{mode}`.", nameof(mode));
-        }
-        return file.OpenFileInfo();
-    }
-
-    internal JavaRandomAccessFile(FileInfo file, string mode) {
-        ArgumentNullException.ThrowIfNull(file);
-        stream = mode switch {
-            "r" => new FileStream(
-                file.FullName,
-                FileMode.Open,
-                FileAccess.Read,
-                FileShare.ReadWrite | FileShare.Delete
-            ),
-            "rw" => new FileStream(
-                file.FullName,
-                FileMode.OpenOrCreate,
-                FileAccess.ReadWrite,
-                FileShare.Read
-            ),
-            _ => throw new ArgumentException(
-                $"Unsupported random-access mode `{mode}`.",
-                nameof(mode)
-            ),
-        };
-    }
+    internal JavaRandomAccessFile(FileStream stream) => this.stream = stream;
 
     internal long length() {
         ThrowIfDisposed();

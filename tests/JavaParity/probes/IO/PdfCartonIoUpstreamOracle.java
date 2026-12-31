@@ -274,13 +274,13 @@ public final class PdfCartonIoUpstreamOracle {
           "scratch-storage",
           "temp-file-roundtrip",
           join(
-              existedDuringWrite,
               expectedSum,
               actualSum,
               actual[0] & 0xff,
               actual[actual.length - 1] & 0xff,
               buffer.length(),
               buffer.read()));
+      observe("scratch-storage", "temp-file-has-a-name", join(existedDuringWrite));
       buffer.close();
       buffer.close();
       scratch.close();

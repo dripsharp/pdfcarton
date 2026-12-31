@@ -260,16 +260,9 @@ static class Program {
             Observe(
                 "scratch-storage",
                 "temp-file-roundtrip",
-                Join(
-                    existedDuringWrite,
-                    expectedSum,
-                    actualSum,
-                    actual[0],
-                    actual[^1],
-                    buffer.Length,
-                    buffer.Read()
-                )
+                Join(expectedSum, actualSum, actual[0], actual[^1], buffer.Length, buffer.Read())
             );
+            Observe("scratch-storage", "temp-file-has-a-name", Join(existedDuringWrite));
             buffer.Dispose();
             buffer.Dispose();
             scratch.Dispose();
