@@ -16,6 +16,9 @@ namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 /// not that spent on finding the fields.
 /// </summary>
 sealed class FormAppearanceBudget {
+    // About what one takes, written and then parsed: four numbers and two operators.
+    const int BytesPerDivider = 350;
+
     [ThreadStatic]
     static FormAppearanceBudget? current;
 
@@ -76,6 +79,20 @@ sealed class FormAppearanceBudget {
             throw new LimitExceededException(
                 FormattableString.Invariant(
                     $"Appearances of the form's fields take more than {allowedBytes} bytes; raise {nameof(PdfCartonSettings)}.{nameof(PdfCartonSettings.MaxDecodedStreamBytes)} to allow them."
+                )
+            );
+        }
+    }
+
+    /// <summary>
+    /// Throws before the dividers between the characters of a comb field are drawn if they would take
+    /// more memory than all appearances may. Their number is that of the file, whatever the value.
+    /// </summary>
+    internal static void CheckDividers(long count) {
+        if (current is { } budget && count > budget.allowedBytes / BytesPerDivider) {
+            throw new LimitExceededException(
+                FormattableString.Invariant(
+                    $"The {count} dividers of a comb field take more than {budget.allowedBytes} bytes; raise {nameof(PdfCartonSettings)}.{nameof(PdfCartonSettings.MaxDecodedStreamBytes)} to allow them."
                 )
             );
         }

@@ -298,7 +298,10 @@ class AppearanceGeneratorHelper {
                     var lowerLeft = clipRect.LowerLeftX;
                     var height = clipRect.Height;
                     var combWidth = bbox.Width / maxLen;
-                    for (int i = 0; i < maxLen - 1; i++) {
+                    // Not an int, in which the lowest MaxLen would wrap around to the most dividers.
+                    var dividers = (long)maxLen - 1;
+                    FormAppearanceBudget.CheckDividers(dividers);
+                    for (int i = 0; i < dividers; i++) {
                         contents.MoveTo(combWidth + combWidth * i, height);
                         contents.LineTo(combWidth + combWidth * i, lowerLeft);
                     }
