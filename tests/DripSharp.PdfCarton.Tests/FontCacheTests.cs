@@ -148,7 +148,13 @@ public sealed class FontCacheTests : IDisposable {
 
         // If only the last time is cut off, the checksum still shows that the font is the same.
         File.WriteAllBytes(cache, bytes[..(lastTime + 1)]);
-        Assert.Equal(names, Names(Provider()));
+        var provider = Provider();
+
+        Assert.Equal(names, Names(provider));
+        Assert.All(
+            provider.FontInfo,
+            info => Assert.True(((FileSystemFontProvider.FSFontInfo)info).FromDiskCache)
+        );
     }
 
     [Fact]
