@@ -6,6 +6,7 @@
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
 using System;
+using System.Runtime.InteropServices;
 using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Cos;
@@ -57,7 +58,9 @@ public sealed class COSObjectKey : IComparable<COSObjectKey> {
     public int StreamIndex => this.streamIndex;
 
     public override int GetHashCode() {
-        return JavaCompat.LongHashCode(this.numberAndGeneration);
+        // Not the hash code of Java, which the author of a file can make the same for many keys.
+        ReadOnlySpan<long> number = stackalloc long[] { this.numberAndGeneration };
+        return SeededHash.Of(MemoryMarshal.AsBytes(number));
     }
 
     public override string ToString() {

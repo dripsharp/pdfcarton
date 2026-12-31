@@ -756,9 +756,6 @@ static partial class JavaCompat {
         return value.Substring(start, end - start);
     }
 
-    internal static int LongHashCode(long value) =>
-        unchecked((int)(value ^ (long)((ulong)value >> 32)));
-
     internal static int StringHashCode(string value) {
         var result = 0;
         foreach (var character in value) {

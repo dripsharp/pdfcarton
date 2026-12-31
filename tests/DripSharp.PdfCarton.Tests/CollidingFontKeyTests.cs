@@ -176,7 +176,7 @@ public sealed class CollidingFontKeyTests {
     ];
 
     /// <summary>Fails if the action takes longer. It may never end, so its thread is left behind.</summary>
-    static void Within(Action action) {
+    internal static void Within(Action action) {
         ExceptionDispatchInfo? error = null;
         var thread = new Thread(() => {
             try {
