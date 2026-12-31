@@ -76,7 +76,7 @@ public abstract class PDTerminalField : PDField {
         }
     }
 
-    internal override FDFField ExportFDF() {
+    internal override FDFField ExportFDF(NamedKids namedKids) {
         var fdfField = new FDFField();
         fdfField.PartialFieldName = PartialName;
         fdfField.SetValue(COSObject.GetDictionaryObject(COSName.V));

@@ -781,10 +781,11 @@ public class PDFMergerUtility {
             var destAcroForm = destCatalog.AcroForm;
             var srcAcroForm = srcCatalog.AcroForm;
             if (destAcroForm == null && srcAcroForm != null) {
-                destCatalog.COSObject.SetItem(
-                    COSName.AcroForm,
-                    cloner.CloneForNewDocument(srcAcroForm.COSObject)
-                );
+                var form = cloner.CloneForNewDocument(srcAcroForm.COSObject);
+                destCatalog.COSObject.SetItem(COSName.AcroForm, form);
+                if (form.GetCOSArray(COSName.Fields) is COSArray fields) {
+                    WriteSharedKidsOnce(fields);
+                }
             } else {
                 if (srcAcroForm != null) {
                     if (this.acroFormMergeMode == AcroFormMergeMode.PdfboxLegacyMode) {
@@ -815,7 +816,7 @@ public class PDFMergerUtility {
         AcroFormLegacyMode(cloner, destAcroForm, srcAcroForm);
     }
 
-    void AcroFormLegacyMode(
+    internal void AcroFormLegacyMode(
         PDFCloneUtility cloner,
         PDAcroForm destAcroForm,
         PDAcroForm srcAcroForm
@@ -842,10 +843,13 @@ public class PDFMergerUtility {
             } else {
                 destFields = new COSArray();
             }
+            var dstFields = new List<COSBase>(srcFields.Count);
             foreach (var srcField in srcFields) {
                 var dstField = cloner.CloneForNewDocument(srcField.COSObject);
+                dstFields.Add(dstField);
                 if (usedNames.Contains(srcField.FullyQualifiedName)) {
                     dstField.SetString(COSName.T, $"{prefix}{this.nextFieldNum++}");
+                    usedNames.WasNamed(dstField);
                 }
                 destFields.Add(dstField);
                 if (addsToForm) {
@@ -853,6 +857,34 @@ public class PDFMergerUtility {
                 }
             }
             destAcroForm.COSObject.SetItem(COSName.Fields, destFields);
+            WriteSharedKidsOnce(dstFields);
+        }
+    }
+
+    // The copy of an array is written inside each object that has it. Many fields can share a long
+    // array of kids, so such an array becomes an object of its own again.
+    static void WriteSharedKidsOnce(IEnumerable<COSBase> copiedFields) {
+        var seen = new HashSet<COSBase>();
+        var open = new Stack<COSDictionary>();
+        foreach (var copy in copiedFields) {
+            if (copy is COSDictionary topField && seen.Add(topField)) {
+                open.Push(topField);
+            }
+            while (open.Count > 0) {
+                var kids = open.Pop().GetCOSArray(COSName.Kids);
+                if (kids == null) {
+                    continue;
+                }
+                if (!seen.Add(kids)) {
+                    kids.IsDirect = false;
+                    continue;
+                }
+                for (int i = 0; i < kids.Count; i++) {
+                    if (kids.GetObject(i) is COSDictionary kid && seen.Add(kid)) {
+                        open.Push(kid);
+                    }
+                }
+            }
         }
     }
 
@@ -876,6 +908,9 @@ public class PDFMergerUtility {
         // Fields can share an array of kids. Only the first field that gets to a kid has it, as in
         // PDFieldTree, so each array is read once.
         readonly Dictionary<COSArray, Kids> kidsOf = new Dictionary<COSArray, Kids>();
+
+        // The merge gives new names to top fields, and those can be kids of others too.
+        readonly NamedKids namedKids = new NamedKids(kidsGetNames: true);
 
         internal UsedFieldNames(PDAcroForm form, IEnumerable<PDField> sourceFields) {
             this.form = form;
@@ -911,6 +946,8 @@ public class PDFMergerUtility {
                 }
             }
         }
+
+        internal void WasNamed(COSDictionary topField) => this.namedKids.WasNamed(topField);
 
         internal void Add(COSDictionary topField) {
             foreach (var _ in AddTree(topField)) { }
@@ -948,7 +985,12 @@ public class PDFMergerUtility {
         }
 
         PDField See(COSDictionary dictionary) {
-            var field = PDField.FromDictionary(this.form, dictionary, (PDNonTerminalField)null);
+            var field = PDField.FromDictionary(
+                this.form,
+                dictionary,
+                (PDNonTerminalField)null,
+                this.namedKids
+            );
             this.seen[dictionary] = field != null;
             return field;
         }

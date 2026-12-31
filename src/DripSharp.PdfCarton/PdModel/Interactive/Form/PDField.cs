@@ -48,6 +48,15 @@ public abstract class PDField : ICOSObjectable {
         return PDFieldFactory.CreateField(form, field, parent);
     }
 
+    internal static PDField FromDictionary(
+        PDAcroForm form,
+        COSDictionary field,
+        PDNonTerminalField parent,
+        NamedKids namedKids
+    ) {
+        return PDFieldFactory.CreateField(form, field, parent, namedKids);
+    }
+
     protected internal virtual COSBase GetInheritableAttribute(COSName key) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         if (this.dictionary.ContainsKey(key)) {
@@ -145,7 +154,7 @@ public abstract class PDField : ICOSObjectable {
         }
     }
 
-    internal abstract FDFField ExportFDF();
+    internal abstract FDFField ExportFDF(NamedKids namedKids);
 
     public virtual PDNonTerminalField Parent => this.parent;
 

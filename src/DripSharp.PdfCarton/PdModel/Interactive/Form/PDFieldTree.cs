@@ -37,8 +37,11 @@ public class PDFieldTree : IEnumerable<PDField> {
         internal readonly ISet<COSDictionary> set =
             JavaCompat.NewSetFromMap(new JavaIdentityHashMap<COSDictionary, bool>());
 
+        // All fields are read in the constructor, before the caller can change any.
+        readonly NamedKids namedKids = new NamedKids();
+
         internal FieldIterator(PDAcroForm form) {
-            var fields = form.Fields;
+            var fields = form.ReadFields(this.namedKids);
             foreach (var field in fields) {
                 EnqueueKids(field);
             }
@@ -62,7 +65,7 @@ public class PDFieldTree : IEnumerable<PDField> {
             this.queue.Add(node);
             this.set.Add(node.COSObject);
             if (node is PDNonTerminalField) {
-                var kids = ((PDNonTerminalField)node).Children;
+                var kids = ((PDNonTerminalField)node).ReadChildren(this.namedKids);
                 foreach (var kid in kids) {
                     if (this.set.Contains(kid.COSObject)) {
                         LOG.LogError(

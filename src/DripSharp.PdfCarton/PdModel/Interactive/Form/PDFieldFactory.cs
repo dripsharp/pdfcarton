@@ -27,16 +27,19 @@ public sealed class PDFieldFactory {
         COSDictionary field,
         PDNonTerminalField parent
     ) {
-        if (field.ContainsKey(COSName.Kids)) {
-            var kids = field.GetCOSArray(COSName.Kids);
-            if (kids != null && kids.Count > 0) {
-                for (int i = 0; i < kids.Count; i++) {
-                    var kid = kids.GetObject(i);
-                    if (kid is COSDictionary && ((COSDictionary)kid).GetString(COSName.T) != null) {
-                        return new PDNonTerminalField(form, field, parent);
-                    }
-                }
-            }
+        return CreateField(form, field, parent, new NamedKids());
+    }
+
+    // For reading many fields, which can share their kids.
+    internal static PDField CreateField(
+        PDAcroForm form,
+        COSDictionary field,
+        PDNonTerminalField parent,
+        NamedKids namedKids
+    ) {
+        var kids = field.GetCOSArray(COSName.Kids);
+        if (kids != null && namedKids.IsAnyIn(kids)) {
+            return new PDNonTerminalField(form, field, parent);
         }
         var fieldType = FindFieldType(field, new HashSet<COSDictionary>());
         if (FIELD_TYPE_CHOICE == fieldType) {

@@ -40,6 +40,7 @@ public class AcroFormOrphanWidgetsProcessor : AbstractProcessor {
         IDictionary<string, PDField> nonTerminalFieldsMap =
             JavaCompat.NewJavaDictionary<string, PDField>();
         var seen = new HashSet<COSDictionary>();
+        var namedKids = new NamedKids();
         foreach (var page in base.Document.Pages) {
             try {
                 HandleAnnotations(
@@ -48,7 +49,8 @@ public class AcroFormOrphanWidgetsProcessor : AbstractProcessor {
                     fields,
                     page.Annotations,
                     nonTerminalFieldsMap,
-                    seen
+                    seen,
+                    namedKids
                 );
             } catch (IOException ioe) when (ExceptionFilters.CanHandle(ioe)) {
                 LOG.LogDebug("couldn't read annotations for page {Message}", ioe.Message);
@@ -75,15 +77,21 @@ public class AcroFormOrphanWidgetsProcessor : AbstractProcessor {
         IList<PDField> fields,
         IList<PDAnnotation> annotations,
         IDictionary<string, PDField> nonTerminalFieldsMap,
-        ISet<COSDictionary> seen
+        ISet<COSDictionary> seen,
+        NamedKids namedKids
     ) {
         foreach (var annot in annotations) {
             if (annot is PDAnnotationWidget) {
                 AddFontFromWidget(acroFormResources, annot);
                 var parent = annot.COSObject.GetCOSDictionary(COSName.Parent);
                 if (parent != null) {
-                    var resolvedField =
-                        ResolveNonRootField(acroForm, parent, nonTerminalFieldsMap, seen);
+                    var resolvedField = ResolveNonRootField(
+                        acroForm,
+                        parent,
+                        nonTerminalFieldsMap,
+                        seen,
+                        namedKids
+                    );
                     if (resolvedField != null) {
                         fields.Add(resolvedField);
                     }
@@ -91,7 +99,8 @@ public class AcroFormOrphanWidgetsProcessor : AbstractProcessor {
                     var field = PDFieldFactory.CreateField(
                         acroForm,
                         annot.COSObject,
-                        (PDNonTerminalField)null
+                        (PDNonTerminalField)null,
+                        namedKids
                     );
                     if (field != null) {
                         fields.Add(field);
@@ -146,7 +155,8 @@ public class AcroFormOrphanWidgetsProcessor : AbstractProcessor {
         PDAcroForm acroForm,
         COSDictionary parent,
         IDictionary<string, PDField> nonTerminalFieldsMap,
-        ISet<COSDictionary> seen
+        ISet<COSDictionary> seen,
+        NamedKids namedKids
     ) {
         // The set is shared by all widgets. A parent that is in it leads either back to itself, so
         // it has no root, or to a root that an earlier widget has already resolved.
@@ -160,7 +170,8 @@ public class AcroFormOrphanWidgetsProcessor : AbstractProcessor {
             }
         }
         if (JavaCompat.MapGet(nonTerminalFieldsMap, parent.GetString(COSName.T)) == null) {
-            var field = PDFieldFactory.CreateField(acroForm, parent, (PDNonTerminalField)null);
+            var field =
+                PDFieldFactory.CreateField(acroForm, parent, (PDNonTerminalField)null, namedKids);
             if (field != null) {
                 nonTerminalFieldsMap[field.FullyQualifiedName] = field;
             }

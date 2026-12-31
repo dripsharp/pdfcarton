@@ -44,46 +44,49 @@ public class PDNonTerminalField : PDField {
         }
     }
 
-    internal override FDFField ExportFDF() {
+    internal override FDFField ExportFDF(NamedKids namedKids) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         var fdfField = new FDFField();
         fdfField.PartialFieldName = PartialName;
         fdfField.SetValue(Value);
-        var children = Children;
+        var children = ReadChildren(namedKids);
         IList<FDFField> fdfChildren = new List<FDFField>(children.Count);
         foreach (var child in children) {
-            fdfChildren.Add(child.ExportFDF());
+            fdfChildren.Add(child.ExportFDF(namedKids));
         }
         fdfField.Kids = fdfChildren;
         return fdfField;
     }
 
     public virtual IList<PDField> Children {
-        get {
-            IList<PDField> children = new List<PDField>();
-            var kids = COSObject.GetCOSArray(COSName.Kids);
-            if (kids == null) {
-                return children;
-            }
-            for (int i = 0; i < kids.Count; i++) {
-                var kid = kids.GetObject(i);
-                if (kid is COSDictionary) {
-                    if (kid.COSObject == COSObject) {
-                        LOG.LogWarning("Child field is same object as parent");
-                        continue;
-                    }
-                    var formField = PDField.FromDictionary(AcroForm, (COSDictionary)kid, this);
-                    if (formField != null) {
-                        children.Add(formField);
-                    }
-                }
-            }
-            return children;
-        }
+        get => ReadChildren(new NamedKids());
         set {
             var kidsArray = new COSArray(value);
             COSObject.SetItem(COSName.Kids, kidsArray);
         }
+    }
+
+    internal IList<PDField> ReadChildren(NamedKids namedKids) {
+        IList<PDField> children = new List<PDField>();
+        var kids = COSObject.GetCOSArray(COSName.Kids);
+        if (kids == null) {
+            return children;
+        }
+        for (int i = 0; i < kids.Count; i++) {
+            var kid = kids.GetObject(i);
+            if (kid is COSDictionary) {
+                if (kid.COSObject == COSObject) {
+                    LOG.LogWarning("Child field is same object as parent");
+                    continue;
+                }
+                var formField =
+                    PDField.FromDictionary(AcroForm, (COSDictionary)kid, this, namedKids);
+                if (formField != null) {
+                    children.Add(formField);
+                }
+            }
+        }
+        return children;
     }
 
     public override string FieldType => COSObject.GetNameAsString(COSName.Ft);

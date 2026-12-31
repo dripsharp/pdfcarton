@@ -27,6 +27,9 @@ public class AcroFormValidationProcess : AbstractProcess {
 
     readonly HashSet<COSBase> exploredWidgets = new HashSet<COSBase>();
 
+    // Which arrays of kids have one with a name. Fields can share them.
+    NamedKids namedKids = new NamedKids();
+
     // The number of fields inside each other that are being validated now.
     int depth;
 
@@ -34,6 +37,7 @@ public class AcroFormValidationProcess : AbstractProcess {
         this.visited.Clear();
         this.checkedWidgets.Clear();
         this.exploredWidgets.Clear();
+        this.namedKids = new NamedKids();
         this.depth = 0;
         var catalog = ctx.Document.DocumentCatalog;
         if (catalog != null) {
@@ -223,7 +227,7 @@ public class AcroFormValidationProcess : AbstractProcess {
                     ReportNesting(ctx);
                     continue;
                 }
-                var field = PDField.FromDictionary(form, dictionary, parent);
+                var field = PDField.FromDictionary(form, dictionary, parent, this.namedKids);
                 if (field != null) {
                     fields.Add(field);
                 }

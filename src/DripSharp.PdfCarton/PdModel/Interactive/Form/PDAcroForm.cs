@@ -72,10 +72,11 @@ public sealed class PDAcroForm : ICOSObjectable {
         var catalog = fdf.Catalog;
         var fdfDict = new FDFDictionary();
         catalog.FDF = fdfDict;
-        var fields = Fields;
+        var namedKids = new NamedKids();
+        var fields = ReadFields(namedKids);
         IList<FDFField> fdfFields = new List<FDFField>(fields.Count);
         foreach (var field in fields) {
-            fdfFields.Add(field.ExportFDF());
+            fdfFields.Add(field.ExportFDF(namedKids));
         }
         fdfDict.ID = this.document.Document.DocumentID;
         if (fdfFields.Count > 0) {
@@ -190,28 +191,31 @@ public sealed class PDAcroForm : ICOSObjectable {
     }
 
     public IList<PDField> Fields {
-        get {
-            var cosFields = this.dictionary.GetCOSArray(COSName.Fields);
-            if (cosFields == null) {
-                return Array.Empty<PDField>();
-            }
-            IList<PDField> pdFields = new List<PDField>();
-            for (int i = 0; i < cosFields.Count; i++) {
-                var element = cosFields.GetObject(i);
-                if (element is COSDictionary) {
-                    var formField = PDField.FromDictionary(
-                        this,
-                        (COSDictionary)element,
-                        (PDNonTerminalField)null
-                    );
-                    if (formField != null) {
-                        pdFields.Add(formField);
-                    }
+        get => ReadFields(new NamedKids());
+        set => this.dictionary.SetItem(COSName.Fields, new COSArray(value));
+    }
+
+    internal IList<PDField> ReadFields(NamedKids namedKids) {
+        var cosFields = this.dictionary.GetCOSArray(COSName.Fields);
+        if (cosFields == null) {
+            return Array.Empty<PDField>();
+        }
+        IList<PDField> pdFields = new List<PDField>();
+        for (int i = 0; i < cosFields.Count; i++) {
+            var element = cosFields.GetObject(i);
+            if (element is COSDictionary) {
+                var formField = PDField.FromDictionary(
+                    this,
+                    (COSDictionary)element,
+                    (PDNonTerminalField)null,
+                    namedKids
+                );
+                if (formField != null) {
+                    pdFields.Add(formField);
                 }
             }
-            return new COSArrayList<PDField>(pdFields, cosFields);
         }
-        set => this.dictionary.SetItem(COSName.Fields, new COSArray(value));
+        return new COSArrayList<PDField>(pdFields, cosFields);
     }
 
     internal IJavaIterator<PDField> FieldIterator => new PDFieldTree(this).Iterator();
