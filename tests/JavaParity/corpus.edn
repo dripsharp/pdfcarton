@@ -22,8 +22,12 @@
  ;; Accepted differences from Java, by PDF and then by operation, and why.
  ;; For :pixels, give the largest accepted share of clearly different pixels.
  :known
- {"pdfjs/bug_jpx.pdf"
+ {"pdfjs/bug2086012.pdf"
+  {:render {:reason "Java ends the page at a calculator function that fails. We leave out the paint."}}
+  "pdfjs/bug_jpx.pdf"
   {:pixels {:limit 0.018 :reason "Java leaves out this black JPEG 2000 image."}}
+  "pdfjs/function_based_shading.pdf"
+  {:render {:reason "Java ends the page at a calculator function that fails. We leave out the paint."}}
   "pdfjs/issue4436r.pdf"
   {:pixels {:limit 0.019 :reason "Java leaves out this image, which is thinner than a pixel."}}
   "pdfjs/jpx_numcomps.pdf"
