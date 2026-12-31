@@ -659,6 +659,10 @@ public class CFFParser {
         if (!this.privateDicts.TryGetValue((offset, size), out var privDict)) {
             Count(ref this.privateDictBytesLeft, size);
             var privateDict = ReadDictData(input, offset, size);
+            if (size > 0) {
+                // The last entry can go on after the declared end, up to the end of the font.
+                Count(ref this.privateDictBytesLeft, (long)input.Position - offset - size);
+            }
             privDict = ReadPrivateDict(privateDict);
             var localSubrOffset = privateDict.GetNumber("Subrs", 0);
             if (localSubrOffset is int && JavaCompat.UnboxObject<int>((int)localSubrOffset) > 0) {
