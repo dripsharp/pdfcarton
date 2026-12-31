@@ -128,66 +128,13 @@ interface IJavaSecretKey {
     byte[] GetEncoded();
 }
 
-sealed class JavaAlgorithmParameters {
-    readonly byte[] encoded;
-
-    internal JavaAlgorithmParameters(byte[] encoded, byte[] iv) {
-        this.encoded = (byte[])encoded.Clone();
-        Iv = (byte[])iv.Clone();
-    }
-
-    internal byte[] Iv { get; }
-
-    public byte[] GetEncoded(string format) {
-        if (!string.Equals(format, "ASN.1", StringComparison.OrdinalIgnoreCase)) {
-            throw new CryptographicException($"Unsupported algorithm-parameter encoding `{format}`.");
-        }
-        return (byte[])encoded.Clone();
-    }
-}
-
-sealed class JavaAlgorithmParameterGenerator {
-    readonly string algorithm;
-
-    JavaAlgorithmParameterGenerator(string algorithm) {
-        this.algorithm = algorithm;
-    }
-
-    public static JavaAlgorithmParameterGenerator GetInstance(string algorithm, object _) {
-        if (!string.Equals(algorithm, "1.2.840.113549.3.2", StringComparison.Ordinal)
-            && !string.Equals(algorithm, "RC2", StringComparison.OrdinalIgnoreCase)
-        ) {
-            throw new JavaNoSuchAlgorithmException(
-                $"Unsupported algorithm-parameter generator `{algorithm}`."
-            );
-        }
-        return new JavaAlgorithmParameterGenerator(algorithm);
-    }
-
-    public JavaAlgorithmParameters GenerateParameters() {
-        _ = algorithm;
-        var iv = new byte[8];
-        JavaCompat.FillRandom(iv);
-        var encoded = new byte[15];
-        encoded[0] = 0x30;
-        encoded[1] = 0x0d;
-        encoded[2] = 0x02;
-        encoded[3] = 0x01;
-        encoded[4] = 58;
-        encoded[5] = 0x04;
-        encoded[6] = 0x08;
-        Array.Copy(iv, 0, encoded, 7, iv.Length);
-        return new JavaAlgorithmParameters(JavaCompat.CopyBytes(encoded), JavaCompat.CopyBytes(iv));
-    }
-}
-
 sealed class JavaKeyGenerator {
     readonly string algorithm;
     int keySize;
 
     JavaKeyGenerator(string algorithm) {
         this.algorithm = algorithm;
-        keySize = string.Equals(algorithm, "AES", StringComparison.OrdinalIgnoreCase) ? 256 : 128;
+        keySize = 256;
     }
 
     public static JavaKeyGenerator GetInstance(string algorithm) => new(ValidateAlgorithm(algorithm));
@@ -209,20 +156,12 @@ sealed class JavaKeyGenerator {
     public IJavaSecretKey GenerateKey() {
         var key = new byte[keySize / 8];
         JavaCompat.FillRandom(key);
-        return new JavaSecretKeySpec(
-            JavaCompat.CopyBytes(key),
-            string.Equals(algorithm, "1.2.840.113549.3.2", StringComparison.Ordinal)
-                ? "RC2"
-                : algorithm
-        );
+        return new JavaSecretKeySpec(JavaCompat.CopyBytes(key), algorithm);
     }
 
     static string ValidateAlgorithm(string algorithm) {
         ArgumentException.ThrowIfNullOrEmpty(algorithm);
-        if (!string.Equals(algorithm, "AES", StringComparison.OrdinalIgnoreCase)
-            && !string.Equals(algorithm, "RC2", StringComparison.OrdinalIgnoreCase)
-            && !string.Equals(algorithm, "1.2.840.113549.3.2", StringComparison.Ordinal)
-        ) {
+        if (!string.Equals(algorithm, "AES", StringComparison.OrdinalIgnoreCase)) {
             throw new JavaNoSuchAlgorithmException($"Unsupported key-generator algorithm `{algorithm}`.");
         }
         return algorithm;
@@ -288,9 +227,7 @@ sealed class JavaCipher : IDisposable {
 
     static string ValidateTransformation(string transformation) {
         ArgumentException.ThrowIfNullOrEmpty(transformation);
-        if (string.Equals(transformation, "1.2.840.113549.3.2", StringComparison.Ordinal)
-            || string.Equals(transformation, "1.2.840.113549.1.1.1", StringComparison.Ordinal)
-            || string.Equals(transformation, "RC2", StringComparison.OrdinalIgnoreCase)
+        if (string.Equals(transformation, "1.2.840.113549.1.1.1", StringComparison.Ordinal)
             || string.Equals(transformation, "RSA", StringComparison.OrdinalIgnoreCase)
         ) {
             return transformation;
@@ -324,11 +261,6 @@ sealed class JavaCipher : IDisposable {
 
     public void Init(int mode, object key) => Init(mode, key, (JavaIvParameterSpec?)null);
 
-    public void Init(int mode, object key, JavaAlgorithmParameters parameters) {
-        ArgumentNullException.ThrowIfNull(parameters);
-        Init(mode, key, new JavaIvParameterSpec(parameters.Iv));
-    }
-
     public void Init(int mode, object key, JavaIvParameterSpec? parameters) {
         DisposeTransform();
         if (key is RSA rsaKey) {
@@ -347,31 +279,23 @@ sealed class JavaCipher : IDisposable {
         if (key is not JavaSecretKeySpec keySpec) {
             throw new CryptographicException("Cipher key must be a SecretKeySpec.");
         }
-        if (!string.Equals(keySpec.Algorithm, "AES", StringComparison.OrdinalIgnoreCase)
-            && !string.Equals(keySpec.Algorithm, "RC2", StringComparison.OrdinalIgnoreCase)
-        ) {
+        if (!string.Equals(keySpec.Algorithm, "AES", StringComparison.OrdinalIgnoreCase)) {
             throw new CryptographicException($"Unsupported cipher key algorithm `{keySpec.Algorithm}`.");
         }
 
         var parts = transformation.Split('/');
-        var rc2 = string.Equals(transformation, "1.2.840.113549.3.2", StringComparison.Ordinal)
-            || string.Equals(transformation, "RC2", StringComparison.OrdinalIgnoreCase);
-        if (!rc2
-            && (parts.Length != 3
-                || !string.Equals(parts[0], "AES", StringComparison.OrdinalIgnoreCase)
-            )
-        ) {
+        if (parts.Length != 3 || !string.Equals(parts[0], "AES", StringComparison.OrdinalIgnoreCase)) {
             throw new CryptographicException($"Unsupported cipher transformation `{transformation}`.");
         }
 
-        SymmetricAlgorithm symmetric = rc2 ? RC2.Create() : Aes.Create();
+        var symmetric = Aes.Create();
         symmetric.Key = JavaCompat.CopyBytes(keySpec.GetEncoded());
-        symmetric.Mode = (rc2 ? "CBC" : parts[1].ToUpperInvariant()) switch {
+        symmetric.Mode = parts[1].ToUpperInvariant() switch {
             "CBC" => CipherMode.CBC,
             "ECB" => CipherMode.ECB,
             _ => throw new CryptographicException($"Unsupported cipher mode `{parts[1]}`."),
         };
-        symmetric.Padding = (rc2 ? "PKCS5PADDING" : parts[2].ToUpperInvariant()) switch {
+        symmetric.Padding = parts[2].ToUpperInvariant() switch {
             "NOPADDING" => PaddingMode.None,
             "PKCS5PADDING" => PaddingMode.PKCS7,
             _ => throw new CryptographicException($"Unsupported cipher padding `{parts[2]}`."),

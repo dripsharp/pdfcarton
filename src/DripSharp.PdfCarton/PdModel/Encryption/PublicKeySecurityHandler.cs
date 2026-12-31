@@ -304,35 +304,21 @@ public sealed class PublicKeySecurityHandler : SecurityHandler<PublicKeyProtecti
     }
 
     Asn1Primitive CreateDERForRecipient(byte[] @in, X509Certificate2 cert) {
-        var algorithm = PkcsObjectIdentifiers.RC2_CBC.Id;
-        JavaAlgorithmParameterGenerator apg;
-        JavaKeyGenerator keygen;
-        JavaCipher cipher;
-        try {
-            var provider = SecurityProvider.Provider;
-            apg = JavaAlgorithmParameterGenerator.GetInstance(algorithm, provider);
-            keygen = JavaKeyGenerator.GetInstance(algorithm, provider);
-            cipher = JavaCipher.GetInstance(algorithm, provider);
-        } catch (JavaNoSuchAlgorithmException e) {
-            throw new IOException(
-                $"Could not find a suitable javax.crypto provider for algorithm {algorithm}; possible reason: using an unsigned .jar file",
-                e
-            );
-        } catch (JavaNoSuchPaddingException e) {
-            throw new Exception("Could not find a suitable javax.crypto provider", e);
+        // Java PDFBox uses RC2 with a 128-bit key here, whatever the policy says.
+        using var aes = Aes.Create();
+        aes.KeySize = 256;
+        aes.Mode = CipherMode.CBC;
+        aes.Padding = PaddingMode.PKCS7;
+        aes.GenerateKey();
+        aes.GenerateIV();
+        byte[] bytes;
+        using (var encryptor = aes.CreateEncryptor()) {
+            bytes = encryptor.TransformFinalBlock(@in, 0, @in.Length);
         }
-        var parameters = apg.GenerateParameters();
-        Asn1Primitive @object;
-        using (var input = new Asn1InputStream(parameters.GetEncoded("ASN.1"))) {
-            @object = input.ReadObject();
-        }
-        keygen.Init(128);
-        var secretkey = keygen.GenerateKey();
-        cipher.Init(1, secretkey, parameters);
-        var bytes = cipher.DoFinal(@in);
-        var recipientInfo = ComputeRecipientInfo(cert, secretkey.GetEncoded());
+        var recipientInfo = ComputeRecipientInfo(cert, aes.Key);
         var set = new DerSet(new RecipientInfo(recipientInfo));
-        var algorithmId = new AlgorithmIdentifier(new Asn1ObjectIdentifier(algorithm), @object);
+        var algorithmId =
+            new AlgorithmIdentifier(PkcsObjectIdentifiers.AES256_CBC, new DerOctetString(aes.IV));
         var encryptedInfo = new EncryptedContentInfo(
             PkcsObjectIdentifiers.Data,
             algorithmId,

@@ -50,6 +50,16 @@
       CopyToOutputDirectory="PreserveNewest"
     />
     <None
+      Update="Fixtures/old-default-certificate.pdf"
+      TargetPath="Fixtures/old-default-certificate.pdf"
+      CopyToOutputDirectory="PreserveNewest"
+    />
+    <None
+      Update="Fixtures/old-default-password.pdf"
+      TargetPath="Fixtures/old-default-password.pdf"
+      CopyToOutputDirectory="PreserveNewest"
+    />
+    <None
       Update="Fixtures/ycck-h1v2.jpg"
       TargetPath="Fixtures/ycck-h1v2.jpg"
       CopyToOutputDirectory="PreserveNewest"

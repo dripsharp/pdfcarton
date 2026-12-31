@@ -4,4 +4,13 @@
 [{:area "Fonts"
   :row ["discovery" "extension-filter-missing-duplicate-and-corrupt"]
   :os :windows
-  :reason "Font discovery skips folders whose name starts with a dot on every OS. Java on Windows only skips folders with the hidden attribute."}]
+  :reason "Font discovery skips folders whose name starts with a dot on every OS. Java on Windows only skips folders with the hidden attribute."}
+ {:area "Security"
+  :row ["default-policy" "password"]
+  :reason "A policy without a key length gives AES-256. Java's default is RC4 with a 40-bit key, which is easy to break."}
+ {:area "Security"
+  :row ["default-policy" "certificate"]
+  :reason "The same default for certificates: AES-256 instead of RC4 with a 40-bit key."}
+ {:area "Security"
+  :row ["default-policy" "certificate-envelope"]
+  :reason "What each recipient decrypts with their private key uses AES-256, for every key length. Java always uses RC2 there."}]

@@ -93,6 +93,7 @@ sealed class DerSet : Asn1Set {
 
 static class PkcsObjectIdentifiers {
     public static readonly Asn1ObjectIdentifier RC2_CBC = new("1.2.840.113549.3.2");
+    public static readonly Asn1ObjectIdentifier AES256_CBC = new("2.16.840.1.101.3.4.1.42");
     public static readonly Asn1ObjectIdentifier Data = new("1.2.840.113549.1.7.1");
     public static readonly Asn1ObjectIdentifier EnvelopedData = new("1.2.840.113549.1.7.3");
 }

@@ -1961,6 +1961,14 @@ public sealed class GeneratedSuiteIntegrityTests {
                 "f93735e19e367dc28af32899384577828693ec48926dc51a3a17abb2f8ea6053"
             ),
             (
+                "Fixtures/old-default-certificate.pdf",
+                "c390bed2f9018b6845b46063191661210722bf690c7d6b218d9d6c523ef2fe20"
+            ),
+            (
+                "Fixtures/old-default-password.pdf",
+                "33a4ab33b81c22db6a0a7038d4dcec52dd4ab3fa386131cd0489cf858a941d65"
+            ),
+            (
                 "Fixtures/org/apache/pdfbox/cos/simple.png",
                 "6fb2823edad77db4d30ff7d8b93681dd980e458a667d8914503f1bffd49fc515"
             ),
@@ -2775,7 +2783,7 @@ public sealed class GeneratedSuiteIntegrityTests {
         };
 
     public static void VerifyGovernedFixtures() {
-        Xunit.Assert.Equal(691, GovernedFixtures.Length);
+        Xunit.Assert.Equal(693, GovernedFixtures.Length);
         foreach ((string relative, string expected) in GovernedFixtures) {
             var path = Path.Combine(AppContext.BaseDirectory, relative);
             Xunit.Assert.True(File.Exists(path), path);

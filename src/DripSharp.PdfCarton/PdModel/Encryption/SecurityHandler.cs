@@ -20,11 +20,12 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler
     where TPOLICY : ProtectionPolicy {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(SecurityHandler<>));
 
+    // What a file has that does not give a length. New files get the length of their policy.
     const short DEFAULT_KEY_LENGTH = (short)40;
 
     static readonly byte[] AES_SALT = new byte[] { (byte)115, (byte)65, (byte)108, (byte)84 };
 
-    short keyLength = SecurityHandler<ProtectionPolicy>.DEFAULT_KEY_LENGTH;
+    short? keyLength = null;
 
     byte[] encryptionKey = null;
 
@@ -398,7 +399,9 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler
     }
 
     public virtual int KeyLength {
-        get => this.keyLength;
+        get => this.keyLength
+            ?? this.protectionPolicy?.EncryptionKeyLength
+            ?? SecurityHandler<ProtectionPolicy>.DEFAULT_KEY_LENGTH;
         set => this.keyLength = (short)value;
     }
 
@@ -425,13 +428,14 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler
     }
 
     protected internal virtual int ComputeVersionNumber() {
-        if (this.keyLength == 40) {
+        var keyLength = KeyLength;
+        if (keyLength == 40) {
             return 1;
         } else {
-            if (this.keyLength == 128 && this.protectionPolicy.IsPreferAES) {
+            if (keyLength == 128 && this.protectionPolicy.IsPreferAES) {
                 return 4;
             } else {
-                if (this.keyLength == 256) {
+                if (keyLength == 256) {
                     return 5;
                 }
             }

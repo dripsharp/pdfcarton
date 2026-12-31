@@ -64,6 +64,8 @@ A getter that does real work, such as opening a stream or building a new list, s
 
 An enum cannot be null. Where PDFBox returns null for a missing value, PdfCarton returns a nullable enum, for example `Standard14Fonts.GetMappedFontName`.
 
+`PDDocument.Protect` encrypts with AES-256 unless you choose something else. PDFBox's default is RC4 with a 40-bit key, which is easy to break. PDF readers from before about 2010 cannot open AES-256 files. For those, set `EncryptionKeyLength = 128` and `IsPreferAES = true` on the policy, which gives AES-128. With `EncryptionKeyLength = 128` alone you get RC4, as in PDFBox, and `EncryptionKeyLength = 40` gives PDFBox's default. AES-256 also refuses a few passwords that RC4 takes, such as those with control characters, with an `ArgumentException` when you save. When you protect a file for certificates, the data for each recipient is always encrypted with AES-256, where PDFBox uses RC2. Files that use the old methods still open.
+
 Versions up to `3.0.8-alpha.8` had the Java-style members. Code written for them needs these changes.
 
 ## Settings

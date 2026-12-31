@@ -8,6 +8,7 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Security.Cryptography.Pkcs;
 using System.Security.Cryptography.X509Certificates;
+using System.Text;
 using DripSharp.PdfCarton;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdModel;
@@ -41,6 +42,7 @@ static class Program {
         RunStandardRoundTrips(rows, exchange);
         RunPublicKeyFixtures(rows, fixtures);
         RunPublicKeyRoundTrip(rows, exchange, fixtures);
+        RunDefaultPolicies(rows, exchange, fixtures);
         RunCmsFailureRows(rows, exchange, fixtures, "dotnet");
         RunSignatureModels(rows);
         RunExternalSigning(rows, exchange, fixtures);
@@ -206,6 +208,59 @@ static class Program {
                 otherStore
             );
         }
+    }
+
+    // What a policy writes when only its passwords or recipients are set.
+    static void RunDefaultPolicies(
+        IDictionary<string, string> rows,
+        string exchange,
+        string fixtures
+    ) {
+        var root = EncryptionFixtureRoot(fixtures);
+        var path = Path.Combine(exchange, "dotnet-default-password.pdf");
+        SaveProtected(
+            path,
+            new StandardProtectionPolicy(
+                GeneratedOwnerPassword,
+                GeneratedUserPassword,
+                new AccessPermission()
+            )
+        );
+        using (var document = Load(path, GeneratedUserPassword)) {
+            Add(rows, "default-policy", "password", Encryption(document));
+        }
+
+        var recipient = new PublicKeyRecipient();
+        recipient.X509 =
+            X509CertificateLoader.LoadCertificateFromFile(Path.Combine(root, "test1.der"));
+        recipient.Permission = new AccessPermission();
+        var policy = new PublicKeyProtectionPolicy();
+        policy.AddRecipient(recipient);
+        path = Path.Combine(exchange, "dotnet-default-certificate.pdf");
+        SaveProtected(path, policy);
+        using (var store = File.OpenRead(Path.Combine(root, "test1.pfx")))
+        using (var document = Loader.LoadPDF(new FileInfo(path), "test1", store, null)) {
+            Add(rows, "default-policy", "certificate", Encryption(document));
+            var encryption = document.Encryption;
+            var recipients = (
+                encryption.DefaultCryptFilterDictionary?.COSObject ?? encryption.COSObject
+            ).GetCOSArray(COSName.Recipients);
+            var envelope = new EnvelopedCms();
+            envelope.Decode(((COSString)recipients.GetObject(0)).GetBytes());
+            Add(
+                rows,
+                "default-policy",
+                "certificate-envelope",
+                envelope.ContentEncryptionAlgorithm.Oid.Value!
+            );
+        }
+    }
+
+    static void SaveProtected(string path, ProtectionPolicy policy) {
+        using var document = new PDDocument();
+        document.AddPage(new PDPage());
+        document.Protect(policy);
+        document.Save(path);
     }
 
     static void RunSignatureModels(IDictionary<string, string> rows) {
@@ -531,14 +586,23 @@ static class Program {
             }
             bytes[start + 1] = (byte)'1';
         } else {
-            var rc2Oid = "06082A864886F70D0302"u8.ToArray();
-            var oid = IndexOf(bytes, rc2Oid, start);
-            if (oid < 0) {
-                throw new InvalidOperationException("CMS RC2 algorithm identifier is missing.");
+            // Java writes RC2 and PdfCarton AES-256. Each becomes an identifier without a meaning.
+            var replaced = Replace(bytes, start, "06082A864886F70D0302", "06082A864886F70D0303")
+                || Replace(bytes, start, "060960864801650304012A", "060960864801650304017A");
+            if (!replaced) {
+                throw new InvalidOperationException("CMS cipher identifier is missing.");
             }
-            bytes[oid + rc2Oid.Length - 1] = (byte)'3';
         }
         File.WriteAllBytes(destination, bytes);
+    }
+
+    static bool Replace(byte[] bytes, int start, string original, string replacement) {
+        var index = IndexOf(bytes, Encoding.ASCII.GetBytes(original), start);
+        if (index < 0) {
+            return false;
+        }
+        Encoding.ASCII.GetBytes(replacement).CopyTo(bytes, index);
+        return true;
     }
 
     static int IndexOf(byte[] bytes, byte[] pattern, int start) {

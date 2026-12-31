@@ -31,10 +31,13 @@ import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.cos.COSArray;
 import org.apache.pdfbox.cos.COSDictionary;
 import org.apache.pdfbox.cos.COSName;
+import org.apache.pdfbox.cos.COSString;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.encryption.AccessPermission;
 import org.apache.pdfbox.pdmodel.encryption.InvalidPasswordException;
+import org.apache.pdfbox.pdmodel.encryption.PDCryptFilterDictionary;
+import org.apache.pdfbox.pdmodel.encryption.ProtectionPolicy;
 import org.apache.pdfbox.pdmodel.encryption.PublicKeyProtectionPolicy;
 import org.apache.pdfbox.pdmodel.encryption.PublicKeyRecipient;
 import org.apache.pdfbox.pdmodel.encryption.StandardProtectionPolicy;
@@ -48,6 +51,7 @@ import org.bouncycastle.asn1.ASN1InputStream;
 import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.cert.X509CertificateHolder;
 import org.bouncycastle.cert.jcajce.JcaCertStore;
+import org.bouncycastle.cms.CMSEnvelopedData;
 import org.bouncycastle.cms.CMSException;
 import org.bouncycastle.cms.CMSProcessableByteArray;
 import org.bouncycastle.cms.CMSSignedData;
@@ -92,6 +96,7 @@ public final class PdfBoxSecurityOracle {
       runStandardRoundTrips();
       runPublicKeyFixtures();
       runPublicKeyRoundTrips();
+      runDefaultPolicies();
       runCmsFailureRows("java");
       runSignatureModels();
       runExternalSigning();
@@ -264,6 +269,55 @@ public final class PdfBoxSecurityOracle {
             // Reaching this point is the failure observation.
           }
         }));
+  }
+
+  // What a policy writes when only its passwords or recipients are set.
+  private static void runDefaultPolicies() throws Exception {
+    Path root = encryptionFixtureRoot();
+    Path path = exchange.resolve("java-default-password.pdf");
+    saveProtected(path, new StandardProtectionPolicy(
+        GENERATED_OWNER_PASSWORD,
+        GENERATED_USER_PASSWORD,
+        new AccessPermission()));
+    try (PDDocument document =
+        Loader.loadPDF(path.toFile(), GENERATED_USER_PASSWORD)) {
+      add("default-policy", "password", encryption(document));
+    }
+
+    PublicKeyRecipient recipient = new PublicKeyRecipient();
+    try (InputStream input =
+        Files.newInputStream(root.resolve("test1.der"))) {
+      recipient.setX509((X509Certificate)
+          CertificateFactory.getInstance("X.509").generateCertificate(input));
+    }
+    recipient.setPermission(new AccessPermission());
+    PublicKeyProtectionPolicy policy = new PublicKeyProtectionPolicy();
+    policy.addRecipient(recipient);
+    path = exchange.resolve("java-default-certificate.pdf");
+    saveProtected(path, policy);
+    try (InputStream store = Files.newInputStream(root.resolve("test1.pfx"));
+        PDDocument document =
+            Loader.loadPDF(path.toFile(), "test1", store, null)) {
+      add("default-policy", "certificate", encryption(document));
+      PDCryptFilterDictionary filter =
+          document.getEncryption().getDefaultCryptFilterDictionary();
+      COSDictionary dictionary = filter == null
+          ? document.getEncryption().getCOSObject()
+          : filter.getCOSObject();
+      COSString envelope = (COSString)
+          dictionary.getCOSArray(COSName.RECIPIENTS).getObject(0);
+      add("default-policy", "certificate-envelope",
+          new CMSEnvelopedData(envelope.getBytes()).getEncryptionAlgOID());
+    }
+  }
+
+  private static void saveProtected(Path path, ProtectionPolicy policy)
+      throws Exception {
+    try (PDDocument document = new PDDocument()) {
+      document.addPage(new PDPage());
+      document.protect(policy);
+      document.save(path.toFile());
+    }
   }
 
   private static void runSignatureModels() {
@@ -487,16 +541,31 @@ public final class PdfBoxSecurityOracle {
       }
       bytes[start + 1] = '1';
     } else {
-      byte[] rc2Oid =
-          "06082A864886F70D0302".getBytes(StandardCharsets.US_ASCII);
-      int oid = indexOf(bytes, rc2Oid, start);
-      if (oid < 0) {
+      // Java writes RC2 and PdfCarton AES-256. Each becomes an identifier
+      // without a meaning.
+      boolean replaced =
+          replace(bytes, start,
+              "06082A864886F70D0302", "06082A864886F70D0303") ||
+          replace(bytes, start,
+              "060960864801650304012A", "060960864801650304017A");
+      if (!replaced) {
         throw new IllegalStateException(
-            "CMS RC2 algorithm identifier is missing.");
+            "CMS cipher identifier is missing.");
       }
-      bytes[oid + rc2Oid.length - 1] = '3';
     }
     Files.write(destination, bytes);
+  }
+
+  private static boolean replace(
+      byte[] bytes, int start, String original, String replacement) {
+    int index =
+        indexOf(bytes, original.getBytes(StandardCharsets.US_ASCII), start);
+    if (index < 0) {
+      return false;
+    }
+    byte[] changed = replacement.getBytes(StandardCharsets.US_ASCII);
+    System.arraycopy(changed, 0, bytes, index, changed.length);
+    return true;
   }
 
   private static int indexOf(byte[] bytes, byte[] pattern, int start) {
