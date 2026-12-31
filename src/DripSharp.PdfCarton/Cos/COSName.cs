@@ -13,7 +13,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Cos;
 
-public sealed class COSName : COSBase, IComparable<COSName> {
+public sealed class COSName : COSBase, IComparable<COSName>, IJavaSeededKey {
     // The names of files, by the first bits of their hash. More than one, so that threads seldom wait.
     static readonly WeakNames[] fileNames;
 
@@ -1201,6 +1201,8 @@ public sealed class COSName : COSBase, IComparable<COSName> {
 
     // Names of a file can have any hash code its author wants, but not this one.
     internal readonly int BucketHash;
+
+    int IJavaSeededKey.SeededHash => this.BucketHash;
 
     string name;
 

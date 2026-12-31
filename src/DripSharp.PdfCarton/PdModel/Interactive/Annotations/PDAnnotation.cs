@@ -194,8 +194,7 @@ public abstract class PDAnnotation : ICOSObjectable {
             return null;
         }
         if (normalAppearance.IsSubDictionary) {
-            var state = AppearanceState;
-            return JavaCompat.MapGet(normalAppearance.GetSubDictionary(), state);
+            return normalAppearance.GetAppearanceStream(AppearanceState);
         } else {
             return normalAppearance.AppearanceStream;
         }

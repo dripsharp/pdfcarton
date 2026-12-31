@@ -3128,6 +3128,14 @@ sealed class JavaDeque<T> : ICollection<T> {
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
 
+/// <summary>
+/// A key whose Java hash code the author of a file can choose. A map in which many keys have the
+/// same one is searched from end to end, so JavaLinkedHashMap uses this hash instead.
+/// </summary>
+interface IJavaSeededKey {
+    int SeededHash { get; }
+}
+
 class JavaLinkedHashMap<K, V> : IDictionary<K, V>, IDictionary, IJavaMapValueUpdater<K, V>
     where K : notnull {
     // Keys whose Java equals and hashCode reduce to .NET Equals and
@@ -3137,6 +3145,8 @@ class JavaLinkedHashMap<K, V> : IDictionary<K, V>, IDictionary, IJavaMapValueUpd
     // float and double are excluded because Java compares their bits. Hash
     // values only place entries in buckets and are never observable.
     static readonly bool PlainKeys = HasPlainEquality(typeof(K));
+
+    static readonly bool SeededKeys = typeof(IJavaSeededKey).IsAssignableFrom(typeof(K));
 
     static bool HasPlainEquality(Type type) {
         if (type.IsEnum) {
@@ -3162,6 +3172,9 @@ class JavaLinkedHashMap<K, V> : IDictionary<K, V>, IDictionary, IJavaMapValueUpd
     static int HashOf(K key) {
         if (key is null) {
             return 0;
+        }
+        if (SeededKeys) {
+            return ((IJavaSeededKey)key).SeededHash;
         }
         return PlainKeys ? key.GetHashCode() : JavaCompat.HashCode(key);
     }

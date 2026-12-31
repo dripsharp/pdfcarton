@@ -53,5 +53,14 @@ public class PDAppearanceEntry : ICOSObjectable {
         return new COSDictionaryMap<COSName, PDAppearanceStream>(map, dict);
     }
 
+    /// <summary>
+    /// The stream of this state, or null. GetSubDictionary reads all of the states, and any
+    /// number of annotations can share them.
+    /// </summary>
+    internal PDAppearanceStream GetAppearanceStream(COSName state) {
+        var stream = this.entry.GetCOSStream(state);
+        return stream != null ? new PDAppearanceStream(stream) : null;
+    }
+
     COSBase ICOSObjectable.COSObject => COSObject;
 }
