@@ -53,6 +53,9 @@ public class PageTreeValidationProcess : AbstractProcess {
     }
 
     void ValidatePage(PreflightContext context, PDPage page) {
-        ContextHelper.ValidateElement(context, page, PreflightConfiguration.PageProcess);
+        ContextHelper.ValidateInPageTime(
+            context,
+            () => ContextHelper.ValidateElement(context, page, PreflightConfiguration.PageProcess)
+        );
     }
 }

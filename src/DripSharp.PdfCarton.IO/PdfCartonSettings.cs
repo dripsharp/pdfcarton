@@ -125,6 +125,8 @@ public static class PdfCartonSettings {
     /// <remarks>
     /// It also applies to <c>PDImageXObject.GetImage</c> and <c>Image</c> when they are called
     /// outside a page, for each image.
+    /// Preflight has this time for each page, with its annotations and resources, and once for all
+    /// form fields. It then leaves out the rest and reports a validation error, not an exception.
     /// A page that takes longer ends with an <see cref="IOException"/>. The time is
     /// checked between steps, and a single step, such as filling one very long path or
     /// decoding one huge image, can take many seconds, so a page can run that much over.

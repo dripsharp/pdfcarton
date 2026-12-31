@@ -63,6 +63,9 @@ static class PageBudget {
 
         internal Scope(State state) => this.state = state;
 
+        /// <summary>Whether a <see cref="Check"/> has thrown, even if something caught it.</summary>
+        internal bool Exceeded => state.Exceeded;
+
         /// <summary>
         /// Call when the work is done. A damaged font or image is often skipped by catching
         /// whatever it throws, which must not turn a page that ran out of time into a result.

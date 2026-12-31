@@ -25,7 +25,11 @@ public class AcroFormValidationProcess : AbstractProcess {
             if (acroForm != null) {
                 CheckNeedAppearences(ctx, acroForm);
                 try {
-                    ExploreFields(ctx, acroForm.Fields);
+                    // The appearances of all fields together get the time of one page.
+                    ContextHelper.ValidateInPageTime(
+                        ctx,
+                        () => ExploreFields(ctx, acroForm.Fields)
+                    );
                 } catch (IOException e) {
                     throw new ValidationException(
                         $"Unable to get the list of fields : {e.Message}",

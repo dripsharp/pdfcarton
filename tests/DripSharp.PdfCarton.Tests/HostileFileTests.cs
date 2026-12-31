@@ -30,10 +30,14 @@ using DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure;
 using DripSharp.PdfCarton.PdModel.Fdf;
 using DripSharp.PdfCarton.PdModel.Fixup;
 using DripSharp.PdfCarton.PdModel.Font;
+using DripSharp.PdfCarton.PdModel.Graphics.Form;
 using DripSharp.PdfCarton.PdModel.Graphics.Image;
+using DripSharp.PdfCarton.PdModel.Graphics.Pattern;
 using DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination;
 using DripSharp.PdfCarton.PdModel.Interactive.Form;
 using DripSharp.PdfCarton.Preflight;
+using DripSharp.PdfCarton.Preflight.Content;
+using DripSharp.PdfCarton.Preflight.Font.Util;
 using DripSharp.PdfCarton.Preflight.Parser;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
@@ -3864,6 +3868,197 @@ public sealed class HostileFileTests : IDisposable {
         PageBudget.Check();
         PdfCartonSettings.MaxPageTime = PdfCartonSettings.DefaultMaxPageTime;
         Assert.NotNull(image.Image);
+    }
+
+    // Each of these is SlowForm or draws it. None of them is the content of a page.
+    [Theory]
+    [InlineData("form", "Unable to check the XObject ContentStream : ")]
+    [InlineData("tiling pattern", "Unable to check the Pattern ContentStream : ")]
+    [InlineData("glyph", "")]
+    [InlineData("appearance of an annotation", "")]
+    [InlineData("appearance of a field", "")]
+    public void PreflightEndsWhenTheTimeOfThePageIsUp(string slow, string where) {
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromSeconds(0.2);
+        const string forms = "/XObject<</F 5 0 R>>";
+        // Without resources of its own, the pattern uses those of the page, whose forms come later.
+        var page = slow switch {
+            "form" => $"/Resources<<{forms}>>",
+            "tiling pattern" => $"/Resources<</Pattern<</P 4 0 R>>{forms}>>",
+            "glyph" => "/Resources<</Font<</T 4 0 R>>>>",
+            "appearance of an annotation" => "/Annots[4 0 R]",
+            _ => "",
+        };
+        var catalog = slow == "appearance of a field" ? "/AcroForm<</Fields[4 0 R]>>" : "";
+        var fourth = slow switch {
+            "tiling pattern" => SlowPattern,
+            "glyph" => Bytes(
+                "<</Type/Font/Subtype/Type3/FontBBox[0 0 1 1]/FontMatrix[1 0 0 1 0 0]/FirstChar 65"
+                    + "/LastChar 65/Widths[1]/CharProcs<</A 6 0 R>>/Encoding<</Differences[65/A]>>>>"
+            ),
+            _ => Bytes("<</Type/Annot/Subtype/Widget/FT/Tx/T(a)/F 4/Rect[0 0 9 9]/AP<</N 5 0 R>>>>"),
+        };
+        var pdf = Numbered([
+            Bytes($"<</Type/Catalog/Pages 2 0 R{catalog}>>"),
+            Bytes("<</Type/Pages/Kids[3 0 R]/Count 1>>"),
+            Bytes($"<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]{page}>>"),
+            fourth,
+            SlowForm(5),
+            Stream("/Resources<</XObject<</F 5 0 R>>>>", Bytes("1 0 d0 /F Do")),
+        ]);
+
+        Within(
+            Seconds,
+            () => {
+                var errors = PreflightErrors(pdf);
+                Assert.Contains(errors, error => error.Details.Contains(where + TimeIsUp));
+                // This one is there even if what caught the exception did not report it.
+                Assert.Single(
+                    errors,
+                    error => error.ErrorCode == PreflightConstants.ErrorUnknownError
+                        && error.Cause is PageLimitException
+                );
+            }
+        );
+    }
+
+    [Theory]
+    [InlineData("form")]
+    [InlineData("tiling pattern")]
+    [InlineData("glyph")]
+    public void ContentValidatedOnItsOwnHasTheTimeOfAPage(string slow) {
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromSeconds(0.2);
+        var pdf = Pdf(
+            "/MediaBox[0 0 9 9]/Resources<</XObject<</F 5 0 R>>>>",
+            "6 0 R",
+            SlowPattern,
+            SlowForm(5),
+            Stream("/Resources<</XObject<</F 5 0 R>>>>", Bytes("1 0 d0 /F Do"))
+        );
+
+        Within(
+            Seconds,
+            () => {
+                using var document =
+                    (PreflightDocument)new PreflightParser(new RandomAccessReadBuffer(pdf)).Parse();
+                var page = document.GetPage(0);
+                COSStream Object(int number) =>
+                    (COSStream)
+                        document.Document
+                            .GetObjectFromPool(new COSObjectKey(number, 0))
+                            .GetObject();
+                var content = new PreflightContentStream(document.Context, page);
+                var error = Assert.ThrowsAny<IOException>(() => {
+                    switch (slow) {
+                        case "form":
+                            content.ValidateXObjContentStream(new PDFormXObject(Object(5)));
+                            break;
+                        case "tiling pattern":
+                            content.ValidatePatternContentStream(new PDTilingPattern(Object(4)));
+                            break;
+                        default:
+                            var glyph = new PDType3CharProc(
+                                new PDType3Font(new COSDictionary()),
+                                Object(6)
+                            );
+                            new PreflightType3Stream(
+                                document.Context,
+                                page,
+                                glyph
+                            ).ShowType3Character(glyph);
+                            break;
+                    }
+                });
+                Assert.Contains(TimeIsUp, error.Message);
+                // The time is not that of a page any more.
+                PageBudget.Check();
+            }
+        );
+    }
+
+    /// <summary>Each form is validated on its own too. If each had the whole time, this would take 20 seconds.</summary>
+    [Fact]
+    public void TheFormsOfAPageShareItsTimeInPreflight() {
+        const int count = 40;
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromSeconds(1);
+        var pdf = Pdf(
+            "/MediaBox[0 0 9 9]/Resources<</XObject<</F 4 0 R>>>>",
+            "null",
+            Doubled(
+                count,
+                4,
+                next =>
+                    Stream($"{Form}/Resources<</XObject<</F {next} 0 R>>>>", Bytes("/F Do /F Do"))
+            )
+        );
+
+        Within(
+            10,
+            () => Assert.Contains(PreflightErrors(pdf), error => error.Details.Contains(TimeIsUp))
+        );
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void PreflightGoesOnWithTheNextPageAfterAFormThatFails(bool slow) {
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromSeconds(0.2);
+        var damaged = Stream(Form + "/Filter/None", []);
+        const string page = "<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]/Resources 5 0 R";
+        var pdf = Numbered([
+            Bytes("<</Type/Catalog/Pages 2 0 R>>"),
+            Bytes("<</Type/Pages/Kids[3 0 R 4 0 R]/Count 2>>"),
+            Bytes($"{page}>>"),
+            Bytes($"{page}/Contents 9 0 R>>"),
+            Bytes("<</XObject<</F 6 0 R/G 7 0 R/H 8 0 R>>>>"),
+            slow ? SlowForm(6) : damaged,
+            damaged,
+            Stream(Form, Bytes("unknown")),
+            Stream("", Bytes("different")),
+        ]);
+
+        Within(
+            Seconds,
+            () => {
+                var errors = PreflightErrors(pdf);
+                Assert.Contains(
+                    errors,
+                    error => error.PageNumber == 0
+                        && error.Details.Contains("Unable to check the XObject ContentStream")
+                );
+                // The last form is validated, on the second page if the first one had no time for it.
+                Assert.Single(
+                    errors,
+                    error => error.PageNumber == (slow ? 1 : 0)
+                        && error.Details.Contains("\"unknown\" isn't supported")
+                );
+                Assert.Single(
+                    errors,
+                    error => error.PageNumber == 1
+                        && error.Details.Contains("\"different\" isn't supported")
+                );
+                Assert.DoesNotContain(
+                    errors,
+                    error => error.Details.Contains("PDResources recursion")
+                );
+            }
+        );
+    }
+
+    const string TimeIsUp = "Page took longer than the limit of";
+
+    /// <summary>Draws itself twice, up to 50 levels deep.</summary>
+    static byte[] SlowForm(int number) =>
+        Stream($"{Form}/Resources<</XObject<</F {number} 0 R>>>>", Bytes("/F Do /F Do"));
+
+    static byte[] SlowPattern => Stream(
+        "/PatternType 1/PaintType 1/TilingType 1/BBox[0 0 9 9]/XStep 9/YStep 9",
+        Bytes("/F Do")
+    );
+
+    static IList<ValidationResult.ValidationError> PreflightErrors(byte[] pdf) {
+        using var document =
+            (PreflightDocument)new PreflightParser(new RandomAccessReadBuffer(pdf)).Parse();
+        return document.Validate().ErrorsList;
     }
 
     static PDDocument Load(byte[] pdf) => Loader.LoadPDF(pdf);

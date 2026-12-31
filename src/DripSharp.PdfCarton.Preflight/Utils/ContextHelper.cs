@@ -5,6 +5,8 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System;
+using System.IO;
 using System.Runtime.CompilerServices;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common;
@@ -34,6 +36,8 @@ public sealed class ContextHelper {
 
     static void CallValidation(PreflightContext context, object element, string processName) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
+        // Before the element counts as processed, so that another page can still validate it.
+        PageBudget.Check();
         var validationPath = context.ValidationPath;
         if (HasRecursion(context, element, validationPath)) {
             return;
@@ -50,11 +54,37 @@ public sealed class ContextHelper {
             context.AddToProcessedSet(cos);
         }
         var needPop = validationPath.PushObject(element);
-        var config = context.Config;
-        var process = config.GetInstanceOfProcess(processName);
-        process.Validate(context);
-        if (needPop) {
-            validationPath.Pop();
+        try {
+            var config = context.Config;
+            var process = config.GetInstanceOfProcess(processName);
+            process.Validate(context);
+        } finally {
+            // Callers report an exception and go on, with the elements of the path that are theirs.
+            if (needPop) {
+                validationPath.Pop();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Validates something in the time of one page. If that is not enough, the rest of it is
+    /// left out and a validation error says so, whatever became of the exception.
+    /// </summary>
+    internal static void ValidateInPageTime(PreflightContext context, Action validate) {
+        using var budget = PageBudget.Begin();
+        try {
+            try {
+                validate();
+            } catch (IOException) when (budget.Exceeded) { }
+            budget.Complete();
+        } catch (PageLimitException e) {
+            context.AddValidationError(
+                new ValidationResult.ValidationError(
+                    PreflightConstants.ErrorUnknownError,
+                    e.Message,
+                    e
+                )
+            );
         }
     }
 

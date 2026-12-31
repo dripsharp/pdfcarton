@@ -277,9 +277,12 @@ public abstract class PDFStreamEngine {
                 "Current page has already been set via  #processPage(PDPage) call #processChildStream(PDContentStream) instead"
             );
         }
+        // The time of the page this belongs to, or that of a page if it is used on its own.
+        using var budget = PageBudget.Begin();
         InitPage(page);
         ProcessStream(contentStream);
         this.currentPage = null;
+        budget.Complete();
     }
 
     void ProcessStream(IPDContentStream contentStream) {

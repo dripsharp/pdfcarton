@@ -245,6 +245,16 @@ public class Type3FontValidator : FontValidator<Type3Container> {
                         new ValidationResult.ValidationError(e.ErrorCode, e.Message, e)
                     );
                     return;
+                } catch (PageLimitException e) {
+                    // Other pages do not validate this font again. It is not known to be damaged.
+                    this.fontContainer.Push(
+                        new ValidationResult.ValidationError(
+                            PreflightConstants.ErrorUnknownError,
+                            $"{this.Font.Name}: {e.Message}",
+                            e
+                        )
+                    );
+                    throw;
                 } catch (IOException e) {
                     this.fontContainer.Push(
                         new ValidationResult.ValidationError(

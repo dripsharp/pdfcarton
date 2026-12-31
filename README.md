@@ -79,7 +79,7 @@ PdfCartonSettings.MaxImagePixels = 180_000_000;        // width x height of an i
 PdfCartonSettings.MaxPagePixels = 180_000_000;         // width x height of a rendered page
 PdfCartonSettings.MaxDecodedStreamBytes = 100_000_000; // a compressed stream, once decoded
 PdfCartonSettings.MaxPages = 100_000;                  // pages in a PDF
-PdfCartonSettings.MaxPageTime = TimeSpan.FromMinutes(2); // rendering a page, extracting its text, or PDImageXObject.GetImage
+PdfCartonSettings.MaxPageTime = TimeSpan.FromMinutes(2); // rendering a page, extracting its text, validating it, or PDImageXObject.GetImage
 PdfCartonSettings.MaxPageCharacters = 1_000_000;       // text extraction from a page, or text it clips to
 ```
 
@@ -94,6 +94,7 @@ A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge i
 - Text extraction separates the text of a page by its first 1,000 article beads that have a rectangle.
 - A PDF with too many pages does not load. Lower this limit if you only expect small documents. A damaged file can claim more pages than it has. It loads if those that exist are within the limit, but `NumberOfPages` is still what the file claims, as in PDFBox, and can be up to two billion. `foreach` over `Pages` gives only the pages that exist.
 - A page that takes too long, or has too many characters, ends with an `IOException` that names the setting. The next page starts with the full time again.
+- Preflight has the same limits, except those on the pixels of a page and the characters of its text. `MaxPageTime` is for everything that belongs to one page: its content, annotations and resources, with their forms, patterns and glyphs. The form fields of the document together get that time once more. When it is up, the rest of the page is not checked, a validation error names the setting, and the next page follows.
 - Streams can lie inside each other, so that copying each one would write the file thousands of times. Once those that were read add up to more than four times the file, saving, merging or splitting throws an `IOException` when it gets to another one. What was written by then is not a complete PDF.
 - A save without compression lists the object numbers that are not in use, as Java does, but only up to 10,000 or four for each object. With more, the cross-reference table gets a section for each range in use.
 - Saving gives new numbers to objects, after the highest one in the file. If that is so high that a new number would have more than ten digits, saving throws an `IOException`.
@@ -104,7 +105,7 @@ What the limits do not cover:
 
 - Time, characters and pixels are limited for each page, not for the whole file. The longest a file can take is `MaxPages` times `MaxPageTime`, which is months with the default limits.
 - The time is checked between steps. One step, such as filling a path with millions of points, can run several seconds over.
-- There is no time limit on loading, saving, merging or splitting a file.
+- There is no time limit on loading, saving, merging or splitting a file, nor on what preflight checks outside the pages and form fields, such as the metadata and the outline.
 - With the default limits, a single page can still take up to about 4 GB. If memory is short, set lower ones.
 
 For files from strangers, the safest place is still a separate process with a memory limit, which you can end when it takes too long.
