@@ -103,34 +103,32 @@ public sealed class PDICCBased : PDCIEBasedColorSpace {
         }
         try {
             using (Stream input = this.stream.CreateInputStream()) {
-                IccProfile profile;
-                lock (LOG) {
-                    profile = DrawingHelpers.GetIccProfile(input);
-                    if (Is_sRGB(profile)) {
-                        this.isRGB = true;
-                        this.awtColorSpace =
-                            (IccColorSpace)DrawingHelpers.GetColorSpace(ColorSpace.CS_sRGB);
-                        this.iccProfile = this.awtColorSpace.Profile;
-                    } else {
-                        profile = EnsureDisplayProfile(profile);
-                        this.awtColorSpace = new IccColorSpace(profile);
-                        this.iccProfile = profile;
-                    }
-                    var numOfComponents = NumberOfComponents;
-                    var initial = new float[numOfComponents];
-                    for (int c = 0; c < initial.Length; c++) {
-                        initial[c] = Math.Max(0, GetRangeForComponent(c).Min);
-                    }
-                    this.initialColor = new PDColor(initial, this);
-                    this.awtColorSpace.ToRgb(new float[numOfComponents]);
-                    DrawingHelpers.ComponentColorModel(
-                        this.awtColorSpace,
-                        false,
-                        false,
-                        Transparency.OPAQUE,
-                        DrawingHelpers.DATA_BUFFER_TYPE_BYTE
-                    );
+                // PDFBox has a lock here. This needs none: the profile and its colour space belong to this
+                // object, and those of sRGB, which all documents share, are made once and never change.
+                var profile = DrawingHelpers.GetIccProfile(input);
+                if (Is_sRGB(profile)) {
+                    this.isRGB = true;
+                    this.awtColorSpace = (IccColorSpace)DrawingHelpers.GetColorSpace(ColorSpace.CS_sRGB);
+                    this.iccProfile = this.awtColorSpace.Profile;
+                } else {
+                    profile = EnsureDisplayProfile(profile);
+                    this.awtColorSpace = new IccColorSpace(profile);
+                    this.iccProfile = profile;
                 }
+                var numOfComponents = NumberOfComponents;
+                var initial = new float[numOfComponents];
+                for (int c = 0; c < initial.Length; c++) {
+                    initial[c] = Math.Max(0, GetRangeForComponent(c).Min);
+                }
+                this.initialColor = new PDColor(initial, this);
+                this.awtColorSpace.ToRgb(new float[numOfComponents]);
+                DrawingHelpers.ComponentColorModel(
+                    this.awtColorSpace,
+                    false,
+                    false,
+                    Transparency.OPAQUE,
+                    DrawingHelpers.DATA_BUFFER_TYPE_BYTE
+                );
             }
         } catch (Exception e)
             when (e

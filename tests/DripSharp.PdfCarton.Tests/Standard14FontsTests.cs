@@ -36,7 +36,7 @@ public sealed class Standard14FontsTests {
         // Without this, pages with no text would be equal too.
         Assert.Contains(expected, value => value != expected[0]);
         for (var round = 0; round < 5; round++) {
-            RunCold(nameof(RenderOnAllThreads), expected);
+            RunCold(typeof(Standard14FontsTests), nameof(RenderOnAllThreads), expected);
         }
     }
 
@@ -46,7 +46,7 @@ public sealed class Standard14FontsTests {
     [InlineData(nameof(ReadGlyphsWhileOthersLoad), 40)]
     public void LoadedFontsStayAvailableWhileOthersLoad(string test, int rounds) {
         for (var round = 0; round < rounds; round++) {
-            RunCold(test);
+            RunCold(typeof(Standard14FontsTests), test);
         }
     }
 
@@ -99,15 +99,14 @@ public sealed class Standard14FontsTests {
         return page.Bytes;
     }
 
-    /// <summary>Runs a method of this class in a new copy of the product and of the tests.</summary>
-    static void RunCold(string method, params object[] arguments) {
+    /// <summary>Runs a method of a test class in a new copy of the product and of the tests.</summary>
+    internal static void RunCold(Type type, string method, params object[] arguments) {
         var context = new ColdContext();
         try {
-            var tests =
-                context.LoadFromAssemblyName(typeof(Standard14FontsTests).Assembly.GetName());
-            Assert.NotSame(typeof(Standard14FontsTests).Assembly, tests);
+            var tests = context.LoadFromAssemblyName(type.Assembly.GetName());
+            Assert.NotSame(type.Assembly, tests);
             tests
-                .GetType(typeof(Standard14FontsTests).FullName!, true)!
+                .GetType(type.FullName!, true)!
                 .GetMethod(method, BindingFlags.Static | BindingFlags.NonPublic)!
                 .Invoke(null, BindingFlags.DoNotWrapExceptions, null, arguments, null);
         } finally {
@@ -119,7 +118,7 @@ public sealed class Standard14FontsTests {
     /// Starts the action on all threads at once, and throws the first error of any of them.
     /// A thread that never ends is left behind.
     /// </summary>
-    static void RunTogether(Action<int> action) {
+    internal static void RunTogether(Action<int> action) {
         ExceptionDispatchInfo? error = null;
         var start = new Barrier(Threads);
         var threads = Enumerable
