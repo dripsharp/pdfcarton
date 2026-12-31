@@ -12,6 +12,7 @@ using System.Runtime.CompilerServices;
 using DripSharp.PdfCarton.ContentStream;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Drawing;
+using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.PdModel.Common.Function;
 using DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent;
@@ -80,6 +81,9 @@ public class PageDrawer : PDFGraphicsStreamEngine {
     const int MaxOpenTilingCells = 8;
 
     int openTilingCells;
+
+    // Bytes of the appearances made for annotations of this page. The document keeps them.
+    long madeAppearanceBytes;
 
     // Stands for a tiling pattern that is over a limit, or a color whose function fails. An exception
     // would leave out more than the paint, such as the stroke of a filled path, or the place of the
@@ -1161,7 +1165,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         }
         var appearance = annotation.Appearance;
         if (appearance == null || appearance.NormalAppearance == null) {
-            annotation.ConstructAppearances(this.renderer.Document);
+            MakeAppearance(annotation, this.renderer.Document);
         }
         if (annotation.IsNoRotate && CurrentPage.Rotation != 0) {
             appearance = annotation.Appearance;
@@ -1171,7 +1175,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                     && appearanceEntry.IsStream
                     && HasTransparency(appearanceEntry.AppearanceStream)
                 ) {
-                    annotation.ConstructAppearances();
+                    MakeAppearance(annotation, null);
                 }
             }
             var rect = annotation.Rectangle;
@@ -1186,6 +1190,23 @@ public class PageDrawer : PDFGraphicsStreamEngine {
             annotation.Appearance = appearance;
         } else {
             base.ShowAnnotation(annotation);
+        }
+    }
+
+    // An annotation of 80 bytes can get an appearance of megabytes, and a page can have thousands.
+    void MakeAppearance(PDAnnotation annotation, PDDocument document) {
+        var allowed = PdfCartonSettings.AllowedDecodedBytes(0);
+        if (this.madeAppearanceBytes > allowed) {
+            LOG.LogWarning(
+                "Appearances made for the annotations of the page take more than {Allowed} bytes; no more are made",
+                allowed
+            );
+            return;
+        }
+        annotation.ConstructAppearances(document);
+        var made = annotation.GetNormalAppearanceStream();
+        if (made != null) {
+            this.madeAppearanceBytes += made.COSObject.GetInt(COSName.Length, 0);
         }
     }
 

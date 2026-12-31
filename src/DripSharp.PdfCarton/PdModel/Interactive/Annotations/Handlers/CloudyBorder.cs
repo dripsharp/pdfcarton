@@ -10,11 +10,18 @@ using System.Collections.Generic;
 using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.Runtime;
+using Microsoft.Extensions.Logging;
 using SkiaSharp;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers;
 
 class CloudyBorder {
+    static readonly ILogger LOG = PdfCartonLogger.For(typeof(CloudyBorder));
+
+    // The smallest curls around an A0 page are 14,000, and normal ones around the largest
+    // page of PDF 1.7 (200 inches) are 8,000. A few numbers can ask for billions.
+    const int MaxCurls = 20_000;
+
     static readonly double ANGLE_180_DEG = Math.PI;
 
     static readonly double ANGLE_90_DEG = Math.PI / 2;
@@ -181,10 +188,7 @@ class CloudyBorder {
             return;
         }
         if (this.intensity <= 0.0D) {
-            MoveTo(polygon[0]);
-            for (int i = 1; i < numPoints; i++) {
-                LineTo(polygon[i]);
-            }
+            DrawBasicPolygon(polygon);
             return;
         }
         double cloudRadius = isEllipse ? EllipseCloudRadius : PolygonCloudRadius;
@@ -194,6 +198,15 @@ class CloudyBorder {
         var k = Math.Cos(ANGLE_34_DEG);
         var advIntermDefault = 2 * k * cloudRadius;
         var advCornerDefault = k * cloudRadius;
+        // Each corner has a curl too.
+        double curls = numPoints;
+        for (int i = 1; i < numPoints; i++) {
+            curls += polygon[i - 1].Distance(polygon[i]) / advIntermDefault;
+        }
+        if (IsOverLimit(curls)) {
+            DrawBasicPolygon(polygon);
+            return;
+        }
         var array = new double[2];
         double anglePrev = 0;
         var n0 = ComputeParamsPolygon(
@@ -609,6 +622,10 @@ class CloudyBorder {
         }
         var k = Math.Cos(ANGLE_34_DEG);
         var curlAdvance = 2 * k * cloudRadius;
+        if (IsOverLimit(totLen / curlAdvance)) {
+            DrawBasicEllipse(leftOrig, bottomOrig, rightOrig, topOrig);
+            return;
+        }
         var n = JavaCompat.NumberIntValue(Math.Ceiling(totLen / curlAdvance));
         if (n < 2) {
             DrawBasicEllipse(leftOrig, bottomOrig, rightOrig, topOrig);
@@ -731,6 +748,26 @@ class CloudyBorder {
             }
         }
         return polygonNew;
+    }
+
+    // The border is then drawn without the cloud. Throwing would leave a half-made appearance
+    // in the document, since the handlers catch every IOException.
+    static bool IsOverLimit(double curls) {
+        if (curls <= MaxCurls) {
+            return false;
+        }
+        LOG.LogWarning(
+            "Cloudy border needs more than {MaxCurls} curls; it is drawn as a plain one",
+            MaxCurls
+        );
+        return true;
+    }
+
+    void DrawBasicPolygon(Point2D[] polygon) {
+        MoveTo(polygon[0]);
+        for (int i = 1; i < polygon.Length; i++) {
+            LineTo(polygon[i]);
+        }
     }
 
     void DrawBasicEllipse(double left, double bottom, double right, double top) {

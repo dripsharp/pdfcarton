@@ -191,7 +191,8 @@ public abstract class PDFStreamEngine {
         ) {
             var matrix = appearance.Matrix;
             var transformedBox = bbox.Transform(matrix).Bounds;
-            if (transformedBox.IsEmpty) {
+            // As in Java. SKRect.IsEmpty is only true when all four numbers are 0.
+            if (!(transformedBox.Width > 0 && transformedBox.Height > 0)) {
                 return;
             }
             var a = Matrix.GetTranslateInstance(rect.LowerLeftX, rect.LowerLeftY);

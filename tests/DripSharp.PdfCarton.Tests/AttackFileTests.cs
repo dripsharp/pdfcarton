@@ -1156,6 +1156,109 @@ public sealed class AttackFileTests {
         };
     }
 
+    // One curl for less than each unit of the border: up to 3 GB from about 400 bytes.
+    // A border without its cloud still paints the inside, as Java does for a cloud of intensity 0.
+    [Theory]
+    [InlineData("/Subtype/Square/Rect[0 0 100000000 100000000]", 0.01)]
+    [InlineData("/Subtype/Square/Rect[10 0 10.5 100000000]", 0.01)]
+    [InlineData("/Subtype/Circle/Rect[-1e9 -1e9 1e9 1e9]", 1)]
+    [InlineData("/Subtype/Polygon/Rect[0 0 9 9]/Vertices[0 0 1e8 0 1e8 1e8 0 1e8]", 0.01)]
+    [InlineData("/Subtype/Polygon/Rect[0 0 9 9]/Vertices[corners]", 0.01)]
+    [InlineData("/Subtype/FreeText/Rect[0 0 1e8 1e8]/Contents(A)", 0.01)]
+    public void CloudyBordersStayWithinMemory(string annotation, double intensity) {
+        var cornersOnly = annotation.Contains("corners");
+        annotation = annotation.Replace(
+            "corners",
+            string.Concat(Enumerable.Repeat("0 0 90 0 90 90 0 90 ", 20_000))
+        );
+        var pdf = AnnotatedPage(Cloudy(annotation, intensity), RedSquare);
+
+        SKBitmap? rendered = null;
+        var messages = new SettingsTests.Messages();
+        PdfCartonSettings.LoggerFactory = messages;
+        try {
+            var peak = PeakMemory(() => rendered = RenderPage(pdf));
+
+            Assert.InRange(peak, 0, (cornersOnly ? 200 : 50) * Megabyte);
+            Assert.Single(messages.All, message => message.Contains("Cloudy border needs more"));
+        } finally {
+            PdfCartonSettings.LoggerFactory = null;
+        }
+        using var page = rendered!;
+        // The annotation after it is drawn.
+        Assert.Equal(SKColors.Red, page.GetPixel(50, 50));
+    }
+
+    [Theory]
+    [InlineData("/Subtype/Square/Rect[0 0 100000000 100000000]/IC[0 0 1]")]
+    [InlineData("/Subtype/Polygon/Rect[0 0 9 9]/Vertices[0 0 1e8 0 1e8 1e8 0 1e8]/IC[0 0 1]")]
+    public void ACloudyBorderWithoutItsCloudIsDrawn(string annotation) {
+        Assert.Equal(SKColors.Blue, Render(AnnotatedPage(Cloudy(annotation, 0.01))));
+    }
+
+    // Around the largest page of PDF 1.7, and with the smallest curls around A0.
+    [Theory]
+    [InlineData(14400, 14400, 1)]
+    [InlineData(2384, 3370, 0.01)]
+    public void ACloudyBorderAroundALargePageKeepsItsCloud(
+        int width,
+        int height,
+        double intensity
+    ) {
+        var pdf = AnnotatedPage(Cloudy($"/Subtype/Square/Rect[0 0 {width} {height}]", intensity));
+        using var document = Loader.LoadPDF(pdf);
+        var annotation = Assert.Single(document.GetPage(0).GetAnnotations(_ => true));
+
+        annotation.ConstructAppearances(document);
+
+        using var contents = annotation.GetNormalAppearanceStream().COSObject.CreateInputStream();
+        using var reader = new StreamReader(contents);
+        Assert.Contains(" c\n", reader.ReadToEnd());
+    }
+
+    // Each cloudy one takes about 3 MB, which the document keeps.
+    [Fact]
+    public void AppearancesMadeForAPageStayWithinMemory() {
+        PdfCartonSettings.MaxDecodedStreamBytes = 10_000_000;
+        try {
+            var cloudy = Cloudy("/Subtype/Square/Rect[0 0 4000 4000]", 0.01);
+            using var document =
+                Loader.LoadPDF(AnnotatedPage([RedSquare, .. Enumerable.Repeat(cloudy, 10)]));
+
+            using var page = new PDFRenderer(document).RenderImageWithDPI(0, 72).ToSKBitmap();
+
+            Assert.Equal(SKColors.Red, page.GetPixel(50, 50));
+            var made = document
+                .GetPage(0)
+                .GetAnnotations(_ => true)
+                .Count(annotation => annotation.GetNormalAppearanceStream() != null);
+            // The red one, and the cloudy ones up to the one that goes over the limit.
+            Assert.Equal(5, made);
+        } finally {
+            PdfCartonSettings.MaxDecodedStreamBytes = PdfCartonSettings.DefaultMaxDecodedStreamBytes;
+        }
+    }
+
+    // The box is so thin that it has no width left once it is moved to its place.
+    [Fact]
+    public void AnAppearanceWithoutAWidthIsLeftOut() {
+        var pdf =
+            AnnotatedPage(Cloudy("/Subtype/Circle/Rect[0 0 500 500]/BS<</W 1e30>>", 2), RedSquare);
+
+        Assert.Equal(SKColors.Red, Render(pdf));
+    }
+
+    const string RedSquare = "/Subtype/Square/Rect[40 40 60 60]/IC[1 0 0]";
+
+    static string Cloudy(string annotation, double intensity) =>
+        FormattableString.Invariant($"{annotation}/BE<</S/C/I {intensity}>>");
+
+    static byte[] AnnotatedPage(params string[] annotations) => Pdf(
+        $"/MediaBox[0 0 100 100]/Annots[{string.Concat(annotations.Select(entries => $"<</Type/Annot{entries}/C[1 0 0]>>"))}]",
+        "4 0 R",
+        Stream("", [])
+    );
+
     static SKColor Render(byte[] pdf, int x = 50, int y = 50) {
         using var page = RenderPage(pdf);
         return page.GetPixel(x, y);
