@@ -9,6 +9,7 @@ using DripSharp.PdfCarton.Fonts.Type1;
 using DripSharp.PdfCarton.Imaging;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.PdModel.Common.Function;
 using DripSharp.PdfCarton.PdModel.Encryption;
 using DripSharp.PdfCarton.PdModel.Font;
 using DripSharp.PdfCarton.PdModel.Graphics.State;
@@ -216,6 +217,128 @@ public sealed class AttackFileTests {
             ),
             Bytes(contents)
         );
+
+    // The operand stack of a calculator function holds 100 values, as the PDF specification says.
+    [Theory]
+    [InlineData("copy", "holds more than 100 values")]
+    [InlineData("dup", "holds more than 100 values")]
+    [InlineData("push", "holds more than 100 values")]
+    [InlineData("2147483647 copy", "needs 2147483647 values")]
+    [InlineData("2147483647 index", "needs 2147483648 values")]
+    [InlineData("-2147483648 index", "rangecheck")]
+    [InlineData("2147483647 1 roll", "needs 2147483647 values")]
+    [InlineData("1 -2147483648 roll", "needs 2147483648 values")]
+    [InlineData("-2147483648 1 roll", "rangecheck")]
+    [InlineData("pop pop pop", "needs 1 values")]
+    [InlineData("pop", "returned 0 values")]
+    public void OnlyThePaintOfAFunctionThatMisusesItsStackIsLeftOut(string attack, string error) {
+        var program = attack switch {
+            "copy" => "1 " + string.Concat(Enumerable.Range(0, 30).Select(k => $"{1 << k} copy ")),
+            "dup" => string.Concat(Enumerable.Repeat("dup ", 100_000)),
+            "push" => string.Concat(Enumerable.Repeat("1 ", 100_000)),
+            _ => attack,
+        };
+        var pdf = TintedPage(program, "/C cs 0.5 scn 0 0 100 100 re f");
+        Assert.InRange(pdf.Length, 1, Megabyte);
+        var messages = new SettingsTests.Messages();
+        PdfCartonSettings.LoggerFactory = messages;
+        try {
+            SKBitmap? rendered = null;
+            var peak = PeakMemory(() => rendered = RenderPage(pdf));
+
+            using var page = rendered!;
+            Assert.InRange(peak, 0, 100 * Megabyte);
+            Assert.Equal(SKColors.Red, page.GetPixel(50, 50));
+            Assert.Equal(SKColors.White, page.GetPixel(10, 10));
+            Assert.Contains(messages.All, message => message.Contains(error));
+        } finally {
+            PdfCartonSettings.LoggerFactory = null;
+        }
+        Assert.Contains(error, Assert.ThrowsAny<IOException>(() => Evaluate(program)).Message);
+    }
+
+    [Theory]
+    [InlineData(99, "dup")]
+    [InlineData(50, "50 copy")]
+    [InlineData(99, "98 index")]
+    [InlineData(99, "pop 98 1 roll 1")]
+    public void ACalculatorFunctionCanFillItsStack(int values, string last) {
+        // The input is the first value.
+        var program = string.Concat(Enumerable.Repeat("1 ", values - 1)) + last;
+
+        Assert.Equal([1], Evaluate(program));
+        Assert.ThrowsAny<IOException>(() => Evaluate(program + " 1 1"));
+    }
+
+    // C is a color whose function fails. Each page must look like the one without it.
+    [Theory]
+    [InlineData("/C CS 0.5 SCN 10 w 5 5 90 90 re S", "")]
+    [InlineData("/C cs 0.5 scn 0 1 0 RG 10 w 5 5 90 90 re B", "0 1 0 RG 10 w 5 5 90 90 re S")]
+    [InlineData("/C CS 0.5 SCN 0 1 0 rg 10 w 5 5 90 90 re B", "0 1 0 rg 5 5 90 90 re f")]
+    // Text moves on by the width of what is left out.
+    [InlineData(
+        "BT /F 40 Tf 0 50 Td /C cs 0.5 scn (AB) Tj 0 1 0 rg (C) Tj ET",
+        "BT /F 40 Tf 0 50 Td 3 Tr (AB) Tj 0 Tr 0 1 0 rg (C) Tj ET"
+    )]
+    [InlineData("/C cs 0.5 scn q 90 0 0 90 0 0 cm BI /W 1 /H 1 /BPC 1 /IM true ID \0 EI Q", "")]
+    [InlineData("/S sh", "")]
+    [InlineData("/Pattern cs /P scn 0 0 100 100 re f", "")]
+    // The background of a soft mask: it is black, and so nothing shows through the mask.
+    [InlineData("q /B gs 0 0 100 100 re f Q /X Do", "/X Do")]
+    // The image is left out, and the next one is still drawn smoothly.
+    [InlineData(
+        "q /T gs 90 0 0 90 0 0 cm /I Do Q /X Do 30 0 0 30 0 0 cm /J Do",
+        "/X Do 30 0 0 30 0 0 cm /J Do"
+    )]
+    public void AFunctionThatFailsLeavesTheRestOfThePageAlone(string contents, string without) {
+        foreach (var program in (string[])
+            ["1 1 copy 2 copy 4 copy 8 copy 16 copy 32 copy 64 copy", "pop pop"]
+        ) {
+            using var page = RenderPage(TintedPage(program, contents));
+            using var expected = RenderPage(TintedPage(program, without));
+
+            Assert.Equal(expected.Pixels, page.Pixels);
+        }
+    }
+
+    /// <summary>The color space C has the function as its tint transform. A red square comes last.</summary>
+    static byte[] TintedPage(string program, string contents) => Pdf(
+        "/MediaBox[0 0 100 100]/Resources<</ColorSpace<</C[/Separation/X/DeviceGray 5 0 R]>>"
+            + "/Font<</F<</Type/Font/Subtype/Type1/BaseFont/Courier>>>>"
+            + "/Shading<</S 6 0 R>>/Pattern<</P<</PatternType 2/Shading 6 0 R>>>>"
+            + "/ExtGState<</T<</TR 5 0 R>>/B<</SMask<</S/Luminosity/G 7 0 R/BC[0.5]>>>>>>"
+            + "/XObject<</X 8 0 R/I 9 0 R/J 10 0 R>>>>",
+        "4 0 R",
+        Stream("", Bytes($"{contents} 1 0 0 rg 40 0 60 60 re f")),
+        CalculatorFunction(program),
+        Bytes("<</ShadingType 2/ColorSpace/DeviceGray/Coords[0 0 100 0]/Extend[true true]/Function 5 0 R>>"),
+        Stream(
+            "/Type/XObject/Subtype/Form/BBox[0 0 100 100]/Group<</S/Transparency/CS[/Separation/X/DeviceGray 5 0 R]>>",
+            []
+        ),
+        Stream(
+            "/Type/XObject/Subtype/Form/BBox[5 5 35 35]/Group<</S/Transparency/CS/DeviceRGB>>",
+            Bytes("0 0 1 rg 0 0 50 50 re f")
+        ),
+        Stream(
+            "/Type/XObject/Subtype/Image/Width 1/Height 1/ColorSpace/DeviceGray/BitsPerComponent 8",
+            [128]
+        ),
+        // Not scaled up, so it does not choose how it is drawn itself.
+        Stream(
+            "/Type/XObject/Subtype/Image/Width 40/Height 40/ColorSpace/DeviceGray/BitsPerComponent 8",
+            [.. Enumerable.Range(0, 1600).Select(i => (byte)(i * 37))]
+        )
+    );
+
+    static byte[] CalculatorFunction(string program) =>
+        Stream("/FunctionType 4/Domain[0 1]/Range[0 1]", Bytes($"{{ {program} }}"));
+
+    static float[] Evaluate(string program) {
+        using var document = Loader.LoadPDF(Pdf("", "null", CalculatorFunction(program)));
+        var function = document.Document.GetObjectFromPool(new COSObjectKey(4, 0));
+        return PDFunction.Create(function).Eval([1]);
+    }
 
     // A seac adds two other glyphs of the font to a glyph.
     [Theory]

@@ -81,9 +81,10 @@ public class PageDrawer : PDFGraphicsStreamEngine {
 
     int openTilingCells;
 
-    // Stands for a tiling pattern that is over a limit. An exception would leave out more than
-    // the pattern, such as the stroke of a filled path, or the place of the text after it.
-    static readonly IPaint LeftOutPattern = DrawingHelpers.ColorFromComponents(0, 0, 0, 0);
+    // Stands for a tiling pattern that is over a limit, or a color whose function fails. An exception
+    // would leave out more than the paint, such as the stroke of a filled path, or the place of the
+    // text after it.
+    static readonly IPaint LeftOutPaint = DrawingHelpers.ColorFromComponents(0, 0, 0, 0);
 
     int nestedHiddenOCGCount = default;
 
@@ -223,7 +224,13 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                 return DrawingHelpers.ColorFromComponents(0, 0, 0, 0);
             } else {
                 if (colorSpace is not PDPattern) {
-                    var rgb = colorSpace.ToRGB(color.Components);
+                    float[] rgb;
+                    try {
+                        rgb = colorSpace.ToRGB(color.Components);
+                    } catch (IOException e) when (e is not PageLimitException) {
+                        LOG.LogWarning(e, "Color is left out: {Message}", e.Message);
+                        return LeftOutPaint;
+                    }
                     return DrawingHelpers.ColorFromFractions(
                         ClampColor(rgb[0]),
                         ClampColor(rgb[1]),
@@ -240,14 +247,14 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                                     (PDColorSpace)null,
                                     (PDColor)null,
                                     this.xform
-                                ) ?? LeftOutPattern;
+                                ) ?? LeftOutPaint;
                         } else {
                             return this.tilingPaintFactory.Create(
                                     tilingPattern,
                                     patternSpace.UnderlyingColorSpace,
                                     color,
                                     this.xform
-                                ) ?? LeftOutPattern;
+                                ) ?? LeftOutPaint;
                         }
                     } else {
                         var shadingPattern = (PDShadingPattern)pattern;
@@ -781,7 +788,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         if (pdImage.IsStencil) {
             if (graphicsState.NonStrokingColor.ColorSpace is PDPattern) {
                 var paint = GetPaint(graphicsState.NonStrokingColor);
-                if (ReferenceEquals(paint, LeftOutPattern)) {
+                if (ReferenceEquals(paint, LeftOutPaint)) {
                     // The mask below replaces the alpha of the paint, which would make it black.
                     SetRenderingHints();
                     return;
@@ -951,7 +958,13 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         } else {
             var transfer = GraphicsState.Transfer;
             if (transfer is COSArray || transfer is COSDictionary) {
-                image = ApplyTransferFunction(image, transfer);
+                try {
+                    image = ApplyTransferFunction(image, transfer);
+                } catch (IOException) {
+                    // Those that DrawImage set for this image.
+                    SetRenderingHints();
+                    throw;
+                }
             }
             var imageTransformMatrix = new Matrix(imageTransform);
             var graphicsTransformMatrix = new Matrix(originalTransform);
@@ -1434,8 +1447,13 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                 g = new GroupGraphics(this.image, g);
             }
             if (isSoftMask && backdropColor != null) {
-                g.Background = DrawingHelpers.ColorFromRgb(backdropColor.ToRGB());
-                g.ClearRect(0, 0, this.width, this.height);
+                try {
+                    g.Background = DrawingHelpers.ColorFromRgb(backdropColor.ToRGB());
+                    g.ClearRect(0, 0, this.width, this.height);
+                } catch (IOException e) when (e is not PageLimitException) {
+                    // As in SoftMask, which keeps its default too.
+                    LOG.LogWarning(e, "Backdrop of a soft mask is left out: {Message}", e.Message);
+                }
             }
             g.Translate(0, DrawingHelpers.GetImageHeight(this.image));
             g.Scale(1, -1);

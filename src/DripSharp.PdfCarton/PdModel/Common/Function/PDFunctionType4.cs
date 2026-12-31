@@ -5,7 +5,7 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
-using System;
+using System.IO;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 using DripSharp.Runtime;
@@ -41,7 +41,7 @@ public class PDFunctionType4 : PDFunction {
         var numberOfOutputValues = NumberOfOutputParameters;
         var numberOfActualOutputValues = context.Stack.Count;
         if (numberOfActualOutputValues < numberOfOutputValues) {
-            throw new InvalidOperationException(
+            throw new IOException(
                 $"The type 4 function returned {numberOfActualOutputValues} values but the Range entry indicates that {numberOfOutputValues} values be returned."
             );
         }

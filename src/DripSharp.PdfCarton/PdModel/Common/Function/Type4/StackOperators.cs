@@ -5,7 +5,7 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
-using System;
+using System.IO;
 
 namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 
@@ -44,7 +44,7 @@ class StackOperators {
             var stack = context.Stack;
             var n = stack.Pop().ToInt32();
             if (n < 0) {
-                throw new ArgumentException($"rangecheck: {n}");
+                throw new IOException($"rangecheck: {n}");
             }
             stack.Push(stack.FromTop(n));
         }
@@ -66,7 +66,7 @@ class StackOperators {
                 return;
             }
             if (n < 0) {
-                throw new ArgumentException($"rangecheck: {n}");
+                throw new IOException($"rangecheck: {n}");
             }
             stack.Roll(n, j);
         }

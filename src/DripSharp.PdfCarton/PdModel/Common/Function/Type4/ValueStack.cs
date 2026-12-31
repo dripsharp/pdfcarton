@@ -4,12 +4,16 @@
 #nullable enable
 
 using System;
+using System.IO;
 
 namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 
 /// <summary>The operand stack of a calculator function.</summary>
 sealed class ValueStack {
-    StackValue[] values = new StackValue[16];
+    // What the PDF specification gives a calculator function.
+    const int MaxValues = 100;
+
+    readonly StackValue[] values = new StackValue[MaxValues];
     int count;
 
     public int Count => this.count;
@@ -17,9 +21,7 @@ sealed class ValueStack {
     public bool IsEmpty => this.count == 0;
 
     public void Push(StackValue value) {
-        if (this.count == this.values.Length) {
-            Array.Resize(ref this.values, this.count * 2);
-        }
+        RequireRoom(1);
         this.values[this.count++] = value;
     }
 
@@ -39,10 +41,9 @@ sealed class ValueStack {
     /// <summary>Pushes a copy of the top values.</summary>
     public void Copy(int number) {
         Require(number);
-        var start = this.count - number;
-        for (var i = 0; i < number; i++) {
-            Push(this.values[start + i]);
-        }
+        RequireRoom(number);
+        Array.Copy(this.values, this.count - number, this.values, this.count, number);
+        this.count += number;
     }
 
     /// <summary>
@@ -69,7 +70,17 @@ sealed class ValueStack {
 
     void Require(long number) {
         if (number > this.count) {
-            throw new InvalidOperationException("Stack is empty.");
+            throw new IOException(
+                $"The calculator function needs {number} values on its stack, which has {this.count}."
+            );
+        }
+    }
+
+    void RequireRoom(int number) {
+        if (number > MaxValues - this.count) {
+            throw new LimitExceededException(
+                $"The stack of the calculator function holds more than {MaxValues} values."
+            );
         }
     }
 }
