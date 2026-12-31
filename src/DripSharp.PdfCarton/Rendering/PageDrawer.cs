@@ -1412,7 +1412,7 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         } else {
             try {
                 graphics.DrawImage(image, default, (object)null);
-            } catch (SystemException ie) {
+            } catch (SystemException ie) when (ExceptionFilters.CanHandle(ie)) {
                 LOG.LogError(
                     ie,
                     "Exception drawing image, see JDK-6689349, try rendering into a BufferedImage instead"

@@ -552,7 +552,7 @@ namespace CoreJ2K.j2k.fileformat.metadata
             {
                 return Data != null ? Encoding.UTF8.GetString(Data) : null;
             }
-            catch
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 return null;
             }
@@ -603,7 +603,7 @@ namespace CoreJ2K.j2k.fileformat.metadata
                 {
                     return Encoding.UTF8.GetString(RawData);
                 }
-                catch
+                catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
                 {
                     return null;
                 }
@@ -658,7 +658,7 @@ namespace CoreJ2K.j2k.fileformat.metadata
                 {
                     return Encoding.UTF8.GetString(RawData);
                 }
-                catch
+                catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
                 {
                     return null;
                 }
@@ -694,7 +694,7 @@ namespace CoreJ2K.j2k.fileformat.metadata
         {
             if (!string.IsNullOrEmpty(Text)) return Text;
             if (RawData == null) return null;
-            try { return Encoding.UTF8.GetString(RawData); } catch { return null; }
+            try { return Encoding.UTF8.GetString(RawData); } catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e)) { return null; }
         }
 
         public override string ToString()

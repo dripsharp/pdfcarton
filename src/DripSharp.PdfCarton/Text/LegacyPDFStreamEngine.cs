@@ -163,7 +163,7 @@ public class LegacyPDFStreamEngine : PDFStreamEngine {
         float spaceWidthText = 0;
         try {
             spaceWidthText = font.SpaceWidth * glyphSpaceToTextSpaceFactor;
-        } catch (Exception exception) when (exception is not TypeInitializationException) {
+        } catch (Exception exception) when (ExceptionFilters.CanHandle(exception)) {
             LOG.LogWarning(exception, "{Exception}", exception);
         }
         if (JavaCompat.CompareFloat(spaceWidthText, 0) == 0) {

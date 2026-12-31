@@ -2151,7 +2151,7 @@ namespace CoreJ2K
                 var imgType = Encoding.UTF8.GetString(bytes, 0, 2);
                 return imgType;
             }
-            catch
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 return null;
             }

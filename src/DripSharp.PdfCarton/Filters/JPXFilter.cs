@@ -84,7 +84,7 @@ public sealed class JPXFilter : Filter {
                 Bitmap image;
                 try {
                     image = reader.Read(0, irp);
-                } catch (Exception e) when (e is not TypeInitializationException) {
+                } catch (Exception e) when (ExceptionFilters.CanHandle(e)) {
                     throw new IOException("Could not read JPEG 2000 (JPX) image", e);
                 }
                 var parameters = result.Parameters;

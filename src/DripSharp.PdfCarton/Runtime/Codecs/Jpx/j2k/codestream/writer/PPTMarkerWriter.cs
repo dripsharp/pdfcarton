@@ -72,7 +72,7 @@ namespace CoreJ2K.j2k.codestream.writer
                     }
                 }
             }
-            catch (Exception e)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 throw new InvalidOperationException($"Error writing PPT marker: {e.Message}", e);
             }

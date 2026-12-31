@@ -229,8 +229,7 @@ namespace CoreJ2K.j2k.util
         /// thrown.
         /// 
         /// </summary>
-        /// <exception cref="IOException">If the maximum cache size is reached or if not
-        /// enough memory is available to grow the buffer.
+        /// <exception cref="IOException">If the maximum cache size is reached.
         /// 
         /// </exception>
         private void growBuffer()
@@ -245,14 +244,7 @@ namespace CoreJ2K.j2k.util
             {
                 throw new System.IO.IOException($"Reached maximum cache size ({maxsize})");
             }
-            try
-            {
-                newbuf = new byte[buf.Length + inc];
-            }
-            catch (OutOfMemoryException)
-            {
-                throw new System.IO.IOException("Out of memory to cache input data");
-            }
+            newbuf = new byte[buf.Length + inc];
             Array.Copy(buf, 0, newbuf, 0, len);
             buf = newbuf;
         }
@@ -265,8 +257,7 @@ namespace CoreJ2K.j2k.util
         /// is reached.
         /// 
         /// </summary>
-        /// <exception cref="IOException">An I/O error occurred, out of meory to grow
-        /// cache or maximum cache size reached.
+        /// <exception cref="IOException">An I/O error occurred or maximum cache size reached.
         /// 
         /// </exception>
         private void readInput()

@@ -382,7 +382,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 
                 inStream.seek(savedPos);
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Could not validate codestream markers: {e.Message}");
@@ -716,7 +716,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                     currentPos += boxLen;
                 }
             }
-            catch (Exception e) when (e is not OutOfMemoryException and not ChannelDefinitionException)
+            catch (Exception e) when (e is not ChannelDefinitionException && global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 // Don't fail the whole operation if we can't read metadata
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
@@ -859,7 +859,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Channel Definition Box: {nDef} channels{alphaInfo}");
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Channel Definition Box: {e.Message}");
@@ -935,7 +935,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 inStream.readFully(data, 0, dataLength);
 
                 string? text = null;
-                try { text = Encoding.UTF8.GetString(data); } catch (Exception e) when (e is not OutOfMemoryException) { /* leave as binary */ }
+                try { text = Encoding.UTF8.GetString(data); } catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e)) { /* leave as binary */ }
 
                 Metadata.IntellectualPropertyBoxes.Add(new IntellectualPropertyBox
                 {
@@ -946,7 +946,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found JP2 Intellectual Property (jp2i) box ({dataLength} bytes)");
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading JP2 Intellectual Property (jp2i) box: {e.Message}");
@@ -976,7 +976,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found XML box ({dataLength} bytes)");
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading XML box: {e.Message}");
@@ -1008,7 +1008,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found UUID box: {uuid} ({dataLength} bytes)");
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading UUID box: {e.Message}");
@@ -1095,7 +1095,7 @@ namespace CoreJ2K.j2k.fileformat.reader
 
                 Metadata.UuidInfo = uuidInfo;
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading UUID Info box: {e.Message}");
@@ -1157,7 +1157,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Reader Requirements: {numStdFeatures} standard feature(s), {numVendorFeatures} vendor feature(s)");
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Reader Requirements box: {e.Message}");
@@ -1191,7 +1191,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                     FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                         $"Found Intellectual Property Rights (JPR) box ({dataLength} bytes): {jprText.Substring(0, Math.Min(50, jprText.Length))}...");
                 }
-                catch (Exception e) when (e is not OutOfMemoryException)
+                catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
                 {
                     // If not valid UTF-8, store as binary
                     Metadata.IntellectualPropertyRights.Add(new JprBox { RawData = jprBytes });
@@ -1200,7 +1200,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                         $"Found Intellectual Property Rights (JPR) box ({dataLength} bytes, binary data)");
                 }
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Intellectual Property Rights (JPR) box: {e.Message}");
@@ -1234,7 +1234,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                     FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                         $"Found Label (LBL) box ({dataLength} bytes): {labelText.Substring(0, Math.Min(50, labelText.Length))}...");
                 }
-                catch (Exception e) when (e is not OutOfMemoryException)
+                catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
                 {
                     // If not valid UTF-8, store as binary
                     Metadata.Labels.Add(new LabelBox { RawData = labelBytes });
@@ -1243,7 +1243,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                         $"Found Label (LBL) box ({dataLength} bytes, binary data)");
                 }
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Label (LBL) box: {e.Message}");
@@ -1281,7 +1281,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                     $"Found Association (asoc) box: {asoc.Children.Count} child box(es)" +
                     (asoc.NumberList != null ? $", {asoc.NumberList.Entries.Count} entity ref(s)" : ""));
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Association (asoc) box: {e.Message}");
@@ -1301,7 +1301,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Data Reference (dtbl) box: {Metadata.DataReference.Entries.Count} URL(s)");
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Data Reference (dtbl) box: {e.Message}");
@@ -1322,7 +1322,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Fragment Table (ftbl) box: {ftbl.FragmentList?.Fragments.Count ?? 0} fragment(s)");
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Fragment Table (ftbl) box: {e.Message}");
@@ -1343,7 +1343,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Cross Reference (cref) box: {cref.FragmentList?.Fragments.Count ?? 0} fragment(s)");
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Cross Reference (cref) box: {e.Message}");
@@ -1364,7 +1364,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Codestream Header (jpch) box: {jpch.Children.Count} child box(es)");
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Codestream Header (jpch) box: {e.Message}");
@@ -1385,7 +1385,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Compositing Layer Header (jplh) box: {jplh.Children.Count} child box(es)");
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Compositing Layer Header (jplh) box: {e.Message}");
@@ -1475,7 +1475,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Palette Box: {numEntries} entries, {numColumns} columns");
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Palette Box: {e.Message}");
@@ -1532,7 +1532,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Component Mapping Box: {numChannels} channels{paletteInfo}");
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error reading Component Mapping Box: {e.Message}");

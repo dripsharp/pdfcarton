@@ -128,7 +128,7 @@ namespace CoreJ2K.j2k
             {
                 ms = (ModuleSpec)MemberwiseClone();
             }
-            catch (Exception)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 throw new InvalidOperationException("Error when cloning ModuleSpec instance");
             }

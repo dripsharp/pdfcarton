@@ -112,7 +112,7 @@ namespace CoreJ2K.j2k.codestream
                 errors.Add($"Invalid marker segment length or position: {ex.Message}");
                 return false;
             }
-            catch (Exception ex)
+            catch (Exception ex) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(ex))
             {
                 errors.Add($"Exception during validation: {ex.Message}");
                 return false;
@@ -1259,7 +1259,7 @@ namespace CoreJ2K.j2k.codestream
                 info.Add($"Skipped unknown marker ({length} bytes)");
                 return true;
             }
-            catch (Exception)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 errors.Add($"Failed to skip unknown marker at position {pos - 2}");
                 return false;

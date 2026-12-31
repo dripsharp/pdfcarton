@@ -64,7 +64,7 @@ namespace CoreJ2K.j2k.decoder
                 {
                     decSpec2 = (DecoderSpecs)Clone();
                 }
-                catch (Exception)
+                catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
                 {
                     throw new InvalidOperationException("Cannot clone the DecoderSpecs instance");
                 }

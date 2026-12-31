@@ -172,7 +172,7 @@ namespace CoreJ2K.j2k.codestream
                     {
                         ms = (SIZ)Clone();
                     }
-                    catch (Exception)
+                    catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
                     {
                         throw new InvalidOperationException("Cannot clone SIZ marker segment");
                     }
@@ -354,7 +354,7 @@ namespace CoreJ2K.j2k.codestream
                     {
                         ms = (COD)Clone();
                     }
-                    catch (Exception)
+                    catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
                     {
                         throw new InvalidOperationException("Cannot clone SIZ marker segment");
                     }
@@ -1199,7 +1199,7 @@ namespace CoreJ2K.j2k.codestream
             {
                 nhi = (HeaderInfo)Clone();
             }
-            catch (Exception)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 throw new InvalidOperationException("Cannot clone HeaderInfo instance");
             }

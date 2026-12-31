@@ -61,7 +61,7 @@ namespace CoreJ2K.j2k.fileformat.metadata
                 {
                     return Encoding.UTF8.GetString(Data);
                 }
-                catch
+                catch (System.Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
                 {
                     return null;
                 }

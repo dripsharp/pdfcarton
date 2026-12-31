@@ -106,6 +106,7 @@ A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge i
 - Preflight reports at most `PreflightConfiguration.MaxErrors` errors, 10,000 by default. If there are more, the last one says so, and the pages that are left are not checked. PDFBox looks at the limit only after each page. Fields that share their kids are checked once.
 - The messages of preflight name a wrong dictionary, array or stream by its type, with its object number if it has one, or by its place in the file. PDFBox puts the text of the object and of all that it refers to in the message, cut to 400 characters.
 - A file that nests too deeply, or without end, throws an `InsufficientExecutionStackException`. A stack overflow would end the whole process. Tiling patterns painted with each other are left out after 8 levels instead.
+- If memory runs out while rendering a page or extracting its text, the caller gets the `OutOfMemoryException`. Unlike with a limit, the rest of the page is not drawn.
 
 Streams can be kept in a scratch file instead of in memory, with `MemoryUsageSetting.SetupTempFileOnly` or `SetupMixed`. Only the document that made the file can open it, and it goes away with the process, also if the document is never disposed. On Linux and macOS, it is not listed in its folder while it is in use. Its size has no limit unless you pass one.
 

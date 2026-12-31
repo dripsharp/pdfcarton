@@ -4398,8 +4398,7 @@ public sealed class HostileFileTests : IDisposable {
         using var budget = PageBudget.Begin();
         Thread.Sleep(100);
 
-        var error = Assert.ThrowsAny<IOException>(() => DecodeJbig2(data));
-        Assert.IsType<PageLimitException>(error.InnerException);
+        Assert.Throws<PageLimitException>(() => DecodeJbig2(data));
     }
 
     [Fact]
@@ -4411,8 +4410,7 @@ public sealed class HostileFileTests : IDisposable {
         using var document = Load(Jbig2Page(data));
         var image = Jbig2Image(document);
         PdfCartonSettings.MaxPageTime = TimeSpan.FromMilliseconds(1);
-        var error = Assert.ThrowsAny<IOException>(() => image.Image);
-        Assert.IsType<PageLimitException>(error.InnerException);
+        Assert.Throws<PageLimitException>(() => image.Image);
 
         // The time is not that of a page any more, and nothing was kept of the first try.
         PageBudget.Check();

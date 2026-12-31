@@ -44,7 +44,7 @@ namespace CoreJ2K.Util
                 _fileInfo.Delete();
                 return true;
             }
-            catch (Exception)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 return false;
             }

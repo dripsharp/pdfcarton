@@ -339,7 +339,7 @@ public abstract class PDFont : ICOSObjectable, IPDFontLike {
                             this.fontWidthOfSpace = AverageFontWidth;
                         }
                     }
-                } catch (Exception e) when (e is not TypeInitializationException) {
+                } catch (Exception e) when (ExceptionFilters.CanHandle(e)) {
                     LOG.LogError(
                         e,
                         "Can't determine the width of the space character for font {Name}, assuming 250",

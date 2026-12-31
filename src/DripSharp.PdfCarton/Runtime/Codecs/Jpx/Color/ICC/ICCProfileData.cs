@@ -82,7 +82,7 @@ namespace CoreJ2K.Color.ICC
 
                 IsValid = true;
             }
-            catch
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 IsValid = false;
             }

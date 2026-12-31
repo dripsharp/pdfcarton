@@ -8,7 +8,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.Runtime;
 using Microsoft.Extensions.Logging;
@@ -166,7 +168,11 @@ public class PDNumberTreeNode : ICOSObjectable {
                 JavaCompat.ClassGetDeclaredConstructor(this.valueType, ((object)@base).GetType()),
                 @base
             );
-        } catch (Exception t) when (t is not TypeInitializationException) {
+        } catch (TargetInvocationException t)
+            when (t.InnerException is { } cause && !ExceptionFilters.CanHandle(cause)) {
+            ExceptionDispatchInfo.Capture(t.InnerException).Throw();
+            throw;
+        } catch (Exception t) when (ExceptionFilters.CanHandle(t)) {
             throw new IOException(
                 $"Error while trying to create value in number tree:{t.Message}",
                 t

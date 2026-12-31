@@ -179,7 +179,7 @@ namespace CoreJ2K.j2k.fileformat.writer
 
                 fi.Close();
             }
-            catch (Exception e)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 throw new InvalidOperationException(
                     $"Error while writing JP2 file format(2): {e.Message}\n{e.StackTrace}");
@@ -321,7 +321,7 @@ namespace CoreJ2K.j2k.fileformat.writer
 
                 return boxLength;
             }
-            catch (Exception e)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 throw new InvalidOperationException($"Error writing XML box: {e.Message}");
             }
@@ -356,7 +356,7 @@ namespace CoreJ2K.j2k.fileformat.writer
 
                 return boxLength;
             }
-            catch (Exception e)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 throw new InvalidOperationException($"Error writing UUID box: {e.Message}");
             }
@@ -404,7 +404,7 @@ namespace CoreJ2K.j2k.fileformat.writer
 
                 return boxLength;
             }
-            catch (Exception e)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 throw new InvalidOperationException($"Error writing Intellectual Property Rights (JPR) box: {e.Message}");
             }
@@ -452,7 +452,7 @@ namespace CoreJ2K.j2k.fileformat.writer
 
                 return boxLength;
             }
-            catch (Exception e)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 throw new InvalidOperationException($"Error writing Label (LBL) box: {e.Message}");
             }
@@ -531,7 +531,7 @@ namespace CoreJ2K.j2k.fileformat.writer
 
                 return boxLength;
             }
-            catch (Exception e)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 throw new InvalidOperationException($"Error writing UUID Info box: {e.Message}");
             }

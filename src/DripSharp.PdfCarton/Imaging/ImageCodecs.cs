@@ -36,7 +36,7 @@ static class ImageCodecs {
                     : throw new IOException($"Unsupported internal image codec `{formatName}`.");
         } catch (IOException) {
             throw;
-        } catch (Exception error) {
+        } catch (Exception error) when (ExceptionFilters.CanHandle(error)) {
             throw new IOException($"Unable to decode {formatName} image data.", error);
         }
     }
@@ -72,7 +72,7 @@ static class ImageCodecs {
             return new SKSizeI(header.ImgWidth, header.ImgHeight);
         } catch (IOException) {
             throw;
-        } catch (Exception error) {
+        } catch (Exception error) when (ExceptionFilters.CanHandle(error)) {
             throw new IOException($"Unable to decode {formatName} image data.", error);
         }
     }

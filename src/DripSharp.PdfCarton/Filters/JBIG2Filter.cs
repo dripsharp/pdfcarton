@@ -72,7 +72,7 @@ sealed class JBIG2Filter : Filter {
                 Bitmap image;
                 try {
                     image = reader.Read(0, irp);
-                } catch (Exception e) when (e is not TypeInitializationException) {
+                } catch (Exception e) when (ExceptionFilters.CanHandle(e)) {
                     throw new IOException("Could not read JBIG2 image", e);
                 }
                 if (DrawingHelpers.GetColorModel(image).PixelSize != bits) {

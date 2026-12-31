@@ -2248,7 +2248,7 @@ namespace CoreJ2K.j2k.codestream.reader
                 
                 return tlm;
             }
-            catch (Exception e)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
                     $"Error parsing TLM marker: {e.Message}");
@@ -2317,7 +2317,7 @@ namespace CoreJ2K.j2k.codestream.reader
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"PLT marker read for tile {currentTileIndex}: {pltData.GetPacketCount(currentTileIndex)} packet lengths");
             }
-            catch (Exception e)
+            catch (Exception e) when (global::DripSharp.PdfCarton.ExceptionFilters.CanHandle(e))
             {
                 // Fall back to skipping if reading fails
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
