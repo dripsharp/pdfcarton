@@ -84,6 +84,13 @@ public class PDSignature : ICOSObjectable {
         set => this.dictionary.SetDate(COSName.M, value);
     }
 
+    /// <summary>
+    /// The offsets and lengths of the signed parts of the file, or an empty array if there is no
+    /// <c>/ByteRange</c>. They come from the file and are not compared with its length here.
+    /// </summary>
+    /// <exception cref="IOException">
+    /// When read, if a value is not an integer from 0 to <see cref="int.MaxValue"/>.
+    /// </exception>
     public virtual int[] ByteRange {
         get {
             var byteRange = this.dictionary.GetCOSArray(COSName.Byterange);
@@ -92,7 +99,15 @@ public class PDSignature : ICOSObjectable {
             }
             var ary = new int[byteRange.Count];
             for (int i = 0; i < ary.Length; ++i) {
-                ary[i] = byteRange.GetInt(i);
+                if (!(byteRange.Get(i) is COSInteger number)
+                    || number.LongValue < 0
+                    || number.LongValue > int.MaxValue
+                ) {
+                    throw new IOException(
+                        $"Invalid signature /ByteRange: value {i} is not an integer from 0 to {int.MaxValue}"
+                    );
+                }
+                ary[i] = number.IntValue;
             }
             return ary;
         }
@@ -123,15 +138,48 @@ public class PDSignature : ICOSObjectable {
         }
     }
 
-    public virtual byte[] GetContents(Stream pdfFile) {
+    // The two signed parts around /Contents, which must lie within the file. A stream that cannot
+    // seek has no known length: COSFilterInputStream then fails where the data ends.
+    int[] GetCheckedByteRange(long fileLength) {
         var byteRange = ByteRange;
+        if (byteRange.Length != 4) {
+            throw new IOException($"Invalid signature /ByteRange: {byteRange.Length} values instead of 4");
+        }
+        // The delimiters of /Contents need two bytes.
+        if (byteRange[2] - ((long)byteRange[0] + byteRange[1]) < 2) {
+            throw new IOException(
+                $"Invalid signature /ByteRange: no room for /Contents in {JavaCompat.ArrayToString(byteRange)}"
+            );
+        }
+        if ((long)byteRange[2] + byteRange[3] > fileLength) {
+            throw new IOException(
+                $"Invalid signature /ByteRange: {JavaCompat.ArrayToString(byteRange)} ends after the file, which has {fileLength} bytes"
+            );
+        }
+        return byteRange;
+    }
+
+    static long LengthToRead(Stream pdfFile) =>
+        pdfFile.CanSeek ? pdfFile.Length - pdfFile.Position : long.MaxValue;
+
+    /// <summary>The signature between the two parts that <see cref="ByteRange"/> gives.</summary>
+    /// <exception cref="IOException">
+    /// If <c>/ByteRange</c> is missing or invalid, or lies outside the file. If the stream cannot
+    /// seek, the end of the second part is not checked.
+    /// </exception>
+    public virtual byte[] GetContents(Stream pdfFile) {
+        var byteRange = GetCheckedByteRange(LengthToRead(pdfFile));
         var begin = byteRange[0] + byteRange[1] + 1;
         var len = byteRange[2] - begin;
         return GetConvertedContents(new COSFilterInputStream(pdfFile, new int[] { begin, len }));
     }
 
+    /// <summary>The signature between the two parts that <see cref="ByteRange"/> gives.</summary>
+    /// <exception cref="IOException">
+    /// If <c>/ByteRange</c> is missing or invalid, or lies outside the file.
+    /// </exception>
     public virtual byte[] GetContents(byte[] pdfFile) {
-        var byteRange = ByteRange;
+        var byteRange = GetCheckedByteRange(pdfFile.Length);
         var begin = byteRange[0] + byteRange[1] + 1;
         var len = byteRange[2] - begin - 1;
         return GetConvertedContents(JavaCompat.NewMemoryStream(pdfFile, begin, len));
@@ -164,14 +212,24 @@ public class PDSignature : ICOSObjectable {
             .GetBytes();
     }
 
+    /// <summary>
+    /// The two parts of the file that <see cref="ByteRange"/> gives. They need not cover all of the
+    /// file around the signature: a verifier must check that itself.
+    /// </summary>
+    /// <exception cref="IOException">
+    /// If <c>/ByteRange</c> is missing or invalid, or lies outside the file.
+    /// </exception>
     public virtual byte[] GetSignedContent(Stream pdfFile) {
-        using (var fis = new COSFilterInputStream(pdfFile, ByteRange)) {
+        var byteRange = GetCheckedByteRange(LengthToRead(pdfFile));
+        using (var fis = new COSFilterInputStream(pdfFile, byteRange)) {
             return fis.ToByteArray();
         }
     }
 
+    /// <inheritdoc cref="GetSignedContent(Stream)"/>
     public virtual byte[] GetSignedContent(byte[] pdfFile) {
-        using (var fis = new COSFilterInputStream(pdfFile, ByteRange)) {
+        var byteRange = GetCheckedByteRange(pdfFile.Length);
+        using (var fis = new COSFilterInputStream(pdfFile, byteRange)) {
             return fis.ToByteArray();
         }
     }

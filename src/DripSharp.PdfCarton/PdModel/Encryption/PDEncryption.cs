@@ -52,7 +52,11 @@ public class PDEncryption : ICOSObjectable {
         set => this.securityHandler = value;
     }
 
-    public virtual bool HasSecurityHandler => this.securityHandler == null;
+    /// <summary>
+    /// Whether a security handler is set, so that <see cref="SecurityHandler"/> can be read.
+    /// Java PDFBox returns the opposite.
+    /// </summary>
+    public virtual bool HasSecurityHandler => this.securityHandler != null;
 
     public virtual COSDictionary COSObject => this.dictionary;
 

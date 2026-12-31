@@ -139,7 +139,15 @@ public class FilterInputStream : InputStream {
             @in.Position = Math.Min(@in.Length, original + count);
             return @in.Position - original;
         }
-        return base.Skip(count);
+        // Not base.Skip, which would call the Read of a derived class, as if it returned the bytes.
+        if (@in is InputStream java) {
+            return java.Skip(count);
+        }
+        var skipped = 0L;
+        while (skipped < count && @in.ReadByte() >= 0) {
+            skipped++;
+        }
+        return skipped;
     }
 
     protected override void Dispose(bool disposing) {
