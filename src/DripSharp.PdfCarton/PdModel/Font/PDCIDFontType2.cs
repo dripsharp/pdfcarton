@@ -79,7 +79,7 @@ public class PDCIDFontType2 : PDCIDFont {
                     var ttfParser = GetParser(view, true);
                     ttfFont = ttfParser.Parse(view);
                     ttfFont.Dispose();
-                } catch (IOException e) {
+                } catch (IOException e) when (e is not PageLimitException) {
                     fontIsDamaged = true;
                     LOG.LogWarning(e, "Could not read embedded OTF for font {BaseFont}", BaseFont);
                 }

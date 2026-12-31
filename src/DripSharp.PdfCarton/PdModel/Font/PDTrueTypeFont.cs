@@ -81,7 +81,7 @@ public class PDTrueTypeFont : PDSimpleFont, IPDVectorFont {
                     var ttfParser = GetParser(view, true);
                     ttfFont = ttfParser.Parse(view);
                     ttfFont.Dispose();
-                } catch (IOException e) {
+                } catch (IOException e) when (e is not PageLimitException) {
                     LOG.LogWarning(e, "Could not read embedded TTF for font {BaseFont}", BaseFont);
                     fontIsDamaged = true;
                     IOUtils.CloseQuietly(view);

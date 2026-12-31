@@ -596,6 +596,29 @@ public sealed class HostileFileTests : IDisposable {
         Assert.Throws<PageLimitException>(PageBudget.Check);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AFontIsNotReplacedBecauseTheTimeOfThePageIsUp(bool simple) {
+        var font = TrueTypeFont(100, Cmap(1, true, CmapGroups(12, (0, 99, 0))));
+        using var document = Load(TrueTypePage(font, "0041", 10, simple, ""));
+        var resources = document.GetPage(0).Resources;
+        var name = COSName.GetPDFName("F");
+        // If the font were replaced, the mapper must not be used for the first time after the time is up.
+        _ = FontMappers.Instance;
+
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromMilliseconds(1);
+        using (PageBudget.Begin()) {
+            Thread.Sleep(100);
+            Assert.Throws<PageLimitException>(() => resources.GetFont(name));
+        }
+        PdfCartonSettings.MaxPageTime = PdfCartonSettings.DefaultMaxPageTime;
+
+        var loaded = resources.GetFont(name);
+        Assert.True(loaded.IsEmbedded);
+        Assert.False(loaded.IsDamaged);
+    }
+
     [Fact]
     public void ACmapMapsNoMoreCodesThanUnicodeHas() {
         // 17 times 65535 codes is just below the limit.
