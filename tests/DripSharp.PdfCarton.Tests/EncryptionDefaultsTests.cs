@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 using System.Security.Cryptography.Pkcs;
+using System.Text;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdfWriter.Compress;
 using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.PdModel.Encryption;
 using DripSharp.Runtime;
 using Xunit;
@@ -114,11 +116,44 @@ public sealed class EncryptionDefaultsTests {
         Assert.Equal(Title, forRecipient.DocumentInformation.Title);
     }
 
+    // Protect keeps the /Encrypt dictionary of a loaded file, with entries that the new
+    // protection does not write. "test1" and "test2" are recipients; the files have "test1".
+    [Theory]
+    [InlineData("old-default-certificate.pdf", "test1")]
+    [InlineData("old-default-certificate.pdf", "test2")]
+    [InlineData("old-default-certificate.pdf", null)]
+    [InlineData("old-default-password.pdf", "test1")]
+    [InlineData("old-default-password.pdf", null)]
+    public void AFileWithTheOldDefaultsCanBeProtectedAgain(string fixture, string? recipient) {
+        const string content = "0 0 10 10 re f";
+        byte[] pdf;
+        using (var document = fixture == "old-default-password.pdf"
+            ? Loader.LoadPDF(Fixture(fixture), "owner")
+            : LoadForRecipient(Fixture(fixture))
+        ) {
+            var contents =
+                new PDStream(document, new MemoryStream(Encoding.ASCII.GetBytes(content)));
+            document.GetPage(0).SetContents(contents);
+            document.Protect(
+                recipient == null ? NewPasswordPolicy() : NewCertificatePolicy(recipient)
+            );
+            pdf = Save(document, false);
+        }
+
+        using var loaded =
+            recipient == null ? Loader.LoadPDF(pdf, "user") : LoadForRecipient(pdf, recipient);
+        Assert.Equal((5, 256), (loaded.Encryption.Version, loaded.Encryption.Length));
+        Assert.True(loaded.Encryption.SecurityHandler.IsAES);
+        Assert.Equal(Title, loaded.DocumentInformation.Title);
+        using var reader = new StreamReader(loaded.GetPage(0).GetContents());
+        Assert.Equal(content, reader.ReadToEnd());
+    }
+
     static StandardProtectionPolicy NewPasswordPolicy() =>
         new("owner", "user", new AccessPermission());
 
-    static PublicKeyProtectionPolicy NewCertificatePolicy() {
-        using var certificate = Resource("test1.der");
+    static PublicKeyProtectionPolicy NewCertificatePolicy(string recipient = "test1") {
+        using var certificate = Resource(recipient + ".der");
         var policy = new PublicKeyProtectionPolicy();
         policy.AddRecipient(new PublicKeyRecipient {
             Permission = new AccessPermission(),
@@ -149,9 +184,9 @@ public sealed class EncryptionDefaultsTests {
         return output.ToArray();
     }
 
-    static PDDocument LoadForRecipient(byte[] pdf) {
-        using var keyStore = Resource("test1.pfx");
-        return Loader.LoadPDF(pdf, "test1", keyStore, null);
+    static PDDocument LoadForRecipient(byte[] pdf, string recipient = "test1") {
+        using var keyStore = Resource(recipient + ".pfx");
+        return Loader.LoadPDF(pdf, recipient, keyStore, null);
     }
 
     // The cipher that protects the seed of the file's key, for each recipient.
