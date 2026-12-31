@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Cryptography;
 using DripSharp.PdfCarton.IO;
@@ -1431,11 +1432,12 @@ public class COSParser : BaseParser, ICOSParser {
         if (encryptionDictionary == null) {
             return;
         }
+        X509Certificate2Collection ks = null;
         try {
             this.encryption = new PDEncryption(encryptionDictionary);
             DecryptionMaterial decryptionMaterial;
             if (this.keyStoreInputStream != null) {
-                var ks = CryptoHelpers.CreateKeyStore("PKCS12");
+                ks = CryptoHelpers.CreateKeyStore("PKCS12");
                 CryptoHelpers.LoadKeyStore(
                     ks,
                     this.keyStoreInputStream,
@@ -1461,6 +1463,9 @@ public class COSParser : BaseParser, ICOSParser {
                 e
             );
         } finally {
+            if (ks != null) {
+                CryptoHelpers.DisposeKeyStore(ks);
+            }
             if (this.keyStoreInputStream != null) {
                 IOUtils.CloseQuietly(this.keyStoreInputStream);
             }

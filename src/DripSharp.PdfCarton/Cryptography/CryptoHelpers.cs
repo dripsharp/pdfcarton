@@ -18,6 +18,9 @@ namespace DripSharp.PdfCarton.Cryptography;
 #pragma warning disable CS0618 // SKPath stays mutable while a path is built.
 
 static class CryptoHelpers {
+    // X509KeyStorageFlags.EphemeralKeySet, which .NET Standard 2.0 does not declare.
+    const X509KeyStorageFlags EphemeralKeySet = (X509KeyStorageFlags)32;
+
     public static X509Certificate2Collection CreateKeyStore(string type) {
         JavaCompat.ThrowIfNullOrWhiteSpace(type, nameof(type));
         if (!string.Equals(type, "PKCS12", StringComparison.OrdinalIgnoreCase)
@@ -42,10 +45,35 @@ static class CryptoHelpers {
         var encoded = contents.ToArray();
         var textPassword = password is null ? null : new string(password);
         try {
-            certificates.Import(encoded, textPassword, X509KeyStorageFlags.Exportable);
+            // Without EphemeralKeySet Windows writes each private key to the user profile.
+            try {
+                certificates.Import(
+                    encoded,
+                    textPassword,
+                    X509KeyStorageFlags.Exportable | EphemeralKeySet
+                );
+            } catch (Exception e)
+                when (e
+                        is PlatformNotSupportedException
+                            or ArgumentException
+                            or CryptographicException
+                ) {
+                // macOS and .NET Framework before 4.7.2 refuse the flag, and Windows cannot import
+                // some keys with it, such as RSASSA-PSS keys. The keys can then be on disk until
+                // DisposeKeyStore.
+                certificates.Import(encoded, textPassword, X509KeyStorageFlags.Exportable);
+            }
         } finally {
             Array.Clear(encoded, 0, encoded.Length);
         }
+    }
+
+    public static void DisposeKeyStore(X509Certificate2Collection certificates) {
+        ArgumentNullException.ThrowIfNull(certificates);
+        foreach (var certificate in certificates) {
+            certificate.Dispose();
+        }
+        certificates.Clear();
     }
 
     public static int KeyStoreSize(X509Certificate2Collection certificates) =>
