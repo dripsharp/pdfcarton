@@ -7,16 +7,29 @@
 #nullable disable
 using System.Collections.Generic;
 using System.Text;
+using DripSharp.PdfCarton.IO;
 using DripSharp.Runtime;
+using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class NamingTable : TTFTable {
     public const string TableTag = "name";
 
+    /// <summary>
+    /// Strings that do not overlap take no more bytes than the table. The rest is for fonts where some do.
+    /// </summary>
+    const int MaxStringBytesPerTableByte = 4;
+
+    static readonly ILogger LOG = PdfCartonLogger.For(typeof(NamingTable));
+
     IList<NameRecord> nameRecords = null;
 
-    IDictionary<int, IDictionary<int, IDictionary<int, IDictionary<int, string>>>> lookupTable = null;
+    /// <summary>
+    /// The names by name, platform, encoding and language. Dictionaries inside each other, as in Java,
+    /// take hundreds of bytes for each record that shares none of these.
+    /// </summary>
+    Dictionary<(int, int, int, int), string> lookupTable = null;
 
     string fontFamily;
 
@@ -57,21 +70,42 @@ public class NamingTable : TTFTable {
                 this.nameRecords.Add(nr);
             }
         }
+        // Any number of records can name the same bytes, so these are read once.
+        var strings = new Dictionary<(int, int, int, bool), string>();
+        var bytesLeft = MaxStringBytesPerTableByte * Length;
+        var leftOut = 0;
         foreach (var nr in this.nameRecords) {
             if (nr.StringOffset > Length) {
                 nr.String = (string)null;
                 continue;
             }
-            data.Seek(Offset + unchecked(2L * 3) + numberOfNameRecords * 2L * 6 + nr.StringOffset);
             var charset = GetCharset(nr);
-            var @string = data.ReadString(nr.StringLength, charset);
+            // UTF16 and UTF16BE have the same code page, but only the first looks for a byte order mark.
+            var key = (
+                nr.StringOffset,
+                nr.StringLength,
+                charset.CodePage,
+                ReferenceEquals(charset, JavaStandardCharsets.UTF16)
+            );
+            if (!strings.TryGetValue(key, out var @string)) {
+                if (nr.StringLength > bytesLeft) {
+                    leftOut++;
+                    continue;
+                }
+                bytesLeft -= nr.StringLength;
+                data.Seek(Offset + unchecked(2L * 3) + numberOfNameRecords * 2L * 6 + nr.StringOffset);
+                @string = data.ReadString(nr.StringLength, charset);
+                strings[key] = @string;
+            }
             nr.String = @string;
         }
-        this.lookupTable =
-            JavaCompat.NewJavaDictionary<
-                int,
-                IDictionary<int, IDictionary<int, IDictionary<int, string>>>
-            >(this.nameRecords.Count);
+        if (leftOut > 0) {
+            LOG.LogWarning(
+                "Left out {Count} names of a font because its names overlap too much",
+                leftOut
+            );
+        }
+        this.lookupTable = new Dictionary<(int, int, int, int), string>(this.nameRecords.Count);
         FillLookupTable();
         ReadInterestingStrings();
     }
@@ -109,22 +143,7 @@ public class NamingTable : TTFTable {
 
     void FillLookupTable() {
         foreach (var nr in this.nameRecords) {
-            var platformLookup = JavaCompat.ComputeIfAbsent(
-                this.lookupTable,
-                nr.NameId,
-                (k) => JavaCompat.NewJavaDictionary<int, IDictionary<int, IDictionary<int, string>>>()
-            );
-            var encodingLookup = JavaCompat.ComputeIfAbsent(
-                platformLookup,
-                nr.PlatformId,
-                (k) => JavaCompat.NewJavaDictionary<int, IDictionary<int, string>>()
-            );
-            var languageLookup = JavaCompat.ComputeIfAbsent(
-                encodingLookup,
-                nr.PlatformEncodingId,
-                (k) => JavaCompat.NewJavaDictionary<int, string>(1)
-            );
-            languageLookup[nr.LanguageId] = nr.String;
+            this.lookupTable[(nr.NameId, nr.PlatformId, nr.PlatformEncodingId, nr.LanguageId)] = nr.String;
         }
     }
 
@@ -189,19 +208,13 @@ public class NamingTable : TTFTable {
     }
 
     public virtual string GetName(int nameId, int platformId, int encodingId, int languageId) {
-        var platforms = JavaCompat.MapGet(this.lookupTable, nameId);
-        if (platforms == null) {
-            return null;
-        }
-        var encodings = JavaCompat.MapGet(platforms, platformId);
-        if (encodings == null) {
-            return null;
-        }
-        var languages = JavaCompat.MapGet(encodings, encodingId);
-        if (languages == null) {
-            return null;
-        }
-        return JavaCompat.MapGet(languages, languageId);
+        return this.lookupTable != null
+            && this.lookupTable.TryGetValue(
+                (nameId, platformId, encodingId, languageId),
+                out var name
+            )
+                ? name
+                : null;
     }
 
     public virtual IList<NameRecord> NameRecords => this.nameRecords;

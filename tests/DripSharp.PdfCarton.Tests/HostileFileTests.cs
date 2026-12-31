@@ -726,6 +726,107 @@ public sealed class HostileFileTests : IDisposable {
         Assert.Equal(15 + 10 * languages[^1], data.GetFeature("liga").GetReplacementForGlyphs([5]));
     }
 
+    // Records can name the same bytes, or bytes that overlap, or have nothing but their numbers.
+    [Theory]
+    [InlineData("the same bytes", 2000)]
+    [InlineData("bytes that overlap", 2000)]
+    [InlineData("no bytes", 65535)]
+    public void NamesThatShareBytesStayWithinMemory(string attack, int records) {
+        const int storage = 65535;
+        var names = Names(
+            new byte[storage],
+            [
+                .. Enumerable
+                    .Range(0, records)
+                    .Select(i => attack switch {
+                            "the same bytes" => (1, 0, 0, 1, storage, 0),
+                            "bytes that overlap" => (1, 0, i, 1, storage - i, i),
+                            _ => (i, i, i, i, 0, 0),
+                        }
+                    ),
+            ]
+        );
+        var bytes = CompositeGlyphs(0, 0, 1, 3, ("name", names));
+        var normal =
+            CompositeGlyphs(0, 0, 1, 3, ("name", Names(new byte[storage], (1, 0, 0, 1, 9, 0))));
+
+        Within(
+            Seconds,
+            () => {
+                Extract(normal);
+                var usual = Allocated(() => Extract(normal));
+                var allocated = Allocated(() => Extract(bytes));
+                Assert.InRange(allocated, 0, usual + (32L << 20));
+
+                var font = new TTFParser(true).Parse(new RandomAccessReadBuffer(bytes));
+                Assert.Equal(records, font.Naming.NameRecords.Count);
+                // The rest of the font is of use.
+                Assert.Equal(3, font.Glyph.GetGlyph(0).Description.PointCount);
+            }
+        );
+
+        static void Extract(byte[] font) {
+            using var document = Load(TrueTypePage(font, "0000", 40, false, ""));
+            new PDFTextStripper().GetText(document);
+        }
+    }
+
+    [Fact]
+    public void NamesThatShareBytesAreAllRead() {
+        // A byte order mark and the letter A. Only some platforms look for the mark.
+        var bytes = CompositeGlyphs(
+            0,
+            0,
+            1,
+            3,
+            (
+                "name",
+                Names(
+                    [0xfe, 0xff, 0, 0x41],
+                    (0, 3, 0, 1, 4, 0),
+                    (3, 1, 1033, 1, 4, 0),
+                    (2, 1, 0, 1, 4, 0),
+                    (1, 0, 0, 1, 4, 0),
+                    (1, 0, 0, 6, 1, 3),
+                    (1, 0, 0, 2, 2, 2)
+                )
+            )
+        );
+
+        var naming = new TTFParser(true).Parse(new RandomAccessReadBuffer(bytes)).Naming;
+
+        Assert.Equal(
+            ["A", "A", "\ufeffA", "\u00fe\u00ff\0A", "A", "\0A"],
+            naming.NameRecords.Select(record => record.String)
+        );
+        Assert.Equal("A", naming.FontFamily);
+        Assert.Equal("A", naming.PostScriptName);
+    }
+
+    /// <summary>A name table with these bytes for its strings.</summary>
+    static byte[] Names(
+        byte[] storage,
+        params (
+            int Platform,
+            int Encoding,
+            int Language,
+            int Name,
+            int Length,
+            int Offset
+        )[] records
+    ) => [
+        .. Words(0, records.Length, 6 + 12 * records.Length),
+        .. records.SelectMany(record => Words(
+            record.Platform,
+            record.Encoding,
+            record.Language,
+            record.Name,
+            record.Length,
+            record.Offset
+        )),
+        .. storage,
+    ];
+
     /// <summary>A feature with only the first lookup.</summary>
     static readonly byte[] FirstLookup = Words(0, 1, 0);
 
