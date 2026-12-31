@@ -1563,7 +1563,7 @@ public sealed class AttackFileTests {
         return page.GetPixel(x, y);
     }
 
-    static SKBitmap RenderPage(byte[] pdf) {
+    internal static SKBitmap RenderPage(byte[] pdf) {
         using var document = Loader.LoadPDF(pdf);
         return new PDFRenderer(document).RenderImageWithDPI(0, 72).ToSKBitmap();
     }

@@ -11,14 +11,18 @@ using System.IO;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Filters;
+using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.PdModel.Graphics.Color;
 using DripSharp.Runtime;
+using Microsoft.Extensions.Logging;
 using SkiaSharp;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
 public sealed class PDInlineImage : IPDImage {
+    static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDInlineImage));
+
     readonly COSDictionary parameters = null;
 
     readonly PDResources resources = null;
@@ -31,29 +35,56 @@ public sealed class PDInlineImage : IPDImage {
         this.parameters = parameters;
         this.resources = resources;
         this.rawData = data;
-        DecodeResult decodeResult = null;
-        var filters = Filters;
-        if (filters.Count == 0) {
-            this.decodedData = data;
-        } else {
-            var @in = JavaCompat.NewMemoryStream(data);
-            var @out = new JavaByteArrayOutputStream(data.Length);
-            Stream limited;
-            var imageBytes = DecodeLimit.ImageBytes(parameters);
-            byte[] ba = null;
-            for (int i = 0; i < filters.Count; i++) {
-                JavaCompat.ResetMemoryStream(@out);
-                var filter = FilterFactory.Instance.GetFilter(filters[i]);
-                limited = DecodeLimit.Limit(@out, data.Length, imageBytes);
-                decodeResult = filter.Decode(@in, limited, parameters, i);
-                ba = @out.ToArray();
-                @in = JavaCompat.NewMemoryStream(ba);
-            }
-            this.decodedData = ba;
-        }
+        this.decodedData = ApplyFilters(Array.Empty<string>(), out var decodeResult);
         if (decodeResult != null) {
             parameters.AddAll(decodeResult.Parameters);
         }
+    }
+
+    /// <summary>
+    /// Decodes the image up to the first of these filters. Like <see cref="Filter"/> does for a stream,
+    /// it applies a filter only once: each copies up to 100 MB, and a name takes just a few bytes.
+    /// </summary>
+    byte[] ApplyFilters(IList<string> stopFilters, out DecodeResult result) {
+        result = null;
+        var data = this.rawData;
+        var filters = Filters;
+        var applied = new HashSet<Filter>();
+        var duplicates = false;
+        for (int i = 0; i < filters.Count; i++) {
+            if (stopFilters.Contains(filters[i])) {
+                break;
+            }
+            var filter = FilterFactory.Instance.GetFilter(filters[i]);
+            // PDF does not allow these here, and preflight has no time limit for them.
+            if (filter is JBIG2Filter or JPXFilter) {
+                throw new LimitExceededException(
+                    $"Inline image uses {filters[i]}, which is only allowed in an image XObject"
+                );
+            }
+            if (!applied.Add(filter)) {
+                duplicates = true;
+                continue;
+            }
+            PageBudget.Check();
+            var decoded = new JavaByteArrayOutputStream(data.Length);
+            // The index is that in the whole list, as in the list of parameters.
+            result = filter.Decode(
+                JavaCompat.NewMemoryStream(data),
+                DecodeLimit.Limit(
+                    new TimedOutputStream(decoded),
+                    this.rawData.Length,
+                    DecodeLimit.ImageBytes(this.parameters)
+                ),
+                this.parameters,
+                i
+            );
+            data = decoded.ToArray();
+        }
+        if (duplicates) {
+            LOG.LogWarning("Removed duplicated filter entries");
+        }
+        return data;
     }
 
     public COSDictionary COSObject => this.parameters;
@@ -182,28 +213,7 @@ public sealed class PDInlineImage : IPDImage {
     }
 
     public Stream CreateInputStream(IList<string> stopFilters) {
-        var filters = Filters;
-        var @in = JavaCompat.NewMemoryStream(this.rawData);
-        var @out = new JavaByteArrayOutputStream(this.rawData.Length);
-        for (int i = 0; i < filters.Count; i++) {
-            if (stopFilters.Contains(filters[i])) {
-                break;
-            }
-            var filter = FilterFactory.Instance.GetFilter(filters[i]);
-            JavaCompat.ResetMemoryStream(@out);
-            filter.Decode(
-                @in,
-                DecodeLimit.Limit(
-                    @out,
-                    this.rawData.Length,
-                    DecodeLimit.ImageBytes(this.parameters)
-                ),
-                this.parameters,
-                i
-            );
-            @in = JavaCompat.NewMemoryStream(@out.ToArray());
-        }
-        return @in;
+        return JavaCompat.NewMemoryStream(ApplyFilters(stopFilters, out _));
     }
 
     public bool IsEmpty => this.decodedData.Length == 0;
@@ -248,4 +258,34 @@ public sealed class PDInlineImage : IPDImage {
     }
 
     COSBase ICOSObjectable.COSObject => COSObject;
+
+    /// <summary>
+    /// Checks the time of the page as a filter writes. IOUtils.Copy must not do that for every stream:
+    /// an object or a font that is loaded for a page is kept, and would stay missing in the document.
+    /// </summary>
+    sealed class TimedOutputStream(Stream output) : OutputStream {
+        const int Interval = 1 << 16;
+
+        int sinceCheck;
+
+        internal override void Write(int value) {
+            Count(1);
+            output.WriteByte((byte)value);
+        }
+
+        public override void Write(byte[] buffer, int offset, int count) {
+            Count(count);
+            output.Write(buffer, offset, count);
+        }
+
+        public override void Flush() => output.Flush();
+
+        void Count(int count) {
+            this.sinceCheck += Math.Min(count, Interval);
+            if (this.sinceCheck >= Interval) {
+                this.sinceCheck = 0;
+                PageBudget.Check();
+            }
+        }
+    }
 }

@@ -2238,6 +2238,103 @@ public sealed class HostileFileTests : IDisposable {
         return saved.ToArray();
     }
 
+    // Each /Crypt copied the 20 MB of the image again. There is no time limit, so this does not depend on it.
+    [Fact]
+    public void ARepeatedFilterOfAnInlineImageIsAppliedOnce() {
+        PdfCartonSettings.MaxPageTime = null;
+        var pdf = InlineImagePage($"/Fl{Repeat("/Crypt", 50_000)}", Zlib(new byte[20_000_000]));
+        Assert.InRange(pdf.Length, 1, 100_000);
+
+        Within(
+            Seconds,
+            () => {
+                using var page = RenderPage(pdf);
+                Assert.Equal(SKColors.Black, page.GetPixel(50, 50));
+                Assert.Equal(SKColors.Blue, page.GetPixel(5, 95));
+            }
+        );
+    }
+
+    [Fact]
+    public void AFilterAfterARepeatedOneKeepsItsParameters() {
+        var parameters = InlineImage("/Crypt", "/Crypt", "/Fl");
+        var predictor = new COSDictionary();
+        predictor.SetInt(COSName.Predictor, 2);
+        predictor.SetInt(COSName.Columns, 3);
+        var all = new COSArray();
+        all.Add(COSNull.Null);
+        all.Add(COSNull.Null);
+        all.Add(predictor);
+        parameters.SetItem(COSName.Dp, all);
+
+        var image = new PDInlineImage(parameters, Zlib([1, 1, 1]), null);
+
+        Assert.Equal([1, 2, 3], image.Data);
+        using var decoded = new MemoryStream();
+        image.CreateInputStream(Array.Empty<string>()).CopyTo(decoded);
+        Assert.Equal([1, 2, 3], decoded.ToArray());
+    }
+
+    // PDF allows these filters only in image XObjects.
+    [Theory]
+    [InlineData("JBIG2Decode")]
+    [InlineData("JPXDecode")]
+    public void OnlyAnInlineImageWithAFilterForOtherImagesIsLeftOut(string filter) {
+        // Images of one pixel that are not damaged.
+        var data = filter == "JBIG2Decode"
+            ? Convert.FromHexString("0000000030000100000013" + "00000001000000010000000000000000000000")
+            : CoreJ2K.J2kImage.ToBytes(
+                new CoreJ2K.Util.InterleavedImageSource(1, 1, 1, 8, new bool[1], [new int[1]])
+            );
+
+        var error = Assert.Throws<LimitExceededException>(() =>
+            new PDInlineImage(InlineImage($"/{filter}"), data, null)
+        );
+        Assert.Contains(filter, error.Message);
+        using var page = RenderPage(InlineImagePage($"/{filter}", data));
+        Assert.Equal(SKColors.Red, page.GetPixel(50, 50));
+        // What comes after the image is drawn.
+        Assert.Equal(SKColors.Blue, page.GetPixel(5, 95));
+    }
+
+    [Fact]
+    public void DecodingAnInlineImageEndsWhenTheTimeOfThePageIsUp() {
+        var image = new PDInlineImage(InlineImage("/Crypt"), [1], null);
+        var large = Zlib(new byte[90_000_000]);
+        // One filter alone takes longer than this.
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromMilliseconds(20);
+        using var budget = PageBudget.Begin();
+        Assert.Throws<PageLimitException>(() => new PDInlineImage(InlineImage("/Fl"), large, null));
+
+        Assert.Throws<PageLimitException>(() =>
+            new PDInlineImage(InlineImage("/Crypt"), [1], null)
+        );
+        Assert.Throws<PageLimitException>(() => image.CreateInputStream(Array.Empty<string>()));
+    }
+
+    static COSDictionary InlineImage(params string[] filters) {
+        var names = new COSArray();
+        foreach (var filter in filters) {
+            names.Add(COSName.GetPDFName(filter[1..]));
+        }
+        var parameters = new COSDictionary();
+        parameters.SetItem(COSName.F, names);
+        return parameters;
+    }
+
+    /// <summary>A red page with a gray image on it, and then a blue corner.</summary>
+    static byte[] InlineImagePage(string filters, byte[] data) => Contents(
+        "1 0 0 rg 0 0 100 100 re f q 100 0 0 100 0 0 cm BI /W 1 /H 1 /CS /G /BPC 8 /F ["
+            + $"{filters}] ID {Encoding.Latin1.GetString(data)}\nEI Q 0 0 1 rg 0 0 10 10 re f"
+    );
+
+    static byte[] Zlib(byte[] data) {
+        using var compressed = new MemoryStream();
+        using (var zlib = new ZLibStream(compressed, CompressionLevel.Optimal, leaveOpen: true))
+            zlib.Write(data);
+        return compressed.ToArray();
+    }
+
     static byte[] Build(string attack) {
         switch (attack) {
             case "mesh of type 6 with no bits" or "mesh of type 7 with no bits":
@@ -2471,12 +2568,8 @@ public sealed class HostileFileTests : IDisposable {
         ]
     );
 
-    static byte[] Deflated(string text, string entries = "") {
-        using var data = new MemoryStream();
-        using (var zlib = new ZLibStream(data, CompressionLevel.Optimal, leaveOpen: true))
-            zlib.Write(Bytes(text));
-        return Stream($"{entries}/Filter/FlateDecode", data.ToArray());
-    }
+    static byte[] Deflated(string text, string entries = "") =>
+        Stream($"{entries}/Filter/FlateDecode", Zlib(Bytes(text)));
 
     static string Repeat(string text, int count) => string.Concat(Enumerable.Repeat(text, count));
 
