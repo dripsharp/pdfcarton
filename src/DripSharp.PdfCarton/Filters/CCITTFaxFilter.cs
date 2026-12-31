@@ -51,6 +51,8 @@ sealed class CCITTFaxFilter : Filter {
                 $"CCITT decode buffer too large ({arraySizeLong} bytes) for cols={cols}, rows={rows}; max allowed={maxBytes}; increase {Filter.SyspropCcittfaxMaxbytes} to override"
             );
         }
+        // The whole image is allocated before there is any data.
+        (decoded as LimitedOutputStream)?.Check(arraySizeLong);
         var arraySize = (int)arraySizeLong;
         var decompressed = new byte[arraySize];
         CCITTFaxDecoderStream s;

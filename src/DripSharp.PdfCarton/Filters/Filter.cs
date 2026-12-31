@@ -137,7 +137,6 @@ public abstract class Filter {
         // A filter may read a second stream, which is decoded here too.
         RuntimeHelpers.EnsureSufficientExecutionStack();
         var encodedLength = DecodeLimit.EncodedLength(encoded);
-        var length = parameters.GetLong(COSName.Length, RandomAccessReadBuffer.DefaultChunkSize4kb);
         if (filterList.Count == 0) {
             throw new ArgumentException("Empty filterList");
         }
@@ -161,14 +160,9 @@ public abstract class Filter {
             if (i > 0) {
                 randomAccessWriteBuffer.Seek(0);
                 input = new RandomAccessInputStream(randomAccessWriteBuffer);
-                length = randomAccessWriteBuffer.Length;
             }
-            if (length <= 0 || length >= RandomAccessReadBuffer.DefaultChunkSize4kb / 4) {
-                length = RandomAccessReadBuffer.DefaultChunkSize4kb;
-            } else {
-                length = length * 4;
-            }
-            randomAccessWriteBuffer = new RandomAccessReadWriteBuffer((int)length);
+            // Short data can decode to millions of bytes, so its length does not set the chunk size.
+            randomAccessWriteBuffer = new RandomAccessReadWriteBuffer();
             output = DecodeLimit.Limit(
                 new RandomAccessOutputStream(randomAccessWriteBuffer),
                 encodedLength,

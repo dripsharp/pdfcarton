@@ -1295,6 +1295,9 @@ public sealed class AttackFileTests {
     [InlineData("many dictionaries")]
     [InlineData("symbols that other dictionaries export")]
     [InlineData("a long Huffman table")]
+    [InlineData("a wide fax region")]
+    [InlineData("a wide fax region without rows")]
+    [InlineData("a very wide fax region without rows")]
     public void Jbig2ImagesStayWithinMemory(string attack) {
         var data = Jbig2(attack);
         var pdf = Jbig2Page(data);
@@ -1311,6 +1314,156 @@ public sealed class AttackFileTests {
             "JBIG2 image needs more than 90000000 bytes of memory to decode",
             Assert.IsType<LimitExceededException>(error.InnerException).Message
         );
+    }
+
+    const string WideFaxRow = "/K -1/Columns 180000000/Rows 1";
+    const string SquareFax = "/K -1/Columns 13416/Rows 13416";
+    const int WideFaxBytes = 180_000_000 / 8;
+
+    // The rows of changes took 1.4 GB for the wide row, and one byte of data had its
+    // 22 MB kept in chunks of four bytes.
+    [Theory]
+    [InlineData(WideFaxRow, 4, WideFaxBytes)]
+    [InlineData(SquareFax, 1, 1677 * 13416)]
+    public void AFaxStreamThatIsNoImageStaysWithinMemory(string parameters, int length, int size) {
+        using var document = Loader.LoadPDF(FaxPage(parameters, new byte[length]));
+
+        long decoded = 0;
+        var peak = PeakMemory(() => decoded = DecodeContents(document));
+
+        Assert.Equal(size, decoded);
+        Assert.InRange(peak, 0, 150 * Megabyte);
+    }
+
+    [Fact]
+    public void AWideFaxImageStaysWithinMemory() {
+        var pdf = Pdf(
+            "/MediaBox[0 0 100 100]/Resources<</XObject<</I 5 0 R>>>>",
+            "4 0 R",
+            Stream("", Bytes("1 0 0 rg 0 0 100 100 re f q 10 0 0 10 0 0 cm /I Do Q")),
+            Stream(
+                "/Subtype/Image/Width 180000000/Height 1/ColorSpace/DeviceGray/BitsPerComponent 1"
+                    + $"/Filter/CCITTFaxDecode/DecodeParms<<{WideFaxRow}>>",
+                new byte[4]
+            )
+        );
+
+        SKColor center = default;
+        var peak = PeakMemory(() => center = Render(pdf));
+
+        Assert.InRange(peak, 0, 500 * Megabyte);
+        Assert.Equal(SKColors.Red, center);
+    }
+
+    // The codes all set the same change again, so a row of them does not end.
+    [Fact]
+    public void AFaxRowWithMillionsOfChangesIsRefused() {
+        var pdf = FaxPage(WideFaxRow, Deflated("I$\u0092", 5), "/FlateDecode");
+        Assert.InRange(pdf.Length, 1, 50_000);
+        using var document = Loader.LoadPDF(pdf);
+
+        var peak =
+            PeakMemory(() => Assert.Throws<LimitExceededException>(() => DecodeContents(document)));
+
+        Assert.InRange(peak, 0, 200 * Megabyte);
+    }
+
+    [Fact]
+    public void AFaxStreamOverTheLimitIsRefusedBeforeItIsDecoded() {
+        using var document = Loader.LoadPDF(FaxPage(WideFaxRow, new byte[4]));
+        PdfCartonSettings.MaxDecodedStreamBytes = WideFaxBytes - 1;
+        try {
+            var peak = PeakMemory(() =>
+                Assert.Throws<LimitExceededException>(() => DecodeContents(document))
+            );
+
+            Assert.InRange(peak, 0, 10 * Megabyte);
+        } finally {
+            PdfCartonSettings.MaxDecodedStreamBytes = PdfCartonSettings.DefaultMaxDecodedStreamBytes;
+        }
+    }
+
+    // The width with a few more columns, or rounded up to whole bytes, does not fit in an int.
+    [Fact]
+    public void TheWidestFaxRowsDoNotOverflow() {
+        using var fax = new CCITTFaxDecoderStream(
+            new MemoryStream([0x80]),
+            int.MaxValue,
+            TIFFExtension.CompressionCcittT6,
+            0,
+            false
+        );
+        Assert.Equal(1000, fax.ReadBytes(new byte[1000], 0, 1000));
+
+        PdfCartonSettings.MaxImagePixels = null;
+        try {
+            byte[] data = [.. Jbig2Start(), .. WideFax(int.MaxValue, 0)];
+            var error = Assert.ThrowsAny<IOException>(() => DecodeJbig2(data));
+            Assert.StartsWith("JBIG2 fax image is too wide", error.InnerException!.Message);
+        } finally {
+            PdfCartonSettings.MaxImagePixels = PdfCartonSettings.DefaultMaxImagePixels;
+        }
+    }
+
+    // Rows with far more changes than there is room for at first, some of them with none.
+    [Theory]
+    [InlineData(1)]
+    [InlineData(255)]
+    [InlineData(5000)]
+    public void FaxRowsWithManyChangesAreDecoded(int columns) {
+        const int rows = 6;
+        var stride = (columns + 7) / 8;
+        var pixels = new byte[stride * rows];
+        for (var i = 0; i < pixels.Length; i++) {
+            pixels[i] = (i / stride) switch {
+                0 => 0x55,
+                1 or 2 => 0xAA,
+                3 => 0,
+                4 => (byte)(i * 37),
+                _ => 0x5A,
+            };
+            // Bits after the last column are zero.
+            if (i % stride == stride - 1) {
+                pixels[i] &= (byte)(0xFF << (stride * 8 - columns));
+            }
+        }
+        var parameters = new COSDictionary();
+        parameters.SetInt(COSName.K, -1);
+        parameters.SetInt(COSName.Columns, columns);
+        parameters.SetInt(COSName.Rows, rows);
+        parameters.SetBoolean(COSName.BlackIs1, true);
+        var stream = new COSDictionary();
+        stream.SetItem(COSName.Filter, COSName.CcittfaxDecode);
+        stream.SetItem(COSName.DecodeParms, parameters);
+        var filter = FilterFactory.Instance.GetFilter(COSName.CcittfaxDecode);
+        using var encoded = new MemoryStream();
+        filter.Encode(new MemoryStream(pixels), encoded, parameters);
+        using var decoded = new MemoryStream();
+
+        filter.Decode(new MemoryStream(encoded.ToArray()), decoded, stream, 0);
+
+        Assert.Equal(pixels, decoded.ToArray());
+    }
+
+    static byte[] FaxPage(string parameters, byte[] data, string first = "") => Pdf(
+        "/MediaBox[0 0 100 100]",
+        "4 0 R",
+        Stream(
+            $"/Filter[{first}/CCITTFaxDecode]/DecodeParms[{(first == "" ? "" : "null")}<<{parameters}>>]",
+            data
+        )
+    );
+
+    static long DecodeContents(PDDocument document) {
+        using var contents =
+            document.GetPage(0).COSObject.GetCOSStream(COSName.Contents).CreateInputStream();
+        var buffer = new byte[1 << 16];
+        long length = 0;
+        int read;
+        while ((read = contents.Read(buffer, 0, buffer.Length)) > 0) {
+            length += read;
+        }
+        return length;
     }
 
     // Together they are far over the limit, but each is needed only by the segment after it.
@@ -1409,10 +1562,17 @@ public sealed class AttackFileTests {
                     [],
                     [0, .. BigEndian32(0, int.MaxValue), .. new byte[10_000_000]]
                 ),
+                "a wide fax region" => WideFax(180_000_000, 1),
+                "a wide fax region without rows" => WideFax(180_000_000, 0),
+                "a very wide fax region without rows" => WideFax(2_000_000_000, 0),
                 _ => throw new ArgumentOutOfRangeException(nameof(attack)),
             },
         ];
     }
+
+    // One code, for a white row.
+    static byte[] WideFax(int width, int height) =>
+        Jbig2Segment(2, 38, [], [.. Jbig2Region(width, height), 1, 0x80]);
 
     internal static string Binary(int value, int length) =>
         Convert.ToString(value, 2).PadLeft(length, '0');

@@ -45,8 +45,15 @@ static class MmrDecoder {
         memory.Work(RegionDecoder.WorkFor(width / 8, height));
         // The columns where the colour changes on the row above and on this one. Rows
         // start white, so changes at even indexes are to black.
-        var above = new int[width + 5];
-        var changes = new int[width + 5];
+        var rowLength = width + 5L;
+        if (rowLength > CCITTFaxDecoderStream.LongestArray) {
+            throw new IOException($"JBIG2 fax image is too wide: {width}.");
+        }
+        // Without rows, the size of the bitmap does not limit the width.
+        var rowBytes = 2 * sizeof(int) * rowLength;
+        memory.Take(rowBytes);
+        var above = new int[rowLength];
+        var changes = new int[rowLength];
         above[0] = above[1] = above[2] = width;
         for (var y = 0; y < height; y++) {
             PageBudget.Check();
@@ -108,6 +115,7 @@ static class MmrDecoder {
             reader.ReadBits(24);
         }
         reader.Align();
+        memory.Release(rowBytes);
         return bitmap;
     }
 

@@ -13,6 +13,15 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Filters;
 
 sealed class CCITTFaxDecoderStream : FilterInputStream {
+    // The rows of changes start this long, and grow with the data.
+    const int FirstChanges = 256;
+
+    // They may always take this much memory, whatever the limit for decoded streams.
+    const long LeastRowBytes = 16 << 20;
+
+    // The longest array that .NET allows.
+    internal const int LongestArray = 0x7FFFFFC7;
+
     readonly int columns = default;
 
     readonly byte[] decodedRow = null;
@@ -55,9 +64,9 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
 
         this.columns = columns;
         this.type = type;
-        this.decodedRow = new byte[((columns + 7) / 8)];
-        this.changesReferenceRow = new int[(columns + 2)];
-        this.changesCurrentRow = new int[(columns + 2)];
+        this.decodedRow = new byte[(columns + 7L) / 8];
+        this.changesReferenceRow = new int[Math.Min(columns + 2L, FirstChanges)];
+        this.changesCurrentRow = new int[this.changesReferenceRow.Length];
         switch (type) {
             case TIFFExtension.CompressionCcittModifiedHuffmanRle:
                 this.optionByteAligned = byteAligned;
@@ -99,6 +108,26 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
         }
     }
 
+    void AddChange(int index) {
+        if (this.changesCurrentRowCount == this.changesCurrentRow.Length) {
+            GrowCurrentRow();
+        }
+        this.changesCurrentRow[this.changesCurrentRowCount++] = index;
+    }
+
+    // Each change takes a bit of the data at least. A row of columns + 2 changes stays full, and
+    // the next change is out of its range.
+    void GrowCurrentRow() {
+        var length =
+            Math.Min(Math.Min(this.columns + 2L, LongestArray), this.changesCurrentRow.Length * 2L);
+        // The row above can become as long.
+        var allowed = Math.Max(LeastRowBytes, PdfCartonSettings.AllowedDecodedBytes(0));
+        if (length * 2 * sizeof(int) > allowed) {
+            throw DecodeLimit.Exceeded(allowed);
+        }
+        Array.Resize(ref this.changesCurrentRow, (int)length);
+    }
+
     void Decode1D() {
         int index = 0;
         bool white = true;
@@ -111,7 +140,7 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
                 completeRun = DecodeRun(blackRunTree);
             }
             index += completeRun;
-            this.changesCurrentRow[this.changesCurrentRowCount++] = index;
+            AddChange(index);
             white = !white;
         } while (index < this.columns);
     }
@@ -137,10 +166,10 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
                                 int runLength;
                                 runLength = DecodeRun(white ? whiteRunTree : blackRunTree);
                                 index += runLength;
-                                this.changesCurrentRow[this.changesCurrentRowCount++] = index;
+                                AddChange(index);
                                 runLength = DecodeRun(white ? blackRunTree : whiteRunTree);
                                 index += runLength;
-                                this.changesCurrentRow[this.changesCurrentRowCount++] = index;
+                                AddChange(index);
                                 break;
                             case VALUE_PASSMODE:
                                 var pChangingElement = GetNextChangingElement(index, white) + 1;
@@ -159,8 +188,7 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
                                 } else {
                                     index = this.changesReferenceRow[vChangingElement] + n.value;
                                 }
-                                this.changesCurrentRow[this.changesCurrentRowCount] = index;
-                                this.changesCurrentRowCount++;
+                                AddChange(index);
                                 white = !white;
                                 break;
                         }
@@ -270,7 +298,7 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
                 $"Sum of run-lengths does not equal scan line width: {index} > {this.columns}"
             );
         }
-        this.decodedLength = (index + 7) / 8;
+        this.decodedLength = (int)((index + 7L) / 8);
     }
 
     // Sets the bits from start up to end, which is after start; the first bit
