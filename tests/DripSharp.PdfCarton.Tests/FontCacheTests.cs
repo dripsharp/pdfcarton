@@ -48,8 +48,8 @@ public sealed class FontCacheTests : IDisposable {
         }) {
             File.Copy(TestFont(name), Path.Combine(fonts, name));
         }
-        // On Linux, fonts are also looked for in the home folder.
-        JavaCompat.SetProperty("os.name", "Linux");
+        // On OS/400, fonts are looked for in the home folder, and in no folder that other systems have.
+        JavaCompat.SetProperty("os.name", "OS/400");
         JavaCompat.SetProperty("user.home", home);
         JavaCompat.SetProperty("java.io.tmpdir", temporary);
         PdfCartonSettings.FontCacheDirectory = folder;
@@ -137,13 +137,18 @@ public sealed class FontCacheTests : IDisposable {
         var lines = BuildCache();
         var names = Names(Provider());
         var bytes = File.ReadAllBytes(cache);
+        var lastTime = Array.LastIndexOf(bytes, (byte)'|') + 1;
 
-        for (var length = 0; length < bytes.Length; length += 37) {
+        for (var length = 0; length <= lastTime; length += 37) {
             File.WriteAllBytes(cache, bytes[..length]);
 
             Assert.Equal(names, Names(Provider()));
             Assert.Equal(lines, File.ReadAllLines(cache));
         }
+
+        // If only the last time is cut off, the checksum still shows that the font is the same.
+        File.WriteAllBytes(cache, bytes[..(lastTime + 1)]);
+        Assert.Equal(names, Names(Provider()));
     }
 
     [Fact]
