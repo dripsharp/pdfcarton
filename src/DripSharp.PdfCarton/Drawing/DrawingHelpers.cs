@@ -983,13 +983,7 @@ static class DrawingHelpers {
     internal static Bitmap CreateUnpaintedBitmap(int width, int height, int type) =>
         CreateBitmap(width, height, type, intBacked: true, erase: false);
 
-    static Bitmap CreateBitmap(
-        int width,
-        int height,
-        int type,
-        bool intBacked,
-        bool erase = true
-    ) {
+    static Bitmap CreateBitmap(int width, int height, int type, bool intBacked, bool erase = true) {
         if (width <= 0 || height <= 0) {
             throw new ArgumentException("Bitmap dimensions must be positive.");
         }

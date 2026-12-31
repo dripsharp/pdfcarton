@@ -244,7 +244,10 @@ public sealed class FastPathTests {
                 var color = new SKColor((uint)DrawingHelpers.GetRgb(source, x - 3, y - 5));
                 white = (color.Red >> 3) + (color.Green >> 3) + (color.Blue >> 3) > 46;
             }
-            Assert.Equal(white ? -1 : unchecked((int)0xff000000), DrawingHelpers.GetRgb(target, x, y));
+            Assert.Equal(
+                white ? -1 : unchecked((int)0xff000000),
+                DrawingHelpers.GetRgb(target, x, y)
+            );
         }
     }
 
@@ -1003,7 +1006,11 @@ public sealed class FastPathTests {
             var expected = SlowlyEncoded(data, columns, rows, fillOrder);
 
             var inOneGo = new MemoryStream();
-            new CCITTFaxEncoderStream(inOneGo, columns, rows, fillOrder).Write(data, 0, data.Length);
+            new CCITTFaxEncoderStream(inOneGo, columns, rows, fillOrder).Write(
+                data,
+                0,
+                data.Length
+            );
             Assert.Equal(expected, inOneGo.ToArray());
             var byteByByte = new MemoryStream();
             var encoder = new CCITTFaxEncoderStream(byteByByte, columns, rows, fillOrder);
@@ -1017,7 +1024,8 @@ public sealed class FastPathTests {
             var bits = new List<int>();
             var above = new bool[columns];
             for (var row = 0; row < rows; row++) {
-                var line = Enumerable.Range(0, columns)
+                var line = Enumerable
+                    .Range(0, columns)
                     .Select(x => (data[row * ((columns + 7) / 8) + x / 8] & (128 >> (x % 8))) != 0)
                     .ToArray();
                 // The first pixel after a0 that differs from the one before it, and has this colour.
@@ -1066,8 +1074,8 @@ public sealed class FastPathTests {
                 .Chunk(8)
                 .Select(chunk => (byte)
                         chunk
-                            .Select((bit, index) =>
-                                bit << (fillOrder == TIFFExtension.FillLeftToRight ? 7 - index : index)
+                            .Select((bit, index) => bit
+                                << (fillOrder == TIFFExtension.FillLeftToRight ? 7 - index : index)
                             )
                             .Aggregate(0, (all, bit) => all | bit)
                 )
@@ -1106,13 +1114,19 @@ public sealed class FastPathTests {
         var random = new Random(1);
         for (var width = 1; width <= 40; width++) {
             const int height = 5;
-            var binary = DrawingHelpers.CreateBitmap(width, height, DrawingHelpers.TYPE_BYTE_BINARY);
+            var binary =
+                DrawingHelpers.CreateBitmap(width, height, DrawingHelpers.TYPE_BYTE_BINARY);
             // Its colours end in 0 and 1, as black and white do.
             var model = DrawingHelpers.IndexColorModel(1, 2, [200, 3], [9, 70], [12, 131]);
             var raster = model.CreateCompatibleWritableRaster(width, height);
             for (var y = 0; y < height; y++)
             for (var x = 0; x < width; x++) {
-                DrawingHelpers.SetRgb(binary, x, y, random.Next(2) == 0 ? -1 : unchecked((int)0xff000000));
+                DrawingHelpers.SetRgb(
+                    binary,
+                    x,
+                    y,
+                    random.Next(2) == 0 ? -1 : unchecked((int)0xff000000)
+                );
                 raster.SetPixel(x, y, new[] { random.Next(2) });
             }
             foreach (var image in new[] { binary, DrawingHelpers.CreateImage(model, raster, false, null) }) {
@@ -1375,7 +1389,7 @@ public sealed class FastPathTests {
         for (var width = 1; width <= 200; width++) {
             const int height = 6;
             var rows = new byte[(width + 7) / 8 * height];
-            for (var position = 0; position < width * height;) {
+            for (var position = 0; position < width * height; ) {
                 var end = Math.Min(width * height, position + random.Next(40));
                 var black = random.Next(2) == 1;
                 for (; position < end; position++) {
@@ -1438,7 +1452,12 @@ public sealed class FastPathTests {
             var stride = (width + 7) / 8;
             var data = new byte[stride * height];
             for (var index = 0; index < data.Length; index++) {
-                data[index] = (byte)(random.Next(3) switch { 0 => 0, 1 => 255, _ => random.Next(256) });
+                data[index] = (byte)(random.Next(3) switch {
+                        0 => 0,
+                        1 => 255,
+                        _ => random.Next(256),
+                    }
+                );
             }
             var image = Samples(document, data, width, height, 1, PDDeviceGray.Instance);
             image.IsStencil = true;
@@ -1493,9 +1512,10 @@ public sealed class FastPathTests {
                         var high = decode[band * 2 + 1];
                         var sample = low + value * ((high - low) / (float)((1 << bits) - 1));
                         expected = expected << 8
-                            | (byte)Compat.JavaCompat.MathRoundFloat(
-                                (sample - Math.Min(low, high)) / Math.Abs(high - low) * 255f
-                            );
+                            | (byte)
+                                Compat.JavaCompat.MathRoundFloat(
+                                    (sample - Math.Min(low, high)) / Math.Abs(high - low) * 255f
+                                );
                     }
                     Assert.Equal(expected, (uint)DrawingHelpers.GetRgb(pixels, x, y));
                 }
@@ -1583,8 +1603,7 @@ public sealed class FastPathTests {
         );
         graphics.Paint = (RgbColor)color;
         var shape = AntialiasedFill.Mask(path, bounds)!;
-        var expected =
-            Drawn((canvas, paint) => AntialiasedFill.Draw(canvas, shape, bounds, paint));
+        var expected = Drawn((canvas, paint) => AntialiasedFill.Draw(canvas, shape, bounds, paint));
         for (var time = 0; time < 20; time++) {
             pixels.CopyTo(image.PixelSpan);
             graphics.Fill(path);
@@ -1693,10 +1712,12 @@ public sealed class FastPathTests {
         document.AddPage(page);
         var stream = new COSStream();
         using (var output = stream.CreateOutputStream()) {
-            output.Write(Encoding.ASCII.GetBytes(
-                "10 10 60 60 re W n 50 0 m 99 50 l 50 99 l 0 50 l h W n "
-                    + string.Concat(Enumerable.Repeat("q 0 0 99 99 re f 5 5 50 50 re f Q ", 20))
-            ));
+            output.Write(
+                Encoding.ASCII.GetBytes(
+                    "10 10 60 60 re W n 50 0 m 99 50 l 50 99 l 0 50 l h W n "
+                        + string.Concat(Enumerable.Repeat("q 0 0 99 99 re f 5 5 50 50 re f Q ", 20))
+                )
+            );
         }
         page.SetContents(new PDStream(stream));
         var renderer = new ClipCounter(document);
@@ -1723,10 +1744,8 @@ public sealed class FastPathTests {
 
     [Theory]
     [InlineData("[/Lab <</WhitePoint [.95 1 1.09] /Range [-100 100 -90 110]>>]")]
-    [InlineData(
-        "[/CalRGB <</WhitePoint [1 1 1] /Gamma [2.2 1.8 2.4] "
-            + "/Matrix [.45 .24 .03 .32 .67 .14 .18 .08 .92]>>]"
-    )]
+    [InlineData("[/CalRGB <</WhitePoint [1 1 1] /Gamma [2.2 1.8 2.4] "
+        + "/Matrix [.45 .24 .03 .32 .67 .14 .18 .08 .92]>>]")]
     [InlineData("[/CalRGB <</WhitePoint [.9 1 1] /Gamma [2.2 1.8 2.4]>>]")]
     [InlineData("[/CalGray <</WhitePoint [1 1 1] /Gamma 1.7>>]")]
     [InlineData("[/Separation /Spot /DeviceRGB]", "dup 1 exch sub exch dup .6 mul exch dup mul")]
@@ -1736,7 +1755,10 @@ public sealed class FastPathTests {
     )]
     [InlineData("[/DeviceN [/A /B] /DeviceRGB]", "2 copy add 2 div")]
     [InlineData("[/DeviceN [/A /B /C /D /E /F /G /H] /DeviceRGB]", "add add add add add 6 div")]
-    [InlineData("[/DeviceN [/A /B /C /D /E /F /G /H /I] /DeviceRGB]", "add add add add add add 7 div")]
+    [InlineData(
+        "[/DeviceN [/A /B /C /D /E /F /G /H /I] /DeviceRGB]",
+        "add add add add add add 7 div"
+    )]
     public void ImagesConvertEachColorAsItsColorSpaceDoes(string colorSpace, string? tint = null) {
         const int width = 60;
         const int height = 20;
@@ -1764,8 +1786,8 @@ public sealed class FastPathTests {
                 var components = new float[bands];
                 for (var band = 0; band < bands; band++) {
                     var sample = data[(y * width + x) * bands + band] / 255f;
-                    components[band] = decode[band * 2]
-                        + sample * (decode[band * 2 + 1] - decode[band * 2]);
+                    components[band] =
+                        decode[band * 2] + sample * (decode[band * 2 + 1] - decode[band * 2]);
                 }
                 // A new colour space, as PDSeparation remembers rounded colours.
                 var rgb = Create().ToRGB(components);
@@ -1778,8 +1800,8 @@ public sealed class FastPathTests {
         }
 
         PDColorSpace Create() {
-            var array = (COSArray)new PDFStreamParser(Encoding.ASCII.GetBytes(colorSpace))
-                .ParseNextToken();
+            var array =
+                (COSArray)new PDFStreamParser(Encoding.ASCII.GetBytes(colorSpace)).ParseNextToken();
             if (tint is not null) {
                 var function = new COSStream();
                 using (var output = function.CreateOutputStream()) {
@@ -1809,9 +1831,8 @@ public sealed class FastPathTests {
             int width = random.Next(1, 100), height = random.Next(1, 40);
             // Whole coordinates make edges that touch and coincide.
             var whole = round % 2 == 0;
-            float Next(int size) => whole
-                ? random.Next(-3, size + 4)
-                : (float)(random.NextDouble() * (size + 6) - 3);
+            float Next(int size) =>
+                whole ? random.Next(-3, size + 4) : (float)(random.NextDouble() * (size + 6) - 3);
             var types = new List<byte>();
             var points = new List<SKPoint>();
             var lines = new List<(SKPoint From, SKPoint To)>();
@@ -1871,10 +1892,8 @@ public sealed class FastPathTests {
                 }
                 int start = crossings[index].X, end = crossings[index + 1].X;
                 for (var x = 0; x < cover.Length; x++) {
-                    cover[x] += Math.Max(
-                        0,
-                        Math.Min(end, (x + 1) * 256) - Math.Max(start, x * 256)
-                    );
+                    cover[x] +=
+                        Math.Max(0, Math.Min(end, (x + 1) * 256) - Math.Max(start, x * 256));
                 }
             }
         }

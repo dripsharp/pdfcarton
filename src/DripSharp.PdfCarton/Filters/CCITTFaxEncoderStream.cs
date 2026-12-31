@@ -168,9 +168,7 @@ sealed class CCITTFaxEncoderStream : OutputStream {
         while (index < this.columns) {
             // At the start of the row, a change at position 0 counts as well.
             if (index != 0 || !white) {
-                while (change < this.changesCurrentRowLength
-                    && this.changesCurrentRow[change] <= index
-                ) {
+                while (change < this.changesCurrentRowLength && this.changesCurrentRow[change] <= index) {
                     change++;
                 }
                 while (refChange < this.changesReferenceRowLength

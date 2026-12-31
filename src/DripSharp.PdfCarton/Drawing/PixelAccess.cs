@@ -264,7 +264,8 @@ ref struct PixelAccess {
         var samples = bytes.Slice(y * rowBytes, info.Width);
         var x = 0;
         for (; x <= samples.Length - 8; x += 8) {
-            var lowBits = ~BinaryPrimitives.ReadUInt64LittleEndian(samples.Slice(x)) & 0x0101010101010101;
+            var lowBits =
+                ~BinaryPrimitives.ReadUInt64LittleEndian(samples.Slice(x)) & 0x0101010101010101;
             // Moves the low bit of byte n to bit 63 - n; no two products meet.
             packed[x / 8] = (byte)((lowBits * 0x8040201008040201) >> 56);
         }

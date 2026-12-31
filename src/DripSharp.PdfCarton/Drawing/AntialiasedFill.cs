@@ -524,9 +524,7 @@ static class AntialiasedFill {
             }
             var eight = alpha == 0 ? 0 : ulong.MaxValue;
             var end = x + 1;
-            while (end <= coverage.Length - 8
-                && MemoryMarshal.Read<ulong>(coverage.Slice(end)) == eight
-            ) {
+            while (end <= coverage.Length - 8 && MemoryMarshal.Read<ulong>(coverage.Slice(end)) == eight) {
                 end += 8;
             }
             if (alpha == 255) {
@@ -572,8 +570,7 @@ static class AntialiasedFill {
         var width = bounds.Width;
         for (var row = 0; row < bounds.Height; row++) {
             var coverage = new ReadOnlySpan<byte>(mask, row * width, width);
-            var target =
-                new Span<byte>(pixels, (bounds.Top + row) * rowBytes + bounds.Left, width);
+            var target = new Span<byte>(pixels, (bounds.Top + row) * rowBytes + bounds.Left, width);
             for (var x = 0; x < coverage.Length && x < target.Length; x++) {
                 int alpha = coverage[x];
                 if (alpha == 0) {
@@ -598,8 +595,7 @@ static class AntialiasedFill {
         var width = bounds.Width;
         for (var row = 0; row < bounds.Height; row++) {
             var coverage = new ReadOnlySpan<byte>(mask, row * width, width);
-            var target =
-                new Span<byte>(pixels, (bounds.Top + row) * rowBytes + bounds.Left, width);
+            var target = new Span<byte>(pixels, (bounds.Top + row) * rowBytes + bounds.Left, width);
             for (var x = 0; x < coverage.Length && x < target.Length; x++) {
                 int alpha = coverage[x];
                 if (alpha == 0) {
@@ -614,9 +610,7 @@ static class AntialiasedFill {
     // A number of cells at the start of coverage that are zero, eight at a time.
     static int Uncovered(ReadOnlySpan<byte> coverage) {
         var count = 0;
-        while (count <= coverage.Length - 8
-            && MemoryMarshal.Read<ulong>(coverage.Slice(count)) == 0
-        ) {
+        while (count <= coverage.Length - 8 && MemoryMarshal.Read<ulong>(coverage.Slice(count)) == 0) {
             count += 8;
         }
         return count;

@@ -550,12 +550,13 @@ public sealed class PDImageXObject : PDXObject, IPDImage {
             && options.SubsamplingOffsetX == 0
             && options.SubsamplingOffsetY == 0
             && (region == default
-                || region == DrawingHelpers.RectangleI(
-                    0,
-                    0,
-                    parameters.GetInt(COSName.Width),
-                    parameters.GetInt(COSName.Height)
-                )
+                || region
+                    == DrawingHelpers.RectangleI(
+                        0,
+                        0,
+                        parameters.GetInt(COSName.Width),
+                        parameters.GetInt(COSName.Height)
+                    )
             );
     }
 

@@ -216,7 +216,7 @@ public class PDDeviceN : PDSpecialColorSpace {
         return new int[] {
             JavaCompat.NumberIntValue(rgbFloat[0] * 255.0F),
             JavaCompat.NumberIntValue(rgbFloat[1] * 255.0F),
-            JavaCompat.NumberIntValue(rgbFloat[2] * 255.0F)
+            JavaCompat.NumberIntValue(rgbFloat[2] * 255.0F),
         };
     }
 

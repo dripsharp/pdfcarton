@@ -1476,7 +1476,12 @@ public class Graphics2D : IDisposable {
             ConfigureLayerCanvas(copyCanvas, bounds, deviceSpace);
             draw(copyCanvas, copy, paint);
         }
-        MapSampledIntoBinary(copy.GetPixelSpan(), destination.PixelSpan, destination.RowBytes, bounds);
+        MapSampledIntoBinary(
+            copy.GetPixelSpan(),
+            destination.PixelSpan,
+            destination.RowBytes,
+            bounds
+        );
     }
 
     // Optimized from the first call, as AntialiasedFill's loops are.

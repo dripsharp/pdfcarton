@@ -459,13 +459,8 @@ sealed class SampledImageReader {
             var valueCount = bitsPerComponent is > 0 and <= 8 ? 1 << bitsPerComponent : 0;
             var sampleBytes = new byte[numComponents * valueCount];
             for (int i = 0; i < sampleBytes.Length; i++) {
-                sampleBytes[i] = SampleByte(
-                    i % valueCount,
-                    i / valueCount,
-                    decode,
-                    sampleMax,
-                    isIndexed
-                );
+                sampleBytes[i] =
+                    SampleByte(i % valueCount, i / valueCount, decode, sampleMax, isIndexed);
             }
             var samples = ((DataBufferByte)raster.DataBuffer).Data;
             var alpha = colorKeyMask != null
@@ -475,9 +470,8 @@ sealed class SampledImageReader {
                 PageBudget.Check();
                 var keepRow =
                     y >= starty && JavaCompat.IntegralRemainder(y, currentSubsampling) == 0;
-                var pixel = keepRow
-                    ? JavaCompat.IntegralDivide(y - starty, currentSubsampling) * width
-                    : 0;
+                var pixel =
+                    keepRow ? JavaCompat.IntegralDivide(y - starty, currentSubsampling) * width : 0;
                 for (int x = 0; x < startx + scanWidth; x++) {
                     var keep = keepRow
                         && x >= startx
@@ -523,9 +517,10 @@ sealed class SampledImageReader {
         if (isIndexed) {
             return (byte)JavaCompat.MathRoundFloat(output);
         }
-        return (byte)JavaCompat.MathRoundFloat(
-            (output - Math.Min(dMin, dMax)) / Math.Abs(dMax - dMin) * 255.0F
-        );
+        return (byte)
+            JavaCompat.MathRoundFloat(
+                (output - Math.Min(dMin, dMax)) / Math.Abs(dMax - dMin) * 255.0F
+            );
     }
 
     static Bitmap ApplyColorKeyMask(Bitmap image, Bitmap mask) {
