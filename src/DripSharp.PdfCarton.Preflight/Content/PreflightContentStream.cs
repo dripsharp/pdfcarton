@@ -61,7 +61,8 @@ public class PreflightContentStream : PreflightStreamEngine {
 
     public virtual void ValidatePatternContentStream(PDTilingPattern pattern) {
         try {
-            ProcessChildStream(pattern, base.ProcessedPage);
+            // The appearance of a form field is validated without a page.
+            ProcessChildStream(pattern, base.ProcessedPage ?? new PDPage());
         } catch (ContentStreamException e) {
             base.Context.AddValidationError(
                 new ValidationResult.ValidationError(e.ErrorCode, e.Message)
