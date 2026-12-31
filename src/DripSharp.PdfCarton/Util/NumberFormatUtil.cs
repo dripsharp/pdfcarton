@@ -78,7 +78,8 @@ public class NumberFormatUtil {
     ) {
         var offset = startOffset;
         var remaining = number;
-        while (remaining > int.MaxValue) {
+        // What remains of 20000000000000000 after its first digit fits an int, but its place does not.
+        while (remaining > int.MaxValue || exp >= POWER_OF_TENS_INT.Length) {
             var digit = JavaCompat.IntegralDivide(remaining, POWER_OF_TENS[exp]);
             remaining -= digit * POWER_OF_TENS[exp];
             asciiBuffer[offset++] = (byte)('0' + digit);
