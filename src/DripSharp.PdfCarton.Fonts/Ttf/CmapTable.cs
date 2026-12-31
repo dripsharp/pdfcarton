@@ -44,7 +44,14 @@ public class CmapTable : TTFTable {
 
     public const int EncodingUnicode20Full = 4;
 
+    // All of Unicode once, with room for the glyphs, or the 65535 codes of format 4 about 16 times.
+    // The subtables of real fonts have far fewer together.
+    const int MAX_ENTRIES = 0x120000;
+
     CmapSubtable[] cmaps = null;
+
+    // Only used while the table is read.
+    int entriesLeft;
 
     internal CmapTable() : base() { }
 
@@ -58,6 +65,7 @@ public class CmapTable : TTFTable {
             this.cmaps[i] = cmap;
         }
         var numberOfGlyphs = ttf.NumberOfGlyphs;
+        this.entriesLeft = MAX_ENTRIES;
         // Records may name the same subtable. It is read and kept only once.
         var subtables = new Dictionary<long, CmapSubtable>();
         foreach (var cmap in this.cmaps) {
@@ -69,6 +77,19 @@ public class CmapTable : TTFTable {
             }
         }
         base.initialized = true;
+    }
+
+    /// <summary>
+    /// Call before keeping so many codes, groups or segments of a subtable. Subtables may overlap, so a
+    /// few bytes for each could otherwise take any amount of memory together.
+    /// </summary>
+    internal void CountEntries(long count) {
+        if (count > this.entriesLeft) {
+            throw new LimitExceededException(
+                $"The subtables of a cmap table have more than {MAX_ENTRIES} entries together"
+            );
+        }
+        this.entriesLeft -= (int)count;
     }
 
     public virtual CmapSubtable[] Cmaps {

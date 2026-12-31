@@ -29,6 +29,9 @@ public class CmapSubtable : ICmapLookup {
 
     long subTableOffset = default;
 
+    // An entry of a map takes more memory than this many ints.
+    const int INTS_PER_ENTRY = 8;
+
     int[] glyphIdToCharacterCode = null;
 
     IDictionary<int, IList<int>> glyphIdToCharacterCodeMultiple =
@@ -62,28 +65,28 @@ public class CmapSubtable : ICmapLookup {
         }
         switch (subtableFormat) {
             case 0:
-                ProcessSubtype0(data);
+                ProcessSubtype0(cmap, data);
                 break;
             case 2:
-                ProcessSubtype2(data, numGlyphs);
+                ProcessSubtype2(cmap, data, numGlyphs);
                 break;
             case 4:
-                ProcessSubtype4(data, numGlyphs);
+                ProcessSubtype4(cmap, data, numGlyphs);
                 break;
             case 6:
-                ProcessSubtype6(data, numGlyphs);
+                ProcessSubtype6(cmap, data, numGlyphs);
                 break;
             case 8:
-                ProcessSubtype8(data, numGlyphs);
+                ProcessSubtype8(cmap, data, numGlyphs);
                 break;
             case 10:
                 ProcessSubtype10(data, numGlyphs);
                 break;
             case 12:
-                ProcessSubtype12(data, numGlyphs);
+                ProcessSubtype12(cmap, data, numGlyphs);
                 break;
             case 13:
-                ProcessSubtype13(data, numGlyphs);
+                ProcessSubtype13(cmap, data, numGlyphs);
                 break;
             case 14:
                 ProcessSubtype14(data, numGlyphs);
@@ -101,14 +104,15 @@ public class CmapSubtable : ICmapLookup {
         this.ranges = other.ranges;
     }
 
-    internal virtual void ProcessSubtype8(TTFDataStream data, int numGlyphs) {
+    internal virtual void ProcessSubtype8(CmapTable cmap, TTFDataStream data, int numGlyphs) {
+        cmap.CountEntries(8192 / INTS_PER_ENTRY);
         var is32 = data.ReadUnsignedByteArray(8192);
         var nbGroups = data.ReadUnsignedInt();
         if (nbGroups > 65536) {
             throw new IOException("CMap ( Subtype8 ) is invalid");
         }
-        this.glyphIdToCharacterCode = NewGlyphIdToCharacterCode(numGlyphs);
-        this.characterCodeToGlyphId = JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
+        this.glyphIdToCharacterCode = NewGlyphIdToCharacterCode(cmap, numGlyphs);
+        this.characterCodeToGlyphId = JavaCompat.NewJavaDictionary<int, int>();
         if (numGlyphs == 0) {
             LOG.LogWarning("subtable has no glyphs");
             return;
@@ -144,7 +148,7 @@ public class CmapSubtable : ICmapLookup {
                     throw new IOException("CMap contains an invalid glyph index");
                 }
                 this.glyphIdToCharacterCode[(int)glyphIndex] = currentCharCode;
-                this.characterCodeToGlyphId[currentCharCode] = (int)glyphIndex;
+                MapCode(cmap, currentCharCode, (int)glyphIndex);
             }
         }
     }
@@ -167,13 +171,14 @@ public class CmapSubtable : ICmapLookup {
         }
     }
 
-    internal virtual void ProcessSubtype12(TTFDataStream data, int numGlyphs) {
+    internal virtual void ProcessSubtype12(CmapTable cmap, TTFDataStream data, int numGlyphs) {
         var nbGroups = data.ReadUnsignedInt();
         if (numGlyphs == 0) {
             LOG.LogWarning("subtable has no glyphs");
             return;
         }
         CheckCodes(nbGroups);
+        cmap.CountEntries(nbGroups);
         var groups = new List<CmapRanges.Range>();
         for (long i = 0; i < nbGroups; ++i) {
             PageBudget.Check();
@@ -209,13 +214,14 @@ public class CmapSubtable : ICmapLookup {
         this.ranges = new CmapRanges(groups, consecutive: true);
     }
 
-    internal virtual void ProcessSubtype13(TTFDataStream data, int numGlyphs) {
+    internal virtual void ProcessSubtype13(CmapTable cmap, TTFDataStream data, int numGlyphs) {
         var nbGroups = data.ReadUnsignedInt();
         if (numGlyphs == 0) {
             LOG.LogWarning("subtable has no glyphs");
             return;
         }
         CheckCodes(nbGroups);
+        cmap.CountEntries(nbGroups);
         var groups = new List<CmapRanges.Range>();
         for (long i = 0; i < nbGroups; ++i) {
             PageBudget.Check();
@@ -251,25 +257,27 @@ public class CmapSubtable : ICmapLookup {
         LOG.LogWarning("Format 14 cmap table is not supported and will be ignored");
     }
 
-    internal virtual void ProcessSubtype6(TTFDataStream data, int numGlyphs) {
+    internal virtual void ProcessSubtype6(CmapTable cmap, TTFDataStream data, int numGlyphs) {
         var firstCode = data.ReadUnsignedShort();
         var entryCount = data.ReadUnsignedShort();
         if (entryCount == 0) {
             return;
         }
-        this.characterCodeToGlyphId = JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
+        cmap.CountEntries(entryCount);
+        this.characterCodeToGlyphId = JavaCompat.NewJavaDictionary<int, int>(entryCount);
         var glyphIdArray = data.ReadUnsignedShortArray(entryCount);
         int maxGlyphId = 0;
         for (int i = 0; i < entryCount; i++) {
             maxGlyphId = Math.Max(maxGlyphId, glyphIdArray[i]);
             this.characterCodeToGlyphId[firstCode + i] = glyphIdArray[i];
         }
-        BuildGlyphIdToCharacterCodeLookup(maxGlyphId);
+        BuildGlyphIdToCharacterCodeLookup(cmap, maxGlyphId);
     }
 
-    internal virtual void ProcessSubtype4(TTFDataStream data, int numGlyphs) {
+    internal virtual void ProcessSubtype4(CmapTable cmap, TTFDataStream data, int numGlyphs) {
         var segCountX2 = data.ReadUnsignedShort();
         var segCount = segCountX2 / 2;
+        cmap.CountEntries(segCount);
         var searchRange = data.ReadUnsignedShort();
         var entrySelector = data.ReadUnsignedShort();
         var rangeShift = data.ReadUnsignedShort();
@@ -279,17 +287,23 @@ public class CmapSubtable : ICmapLookup {
         var idDelta = data.ReadUnsignedShortArray(segCount);
         var idRangeOffsetPosition = data.CurrentPosition;
         var idRangeOffset = data.ReadUnsignedShortArray(segCount);
-        this.characterCodeToGlyphId = JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
-        int maxGlyphId = 0;
+        // Segments may overlap, so a few bytes for each could map all the codes again.
         long codes = 0;
+        for (int i = 0; i < segCount; i++) {
+            if (startCount[i] != 65535 && endCount[i] != 65535) {
+                codes += Math.Max(0, endCount[i] - startCount[i] + 1);
+            }
+        }
+        CheckCodes(codes);
+        cmap.CountEntries(codes);
+        this.characterCodeToGlyphId =
+            JavaCompat.NewJavaDictionary<int, int>((int)Math.Min(codes, numGlyphs));
+        int maxGlyphId = 0;
         for (int i = 0; i < segCount; i++) {
             PageBudget.Check();
             var start = startCount[i];
             var end = endCount[i];
             if (start != 65535 && end != 65535) {
-                // Segments may overlap, so a few bytes for each could map all the codes again.
-                codes += Math.Max(0, end - start + 1);
-                CheckCodes(codes);
                 var delta = idDelta[i];
                 var rangeOffset = idRangeOffset[i];
                 var segmentRangeOffset = idRangeOffsetPosition + i * 2L + rangeOffset;
@@ -315,7 +329,14 @@ public class CmapSubtable : ICmapLookup {
             LOG.LogWarning("cmap format 4 subtable is empty");
             return;
         }
-        BuildGlyphIdToCharacterCodeLookup(maxGlyphId);
+        BuildGlyphIdToCharacterCodeLookup(cmap, maxGlyphId);
+    }
+
+    /// <summary>Formats 2 and 8 only know how many codes they map once they have read them.</summary>
+    void MapCode(CmapTable cmap, int code, int glyph) {
+        var known = this.characterCodeToGlyphId.Count;
+        this.characterCodeToGlyphId[code] = glyph;
+        cmap.CountEntries(this.characterCodeToGlyphId.Count - known);
     }
 
     static void CheckCodes(long count) {
@@ -324,8 +345,8 @@ public class CmapSubtable : ICmapLookup {
         }
     }
 
-    void BuildGlyphIdToCharacterCodeLookup(int maxGlyphId) {
-        this.glyphIdToCharacterCode = NewGlyphIdToCharacterCode(maxGlyphId + 1);
+    void BuildGlyphIdToCharacterCodeLookup(CmapTable cmap, int maxGlyphId) {
+        this.glyphIdToCharacterCode = NewGlyphIdToCharacterCode(cmap, maxGlyphId + 1);
         JavaCompat.ForEach(
             this.characterCodeToGlyphId,
             (key, value) => {
@@ -346,13 +367,15 @@ public class CmapSubtable : ICmapLookup {
         );
     }
 
-    internal virtual void ProcessSubtype2(TTFDataStream data, int numGlyphs) {
+    internal virtual void ProcessSubtype2(CmapTable cmap, TTFDataStream data, int numGlyphs) {
+        cmap.CountEntries(256 / INTS_PER_ENTRY);
         var subHeaderKeys = new int[256];
         int maxSubHeaderIndex = 0;
         for (int i = 0; i < 256; i++) {
             subHeaderKeys[i] = data.ReadUnsignedShort();
             maxSubHeaderIndex = Math.Max(maxSubHeaderIndex, subHeaderKeys[i] / 8);
         }
+        cmap.CountEntries(maxSubHeaderIndex + 1);
         var subHeaders = new SubHeader[(maxSubHeaderIndex + 1)];
         for (int i = 0; i <= maxSubHeaderIndex; ++i) {
             var firstCode = data.ReadUnsignedShort();
@@ -362,8 +385,8 @@ public class CmapSubtable : ICmapLookup {
             subHeaders[i] = new SubHeader(firstCode, entryCount, idDelta, idRangeOffset);
         }
         var startGlyphIndexOffset = data.CurrentPosition;
-        this.glyphIdToCharacterCode = NewGlyphIdToCharacterCode(numGlyphs);
-        this.characterCodeToGlyphId = JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
+        this.glyphIdToCharacterCode = NewGlyphIdToCharacterCode(cmap, numGlyphs);
+        this.characterCodeToGlyphId = JavaCompat.NewJavaDictionary<int, int>();
         if (numGlyphs == 0) {
             LOG.LogWarning("subtable has no glyphs");
             return;
@@ -404,14 +427,15 @@ public class CmapSubtable : ICmapLookup {
                     continue;
                 }
                 this.glyphIdToCharacterCode[p] = charCode;
-                this.characterCodeToGlyphId[charCode] = p;
+                MapCode(cmap, charCode, p);
             }
         }
     }
 
-    internal virtual void ProcessSubtype0(TTFDataStream data) {
+    internal virtual void ProcessSubtype0(CmapTable cmap, TTFDataStream data) {
+        cmap.CountEntries(256);
         var glyphMapping = data.Read(256);
-        this.glyphIdToCharacterCode = NewGlyphIdToCharacterCode(256);
+        this.glyphIdToCharacterCode = NewGlyphIdToCharacterCode(cmap, 256);
         this.characterCodeToGlyphId = JavaCompat.NewJavaDictionary<int, int>(glyphMapping.Length);
         for (int i = 0; i < glyphMapping.Length; i++) {
             var glyphIndex = (int)glyphMapping[i];
@@ -420,7 +444,8 @@ public class CmapSubtable : ICmapLookup {
         }
     }
 
-    int[] NewGlyphIdToCharacterCode(int size) {
+    static int[] NewGlyphIdToCharacterCode(CmapTable cmap, int size) {
+        cmap.CountEntries(size / INTS_PER_ENTRY);
         var gidToCode = new int[size];
         JavaCompat.Fill(gidToCode, -1);
         return gidToCode;
