@@ -397,6 +397,30 @@ public sealed class FastPathTests {
     }
 
     [Fact]
+    public void ThreadsGetTheSameNamesWhileOthersAreCollected() {
+        const int count = 20_000;
+        var all = new COSName[8][];
+        Parallel.For(
+            0,
+            all.Length,
+            thread => {
+                all[thread] = new COSName[count];
+                for (var index = 0; index < count; index++) {
+                    all[thread][index] = COSName.GetPDFName($"Shared{index}");
+                    COSName.GetPDFName($"Dropped{thread}x{index}");
+                    if (index % 5000 == thread * 600) {
+                        GC.Collect();
+                    }
+                }
+            }
+        );
+        for (var index = 0; index < count; index++) {
+            Assert.Equal($"Shared{index}", all[0][index].Value);
+            Assert.All(all, names => Assert.Same(all[0][index], names[index]));
+        }
+    }
+
+    [Fact]
     public void TextSplitsOnSpaceAsWithTheRegularExpression() {
         var random = new Random(1);
         for (var index = 0; index < 50_000; index++) {

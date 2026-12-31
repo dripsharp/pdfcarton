@@ -6,17 +6,16 @@
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
-using System.Runtime.InteropServices;
 using DripSharp.PdfCarton.Util;
 using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Cos;
 
 public sealed class COSName : COSBase, IComparable<COSName> {
-    static readonly ConcurrentDictionary<byte[], COSName> nameMap;
+    // The names of files, by the first bits of their hash. More than one, so that threads seldom wait.
+    static readonly WeakNames[] fileNames;
 
     static readonly IDictionary<JavaByteBuffer, COSName> commonNameMap;
 
@@ -1221,14 +1220,10 @@ public sealed class COSName : COSBase, IComparable<COSName> {
         }
         ref COSName slot = ref recentNames[(int)((uint)hash * 2654435769u >> 22)];
         var recent = slot;
-        var signedBytes = MemoryMarshal.Cast<byte, byte>(bytes);
-        if (recent != null
-            && recent.hash == hash
-            && MemoryExtensions.SequenceEqual(signedBytes, new ReadOnlySpan<byte>(recent.nameBytes))
-        ) {
+        if (recent != null && recent.hash == hash && recent.HasBytes(bytes)) {
             return recent;
         }
-        var name = GetPDFName(signedBytes.ToArray());
+        var name = Find(bytes.ToArray());
         // The slots keep their names alive, so none may be large.
         if (bytes.Length <= 64) {
             slot = name;
@@ -1237,33 +1232,32 @@ public sealed class COSName : COSBase, IComparable<COSName> {
     }
 
     public static COSName GetPDFName(byte[] bytes) {
-        COSName name = null;
-        if (bytes != null) {
-            var lookupKey = JavaByteBuffer.wrap(bytes);
-            name = JavaCompat.MapGet(commonNameMap, lookupKey);
-            if (name == null && !nameMap.TryGetValue(bytes, out name)) {
-                name = new COSName(bytes, false);
-            }
+        return bytes == null ? null : GetPDFName(new ReadOnlySpan<byte>(bytes));
+    }
+
+    static COSName Find(byte[] ownBytes) {
+        var name = JavaCompat.MapGet(commonNameMap, JavaByteBuffer.wrap(ownBytes));
+        if (name == null) {
+            var bucketHash = SeededHash.Of(ownBytes);
+            name = fileNames[(uint)bucketHash >> 27].GetOrAdd(ownBytes, bucketHash);
         }
         return name;
     }
 
-    COSName(byte[] bytes, bool staticValue) {
-        var storedBytes = JavaCompat.CopyOf(bytes, bytes.Length);
-        this.nameBytes = storedBytes;
-        this.hash = JavaCompat.ArrayHash(storedBytes);
-        this.BucketHash = SeededHash.Of(storedBytes);
-        if (staticValue) {
-            commonNameMap[JavaByteBuffer.wrap(storedBytes)] = this;
-        } else {
-            nameMap[storedBytes] = this;
-        }
+    // Only for WeakNames and the names below, so that equal names are one object.
+    internal COSName(byte[] ownBytes, int bucketHash) {
+        this.nameBytes = ownBytes;
+        this.hash = JavaCompat.ArrayHash(ownBytes);
+        this.BucketHash = bucketHash;
     }
 
-    COSName(byte[] storedBytes) : this(storedBytes, false) { }
+    COSName(byte[] ownBytes) : this(ownBytes, SeededHash.Of(ownBytes)) {
+        commonNameMap[JavaByteBuffer.wrap(ownBytes)] = this;
+    }
 
-    COSName(string aName)
-        : this(JavaCompat.StringGetBytes(aName, JavaStandardCharsets.UTF8), true) { }
+    COSName(string aName) : this(JavaCompat.StringGetBytes(aName, JavaStandardCharsets.UTF8)) { }
+
+    internal bool HasBytes(ReadOnlySpan<byte> bytes) => bytes.SequenceEqual(this.nameBytes);
 
     public byte[] GetBytes() {
         return JavaCompat.CopyOf(this.nameBytes, this.nameBytes.Length);
@@ -1347,13 +1341,19 @@ public sealed class COSName : COSBase, IComparable<COSName> {
         }
     }
 
+    /// <summary>
+    /// Forgets the names parsed lately. There is no need to call this: they are few and short,
+    /// and all other names of a file can be collected once nothing uses them.
+    /// </summary>
     public static void ClearResources() {
-        nameMap.Clear();
         Array.Clear(recentNames, 0, recentNames.Length);
     }
 
     static COSName() {
-        nameMap = new ConcurrentDictionary<byte[], COSName>(new SeededHash.BytesComparer());
+        fileNames = new WeakNames[32];
+        for (var i = 0; i < fileNames.Length; i++) {
+            fileNames[i] = new WeakNames();
+        }
         commonNameMap = JavaCompat.NewJavaDictionary<JavaByteBuffer, COSName>(768);
         A = new COSName("A");
         Aa = new COSName("AA");

@@ -5,7 +5,6 @@
 
 using System;
 using System.Buffers.Binary;
-using System.Collections.Generic;
 using System.Security.Cryptography;
 
 namespace DripSharp.PdfCarton.Cos;
@@ -72,11 +71,4 @@ static class SeededHash {
     }
 
     static ulong Rotate(ulong value, int bits) => (value << bits) | (value >> (64 - bits));
-
-    /// <summary>Compares arrays by their bytes.</summary>
-    internal sealed class BytesComparer : IEqualityComparer<byte[]> {
-        public bool Equals(byte[]? left, byte[]? right) => left.AsSpan().SequenceEqual(right);
-
-        public int GetHashCode(byte[] bytes) => Of(bytes);
-    }
 }

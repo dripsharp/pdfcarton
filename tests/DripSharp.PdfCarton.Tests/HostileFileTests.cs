@@ -360,22 +360,17 @@ public sealed class HostileFileTests : IDisposable {
             Bytes($"<<{string.Concat(names.Select((name, number) => $"/{name} {number}"))}>>"),
         ]);
 
-        try {
-            Within(
-                Seconds,
-                () => {
-                    using var document = Load(pdf);
-                    var keys = document.DocumentCatalog.COSObject.GetCOSDictionary(
-                        COSName.GetPDFName("PieceInfo")
-                    );
-                    Assert.Equal(names, keys.KeySet().Select(key => key.Value));
-                    Assert.Equal(names.Length - 1, keys.GetInt(names[^1]));
-                }
-            );
-        } finally {
-            // Names are kept for the whole process.
-            COSName.ClearResources();
-        }
+        Within(
+            Seconds,
+            () => {
+                using var document = Load(pdf);
+                var keys = document.DocumentCatalog.COSObject.GetCOSDictionary(
+                    COSName.GetPDFName("PieceInfo")
+                );
+                Assert.Equal(names, keys.KeySet().Select(key => key.Value));
+                Assert.Equal(names.Length - 1, keys.GetInt(names[^1]));
+            }
+        );
     }
 
     // Without a table every object is read first. The trailer then passed its state on to each
@@ -1813,7 +1808,7 @@ public sealed class HostileFileTests : IDisposable {
     /// A PDF of the given objects, numbered from 1, and a cross-reference stream.
     /// An object without a body is in the object stream that comes next.
     /// </summary>
-    static byte[] Numbered(IReadOnlyList<byte[]?> bodies) {
+    internal static byte[] Numbered(IReadOnlyList<byte[]?> bodies) {
         using var pdf = new MemoryStream();
         using var rows = new MemoryStream();
         void Row(int type, long value) =>
@@ -3103,5 +3098,61 @@ public sealed class HostileFileTests : IDisposable {
             $"Still running after {seconds} seconds."
         );
         error?.Throw();
+    }
+}
+
+[CollectionDefinition(nameof(NameLifetimeCollection), DisableParallelization = true)]
+public sealed class NameLifetimeCollection { }
+
+/// <summary>Not run beside other tests, as they use the same heap.</summary>
+[Collection(nameof(NameLifetimeCollection))]
+public sealed class NameLifetimeTests {
+    // Each name takes more than 100 bytes. They were all kept until the process ended.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void NamesGoWithTheirFile(bool inContent) {
+        const int count = 1_000_000;
+        Read(File(10, inContent), 10, inContent);
+        var pdf = File(count, inContent);
+        var start = Heap();
+
+        var open = Read(pdf, count, inContent);
+
+        var kept = Heap() - start;
+        Assert.True(kept < 4 << 20, $"{kept:N0} bytes were kept");
+        // The names were there: those of a content stream only one at a time.
+        Assert.True(inContent || open - start > 100 << 20, $"{open - start:N0} bytes were used");
+        GC.KeepAlive(pdf);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static long Read(byte[] pdf, int count, bool inContent) {
+        using var document = Loader.LoadPDF(pdf);
+        if (inContent) {
+            Assert.Equal("", new PDFTextStripper().GetText(document).Trim());
+            return 0;
+        }
+        var names = document.DocumentCatalog.COSObject.GetCOSArray(COSName.GetPDFName("Names"));
+        Assert.Equal(count, names.Count);
+        return Heap();
+    }
+
+    static byte[] File(int count, bool inContent) {
+        var names = string.Concat(Enumerable.Range(0, count).Select(number => $"/Kept{number:x} "));
+        return inContent
+            ? Pdf("/MediaBox[0 0 100 100]", "4 0 R", Stream("", Bytes($"{names}n")))
+            : HostileFileTests.Numbered([
+                Bytes($"<</Type/Catalog/Pages 2 0 R/Names[{names}]>>"),
+                Bytes("<</Type/Pages/Kids[]/Count 0>>"),
+            ]);
+    }
+
+    static long Heap() {
+        for (var i = 0; i < 3; i++) {
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+        }
+        return GC.GetTotalMemory(forceFullCollection: true);
     }
 }
