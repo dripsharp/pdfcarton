@@ -63,7 +63,6 @@ public sealed class DamagedResourceTests : IDisposable {
 
     // The last one has a string of a negative length.
     [Theory]
-    [InlineData("/Subrs 1 array dup -1 5 RD abcde NP ND\n")]
     [InlineData("/BlueFuzz /X def\n")]
     [InlineData("/Subrs 1 array dup 0 -5 RD abcde NP ND\n")]
     public void ADamagedType1FontIsReplaced(string entries) {

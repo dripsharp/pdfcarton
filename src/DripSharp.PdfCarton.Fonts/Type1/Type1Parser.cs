@@ -506,6 +506,7 @@ sealed class Type1Parser {
         while (this.font.subrs.Count < Math.Min(declared, MAX_EMPTY_SUBRS)) {
             this.font.subrs.Add(null);
         }
+        int outside = 0;
         for (int i = 0; i < length; i++) {
             if (this.lexer.PeekToken() == null) {
                 break;
@@ -521,10 +522,20 @@ sealed class Type1Parser {
             if (j == this.font.subrs.Count && j < declared) {
                 this.font.subrs.Add(null);
             }
-            if (j < this.font.subrs.Count) {
+            // Java fails for a negative index. No glyph can call one, so the rest of the font is still good.
+            if (j >= 0 && j < this.font.subrs.Count) {
                 this.font.subrs[j] = DecryptCharstring(charstring.Data, lenIV);
+            } else {
+                outside++;
             }
             ReadPut();
+        }
+        if (outside > 0) {
+            LOG.LogWarning(
+                "Type 1 font has {Outside} subroutines with a number outside of the array of {Count}, they are ignored",
+                outside,
+                this.font.subrs.Count
+            );
         }
         ReadDef();
     }
