@@ -15,7 +15,7 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Cos;
 
 public class COSArray : COSBase, IEnumerable<COSBase>, ICOSUpdateInfo {
-    readonly IList<COSBase> objects;
+    readonly List<COSBase> objects;
 
     readonly COSUpdateState updateState = null;
 
@@ -209,6 +209,13 @@ public class COSArray : COSBase, IEnumerable<COSBase>, ICOSUpdateInfo {
             UpdateState.Update();
         }
         return removed;
+    }
+
+    // Asks once for each element, from first to last.
+    internal void RemoveWhere(Predicate<COSBase> match) {
+        if (this.objects.RemoveAll(match) > 0) {
+            UpdateState.Update();
+        }
     }
 
     public virtual bool RemoveObject(COSBase o) {

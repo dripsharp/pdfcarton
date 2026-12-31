@@ -1170,7 +1170,11 @@ public class COSParser : BaseParser, ICOSParser {
         if (this.trailerWasRebuild) {
             var pages = root.GetCOSDictionary(COSName.Pages);
             if (pages != null) {
-                CheckPagesDictionary(pages, new HashSet<COSObject>());
+                CheckPagesDictionary(
+                    pages,
+                    new HashSet<COSObject>(),
+                    new Dictionary<COSArray, Dictionary<COSObject, int>>()
+                );
             }
         }
         if (root.GetCOSDictionary(COSName.Pages) == null) {
@@ -1178,29 +1182,37 @@ public class COSParser : BaseParser, ICOSParser {
         }
     }
 
-    int CheckPagesDictionary(COSDictionary pagesDict, ISet<COSObject> set) {
+    // Removing the kids one by one would search the array for each of them, so they are counted
+    // in removals first. Nodes can share an array, so it is brought up to date before it is read.
+    int CheckPagesDictionary(
+        COSDictionary pagesDict,
+        ISet<COSObject> set,
+        Dictionary<COSArray, Dictionary<COSObject, int>> removals
+    ) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         var kidsArray = pagesDict.GetCOSArray(COSName.Kids);
         int numberOfPages = 0;
         if (kidsArray != null) {
+            RemoveKids(kidsArray, removals);
             var kidsList = kidsArray.ToList();
             foreach (var kid in kidsList) {
-                if (kid is not COSObject || set.Contains((COSObject)kid)) {
-                    kidsArray.Remove(kid);
+                // RemoveKids leaves only references.
+                var kidObject = (COSObject)kid;
+                if (set.Contains(kidObject)) {
+                    CountRemoval(kidsArray, kidObject, removals);
                     continue;
                 }
-                var kidObject = (COSObject)kid;
                 var kidBaseobject = kidObject.GetObject();
                 if (kidBaseobject == null || object.Equals(kidBaseobject, COSNull.Null)) {
                     LOG.LogWarning("Removed null object {Kid} from pages dictionary", kid);
-                    kidsArray.Remove(kid);
+                    CountRemoval(kidsArray, kidObject, removals);
                 } else {
                     if (kidBaseobject is COSDictionary) {
                         var kidDictionary = (COSDictionary)kidBaseobject;
                         var type = kidDictionary.GetCOSName(COSName.Type);
                         if (COSName.Pages.Equals(type)) {
                             set.Add(kidObject);
-                            numberOfPages += CheckPagesDictionary(kidDictionary, set);
+                            numberOfPages += CheckPagesDictionary(kidDictionary, set, removals);
                         } else {
                             if (COSName.Page.Equals(type)) {
                                 numberOfPages++;
@@ -1209,9 +1221,42 @@ public class COSParser : BaseParser, ICOSParser {
                     }
                 }
             }
+            RemoveKids(kidsArray, removals);
         }
         pagesDict.SetInt(COSName.Count, numberOfPages);
         return numberOfPages;
+    }
+
+    static void CountRemoval(
+        COSArray kids,
+        COSObject kid,
+        Dictionary<COSArray, Dictionary<COSObject, int>> removals
+    ) {
+        if (!removals.TryGetValue(kids, out var counts)) {
+            removals[kids] = counts = new Dictionary<COSObject, int>();
+        }
+        counts.TryGetValue(kid, out var count);
+        counts[kid] = count + 1;
+    }
+
+    // Removes what is not a reference, and the first ones of each kid, as many as were counted.
+    static void RemoveKids(
+        COSArray kids,
+        Dictionary<COSArray, Dictionary<COSObject, int>> removals
+    ) {
+        if (removals.TryGetValue(kids, out var counts)) {
+            removals.Remove(kids);
+        }
+        kids.RemoveWhere(kid => {
+            if (kid is not COSObject kidObject) {
+                return true;
+            }
+            if (counts == null || !counts.TryGetValue(kidObject, out var count) || count == 0) {
+                return false;
+            }
+            counts[kidObject] = count - 1;
+            return true;
+        });
     }
 
     long ParseStartXref() {
