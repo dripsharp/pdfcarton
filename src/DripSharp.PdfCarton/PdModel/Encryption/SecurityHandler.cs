@@ -75,6 +75,17 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler
 
     public abstract void PrepareDocumentForEncryption(PDDocument doc);
 
+    // Java PDFBox writes into the /Encrypt dictionary of a loaded file. What the new protection
+    // does not set would stay there, and an /EncryptMetadata false does not fit the new keys.
+    // The document keeps its handler: one of the host can have called this one.
+    private protected PDEncryption NewEncryption(PDDocument document) {
+        var current = document.Encryption;
+        return new PDEncryption {
+            SecurityHandler =
+                current != null && current.HasSecurityHandler ? current.SecurityHandler : this,
+        };
+    }
+
     public abstract void PrepareForDecryption(
         PDEncryption encryption,
         COSArray documentIDArray,

@@ -286,17 +286,11 @@ public sealed class StandardSecurityHandler : SecurityHandler<StandardProtection
     }
 
     public override void PrepareDocumentForEncryption(PDDocument document) {
-        var encryptionDictionary = document.Encryption;
-        if (encryptionDictionary == null) {
-            encryptionDictionary = new PDEncryption();
-        }
+        var encryptionDictionary = NewEncryption(document);
         var version = ComputeVersionNumber();
         var revision = ComputeRevisionNumber(version);
         encryptionDictionary.Filter = Filter;
         encryptionDictionary.Version = version;
-        if (version != REVISION_4 && version != REVISION_5) {
-            encryptionDictionary.RemoveV45filters();
-        }
         encryptionDictionary.Revision = revision;
         encryptionDictionary.Length = KeyLength;
         var protectionPolicy = ProtectionPolicy;

@@ -116,8 +116,7 @@ public sealed class EncryptionDefaultsTests {
         Assert.Equal(Title, forRecipient.DocumentInformation.Title);
     }
 
-    // Protect keeps the /Encrypt dictionary of a loaded file, with entries that the new
-    // protection does not write. "test1" and "test2" are recipients; the files have "test1".
+    // ReprotectedFileTests has more of these. "test1" and "test2" are recipients; the files have "test1".
     [Theory]
     [InlineData("old-default-certificate.pdf", "test1")]
     [InlineData("old-default-certificate.pdf", "test2")]

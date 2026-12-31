@@ -208,17 +208,11 @@ public sealed class PublicKeySecurityHandler : SecurityHandler<PublicKeyProtecti
 
     public override void PrepareDocumentForEncryption(PDDocument doc) {
         try {
-            var dictionary = doc.Encryption;
-            if (dictionary == null) {
-                dictionary = new PDEncryption();
-            }
+            var dictionary = NewEncryption(doc);
             dictionary.Filter = Filter;
             dictionary.Length = KeyLength;
             var version = ComputeVersionNumber();
             dictionary.Version = version;
-            dictionary.RemoveV45filters();
-            // A loaded file can have these. Readers prefer them to those in the crypt filter.
-            dictionary.COSObject.RemoveItem(COSName.Recipients);
             var seed = new byte[20];
             JavaKeyGenerator key;
             try {
