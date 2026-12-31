@@ -15,7 +15,35 @@ using DripSharp.PdfCarton.Preflight.Utils;
 namespace DripSharp.PdfCarton.Preflight.Process;
 
 public class BookmarkValidationProcess : AbstractProcess {
+    // The level on which each item was first met. Items can be shared by any number of levels, so
+    // validating them again each time could take exponential time.
+    readonly Dictionary<COSDictionary, OutlineLevel> levelOfItem =
+        new Dictionary<COSDictionary, OutlineLevel>();
+
+    /// <summary>What is known of the items that follow each other on a level.</summary>
+    sealed class OutlineLevel {
+        /// <summary>False while the items or their descendants are being validated.</summary>
+        internal bool IsFinished { get; set; }
+
+        internal bool IsValid { get; set; } = true;
+
+        /// <summary>False if the items do not end, or were not followed to the end.</summary>
+        internal bool HasEnd { get; set; }
+
+        internal COSObject LastObject { get; set; }
+
+        internal COSObject NextOfLast { get; set; }
+
+        internal void EndLike(OutlineLevel other) {
+            IsValid &= other.IsValid;
+            HasEnd = other.HasEnd;
+            LastObject = other.LastObject;
+            NextOfLast = other.NextOfLast;
+        }
+    }
+
     public override void Validate(PreflightContext ctx) {
+        this.levelOfItem.Clear();
         var catalog = ctx.Document.DocumentCatalog;
         if (catalog != null) {
             var outlineHierarchy = catalog.DocumentOutline;
@@ -80,12 +108,11 @@ public class BookmarkValidationProcess : AbstractProcess {
         COSObject lastObj
     ) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
-        var currentItem = inputItem;
-        var currentObj = firstObj;
-        ISet<COSObject> levelObjects = new HashSet<COSObject>();
-        levelObjects.Add(firstObj);
+        if (inputItem == null) {
+            return true;
+        }
         bool result = true;
-        if (currentItem != null && inputItem.PreviousSibling != null) {
+        if (inputItem.PreviousSibling != null) {
             AddValidationError(
                 ctx,
                 new ValidationResult.ValidationError(
@@ -95,10 +122,53 @@ public class BookmarkValidationProcess : AbstractProcess {
             );
             result = false;
         }
-        while (currentItem != null) {
+        var level = new OutlineLevel();
+        ExploreOutlineItems(ctx, inputItem, firstObj, level);
+        level.IsFinished = true;
+        if (level.HasEnd && !object.Equals(level.LastObject, lastObj)) {
+            AddValidationError(
+                ctx,
+                new ValidationResult.ValidationError(
+                    PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                    $"Last object on a level isn't the expected /Last: {lastObj}, but is {level.NextOfLast}"
+                )
+            );
+            result = false;
+        }
+        return result && level.IsValid;
+    }
+
+    void ExploreOutlineItems(
+        PreflightContext ctx,
+        PDOutlineItem inputItem,
+        COSObject firstObj,
+        OutlineLevel level
+    ) {
+        var currentItem = inputItem;
+        var currentObj = firstObj;
+        ISet<COSObject> levelObjects = new HashSet<COSObject>();
+        levelObjects.Add(firstObj);
+        while (true) {
+            if (this.levelOfItem.TryGetValue(currentItem.COSObject, out var known)) {
+                if (known.IsFinished) {
+                    // The errors from here on were reported then. Only the end can be wrong for this level.
+                    level.EndLike(known);
+                } else {
+                    AddValidationError(
+                        ctx,
+                        new ValidationResult.ValidationError(
+                            PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                            $"Loop detected: {currentObj} is among its own descendants"
+                        )
+                    );
+                    level.IsValid = false;
+                }
+                return;
+            }
+            this.levelOfItem[currentItem.COSObject] = level;
             var realPrevObject = currentObj;
             if (!ValidateItem(ctx, currentItem)) {
-                result = false;
+                level.IsValid = false;
             }
             currentObj = ToCOSObject(currentItem.COSObject.GetItem(COSName.Next));
             if (levelObjects.Contains(currentObj)) {
@@ -109,7 +179,8 @@ public class BookmarkValidationProcess : AbstractProcess {
                         $"Loop detected: /Next {currentObj} is already in the list"
                     )
                 );
-                return false;
+                level.IsValid = false;
+                return;
             }
             if (realPrevObject == null) {
                 AddValidationError(
@@ -119,36 +190,29 @@ public class BookmarkValidationProcess : AbstractProcess {
                         $"Outline object before {currentObj} is null"
                     )
                 );
-                return false;
+                level.IsValid = false;
+                return;
             }
             levelObjects.Add(currentObj);
             currentItem = currentItem.NextSibling;
             if (currentItem == null) {
-                if (!object.Equals(realPrevObject, lastObj)) {
-                    AddValidationError(
-                        ctx,
-                        new ValidationResult.ValidationError(
-                            PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
-                            $"Last object on a level isn't the expected /Last: {lastObj}, but is {currentObj}"
-                        )
-                    );
-                    result = false;
-                }
-            } else {
-                var prevObject = ToCOSObject(currentItem.COSObject.GetItem(COSName.Prev));
-                if (!object.Equals(realPrevObject, prevObject)) {
-                    AddValidationError(
-                        ctx,
-                        new ValidationResult.ValidationError(
-                            PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
-                            $"The value of /Prev at {currentObj} doesn't point to previous object {realPrevObject}, but to {prevObject}"
-                        )
-                    );
-                    result = false;
-                }
+                level.HasEnd = true;
+                level.LastObject = realPrevObject;
+                level.NextOfLast = currentObj;
+                return;
+            }
+            var prevObject = ToCOSObject(currentItem.COSObject.GetItem(COSName.Prev));
+            if (!object.Equals(realPrevObject, prevObject)) {
+                AddValidationError(
+                    ctx,
+                    new ValidationResult.ValidationError(
+                        PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
+                        $"The value of /Prev at {currentObj} doesn't point to previous object {realPrevObject}, but to {prevObject}"
+                    )
+                );
+                level.IsValid = false;
             }
         }
-        return result;
     }
 
     protected internal virtual bool ValidateItem(PreflightContext ctx, PDOutlineItem inputItem) {

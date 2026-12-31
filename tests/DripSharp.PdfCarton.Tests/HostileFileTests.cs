@@ -3808,6 +3808,101 @@ public sealed class HostileFileTests : IDisposable {
         );
     }
 
+    // Each level has two items with the same children, so there are 2^60 ways to the last one.
+    [Theory]
+    [InlineData("")]
+    [InlineData("/A<</S/URI/URI(a)>>/Dest[3 0 R/Fit]")]
+    public void PreflightValidatesSharedOutlineItemsOnce(string lastItem) {
+        const int levels = 60;
+        var items = Enumerable
+            .Range(0, levels)
+            .SelectMany(level => {
+                var first = 5 + 2 * level;
+                var more = level + 1 < levels
+                    ? $"/First {first + 2} 0 R/Last {first + 3} 0 R/Count 2"
+                    : "";
+                return (string[])
+                    [
+                        $"<</Title(a)/Next {first + 1} 0 R{more}>>",
+                        $"<</Title(b)/Prev {first} 0 R{more}{(more == "" ? lastItem : "")}>>",
+                    ];
+            });
+
+        var errors = OutlineErrors(["<</Type/Outlines/First 5 0 R/Last 6 0 R/Count 2>>", .. items]);
+
+        if (lastItem == "") {
+            Assert.Empty(errors);
+        } else {
+            Assert.Contains("Dest entry isn't permitted", Assert.Single(errors));
+        }
+    }
+
+    // The children of the three items are 8, 9 and 10, then 9 and 10, then only 10. The last item says
+    // that its last child is 9. Where the levels start and end is checked for each of them.
+    [Fact]
+    public void PreflightChecksTheEndsOfOutlineLevelsThatShareItems() {
+        var errors = OutlineErrors(
+            "<</Type/Outlines/First 5 0 R/Last 7 0 R/Count 3>>",
+            "<</Title(a)/Next 6 0 R/First 8 0 R/Last 10 0 R/Count 3>>",
+            "<</Title(b)/Prev 5 0 R/Next 7 0 R/First 9 0 R/Last 10 0 R/Count 2>>",
+            "<</Title(c)/Prev 6 0 R/First 10 0 R/Last 9 0 R/Count 1>>",
+            "<</Title(d)/Next 9 0 R>>",
+            "<</Title(e)/Prev 8 0 R/Next 10 0 R>>",
+            "<</Title(f)/Prev 9 0 R/A<</S/URI/URI(a)>>/Dest[3 0 R/Fit]>>"
+        );
+
+        Assert.Collection(
+            errors,
+            error => Assert.Contains("Dest entry isn't permitted", error),
+            error => Assert.Contains("/Prev of first object COSObject{9 0 R}", error),
+            error => Assert.Contains("/Prev of first object COSObject{10 0 R}", error),
+            error => Assert.Contains("isn't the expected /Last: COSObject{9 0 R}", error)
+        );
+    }
+
+    [Theory]
+    [InlineData(5, "")]
+    [InlineData(6, "")]
+    [InlineData(5, "/Next 7 0 R")]
+    public void PreflightReportsAnOutlineItemInsideItself(int child, string next) {
+        var errors = OutlineErrors(
+            "<</Type/Outlines/First 5 0 R/Last 5 0 R/Count 1>>",
+            $"<</Title(a)/First {child} 0 R/Last {child} 0 R/Count 1{next}>>",
+            "<</Title(b)/First 5 0 R/Last 5 0 R/Count 1>>",
+            "<</Title(c)/Prev 5 0 R>>"
+        );
+
+        Assert.Contains("COSObject{5 0 R} is among its own descendants", errors[0]);
+        // The rest is still validated: 7 is after what should be the last item.
+        Assert.Equal(next == "" ? 1 : 2, errors.Count);
+    }
+
+    /// <summary>What preflight says of an outline. The objects are numbered from 4, which is the outline.</summary>
+    static List<string> OutlineErrors(params string[] objects) {
+        var pdf = Pdf("/MediaBox[0 0 9 9]", "null", [.. objects.Select(Bytes)]);
+        var errors = new List<string>();
+        Within(
+            Seconds,
+            () => {
+                using var input = new RandomAccessReadBuffer(pdf);
+                using var document = (PreflightDocument)new PreflightParser(input).Parse();
+                document.DocumentCatalog.COSObject.SetItem(
+                    COSName.Outlines,
+                    document.Document.GetObjectFromPool(new COSObjectKey(4, 0))
+                );
+                errors.AddRange(
+                    document
+                        .Validate()
+                        .ErrorsList.Where(error =>
+                            error.ErrorCode == PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid
+                        )
+                        .Select(error => error.Details)
+                );
+            }
+        );
+        return errors;
+    }
+
     // Copying the page for each of these took 11 GB in all.
     [Theory]
     [InlineData(false)]
