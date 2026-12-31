@@ -370,17 +370,21 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
     void Remove(COSDictionary node) {
         var parent = node.GetCOSDictionary(COSName.Parent, COSName.P);
         var kids = parent.GetCOSArray(COSName.Kids);
+        var counts = ChangedCounts(node, parent, -1);
         if (kids.RemoveObject(node)) {
-            ChangeCounts(node, -1);
+            SetCounts(counts);
         }
     }
 
     public virtual void Add(PDPage page) {
         var node = page.COSObject;
+        // Java sets the parent of the page before it fails.
+        var kids = this.root.GetCOSArray(COSName.Kids)
+            ?? throw new IOException("The root of the page tree has no /Kids");
+        var counts = ChangedCounts(node, this.root, 1);
         node.SetItem(COSName.Parent, this.root);
-        var kids = this.root.GetCOSArray(COSName.Kids);
         kids.Add(node);
-        ChangeCounts(node, 1);
+        SetCounts(counts);
     }
 
     public virtual void InsertBefore(PDPage newPage, PDPage nextPage) {
@@ -391,8 +395,10 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
         for (int i = 0; i < kids.Count; ++i) {
             var pageDict = (COSDictionary)kids.GetObject(i);
             if (pageDict == nextPage.COSObject) {
-                kids.Add(i, newPage.COSObject);
+                var counts = ChangedCounts(newPage.COSObject, parentDict, 1);
                 newPage.COSObject.SetItem(COSName.Parent, parentDict);
+                kids.Add(i, newPage.COSObject);
+                SetCounts(counts);
                 found = true;
                 break;
             }
@@ -400,7 +406,6 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
         if (!found) {
             throw new ArgumentException("attempted to insert before orphan page");
         }
-        ChangeCounts(newPage.COSObject, 1);
     }
 
     public virtual void InsertAfter(PDPage newPage, PDPage prevPage) {
@@ -411,8 +416,10 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
         for (int i = 0; i < kids.Count; ++i) {
             var pageDict = (COSDictionary)kids.GetObject(i);
             if (pageDict == prevPage.COSObject) {
-                kids.Add(i + 1, newPage.COSObject);
+                var counts = ChangedCounts(newPage.COSObject, parentDict, 1);
                 newPage.COSObject.SetItem(COSName.Parent, parentDict);
+                kids.Add(i + 1, newPage.COSObject);
+                SetCounts(counts);
                 found = true;
                 break;
             }
@@ -420,16 +427,36 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
         if (!found) {
             throw new ArgumentException("attempted to insert before orphan page");
         }
-        ChangeCounts(newPage.COSObject, 1);
     }
 
-    /// <summary>Changes the count of each node above the page once, also if they are a cycle.</summary>
-    static void ChangeCounts(COSDictionary page, int change) {
+    /// <summary>
+    /// The new count of each node above the page, once for each, also if they are a cycle.
+    /// </summary>
+    /// <remarks>
+    /// Reading the nodes can fail, so this comes before any change to the tree or the page. Otherwise
+    /// some of the counts would be changed and others not.
+    /// </remarks>
+    static List<(COSDictionary Node, int Count)> ChangedCounts(
+        COSDictionary page,
+        COSDictionary parent,
+        int change
+    ) {
+        var counts = new List<(COSDictionary Node, int Count)>();
         var seen = new HashSet<COSDictionary> { page };
-        var node = page.GetCOSDictionary(COSName.Parent, COSName.P);
+        var node = parent;
         while (node != null && seen.Add(node)) {
-            node.SetInt(COSName.Count, node.GetInt(COSName.Count) + change);
+            if (node is UnmodifiableCOSDictionary) {
+                throw new NotSupportedException("A node of the page tree cannot be changed.");
+            }
+            counts.Add((node, node.GetInt(COSName.Count) + change));
             node = node.GetCOSDictionary(COSName.Parent, COSName.P);
+        }
+        return counts;
+    }
+
+    static void SetCounts(List<(COSDictionary Node, int Count)> counts) {
+        foreach (var (node, count) in counts) {
+            node.SetInt(COSName.Count, count);
         }
     }
 
