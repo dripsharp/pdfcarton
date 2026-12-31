@@ -1053,8 +1053,52 @@ public sealed class HostileFileTests : IDisposable {
         );
     }
 
+    // Most of these codes repeat. The different ones alone are within the limit.
     [Theory]
+    [InlineData(2, 4000, false)]
+    [InlineData(2, 4000, true)]
+    [InlineData(8, 65536, false)]
+    [InlineData(8, 65536, true)]
+    public void AFontWhoseCmapMapsTooManyCodesIsReplaced(int format, int groups, bool simple) {
+        PdfCartonSettings.MaxPageTime = null;
+
+        AssertReplaced(OverlappingCmap(format, groups), simple);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AFontWhoseCmapHasAGlyphPastTheLastOneIsReplaced(bool simple) =>
+        AssertReplaced(CmapGroups8(('A', 'A', 65535)), simple);
+
+    [Fact]
+    public void ACmapOfFormat8MayUseTheLastGlyphButNotTheNext() {
+        Assert.Equal(65534, ReadCmap(CmapGroups8(('A', 'B', 65533))).GetGlyphId('B'));
+        var error = Assert.Throws<IOException>(() => ReadCmap(CmapGroups8(('A', 'B', 65534))));
+        Assert.Equal("CMap contains an invalid glyph index", error.Message);
+    }
+
+    static void AssertReplaced(byte[] subtable, bool simple) {
+        var font = TrueTypeFont(65535, Cmap(1, true, subtable));
+        Within(
+            Seconds,
+            () => {
+                using var document =
+                    Load(TrueTypePage(font, "0041", 10, simple, "1 0 0 rg 0 0 10 10 re f"));
+                var loaded = document.GetPage(0).Resources.GetFont(COSName.GetPDFName("F"));
+                Assert.True(loaded.IsDamaged);
+                Assert.False(loaded.IsEmbedded);
+                new PDFTextStripper().GetText(document);
+                using var page = new PDFRenderer(document).RenderImage(0).ToSKBitmap();
+                Assert.Equal(SKColors.Red, page.GetPixel(5, 95));
+            }
+        );
+    }
+
+    [Theory]
+    [InlineData(2)]
     [InlineData(4)]
+    [InlineData(8)]
     [InlineData(12)]
     [InlineData(13)]
     public void ReadingACmapEndsWhenTheTimeOfThePageIsUp(int format) {
@@ -1134,6 +1178,10 @@ public sealed class HostileFileTests : IDisposable {
         // 17 times 65535 codes is just below the limit.
         Assert.Equal('A', ReadCmap(CmapSegments(17)).GetGlyphId('A'));
         Assert.Throws<LimitExceededException>(() => ReadCmap(CmapSegments(18)));
+        foreach (var format in (int[])[2, 8]) {
+            Assert.Equal('A', ReadCmap(OverlappingCmap(format, 17)).GetGlyphId('A'));
+            Assert.Throws<LimitExceededException>(() => ReadCmap(OverlappingCmap(format, 18)));
+        }
         foreach (var format in (int[])[12, 13]) {
             var subtable = CmapGroups(format);
             BinaryPrimitives.WriteInt32BigEndian(subtable.AsSpan(12), 0x110001);
@@ -1141,9 +1189,31 @@ public sealed class HostileFileTests : IDisposable {
         }
     }
 
-    static byte[] OverlappingCmap(int format, int groups) => format == 4
-        ? CmapSegments(groups)
-        : CmapGroups(format, [.. Enumerable.Repeat((0, 0x10FFFF, 0), groups)]);
+    static byte[] OverlappingCmap(int format, int groups) => format switch {
+        2 => CmapSubheaders(groups),
+        4 => CmapSegments(groups),
+        8 => CmapGroups8([.. Enumerable.Repeat((0, 65534, 0), groups)]),
+        _ => CmapGroups(format, [.. Enumerable.Repeat((0, 0x10FFFF, 0), groups)]),
+    };
+
+    /// <summary>A cmap subtable of format 2. Each subheader maps 65535 codes to the glyphs 0 to 65534.</summary>
+    static byte[] CmapSubheaders(int count) => [
+        .. Words(2, 0, 0),
+        .. new byte[2 * 255],
+        .. Words(8 * (count - 1)),
+        // The offset is from its own place to the glyphs, which follow the last subheader.
+        .. Enumerable.Range(0, count).SelectMany(i => Words(0, 65535, 0, 8 * (count - 1 - i) + 2)),
+        .. Words([.. Enumerable.Range(0, 65535)]),
+    ];
+
+    /// <summary>A cmap subtable of format 8 whose codes all have 16 bits.</summary>
+    static byte[] CmapGroups8(params (int First, int Last, int Glyph)[] groups) => [
+        .. Words(8, 0),
+        .. BigEndian32(0, 0),
+        .. new byte[8192],
+        .. BigEndian32(groups.Length),
+        .. groups.SelectMany(group => BigEndian32(group.First, group.Last, group.Glyph)),
+    ];
 
     static CmapSubtable ReadCmap(byte[] subtable) => new TTFParser(true)
         .Parse(new RandomAccessReadBuffer(TrueTypeFont(65535, Cmap(1, true, subtable))))

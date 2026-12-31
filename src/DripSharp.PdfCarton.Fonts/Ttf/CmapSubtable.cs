@@ -117,13 +117,20 @@ public class CmapSubtable : ICmapLookup {
             LOG.LogWarning("subtable has no glyphs");
             return;
         }
+        // Groups may overlap, so each could map all the codes again.
+        long codes = 0;
         for (long i = 0; i < nbGroups; ++i) {
+            PageBudget.Check();
             var firstCode = data.ReadUnsignedInt();
             var endCode = data.ReadUnsignedInt();
             var startGlyph = data.ReadUnsignedInt();
             if (firstCode > endCode || 0 > firstCode) {
                 throw new IOException("Range invalid");
             }
+            var groupCodes = endCode - firstCode + 1;
+            codes += groupCodes;
+            CheckCodes(codes);
+            cmap.CountEntries(groupCodes);
             for (long j = firstCode; j <= endCode; ++j) {
                 if (j > int.MaxValue) {
                     throw new IOException($"[Sub Format 8] Invalid character code {j}");
@@ -144,11 +151,11 @@ public class CmapSubtable : ICmapLookup {
                     currentCharCode = (int)codepoint;
                 }
                 var glyphIndex = startGlyph + (j - firstCode);
-                if (glyphIndex > numGlyphs || glyphIndex > int.MaxValue) {
+                if (glyphIndex >= numGlyphs || glyphIndex > int.MaxValue) {
                     throw new IOException("CMap contains an invalid glyph index");
                 }
                 this.glyphIdToCharacterCode[(int)glyphIndex] = currentCharCode;
-                MapCode(cmap, currentCharCode, (int)glyphIndex);
+                this.characterCodeToGlyphId[currentCharCode] = (int)glyphIndex;
             }
         }
     }
@@ -332,13 +339,6 @@ public class CmapSubtable : ICmapLookup {
         BuildGlyphIdToCharacterCodeLookup(cmap, maxGlyphId);
     }
 
-    /// <summary>Formats 2 and 8 only know how many codes they map once they have read them.</summary>
-    void MapCode(CmapTable cmap, int code, int glyph) {
-        var known = this.characterCodeToGlyphId.Count;
-        this.characterCodeToGlyphId[code] = glyph;
-        cmap.CountEntries(this.characterCodeToGlyphId.Count - known);
-    }
-
     static void CheckCodes(long count) {
         if (count > MAX_CODES) {
             throw new LimitExceededException($"cmap subtable maps more than {MAX_CODES} codes");
@@ -391,9 +391,17 @@ public class CmapSubtable : ICmapLookup {
             LOG.LogWarning("subtable has no glyphs");
             return;
         }
+        // The codes and glyphs of subheaders may overlap, so each could map 65535 codes again.
+        long codes = 0;
+        foreach (var subHeader in subHeaders) {
+            codes += subHeader.EntryCount;
+        }
+        CheckCodes(codes);
+        cmap.CountEntries(codes);
         ISet<int> logged = new HashSet<int>();
         bool maxLoggingReached = false;
         for (int i = 0; i <= maxSubHeaderIndex; ++i) {
+            PageBudget.Check();
             var sh = subHeaders[i];
             var firstCode = sh.FirstCode;
             var idRangeOffset = sh.IdRangeOffset;
@@ -427,7 +435,7 @@ public class CmapSubtable : ICmapLookup {
                     continue;
                 }
                 this.glyphIdToCharacterCode[p] = charCode;
-                MapCode(cmap, charCode, p);
+                this.characterCodeToGlyphId[charCode] = p;
             }
         }
     }
