@@ -91,16 +91,19 @@ public sealed class CffIndexOffsetTests {
     public void APageWithSuchAFontIsDrawnWithASubstitute(Part part, bool cid) {
         var pdf = Page(Font(part), cid);
 
-        var allocated = Allocated(() => {
-            Assert.True(LoadedFontIsDamaged(pdf));
-            using var document = Loader.LoadPDF(pdf);
-            Assert.Equal("A", new PDFTextStripper().GetText(document).Trim());
-        });
-        Assert.InRange(allocated, 0, MaxAllocated);
+        // The first time also looks for the fonts of the computer.
+        ReadText();
+        Assert.InRange(Allocated(ReadText), 0, MaxAllocated);
 
         // What follows the text is drawn too.
         using var page = RenderPage(pdf);
         Assert.Equal(SKColors.Black, page.GetPixel(85, 15));
+
+        void ReadText() {
+            Assert.True(LoadedFontIsDamaged(pdf));
+            using var document = Loader.LoadPDF(pdf);
+            Assert.Equal("A", new PDFTextStripper().GetText(document).Trim());
+        }
     }
 
     static bool LoadedFontIsDamaged(byte[] pdf) {
