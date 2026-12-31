@@ -4594,6 +4594,168 @@ public sealed class HostileFileTests : IDisposable {
         );
     }
 
+    // Without the fix, this takes the time of the page.
+    [Fact]
+    public void SharedTilingPatternsAreValidatedOnceForAPage() {
+        const int count = 40;
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromSeconds(5);
+        var pdf = PagesWith(
+            ["/Pattern<</A 5 0 R>>", "/Pattern<</A 5 0 R/B 5 0 R>>"],
+            Doubled(
+                count,
+                5,
+                next => next == 0
+                    ? Tiling("", "unknown")
+                    : Tiling($"/Pattern<</A {next} 0 R/B {next} 0 R>>", "0 0 m")
+            )
+        );
+
+        Within(
+            Seconds,
+            () => {
+                var errors = PreflightErrors(pdf);
+                Assert.DoesNotContain(errors, error => error.Details.Contains(TimeIsUp));
+                Assert.Equal([0, 1], PagesOf(errors, "\"unknown\" isn't supported"));
+            }
+        );
+    }
+
+    [Theory]
+    [InlineData("/ExtGState 5 0 R", "SoftMask must be null or None")]
+    [InlineData("/ExtGState<</G 6 0 R>>", "SoftMask must be null or None", 3)]
+    [InlineData("/Shading<</S 7 0 R>>", "DestOutputProfile is missing")]
+    public void SharedGraphicsStatesAndShadingsAreValidatedOnceForAPage(
+        string shared,
+        string message,
+        int times = 1
+    ) {
+        // The second has a dictionary of graphics states for each pattern. Only the state is shared.
+        var pdf = PagesWith(
+            ["/Pattern<</A 8 0 R/B 9 0 R/C 10 0 R>>", "/Pattern<</C 10 0 R/B 9 0 R/A 8 0 R>>"],
+            Bytes("<</G 6 0 R>>"),
+            Bytes("<</Type/ExtGState/SMask/Bad>>"),
+            Bytes("<</ShadingType 2/ColorSpace/DeviceRGB/Coords[0 0 1 1]>>"),
+            Tiling(shared, "0 0 m"),
+            Tiling(shared, "0 0 m"),
+            Tiling(shared, "0 0 m")
+        );
+
+        Assert.Equal(
+            [.. Enumerable.Repeat<int?>(0, times), .. Enumerable.Repeat<int?>(1, times)],
+            PagesOf(PreflightErrors(pdf), message)
+        );
+    }
+
+    /// <summary>The same pattern or shading is valid where DeviceRGB has a default color space, and only there.</summary>
+    [Theory]
+    [InlineData("/Pattern<</S 7 0 R>>", true)]
+    [InlineData("/Pattern<</S 7 0 R>>", false)]
+    [InlineData("/Shading<</S 8 0 R>>", true)]
+    [InlineData("/Shading<</S 8 0 R>>", false)]
+    public void ASharedPatternIsValidatedForTheDefaultColorSpacesOfEachUse(
+        string shared,
+        bool validFirst
+    ) {
+        const string defaults = "/ColorSpace<</DefaultRGB[/CalRGB<</WhitePoint[1 1 1]>>]>>";
+        var pdf = PagesWith(
+            ["/Pattern<</A 5 0 R/B 6 0 R>>"],
+            Tiling(shared + (validFirst ? defaults : ""), "0 0 m"),
+            Tiling(shared + (validFirst ? "" : defaults), "0 0 m"),
+            Tiling("", "/DeviceRGB cs"),
+            Bytes("<</ShadingType 2/ColorSpace/DeviceRGB/Coords[0 0 1 1]>>")
+        );
+
+        Assert.Equal([0], PagesOf(PreflightErrors(pdf), "DestOutputProfile is missing"));
+    }
+
+    [Fact]
+    public void TilingPatternsThatLeadToThemselvesAreStillReported() {
+        var pdf = PagesWith(
+            ["/Pattern<</A 5 0 R>>"],
+            Tiling("/Pattern<</B 6 0 R>>", "0 0 m"),
+            Tiling("/Pattern<</A 5 0 R>>", "0 0 m")
+        );
+
+        Assert.Equal([0], PagesOf(PreflightErrors(pdf), "PDResources recursion"));
+    }
+
+    /// <summary>A stack overflow would end the process, unlike this exception.</summary>
+    [Fact]
+    public void ALongChainOfTilingPatternsDoesNotOverflowTheStack() {
+        var pdf = PagesWith(
+            ["/Pattern<</A 5 0 R>>"],
+            Doubled(3000, 5, next => Tiling(next == 0 ? "" : $"/Pattern<</A {next} 0 R>>", "0 0 m"))
+        );
+
+        Within(
+            Seconds,
+            () => {
+                var error = Record.Exception(() => PreflightErrors(pdf));
+                Assert.True(error is null or InsufficientExecutionStackException, $"{error}");
+            }
+        );
+    }
+
+    [Fact]
+    public void ATilingPatternThatFailsIsNotTakenAsValidated() {
+        const string where = "Unable to check the Pattern ContentStream";
+        var damaged = Stream(TilingEntries("") + "/Filter/None", []);
+        var pdf = PagesWith(
+            ["/Pattern<</A 5 0 R/B 6 0 R>>", "/Pattern<</A 7 0 R>>"],
+            Tiling("/Pattern<</P 7 0 R>>", "0 0 m"),
+            Tiling("/Pattern<</P 7 0 R>>", "0 0 m"),
+            damaged
+        );
+
+        Assert.Equal([0, 0, 1], PagesOf(PreflightErrors(pdf), where));
+    }
+
+    [Fact]
+    public void ATilingPatternThatAPageHadNoTimeForIsValidatedOnTheNext() {
+        PdfCartonSettings.MaxPageTime = TimeSpan.FromSeconds(0.2);
+        var pdf = PagesWith(
+            ["/Pattern<</A 5 0 R>>", "/Pattern<</B 6 0 R>>"],
+            // Its resources, with the second pattern, come before its content.
+            Tiling("/Pattern<</A 8 0 R/B 6 0 R>>/XObject<</F 7 0 R>>", "/F Do"),
+            Tiling("", "unknown"),
+            SlowForm(7),
+            Tiling("/XObject<</F 7 0 R>>", "/F Do")
+        );
+
+        Within(
+            Seconds,
+            () => {
+                var errors = PreflightErrors(pdf);
+                Assert.Contains(0, PagesOf(errors, TimeIsUp));
+                Assert.Equal([1], PagesOf(errors, "\"unknown\" isn't supported"));
+            }
+        );
+    }
+
+    static string TilingEntries(string resources) =>
+        "/PatternType 1/PaintType 1/TilingType 1/BBox[0 0 9 9]/XStep 9/YStep 9"
+            + $"/Resources<<{resources}>>";
+
+    static byte[] Tiling(string resources, string content) =>
+        Stream(TilingEntries(resources), Bytes(content));
+
+    /// <summary>One or two pages with these resources. The other objects are numbered from 5.</summary>
+    static byte[] PagesWith(string[] resources, params byte[][] objects) {
+        byte[] Page(string entries) =>
+            Bytes($"<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]/Resources<<{entries}>>>>");
+        return Numbered([
+            Bytes("<</Type/Catalog/Pages 2 0 R>>"),
+            Bytes($"<</Type/Pages/Kids[3 0 R{(resources.Length > 1 ? " 4 0 R" : "")}]/Count {resources.Length}>>"),
+            Page(resources[0]),
+            resources.Length > 1 ? Page(resources[1]) : Bytes("null"),
+            .. objects,
+        ]);
+    }
+
+    static int?[] PagesOf(IEnumerable<ValidationResult.ValidationError> errors, string message) => [
+        .. errors.Where(error => error.Details.Contains(message)).Select(error => error.PageNumber),
+    ];
+
     const string TimeIsUp = "Page took longer than the limit of";
 
     /// <summary>Draws itself twice, up to 50 levels deep.</summary>

@@ -6,11 +6,14 @@
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
+using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.PdModel.Graphics.Form;
+using DripSharp.PdfCarton.PdModel.Graphics.Pattern;
 
 namespace DripSharp.PdfCarton.Preflight.Utils;
 
@@ -53,16 +56,66 @@ public sealed class ContextHelper {
             }
             context.AddToProcessedSet(cos);
         }
+        var validated = context.ValidatedOnPage;
+        var use = validated == null ? null : UseOnPage(element, processName, validationPath);
+        if (use != null && !validated.Add(use.Value)) {
+            // It is done, or is being validated and leads to itself, which is still an error.
+            if (element is PDTilingPattern pattern && pattern.Resources is { } resources) {
+                HasRecursion(context, resources, validationPath);
+            }
+            return;
+        }
+        var done = false;
         var needPop = validationPath.PushObject(element);
         try {
             var config = context.Config;
             var process = config.GetInstanceOfProcess(processName);
             process.Validate(context);
+            done = true;
         } finally {
+            // Not a catch that throws again: at each level of a deep file, that overflows the stack.
+            if (use != null && !done) {
+                validated.Remove(use.Value);
+            }
             // Callers report an exception and go on, with the elements of the path that are theirs.
             if (needPop) {
                 validationPath.Pop();
             }
+        }
+    }
+
+    /// <summary>
+    /// What decides the outcome of a validation on one page, or null if it is not one that is
+    /// done only once there. Colors in a pattern or shading are checked with the default color
+    /// spaces of the resources it is found in, so with others it is validated again.
+    /// </summary>
+    static (string Process, COSBase Element, COSDictionary ColorSpaces)? UseOnPage(
+        object element,
+        string processName,
+        PreflightPath validationPath
+    ) {
+        if (element is not ICOSObjectable objectable) {
+            return null;
+        }
+        switch (processName) {
+            case PreflightConfiguration.ResourcesProcess:
+            case PreflightConfiguration.ExtgstateProcess:
+                return (processName, objectable.COSObject, null);
+            case PreflightConfiguration.ShadingPatternProcess:
+            case PreflightConfiguration.TilingPatternProcess:
+                var resources = validationPath.GetClosestPathElement<PDResources>(typeof(PDResources));
+                var hasDefault = resources != null
+                    && (resources.HasColorSpace(COSName.DefaultGray)
+                        || resources.HasColorSpace(COSName.DefaultRgb)
+                        || resources.HasColorSpace(COSName.DefaultCmyk)
+                    );
+                return (
+                    processName,
+                    objectable.COSObject,
+                    hasDefault ? resources.COSObject.GetCOSDictionary(COSName.Colorspace) : null
+                );
+            default:
+                return null;
         }
     }
 
@@ -72,6 +125,7 @@ public sealed class ContextHelper {
     /// </summary>
     internal static void ValidateInPageTime(PreflightContext context, Action validate) {
         using var budget = PageBudget.Begin();
+        context.ValidatedOnPage = new HashSet<(string, COSBase, COSDictionary)>();
         try {
             try {
                 validate();
@@ -85,6 +139,8 @@ public sealed class ContextHelper {
                     e
                 )
             );
+        } finally {
+            context.ValidatedOnPage = null;
         }
     }
 

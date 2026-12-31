@@ -127,6 +127,17 @@ public class PreflightContext : IDisposable {
         set => this.fileLen = value;
     }
 
+    /// <summary>
+    /// The resources, graphics states, shadings and tiling patterns validated on the current page,
+    /// each with what it was validated for. Null outside a page. Every page starts again, as its
+    /// own resources can matter, and its errors have its number.
+    /// </summary>
+    internal HashSet<(
+        string Process,
+        COSBase Element,
+        COSDictionary ColorSpaces
+    )> ValidatedOnPage { get; set; }
+
     public virtual void AddToProcessedSet(ICOSObjectable cos) {
         this.processedSet.Add(cos);
     }
