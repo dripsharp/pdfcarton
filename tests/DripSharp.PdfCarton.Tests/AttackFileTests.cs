@@ -5,6 +5,7 @@ using System.Buffers.Binary;
 using System.IO.Compression;
 using System.Text;
 using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.Fonts.Type1;
 using DripSharp.PdfCarton.Imaging;
 using DripSharp.PdfCarton.PdModel;
@@ -1154,6 +1155,196 @@ public sealed class AttackFileTests {
             ),
             _ => throw new ArgumentOutOfRangeException(nameof(attack)),
         };
+    }
+
+    // Each file is a few kilobytes. Without a limit for all of a JBIG2 image together, they take
+    // 480 MB to 1 GB, and would take any amount with larger numbers.
+    [Theory]
+    [InlineData("many regions")]
+    [InlineData("many regions for one segment")]
+    [InlineData("many patterns")]
+    [InlineData("many symbols")]
+    [InlineData("one dictionary referred to many times")]
+    [InlineData("many dictionaries")]
+    [InlineData("symbols that other dictionaries export")]
+    [InlineData("a long Huffman table")]
+    public void Jbig2ImagesStayWithinMemory(string attack) {
+        var data = Jbig2(attack);
+        var pdf = Jbig2Page(data);
+        Assert.InRange(pdf.Length, 1, 50_000);
+
+        SKColor center = default;
+        var peak = PeakMemory(() => center = Render(pdf));
+
+        Assert.InRange(peak, 0, 250 * Megabyte);
+        // The image is left out, and what was drawn before it stays.
+        Assert.Equal(SKColors.Red, center);
+        var error = Assert.ThrowsAny<IOException>(() => DecodeJbig2(data));
+        Assert.StartsWith(
+            "JBIG2 image needs more than 90000000 bytes of memory to decode",
+            Assert.IsType<LimitExceededException>(error.InnerException).Message
+        );
+    }
+
+    // Together they are far over the limit, but each is needed only by the segment after it.
+    [Fact]
+    public void Jbig2RegionsThatAreUsedUpDoNotCount() {
+        byte[] refinement = [.. Jbig2Region(1, 1), 1];
+        byte[] data = [
+            .. Jbig2Start(),
+            .. Enumerable
+                .Range(1, 40)
+                .SelectMany(i => (byte[])
+                        [
+                            .. Jbig2Segment(2 * i, 20, [1], LargeJbig2Halftone()),
+                            .. Jbig2Segment(2 * i + 1, 42, [2 * i], refinement),
+                        ]
+                ),
+        ];
+
+        byte[] decoded = [];
+        var peak = PeakMemory(() => decoded = DecodeJbig2(data));
+
+        Assert.InRange(peak, 0, 250 * Megabyte);
+        Assert.Single(decoded);
+    }
+
+    static byte[] Jbig2(string attack) {
+        // Symbols of no width: a bit for each in the data, and a whole bitmap in memory.
+        static byte[] EmptySymbols(int count) => [
+            .. (byte[])[0, 1],
+            .. BigEndian32(count, count),
+            .. Bits($"0{new string('0', count)}111111 00000"),
+            .. Bits($"00000 111{Binary(count - 65808, 32)}"),
+        ];
+        const int side = 13_000;
+        // Fax codes for white rows, one bit each.
+        var white = Bits(new string('1', side));
+        byte[] largeSymbol = [
+            .. (byte[])[0, 1],
+            .. BigEndian32(1, 1),
+            .. Bits($"11111{Binary(side - 76, 32)} 111110{Binary(side - 75, 32)} 111111 110{Binary(white.Length - 272, 16)}"),
+            .. white,
+            .. Bits("00000 00001"),
+        ];
+        byte[] exportsAnother = [0, 1, .. BigEndian32(1, 0), .. Bits("00000 00001")];
+        // Arithmetic-coded, with no symbols of its own.
+        byte[] emptyDictionary = [0, 0, 3, 0xff, 0xfd, 0xff, 2, 0xfe, 0xfe, 0xfe, .. new byte[8]];
+        byte[] emptyText = [.. Jbig2Region(1, 1), 0, 0, .. BigEndian32(0)];
+        var regions =
+            Enumerable.Range(2, 40).SelectMany(i => Jbig2Segment(i, 20, [1], LargeJbig2Halftone()));
+        return [
+            .. Jbig2Start(),
+            .. attack switch {
+                "many regions" => regions,
+                "many regions for one segment" => [
+                    .. regions,
+                    .. Jbig2Segment(
+                        42,
+                        42,
+                        [.. Enumerable.Range(2, 40)],
+                        [.. Jbig2Region(1, 1), 1]
+                    ),
+                ],
+                "many patterns" => Jbig2Segment(
+                    2,
+                    16,
+                    [],
+                    [6, 1, 1, .. BigEndian32(10_000_000 - 1)]
+                ),
+                "many symbols" => Jbig2Segment(2, 0, [], EmptySymbols(10_000_000)),
+                "one dictionary referred to many times" => [
+                    .. Jbig2Segment(2, 0, [], EmptySymbols(70_000)),
+                    .. Jbig2Segment(3, 6, [.. Enumerable.Repeat(2, 1000)], emptyText),
+                ],
+                "many dictionaries" => Enumerable
+                    .Range(2, 12_000)
+                    .SelectMany(i => Jbig2Segment(i, 0, [], emptyDictionary)),
+                "symbols that other dictionaries export" => [
+                    .. Enumerable
+                        .Range(1, 40)
+                        .SelectMany(i => (byte[])
+                                [
+                                    .. Jbig2Segment(2 * i, 0, [], largeSymbol),
+                                    .. Jbig2Segment(2 * i + 1, 0, [2 * i], exportsAnother),
+                                ]
+                        ),
+                    .. Jbig2Segment(
+                        82,
+                        6,
+                        [.. Enumerable.Range(1, 40).Select(i => 2 * i + 1)],
+                        emptyText
+                    ),
+                ],
+                "a long Huffman table" => Jbig2Segment(
+                    2,
+                    53,
+                    [],
+                    [0, .. BigEndian32(0, int.MaxValue), .. new byte[10_000_000]]
+                ),
+                _ => throw new ArgumentOutOfRangeException(nameof(attack)),
+            },
+        ];
+    }
+
+    static string Binary(int value, int length) => Convert.ToString(value, 2).PadLeft(length, '0');
+
+    // The bits without the spaces, filled up with zeros to whole bytes.
+    static byte[] Bits(string bits) {
+        bits = bits.Replace(" ", "");
+        var bytes = new byte[(bits.Length + 7) / 8];
+        for (var i = 0; i < bits.Length; i++) {
+            bytes[i / 8] |= (byte)((bits[i] - '0') << (7 - i % 8));
+        }
+        return bytes;
+    }
+
+    // A page of one pixel, and a dictionary with one pattern of one pixel as segment 1.
+    static byte[] Jbig2Start() => [
+        .. Jbig2Segment(0, 48, [], [.. BigEndian32(1, 1, 0, 0), 0, 0, 0]),
+        .. Jbig2Segment(1, 16, [], [1, 1, 1, .. BigEndian32(0), 0x80]),
+    ];
+
+    static byte[] Jbig2Segment(int number, int type, int[] referred, byte[] data) => [
+        .. BigEndian32(number),
+        (byte)type,
+        .. referred.Length < 5
+            ? [(byte)(referred.Length << 5)]
+            : (byte[])
+                [.. BigEndian32(7 << 29 | referred.Length), .. new byte[(referred.Length + 8) / 8]],
+        .. referred.SelectMany(other => number <= 256 ? [(byte)other] : BigEndian16(other)),
+        1,
+        .. BigEndian32(data.Length),
+        .. data,
+    ];
+
+    static byte[] Jbig2Region(int width, int height) => [.. BigEndian32(width, height, 0, 0), 0];
+
+    // 21 MB of black without any pattern on it.
+    static byte[] LargeJbig2Halftone() => [
+        .. Jbig2Region(13_000, 13_000),
+        0x81,
+        .. BigEndian32(0, 0, 0, 0),
+        .. BigEndian16(0, 0),
+    ];
+
+    static byte[] Jbig2Page(byte[] data) => Pdf(
+        "/MediaBox[0 0 100 100]/Resources<</XObject<</I 5 0 R>>>>",
+        "4 0 R",
+        Stream("", Bytes("1 0 0 rg 0 0 100 100 re f q 100 0 0 100 0 0 cm /I Do Q")),
+        Stream(
+            "/Subtype/Image/Width 1/Height 1/ColorSpace/DeviceGray/BitsPerComponent 1"
+                + "/Filter[/FlateDecode/JBIG2Decode]",
+            Compressed(data)
+        )
+    );
+
+    static byte[] DecodeJbig2(byte[] data) {
+        using var decoded = new MemoryStream();
+        FilterFactory.Instance
+            .GetFilter(COSName.Jbig2Decode)
+            .Decode(new MemoryStream(data), decoded, new COSDictionary(), 0);
+        return decoded.ToArray();
     }
 
     // Each patch has 512 triangles, so to keep those of all the patches takes more than 700 MB.

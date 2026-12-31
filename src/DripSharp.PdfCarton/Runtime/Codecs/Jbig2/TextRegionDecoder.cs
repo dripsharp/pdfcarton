@@ -9,11 +9,13 @@ using DripSharp.PdfCarton;
 namespace DripSharp.Runtime.Codecs.Jbig2;
 
 /// <summary>Draws symbols from a dictionary at coded positions (T.88 6.4).</summary>
+/// <param name="memory">What the image may take.</param>
 /// <param name="reader">The data, which Huffman codes come from.</param>
 /// <param name="arithmetic">Null for a Huffman-coded region.</param>
 /// <param name="symbols">The symbols to draw, which may grow while decoding.</param>
 /// <param name="symbolIdLength">How many bits a symbol number has.</param>
 sealed class TextRegionDecoder(
+    Jbig2Memory memory,
     Jbig2Reader reader,
     ArithmeticDecoder? arithmetic,
     IReadOnlyList<Jbig2Bitmap> symbols,
@@ -69,7 +71,7 @@ sealed class TextRegionDecoder(
     internal int DeltaSOffset;
 
     internal Jbig2Bitmap Decode(int width, int height) {
-        var region = new Jbig2Bitmap(width, height);
+        var region = new Jbig2Bitmap(memory, width, height);
         if (DefaultPixel) {
             region.Fill(true);
         }
@@ -92,7 +94,12 @@ sealed class TextRegionDecoder(
                                 ? reader.ReadBits(LogStripSize)
                                 : arithmetic.DecodeInteger(Numbers.InstanceT) ?? 0
                     );
-                Place(region, ReadSymbol(), ref s, t);
+                var symbol = ReadSymbol(out var isRefined);
+                Place(region, symbol, ref s, t);
+                if (isRefined) {
+                    // It is drawn only here.
+                    memory.Release(symbol.Size);
+                }
                 // "Out of band" ends the strip.
                 if (NumberOrEnd(Tables.DeltaS, Numbers.DeltaS) is not { } delta) {
                     break;
@@ -124,7 +131,7 @@ sealed class TextRegionDecoder(
         }
     }
 
-    Jbig2Bitmap ReadSymbol() {
+    Jbig2Bitmap ReadSymbol(out bool isRefined) {
         var id = arithmetic == null
             ? Tables.SymbolId.Decode(reader) ?? -1
             : arithmetic.DecodeSymbolId(Numbers.SymbolId, symbolIdLength);
@@ -132,10 +139,10 @@ sealed class TextRegionDecoder(
             throw new IOException($"JBIG2 text region uses symbol {id} of {symbols.Count}.");
         }
         var symbol = symbols[id];
-        if (!Refines
-            || (arithmetic == null ? reader.ReadBit() : arithmetic.DecodeInteger(Numbers.IsRefined))
-                != 1
-        ) {
+        isRefined = Refines
+            && (arithmetic == null ? reader.ReadBit() : arithmetic.DecodeInteger(Numbers.IsRefined))
+                == 1;
+        if (!isRefined) {
             return symbol;
         }
 
@@ -150,6 +157,7 @@ sealed class TextRegionDecoder(
     internal Jbig2Bitmap Refine(Jbig2Bitmap symbol, int width, int height, int dx, int dy) {
         if (arithmetic != null) {
             return RegionDecoder.Refine(
+                memory,
                 arithmetic,
                 RefinementContexts,
                 RefinementTemplate,
@@ -166,6 +174,7 @@ sealed class TextRegionDecoder(
         var size = Tables.RefinementSize.Decode(reader) ?? 0;
         reader.Align();
         var result = RegionDecoder.Refine(
+            memory,
             new ArithmeticDecoder(reader),
             RefinementContexts,
             RefinementTemplate,

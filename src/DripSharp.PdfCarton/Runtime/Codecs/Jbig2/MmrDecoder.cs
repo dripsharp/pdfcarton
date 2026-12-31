@@ -34,8 +34,13 @@ static class MmrDecoder {
     const int Pass = int.MinValue;
 
     /// <summary>Decodes an image and leaves the reader at the byte after it.</summary>
-    internal static Jbig2Bitmap Decode(Jbig2Reader reader, int width, int height) {
-        var bitmap = new Jbig2Bitmap(width, height);
+    internal static Jbig2Bitmap Decode(
+        Jbig2Memory memory,
+        Jbig2Reader reader,
+        int width,
+        int height
+    ) {
+        var bitmap = new Jbig2Bitmap(memory, width, height);
         // The columns where the colour changes on the row above and on this one. Rows
         // start white, so changes at even indexes are to black.
         var above = new int[width + 5];

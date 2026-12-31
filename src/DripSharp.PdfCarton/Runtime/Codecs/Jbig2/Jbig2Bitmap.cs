@@ -21,11 +21,15 @@ sealed class Jbig2Bitmap {
     internal readonly int Width;
     internal readonly int Stride;
 
-    internal Jbig2Bitmap(int width, int height) {
+    /// <summary>How many results of segments have this image; see <see cref="Jbig2Decoder" />.</summary>
+    internal int Holders;
+
+    internal Jbig2Bitmap(Jbig2Memory memory, int width, int height) {
         if (width < 0 || height < 0 || (long)width * height > int.MaxValue) {
             throw new IOException($"JBIG2 image has an unsupported size of {width}x{height}.");
         }
         PdfCartonSettings.CheckImageSize(width, height);
+        memory.Take(Jbig2Memory.BitmapSize(width, height));
         Width = width;
         Height = height;
         Stride = (int)(((long)width + 7) / 8);
@@ -34,6 +38,9 @@ sealed class Jbig2Bitmap {
 
     internal int Height { get; private set; }
     internal byte[] Data { get; private set; }
+
+    /// <summary>What the image counts for in <see cref="Jbig2Memory" />.</summary>
+    internal long Size => Jbig2Memory.BitmapSize(Width, Height);
 
     /// <summary>The pixel, or 0 outside the image.</summary>
     internal int GetPixel(int x, int y) => (uint)x >= (uint)Width || (uint)y >= (uint)Height
@@ -58,7 +65,7 @@ sealed class Jbig2Bitmap {
     internal void Fill(bool black) => Fill(black, 0);
 
     /// <summary>Changes the height; new rows get the given colour.</summary>
-    internal void Resize(int height, bool black) {
+    internal void Resize(Jbig2Memory memory, int height, bool black) {
         if (height == Height) {
             return;
         }
@@ -66,6 +73,7 @@ sealed class Jbig2Bitmap {
             throw new IOException($"JBIG2 image has an unsupported size of {Width}x{height}.");
         }
         PdfCartonSettings.CheckImageSize(Width, height);
+        memory.Take(Jbig2Memory.BitmapSize(Width, height));
         var data = Data;
         var filled = Math.Min(data.Length, Stride * height);
         Array.Resize(ref data, Stride * height);
@@ -84,8 +92,8 @@ sealed class Jbig2Bitmap {
     internal void CopyRow(int from, int to) =>
         Buffer.BlockCopy(Data, from * Stride, Data, to * Stride, Stride);
 
-    internal Jbig2Bitmap Extract(int x, int y, int width, int height) {
-        var result = new Jbig2Bitmap(width, height);
+    internal Jbig2Bitmap Extract(Jbig2Memory memory, int x, int y, int width, int height) {
+        var result = new Jbig2Bitmap(memory, width, height);
         result.Draw(this, -(long)x, -(long)y, CombinationOperator.Replace);
         return result;
     }

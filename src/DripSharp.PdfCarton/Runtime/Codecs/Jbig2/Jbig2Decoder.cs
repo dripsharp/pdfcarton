@@ -18,6 +18,16 @@ sealed class Jbig2Decoder {
 
     const int UnknownSize = -1;
 
+    // The objects of a segment, and for each segment it refers to a number and a result.
+    const int SegmentObjects = 80;
+    const int ReferenceSize = 16;
+
+    // What is remembered about a segment that others can refer to.
+    const int ResultEntry = 100;
+
+    // For each symbol of a Huffman-coded text region, the length of its code and the code.
+    const int SymbolCodeSize = 64;
+
     sealed class Segment {
         internal int Number;
         internal int Type;
@@ -49,9 +59,14 @@ sealed class Jbig2Decoder {
     }
 
     readonly byte[] data;
+    readonly Jbig2Memory memory = new();
 
     // What each segment made: a dictionary, a table or an image that is not on the page.
+    // It is here until the last segment that refers to it.
     readonly Dictionary<int, object> results = [];
+
+    // The position of that last segment, or -1 if no segment refers to it.
+    readonly Dictionary<int, int> lastUses = [];
     Jbig2Bitmap? page;
     int pageNumber;
     bool pageDefault;
@@ -62,14 +77,98 @@ sealed class Jbig2Decoder {
     internal static Jbig2Bitmap Decode(byte[] data) => new Jbig2Decoder(data).Decode();
 
     Jbig2Bitmap Decode() {
-        foreach (var segment in ReadSegments()) {
-            // 49 and 51: end of the page and of the file.
-            if (segment.Type == 51 || segment.Type == 49 && page != null && segment.Page == pageNumber) {
-                break;
+        FindLastUses();
+        var position = 0;
+        foreach (var segment in ReadPageSegments()) {
+            var result = Process(segment);
+            foreach (var number in segment.Referred) {
+                if (lastUses.TryGetValue(number, out var last) && last == position) {
+                    Drop(number);
+                }
             }
-            Process(segment);
+            if (result != null) {
+                Keep(result);
+                // One that nothing uses still counts: a file could have any number of them.
+                if (lastUses[segment.Number] > position) {
+                    Drop(segment.Number);
+                    results[segment.Number] = result;
+                }
+            }
+            memory.EndSegment();
+            position++;
         }
         return page ?? throw new IOException("JBIG2 image has no page.");
+    }
+
+    void FindLastUses() {
+        var position = 0;
+        foreach (var segment in ReadPageSegments()) {
+            foreach (var number in segment.Referred) {
+                if (lastUses.ContainsKey(number)) {
+                    lastUses[number] = position;
+                }
+            }
+            if (segment.Type is 0 or 4 or 16 or 20 or 36 or 40 or 53
+                && !lastUses.ContainsKey(segment.Number)
+            ) {
+                memory.Take(ResultEntry);
+                memory.Keep(ResultEntry);
+                lastUses.Add(segment.Number, -1);
+            }
+            memory.EndSegment();
+            position++;
+        }
+    }
+
+    // A dictionary can export the symbols of another, so an image counts until no result has it.
+    void Keep(object result) {
+        memory.Keep(SizeWithoutBitmaps(result));
+        foreach (var bitmap in BitmapsOf(result)) {
+            if (bitmap.Holders++ == 0) {
+                memory.Keep(bitmap.Size);
+            }
+        }
+    }
+
+    void Drop(int number) {
+        if (!results.TryGetValue(number, out var result)) {
+            return;
+        }
+        results.Remove(number);
+        memory.Keep(-SizeWithoutBitmaps(result));
+        foreach (var bitmap in BitmapsOf(result)) {
+            if (--bitmap.Holders == 0) {
+                memory.Keep(-bitmap.Size);
+            }
+        }
+    }
+
+    static long SizeWithoutBitmaps(object result) => result switch {
+        SymbolDictionary dictionary => dictionary.Size,
+        HuffmanTable table => table.Size,
+        _ => 0,
+    };
+
+    static IReadOnlyList<Jbig2Bitmap> BitmapsOf(object result) => result switch {
+        SymbolDictionary dictionary => dictionary.Symbols,
+        List<Jbig2Bitmap> patterns => patterns,
+        Jbig2Bitmap bitmap => [bitmap],
+        _ => [],
+    };
+
+    // The segments up to the end of the first page.
+    IEnumerable<Segment> ReadPageSegments() {
+        int? number = null;
+        foreach (var segment in ReadSegments()) {
+            // 49 and 51: end of the page and of the file.
+            if (segment.Type == 51 || segment.Type == 49 && segment.Page == number) {
+                yield break;
+            }
+            if (segment.Type == 48) {
+                number ??= segment.Page;
+            }
+            yield return segment;
+        }
     }
 
     IEnumerable<Segment> ReadSegments() {
@@ -97,14 +196,17 @@ sealed class Jbig2Decoder {
         var segments = new List<Segment>();
         do segments.Add(ReadHeader(reader));
         while (segments[segments.Count - 1].Type != 51 && reader.Remaining >= 11);
+        memory.Keep(segments.Sum(segment => SizeOf(segment.Referred.Length)));
         foreach (var segment in segments) {
             Locate(segment, reader);
             yield return segment;
         }
     }
 
+    static long SizeOf(int referred) => SegmentObjects + (long)referred * ReferenceSize;
+
     // 7.2
-    static Segment ReadHeader(Jbig2Reader reader) {
+    Segment ReadHeader(Jbig2Reader reader) {
         var segment = new Segment { Number = reader.ReadInt32() };
         var flags = reader.ReadByte();
         segment.Type = flags & 0x3f;
@@ -118,6 +220,7 @@ sealed class Jbig2Decoder {
         if (count > reader.Remaining) {
             throw new IOException("JBIG2 segment refers to too many others.");
         }
+        memory.Take(SizeOf(count));
         segment.Referred = new int[count];
         for (var i = 0; i < count; i++) {
             segment.Referred[i] = (uint)segment.Number <= 256
@@ -160,42 +263,42 @@ sealed class Jbig2Decoder {
         throw new IOException("JBIG2 segment has no end.");
     }
 
-    void Process(Segment segment) {
+    // Returns what later segments can refer to, if it makes that.
+    object? Process(Segment segment) {
         var reader = new Jbig2Reader(data, segment.Start, segment.Start + segment.Length);
         if (segment.Type != 48 && segment.Page != 0 && page != null && segment.Page != pageNumber) {
-            return;
+            return null;
         }
         switch (segment.Type) {
             case 0:
-                results[segment.Number] = SymbolDictionary.Read(
+                return SymbolDictionary.Read(
+                    memory,
                     reader,
                     Referred<SymbolDictionary>(segment),
                     CustomTables(segment)
                 );
-                break;
             case 4 or 6 or 7:
-                Finish(segment, new Region(reader), region => ReadText(segment, reader, region));
-                break;
+                return Finish(
+                    segment,
+                    new Region(reader),
+                    region => ReadText(segment, reader, region)
+                );
             case 16:
-                results[segment.Number] = ReadPatterns(reader);
-                break;
+                return ReadPatterns(reader);
             case 20 or 22 or 23:
-                Finish(
+                return Finish(
                     segment,
                     new Region(reader),
                     region => ReadHalftone(segment, reader, region)
                 );
-                break;
             case 36 or 38 or 39:
-                Finish(segment, new Region(reader), region => ReadGeneric(reader, region));
-                break;
+                return Finish(segment, new Region(reader), region => ReadGeneric(reader, region));
             case 40 or 42 or 43:
-                Finish(
+                return Finish(
                     segment,
                     new Region(reader),
                     region => ReadRefinement(segment, reader, region)
                 );
-                break;
             case 48 when page == null:
                 ReadPage(segment, reader);
                 break;
@@ -203,10 +306,10 @@ sealed class Jbig2Decoder {
                 GrowPage((long)(uint)reader.ReadInt32() + 1);
                 break;
             case 53:
-                results[segment.Number] = HuffmanTable.Read(reader);
-                break;
+                return HuffmanTable.Read(memory, reader);
             // The rest, such as comments and colour profiles, do not affect the pixels.
         }
+        return null;
     }
 
     List<T> Referred<T>(Segment segment) => segment.Referred
@@ -234,12 +337,11 @@ sealed class Jbig2Decoder {
             : throw new IOException("JBIG2 segment is missing a Huffman table.");
     }
 
-    // Draws an immediate region, and keeps an intermediate one for later segments.
-    void Finish(Segment segment, Region region, Func<Region, Jbig2Bitmap> read) {
+    // Draws an immediate region, and returns an intermediate one for later segments.
+    Jbig2Bitmap? Finish(Segment segment, Region region, Func<Region, Jbig2Bitmap> read) {
         var bitmap = read(region);
         if (segment.Type is 4 or 20 or 36 or 40) {
-            results[segment.Number] = bitmap;
-            return;
+            return bitmap;
         }
         if (page == null) {
             throw new IOException("JBIG2 region comes before its page.");
@@ -248,6 +350,7 @@ sealed class Jbig2Decoder {
             GrowPage((long)region.Y + bitmap.Height);
         }
         page.Draw(bitmap, region.X, region.Y, region.Combination);
+        return null;
     }
 
     // 7.4.8
@@ -259,7 +362,8 @@ sealed class Jbig2Decoder {
         pageDefault = (flags & 4) != 0;
         pageNumber = segment.Page;
         heightUnknown = height == UnknownSize;
-        page = new Jbig2Bitmap(width, heightUnknown ? 0 : height);
+        page = new Jbig2Bitmap(memory, width, heightUnknown ? 0 : height);
+        memory.Keep(page.Size);
         if (pageDefault) {
             page.Fill(true);
         }
@@ -269,14 +373,16 @@ sealed class Jbig2Decoder {
         if (page == null || height <= page.Height) {
             return;
         }
-        page.Resize((int)Math.Min(height, int.MaxValue), pageDefault);
+        var oldSize = page.Size;
+        page.Resize(memory, (int)Math.Min(height, int.MaxValue), pageDefault);
+        memory.Keep(page.Size - oldSize);
     }
 
     // 7.4.6
     Jbig2Bitmap ReadGeneric(Jbig2Reader reader, Region region) {
         var flags = reader.ReadByte();
         if ((flags & 1) != 0) {
-            return MmrDecoder.Decode(reader, region.Width, region.Height);
+            return MmrDecoder.Decode(memory, reader, region.Width, region.Height);
         }
         if ((flags & 0x10) != 0) {
             throw new IOException("JBIG2 extended templates are not supported.");
@@ -284,6 +390,7 @@ sealed class Jbig2Decoder {
         var template = flags >> 1 & 3;
         var pixels = RegionDecoder.ReadMovablePixels(reader, template);
         return RegionDecoder.Decode(
+            memory,
             new ArithmeticDecoder(reader),
             new byte[RegionDecoder.ContextCount(template)],
             template,
@@ -301,9 +408,10 @@ sealed class Jbig2Decoder {
         var pixels = RegionDecoder.ReadRefinementPixels(reader, template);
         // Without an image to refine, it is this part of the page.
         var reference = Referred<Jbig2Bitmap>(segment).FirstOrDefault()
-            ?? page?.Extract(region.X, region.Y, region.Width, region.Height)
+            ?? page?.Extract(memory, region.X, region.Y, region.Width, region.Height)
             ?? throw new IOException("JBIG2 refinement has nothing to refine.");
         return RegionDecoder.Refine(
+            memory,
             new ArithmeticDecoder(reader),
             new byte[RegionDecoder.RefinementContextCount(template)],
             template,
@@ -341,14 +449,19 @@ sealed class Jbig2Decoder {
         var refinementPixels =
             refines ? RegionDecoder.ReadRefinementPixels(reader, refinementTemplate) : [];
         var instances = reader.ReadSize();
-        var symbols = Referred<SymbolDictionary>(segment)
-            .SelectMany(dictionary => dictionary.Symbols)
-            .ToList();
+        var dictionaries = Referred<SymbolDictionary>(segment);
+        // A segment can refer to one dictionary any number of times.
+        memory.Take(
+            dictionaries.Sum(dictionary => (long)dictionary.Symbols.Count)
+                * (Jbig2Memory.SymbolReference + (huffman ? SymbolCodeSize : 0))
+        );
+        var symbols = dictionaries.SelectMany(dictionary => dictionary.Symbols).ToList();
         if (huffman) {
             tables.SymbolId = ReadSymbolIdTable(reader, symbols.Count);
         }
         var arithmetic = huffman ? null : new ArithmeticDecoder(reader);
         return new TextRegionDecoder(
+            memory,
             reader,
             arithmetic,
             symbols,
@@ -400,7 +513,7 @@ sealed class Jbig2Decoder {
     }
 
     // 7.4.4: patterns are coded side by side in one image.
-    static List<Jbig2Bitmap> ReadPatterns(Jbig2Reader reader) {
+    List<Jbig2Bitmap> ReadPatterns(Jbig2Reader reader) {
         var flags = reader.ReadByte();
         var width = reader.ReadByte();
         var height = reader.ReadByte();
@@ -409,9 +522,11 @@ sealed class Jbig2Decoder {
         if (width == 0 || height == 0 || count * width > int.MaxValue) {
             throw new IOException("JBIG2 pattern dictionary has an invalid size.");
         }
+        memory.Require(count * Jbig2Memory.BitmapSize(width, height));
         var all = (flags & 1) != 0
-            ? MmrDecoder.Decode(reader, (int)count * width, height)
+            ? MmrDecoder.Decode(memory, reader, (int)count * width, height)
             : RegionDecoder.Decode(
+                memory,
                 new ArithmeticDecoder(reader),
                 new byte[RegionDecoder.ContextCount(template)],
                 template,
@@ -423,7 +538,7 @@ sealed class Jbig2Decoder {
             );
         return Enumerable
             .Range(0, (int)count)
-            .Select(i => all.Extract(i * width, 0, width, height))
+            .Select(i => all.Extract(memory, i * width, 0, width, height))
             .ToList();
     }
 
@@ -448,13 +563,13 @@ sealed class Jbig2Decoder {
         long X(int row, int column) => gridX + row * stepY + column * stepX >> 8;
         long Y(int row, int column) => gridY + row * stepX - column * stepY >> 8;
 
-        var bitmap = new Jbig2Bitmap(region.Width, region.Height);
+        var bitmap = new Jbig2Bitmap(memory, region.Width, region.Height);
         if ((flags & 0x80) != 0) {
             bitmap.Fill(true);
         }
         Jbig2Bitmap? skip = null;
         if ((flags & 8) != 0) {
-            skip = new Jbig2Bitmap(columns, rows);
+            skip = new Jbig2Bitmap(memory, columns, rows);
             for (var row = 0; row < rows; row++)
             for (var column = 0; column < columns; column++) {
                 var (x, y) = (X(row, column), Y(row, column));
@@ -477,8 +592,9 @@ sealed class Jbig2Decoder {
         var planes = new Jbig2Bitmap[TextRegionDecoder.BitsFor(patterns.Count)];
         for (var i = 0; i < planes.Length; i++) {
             planes[i] = arithmetic == null
-                ? MmrDecoder.Decode(reader, columns, rows)
+                ? MmrDecoder.Decode(memory, reader, columns, rows)
                 : RegionDecoder.Decode(
+                    memory,
                     arithmetic,
                     contexts,
                     template,

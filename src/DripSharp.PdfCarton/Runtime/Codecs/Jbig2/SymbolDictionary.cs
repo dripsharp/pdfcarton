@@ -14,13 +14,22 @@ sealed class SymbolDictionary {
     // Corrupt data can hold empty height classes for ever.
     const int MaxEmptyClasses = 65536;
 
+    const int DictionaryObjects = 256;
+
     internal readonly List<Jbig2Bitmap> Symbols = [];
 
     // Kept for a later dictionary that continues with the same adaptive state.
     byte[] pixelContexts = [];
     byte[] refinementContexts = [];
 
+    /// <summary>What it counts for in <see cref="Jbig2Memory" />, without the symbols themselves.</summary>
+    internal long Size => DictionaryObjects
+        + (long)Symbols.Count * Jbig2Memory.SymbolReference
+        + pixelContexts.Length
+        + refinementContexts.Length;
+
     internal static SymbolDictionary Read(
+        Jbig2Memory memory,
         Jbig2Reader reader,
         IReadOnlyList<SymbolDictionary> referred,
         IEnumerator<HuffmanTable> customTables
@@ -44,9 +53,11 @@ sealed class SymbolDictionary {
         var instancesTable = Table(huffman ? flags >> 7 & 1 : 0, 1);
 
         var result = new SymbolDictionary();
+        var total = referred.Sum(dictionary => (long)dictionary.Symbols.Count) + newCount;
+        // One list of all the symbols, and one of those that are exported.
+        memory.Take(total * 2 * Jbig2Memory.SymbolReference);
+        memory.Require(newCount * Jbig2Memory.BitmapSize(0, 0));
         var symbols = referred.SelectMany(dictionary => dictionary.Symbols).ToList();
-        var firstNew = symbols.Count;
-        var total = (long)firstNew + newCount;
 
         if ((flags & 0x100) != 0 && referred.Count > 0) {
             var last = referred[referred.Count - 1];
@@ -62,6 +73,9 @@ sealed class SymbolDictionary {
         ) {
             result.refinementContexts = new byte[RegionDecoder.RefinementContextCount(refinementTemplate)];
         }
+
+        // There are no exported symbols yet: those are counted above.
+        memory.Take(result.Size);
 
         var idLength = TextRegionDecoder.BitsFor(total);
         if (huffman) {
@@ -81,7 +95,7 @@ sealed class SymbolDictionary {
         // Makes symbols from others. It sees each new symbol as it is added.
         var composer = !aggregates
             ? null
-            : new TextRegionDecoder(reader, arithmetic, symbols, idLength) {
+            : new TextRegionDecoder(memory, reader, arithmetic, symbols, idLength) {
                 Refines = true,
                 RefinementTemplate = refinementTemplate,
                 RefinementPixels = refinementPixels,
@@ -128,6 +142,7 @@ sealed class SymbolDictionary {
                 } else if (composer == null) {
                     symbols.Add(
                         RegionDecoder.Decode(
+                            memory,
                             arithmetic!,
                             result.pixelContexts,
                             template,
@@ -147,12 +162,14 @@ sealed class SymbolDictionary {
             }
             if (widths.Count > 0) {
                 // Huffman-coded: the class is one wide image.
-                var row = ReadClass(reader, sizeTable.Decode(reader) ?? 0, totalWidth, height);
+                var row =
+                    ReadClass(memory, reader, sizeTable.Decode(reader) ?? 0, totalWidth, height);
                 var x = 0;
                 foreach (var symbolWidth in widths) {
-                    symbols.Add(row.Extract(x, 0, symbolWidth, height));
+                    symbols.Add(row.Extract(memory, x, 0, symbolWidth, height));
                     x += symbolWidth;
                 }
+                memory.Release(row.Size);
             }
             if (symbols.Count == before && ++emptyClasses > MaxEmptyClasses) {
                 throw new IOException("JBIG2 symbol dictionary has too many empty height classes.");
@@ -179,11 +196,17 @@ sealed class SymbolDictionary {
         return result;
     }
 
-    static Jbig2Bitmap ReadClass(Jbig2Reader reader, int size, int width, int height) {
+    static Jbig2Bitmap ReadClass(
+        Jbig2Memory memory,
+        Jbig2Reader reader,
+        int size,
+        int width,
+        int height
+    ) {
         reader.Align();
         if (size == 0) {
             // Not compressed.
-            var bitmap = new Jbig2Bitmap(width, height);
+            var bitmap = new Jbig2Bitmap(memory, width, height);
             if (reader.Remaining < bitmap.Data.Length) {
                 throw new EndOfStreamException("JBIG2 data ends too early.");
             }
@@ -194,6 +217,7 @@ sealed class SymbolDictionary {
         var start = reader.Position;
         reader.Skip(size);
         return MmrDecoder.Decode(
+            memory,
             new Jbig2Reader(reader.Data, start, reader.Position),
             width,
             height

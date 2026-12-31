@@ -351,8 +351,34 @@ public sealed class SettingsTests : IDisposable {
     public void Jbig2BitmapsCheckTheirSize() {
         PdfCartonSettings.MaxImagePixels = 1_023;
 
-        Assert.ThrowsAny<IOException>(() => new Jbig2Bitmap(32, 32));
-        Assert.ThrowsAny<IOException>(() => new Jbig2Bitmap(32, 1).Resize(32, false));
+        Assert.ThrowsAny<IOException>(() => new Jbig2Bitmap(new Jbig2Memory(), 32, 32));
+        Assert.ThrowsAny<IOException>(() =>
+            new Jbig2Bitmap(new Jbig2Memory(), 32, 1).Resize(new Jbig2Memory(), 32, false)
+        );
+    }
+
+    [Theory]
+    [InlineData(1_023L, 16 << 20)]
+    [InlineData(PdfCartonSettings.DefaultMaxImagePixels, 90_000_000)]
+    [InlineData(1_000_000_000L, 500_000_000)]
+    public void Jbig2MemoryDependsOnTheLargestImage(long pixels, long bytes) {
+        PdfCartonSettings.MaxImagePixels = pixels;
+        var memory = new Jbig2Memory();
+
+        memory.Take(bytes);
+        Assert.ThrowsAny<IOException>(() => memory.Take(1));
+        memory.EndSegment();
+        memory.Take(bytes);
+        memory.Keep(bytes);
+        memory.EndSegment();
+        Assert.ThrowsAny<IOException>(() => memory.Take(1));
+    }
+
+    [Fact]
+    public void Jbig2MemoryIsNotLimitedWithoutALargestImage() {
+        PdfCartonSettings.MaxImagePixels = null;
+
+        new Jbig2Memory().Take(long.MaxValue);
     }
 
     [Fact]

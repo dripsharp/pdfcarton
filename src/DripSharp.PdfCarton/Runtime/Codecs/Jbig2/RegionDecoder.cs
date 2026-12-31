@@ -47,6 +47,7 @@ static class RegionDecoder {
     }
 
     internal static Jbig2Bitmap Decode(
+        Jbig2Memory memory,
         ArithmeticDecoder decoder,
         byte[] contexts,
         int template,
@@ -56,7 +57,7 @@ static class RegionDecoder {
         bool repeatsRows = false,
         Jbig2Bitmap? skip = null
     ) {
-        var bitmap = new Jbig2Bitmap(width, height);
+        var bitmap = new Jbig2Bitmap(memory, width, height);
         var usual = UsualPixels[template];
         // Bits of the context that do not come from the usual places.
         var moved = 0;
@@ -144,6 +145,7 @@ static class RegionDecoder {
     /// (dx, dy) in the new one.
     /// </summary>
     internal static Jbig2Bitmap Refine(
+        Jbig2Memory memory,
         ArithmeticDecoder decoder,
         byte[] contexts,
         int template,
@@ -155,7 +157,7 @@ static class RegionDecoder {
         int dy,
         bool predictsRows = false
     ) {
-        var bitmap = new Jbig2Bitmap(width, height);
+        var bitmap = new Jbig2Bitmap(memory, width, height);
         var predicts = false;
         for (var y = 0; y < height; y++) {
             PageBudget.Check();

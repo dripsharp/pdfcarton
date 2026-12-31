@@ -22,6 +22,12 @@ sealed class HuffmanTable {
         internal readonly Kind Kind = kind;
     }
 
+    // A line, and what reading and sorting it needs.
+    const int LineSize = 48;
+
+    // The object, and an array element for each of up to 256 prefix lengths.
+    const int TableObjects = 4096;
+
     // Lines by prefix length and then code. The codes of one length are consecutive.
     readonly Line[] lines;
     readonly int[] firstCode;
@@ -47,6 +53,11 @@ sealed class HuffmanTable {
         firstLine[longest + 1] = index;
     }
 
+    /// <summary>What a custom table counts for in <see cref="Jbig2Memory" />.</summary>
+    internal long Size => SizeFor(lines.Length);
+
+    internal static long SizeFor(int count) => TableObjects + (long)count * LineSize;
+
     /// <summary>A table where symbol i has a code of lengths[i] bits, or none if that is 0.</summary>
     internal static HuffmanTable FromLengths(IReadOnlyList<int> lengths) =>
         new(lengths.Select((length, i) => new Line(i, length, 0)));
@@ -56,13 +67,15 @@ sealed class HuffmanTable {
         new([new Line(0, 1, length - 1), new Line(1 << (length - 1), 1, length - 1)]);
 
     /// <summary>Reads a custom table segment (B.2).</summary>
-    internal static HuffmanTable Read(Jbig2Reader reader) {
+    internal static HuffmanTable Read(Jbig2Memory memory, Jbig2Reader reader) {
         var flags = reader.ReadByte();
         var prefixBits = (flags >> 1 & 7) + 1;
         var rangeBits = (flags >> 4 & 7) + 1;
         var low = reader.ReadInt32();
         var high = reader.ReadInt32();
         var result = new List<Line>();
+        // The last three lines do not depend on the range.
+        memory.Take(SizeFor(3));
         long current = low;
         while (current < high) {
             var prefixLength = reader.ReadBits(prefixBits);
@@ -70,6 +83,7 @@ sealed class HuffmanTable {
             if (rangeLength > 32) {
                 throw new IOException("JBIG2 Huffman table has an invalid range.");
             }
+            memory.Take(LineSize);
             result.Add(new Line((int)current, prefixLength, rangeLength));
             current += 1L << rangeLength;
         }

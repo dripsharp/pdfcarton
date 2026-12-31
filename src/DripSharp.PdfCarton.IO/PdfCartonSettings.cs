@@ -72,6 +72,8 @@ public static class PdfCartonSettings {
     /// Reading a larger image throws an <see cref="IOException"/>. Rendering a
     /// page leaves the image out, logs a warning and draws the rest. The limit
     /// does not apply to the rendered page: see <see cref="MaxPagePixels"/>.
+    /// A JBIG2 image is made of others. While it is decoded, all of them together may
+    /// take the memory of four of the largest, at one bit per pixel, or 16 MB if that is more.
     /// </remarks>
     /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
     public static long? MaxImagePixels {
