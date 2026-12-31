@@ -128,8 +128,129 @@ public sealed class EncryptionDictionaryTests {
     public void AStringInAnotherObjectIsAnIOException(string entry, string value) {
         foreach (var protection in new[] { "rc4-128", "aes-256" }) {
             var pdf = Pdf(protection, (entry, value));
-            AssertRejected("while preparing decryption", () => Loader.LoadPDF(pdf));
+            AssertRejected(
+                "while creating security handler for decryption",
+                () => Loader.LoadPDF(pdf)
+            );
         }
+    }
+
+    /// <summary>
+    /// The protection, an entry, and the value of the object that the entry refers to. Each value
+    /// has a string or is a stream, so reading it needs the key that it is part of.
+    /// </summary>
+    public static TheoryData<string, string, string> ValuesThatNeedTheKey {
+        get {
+            const string CertificateFilter = "<</CFM /AESV2 /Length 128 /Recipients [<00>]>>";
+            var data = new TheoryData<string, string, string> {
+                { "cert-256", "CF", $"<</DefaultCryptFilter {CertificateFilter}>>" },
+                { "cert-256", "CF", "<</Length 1>>\nstream\nA\nendstream" },
+                { "cert-256", "CF/DefaultCryptFilter", CertificateFilter },
+                { "cert-256", "CF/DefaultCryptFilter/CFM", "(A)" },
+                { "cert-256", "CF/DefaultCryptFilter/Length", "(A)" },
+                { "cert-256", "CF/DefaultCryptFilter/EncryptMetadata", "(A)" },
+                { "cert-256", "CF/DefaultCryptFilter/Recipients", "[<00>]" },
+                { "cert-128", "Recipients", "[<00>]" },
+                { "cert-128", "Length", "(A)" },
+                { "aes-128", "CF", "<</StdCF <</CFM /AESV2 /A (A)>>>>" },
+                { "aes-128", "CF", "<</Length 1>>\nstream\nA\nendstream" },
+                { "aes-128", "CF/StdCF", "<</CFM /AESV2 /A (A)>>" },
+                { "aes-128", "CF/StdCF/CFM", "(A)" },
+                { "aes-256", "OE", "(A)" },
+                { "aes-256", "UE", "(A)" },
+            };
+            foreach (var protection in new[] { "cert-128", "cert-256", "rc4-128", "aes-256" }) {
+                data.Add(protection, "ID", "[<00> <00>]");
+                data.Add(protection, "V", "(A)");
+            }
+            foreach (var protection in new[] { "rc4-128", "aes-128", "aes-256" }) {
+                foreach (var entry in new[] { "O", "U", "P", "R", "Length", "EncryptMetadata" }) {
+                    data.Add(protection, entry, "(A)");
+                }
+            }
+            foreach (var protection in new[] { "aes-128", "aes-256" }) {
+                data.Add(protection, "StmF", "(A)");
+                data.Add(protection, "StrF", "(A)");
+            }
+            return data;
+        }
+    }
+
+    [Theory]
+    [MemberData(nameof(ValuesThatNeedTheKey))]
+    public void AValueThatNeedsTheKeyIsAnIOException(
+        string protection,
+        string entry,
+        string value
+    ) {
+        const string Message = "while creating security handler for decryption";
+        var forCertificate = protection.StartsWith("cert", StringComparison.Ordinal);
+        var pdf = PdfWithObject(protection, value, (entry, "6 0 R"));
+        var error = AssertRejected(Message, () => Load(pdf));
+        Assert.IsType<InvalidOperationException>(error.InnerException);
+
+        // The search for a trailer reads the value as it is in the file. Some files then open.
+        var rebuilt = Replace(pdf, "startxref", "startxxxx");
+        var searchError = Record.Exception(() => Load(rebuilt).Dispose());
+        Assert.True(searchError is null or IOException, $"{searchError}");
+
+        AssertRejected(Message, () => Parse(pdf, lenient: false, forCertificate));
+        if (forCertificate) {
+            return;
+        }
+
+        var fdf = Replace(pdf, "%PDF-1.7", "%FDF-1.2");
+        AssertRejected(Message, () => Loader.LoadFDF(new MemoryStream(fdf)));
+        var syntaxError = Assert.Throws<SyntaxValidationException>(() =>
+            new PreflightParser(new RandomAccessReadBuffer(pdf)).Parse()
+        );
+        Assert.Contains(syntaxError.Result.ErrorsList, found => found.Details.Contains(Message));
+
+        PDDocument Load(byte[] file) =>
+            forCertificate ? LoadForRecipient(file) : Loader.LoadPDF(file);
+    }
+
+    // A host can register handlers. What says something about the process must still reach it.
+    [Theory]
+    [InlineData(typeof(NullReferenceException), true)]
+    [InlineData(typeof(OutOfMemoryException), false)]
+    [InlineData(typeof(InsufficientExecutionStackException), false)]
+    public void TheErrorOfARegisteredHandlerIsAnIOException(Type type, bool isWrapped) {
+        var filter = $"Failing{type.Name}";
+        SecurityHandlerFactory.Instance.RegisterHandler(
+            filter,
+            typeof(FailingHandler<>).MakeGenericType(type),
+            typeof(FailingPolicy<>).MakeGenericType(type)
+        );
+        var pdf = Pdf("rc4-128", ("Filter", $"/{filter}"));
+        var error = Assert.ThrowsAny<Exception>(() => Loader.LoadPDF(pdf));
+        Assert.IsType(isWrapped ? typeof(IOException) : type, error);
+    }
+
+    // Names and numbers are not encrypted, so they can be in another object.
+    [Theory]
+    [InlineData("cert-256", "CF/DefaultCryptFilter/CFM", "/AESV3")]
+    [InlineData("cert-256", "CF/DefaultCryptFilter/Length", "256")]
+    [InlineData("cert-128", "Length", "128")]
+    [InlineData("aes-256", "CF", "<</StdCF <</CFM /AESV3 /Length 32 /AuthEvent /DocOpen>>>>")]
+    [InlineData("aes-128", "CF/StdCF", "<</CFM /AESV2 /Length 16 /AuthEvent /DocOpen>>")]
+    [InlineData("rc4-128", "Length", "128")]
+    public void AValueInAnotherObjectThatNeedsNoKeyCanBeRead(
+        string protection,
+        string entry,
+        string value
+    ) {
+        var pdf = PdfWithObject(protection, value, (entry, "6 0 R"));
+        using var original = Load(Protected(protection));
+        using var document = Load(pdf);
+        Assert.Equal(
+            original.Encryption.SecurityHandler.EncryptionKey,
+            document.Encryption.SecurityHandler.EncryptionKey
+        );
+
+        PDDocument Load(byte[] file) => protection.StartsWith("cert", StringComparison.Ordinal)
+            ? LoadForRecipient(file)
+            : Loader.LoadPDF(file);
     }
 
     // Values that are odd, but do not matter. Java PDFBox opens these files too.
@@ -215,7 +336,10 @@ public sealed class EncryptionDictionaryTests {
         var value = $"[<{Convert.ToHexString(envelope.Encode())}>]";
 
         var pdf = Pdf("cert-128", ("Recipients", value));
-        AssertRejected("while preparing decryption", () => LoadForRecipient(pdf));
+        AssertRejected(
+            "while creating security handler for decryption",
+            () => LoadForRecipient(pdf)
+        );
     }
 
     [Theory]
@@ -240,7 +364,7 @@ public sealed class EncryptionDictionaryTests {
         Assert.Equal(1, document.NumberOfPages);
     }
 
-    static void AssertRejected(string? message, Func<IDisposable> load) {
+    static IOException AssertRejected(string? message, Func<IDisposable> load) {
         var before = GC.GetAllocatedBytesForCurrentThread();
         var error = Assert.ThrowsAny<IOException>(() => load().Dispose());
         Assert.InRange(GC.GetAllocatedBytesForCurrentThread() - before, 0, MaximumAllocation);
@@ -248,10 +372,16 @@ public sealed class EncryptionDictionaryTests {
             Assert.Contains(message, error.Message);
         }
         Assert.Equal(message == WrongPassword, error is InvalidPasswordException);
+        return error;
     }
 
-    static PDDocument Parse(byte[] pdf, bool lenient) =>
-        new PDFParser(new RandomAccessReadBuffer(pdf)).Parse(lenient);
+    static PDDocument Parse(byte[] pdf, bool lenient, bool forCertificate = false) {
+        var source = new RandomAccessReadBuffer(pdf);
+        var parser = forCertificate
+            ? new PDFParser(source, "test1", new MemoryStream(Bytes("test1.pfx")), null)
+            : new PDFParser(source);
+        return parser.Parse(lenient);
+    }
 
     static PDDocument LoadForRecipient(byte[] pdf) =>
         Loader.LoadPDF(pdf, "test1", new MemoryStream(Bytes("test1.pfx")), null);
@@ -261,7 +391,15 @@ public sealed class EncryptionDictionaryTests {
     );
 
     /// <summary>A file with one page, protected as asked but for the given entries.</summary>
-    static byte[] Pdf(string protection, params (string Entry, string? Value)[] changes) {
+    static byte[] Pdf(string protection, params (string Entry, string? Value)[] changes) =>
+        PdfWithObject(protection, "(a string)", changes);
+
+    /// <summary>The same, with a value that the entries can refer to as 6 0 R.</summary>
+    static byte[] PdfWithObject(
+        string protection,
+        string value,
+        params (string Entry, string? Value)[] changes
+    ) {
         using var original = protection.StartsWith("cert", StringComparison.Ordinal)
             ? LoadForRecipient(Protected(protection))
             : Loader.LoadPDF(Protected(protection));
@@ -274,7 +412,7 @@ public sealed class EncryptionDictionaryTests {
             Text(original.Encryption.COSObject, "", values),
             // A search takes only a trailer that has an information dictionary.
             "<</Producer () /Creator () /CreationDate ()>>",
-            "(a string)",
+            value,
         };
         var pdf = new StringBuilder("%PDF-1.7\n");
         var table = new StringBuilder($"xref\n0 {bodies.Length + 1}\n0000000000 65535 f \n");
@@ -345,6 +483,20 @@ public sealed class EncryptionDictionaryTests {
         using var saved = new MemoryStream();
         document.Save(saved, CompressParameters.NoCompression);
         return saved.ToArray();
+    }
+
+    sealed class FailingPolicy<TError> : ProtectionPolicy;
+
+    sealed class FailingHandler<TError> : SecurityHandler<FailingPolicy<TError>>
+        where TError : Exception, new() {
+        public override void PrepareDocumentForEncryption(PDDocument doc) =>
+            throw new NotSupportedException();
+
+        public override void PrepareForDecryption(
+            PDEncryption encryption,
+            COSArray documentIDArray,
+            DecryptionMaterial decryptionMaterial
+        ) => throw new TError();
     }
 
     static byte[] Bytes(string resource) {

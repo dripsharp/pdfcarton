@@ -99,18 +99,6 @@ public sealed class StandardSecurityHandler : SecurityHandler<StandardProtection
         COSArray documentIDArray,
         DecryptionMaterial decryptionMaterial
     ) {
-        try {
-            PrepareKey(encryption, documentIDArray, decryptionMaterial);
-        } catch (Exception e) when (e is not IOException && ExceptionFilters.CanHandle(e)) {
-            throw new IOException($"Error ({e.GetType().Name}) while preparing decryption", e);
-        }
-    }
-
-    void PrepareKey(
-        PDEncryption encryption,
-        COSArray documentIDArray,
-        DecryptionMaterial decryptionMaterial
-    ) {
         if (decryptionMaterial is not StandardDecryptionMaterial) {
             throw new IOException("Decryption material is not compatible with the document");
         }

@@ -166,8 +166,6 @@ public sealed class PublicKeySecurityHandler : SecurityHandler<PublicKeyProtecti
             JavaCompat.ArrayCopy(mdResult, 0, EncryptionKey, 0, KeyLength / 8);
         } catch (CryptographicException e) {
             throw new IOException(null, e);
-        } catch (Exception e) when (e is not IOException && ExceptionFilters.CanHandle(e)) {
-            throw new IOException($"Error ({e.GetType().Name}) while preparing decryption", e);
         }
     }
 

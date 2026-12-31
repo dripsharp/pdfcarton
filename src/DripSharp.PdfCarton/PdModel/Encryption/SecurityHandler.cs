@@ -82,7 +82,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler
     );
 
     void EncryptData(long objectNumber, long genNumber, Stream data, Stream output, bool decrypt) {
-        if (this.useAES && this.encryptionKey.Length == 32) {
+        if (this.useAES && ExistingKey.Length == 32) {
             EncryptDataAES256(data, output, decrypt);
         } else {
             var finalKey = CalcFinalKey(objectNumber, genNumber);
@@ -95,9 +95,16 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler
         output.Flush();
     }
 
+    // Looking for the key in /Encrypt and /ID can read objects that are encrypted themselves. An
+    // IOException would be caught where such an object is read, and the file could open without
+    // it or with an encrypted string. COSParser makes this one an IOException for the caller.
+    byte[] ExistingKey => this.encryptionKey
+        ?? throw new InvalidOperationException("An encrypted object was read before there was a key");
+
     byte[] CalcFinalKey(long objectNumber, long genNumber) {
-        var newKey = new byte[(this.encryptionKey.Length + 5)];
-        JavaCompat.ArrayCopy(this.encryptionKey, 0, newKey, 0, this.encryptionKey.Length);
+        var key = ExistingKey;
+        var newKey = new byte[(key.Length + 5)];
+        JavaCompat.ArrayCopy(key, 0, newKey, 0, key.Length);
         newKey[newKey.Length - 5] = (byte)(objectNumber & 255);
         newKey[newKey.Length - 4] = (byte)((objectNumber >> 8) & 255);
         newKey[newKey.Length - 3] = (byte)((objectNumber >> 16) & 255);
@@ -296,7 +303,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler
 
     // Takes the key now: saving can give this handler another one.
     StreamDecryption DecryptionFor(IRandomAccessRead encrypted, long objNum, long genNum) {
-        var aes256 = this.useAES && this.encryptionKey.Length == 32;
+        var aes256 = this.useAES && ExistingKey.Length == 32;
         return new StreamDecryption(
             aes256 ? this.encryptionKey : CalcFinalKey(objNum, genNum),
             this.useAES,
