@@ -71,11 +71,21 @@ sealed class RecipientInformation {
 
     public RecipientId Rid => recipientId;
 
-    public byte[] GetContent(KeyTransEnvelopedRecipient recipient) {
+    /// <summary>
+    /// Decrypts content that must have the given length. Every failure that depends on the
+    /// encrypted data gives null, and <paramref name="failure"/> is for the log only: who can tell
+    /// a padding failure from others can use the private key (Bleichenbacher's attack). As RFC 3218
+    /// advises, a content key that cannot be used is replaced by a random one, so that the same
+    /// steps follow.
+    /// </summary>
+    public byte[]? GetContent(
+        KeyTransEnvelopedRecipient recipient,
+        int length,
+        out string? failure
+    ) {
         if (recipient.PrivateKey is not RSA rsa) {
             throw new CryptographicException("CMS key-transport decryption requires an RSA private key.");
         }
-        var contentKey = rsa.Decrypt(encryptedKey, RSAEncryptionPadding.Pkcs1);
         using SymmetricAlgorithm algorithm = contentAlgorithm switch {
             "1.2.840.113549.3.2" => RC2.Create(),
             "2.16.840.1.101.3.4.1.2" or "2.16.840.1.101.3.4.1.22" or "2.16.840.1.101.3.4.1.42" =>
@@ -84,14 +94,42 @@ sealed class RecipientInformation {
                 $"CMS content cipher `{contentAlgorithm}` is unsupported."
             ),
         };
-        algorithm.Key = contentKey;
-        algorithm.IV = iv;
-        algorithm.Mode = CipherMode.CBC;
-        algorithm.Padding = PaddingMode.PKCS7;
-        using var decryptor = algorithm.CreateDecryptor();
-        return JavaCompat.CopyBytes(
-            decryptor.TransformFinalBlock(encryptedContent, 0, encryptedContent.Length)
-        );
+        failure = null;
+        var contentKey = new byte[
+            contentAlgorithm switch {
+                "2.16.840.1.101.3.4.1.22" => 24,
+                "2.16.840.1.101.3.4.1.42" => 32,
+                _ => 16,
+            }
+        ];
+        using (var random = RandomNumberGenerator.Create()) {
+            random.GetBytes(contentKey);
+        }
+        try {
+            var decryptedKey = rsa.Decrypt(encryptedKey, RSAEncryptionPadding.Pkcs1);
+            if (algorithm.ValidKeySize(decryptedKey.Length * 8)) {
+                contentKey = decryptedKey;
+            } else {
+                failure = "the content key has a wrong size";
+            }
+        } catch (CryptographicException) {
+            failure = "RSA cannot decrypt the content key";
+        }
+        byte[]? content = null;
+        try {
+            algorithm.Key = contentKey;
+            algorithm.IV = iv;
+            algorithm.Mode = CipherMode.CBC;
+            algorithm.Padding = PaddingMode.PKCS7;
+            using var decryptor = algorithm.CreateDecryptor();
+            content = decryptor.TransformFinalBlock(encryptedContent, 0, encryptedContent.Length);
+        } catch (CryptographicException) {
+            failure ??= "the content cannot be decrypted with the content key";
+        }
+        if (content?.Length != length) {
+            failure ??= "the content has a wrong length";
+        }
+        return failure is null ? content : null;
     }
 }
 

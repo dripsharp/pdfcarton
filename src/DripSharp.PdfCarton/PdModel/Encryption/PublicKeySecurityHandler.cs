@@ -13,11 +13,14 @@ using System.Text;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Cryptography;
 using DripSharp.Runtime;
+using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Encryption;
 
 public sealed class PublicKeySecurityHandler : SecurityHandler<PublicKeyProtectionPolicy> {
     public const string Filter = "Adobe.PubSec";
+
+    static readonly ILogger LOG = PdfCartonLogger.For(typeof(PublicKeySecurityHandler));
 
     const string SUBFILTER4 = "adbe.pkcs7.s4";
 
@@ -51,13 +54,12 @@ public sealed class PublicKeySecurityHandler : SecurityHandler<PublicKeyProtecti
         }
         var material = (PublicKeyDecryptionMaterial)decryptionMaterial;
         try {
-            bool foundRecipient = false;
+            RecipientInformation match = null;
             var certificate = material.Certificate;
             X509CertificateHolder materialCert = null;
             if (certificate != null) {
                 materialCert = new X509CertificateHolder(CryptoHelpers.GetEncoded(certificate));
             }
-            byte[] envelopedData = null;
             var array = encryption.COSObject.GetCOSArray(COSName.Recipients);
             if (array == null && defaultCryptFilterDictionary != null) {
                 array = defaultCryptFilterDictionary.COSObject.GetCOSArray(COSName.Recipients);
@@ -76,10 +78,8 @@ public sealed class PublicKeySecurityHandler : SecurityHandler<PublicKeyProtecti
                 int j = 0;
                 foreach (var ri in recipCertificatesIt) {
                     var rid = ri.Rid;
-                    if (!foundRecipient && rid.Match(materialCert)) {
-                        foundRecipient = true;
-                        var privateKey = (AsymmetricAlgorithm)material.GetPrivateKey();
-                        envelopedData = ri.GetContent(new KeyTransEnvelopedRecipient(privateKey));
+                    if (match == null && rid.Match(materialCert)) {
+                        match = ri;
                         break;
                     }
                     j++;
@@ -100,13 +100,21 @@ public sealed class PublicKeySecurityHandler : SecurityHandler<PublicKeyProtecti
                 recipientFieldsBytes[i] = recipientBytes;
                 recipientFieldsLength += recipientBytes.Length;
             }
-            if (!foundRecipient || envelopedData == null) {
+            if (match == null) {
                 throw new IOException(
                     $"The certificate matches none of {array.Count} recipient entries{extraInfo.ToString()}"
                 );
             }
-            if (envelopedData.Length != 24) {
-                throw new IOException("The enveloped data does not contain 24 bytes");
+            // Only after all entries were read. An error in a later entry would otherwise tell
+            // whether this one was decrypted.
+            var privateKey = (AsymmetricAlgorithm)material.GetPrivateKey();
+            var envelopedData =
+                match.GetContent(new KeyTransEnvelopedRecipient(privateKey), 24, out var failure);
+            if (envelopedData == null) {
+                // The sender of the file could use the cause to decrypt with the private key
+                // (Bleichenbacher's attack), so only the log has it.
+                LOG.LogDebug("Cannot decrypt the matching recipient entry: {Failure}", failure);
+                throw new IOException("The recipient entry of the certificate cannot be decrypted");
             }
             var accessBytes = new byte[4];
             JavaCompat.ArrayCopy(envelopedData, 20, accessBytes, 0, 4);
