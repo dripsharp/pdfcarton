@@ -460,6 +460,38 @@ public sealed class DamagedResourceTests : IDisposable {
         Assert.Contains(messages.All, message => message.Contains("Annotation is left out"));
     }
 
+    // Each fails after the page has changed something to draw it. The red square comes after it.
+    [Theory]
+    // The mask overflows once the group has its own transform.
+    [InlineData("q 10 0 0 10 0 0 cm /Mask gs .1 0 0 .1 0 0 cm /Group Do Q", "illegal values")]
+    [InlineData("q 10 0 0 10 0 0 cm /Mask gs .1 0 0 .1 0 0 cm /Image Do Q", "illegal values")]
+    [InlineData("q 10 0 0 10 0 0 cm /Mask gs .1 0 0 .1 0 0 cm /Shading sh Q", "illegal values")]
+    // The pattern overflows once its cell is open.
+    [InlineData("/Tiled Do", "illegal values")]
+    [InlineData("/DamagedSpaceGroup Do", "")]
+    public void WhatFailsWhileItIsDrawnLeavesNothingBehind(string contents, string message) {
+        const string rest =
+            " q 20 0 0 20 5 60 cm /Smooth Do Q /RedGroup Do /Multiply Do 1 0 0 rg 0 0 50 50 re f";
+        using var expected = RenderPage(StatePage(rest));
+        using var page = RenderPage(StatePage(contents + rest));
+
+        Assert.Equal(SKColors.Red, expected.GetPixel(20, 20));
+        Assert.Equal(SKColors.Red, expected.GetPixel(65, 65));
+        Assert.Equal(SKColors.Lime, expected.GetPixel(15, 85));
+        Assert.Equal(expected.Bytes, page.Bytes);
+        Assert.Contains(messages.All, text => text.Contains(message));
+    }
+
+    [Fact]
+    public void AFormThatOverflowsKeepsThePathAroundIt() {
+        var pdf =
+            MatrixPage($"1 0 0 rg 60 60 30 30 re q {Huge} 0 0 {Huge} 0 0 cm /Form Do Q f", "");
+
+        using var page = RenderPage(pdf);
+
+        Assert.Equal(SKColors.Red, page.GetPixel(75, 25));
+    }
+
     [Fact]
     public void MultiplyingMatricesStillThrowsAnArgumentException() {
         var large = new Matrix(1e38f, 0, 0, 1e38f, 0, 0);
@@ -510,6 +542,46 @@ public sealed class DamagedResourceTests : IDisposable {
             Stream(
                 $"/Subtype/Form{box}/Matrix[10 0 0 10 0 0]",
                 Bytes("/Pattern cs /Shading scn 0 0 9 9 re f")
+            )
+        );
+    }
+
+    // On yellow, so that a group that multiplies shows what it was drawn over. The page is turned,
+    // so that a transform without that shows.
+    static byte[] StatePage(string contents) {
+        const string box = "/BBox[0 0 9 9]";
+        const string group = "/Subtype/Form/Group<</S/Transparency>>";
+        var small = "." + new string('0', 19) + "1";
+        var large = "1" + new string('0', 20) + ".0";
+        return Pdf(
+            "/MediaBox[0 0 100 100]/Rotate 90/Resources<</XObject<</Group 5 0 R/Image 7 0 R/Tiled 8 0 R"
+                + "/DamagedSpaceGroup 10 0 R/RedGroup 11 0 R/Smooth 12 0 R/Multiply 13 0 R>>"
+                + "/Shading<</Shading<</ShadingType 2/ColorSpace/DeviceGray/Coords[0 0 9 9]"
+                + "/Function<</FunctionType 2/Domain[0 1]/N 1>>>>>>"
+                + "/ExtGState<</Mask<</SMask<</S/Alpha/G 6 0 R>>>>>>>>",
+            "4 0 R",
+            Stream("", Bytes("1 1 0 rg 0 0 100 100 re f " + contents)),
+            Stream($"{group}{box}", Bytes("0 0 9 9 re f")),
+            Stream($"{group}{box}/Matrix[{Huge} 0 0 {Huge} 0 0]", Bytes("0 0 9 9 re f")),
+            Stream("/Subtype/Image/Width 1/Height 1/BitsPerComponent 8/ColorSpace/DeviceGray", [0]),
+            Stream(
+                $"/Subtype/Form/BBox[0 0 {small} {small}]/Matrix[{large} 0 0 {large} 0 0]/Resources<</Pattern<</P 9 0 R>>>>",
+                Bytes($"/Pattern cs /P scn 0 0 {small} {small} re f")
+            ),
+            Stream(
+                $"/PatternType 1/PaintType 1/TilingType 1/BBox[0 0 {small} {small}]/XStep {small}/YStep {small}/Resources<<>>",
+                Bytes($"0 0 {small} {small} re f")
+            ),
+            Stream($"/Subtype/Form{box}/Group<</S/Transparency/CS[/Separation]>>", []),
+            Stream($"{group}/BBox[60 60 70 70]", Bytes("1 0 0 rg 60 60 10 10 re f")),
+            Stream(
+                "/Subtype/Image/Width 2/Height 2/BitsPerComponent 8/ColorSpace/DeviceGray/Interpolate true",
+                [0, 255, 255, 0]
+            ),
+            // Not isolated, so it gets a copy of what is below it.
+            Stream(
+                $"{group}/BBox[80 10 90 20]/Resources<</ExtGState<</M<</BM/Multiply>>>>>>",
+                Bytes("/M gs 0 1 1 rg 80 10 10 10 re f")
             )
         );
     }

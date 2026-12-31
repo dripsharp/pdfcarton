@@ -214,14 +214,18 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         this.initialClip = null;
         var savedFlipTG = this.flipTG;
         this.flipTG = true;
-        SetRenderingHints();
-        ProcessTilingPattern(pattern, color, colorSpace, patternMatrix);
-        this.flipTG = savedFlipTG;
-        this.graphics = savedGraphics;
-        this.linePath = savedLinePath;
-        this.lastClips = savedLastClips;
-        this.initialClip = savedInitialClip;
-        this.clipWindingRule = savedClipWindingRule;
+        try {
+            SetRenderingHints();
+            ProcessTilingPattern(pattern, color, colorSpace, patternMatrix);
+        } finally {
+            // The page can go on without the pattern.
+            this.flipTG = savedFlipTG;
+            this.graphics = savedGraphics;
+            this.linePath = savedLinePath;
+            this.lastClips = savedLastClips;
+            this.initialClip = savedInitialClip;
+            this.clipWindingRule = savedClipWindingRule;
+        }
     }
 
     float ClampColor(float color) {
@@ -840,6 +844,17 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         if (!IsContentRendered) {
             return;
         }
+        try {
+            DrawVisibleImage(pdImage);
+        } finally {
+            if (!pdImage.Interpolate) {
+                SetRenderingHints();
+            }
+        }
+    }
+
+    // Can change the rendering hints, which DrawImage sets again.
+    void DrawVisibleImage(IPDImage pdImage) {
         var graphicsState = GraphicsState;
         var ctm = graphicsState.CurrentTransformationMatrix;
         var at = ctm.CreateAffineTransform();
@@ -868,7 +883,6 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                 var paint = GetPaint(graphicsState.NonStrokingColor);
                 if (ReferenceEquals(paint, LeftOutPaint)) {
                     // The mask below replaces the alpha of the paint, which would make it black.
-                    SetRenderingHints();
                     return;
                 }
                 paint = ApplySoftMaskToPaint(paint, graphicsState.SoftMask);
@@ -974,9 +988,6 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                 DrawBufferedImage(pdImage, pdImage.Image, at);
             }
         }
-        if (!pdImage.Interpolate) {
-            SetRenderingHints();
-        }
     }
 
     protected internal virtual int GetSubsampling(IPDImage pdImage, SKMatrix at) {
@@ -1031,18 +1042,15 @@ public class PageDrawer : PDFGraphicsStreamEngine {
             awtPaint = ApplySoftMaskToPaint(awtPaint, softMask);
             this.graphics.Paint = awtPaint;
             this.graphics.ConcatTransform(imageTransform);
-            this.graphics.Fill(rectangle);
-            this.graphics.Transform = originalTransform;
+            try {
+                this.graphics.Fill(rectangle);
+            } finally {
+                this.graphics.Transform = originalTransform;
+            }
         } else {
             var transfer = GraphicsState.Transfer;
             if (transfer is COSArray || transfer is COSDictionary) {
-                try {
-                    image = ApplyTransferFunction(image, transfer);
-                } catch (IOException) {
-                    // Those that DrawImage set for this image.
-                    SetRenderingHints();
-                    throw;
-                }
+                image = ApplyTransferFunction(image, transfer);
             }
             var imageTransformMatrix = new Matrix(imageTransform);
             var graphicsTransformMatrix = new Matrix(originalTransform);
@@ -1078,8 +1086,11 @@ public class PageDrawer : PDFGraphicsStreamEngine {
                 );
                 DrawingHelpers.PreConcatenateInPlace(ref imageTransform, originalTransform);
                 this.graphics.Transform = DrawingHelpers.Identity();
-                this.graphics.DrawImage(imageToDraw, imageTransform, (object)null);
-                this.graphics.Transform = originalTransform;
+                try {
+                    this.graphics.DrawImage(imageToDraw, imageTransform, (object)null);
+                } finally {
+                    this.graphics.Transform = originalTransform;
+                }
             } else {
                 var graphicsConfiguration = this.graphics.DeviceConfiguration;
                 int deviceType = GraphicsDevice.TYPE_RASTER_SCREEN;
@@ -1200,36 +1211,39 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         var savedClip = this.graphics.Clip;
         this.graphics.Clip = (object)null;
         this.lastClips = default;
-        var bbox = shading.BBox;
-        Area area;
-        var currentClippingPath = graphicsState.GetCurrentClippingPath();
-        if (bbox != null) {
-            area = PathHelpers.CreateArea(bbox.Transform(ctm));
-            area.Intersect(currentClippingPath);
-        } else {
-            var bounds = shading.GetBounds(DrawingHelpers.Identity(), ctm);
-            if (bounds != default) {
-                DrawingHelpers.AddPoint(
-                    ref bounds,
-                    new Point2D(Math.Floor(bounds.Left - 1), Math.Floor(bounds.Top - 1))
-                );
-                DrawingHelpers.AddPoint(
-                    ref bounds,
-                    new Point2D(Math.Ceiling(bounds.Right + 1), Math.Ceiling(bounds.Bottom + 1))
-                );
-                area = PathHelpers.CreateArea(bounds);
+        try {
+            var bbox = shading.BBox;
+            Area area;
+            var currentClippingPath = graphicsState.GetCurrentClippingPath();
+            if (bbox != null) {
+                area = PathHelpers.CreateArea(bbox.Transform(ctm));
                 area.Intersect(currentClippingPath);
             } else {
-                area = currentClippingPath;
+                var bounds = shading.GetBounds(DrawingHelpers.Identity(), ctm);
+                if (bounds != default) {
+                    DrawingHelpers.AddPoint(
+                        ref bounds,
+                        new Point2D(Math.Floor(bounds.Left - 1), Math.Floor(bounds.Top - 1))
+                    );
+                    DrawingHelpers.AddPoint(
+                        ref bounds,
+                        new Point2D(Math.Ceiling(bounds.Right + 1), Math.Ceiling(bounds.Bottom + 1))
+                    );
+                    area = PathHelpers.CreateArea(bounds);
+                    area.Intersect(currentClippingPath);
+                } else {
+                    area = currentClippingPath;
+                }
             }
+            if (!area.IsEmpty) {
+                var paint = shading.ToPaint(ctm);
+                paint = ApplySoftMaskToPaint(paint, graphicsState.SoftMask);
+                this.graphics.Paint = paint;
+                this.graphics.Fill(area);
+            }
+        } finally {
+            this.graphics.Clip = savedClip;
         }
-        if (!area.IsEmpty) {
-            var paint = shading.ToPaint(ctm);
-            paint = ApplySoftMaskToPaint(paint, graphicsState.SoftMask);
-            this.graphics.Paint = paint;
-            this.graphics.Fill(area);
-        }
-        this.graphics.Clip = savedClip;
     }
 
     public override void ShowAnnotation(PDAnnotation annotation) {
@@ -1254,14 +1268,17 @@ public class PageDrawer : PDFGraphicsStreamEngine {
             }
             var rect = annotation.Rectangle;
             var savedTransform = this.graphics.Transform;
-            this.graphics.Rotate(
-                JavaCompat.ToRadians(CurrentPage.Rotation),
-                rect.LowerLeftX,
-                rect.UpperRightY
-            );
-            base.ShowAnnotation(annotation);
-            this.graphics.Transform = savedTransform;
-            annotation.Appearance = appearance;
+            try {
+                this.graphics.Rotate(
+                    JavaCompat.ToRadians(CurrentPage.Rotation),
+                    rect.LowerLeftX,
+                    rect.UpperRightY
+                );
+                base.ShowAnnotation(annotation);
+            } finally {
+                this.graphics.Transform = savedTransform;
+                annotation.Appearance = appearance;
+            }
         } else {
             base.ShowAnnotation(annotation);
         }
@@ -1336,8 +1353,11 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         if (IsContentRendered) {
             var savedLinePath = this.linePath;
             this.linePath = PathHelpers.CreatePath();
-            base.ShowForm(form);
-            this.linePath = savedLinePath;
+            try {
+                base.ShowForm(form);
+            } finally {
+                this.linePath = savedLinePath;
+            }
         }
     }
 
@@ -1372,54 +1392,58 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         graphics.Composite = graphicsState.NonStrokingJavaComposite;
         SetClip();
         var savedTransform = graphics.Transform;
-        var transform = this.xform;
-        DrawingHelpers.ScaleInPlace(
-            ref transform,
-            1.0D / this.xformScalingFactorX,
-            1.0D / this.xformScalingFactorY
-        );
-        graphics.Transform = transform;
-        var bbox = group.BBox;
-        var x = bbox.LowerLeftX - this.pageSize.LowerLeftX;
-        var y = this.pageSize.UpperRightY - bbox.UpperRightY;
-        if (this.flipTG) {
-            graphics.Translate(0, DrawingHelpers.GetImageHeight(image));
-            graphics.Scale(1, -1);
-        } else {
-            graphics.Translate(x * this.xformScalingFactorX, y * this.xformScalingFactorY);
-        }
-        var softMask = graphicsState.SoftMask;
-        if (softMask != null) {
-            IPaint awtPaint = new TexturePaint(
-                image,
-                DrawingHelpers.Rectangle(
-                    (float)0,
-                    (float)0,
-                    (float)DrawingHelpers.GetImageWidth(image),
-                    (float)DrawingHelpers.GetImageHeight(image)
-                )
+        try {
+            var transform = this.xform;
+            DrawingHelpers.ScaleInPlace(
+                ref transform,
+                1.0D / this.xformScalingFactorX,
+                1.0D / this.xformScalingFactorY
             );
-            awtPaint = ApplySoftMaskToPaint(awtPaint, softMask);
-            graphics.Paint = awtPaint;
-            graphics.Fill(
-                DrawingHelpers.Rectangle(
-                    (float)0,
-                    (float)0,
-                    bbox.Width * this.xformScalingFactorX,
-                    bbox.Height * this.xformScalingFactorY
-                )
-            );
-        } else {
-            try {
-                graphics.DrawImage(image, default, (object)null);
-            } catch (SystemException ie) when (ExceptionFilters.CanHandle(ie)) {
-                LOG.LogError(
-                    ie,
-                    "Exception drawing image, see JDK-6689349, try rendering into a BufferedImage instead"
-                );
+            graphics.Transform = transform;
+            var bbox = group.BBox;
+            var x = bbox.LowerLeftX - this.pageSize.LowerLeftX;
+            var y = this.pageSize.UpperRightY - bbox.UpperRightY;
+            if (this.flipTG) {
+                graphics.Translate(0, DrawingHelpers.GetImageHeight(image));
+                graphics.Scale(1, -1);
+            } else {
+                graphics.Translate(x * this.xformScalingFactorX, y * this.xformScalingFactorY);
             }
+            var softMask = graphicsState.SoftMask;
+            if (softMask != null) {
+                IPaint awtPaint = new TexturePaint(
+                    image,
+                    DrawingHelpers.Rectangle(
+                        (float)0,
+                        (float)0,
+                        (float)DrawingHelpers.GetImageWidth(image),
+                        (float)DrawingHelpers.GetImageHeight(image)
+                    )
+                );
+                awtPaint = ApplySoftMaskToPaint(awtPaint, softMask);
+                graphics.Paint = awtPaint;
+                graphics.Fill(
+                    DrawingHelpers.Rectangle(
+                        (float)0,
+                        (float)0,
+                        bbox.Width * this.xformScalingFactorX,
+                        bbox.Height * this.xformScalingFactorY
+                    )
+                );
+            } else {
+                try {
+                    graphics.DrawImage(image, default, (object)null);
+                } catch (SystemException ie) when (ExceptionFilters.CanHandle(ie)) {
+                    LOG.LogError(
+                        ie,
+                        "Exception drawing image, see JDK-6689349, try rendering into a BufferedImage instead"
+                    );
+                }
+            }
+        } finally {
+            // The soft mask can fail, and the page goes on.
+            graphics.Transform = savedTransform;
         }
-        graphics.Transform = savedTransform;
     }
 
     internal sealed class TransparencyGroup {
@@ -1475,106 +1499,110 @@ public class PageDrawer : PDFGraphicsStreamEngine {
             this.bbox =
                 new PDRectangle(clipRect.Left, clipRect.Top, clipRect.Width, clipRect.Height);
             var xformOriginal = this.outer.xform;
-            this.outer.xform = DrawingHelpers.Scale(
-                this.outer.xformScalingFactorX,
-                this.outer.xformScalingFactorY
-            );
-            var bounds = DrawingHelpers.TransformedShapeBounds(this.outer.xform, clipRect);
-            this.minX = JavaCompat.NumberIntValue(Math.Floor(bounds.Left));
-            this.minY = JavaCompat.NumberIntValue(Math.Floor(bounds.Top));
-            this.maxX = JavaCompat.NumberIntValue(Math.Floor(bounds.Right)) + 1;
-            this.maxY = JavaCompat.NumberIntValue(Math.Floor(bounds.Bottom)) + 1;
-            this.width = this.maxX - this.minX;
-            this.height = this.maxY - this.minY;
-            var pixels = (long)this.width * this.height;
-            try {
-                this.outer.OpenPixels(pixels);
-            } catch (LimitExceededException) {
-                this.outer.xform = xformOriginal;
-                throw;
-            }
-            var group = form.Group;
-            if (IsGray(group.GetColorSpace(form.Resources))) {
-                this.image = Create2ByteGrayAlphaImage(this.width, this.height);
-            } else {
-                this.image = DrawingHelpers.CreateBitmap(
-                    this.width,
-                    this.height,
-                    DrawingHelpers.TYPE_INT_ARGB
-                );
-            }
-            var needsBackdrop = !isSoftMask
-                && !group.IsIsolated
-                && this.outer.HasBlendMode(form, new HashSet<COSBase>());
-            Bitmap backdropImage = null;
-            int backdropX = 0;
-            int backdropY = 0;
-            if (needsBackdrop) {
-                if (this.outer.transparencyGroupStack.Count == 0) {
-                    backdropImage = this.outer.renderer.PageImage;
-                    if (backdropImage == null) {
-                        needsBackdrop = false;
-                    } else {
-                        backdropX = this.minX;
-                        backdropY = DrawingHelpers.GetImageHeight(backdropImage) - this.maxY;
-                    }
-                } else {
-                    var parentGroup = JavaCompat.DequePeek(this.outer.transparencyGroupStack);
-                    backdropImage = parentGroup.image;
-                    backdropX = this.minX - parentGroup.minX;
-                    backdropY = parentGroup.maxY - this.maxY;
-                }
-            }
-            var g = DrawingHelpers.CreateGraphics(this.image);
-            if (needsBackdrop) {
-                this.outer.backdropsDrawn++;
-                g.DrawImage(
-                    backdropImage,
-                    0,
-                    0,
-                    this.width,
-                    this.height,
-                    backdropX,
-                    backdropY,
-                    backdropX + this.width,
-                    backdropY + this.height,
-                    (object)null
-                );
-                g = new GroupGraphics(this.image, g);
-            }
-            if (isSoftMask && backdropColor != null) {
-                try {
-                    g.Background = DrawingHelpers.ColorFromRgb(backdropColor.ToRGB());
-                    g.ClearRect(0, 0, this.width, this.height);
-                } catch (IOException e) when (e is not PageLimitException) {
-                    // As in SoftMask, which keeps its default too.
-                    LOG.LogWarning(e, "Backdrop of a soft mask is left out: {Message}", e.Message);
-                }
-            }
-            g.Translate(0, DrawingHelpers.GetImageHeight(this.image));
-            g.Scale(1, -1);
             var savedFlipTG = this.outer.flipTG;
-            this.outer.flipTG = false;
-            g.ConcatTransform(this.outer.xform);
             var pageSizeOriginal = this.outer.pageSize;
-            this.outer.pageSize = new PDRectangle(
-                this.minX / this.outer.xformScalingFactorX,
-                this.minY / this.outer.xformScalingFactorY,
-                (float)((double)bounds.Width / this.outer.xformScalingFactorX),
-                (float)((double)bounds.Height / this.outer.xformScalingFactorY)
-            );
             var clipWindingRuleOriginal = this.outer.clipWindingRule;
-            this.outer.clipWindingRule = -1;
             var linePathOriginal = this.outer.linePath;
-            this.outer.linePath = PathHelpers.CreatePath();
-            g.Translate(-clipRect.Left, -clipRect.Top);
-            this.outer.graphics = g;
-            this.outer.SetRenderingHints();
+            var openPixels = 0L;
+            Graphics2D g = null;
+            // A damaged color space or matrix leaves out the group, and the page goes on.
             try {
+                this.outer.xform = DrawingHelpers.Scale(
+                    this.outer.xformScalingFactorX,
+                    this.outer.xformScalingFactorY
+                );
+                var bounds = DrawingHelpers.TransformedShapeBounds(this.outer.xform, clipRect);
+                this.minX = JavaCompat.NumberIntValue(Math.Floor(bounds.Left));
+                this.minY = JavaCompat.NumberIntValue(Math.Floor(bounds.Top));
+                this.maxX = JavaCompat.NumberIntValue(Math.Floor(bounds.Right)) + 1;
+                this.maxY = JavaCompat.NumberIntValue(Math.Floor(bounds.Bottom)) + 1;
+                this.width = this.maxX - this.minX;
+                this.height = this.maxY - this.minY;
+                var pixels = (long)this.width * this.height;
+                this.outer.OpenPixels(pixels);
+                openPixels = pixels;
+                var group = form.Group;
+                if (IsGray(group.GetColorSpace(form.Resources))) {
+                    this.image = Create2ByteGrayAlphaImage(this.width, this.height);
+                } else {
+                    this.image = DrawingHelpers.CreateBitmap(
+                        this.width,
+                        this.height,
+                        DrawingHelpers.TYPE_INT_ARGB
+                    );
+                }
+                var needsBackdrop = !isSoftMask
+                    && !group.IsIsolated
+                    && this.outer.HasBlendMode(form, new HashSet<COSBase>());
+                Bitmap backdropImage = null;
+                int backdropX = 0;
+                int backdropY = 0;
+                if (needsBackdrop) {
+                    if (this.outer.transparencyGroupStack.Count == 0) {
+                        backdropImage = this.outer.renderer.PageImage;
+                        if (backdropImage == null) {
+                            needsBackdrop = false;
+                        } else {
+                            backdropX = this.minX;
+                            backdropY = DrawingHelpers.GetImageHeight(backdropImage) - this.maxY;
+                        }
+                    } else {
+                        var parentGroup = JavaCompat.DequePeek(this.outer.transparencyGroupStack);
+                        backdropImage = parentGroup.image;
+                        backdropX = this.minX - parentGroup.minX;
+                        backdropY = parentGroup.maxY - this.maxY;
+                    }
+                }
+                g = DrawingHelpers.CreateGraphics(this.image);
+                if (needsBackdrop) {
+                    this.outer.backdropsDrawn++;
+                    g.DrawImage(
+                        backdropImage,
+                        0,
+                        0,
+                        this.width,
+                        this.height,
+                        backdropX,
+                        backdropY,
+                        backdropX + this.width,
+                        backdropY + this.height,
+                        (object)null
+                    );
+                    g = new GroupGraphics(this.image, g);
+                }
+                if (isSoftMask && backdropColor != null) {
+                    try {
+                        g.Background = DrawingHelpers.ColorFromRgb(backdropColor.ToRGB());
+                        g.ClearRect(0, 0, this.width, this.height);
+                    } catch (IOException e) when (e is not PageLimitException) {
+                        // As in SoftMask, which keeps its default too.
+                        LOG.LogWarning(
+                            e,
+                            "Backdrop of a soft mask is left out: {Message}",
+                            e.Message
+                        );
+                    }
+                }
+                g.Translate(0, DrawingHelpers.GetImageHeight(this.image));
+                g.Scale(1, -1);
+                this.outer.flipTG = false;
+                g.ConcatTransform(this.outer.xform);
+                this.outer.pageSize = new PDRectangle(
+                    this.minX / this.outer.xformScalingFactorX,
+                    this.minY / this.outer.xformScalingFactorY,
+                    (float)((double)bounds.Width / this.outer.xformScalingFactorX),
+                    (float)((double)bounds.Height / this.outer.xformScalingFactorY)
+                );
+                this.outer.clipWindingRule = -1;
+                this.outer.linePath = PathHelpers.CreatePath();
+                g.Translate(-clipRect.Left, -clipRect.Top);
+                this.outer.graphics = g;
+                this.outer.SetRenderingHints();
                 if (isSoftMask) {
                     this.outer.ProcessSoftMask(form);
                 } else {
                     JavaCompat.DequePush(this.outer.transparencyGroupStack, this);
+                    // As in PDFBox, a group whose contents fail stays on the stack.
                     this.outer.ProcessTransparencyGroup(form);
                     if (this.outer.transparencyGroupStack.Count > 0) {
                         this.outer.transparencyGroupStack.Pop();
@@ -1590,14 +1618,14 @@ public class PageDrawer : PDFGraphicsStreamEngine {
             } finally {
                 this.outer.flipTG = savedFlipTG;
                 this.outer.lastClips = savedLastClips;
-                this.outer.graphics.Dispose();
+                g?.Dispose();
                 this.outer.graphics = savedGraphics;
                 this.outer.initialClip = savedInitialClip;
                 this.outer.clipWindingRule = clipWindingRuleOriginal;
                 this.outer.linePath = linePathOriginal;
                 this.outer.pageSize = pageSizeOriginal;
                 this.outer.xform = xformOriginal;
-                this.outer.openGroupPixels -= pixels;
+                this.outer.openGroupPixels -= openPixels;
             }
         }
 

@@ -210,10 +210,10 @@ public abstract class PDFStreamEngine {
             }
             var parent = PushResources(appearance);
             var savedStack = SaveGraphicsStack();
-            GraphicsState.CurrentTransformationMatrix = aa;
-            ClipToRect(bbox);
-            this.initialMatrix = aa.Clone();
             try {
+                GraphicsState.CurrentTransformationMatrix = aa;
+                ClipToRect(bbox);
+                this.initialMatrix = aa.Clone();
                 ProcessStreamOperators(appearance);
             } finally {
                 RestoreGraphicsStack(savedStack);
