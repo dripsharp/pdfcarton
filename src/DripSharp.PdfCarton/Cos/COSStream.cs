@@ -95,6 +95,28 @@ public class COSStream : COSDictionary, IDisposable {
         }
     }
 
+    /// <summary>
+    /// A stream with the same entries, that reads the data of this one until it gets its own.
+    /// Encrypting it leaves this one as it is. It must be disposed before this one changes.
+    /// </summary>
+    internal COSStream CopyToEncrypt() {
+        CheckClosed();
+        if (this.isWriting) {
+            throw new InvalidOperationException("Cannot read while there is an open stream writer");
+        }
+        var data = this.randomAccess ?? (IRandomAccessRead)this.randomAccessReadView;
+        var copy = new COSStream(StreamCache) {
+            randomAccessReadView = new RandomAccessReadView(data, 0, data.Length),
+            decryption = this.randomAccess == null ? this.decryption : null,
+        };
+        // Not with SetItem, which can replace a value. The order of the entries stays the same.
+        copy.Items.Clear();
+        foreach (var entry in this.Items) {
+            copy.Items.Set(entry.Key, entry.Value);
+        }
+        return copy;
+    }
+
     IRandomAccessStreamCache StreamCache {
         get {
             if (this.streamCache == null) {

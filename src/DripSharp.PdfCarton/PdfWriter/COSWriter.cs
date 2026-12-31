@@ -923,13 +923,23 @@ public class COSWriter : ICOSVisitor {
 
     public virtual void VisitFromStream(COSStream obj) {
         obj.CheckCanBeCopied();
-        if (this.willEncrypt) {
+        if (!this.willEncrypt || !obj.HasData) {
+            WriteStream(obj);
+            return;
+        }
+        // Java encrypts the document itself. Saving it again would encrypt it twice, and RC4
+        // with the same key twice gives the plain data back.
+        using (var encrypted = obj.CopyToEncrypt()) {
             this.pdDocument.Encryption.SecurityHandler.EncryptStream(
-                obj,
+                encrypted,
                 this.currentObjectKey.Number,
                 this.currentObjectKey.Generation
             );
+            WriteStream(encrypted);
         }
+    }
+
+    void WriteStream(COSStream obj) {
         Stream input = null;
         try {
             VisitFromDictionary(obj);
@@ -951,6 +961,8 @@ public class COSWriter : ICOSVisitor {
 
     public virtual void VisitFromString(COSString obj) {
         if (this.willEncrypt) {
+            // A copy, for the same reason as in VisitFromStream.
+            obj = new COSString(obj.SharedBytes, obj.ForceHexForm);
             this.pdDocument.Encryption.SecurityHandler.EncryptString(
                 obj,
                 this.currentObjectKey.Number,
