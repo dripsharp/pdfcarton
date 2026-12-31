@@ -73,8 +73,13 @@ public class PageDrawer : PDFGraphicsStreamEngine {
 
     readonly JavaDeque<TransparencyGroup> transparencyGroupStack;
 
-    // Pixels of the groups being drawn, each inside the one before.
+    // Pixels of the groups and pattern cells being drawn, each inside the one before.
     long openGroupPixels;
+
+    // Far deeper than any real page. A pattern can paint with itself.
+    const int MaxOpenTilingCells = 8;
+
+    int openTilingCells;
 
     int nestedHiddenOCGCount = default;
 
@@ -143,6 +148,32 @@ public class PageDrawer : PDFGraphicsStreamEngine {
         }
         budget.Complete();
         this.graphics = null;
+    }
+
+    void OpenPixels(long pixels) {
+        if (this.openGroupPixels > PdfCartonSettings.AllowedOpenGroupPixels - pixels) {
+            throw PdfCartonSettings.TooManyGroupPixels();
+        }
+        this.openGroupPixels += pixels;
+    }
+
+    /// <summary>
+    /// Call before the cell of a tiling pattern is allocated, and <see cref="CloseTilingCell"/>
+    /// once it is drawn. Throws when too many are open, or take too many pixels together.
+    /// </summary>
+    internal void OpenTilingCell(long pixels) {
+        if (this.openTilingCells >= MaxOpenTilingCells) {
+            throw new LimitExceededException(
+                $"More than {MaxOpenTilingCells} tiling patterns are painted with each other."
+            );
+        }
+        OpenPixels(pixels);
+        this.openTilingCells++;
+    }
+
+    internal void CloseTilingCell(long pixels) {
+        this.openTilingCells--;
+        this.openGroupPixels -= pixels;
     }
 
     internal virtual void DrawTilingPattern(
@@ -1330,11 +1361,12 @@ public class PageDrawer : PDFGraphicsStreamEngine {
             this.width = this.maxX - this.minX;
             this.height = this.maxY - this.minY;
             var pixels = (long)this.width * this.height;
-            if (this.outer.openGroupPixels > PdfCartonSettings.AllowedOpenGroupPixels - pixels) {
+            try {
+                this.outer.OpenPixels(pixels);
+            } catch (LimitExceededException) {
                 this.outer.xform = xformOriginal;
-                throw PdfCartonSettings.TooManyGroupPixels();
+                throw;
             }
-            this.outer.openGroupPixels += pixels;
             var group = form.Group;
             if (IsGray(group.GetColorSpace(form.Resources))) {
                 this.image = Create2ByteGrayAlphaImage(this.width, this.height);

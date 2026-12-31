@@ -94,8 +94,49 @@ class TilingPaint : IPaint {
         var yScale = Math.Abs(xformMatrix.ScalingFactorY);
         width *= xScale;
         height *= yScale;
+        CheckCellSize(width, height, xScale, yScale);
         var rasterWidth = Math.Max(1, Ceiling(width));
         var rasterHeight = Math.Max(1, Ceiling(height));
+        var pixels = (long)rasterWidth * rasterHeight;
+        drawer.OpenTilingCell(pixels);
+        try {
+            return DrawCell(
+                drawer,
+                pattern,
+                colorSpace,
+                color,
+                rasterWidth,
+                rasterHeight,
+                xScale,
+                yScale
+            );
+        } finally {
+            drawer.CloseTilingCell(pixels);
+        }
+    }
+
+    // GetAnchorRect limits the area of a cell, as Java does. An edge shorter than a pixel
+    // still takes a whole one, so a thin cell within that area can need any number of pixels.
+    static void CheckCellSize(double width, double height, double xScale, double yScale) {
+        var pixels = Math.Max(1, width) * Math.Max(1, height);
+        // One more on each edge, for rounding.
+        var allowed = (MAXEDGE + 1.0) * (MAXEDGE + 1.0) * Math.Max(1, xScale) * Math.Max(1, yScale);
+        // Not "pixels > allowed", which NaN would pass.
+        if (!(pixels <= allowed)) {
+            throw PdfCartonSettings.TilingCellTooLarge(width, height, allowed);
+        }
+    }
+
+    Bitmap DrawCell(
+        PageDrawer drawer,
+        PDTilingPattern pattern,
+        PDColorSpace colorSpace,
+        PDColor color,
+        int rasterWidth,
+        int rasterHeight,
+        float xScale,
+        float yScale
+    ) {
         var image =
             DrawingHelpers.CreateBitmap(rasterWidth, rasterHeight, DrawingHelpers.TYPE_INT_ARGB);
         var graphics = DrawingHelpers.CreateGraphics(image);

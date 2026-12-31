@@ -85,11 +85,11 @@ PdfCartonSettings.MaxPageCharacters = 1_000_000;       // text extraction from a
 
 A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge image or page or with data that decompresses to thousands of times its size. It can also ask for years of work, with forms that each draw the next one ten times. Java PDFBox mostly allows this; PdfCarton does not:
 
-- Rendering leaves out images and page contents that are over a limit, logs a warning and draws the rest. Reading one directly, or rendering a page that is too large, throws an `IOException` that names the setting.
+- Rendering leaves out images, tiling patterns and page contents that are over a limit, logs a warning and draws the rest. Reading one directly, or rendering a page that is too large, throws an `IOException` that names the setting.
 - A stream may always decode to 20 times its compressed size, so large attachments still open. An image may also decode to what its width and height need.
 - A PDF with too many pages does not load. Lower this limit if you only expect small documents.
 - A page that takes too long, or has too many characters, ends with an `IOException` that names the setting. The next page starts with the full time again.
-- A file that nests too deeply, or without end, throws an `InsufficientExecutionStackException`. A stack overflow would end the whole process.
+- A file that nests too deeply, or without end, throws an `InsufficientExecutionStackException`. A stack overflow would end the whole process. Tiling patterns painted with each other are left out after 8 levels instead.
 
 What the limits do not cover:
 

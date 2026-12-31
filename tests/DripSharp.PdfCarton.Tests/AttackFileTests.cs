@@ -86,6 +86,76 @@ public sealed class AttackFileTests {
         Assert.Equal(new SKRect(0, 0, 80, 80), parent.GetCurrentClippingPath().Bounds);
     }
 
+    [Theory]
+    // An edge below a pixel takes a whole one, so the cell is 200 million pixels wide.
+    [InlineData("thin", 200_000_000, 0.000001)]
+    [InlineData("thin", 0.000001, 200_000_000)]
+    [InlineData("itself", 1_000_000, 1)]
+    [InlineData("itself", 9_000_000, 1)]
+    [InlineData("a chain", 9_000_000, 1)]
+    public void TilingPatternCellsStayWithinMemory(string attack, double xStep, double yStep) {
+        // The last pattern of the chain names one that is not there.
+        var count = attack == "a chain" ? 100 : 1;
+        var patterns = Enumerable
+            .Range(0, count)
+            .Select(i => TilingPattern(
+                xStep,
+                yStep,
+                attack switch {
+                    "thin" => "",
+                    "itself" => "/Pattern<</P 5 0 R>>",
+                    _ => i + 1 < count ? $"/Pattern<</P {i + 6} 0 R>>" : "",
+                },
+                attack == "thin" ? "0 0 1 1 re f" : "/Pattern cs /P scn 0 0 1 1 re f"
+            ));
+        var pdf = TiledPage([.. patterns]);
+        Assert.InRange(pdf.Length, 1, 50_000);
+
+        SKColor center = default;
+        var peak = PeakMemory(() => center = Render(pdf));
+
+        Assert.InRange(peak, 0, 500 * Megabyte);
+        // The rest of the page is drawn.
+        Assert.Equal(SKColors.Red, center);
+    }
+
+    // As in Java: only the area of a cell is limited, so one edge may be long.
+    [Fact]
+    public void ALongTilingPatternCellIsDrawn() {
+        var pattern = TilingPattern(100_000, 10, "", "0 0 1 rg 0 0 100000 10 re f");
+
+        Assert.Equal(SKColors.Blue, Render(TiledPage(pattern), 10, 10));
+    }
+
+    [Fact]
+    public void TilingPatternsInsideEachOtherAreDrawn() {
+        var pdf = TiledPage(
+            TilingPattern(10, 10, "/Pattern<</P 6 0 R>>", "/Pattern cs /P scn 0 0 10 10 re f"),
+            TilingPattern(10, 10, "/Pattern<</P 7 0 R>>", "/Pattern cs /P scn 0 0 10 10 re f"),
+            TilingPattern(10, 10, "", "0 0 1 rg 0 0 10 10 re f")
+        );
+
+        Assert.Equal(SKColors.Blue, Render(pdf, 10, 10));
+    }
+
+    /// <summary>A page filled with the first pattern, and then a red square over its center.</summary>
+    static byte[] TiledPage(params byte[][] patterns) => Pdf(
+        "/MediaBox[0 0 100 100]/Resources<</Pattern<</P 5 0 R>>>>",
+        "4 0 R",
+        [
+            Stream("", Bytes("/Pattern cs /P scn 0 0 100 100 re f 1 0 0 rg 40 0 60 60 re f")),
+            .. patterns,
+        ]
+    );
+
+    static byte[] TilingPattern(double xStep, double yStep, string resources, string contents) =>
+        Stream(
+            FormattableString.Invariant(
+                $"/PatternType 1/PaintType 1/TilingType 1/BBox[0 0 {Math.Max(10, xStep):F0} {Math.Max(10, yStep):F0}]/XStep {xStep:F6}/YStep {yStep:F6}/Resources<<{resources}>>"
+            ),
+            Bytes(contents)
+        );
+
     // A seac adds two other glyphs of the font to a glyph.
     [Theory]
     [InlineData("itself 22 times", false)]
@@ -902,10 +972,10 @@ public sealed class AttackFileTests {
         };
     }
 
-    static SKColor Render(byte[] pdf) {
+    static SKColor Render(byte[] pdf, int x = 50, int y = 50) {
         using var document = Loader.LoadPDF(pdf);
         using var page = new PDFRenderer(document).RenderImageWithDPI(0, 72).ToSKBitmap();
-        return page.GetPixel(50, 50);
+        return page.GetPixel(x, y);
     }
 
     /// <summary>How far the managed heap, which also holds bitmaps, grew at most.</summary>

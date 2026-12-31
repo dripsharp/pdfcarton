@@ -206,8 +206,8 @@ public static class PdfCartonSettings {
     }
 
     /// <summary>
-    /// The most pixels that transparency groups drawn inside each other may take
-    /// together. Three as large as the largest page is more than real files need.
+    /// The most pixels that transparency groups and the cells of tiling patterns drawn
+    /// inside each other may take together. Three as large as the largest page is more than real files need.
     /// </summary>
     internal static long AllowedOpenGroupPixels {
         get {
@@ -219,7 +219,14 @@ public static class PdfCartonSettings {
     internal static IOException TooManyGroupPixels() =>
         new LimitExceededException(
             FormattableString.Invariant(
-                $"Transparency groups inside each other take more than {AllowedOpenGroupPixels} pixels, three times {nameof(PdfCartonSettings)}.{nameof(MaxPagePixels)}; use a smaller scale, or raise it to allow them."
+                $"Transparency groups inside each other, with pattern cells, take more than {AllowedOpenGroupPixels} pixels, three times {nameof(PdfCartonSettings)}.{nameof(MaxPagePixels)}; use a smaller scale, or raise it to allow them."
+            )
+        );
+
+    internal static IOException TilingCellTooLarge(double width, double height, double allowed) =>
+        new LimitExceededException(
+            FormattableString.Invariant(
+                $"Tiling pattern cell of {width}x{height} pixels is over the limit of {allowed:F0} pixels."
             )
         );
 
