@@ -11,6 +11,8 @@ using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Loader;
 using System.Text;
+using System.Text.RegularExpressions;
+using System.Xml;
 using DripSharp.PdfCarton.ContentStream.Operators;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Drawing;
@@ -25,6 +27,7 @@ using DripSharp.PdfCarton.PdfParser;
 using DripSharp.PdfCarton.PdfWriter.Compress;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure;
+using DripSharp.PdfCarton.PdModel.Fdf;
 using DripSharp.PdfCarton.PdModel.Fixup;
 using DripSharp.PdfCarton.PdModel.Font;
 using DripSharp.PdfCarton.PdModel.Graphics.Image;
@@ -34,6 +37,8 @@ using DripSharp.PdfCarton.Preflight;
 using DripSharp.PdfCarton.Preflight.Parser;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
+using DripSharp.PdfCarton.Xmp.Xml;
+using DripSharp.Runtime;
 using SkiaSharp;
 using Xunit;
 using static DripSharp.PdfCarton.Tests.AttackFileTests;
@@ -1956,6 +1961,129 @@ public sealed class HostileFileTests : IDisposable {
             Assert.Equal([again.GetPage(0).StructParents], root.ParentTree.Numbers.Keys);
         }
     }
+
+    // 101 levels are one too many. 20,000 overflowed the stack, which ends the test run.
+    [Theory]
+    [InlineData(101)]
+    [InlineData(20_000)]
+    public void XmlWithTooManyElementsInsideEachOtherIsRefused(int depth) {
+        foreach (var element in new[] { "a", "rdf:Description" }) {
+            var xmp = Xmp(element, depth);
+            Assert.Contains(
+                "more than 100 elements",
+                Assert.Throws<XmpParsingException>(() => new DomXmpParser().Parse(xmp)).Message
+            );
+
+            using var input = new RandomAccessReadBuffer(PdfWithMetadata(xmp));
+            using var document = (PreflightDocument)new PreflightParser(input).Parse();
+            var result = document.Validate();
+            Assert.False(result.IsValid);
+            Assert.Contains(
+                result.ErrorsList,
+                error => error.ErrorCode == PreflightConstants.ErrorMetadataFormat
+                    && error.Details.Contains("more than 100 elements")
+            );
+        }
+
+        using var xfdf = new MemoryStream(Xfdf(depth));
+        Assert.Contains(
+            "more than 100 elements",
+            Assert.Throws<IOException>(() => Loader.LoadXFDF(xfdf)).Message
+        );
+
+        var form = new COSStream();
+        using (var output = form.CreateOutputStream()) {
+            output.Write(Nested("", "a", depth, ""));
+        }
+        Assert.Contains(
+            "more than 100 elements",
+            Assert.Throws<IOException>(() => new PDXFAResource(form).Document).Message
+        );
+    }
+
+    [Fact]
+    public void XmlWithAHundredElementsInsideEachOtherIsRead() {
+        Assert.NotNull(new DomXmpParser().Parse(Xmp("rdf:Description", 100)).DublinCoreSchema);
+
+        using var input = new MemoryStream(Xfdf(100));
+        using var xfdf = Loader.LoadXFDF(input);
+        var levels = 0;
+        for (var fields = xfdf.Catalog.FDF.Fields; fields != null; fields = fields[0].Kids) {
+            levels++;
+        }
+        Assert.Equal(98, levels); // without <xfdf> and <fields>
+    }
+
+    // The text of an annotation's stamp is XML of its own. Only that annotation is left out.
+    [Fact]
+    public void AStampWhoseXmlNestsTooDeeplyIsLeftOut() {
+        var stamp = Convert.ToBase64String(Nested("", "DICT", 101, ""));
+        using var input = new MemoryStream(
+            Bytes(
+                "<xfdf><annots>"
+                    + $"<stamp page=\"0\" rect=\"0,0,9,9\"><appearance>{stamp}</appearance></stamp>"
+                    + "<square page=\"0\" rect=\"0,0,9,9\"/></annots></xfdf>"
+            )
+        );
+        using var xfdf = Loader.LoadXFDF(input);
+        Assert.IsType<FDFAnnotationSquare>(Assert.Single(xfdf.Catalog.FDF.Annotations));
+    }
+
+    // A document that was built in code can nest deeper than one that was read.
+    [Fact]
+    public void WritingDeeplyNestedXmlDoesNotEndTheProcess() {
+        var document = new XmlDocument();
+        var root = document.CreateElement("a");
+        for (var level = 1; level < 100_000; level++) {
+            var parent = document.CreateElement("a");
+            parent.AppendChild(root);
+            root = parent;
+        }
+        document.AppendChild(root);
+
+        // As in RegressionTests: a larger stack could hold all the levels.
+        Exception? thrown = null;
+        var thread = new Thread(
+            () => thrown = Record.Exception(() =>
+                    JavaCompat.XmlTransform(new XmlWriterSettings(), document, new MemoryStream())
+                ),
+            maxStackSize: 1024 * 1024
+        );
+        thread.Start();
+        thread.Join();
+
+        Assert.IsType<InsufficientExecutionStackException>(thrown);
+    }
+
+    /// <summary>XML with so many levels, including those of the start.</summary>
+    static byte[] Nested(string start, string element, int depth, string end) {
+        var levels = depth - Regex.Count(start, "<[a-z]");
+        return Bytes(
+            start
+                + string.Concat(Enumerable.Repeat($"<{element}>", levels))
+                + string.Concat(Enumerable.Repeat($"</{element}>", levels))
+                + end
+        );
+    }
+
+    static byte[] Xfdf(int depth) => Nested("<xfdf><fields>", "field", depth, "</fields></xfdf>");
+
+    static byte[] Xmp(string element, int depth) => Nested(
+        "<?xpacket begin=\"\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\">"
+            + "<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">"
+            + "<rdf:Description rdf:about=\"\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\">"
+            + "<dc:creator><rdf:Seq><rdf:li>",
+        element,
+        depth,
+        "</rdf:li></rdf:Seq></dc:creator></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end=\"w\"?>"
+    );
+
+    static byte[] PdfWithMetadata(byte[] xmp) => Numbered([
+        Bytes("<</Type/Catalog/Pages 2 0 R/Metadata 4 0 R>>"),
+        Bytes("<</Type/Pages/Kids[3 0 R]/Count 1>>"),
+        Bytes("<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]/Resources<<>>>>"),
+        Stream("/Type/Metadata/Subtype/XML", xmp),
+    ]);
 
     // Each stream asked for the next one's data before it decoded its own.
     [Theory]

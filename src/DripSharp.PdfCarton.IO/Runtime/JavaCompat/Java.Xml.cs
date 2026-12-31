@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Xml;
 
@@ -47,6 +48,71 @@ sealed class JavaXPath {
         }
         return Evaluate(expression, context);
     }
+}
+
+/// <summary>
+/// Refuses elements that nest deeper than <see cref="MaxDepth"/>. The code that walks a parsed
+/// document, here and in XmlDocument itself, calls itself for each level.
+/// </summary>
+sealed class DepthLimitedXmlReader(XmlReader reader) : XmlReader {
+    // As in Java 25 (jdk.xml.maxElementDepth). XmlReaderSettings has no such setting.
+    internal const int MaxDepth = 100;
+
+    public override bool Read() {
+        if (!reader.Read()) {
+            return false;
+        }
+        // The root element has a depth of 0.
+        if (reader.NodeType == XmlNodeType.Element && reader.Depth >= MaxDepth) {
+            throw new XmlException($"The XML has more than {MaxDepth} elements inside each other.");
+        }
+        return true;
+    }
+
+    public override int AttributeCount => reader.AttributeCount;
+    public override string BaseURI => reader.BaseURI;
+    public override bool CanResolveEntity => reader.CanResolveEntity;
+    public override int Depth => reader.Depth;
+    public override bool EOF => reader.EOF;
+    public override bool IsDefault => reader.IsDefault;
+    public override bool IsEmptyElement => reader.IsEmptyElement;
+    public override string LocalName => reader.LocalName;
+    public override string Name => reader.Name;
+    public override string NamespaceURI => reader.NamespaceURI;
+    public override XmlNameTable NameTable => reader.NameTable;
+    public override XmlNodeType NodeType => reader.NodeType;
+    public override string Prefix => reader.Prefix;
+    public override ReadState ReadState => reader.ReadState;
+    public override XmlReaderSettings? Settings => reader.Settings;
+    public override string Value => reader.Value;
+    public override string XmlLang => reader.XmlLang;
+    public override XmlSpace XmlSpace => reader.XmlSpace;
+
+    public override string? GetAttribute(int i) => reader.GetAttribute(i);
+
+    public override string? GetAttribute(string name) => reader.GetAttribute(name);
+
+    public override string? GetAttribute(string name, string? namespaceURI) =>
+        reader.GetAttribute(name, namespaceURI);
+
+    public override string? LookupNamespace(string prefix) => reader.LookupNamespace(prefix);
+
+    public override bool MoveToAttribute(string name) => reader.MoveToAttribute(name);
+
+    public override bool MoveToAttribute(string name, string? ns) =>
+        reader.MoveToAttribute(name, ns);
+
+    public override bool MoveToElement() => reader.MoveToElement();
+
+    public override bool MoveToFirstAttribute() => reader.MoveToFirstAttribute();
+
+    public override bool MoveToNextAttribute() => reader.MoveToNextAttribute();
+
+    public override bool ReadAttributeValue() => reader.ReadAttributeValue();
+
+    public override void ResolveEntity() => reader.ResolveEntity();
+
+    public override void Close() => reader.Close();
 }
 
 static partial class JavaCompat {
@@ -183,9 +249,11 @@ static partial class JavaCompat {
         System.Xml.XmlReaderSettings settings,
         Stream input
     ) {
-        using var reader = GetXmlReaderBehavior(settings).Value
-            ? System.Xml.XmlReader.Create(input, settings)
-            : CreateNamespaceUnawareXmlReader(settings, input);
+        using var reader = new DepthLimitedXmlReader(
+            GetXmlReaderBehavior(settings).Value
+                ? System.Xml.XmlReader.Create(input, settings)
+                : CreateNamespaceUnawareXmlReader(settings, input)
+        );
         var document = new System.Xml.XmlDocument { PreserveWhitespace = true };
         document.Load(reader);
         if (document.FirstChild is System.Xml.XmlDeclaration declaration) {
@@ -212,6 +280,7 @@ static partial class JavaCompat {
         System.Xml.XmlDocument document,
         System.Xml.XmlNode parent
     ) {
+        RuntimeHelpers.EnsureSufficientExecutionStack();
         foreach (System.Xml.XmlNode child in parent.ChildNodes.Cast<System.Xml.XmlNode>().ToArray()) {
             if (child.NodeType
                 is System.Xml.XmlNodeType.Whitespace
@@ -314,6 +383,7 @@ static partial class JavaCompat {
         System.Xml.XmlNode node,
         IReadOnlyDictionary<string, string> inheritedNamespaces
     ) {
+        RuntimeHelpers.EnsureSufficientExecutionStack();
         switch (node.NodeType) {
             case System.Xml.XmlNodeType.Document:
                 foreach (System.Xml.XmlNode child in node.ChildNodes) {

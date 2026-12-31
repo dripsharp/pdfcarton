@@ -649,6 +649,7 @@ public class DomXmpParser {
         XmlQualifiedName parentQName,
         XmlElement liDescriptionElement
     ) {
+        RuntimeHelpers.EnsureSufficientExecutionStack();
         var tm = xmp.TypeMapping;
         var liDescriptionElementChildren = DomHelper.GetElementChildren(liDescriptionElement);
         if (liDescriptionElementChildren.Count == 0) {
