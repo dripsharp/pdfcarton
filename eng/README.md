@@ -79,3 +79,7 @@ Publish mode accepts only a successful prepare run of the same tag and commit,
 so a tag that has moved must be prepared again. It does not rebuild or repack.
 It checks the packages against `SHA256SUMS`, attaches them to the GitHub
 release, and pushes them to nuget.org, where a version cannot be replaced.
+
+After the push, a separate job checks every 30 seconds for up to 20 minutes that the exact `.nupkg` can be downloaded from nuget.org.
+If it times out, check the version in NuGet's **Manage Packages** and look for a validation email.
+If the package becomes available later, rerun only **Verify the public NuGet download** to confirm publication without pushing again.

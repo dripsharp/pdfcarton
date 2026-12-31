@@ -96,6 +96,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: release
+    outputs:
+      package_url: ${{ steps.availability.outputs.package_url }}
     permissions:
       contents: write
       actions: read
@@ -159,6 +161,7 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Recheck immutable version before publication
+        id: availability
         shell: bash
         working-directory: release-artifacts
         run: |
@@ -170,9 +173,11 @@ jobs:
               print(ET.fromstring(package.read(manifest)).findtext('{*}metadata/{*}version'))
           PYCODE
           )
-          status=$(curl --silent --show-error --location --max-time 30 --output /dev/null --write-out '%{http_code}' \
-            "https://api.nuget.org/v3-flatcontainer/dripsharp.pdfcarton/$version/dripsharp.pdfcarton.$version.nupkg")
+          version=${version,,}
+          url="https://api.nuget.org/v3-flatcontainer/dripsharp.pdfcarton/$version/dripsharp.pdfcarton.$version.nupkg"
+          status=$(curl --silent --show-error --location --max-time 30 --output /dev/null --write-out '%{http_code}' "$url")
           [[ "$status" == 404 ]] || { echo "Version unavailable or availability unknown (HTTP $status)"; exit 1; }
+          echo "package_url=$url" >> "$GITHUB_OUTPUT"
 
       # This comes first because it can be repeated if a later step fails.
       - name: Attach the packages to the GitHub release
@@ -196,3 +201,34 @@ jobs:
           dotnet nuget push "${{ steps.packages.outputs.pdfcarton }}" \
             --api-key "$NUGET_API_KEY" \
             --source https://api.nuget.org/v3/index.json
+
+  # NuGet validates uploads asynchronously. Keep this job safe to rerun on its own.
+  verify-publication:
+    name: Verify the public NuGet download
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    permissions: {}
+    steps:
+      - name: Wait for the published package
+        env:
+          PACKAGE_URL: ${{ needs.publish.outputs.package_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${PACKAGE_URL:?Missing NuGet package URL}"
+          echo "Waiting for $PACKAGE_URL"
+          while (( SECONDS < 1200 )); do
+            if status=$(curl --silent --show-error --location --max-time 30 --output /dev/null --write-out '%{http_code}' "$PACKAGE_URL"); then
+              if [[ "$status" == 200 ]]; then
+                echo "Downloaded $PACKAGE_URL"
+                exit 0
+              fi
+              echo "NuGet returned HTTP $status. Retrying in 30 seconds."
+            else
+              echo "Download failed. Retrying in 30 seconds."
+            fi
+            sleep 30
+          done
+          echo "::error::Upload succeeded but $PACKAGE_URL was unavailable after 20 minutes. Check validation in NuGet Manage Packages before retrying."
+          exit 1
