@@ -665,8 +665,8 @@ public class PreflightParser : PDFParser {
 
     /// <summary>
     /// Validates a file as PDF/A-1b. An unexpected exception becomes an error of the result, which
-    /// has the errors that were found before it, and the file is always closed. Only what
-    /// <see cref="ExceptionFilters"/> lets through reaches the caller.
+    /// has the errors that were found before it, and the file is always closed. Only an
+    /// <see cref="OutOfMemoryException"/> reaches the caller.
     /// </summary>
     public static ValidationResult Validate(FileInfo file) {
         return Validate(file, (PreflightConfiguration)null);
@@ -678,7 +678,8 @@ public class PreflightParser : PDFParser {
             return ((PreflightDocument)parser.Parse(Format.PdfA1b, config)).Validate();
         } catch (SyntaxValidationException e) {
             return e.Result;
-        } catch (Exception e) when (ExceptionFilters.CanHandle(e)) {
+        } catch (Exception e) when (e is not OutOfMemoryException) {
+            // Not ExceptionFilters: too little stack or time is over here, where nothing goes on.
             return parser.Failed(e);
         } finally {
             parser.Close();

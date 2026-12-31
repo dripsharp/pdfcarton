@@ -221,6 +221,63 @@ public sealed class PreflightValidateTests : IDisposable {
         Assert.DoesNotContain(result.ErrorsList, error => error.ErrorCode == Unknown);
     }
 
+    /// <summary>
+    /// Reading these ends, but checking a device color space goes on with the default one, which
+    /// has the device color space in it.
+    /// </summary>
+    [Theory]
+    [InlineData("/DefaultRGB 6 0 R", "/DeviceRGB", "/DeviceGray", "/DeviceRGB")]
+    [InlineData("/DefaultGray 6 0 R", "/DeviceGray", "/DeviceRGB", "/DeviceGray")]
+    [InlineData("/DefaultCMYK 6 0 R", "/DeviceCMYK", "/DeviceRGB", "/DeviceCMYK")]
+    [InlineData("/DefaultRGB 6 0 R/DefaultGray 7 0 R", "/DeviceRGB", "/DeviceCMYK", "/DeviceGray")]
+    [InlineData("/DefaultGray 6 0 R/DefaultCMYK 7 0 R", "/DeviceGray", "/DeviceRGB", "/DeviceCMYK")]
+    public void ADefaultColorSpaceThatNeedsItselfIsAnError(
+        string defaults,
+        string used,
+        string alternate,
+        string process
+    ) {
+        string DeviceN(string itsProcess) =>
+            $"[/DeviceN[/A]{alternate}{Tint}<</Process<</ColorSpace{itsProcess}/Components[/A]>>>>]";
+        var file = Write(
+            WithProfile(
+                $"/ColorSpace<<{defaults}>>/Shading<</S<</ShadingType 2/ColorSpace{used}>>>>",
+                DeviceN(process),
+                DeviceN(used)
+            )
+        );
+
+        var result = Validate(file);
+
+        Assert.False(result.IsValid);
+        var error =
+            Assert.Single(result.ErrorsList, error => error.Details.Contains("needs itself"));
+        Assert.Equal(BadColorSpace, error.ErrorCode);
+        Assert.Equal(0, error.PageNumber);
+        Assert.DoesNotContain(result.ErrorsList, error => error.Details.Contains("ended early"));
+        AssertIsClosed(file);
+    }
+
+    // A device color space as the default one is just that, as when it is read.
+    [Theory]
+    [InlineData("/DefaultRGB/DeviceRGB", "/DeviceRGB", true)]
+    [InlineData("/DefaultGray/DeviceGray", "/DeviceGray", true)]
+    [InlineData("/DefaultRGB/DeviceGray/DefaultGray/DeviceRGB", "/DeviceRGB", true)]
+    [InlineData("/DefaultCMYK/DeviceRGB/DefaultRGB/DeviceCMYK", "/DeviceCMYK", false)]
+    [InlineData("/DefaultCMYK/DeviceCMYK", "/DeviceCMYK", false)]
+    public void ADeviceColorSpaceCanBeADefaultOne(string defaults, string used, bool isAllowed) {
+        var resources = $"/ColorSpace<<{defaults}>>/Shading<</S<</ShadingType 2/ColorSpace{used}>>>>";
+
+        var errors = Validate(Write(WithProfile(resources))).ErrorsList;
+
+        Assert.DoesNotContain(errors, error => error.Details.Contains("ended early"));
+        Assert.DoesNotContain(errors, error => error.ErrorCode == BadColorSpace);
+        Assert.Equal(
+            !isAllowed,
+            errors.Any(error => error.ErrorCode == PreflightConstants.ErrorGraphicInvalidColorSpaceCmyk)
+        );
+    }
+
     [Theory]
     [InlineData(200, false)]
     [InlineData(201, true)]
@@ -292,10 +349,13 @@ public sealed class PreflightValidateTests : IDisposable {
     [InlineData(typeof(InvalidCastException))]
     [InlineData(typeof(NullReferenceException))]
     [InlineData(typeof(IOException))]
-    public void AnUnexpectedExceptionIsTheLastError(Type type) {
+    [InlineData(typeof(InsufficientExecutionStackException))]
+    [InlineData(typeof(PageLimitException), "time")]
+    [InlineData(typeof(TypeInitializationException), "Type", null)]
+    public void AnUnexpectedExceptionIsTheLastError(Type type, params object?[] arguments) {
         var file = Write(Pdf("/OutputIntents[1]", ""));
 
-        var result = Failing(file, (Exception)Activator.CreateInstance(type)!);
+        var result = Failing(file, (Exception)Activator.CreateInstance(type, arguments)!);
 
         Assert.False(result.IsValid);
         Assert.Equal(
@@ -311,21 +371,14 @@ public sealed class PreflightValidateTests : IDisposable {
         AssertIsClosed(file);
     }
 
-    /// <summary>These say something about the process, so the caller sees them.</summary>
     [Fact]
-    public void WhatIsNotAboutTheFileReachesTheCallerAndTheFileIsClosed() {
-        foreach (var error in new Exception[] {
-            new OutOfMemoryException(),
-            new InsufficientExecutionStackException(),
-            new PageLimitException("time"),
-            new TypeInitializationException("Type", null),
-        }) {
-            var file = Write(Pdf("", ""));
+    public void OnlyRunningOutOfMemoryReachesTheCallerAndTheFileIsClosed() {
+        var file = Write(Pdf("", ""));
+        var error = new OutOfMemoryException();
 
-            Assert.Same(error, Record.Exception(() => Failing(file, error)));
+        Assert.Same(error, Record.Exception(() => Failing(file, error)));
 
-            AssertIsClosed(file);
-        }
+        AssertIsClosed(file);
     }
 
     [Fact]
@@ -483,6 +536,20 @@ public sealed class PreflightValidateTests : IDisposable {
             Bytes($"<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]{page}>>"),
             .. objects.Select(Bytes),
         ]);
+
+    /// <summary>With an RGB profile as the output intent, and the other objects from 6.</summary>
+    static byte[] WithProfile(string resources, params string[] objects) {
+        var profile = IccRenderFixtures.Signed(IccRenderFixtures.RgbGammaProfile());
+        return Pdf(
+            "/OutputIntents[4 0 R]",
+            $"/Resources<<{resources}>>",
+            [
+                "<</Type/OutputIntent/S/GTS_PDFA1/OutputConditionIdentifier(a)/Info(a)/DestOutputProfile 5 0 R>>",
+                Stream("/N 3", Encoding.Latin1.GetString(profile)),
+                .. objects,
+            ]
+        );
+    }
 
     /// <summary>Two trailers, in the order in which they are in the file.</summary>
     static byte[] Linearized(string first, string last) {

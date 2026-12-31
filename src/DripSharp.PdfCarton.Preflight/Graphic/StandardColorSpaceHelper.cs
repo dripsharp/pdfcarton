@@ -6,6 +6,7 @@
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 using DripSharp.PdfCarton.Cos;
@@ -23,6 +24,12 @@ public class StandardColorSpaceHelper : IColorSpaceHelper {
 
     protected internal PDColorSpace Pdcs = null;
 
+    // The device color spaces whose default ones are being checked.
+    readonly HashSet<string> defaultsInUse = new HashSet<string>();
+
+    // Whether the default color spaces are left out, and a device color space is just that.
+    bool ignoresDefaults;
+
     protected internal StandardColorSpaceHelper(PreflightContext _context, PDColorSpace _cs) {
         this.Context = _context;
         this.Pdcs = _cs;
@@ -33,6 +40,7 @@ public class StandardColorSpaceHelper : IColorSpaceHelper {
             throw new ValidationException("Unable to create a PDColorSpace with the value null");
         }
         this.Iccpw = ICCProfileWrapper.GetOrSearchICCProfile(this.Context);
+        this.ignoresDefaults = false;
         this.Context.Memory.ValidateColorSpace(
             this.Pdcs,
             GetType(),
@@ -316,6 +324,9 @@ public class StandardColorSpaceHelper : IColorSpaceHelper {
 
     protected internal virtual bool ProcessDefaultColorSpace(PDColorSpace colorSpace) {
         bool result = false;
+        if (this.ignoresDefaults) {
+            return result;
+        }
         var vPath = this.Context.ValidationPath;
         var resources = vPath.GetClosestPathElement<PDResources>(typeof(PDResources));
         if (resources != null) {
@@ -350,8 +361,28 @@ public class StandardColorSpaceHelper : IColorSpaceHelper {
                 );
             }
             if (defaultCS != null) {
+                if (!this.defaultsInUse.Add(colorSpace.Name)) {
+                    // Reported once. The others would only lead to it again, and in many ways.
+                    this.ignoresDefaults = true;
+                    this.Context.AddValidationError(
+                        new ValidationResult.ValidationError(
+                            PreflightConstants.ErrorGraphicInvalidColorSpace,
+                            $"The default color space for {colorSpace.Name} needs itself"
+                        )
+                    );
+                    return result;
+                }
                 var nbOfErrors = this.Context.Document.Result.ErrorCount;
-                ProcessAllColorSpace(defaultCS);
+                var isDevice = defaultCS is PDDeviceColorSpace;
+                this.ignoresDefaults = isDevice;
+                try {
+                    ProcessAllColorSpace(defaultCS);
+                } finally {
+                    this.defaultsInUse.Remove(colorSpace.Name);
+                    if (isDevice) {
+                        this.ignoresDefaults = false;
+                    }
+                }
                 var newNbOfErrors = this.Context.Document.Result.ErrorCount;
                 result = nbOfErrors == newNbOfErrors;
             }
