@@ -158,7 +158,9 @@ public static class PdfCartonSettings {
     /// </summary>
     /// <remarks>
     /// Pages you add to a document yourself are not limited. A damaged file can hide
-    /// how many pages it has; going through them then throws, instead of loading.
+    /// how many pages it has; going through them then throws, instead of loading. One can
+    /// also claim more pages than it has. Only those that exist count here, so it loads,
+    /// and the document's NumberOfPages, which is what the file claims, can be over the limit.
     /// </remarks>
     /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
     public static int? MaxPages {

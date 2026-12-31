@@ -2213,6 +2213,68 @@ public sealed class HostileFileTests : IDisposable {
         );
     }
 
+    [Theory]
+    [InlineData(1, "[3 0 R]", typeof(InvalidOperationException))]
+    [InlineData(1, "[3 0 R <</Type/Pages/Count 1/Kids[]>>]", typeof(InvalidOperationException))]
+    [InlineData(1, "[3 0 R 2 0 R]", typeof(InvalidOperationException))]
+    [InlineData(3, "[3 0 R]", typeof(ArgumentOutOfRangeException))]
+    [InlineData(-1, "[3 0 R]", typeof(ArgumentOutOfRangeException))]
+    public void APageThatIsNotFoundDoesNotHideTheOthers(int index, string kids, Type error) {
+        using var document = Loader.LoadPDF(
+            Numbered([
+                Bytes("<</Type/Catalog/Pages 2 0 R>>"),
+                Bytes($"<</Type/Pages/Kids{kids}/Count 3>>"),
+                Bytes("<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]>>"),
+            ])
+        );
+        var pages = document.Pages;
+        var first = pages.Get(0).COSObject;
+
+        Assert.Throws(error, () => pages.Get(index));
+        Assert.Same(first, pages.Get(0).COSObject);
+        Assert.Throws(error, () => pages.Remove(index));
+        Assert.Same(first, pages.Get(0).COSObject);
+        // The renderer keeps its page tree.
+        var renderer = new PDFRenderer(document);
+        Assert.Throws(error, () => renderer.RenderImage(index));
+        Assert.Equal(9, renderer.RenderImage(0).Width);
+        Assert.Equal(3, pages.Count);
+        pages.Remove(0);
+        Assert.Equal(2, pages.Count);
+    }
+
+    [Fact]
+    public void APageThatIsNestedTooDeeplyDoesNotHideTheOthers() {
+        static COSDictionary Parent(int count, params COSDictionary[] nodes) {
+            var kids = new COSArray();
+            foreach (var node in nodes) {
+                kids.Add(node);
+            }
+            var parent = new COSDictionary();
+            parent.SetItem(COSName.Type, COSName.Pages);
+            parent.SetItem(COSName.Kids, kids);
+            parent.SetInt(COSName.Count, count);
+            return parent;
+        }
+        var nested = new PDPage().COSObject;
+        for (var level = 0; level < 10_000; level++) {
+            nested = Parent(1, nested);
+        }
+        var first = new PDPage().COSObject;
+        var pages = new PDPageTree(Parent(2, first, nested));
+
+        Exception? thrown = null;
+        var thread = new Thread(
+            () => thrown = Record.Exception(() => pages.Get(1)),
+            maxStackSize: 256 * 1024
+        );
+        thread.Start();
+        thread.Join();
+
+        Assert.IsType<InsufficientExecutionStackException>(thrown);
+        Assert.Same(first, pages.Get(0).COSObject);
+    }
+
     /// <summary>
     /// A PDF of the given objects, numbered from 1, and a cross-reference stream.
     /// An object without a body is in the object stream that comes next.

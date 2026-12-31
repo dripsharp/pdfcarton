@@ -23,11 +23,7 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
 
     readonly PDDocument document = null;
 
-    readonly ISet<COSDictionary> pageSet;
-
     public PDPageTree() {
-        this.pageSet = new HashSet<COSDictionary>();
-
         this.root = new COSDictionary();
         this.root.SetItem(COSName.Type, COSName.Pages);
         this.root.SetItem(COSName.Kids, new COSArray());
@@ -38,8 +34,6 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
     public PDPageTree(COSDictionary root) : this(root, (PDDocument)null) { }
 
     internal PDPageTree(COSDictionary root, PDDocument document) {
-        this.pageSet = new HashSet<COSDictionary>();
-
         if (root == null) {
             throw new ArgumentException("page tree root cannot be null");
         }
@@ -190,7 +184,7 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
 
     public virtual PDPage Get(int index) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
-        var dict = Get(index + 1, this.root, 0);
+        var dict = GetNode(index + 1);
         SanitizeType(dict);
         IResourceCache resourceCache =
             this.document != null ? this.document.ResourceCache : (IResourceCache)null;
@@ -208,18 +202,23 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
         }
     }
 
-    COSDictionary Get(int pageNum, COSDictionary node, int encountered) {
+    // Each search has its own set, so one that fails leaves nothing behind for the next.
+    COSDictionary GetNode(int pageNum) => Get(pageNum, this.root, 0, new HashSet<COSDictionary>());
+
+    COSDictionary Get(
+        int pageNum,
+        COSDictionary node,
+        int encountered,
+        ISet<COSDictionary> visited
+    ) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         if (pageNum < 1) {
             throw new ArgumentOutOfRangeException($"Index out of bounds: {pageNum}");
         }
-        if (this.pageSet.Contains(node)) {
-            this.pageSet.Clear();
+        if (!visited.Add(node)) {
             throw new InvalidOperationException(
                 $"Possible recursion found when searching for page {pageNum}"
             );
-        } else {
-            this.pageSet.Add(node);
         }
         if (IsPageTreeNode(node)) {
             var count = node.GetInt(COSName.Count, 0);
@@ -228,14 +227,14 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
                     if (IsPageTreeNode(kid)) {
                         var kidCount = kid.GetInt(COSName.Count, 0);
                         if (pageNum <= encountered + kidCount) {
-                            return Get(pageNum, kid, encountered);
+                            return Get(pageNum, kid, encountered, visited);
                         } else {
                             encountered += kidCount;
                         }
                     } else {
                         encountered++;
                         if (pageNum == encountered) {
-                            return Get(pageNum, kid, encountered);
+                            return Get(pageNum, kid, encountered, visited);
                         }
                     }
                 }
@@ -245,7 +244,6 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
             }
         } else {
             if (encountered == pageNum) {
-                this.pageSet.Clear();
                 return node;
             } else {
                 throw new InvalidOperationException($"1-based index not found: {pageNum}");
@@ -326,7 +324,7 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
     public virtual COSDictionary COSObject => this.root;
 
     public virtual void Remove(int index) {
-        var node = Get(index + 1, this.root, 0);
+        var node = GetNode(index + 1);
         Remove(node);
     }
 
