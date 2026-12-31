@@ -125,6 +125,9 @@ public class COSParser : BaseParser, ICOSParser {
     // their dictionaries end.
     readonly HashSet<long> parsedXrefStreams = new HashSet<long>();
 
+    // The errors of those that could not be parsed, by where their dictionaries end.
+    readonly Dictionary<long, IOException> failedXrefStreams = new Dictionary<long, IOException>();
+
     // Streams can also lie inside each other and share only the end of their data.
     readonly DecodeBudget xrefStreamBudget;
 
@@ -359,23 +362,33 @@ public class COSParser : BaseParser, ICOSParser {
         var dict = ParseCOSDictionary(false);
         // The start of a dictionary can hold others, "4 0 obj<< 4 0 obj<< /Type/XRef", which all
         // end in the same place, with the same data after it.
-        isNew &= this.parsedXrefStreams.Add(base.Source.Position);
+        var endOfDictionary = base.Source.Position;
+        isNew &= this.parsedXrefStreams.Add(endOfDictionary);
         if (!isNew && !isStandalone) {
             return -1;
         }
-        using (var xrefStream = ParseCOSStream(dict)) {
-            if (isStandalone) {
-                this.XrefTrailerResolver.NextXrefObj(
-                    objByteOffset,
-                    XrefTrailerResolver.XRefType.Stream
-                );
-                this.XrefTrailerResolver.Trailer = xrefStream;
+        try {
+            using (var xrefStream = ParseCOSStream(dict)) {
+                if (isStandalone) {
+                    this.XrefTrailerResolver.NextXrefObj(
+                        objByteOffset,
+                        XrefTrailerResolver.XRefType.Stream
+                    );
+                    this.XrefTrailerResolver.Trailer = xrefStream;
+                }
+                if (isNew) {
+                    var parser =
+                        new PDFXrefStreamParser(xrefStream, base.Document, this.xrefStreamBudget);
+                    parser.Parse(this.XrefTrailerResolver);
+                } else if (this.failedXrefStreams.TryGetValue(endOfDictionary, out var error)) {
+                    // A lenient parser goes on without an /XRefStm, but searches for the objects
+                    // if a section of its own is damaged.
+                    throw new IOException(error.Message, error);
+                }
             }
-            if (isNew) {
-                var parser =
-                    new PDFXrefStreamParser(xrefStream, base.Document, this.xrefStreamBudget);
-                parser.Parse(this.XrefTrailerResolver);
-            }
+        } catch (IOException ex) when (isNew) {
+            this.failedXrefStreams[endOfDictionary] = ex;
+            throw;
         }
         return dict.GetLong(COSName.Prev);
     }

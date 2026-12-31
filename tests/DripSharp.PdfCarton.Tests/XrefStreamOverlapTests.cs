@@ -103,6 +103,48 @@ public sealed class XrefStreamOverlapTests {
         }
     }
 
+    // The last section, or the only one, names the damaged stream as its /XRefStm, which can be
+    // done without, and as its /Prev, which cannot. The pages are only found by searching.
+    [Theory]
+    [InlineData(Damage.NoEntryLength, 1)]
+    [InlineData(Damage.NoEntryLength, Sections)]
+    [InlineData(Damage.TooManyEntries, 1)]
+    [InlineData(Damage.TooManyEntries, Sections)]
+    [InlineData(Damage.TooMuchData, 1)]
+    [InlineData(Damage.TooMuchData, Sections)]
+    public void ADamagedStreamIsReadOnceAndThenSearchedFor(Damage damage, int sections) {
+        const string header = "4 0 obj<< ";
+        var file = new HostileFile(pagesInObjectStream: true);
+        var streams = file.Position;
+        for (var i = 0; i < sections; i++) {
+            file.Write(header);
+        }
+        // Each entry is for an object in stream 5. The other data is 128 zeros for each two bytes.
+        byte[] repeated = damage == Damage.TooMuchData ? [129, 0] : [2, 0, 5, 0];
+        var data = new byte[repeated.Length * Free];
+        for (var i = 0; i < data.Length; i++) {
+            data[i] = repeated[i % repeated.Length];
+        }
+        var width = damage == Damage.NoEntryLength ? "" : "/W[1 2 1]";
+        file.WriteStream(
+            $"/Type/XRef/Size {10 + Free}/Index[10 {Free}]{width}",
+            Compressed(data),
+            damage == Damage.TooMuchData ? "[/FlateDecode/RunLengthDecode]" : "/FlateDecode"
+        );
+        var first = file.Position;
+        long XRefStm(int section) => streams + section * header.Length;
+        file.WriteEmptySections(sections - 1, XRefStm);
+        file.WriteLastSection([1, 5], first, $"/XRefStm {XRefStm(sections - 1)}/Prev {streams}");
+
+        file.AssertLoads(lenient: true, mostReads: 1);
+    }
+
+    public enum Damage {
+        NoEntryLength,
+        TooManyEntries,
+        TooMuchData,
+    }
+
     static byte[] Compressed(byte[] data) {
         using var compressed = new MemoryStream();
         using (var zlib = new ZLibStream(compressed, CompressionLevel.SmallestSize, leaveOpen: true))
@@ -113,20 +155,31 @@ public sealed class XrefStreamOverlapTests {
     /// <summary>A page of 9 by 9, and what the test adds.</summary>
     sealed class HostileFile {
         readonly MemoryStream pdf = new();
-        readonly List<long> offsets = [];
+        readonly SortedDictionary<int, long> offsets = [];
         long endOfData;
 
-        internal HostileFile() {
+        internal HostileFile(bool pagesInObjectStream = false) {
+            const string pages = "<</Type/Pages/Kids[3 0 R]/Count 1>>";
+            const string page = "<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]>>";
             Write("%PDF-1.7\n");
-            foreach (var body in new[] {
-                "<</Type/Catalog/Pages 2 0 R>>",
-                "<</Type/Pages/Kids[3 0 R]/Count 1>>",
-                "<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]>>",
-            }) {
-                offsets.Add(Position);
-                Write($"{offsets.Count} 0 obj\n{body}\nendobj\n");
+            WriteObject(1, "<</Type/Catalog/Pages 2 0 R>>");
+            if (pagesInObjectStream) {
+                var numbers = $"2 0 3 {pages.Length} ";
+                var data = numbers + pages + page;
+                WriteObject(
+                    5,
+                    $"<</Type/ObjStm/N 2/First {numbers.Length}/Length {data.Length}>>stream\n{data}\nendstream"
+                );
+            } else {
+                WriteObject(2, pages);
+                WriteObject(3, page);
             }
             Write("\n");
+        }
+
+        void WriteObject(int number, string body) {
+            offsets.Add(number, Position);
+            Write($"{number} 0 obj\n{body}\nendobj\n");
         }
 
         internal long Position => pdf.Position;
@@ -143,15 +196,15 @@ public sealed class XrefStreamOverlapTests {
         }
 
         /// <summary>The rest of a dictionary, and the data.</summary>
-        internal void WriteStream(string entries, byte[] data) {
-            Write($"{entries}/Filter/FlateDecode/Length {data.Length}>>stream\n");
+        internal void WriteStream(string entries, byte[] data, string filter = "/FlateDecode") {
+            Write($"{entries}/Filter{filter}/Length {data.Length}>>stream\n");
             WriteData(data);
             Write("\nendstream\nendobj\n");
         }
 
-        internal byte[] EntriesWithThePage() => Entries(offsets[2]);
+        internal byte[] EntriesWithThePage() => Entries(offsets[3]);
 
-        internal byte[] EntriesWithAllObjects() => Entries([.. offsets]);
+        internal byte[] EntriesWithAllObjects() => Entries([.. offsets.Values]);
 
         static byte[] Entries(params long[] used) {
             var rows = new byte[4 * (used.Length + Free)];
@@ -164,18 +217,26 @@ public sealed class XrefStreamOverlapTests {
 
         /// <summary>The newest section comes first. The last one lists the objects.</summary>
         internal void WriteHybridSections(Func<int, long> xrefStm, bool listThePage) {
-            const string section = "xref\n0 0\ntrailer\n<</XRefStm {0:D10}/Prev {1:D10}>>\n";
             var first = Position;
-            for (var i = 0; i < Sections; i++) {
+            WriteEmptySections(Sections, xrefStm);
+            WriteLastSection(listThePage ? [1, 2, 3] : [1, 2], first, "");
+        }
+
+        /// <summary>Each continues with what is written after it.</summary>
+        internal void WriteEmptySections(int count, Func<int, long> xrefStm) {
+            const string section = "xref\n0 0\ntrailer\n<</XRefStm {0:D10}/Prev {1:D10}>>\n";
+            for (var i = 0; i < count; i++) {
                 var next = Position + string.Format(section, 0, 0).Length;
                 Write(string.Format(section, xrefStm(i), next));
             }
-            var listed = listThePage ? 3 : 2;
-            Write($"xref\n0 {listed + 1}\n0000000000 65535 f \n");
-            foreach (var offset in offsets.Take(listed)) {
-                Write($"{offset:D10} 00000 n \n");
+        }
+
+        internal void WriteLastSection(int[] listed, long first, string trailerEntries) {
+            Write("xref\n0 1\n0000000000 65535 f \n");
+            foreach (var number in listed) {
+                Write($"{number} 1\n{offsets[number]:D10} 00000 n \n");
             }
-            Write($"trailer\n<</Size 5/Root 1 0 R>>\nstartxref\n{first}\n%%EOF");
+            Write($"trailer\n<</Size 6/Root 1 0 R{trailerEntries}>>\nstartxref\n{first}\n%%EOF");
         }
 
         internal PDDocument Load(bool lenient) {
