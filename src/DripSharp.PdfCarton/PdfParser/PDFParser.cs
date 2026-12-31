@@ -5,6 +5,7 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System;
 using System.IO;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.IO;
@@ -75,10 +76,15 @@ public class PDFParser : COSParser {
             if (!base.InitialParseDone) {
                 InitialParse();
             }
-            exceptionOccurred = false;
             var pdDocument = CreateDocument();
             pdDocument.SetEncryptionDictionary(Encryption);
+            exceptionOccurred = false;
             return pdDocument;
+        } catch (Exception e) when (e is not IOException && ExceptionFilters.CanHandle(e)) {
+            throw new IOException(
+                $"Error ({e.GetType().Name}) while parsing the PDF: {e.Message}",
+                e
+            );
         } finally {
             if (exceptionOccurred && base.Document != null) {
                 IOUtils.CloseQuietly(base.Document);

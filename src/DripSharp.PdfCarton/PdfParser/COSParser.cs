@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
-using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Cryptography;
@@ -1411,8 +1410,16 @@ public class COSParser : BaseParser, ICOSParser {
                         var currOffset = JavaCompat.ParseLong(splitString[0]);
                         if (currOffset > 0) {
                             var currGenID = JavaCompat.ParseInt(splitString[1], 10);
-                            var objKey = new COSObjectKey(currObjID, currGenID);
-                            this.XrefTrailerResolver.SetXRef(objKey, currOffset);
+                            if (currObjID >= 0 && currGenID >= 0 && !IsObjectKey(currObjID, currGenID)) {
+                                LOG.LogWarning(
+                                    "Skipped the xref entry of object {CurrObjID} {CurrGenID}, which cannot exist",
+                                    currObjID,
+                                    currGenID
+                                );
+                            } else {
+                                var objKey = new COSObjectKey(currObjID, currGenID);
+                                this.XrefTrailerResolver.SetXRef(objKey, currOffset);
+                            }
                         }
                     } catch (ArgumentException e) {
                         throw new IOException(null, e);
@@ -1484,9 +1491,8 @@ public class COSParser : BaseParser, ICOSParser {
                 decryptionMaterial
             );
             this.accessPermission = this.SecurityHandler.CurrentAccessPermission;
-        } catch (IOException) {
-            throw;
-        } catch (CryptographicException e) {
+        } catch (Exception e) when (e is not IOException && ExceptionFilters.CanHandle(e)) {
+            // A host can register security handlers of its own.
             throw new IOException(
                 $"Error ({((object)e).GetType().Name}) while creating security handler for decryption",
                 e

@@ -52,7 +52,7 @@ public class PDFXrefStreamParser : BaseParser {
             throw new IOException($"Incorrect /W array in XRef: {JavaCompat.ArrayToString(this.w)}");
         }
         // Entries of no bytes would never use up the data.
-        var entryLength = this.w[0] + this.w[1] + this.w[2];
+        var entryLength = (long)this.w[0] + this.w[1] + this.w[2];
         if (entryLength > 20 || entryLength == 0) {
             throw new IOException($"Incorrect /W array in XRef: {JavaCompat.ArrayToString(this.w)}");
         }
@@ -79,6 +79,14 @@ public class PDFXrefStreamParser : BaseParser {
     }
 
     public virtual void Parse(XrefTrailerResolver resolver) {
+        try {
+            ParseEntries(resolver);
+        } finally {
+            Dispose();
+        }
+    }
+
+    void ParseEntries(XrefTrailerResolver resolver) {
         var currLine = new byte[(this.w[0] + this.w[1] + this.w[2])];
         while (!IsEOF && this.objectNumbers.HasNext) {
             ReadNextValue(currLine);
@@ -88,23 +96,30 @@ public class PDFXrefStreamParser : BaseParser {
                 continue;
             }
             if (this.w[1] == 0) {
-                Dispose();
                 throw new IOException("Xref stream has no offsets for its objects");
             }
             // The entries compress to almost nothing, and each takes hundreds of bytes in memory.
             if (--resolver.StreamEntriesLeft < 0) {
-                Dispose();
                 throw new IOException("Xref streams list more objects than the file can hold");
             }
             var offset = ParseValue(currLine, this.w[0], this.w[1]);
-            var thirdValue = (int)ParseValue(currLine, this.w[0] + this.w[1], this.w[2]);
+            var thirdValue = ParseValue(currLine, this.w[0] + this.w[1], this.w[2]);
             if (type == 1) {
-                resolver.SetXRef(new COSObjectKey(objID, thirdValue), offset);
+                if (offset < 0 || !IsObjectKey(objID, thirdValue)) {
+                    throw new IOException(
+                        $"Xref stream has a wrong entry for object {objID}: offset {offset}, generation {thirdValue}"
+                    );
+                }
+                resolver.SetXRef(new COSObjectKey(objID, (int)thirdValue), offset);
             } else {
-                resolver.SetXRef(new COSObjectKey(objID, 0, thirdValue), -offset);
+                if (!IsObjectKey(objID, 0) || !IsObjectKey(offset, 0)) {
+                    throw new IOException(
+                        $"Xref stream has a wrong entry for object {objID}: in object stream {offset}"
+                    );
+                }
+                resolver.SetXRef(new COSObjectKey(objID, 0, (int)thirdValue), -offset);
             }
         }
-        Dispose();
     }
 
     void ReadNextValue(byte[] value) {

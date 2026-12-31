@@ -28,7 +28,7 @@ public class Loader {
             raFile = new RandomAccessReadBufferedFile(file);
             var parser = new FDFParser(raFile);
             return parser.Parse();
-        } catch (IOException) {
+        } catch {
             IOUtils.CloseQuietly(raFile);
             throw;
         }
@@ -80,7 +80,7 @@ public class Loader {
             var parser =
                 new PDFParser(source, password, keyStore, alias, streamCacheCreateFunction);
             return parser.Parse();
-        } catch (IOException) {
+        } catch {
             IOUtils.CloseQuietly(source);
             throw;
         }
@@ -135,7 +135,7 @@ public class Loader {
         try {
             raFile = new RandomAccessReadBufferedFile(file);
             return LoadPDF(raFile, password, keyStore, alias, streamCacheCreateFunction);
-        } catch (IOException) {
+        } catch {
             IOUtils.CloseQuietly(raFile);
             throw;
         }

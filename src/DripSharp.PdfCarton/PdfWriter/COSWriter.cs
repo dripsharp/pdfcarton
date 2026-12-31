@@ -1060,8 +1060,10 @@ public class COSWriter : ICOSVisitor {
                     );
                 }
             }
-            COSString firstID =
-                missingID ? new COSString(sha256.Digest()) : (COSString)idArray.Get(0);
+            COSString firstID = missingID
+                ? new COSString(sha256.Digest())
+                : idArray.GetObject(0) as COSString
+                    ?? throw new IOException("The /ID of the trailer must be an array of two strings");
             COSString secondID = missingID ? firstID : new COSString(sha256.Digest());
             idArray = new COSArray();
             idArray.Add(firstID);

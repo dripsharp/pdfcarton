@@ -28,6 +28,13 @@ public sealed class COSObjectKey : IComparable<COSObjectKey> {
         if (gen < 0) {
             throw new ArgumentException("Generation number must not be a negative value");
         }
+        // The rest would be lost, so that the key equals that of another object.
+        if (num > long.MaxValue >> NUMBER_OFFSET) {
+            throw new ArgumentException($"Object number {num} is too high");
+        }
+        if (gen > GENERATION_MASK) {
+            throw new ArgumentException($"Generation number {gen} is too high");
+        }
         this.numberAndGeneration = ComputeInternalHash(num, gen);
         this.streamIndex = index;
     }

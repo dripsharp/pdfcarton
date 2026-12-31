@@ -138,6 +138,13 @@ public abstract class BaseParser {
             || ((int)ch >= (int)'A' && (int)ch <= (int)'F');
     }
 
+    /// <summary>
+    /// Whether an object can have this number and generation. A key cannot hold all others.
+    /// </summary>
+    internal static bool IsObjectKey(long number, long generation) =>
+        number is >= 0 and < OBJECT_NUMBER_THRESHOLD
+            && generation is >= 0 and <= GENERATION_NUMBER_THRESHOLD;
+
     protected internal virtual COSObjectKey GetObjectKey(long num, int gen) {
         var key = new COSObjectKey(num, gen);
         return this.Document == null ? key : this.Document.FindKey(key);
@@ -167,7 +174,7 @@ public abstract class BaseParser {
             return COSNull.Null;
         }
         var objNumber = ((COSInteger)value).LongValue;
-        if (objNumber <= 0) {
+        if (objNumber <= 0 || objNumber >= OBJECT_NUMBER_THRESHOLD) {
             LOG.LogWarning(
                 "invalid object number value ={ObjNumber} at offset {NumOffset}",
                 objNumber,
@@ -175,8 +182,8 @@ public abstract class BaseParser {
             );
             return COSNull.Null;
         }
-        var genNumber = ((COSInteger)generationNumber).IntValue;
-        if (genNumber < 0) {
+        var genNumber = ((COSInteger)generationNumber).LongValue;
+        if (!IsObjectKey(objNumber, genNumber)) {
             LOG.LogError(
                 "invalid generation number value ={GenNumber} at offset {NumOffset}",
                 genNumber,
@@ -184,7 +191,7 @@ public abstract class BaseParser {
             );
             return COSNull.Null;
         }
-        return GetObjectFromPool(GetObjectKey(objNumber, genNumber));
+        return GetObjectFromPool(GetObjectKey(objNumber, (int)genNumber));
     }
 
     COSBase GetObjectFromPool(COSObjectKey key) {
@@ -545,15 +552,19 @@ public abstract class BaseParser {
                         var genNumber = (COSInteger)po.Remove(po.Count - 1);
                         if (po.Count > 0 && po.Get(po.Count - 1) is COSInteger) {
                             var number = (COSInteger)po.Remove(po.Count - 1);
-                            if (number.LongValue >= 0 && genNumber.IntValue >= 0) {
+                            if (IsObjectKey(number.LongValue, genNumber.LongValue)) {
                                 var key = GetObjectKey(number.LongValue, genNumber.IntValue);
                                 pbo = GetObjectFromPool(key);
                             } else {
                                 LOG.LogWarning(
-                                    "Invalid value(s) for an object key {LongValue} {IntValue}",
+                                    "Invalid value(s) for an object key {Number} {Generation}",
                                     number.LongValue,
-                                    genNumber.IntValue
+                                    genNumber.LongValue
                                 );
+                                if (number.LongValue >= 0 && genNumber.LongValue >= 0) {
+                                    // No object has this key. The other elements keep their places.
+                                    pbo = COSNull.Null;
+                                }
                             }
                         }
                     }
