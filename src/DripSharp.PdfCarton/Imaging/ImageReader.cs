@@ -74,10 +74,18 @@ sealed class ImageReader : IDisposable {
             input = null;
             return;
         }
-        input = source as ImageInputStream
+        var stream = source as ImageInputStream
             ?? throw new ArgumentException(
                 "ImageReader input must be an ImageInputStream.",
                 nameof(source)
+            );
+        // The image starts at the stream's position, as in ImageIO: DCTFilter skips a line feed
+        // before a JPEG. The rest of this class reads from the start of its input.
+        var start = (int)stream.StreamPosition;
+        input = start == 0
+            ? stream
+            : new ImageInputStream(
+                new MemoryStream(stream.Bytes, start, stream.Bytes.Length - start, writable: false)
             );
         _ = seekForwardOnly;
         _ = ignoreMetadata;
