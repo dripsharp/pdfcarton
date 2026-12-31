@@ -13,6 +13,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.PdModel.Common.Function;
 using DripSharp.PdfCarton.PdModel.Encryption;
 using DripSharp.PdfCarton.PdModel.Font;
+using DripSharp.PdfCarton.PdModel.Graphics.Image;
 using DripSharp.PdfCarton.PdModel.Graphics.State;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
@@ -632,6 +633,132 @@ public sealed class AttackFileTests {
         data = Jpeg2000(64, 64, tileSize: 1);
         Assert.Equal(64, ImageCodecs.Decode("JPX", data[..(data.Length / 2)]).Width);
     }
+
+    // Skia decodes all of these, and finds the format from the data.
+    [Theory]
+    [InlineData("PNG")]
+    [InlineData("WebP")]
+    [InlineData("GIF")]
+    [InlineData("BMP")]
+    [InlineData("ICO")]
+    public void DctDecodeReadsOnlyJpegs(string format) {
+        // The pixels are the bytes of a content stream that paints the page blue.
+        var pixels = Bytes("0 0 1 rg 0 0 100 100 re f  ");
+        var data = NotAJpeg(format, pixels);
+        using (var codec = SKCodec.Create(new MemoryStream(data))) {
+            Assert.Equal(format, codec.EncodedFormat.ToString(), ignoreCase: true);
+        }
+        const string red = "1 0 0 rg 0 0 100 100 re f ";
+        const string message = "does not start as a JPEG";
+
+        // As an image, it is left out and the rest of the page is drawn.
+        var image = Pdf(
+            "/MediaBox[0 0 100 100]/Resources<</XObject<</I 5 0 R>>>>",
+            "4 0 R",
+            Stream("", Bytes(red + "q 100 0 0 100 0 0 cm /I Do Q 0 1 0 rg 0 0 10 10 re f")),
+            Stream(
+                "/Subtype/Image/Width 9/Height 1/ColorSpace/DeviceRGB/BitsPerComponent 8"
+                    + "/Filter/DCTDecode",
+                data
+            )
+        );
+        using (var document = Loader.LoadPDF(image)) {
+            var stream =
+                document.GetPage(0).Resources.GetXObject(COSName.GetPDFName("I")).COSObject;
+            var error = Assert.ThrowsAny<IOException>(() => stream.CreateInputStream());
+            Assert.Contains(message, error.Message);
+        }
+        Assert.Equal(SKColors.Red, Render(image));
+        Assert.Equal(new SKColor(0, 255, 0), Render(image, 5, 95));
+
+        // As a content stream, it is skipped.
+        var contents = Pdf(
+            "/MediaBox[0 0 100 100]",
+            "[4 0 R 5 0 R]",
+            Stream("", Bytes(red)),
+            Stream("/Filter/DCTDecode", data)
+        );
+        Assert.Equal(SKColors.Red, Render(contents));
+
+        // As an inline image, it ends the page, as other damaged inline images do.
+        var inline = Pdf(
+            "/MediaBox[0 0 100 100]",
+            "4 0 R",
+            Stream("", [.. Bytes("BI/W 9/H 1/CS/RGB/BPC 8/F/DCT ID "), .. data, .. Bytes("\nEI\n")])
+        );
+        Assert.Contains(message, Assert.ThrowsAny<IOException>(() => Render(inline)).Message);
+
+        using var target = new PDDocument();
+        Assert.ThrowsAny<IOException>(() => JPEGFactory.CreateFromByteArray(target, data));
+    }
+
+    /// <summary>An image with one row of these RGB pixels, at most 14 of them.</summary>
+    static byte[] NotAJpeg(string format, byte[] pixels) {
+        var width = pixels.Length / 3;
+        switch (format) {
+            case "PNG" or "WebP": {
+                using var bitmap = new SKBitmap(
+                    new SKImageInfo(width, 1, SKColorType.Bgra8888, SKAlphaType.Opaque)
+                );
+                for (var x = 0; x < width; x++) {
+                    var color = new SKColor(pixels[3 * x], pixels[3 * x + 1], pixels[3 * x + 2]);
+                    bitmap.SetPixel(x, 0, color);
+                }
+                using var pixmap = bitmap.PeekPixels();
+                using var encoded = format == "PNG"
+                    ? pixmap.Encode(SKPngEncoderOptions.Default)
+                    : pixmap.Encode(
+                        new SKWebpEncoderOptions(SKWebpEncoderCompression.Lossless, 100)
+                    );
+                return encoded!.ToArray();
+            }
+            case "GIF": {
+                // A palette of 16 colors, and a color of its own for each pixel.
+                var codes = new[] { 16 }.Concat(Enumerable.Range(0, width)).Append(17);
+                var packed = new byte[(5 * (width + 2) + 7) / 8];
+                var bit = 0;
+                foreach (var code in codes) {
+                    for (var i = 0; i < 5; i++, bit++) {
+                        packed[bit / 8] |= (byte)((code >> i & 1) << bit % 8);
+                    }
+                }
+                return [
+                    .. Bytes("GIF89a"),
+                    .. Convert.FromHexString($"{width:x2}000100b30000"),
+                    .. pixels,
+                    .. new byte[48 - pixels.Length],
+                    .. Convert.FromHexString($"2c00000000{width:x2}0001000004{packed.Length:x2}"),
+                    .. packed,
+                    0,
+                    (byte)';',
+                ];
+            }
+            case "BMP": {
+                var row = new byte[(pixels.Length + 3) / 4 * 4];
+                for (var i = 0; i < pixels.Length; i++) {
+                    row[i] = pixels[i / 3 * 3 + 2 - i % 3];
+                }
+                return [
+                    .. Bytes("BM"),
+                    .. LittleEndian32(54 + row.Length, 0, 54),
+                    .. LittleEndian32(40, width, 1, 24 << 16 | 1, 0, row.Length, 0, 0, 0, 0),
+                    .. row,
+                ];
+            }
+            default: {
+                var png = NotAJpeg("PNG", pixels);
+                return [
+                    .. Convert.FromHexString($"000001000100{width:x2}01000001002000"),
+                    .. LittleEndian32(png.Length, 22),
+                    .. png,
+                ];
+            }
+        }
+    }
+
+    static byte[] LittleEndian32(params int[] values) => [
+        .. values.SelectMany(value => BigEndian32(value).Reverse()),
+    ];
 
     static byte[] Jpeg2000(int width, int height, int tileSize) {
         var parameters = new CoreJ2K.j2k.util.ParameterList(

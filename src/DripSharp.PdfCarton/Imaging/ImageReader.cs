@@ -114,6 +114,12 @@ sealed class ImageReader : IDisposable {
         if (ImageCodecs.Supports(formatName)) {
             return ImageCodecs.ReadSize(formatName, encoded);
         }
+        // The other formats are JPEG. Skia finds the format from the data, and
+        // would hand anything else to its PNG, WebP, GIF, BMP, ICO or RAW decoder.
+        // Every decode by Skia starts here. These are the bytes it looks for.
+        if (!encoded.AsSpan().StartsWith((ReadOnlySpan<byte>)[0xff, 0xd8, 0xff])) {
+            throw new IOException($"The {formatName} image data does not start as a JPEG.");
+        }
         using var stream = new MemoryStream(encoded, writable: false);
         using var codec = SKCodec.Create(stream)
             ?? throw new IOException($"Unable to decode {formatName} image data.");
