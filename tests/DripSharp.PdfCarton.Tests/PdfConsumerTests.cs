@@ -13746,10 +13746,11 @@ public sealed class RenderingBitmapLifetimeTests {
         }
     }
 
-    // Each fill under an ExtGState soft mask renders the mask anew and drops
-    // the previous one, as PDFBox does. Compat leaves the dropped masks to the
-    // collector and never forces a collection, so how many await it is the
-    // runtime's policy; what the render keeps reachable is not. Collecting
+    // Fills under the same ExtGState soft mask share one rendered mask, which
+    // the page keeps until another mask replaces it. Compat leaves what each
+    // fill drops to the collector and never forces a collection, so how much
+    // awaits it is the runtime's policy; what the render keeps reachable is
+    // not. Collecting
     // around every fill (test code may; product code may not), the compat
     // bytes still reachable do not grow with the fills: past the first tenth
     // of them they never exceed what they reached by then (about one mask
@@ -13757,8 +13758,22 @@ public sealed class RenderingBitmapLifetimeTests {
     // fill retains. The native pixel
     // memory the fills hold, which the collector sees only as memory
     // pressure, stays flat without any collection by the test.
+    //
+    // The collections around the fills count as time spent on the page. Each
+    // one marks everything that earlier tests left reachable in this process,
+    // so in a full run on a busy machine they alone can exceed MaxPageTime.
+    // Time is not what this test is about, so its pages have no time limit.
     [Fact]
     public void SoftMaskedFillsRetainOneMask() {
+        PdfCartonSettings.MaxPageTime = null;
+        try {
+            CheckSoftMaskedFillsRetainOneMask();
+        } finally {
+            PdfCartonSettings.MaxPageTime = PdfCartonSettings.DefaultMaxPageTime;
+        }
+    }
+
+    static void CheckSoftMaskedFillsRetainOneMask() {
         using var document = Loader.LoadPDF(Signed(Fixture()));
         SamplingRenderer Rendered(int page, bool collecting) {
             Settle();
@@ -13819,7 +13834,8 @@ public sealed class RenderingBitmapLifetimeTests {
         // render keeps reachable.
         internal bool Collecting { get; init; }
 
-        // Each sample's reachable bytes, while Collecting.
+        // Each sample's reachable bytes, while Collecting. One that is not a new
+        // peak may include bytes that a second collection would free.
         internal List<long> Retained { get; } = new();
         internal PageDrawer? Drawn { get; set; }
 
@@ -13837,7 +13853,13 @@ public sealed class RenderingBitmapLifetimeTests {
 
         void Sample() {
             if (Collecting) {
-                Settle();
+                // One collection frees nearly everything, and what it leaves
+                // matters only in a new peak, which is therefore settled fully.
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                if (CompatPixels.OutstandingBytes - Baseline > Peak) {
+                    Settle();
+                }
                 Retained.Add(CompatPixels.OutstandingBytes - Baseline);
             }
             Peak = Math.Max(Peak, CompatPixels.OutstandingBytes - Baseline);
