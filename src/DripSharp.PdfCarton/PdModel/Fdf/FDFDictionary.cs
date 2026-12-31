@@ -171,7 +171,7 @@ public class FDFDictionary : ICOSObjectable {
     public virtual void WriteXML(TextWriter output) {
         var fs = File;
         if (fs != null) {
-            output.Write($"<f href=\"{fs.File}\" />\n");
+            output.Write($"<f href=\"{FDFField.EscapeXMLAttribute(fs.File)}\" />\n");
         }
         var ids = ID;
         if (ids != null) {

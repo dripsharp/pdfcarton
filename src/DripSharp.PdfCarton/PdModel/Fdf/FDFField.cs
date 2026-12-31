@@ -64,7 +64,7 @@ public class FDFField : ICOSObjectable {
     public virtual void WriteXML(TextWriter output) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         output.Write("<field name=\"");
-        output.Write(PartialFieldName);
+        output.Write(EscapeXMLAttribute(PartialFieldName));
         output.Write("\">\n");
         var value = Value;
         if (value is string) {
@@ -397,7 +397,13 @@ public class FDFField : ICOSObjectable {
         this.field.SetItem(COSName.Rv, rv);
     }
 
-    string EscapeXML(string input) {
+    // Java writes the name of a field and of a file as they are, so they can add XML of their own.
+    // A reader may turn a tab or line break in an attribute into a space, unless it is a reference.
+    internal static string EscapeXMLAttribute(string input) => input == null
+        ? ""
+        : EscapeXML(input).Replace("\t", "&#9;").Replace("\n", "&#10;").Replace("\r", "&#13;");
+
+    static string EscapeXML(string input) {
         var escapedXML = new StringBuilder();
         for (int i = 0; i < input.Length; i++) {
             var c = input[i];
@@ -418,7 +424,11 @@ public class FDFField : ICOSObjectable {
                     escapedXML.Append("&apos;");
                     break;
                 default:
-                    if ((int)c > 126) {
+                    if (char.IsSurrogatePair(input, i)) {
+                        // Java writes two references here, which is not valid XML.
+                        escapedXML.Append("&#").Append(char.ConvertToUtf32(input, i)).Append(';');
+                        i++;
+                    } else if ((int)c > 126) {
                         escapedXML.Append("&#").Append((int)c).Append(';');
                     } else {
                         escapedXML.Append(c);
