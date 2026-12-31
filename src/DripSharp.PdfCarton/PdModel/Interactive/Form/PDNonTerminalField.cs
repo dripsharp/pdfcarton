@@ -32,6 +32,7 @@ public class PDNonTerminalField : PDField {
             return;
         }
         var children = Children;
+        using var budget = FormAppearanceBudget.Begin();
         for (int i = 0; i < fdfKids.Count; i++) {
             foreach (var pdChild in children) {
                 var fdfChild = fdfKids[i];

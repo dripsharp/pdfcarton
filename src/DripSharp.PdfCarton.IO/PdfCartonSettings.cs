@@ -113,6 +113,11 @@ public static class PdfCartonSettings {
     /// width and height need on top, since <see cref="MaxImagePixels"/> limits those.
     /// Reading a larger stream throws an <see cref="IOException"/>. Rendering a
     /// page leaves out what is over the limit, logs a warning and draws the rest.
+    /// The appearances generated for the fields of a form may take this many bytes together, and
+    /// <see cref="MaxPageTime"/>. If opening or merging the form generates them, the other fields keep
+    /// the appearance they had, if any, a warning is logged, and <c>NeedAppearances</c> stays true.
+    /// Flattening the form then throws an <see cref="IOException"/>. So does refreshing the appearances,
+    /// importing values or setting one if that goes over a limit; the values set by then stay.
     /// </remarks>
     /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
     public static long? MaxDecodedStreamBytes {
@@ -132,6 +137,8 @@ public static class PdfCartonSettings {
     /// outside a page, for each image.
     /// Preflight has this time for each page, with its annotations and resources, and once for all
     /// form fields. It then leaves out the rest and reports a validation error, not an exception.
+    /// Generating the appearances of a form's fields has this time once for all of them: see
+    /// <see cref="MaxDecodedStreamBytes"/>.
     /// A page that takes longer ends with an <see cref="IOException"/>. The time is
     /// checked between steps, and a single step, such as filling one very long path or
     /// decoding one huge image, can take many seconds, so a page can run that much over.

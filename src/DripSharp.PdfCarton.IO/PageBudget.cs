@@ -19,11 +19,17 @@ static class PageBudget {
     /// <summary>
     /// Starts the clock, or joins the page this thread is already working on.
     /// </summary>
-    internal static Scope Begin() {
+    internal static Scope Begin() => Begin(PdfCartonSettings.AllowedPageMilliseconds);
+
+    /// <summary>
+    /// The same with another time, in milliseconds, for work that is not a page. It has no effect
+    /// if this thread is already working on a page.
+    /// </summary>
+    internal static Scope Begin(uint allowed) {
         var state = current ??= new State();
         if (state.Depth++ == 0) {
             state.Start = Environment.TickCount;
-            state.Allowed = PdfCartonSettings.AllowedPageMilliseconds;
+            state.Allowed = allowed;
             state.Exceeded = false;
         }
         return new Scope(state);
@@ -65,6 +71,9 @@ static class PageBudget {
 
         /// <summary>Whether a <see cref="Check"/> has thrown, even if something caught it.</summary>
         internal bool Exceeded => state.Exceeded;
+
+        /// <summary>Whether this is part of a page that was begun earlier.</summary>
+        internal bool IsNested => state.Depth > 1;
 
         /// <summary>
         /// Call when the work is done. A damaged font or image is often skipped by catching

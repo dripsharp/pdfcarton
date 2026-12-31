@@ -64,7 +64,7 @@ class AppearanceGeneratorHelper {
         ValidateAndEnsureAcroFormResources();
         try {
             this.defaultAppearance = field.DefaultAppearanceString;
-        } catch (IOException ex) {
+        } catch (IOException ex) when (ExceptionFilters.CanHandle(ex)) {
             throw new IOException(
                 $"Could not process default appearance string '{field.DefaultAppearance}' for field '{field.FullyQualifiedName}': {ex.Message}",
                 ex
@@ -100,19 +100,22 @@ class AppearanceGeneratorHelper {
                             widgetFontDict.GetItem(fontResourceName)
                         );
                     }
-                } catch (IOException e) {
+                } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
                     LOG.LogWarning(e, "Unable to match field level font with AcroForm font");
                 }
             }
         }
     }
 
+    // PDFBox puts a new or half-made appearance into the widget first. Here a widget gets its new one
+    // when that is complete, and keeps what it had if a limit or an error ends the work.
     public virtual void SetAppearanceValue(string apValue) {
         this.value = LimitLength(GetFormattedValue(apValue));
         if (this.field is PDTextField && !((PDTextField)this.field).IsMultiline) {
             this.value = JavaCompat.RegexMatcher(PATTERN, this.value).ReplaceAll(" ");
         }
         foreach (var widget in this.field.Widgets) {
+            PageBudget.Check();
             if (widget.COSObject.ContainsKey("PMD")) {
                 LOG.LogWarning(
                     "widget of field {FullyQualifiedName} is a PaperMetaData widget, no appearance stream created",
@@ -136,21 +139,33 @@ class AppearanceGeneratorHelper {
             var appearanceDict = widget.Appearance;
             if (appearanceDict == null) {
                 appearanceDict = new PDAppearanceDictionary();
-                widget.Appearance = appearanceDict;
             }
             var appearance = appearanceDict.NormalAppearance;
             PDAppearanceStream appearanceStream;
+            bool isNew = false;
             if (IsValidAppearanceStream(appearance)) {
                 appearanceStream = appearance.AppearanceStream;
             } else {
                 appearanceStream = PrepareNormalAppearanceStream(widget);
-                appearanceDict.SetNormalAppearance(appearanceStream);
+                isNew = true;
             }
             var appearanceCharacteristics = widget.AppearanceCharacteristics;
+            PDFStreamParser parser;
             if (appearanceCharacteristics != null || appearanceStream.ContentStream.Length == 0) {
-                InitializeAppearanceContent(widget, appearanceCharacteristics, appearanceStream);
+                parser = new PDFStreamParser(
+                    InitialAppearanceContent(widget, appearanceCharacteristics, appearanceStream)
+                );
+            } else {
+                parser = new PDFStreamParser(appearanceStream);
             }
-            SetAppearanceContent(widget, appearanceStream);
+            var content = AppearanceContent(widget, appearanceStream, parser);
+            // Something that ran out of time may have been skipped.
+            PageBudget.Check();
+            WriteToStream(content, appearanceStream);
+            if (isNew) {
+                appearanceDict.SetNormalAppearance(appearanceStream);
+                widget.Appearance = appearanceDict;
+            }
             this.defaultAppearance = acroFormAppearance;
         }
     }
@@ -234,12 +249,12 @@ class AppearanceGeneratorHelper {
         return 0;
     }
 
-    void InitializeAppearanceContent(
+    byte[] InitialAppearanceContent(
         PDAnnotationWidget widget,
         PDAppearanceCharacteristicsDictionary appearanceCharacteristics,
         PDAppearanceStream appearanceStream
     ) {
-        using (var output = new JavaByteArrayOutputStream())
+        using (var output = new FormAppearanceBudget.Output())
         using (var contents = new PDAppearanceContentStream(appearanceStream, output)) {
             if (appearanceCharacteristics != null) {
                 var backgroundColour = appearanceCharacteristics.Background;
@@ -287,15 +302,19 @@ class AppearanceGeneratorHelper {
                     contents.CloseAndStroke();
                 }
             }
-            WriteToStream(output.ToArray(), appearanceStream);
+            return output.ToArray();
         }
     }
 
-    void SetAppearanceContent(PDAnnotationWidget widget, PDAppearanceStream appearanceStream) {
+    byte[] AppearanceContent(
+        PDAnnotationWidget widget,
+        PDAppearanceStream appearanceStream,
+        PDFStreamParser parser
+    ) {
         this.defaultAppearance.CopyNeededResourcesTo(appearanceStream);
-        using (var output = new JavaByteArrayOutputStream()) {
+        using (var output = new FormAppearanceBudget.Output()) {
             var writer = new ContentStreamWriter(output);
-            var tokens = new PDFStreamParser(appearanceStream).Parse();
+            var tokens = parser.Parse();
             var bmcIndex = JavaCompat.ListIndexOf(tokens, BMC);
             if (bmcIndex == -1) {
                 writer.WriteTokens(JavaCompat.CastObjects(tokens));
@@ -314,7 +333,7 @@ class AppearanceGeneratorHelper {
                     JavaCompat.CastObjects(JavaCompat.SubList(tokens, emcIndex, tokens.Count))
                 );
             }
-            WriteToStream(output.ToArray(), appearanceStream);
+            return output.ToArray();
         }
     }
 
@@ -545,6 +564,7 @@ class AppearanceGeneratorHelper {
         if (values.Count > 0 && options.Count > 0 && indexEntries.Count == 0) {
             indexEntries = JavaCompat.CastList<int?>(new List<int>(values.Count));
             foreach (var v in values) {
+                PageBudget.Check();
                 indexEntries.Add(JavaCompat.ListIndexOf(options, v));
             }
         }

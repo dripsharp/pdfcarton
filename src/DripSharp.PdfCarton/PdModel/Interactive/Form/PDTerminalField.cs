@@ -112,7 +112,7 @@ public abstract class PDTerminalField : PDField {
     }
 
     protected internal void ApplyChange() {
-        ConstructAppearances();
+        FormAppearanceBudget.Generate(this);
     }
 
     internal abstract void ConstructAppearances();

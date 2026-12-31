@@ -56,6 +56,7 @@ public sealed class PDAcroForm : ICOSObjectable {
     public void ImportFDF(FDFDocument fdf) {
         var fields = fdf.Catalog.FDF.Fields;
         if (fields != null) {
+            using var budget = FormAppearanceBudget.Begin();
             foreach (var field in fields) {
                 var fdfField = field;
                 var docField = GetField(fdfField.PartialFieldName);
@@ -113,6 +114,9 @@ public sealed class PDAcroForm : ICOSObjectable {
         }
         if (refreshAppearances) {
             RefreshAppearances(fields);
+        } else if (NeedAppearances && this.document.DocumentCatalog.LacksFieldAppearances) {
+            // PDFBox removes a field without an appearance, and its value with it.
+            throw FormAppearanceBudget.FlattenedWithoutAppearances();
         }
         var pages = this.document.Pages;
         var pagesWidgetsMap = BuildPagesWidgetsMap(fields, pages);
@@ -167,17 +171,20 @@ public sealed class PDAcroForm : ICOSObjectable {
     }
 
     public void RefreshAppearances() {
+        using var budget = FormAppearanceBudget.Begin();
         foreach (var field in FieldTree) {
             if (field is PDTerminalField) {
-                ((PDTerminalField)field).ConstructAppearances();
+                FormAppearanceBudget.Generate((PDTerminalField)field);
             }
         }
+        this.document.DocumentCatalog.LacksFieldAppearances = false;
     }
 
     public void RefreshAppearances(IList<PDField> fields) {
+        using var budget = FormAppearanceBudget.Begin();
         foreach (var field in fields) {
             if (field is PDTerminalField) {
-                ((PDTerminalField)field).ConstructAppearances();
+                FormAppearanceBudget.Generate((PDTerminalField)field);
             }
         }
     }

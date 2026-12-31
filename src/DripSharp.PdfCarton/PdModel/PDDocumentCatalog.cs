@@ -37,6 +37,9 @@ public class PDDocumentCatalog : ICOSObjectable {
 
     COSDictionary defaultFixupApplied = null;
 
+    // Whether the default fixup left out appearances of the form's fields because of a limit.
+    internal bool LacksFieldAppearances { get; set; }
+
     protected internal PDDocumentCatalog(PDDocument doc) {
         this.document = doc;
         this.root = new COSDictionary();
@@ -61,12 +64,20 @@ public class PDDocumentCatalog : ICOSObjectable {
             }
             this.cachedAcroForm = null;
             this.defaultFixupApplied = form;
-            return GetAcroForm(new AcroFormDefaultFixup(this.document));
+            this.LacksFieldAppearances = false;
+            try {
+                return GetAcroForm(new AcroFormDefaultFixup(this.document));
+            } catch {
+                // The page that this was part of ran out of time, for example. The next call tries again.
+                this.defaultFixupApplied = null;
+                throw;
+            }
         }
         set {
             this.root.SetItem(COSName.AcroForm, value);
             this.cachedAcroForm = null;
             this.defaultFixupApplied = null;
+            this.LacksFieldAppearances = false;
         }
     }
 

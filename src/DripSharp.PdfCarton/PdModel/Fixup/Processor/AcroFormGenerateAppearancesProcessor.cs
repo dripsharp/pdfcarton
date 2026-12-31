@@ -26,7 +26,14 @@ public class AcroFormGenerateAppearancesProcessor : AbstractProcessor {
                 );
                 acroForm.RefreshAppearances();
                 acroForm.SetNeedAppearances((bool?)false);
-            } catch (Exception ex) when (ex is IOException or ArgumentException) {
+            } catch (LimitExceededException ex) {
+                base.Document.DocumentCatalog.LacksFieldAppearances = true;
+                LOG.LogWarning(
+                    "{Message} The other fields keep the appearance they had, if any, and NeedAppearances stays true",
+                    ex.Message
+                );
+            } catch (Exception ex)
+                when (ex is IOException or ArgumentException && ExceptionFilters.CanHandle(ex)) {
                 LOG.LogDebug("couldn't generate appearance stream for some fields - check output");
                 LOG.LogDebug("{Message}", ex.Message);
             }

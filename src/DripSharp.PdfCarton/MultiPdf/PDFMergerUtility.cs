@@ -794,9 +794,13 @@ public class PDFMergerUtility {
                             AcroFormJoinFieldsMode(cloner, destAcroForm, srcAcroForm);
                         }
                     }
+                    if (srcCatalog.LacksFieldAppearances) {
+                        destAcroForm.SetNeedAppearances(true);
+                        destCatalog.LacksFieldAppearances = true;
+                    }
                 }
             }
-        } catch (IOException e) {
+        } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
             if (!this.ignoreAcroFormErrors) {
                 throw new IOException(null, e);
             }
