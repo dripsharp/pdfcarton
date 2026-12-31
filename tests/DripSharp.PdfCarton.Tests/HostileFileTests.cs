@@ -5,8 +5,10 @@ using System.Buffers.Binary;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO.Compression;
+using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using System.Text;
+using DripSharp.PdfCarton.ContentStream.Operators;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Filters;
@@ -184,6 +186,46 @@ public sealed class HostileFileTests : IDisposable {
         Assert.Contains("PdfCartonSettings.MaxPageCharacters", error.Message);
         PdfCartonSettings.MaxPageCharacters = null;
         Assert.StartsWith("abcde", new PDFTextStripper().GetText(document));
+    }
+
+    // Every operator that PDF does not have was kept until the process ended.
+    [Theory]
+    [InlineData("x")]
+    [InlineData("n")]
+    [InlineData("t")]
+    [InlineData("f")]
+    [InlineData("B")]
+    public void UnknownOperatorsGoWithTheirFile(string start) {
+        // From two letters on, as short operators are looked up in another way.
+        var names = Enumerable
+            .Range(0, 2000)
+            .Select(number =>
+                start + string.Concat($"{number}".Select(digit => (char)(digit + 'a' - '0')))
+            )
+            .ToArray();
+
+        var operators = ReadOperators(Contents(string.Join(' ', names)));
+
+        Assert.Equal(names, operators.Select(found => found.Name));
+        GC.Collect();
+        Assert.DoesNotContain(operators, found => found.Operator.IsAlive);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static List<(string Name, WeakReference Operator)> ReadOperators(byte[] pdf) {
+        var stripper = new UnknownOperators();
+        using var document = Load(pdf);
+        stripper.GetText(document);
+        return stripper.Found;
+    }
+
+    sealed class UnknownOperators : PDFTextStripper {
+        public readonly List<(string Name, WeakReference Operator)> Found = [];
+
+        protected internal override void UnsupportedOperator(
+            Operator @operator,
+            IList<COSBase> operands
+        ) => this.Found.Add((@operator.Name, new WeakReference(@operator)));
     }
 
     // Each stream without an end was searched for up to the end of the file.

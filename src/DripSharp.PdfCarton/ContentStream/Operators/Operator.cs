@@ -6,11 +6,9 @@
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
 using System;
-using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.Text;
-using System.Threading;
 using DripSharp.PdfCarton.Cos;
-using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.ContentStream.Operators;
 
@@ -21,8 +19,83 @@ public sealed class Operator {
 
     COSDictionary imageParameters = null;
 
-    static readonly ConcurrentDictionary<string, Operator> operators =
-        new ConcurrentDictionary<string, Operator>();
+    // The operators of the PDF specification. Only these are shared: a file can hold millions of
+    // others. BI and ID are not among them, as each has an image of its own.
+    static readonly Dictionary<string, Operator> operators = Shared(
+        OperatorName.NonStrokingColor,
+        OperatorName.NonStrokingColorN,
+        OperatorName.NonStrokingRgb,
+        OperatorName.NonStrokingGray,
+        OperatorName.NonStrokingCmyk,
+        OperatorName.NonStrokingColorspace,
+        OperatorName.StrokingColor,
+        OperatorName.StrokingColorN,
+        OperatorName.StrokingColorRgb,
+        OperatorName.StrokingColorGray,
+        OperatorName.StrokingColorCmyk,
+        OperatorName.StrokingColorspace,
+        OperatorName.BeginMarkedContentSeq,
+        OperatorName.BeginMarkedContent,
+        OperatorName.EndMarkedContent,
+        OperatorName.MarkedContentPointWithProps,
+        OperatorName.MarkedContentPoint,
+        OperatorName.DrawObject,
+        OperatorName.Concat,
+        OperatorName.Restore,
+        OperatorName.Save,
+        OperatorName.SetFlatness,
+        OperatorName.SetGraphicsStateParams,
+        OperatorName.SetLineCapstyle,
+        OperatorName.SetLineDashpattern,
+        OperatorName.SetLineJoinstyle,
+        OperatorName.SetLineMiterlimit,
+        OperatorName.SetLineWidth,
+        OperatorName.SetMatrix,
+        OperatorName.SetRenderingintent,
+        OperatorName.AppendRect,
+        OperatorName.EndInlineImage,
+        OperatorName.ClipEvenOdd,
+        OperatorName.ClipNonZero,
+        OperatorName.CloseAndStroke,
+        OperatorName.CloseFillEvenOddAndStroke,
+        OperatorName.CloseFillNonZeroAndStroke,
+        OperatorName.ClosePath,
+        OperatorName.CurveTo,
+        OperatorName.CurveToReplicateFinalPoint,
+        OperatorName.CurveToReplicateInitialPoint,
+        OperatorName.Endpath,
+        OperatorName.FillEvenOddAndStroke,
+        OperatorName.FillEvenOdd,
+        OperatorName.FillNonZeroAndStroke,
+        OperatorName.FillNonZero,
+        OperatorName.LegacyFillNonZero,
+        OperatorName.LineTo,
+        OperatorName.MoveTo,
+        OperatorName.ShadingFill,
+        OperatorName.StrokePath,
+        OperatorName.BeginText,
+        OperatorName.EndText,
+        OperatorName.MoveText,
+        OperatorName.MoveTextSetLeading,
+        OperatorName.NextLine,
+        OperatorName.SetCharSpacing,
+        OperatorName.SetFontAndSize,
+        OperatorName.SetTextHorizontalScaling,
+        OperatorName.SetTextLeading,
+        OperatorName.SetTextRenderingmode,
+        OperatorName.SetTextRise,
+        OperatorName.SetWordSpacing,
+        OperatorName.ShowText,
+        OperatorName.ShowTextAdjusted,
+        OperatorName.ShowTextLine,
+        OperatorName.ShowTextLineAndSpace,
+        OperatorName.Type3D0,
+        OperatorName.Type3D1,
+        OperatorName.BeginCompatibilitySection,
+        OperatorName.EndCompatibilitySection
+    );
+
+    static readonly Operator[] Known = BySlot(operators.Values);
 
     Operator(string aOperator) {
         this.theOperator = aOperator;
@@ -31,54 +104,56 @@ public sealed class Operator {
         }
     }
 
-    public static Operator GetOperator(string @operator) {
-        Operator operation;
-        if (@operator == OperatorName.BeginInlineImageData || OperatorName.BeginInlineImage == @operator) {
-            operation = new Operator(@operator);
-        } else {
-            operation = JavaCompat.MapGet(operators, @operator);
-            if (operation == null) {
-                operation =
-                    JavaCompat.MapPutIfAbsent(operators, @operator, new Operator(@operator));
-                if (operation == null) {
-                    operation = JavaCompat.MapGet(operators, @operator);
-                }
-            }
+    static Dictionary<string, Operator> Shared(params string[] names) {
+        var shared = new Dictionary<string, Operator>(names.Length, StringComparer.Ordinal);
+        foreach (var name in names) {
+            shared.Add(name, new Operator(name));
         }
-        return operation;
+        return shared;
+    }
+
+    static Operator[] BySlot(IEnumerable<Operator> shared) {
+        var slots = new Operator[1024];
+        foreach (var known in shared) {
+            slots[Slot(new StringBuilder(known.theOperator))] = known;
+        }
+        return slots;
     }
 
     /// <summary>
-    /// The operator in the text, if a content stream has used it before and it has
-    /// at most three characters, as all but one of them do. Allocates nothing.
+    /// The operator with this name. Those of the PDF specification are shared, except
+    /// for BI and ID. Any other is a new object for each call.
+    /// </summary>
+    public static Operator GetOperator(string @operator) =>
+        operators.TryGetValue(@operator, out var known) ? known : new Operator(@operator);
+
+    /// <summary>
+    /// The operator in the text, if it is one that is shared. Allocates nothing.
     /// </summary>
     internal static Operator FindKnown(StringBuilder text) {
         if (text.Length == 0 || text.Length > 3) {
             return null;
         }
-        uint key = 0;
+        var known = Known[Slot(text)];
+        if (known == null || known.theOperator.Length != text.Length) {
+            return null;
+        }
         for (int i = 0; i < text.Length; i++) {
-            key = (key << 8) | text[i];
-        }
-        // This factor gives each operator of the PDF specification a slot of its own.
-        var slot = (int)(key * 2654436153U >> 22);
-        var known = Volatile.Read(ref Known[slot]);
-        if (known != null && known.theOperator.Length == text.Length) {
-            int i = 0;
-            while (i < text.Length && known.theOperator[i] == text[i]) {
-                i++;
+            if (known.theOperator[i] != text[i]) {
+                return null;
             }
-            if (i == text.Length) {
-                return known;
-            }
-        }
-        if (operators.TryGetValue(text.ToString(), out known)) {
-            Volatile.Write(ref Known[slot], known);
         }
         return known;
     }
 
-    static readonly Operator[] Known = new Operator[1024];
+    // This factor gives each operator of the PDF specification a slot of its own.
+    static int Slot(StringBuilder text) {
+        uint key = 0;
+        for (int i = 0; i < text.Length; i++) {
+            key = (key << 8) | text[i];
+        }
+        return (int)(key * 2654436153U >> 22);
+    }
 
     public string Name => this.theOperator;
 

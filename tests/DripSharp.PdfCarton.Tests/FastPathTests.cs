@@ -427,19 +427,17 @@ public sealed class FastPathTests {
             .ToArray();
         Assert.True(names.Length > 70);
         foreach (var name in names) {
-            Operator.GetOperator(name);
-        }
-        for (var round = 0; round < 2; round++) {
-            foreach (var name in names) {
-                var found = Operator.FindKnown(new StringBuilder(name));
-                if (name.Length > 3 || name is "BI" or "ID") {
-                    Assert.Null(found);
-                } else {
-                    Assert.Same(Operator.GetOperator(name), found);
-                }
+            var found = Operator.FindKnown(new StringBuilder(name));
+            if (name is "BI" or "ID") {
+                Assert.Null(found);
+                Assert.NotSame(Operator.GetOperator(name), Operator.GetOperator(name));
+            } else {
+                Assert.Equal(name, found?.Name);
+                Assert.Same(Operator.GetOperator(name), found);
             }
         }
-        foreach (var other in new[] { "", "zz", "zzz", "\u0142", "Q\0", "\0Q" }) {
+        foreach (var other in new[] { "", "zz", "zzz", "zzzz", "\u0142", "Q\0", "\0Q" }) {
+            Assert.Equal(other, Operator.GetOperator(other).Name);
             Assert.Null(Operator.FindKnown(new StringBuilder(other)));
         }
     }
