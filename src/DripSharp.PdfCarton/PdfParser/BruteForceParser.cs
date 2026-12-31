@@ -56,7 +56,14 @@ public class BruteForceParser : COSParser {
         get {
             if (!this.bfSearchTriggered) {
                 this.bfSearchTriggered = true;
-                BfSearchForObjects();
+                try {
+                    BfSearchForObjects();
+                } catch (Exception e) when (!ExceptionFilters.CanHandle(e)) {
+                    // Objects would be missing from a part of the search.
+                    this.bfSearchCOSObjectKeyOffsets.Clear();
+                    this.bfSearchTriggered = false;
+                    throw;
+                }
             }
             return this.bfSearchCOSObjectKeyOffsets;
         }

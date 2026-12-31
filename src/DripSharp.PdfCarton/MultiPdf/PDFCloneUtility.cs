@@ -53,7 +53,11 @@ public class PDFCloneUtility {
     COSBase CloneCOSBaseForNewDocument(COSBase @base) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         if (@base is COSObject) {
-            var clone = CloneForNewDocument(((COSObject)@base).GetObject());
+            var actual = ((COSObject)@base).GetObject();
+            if (actual == null) {
+                ((COSObject)@base).CheckNotOverLimit();
+            }
+            var clone = CloneForNewDocument(actual);
             if (clone is COSArray clonedArray && ContainsArray(clonedArray)) {
                 // It was an object of its own, so others may refer to it as well. Writing it out
                 // for each of them could double the size at every level of such arrays.
@@ -140,6 +144,9 @@ public class PDFCloneUtility {
     void CloneMergeCOSBase(COSBase source, COSBase target) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         COSBase sourceBase = source is COSObject ? ((COSObject)source).GetObject() : source;
+        if (sourceBase == null) {
+            (source as COSObject)?.CheckNotOverLimit();
+        }
         COSBase targetBase = target is COSObject ? ((COSObject)target).GetObject() : target;
         if (sourceBase is COSArray && targetBase is COSArray) {
             var array = (COSArray)sourceBase;

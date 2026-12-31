@@ -98,7 +98,8 @@ public sealed class PDResources : ICOSObjectable {
         if (this.cache != null && indirect != null) {
             this.cache.Put(indirect, font);
         } else {
-            if (indirect == null) {
+            // As in DefaultResourceCache, a font that may lack something is not kept.
+            if (indirect == null && !PageBudget.IsExceeded) {
                 this.directFontCache[name] = new JavaSoftReference<PDFont>(font);
             }
         }

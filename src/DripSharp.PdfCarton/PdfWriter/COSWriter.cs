@@ -319,6 +319,10 @@ public class COSWriter : ICOSVisitor {
         var actual = @object;
         if (actual is COSObject) {
             actual = ((COSObject)actual).GetObject();
+            // An increment leaves it in the file, as it is.
+            if (actual == null && !this.incrementalUpdate) {
+                ((COSObject)@object).CheckNotOverLimit();
+            }
         }
         if (this.writtenObjects.Contains(@object)
             || this.actualsAdded.Contains(actual)

@@ -136,6 +136,9 @@ public class COSWriterCompressionPool {
             var cosObject = (COSObject)element;
             var objectKey = cosObject.Key;
             var @object = cosObject.GetObject();
+            if (@object == null) {
+                cosObject.CheckNotOverLimit();
+            }
             if (objectKey != null && this.objectPool.Contains(objectKey)) {
                 if (object.Equals(this.objectPool.GetObject(objectKey), @object)) {
                     return false;

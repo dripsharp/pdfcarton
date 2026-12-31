@@ -5,6 +5,7 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System;
 using System.IO;
 using System.Runtime.CompilerServices;
 using DripSharp.Runtime;
@@ -18,6 +19,9 @@ public class COSObject : COSBase, ICOSUpdateInfo {
     ICOSParser parser = null;
 
     bool isDereferenced;
+
+    // Set while the object is over a limit. It then has a value, but not one that can be read now.
+    ReadFailure failure = null;
 
     readonly COSUpdateState updateState = null;
 
@@ -56,19 +60,54 @@ public class COSObject : COSBase, ICOSUpdateInfo {
     public virtual bool IsObjectNull => this.baseObject == null;
 
     public virtual COSBase GetObject() {
-        if (!this.isDereferenced && this.parser != null) {
+        if (!this.isDereferenced
+            && this.parser != null
+            && (this.failure == null || this.failure.MayBeOver)
+        ) {
             RuntimeHelpers.EnsureSufficientExecutionStack();
+            bool isInterrupted = false;
             try {
                 this.isDereferenced = true;
+                this.failure = null;
                 this.baseObject = this.parser.DereferenceCOSObject(this);
-                UpdateState.DereferenceChild(this.baseObject);
-            } catch (IOException e) {
-                LOG.LogError(e, "Can't dereference {Value}", this);
-            } finally {
                 this.parser = null;
+                UpdateState.DereferenceChild(this.baseObject);
+            } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
+                LOG.LogError(e, "Can't dereference {Value}", this);
+                var error = new ReadFailure(e);
+                if (error.IsOverLimit) {
+                    this.failure = error;
+                    this.isDereferenced = false;
+                }
+            } catch (Exception e) when (NoteInterruption(e, out isInterrupted)) {
+                // Never here. To catch and throw again takes stack for each object that needs the next
+                // one, and what is thrown can be that there is hardly any left.
+            } finally {
+                if (isInterrupted) {
+                    // The page ran out of time, or the process out of memory. It can be read later.
+                    this.isDereferenced = this.parser == null;
+                } else if (this.failure == null) {
+                    this.parser = null;
+                }
             }
         }
         return this.baseObject;
+    }
+
+    // Always false, so that the exception goes on.
+    static bool NoteInterruption(Exception error, out bool isInterrupted) {
+        isInterrupted = !ExceptionFilters.CanHandle(error);
+        return false;
+    }
+
+    /// <summary>
+    /// Throws if GetObject returns null only because the object is over a limit. For those who
+    /// would lose it by taking it for null, such as a save.
+    /// </summary>
+    internal void CheckNotOverLimit() {
+        if (this.failure != null) {
+            throw this.failure.Again();
+        }
     }
 
     public void SetToNull() {
@@ -77,6 +116,7 @@ public class COSObject : COSBase, ICOSUpdateInfo {
         }
         this.baseObject = COSNull.Null;
         this.parser = null;
+        this.failure = null;
     }
 
     public override string ToString() {

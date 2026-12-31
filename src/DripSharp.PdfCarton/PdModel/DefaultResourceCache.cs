@@ -86,8 +86,12 @@ public class DefaultResourceCache : IResourceCache {
         return null;
     }
 
+    // What is made after the time of the page is up can lack a part that was not read, if the error of
+    // that part was caught. The page ends, but the next one would find it here. So nothing is kept then.
     public virtual void Put(COSObject indirect, PDFont font) {
-        this.fonts[indirect] = new JavaSoftReference<PDFont>(font);
+        if (!PageBudget.IsExceeded) {
+            this.fonts[indirect] = new JavaSoftReference<PDFont>(font);
+        }
     }
 
     public virtual PDFont RemoveFont(COSObject indirect) {
@@ -120,7 +124,9 @@ public class DefaultResourceCache : IResourceCache {
     }
 
     public virtual void Put(COSObject indirect, PDColorSpace colorSpace) {
-        this.colorSpaces[indirect] = new JavaSoftReference<PDColorSpace>(colorSpace);
+        if (!PageBudget.IsExceeded) {
+            this.colorSpaces[indirect] = new JavaSoftReference<PDColorSpace>(colorSpace);
+        }
     }
 
     public virtual PDColorSpace RemoveColorSpace(COSObject indirect) {
@@ -154,7 +160,9 @@ public class DefaultResourceCache : IResourceCache {
     }
 
     public virtual void Put(COSObject indirect, PDExtendedGraphicsState extGState) {
-        this.extGStates[indirect] = new JavaSoftReference<PDExtendedGraphicsState>(extGState);
+        if (!PageBudget.IsExceeded) {
+            this.extGStates[indirect] = new JavaSoftReference<PDExtendedGraphicsState>(extGState);
+        }
     }
 
     public virtual PDExtendedGraphicsState RemoveExtState(COSObject indirect) {
@@ -188,7 +196,9 @@ public class DefaultResourceCache : IResourceCache {
     }
 
     public virtual void Put(COSObject indirect, PDShading shading) {
-        this.shadings[indirect] = new JavaSoftReference<PDShading>(shading);
+        if (!PageBudget.IsExceeded) {
+            this.shadings[indirect] = new JavaSoftReference<PDShading>(shading);
+        }
     }
 
     public virtual PDShading RemoveShading(COSObject indirect) {
@@ -222,7 +232,9 @@ public class DefaultResourceCache : IResourceCache {
     }
 
     public virtual void Put(COSObject indirect, PDAbstractPattern pattern) {
-        this.patterns[indirect] = new JavaSoftReference<PDAbstractPattern>(pattern);
+        if (!PageBudget.IsExceeded) {
+            this.patterns[indirect] = new JavaSoftReference<PDAbstractPattern>(pattern);
+        }
     }
 
     public virtual PDAbstractPattern RemovePattern(COSObject indirect) {
@@ -256,7 +268,9 @@ public class DefaultResourceCache : IResourceCache {
     }
 
     public virtual void Put(COSObject indirect, PDPropertyList propertyList) {
-        this.properties[indirect] = new JavaSoftReference<PDPropertyList>(propertyList);
+        if (!PageBudget.IsExceeded) {
+            this.properties[indirect] = new JavaSoftReference<PDPropertyList>(propertyList);
+        }
     }
 
     public virtual PDPropertyList RemoveProperties(COSObject indirect) {
@@ -290,7 +304,9 @@ public class DefaultResourceCache : IResourceCache {
     }
 
     public virtual void Put(COSObject indirect, PDXObject xobject) {
-        this.xobjects[indirect] = new JavaSoftReference<PDXObject>(xobject);
+        if (!PageBudget.IsExceeded) {
+            this.xobjects[indirect] = new JavaSoftReference<PDXObject>(xobject);
+        }
     }
 
     public virtual PDXObject RemoveXObject(COSObject indirect) {

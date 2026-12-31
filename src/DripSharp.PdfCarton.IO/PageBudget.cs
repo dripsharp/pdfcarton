@@ -46,6 +46,9 @@ static class PageBudget {
         }
     }
 
+    /// <summary>Whether a <see cref="Check"/> has thrown for the page this thread is working on.</summary>
+    internal static bool IsExceeded => current is { Depth: > 0, Exceeded: true };
+
     /// <summary>
     /// Until the result is disposed, <see cref="Check"/> does nothing on this thread, but the clock runs on.
     /// For what is kept after the page, such as the fonts of the system: it must not fail because of one page.

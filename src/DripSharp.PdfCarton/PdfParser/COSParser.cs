@@ -118,7 +118,7 @@ public class COSParser : BaseParser, ICOSParser {
 
     // The object streams that have been parsed, each with the error that ended it, or null.
     // What they hold is in decompressedObjects until it is asked for.
-    readonly Dictionary<long, IOException> parsedObjectStreams = new Dictionary<long, IOException>();
+    readonly Dictionary<long, ReadFailure> parsedObjectStreams = new Dictionary<long, ReadFailure>();
 
     // Where the cross-reference streams that have been parsed start, after "1 0 obj", and where
     // their dictionaries end.
@@ -477,13 +477,13 @@ public class COSParser : BaseParser, ICOSParser {
             parsedObj = ParseObjectDynamically(key, false);
         } finally {
             this.dereferenceDepth--;
+            if (currentPos > 0) {
+                base.Source.Seek(currentPos);
+            }
         }
         if (parsedObj != null) {
             parsedObj.IsDirect = false;
             parsedObj.Key = key;
-        }
-        if (currentPos > 0) {
-            base.Source.Seek(currentPos);
         }
         return parsedObj;
     }
@@ -565,10 +565,11 @@ public class COSParser : BaseParser, ICOSParser {
             );
             if (parsedObject is COSDictionary) {
                 var stream = ParseCOSStream((COSDictionary)parsedObject);
-                CountStream(stream);
                 if (this.SecurityHandler != null) {
                     this.SecurityHandler.DecryptStream(stream, objKey.Number, objKey.Generation);
                 }
+                // Last, since what is above can end with the time of the page, and is then done again.
+                CountStream(stream);
                 parsedObject = stream;
             } else {
                 throw new IOException(
@@ -618,9 +619,11 @@ public class COSParser : BaseParser, ICOSParser {
         if (objectStreamObject != null) {
             return objectStreamObject;
         }
-        if (this.parsedObjectStreams.TryGetValue(objstmObjNr, out var parseError)) {
-            if (parseError != null && !this.isLenient) {
-                throw new IOException(parseError.Message, parseError);
+        if (this.parsedObjectStreams.TryGetValue(objstmObjNr, out var failure)
+            && (failure == null || !failure.MayBeOver)
+        ) {
+            if (failure != null && (!this.isLenient || failure.IsOverLimit)) {
+                throw failure.Again();
             }
             return null;
         }
@@ -656,12 +659,12 @@ public class COSParser : BaseParser, ICOSParser {
                     }
                 );
                 this.parsedObjectStreams[objstmObjNr] = null;
-            } catch (IOException ex) {
-                // A page that ran out of time says nothing about the stream.
-                if (ex is not PageLimitException) {
-                    this.parsedObjectStreams[objstmObjNr] = ex;
-                }
-                if (this.isLenient) {
+            } catch (IOException ex) when (ExceptionFilters.CanHandle(ex)) {
+                // Not for a page that ran out of time, which says nothing about the stream.
+                failure = new ReadFailure(ex);
+                this.parsedObjectStreams[objstmObjNr] = failure;
+                // An object over a limit is not null, so the caller has to know.
+                if (this.isLenient && !failure.IsOverLimit) {
                     LOG.LogError(
                         ex,
                         "object stream {ObjstmObjNr} could not be parsed due to an exception",
@@ -671,6 +674,8 @@ public class COSParser : BaseParser, ICOSParser {
                     throw;
                 }
             }
+        } else if (objstmBaseObj == null) {
+            objstmObj.CheckNotOverLimit();
         }
         return objectStreamObject;
     }
@@ -686,6 +691,7 @@ public class COSParser : BaseParser, ICOSParser {
             var lengthObj = (COSObject)lengthBaseObj;
             var length = lengthObj.GetObject();
             if (length == null) {
+                lengthObj.CheckNotOverLimit();
                 throw new IOException("Length object content was not read.");
             }
             if (COSNull.Null == length) {
