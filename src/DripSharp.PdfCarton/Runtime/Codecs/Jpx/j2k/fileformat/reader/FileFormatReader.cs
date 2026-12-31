@@ -425,6 +425,35 @@ namespace CoreJ2K.j2k.fileformat.reader
                 throw new System.IO.IOException($"JPEG 2000 box at {pos} has an invalid length of {length}.");
         }
 
+        /// <summary>
+        /// Reads the number of channels in the Channel Definition box at the given position, and
+        /// leaves the stream at the first of them. Throws if the box is too short for them, as
+        /// the data after it would be read instead.
+        /// </summary>
+        internal static int ReadChannelCount(RandomAccessIO inStream, int pos, int length)
+        {
+            // The header, the count, and 6 bytes for each channel
+            if (length < 10)
+                throw new ChannelDefinitionException($"JPEG 2000 box at {pos} has an invalid length of {length}.");
+            inStream.seek(pos + 8);
+            var count = inStream.readShort() & 0xFFFF;
+            if (count > (length - 10) / 6)
+                throw new ChannelDefinitionException($"JPEG 2000 box at {pos} is too short for its {count} channel definitions.");
+            return count;
+        }
+
+        /// <summary>
+        /// A Channel Definition box that is refused. Other damage in the header is passed over
+        /// here, but not this: ColorSpace, which reads the header again, is not used for an
+        /// image of palette indexes.
+        /// </summary>
+        private sealed class ChannelDefinitionException : System.IO.IOException
+        {
+            public ChannelDefinitionException(string message) : base(message)
+            {
+            }
+        }
+
         /// <summary> This method reads the File Type box.
         /// 
         /// </summary>
@@ -664,7 +693,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                         FileStructure.HasChannelDefinitionBox = true;
                         FileStructure.ChannelDefinitionBoxOrder = jp2HeaderBoxOrder++;
 
-                        readChannelDefinitionBox(boxLen);
+                        readChannelDefinitionBox(currentPos, boxLen);
                     }
                     // Check for Palette Box
                     else if (boxType == FileFormatBoxes.PALETTE_BOX)
@@ -687,7 +716,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                     currentPos += boxLen;
                 }
             }
-            catch (Exception e) when (e is not OutOfMemoryException)
+            catch (Exception e) when (e is not OutOfMemoryException and not ChannelDefinitionException)
             {
                 // Don't fail the whole operation if we can't read metadata
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING,
@@ -779,19 +808,22 @@ namespace CoreJ2K.j2k.fileformat.reader
         /// <summary>
         /// Reads the Channel Definition Box which defines the interpretation of image components.
         /// </summary>
+        /// <param name="pos">Position of the box.</param>
         /// <param name="boxLength">Total length of the box including header.</param>
-        private void readChannelDefinitionBox(int boxLength)
+        private void readChannelDefinitionBox(int pos, int boxLength)
         {
+            var nDef = ReadChannelCount(inStream, pos, boxLength);
+
             try
             {
-                // Read number of channel definitions (N)
-                var nDef = inStream.readShort();
-                
-                if (nDef <= 0)
+                if (nDef == 0)
                     return;
 
                 if (Metadata.ChannelDefinitions == null)
                     Metadata.ChannelDefinitions = new ChannelDefinitionData();
+
+                // Of this box only: looking at the channels of all boxes for each is quadratic.
+                var hasAlpha = false;
 
                 // Read each channel definition (6 bytes each: Cn(2), Typ(2), Asoc(2))
                 for (int i = 0; i < nDef; i++)
@@ -809,9 +841,11 @@ namespace CoreJ2K.j2k.fileformat.reader
                             break;
                         case 1:
                             channelType = ChannelType.Opacity;
+                            hasAlpha = true;
                             break;
                         case 2:
                             channelType = ChannelType.PremultipliedOpacity;
+                            hasAlpha = true;
                             break;
                         default:
                             channelType = ChannelType.Unspecified;
@@ -821,7 +855,7 @@ namespace CoreJ2K.j2k.fileformat.reader
                     Metadata.ChannelDefinitions.AddChannel(cn, channelType, asoc);
                 }
 
-                var alphaInfo = Metadata.ChannelDefinitions.HasAlphaChannel ? " (with alpha)" : "";
+                var alphaInfo = hasAlpha ? " (with alpha)" : "";
                 FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.INFO,
                     $"Found Channel Definition Box: {nDef} channels{alphaInfo}");
             }

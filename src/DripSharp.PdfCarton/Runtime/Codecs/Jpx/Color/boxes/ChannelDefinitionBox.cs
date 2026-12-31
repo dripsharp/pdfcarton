@@ -9,6 +9,7 @@
 /// </summary>
 using System;
 using System.Collections.Generic;
+using FileFormatReader = CoreJ2K.j2k.fileformat.reader.FileFormatReader;
 using ICCProfile = CoreJ2K.Icc.ICCProfile;
 using io_RandomAccessIO = CoreJ2K.j2k.io.RandomAccessIO;
 
@@ -48,12 +49,9 @@ namespace CoreJ2K.Color.Boxes
 
             var bfr = new byte[8];
 
-            inStream.seek(dataStart);
-            inStream.readFully(bfr, 0, 2);
-            NDefs = ICCProfile.GetShort(bfr, 0) & 0x0000ffff;
+            // The stream is then at the first definition. ColorSpace refuses extended lengths.
+            NDefs = FileFormatReader.ReadChannelCount(inStream, boxStart, length);
 
-            var offset = dataStart + 2;
-            inStream.seek(offset);
             for (var i = 0; i < NDefs; ++i)
             {
                 inStream.readFully(bfr, 0, 6);
