@@ -15,7 +15,12 @@ public abstract class AbstractField {
 
     string propertyName = null;
 
-    readonly IDictionary<string, Attribute> attributes = null;
+    IDictionary<string, Attribute> attributes = null;
+
+    // The attributes of an element that was read for many fields, or null. They are never handed out:
+    // `attributes` has this field's own copies of those that were asked for, and null for those that
+    // were removed. It has all of them once this is null. The lock lets threads read the same field.
+    volatile IDictionary<string, Attribute> sharedAttributes = null;
 
     public AbstractField(XMPMetadata metadata, string propertyName) {
         this.metadata = metadata;
@@ -28,21 +33,82 @@ public abstract class AbstractField {
         set => this.propertyName = value;
     }
 
+    /// <summary>
+    /// Gives a field that has no attributes yet those of an element, without a copy for each field.
+    /// Nothing may change <paramref name="shared"/> afterwards.
+    /// </summary>
+    internal void ShareAttributes(IDictionary<string, Attribute> shared) {
+        this.sharedAttributes = shared;
+    }
+
+    IDictionary<string, Attribute> OwnAttributes() {
+        var shared = this.sharedAttributes;
+        if (shared != null) {
+            lock (shared) {
+                if (this.sharedAttributes != null) {
+                    var own = JavaCompat.NewJavaDictionary<string, Attribute>(shared.Count);
+                    foreach (var entry in shared) {
+                        if (!this.attributes.TryGetValue(entry.Key, out var attribute)) {
+                            own[entry.Key] = Copy(entry.Value);
+                        } else if (attribute != null) {
+                            own[entry.Key] = attribute;
+                        }
+                    }
+                    this.attributes = own;
+                    this.sharedAttributes = null;
+                }
+            }
+        }
+        return this.attributes;
+    }
+
+    Attribute GetSharedAttribute(IDictionary<string, Attribute> shared, string name) {
+        if (!this.attributes.TryGetValue(name, out var own)
+            && shared.TryGetValue(name, out var attribute)
+        ) {
+            own = Copy(attribute);
+            this.attributes[name] = own;
+        }
+        return own;
+    }
+
+    static Attribute Copy(Attribute attribute) =>
+        new Attribute(attribute.Namespace, attribute.Name, attribute.Value);
+
     public void SetAttribute(Attribute value) {
-        this.attributes[value.Name] = value;
+        OwnAttributes()[value.Name] = value;
     }
 
     public bool ContainsAttribute(string qualifiedName) {
-        return JavaCompat.MapContainsKey(this.attributes, qualifiedName);
+        return GetAttribute(qualifiedName) != null;
     }
 
     public Attribute GetAttribute(string qualifiedName) {
+        var shared = this.sharedAttributes;
+        if (shared != null) {
+            lock (shared) {
+                if (this.sharedAttributes != null) {
+                    return GetSharedAttribute(shared, qualifiedName);
+                }
+            }
+        }
         return JavaCompat.MapGet(this.attributes, qualifiedName);
     }
 
-    public IList<Attribute> AllAttributes => new List<Attribute>(this.attributes.Values);
+    public IList<Attribute> AllAttributes => new List<Attribute>(OwnAttributes().Values);
 
     public void RemoveAttribute(string qualifiedName) {
+        var shared = this.sharedAttributes;
+        if (shared != null) {
+            lock (shared) {
+                if (this.sharedAttributes != null) {
+                    if (shared.ContainsKey(qualifiedName)) {
+                        this.attributes[qualifiedName] = null;
+                    }
+                    return;
+                }
+            }
+        }
         JavaCompat.MapRemove(this.attributes, qualifiedName);
     }
 

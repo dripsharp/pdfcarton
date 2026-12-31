@@ -196,9 +196,11 @@ public class DomXmpParser {
                     IsSchemaExtensionProperty
                 )
             );
-            if (schemaExtensions.Count > 0) {
-                PdfaExtensionHelper.ValidateNaming(xmp, description);
+            if (schemaExtensions.Count == 0) {
+                return;
             }
+            PdfaExtensionHelper.ValidateNaming(xmp, description);
+            var attributes = ReadSchemaAttributes(description);
             foreach (var schemaExtension in schemaExtensions) {
                 var @namespace = JavaCompat.XmlNodeNamespaceUri(schemaExtension);
                 if (!tm.IsDefinedSchema(@namespace)) {
@@ -211,7 +213,7 @@ public class DomXmpParser {
                     CheckPropertyDefinition(tm, DomHelper.GetQName(schemaExtension), (string)null);
                 var schema =
                     CreateSchema(xmp, @namespace, JavaCompat.XmlNodePrefix(schemaExtension));
-                LoadAttributes(schema, description);
+                schema.ShareAttributes(attributes);
                 var container = schema.Container;
                 CreateProperty(xmp, schemaExtension, type, container);
             }
@@ -227,6 +229,7 @@ public class DomXmpParser {
         var tm = xmp.TypeMapping;
         try {
             var properties = DomHelper.GetElementChildren(description);
+            var attributes = ReadSchemaAttributes(description);
             var nnm = description.Attributes;
             foreach (var attr in JavaCompat.XmlAttributesByName(nnm)) {
                 if ((XmpConstants.AboutName == attr.LocalName
@@ -239,11 +242,11 @@ public class DomXmpParser {
                             MaybeAddNonStandardNamespace(xmp, attr);
                         }
                     } else {
-                        ParseDescriptionRootAttr(xmp, description, attr, tm);
+                        ParseDescriptionRootAttr(xmp, attributes, attr, tm);
                     }
                 }
             }
-            ParseChildrenAsProperties(xmp, properties, tm, description);
+            ParseChildrenAsProperties(xmp, properties, tm, attributes);
         } catch (XmpSchemaException e) {
             throw new XmpParsingException(XmpErrorType.Undefined, "Parsing failed", e);
         } finally {
@@ -253,7 +256,7 @@ public class DomXmpParser {
 
     void ParseDescriptionRootAttr(
         XMPMetadata xmp,
-        XmlElement description,
+        IDictionary<string, Types.Attribute> attributes,
         XmlAttribute attr,
         TypeMapping tm
     ) {
@@ -261,7 +264,7 @@ public class DomXmpParser {
         var schema = FindSchema(@namespace);
         if (schema == null && tm.GetSchemaFactory(@namespace) != null) {
             schema = CreateSchema(xmp, @namespace, JavaCompat.XmlNodePrefix(attr));
-            LoadAttributes(schema, description);
+            schema.ShareAttributes(attributes);
         }
         if (schema != null) {
             var container = schema.Container;
@@ -320,7 +323,7 @@ public class DomXmpParser {
         XMPMetadata xmp,
         IList<XmlElement> properties,
         TypeMapping tm,
-        XmlElement description
+        IDictionary<string, Types.Attribute> attributes
     ) {
         foreach (var property in properties) {
             this.nsFinder.Push(property);
@@ -338,7 +341,7 @@ public class DomXmpParser {
             var schema = FindSchema(@namespace);
             if (schema == null) {
                 schema = CreateSchema(xmp, @namespace, JavaCompat.XmlNodePrefix(property));
-                LoadAttributes(schema, description);
+                schema.ShareAttributes(attributes);
             }
             var container = schema.Container;
             CreateProperty(xmp, property, type, container);
@@ -628,28 +631,45 @@ public class DomXmpParser {
         return TryParseAttributesAsProperties(tm, liElement, af2, pm, (XmlQualifiedName)null);
     }
 
-    void LoadAttributes(AbstractField sp, XmlElement element) {
-        // An element with many other attributes can be read for many schemas.
+    static void LoadAttributes(AbstractField sp, XmlElement element) {
+        foreach (var attribute in ReadAttributes(element)) {
+            if (attribute.Namespace != XmpConstants.RdfNamespace) {
+                sp.SetAttribute(attribute);
+            }
+        }
+    }
+
+    // Each of the many schemas of a description has all of its attributes.
+    static IDictionary<string, Types.Attribute> ReadSchemaAttributes(XmlElement description) {
+        var attributes = JavaCompat.NewJavaDictionary<string, Types.Attribute>();
+        foreach (var attribute in ReadAttributes(description)) {
+            attributes[attribute.Name] = attribute;
+        }
+        return attributes;
+    }
+
+    // The xml:* attributes and rdf:about.
+    static IEnumerable<Types.Attribute> ReadAttributes(XmlElement element) {
+        // An element can have many others.
         var used = element.Attributes
             .Cast<XmlAttribute>()
             .Where((attr) => JavaCompat.XmlNodePrefix(attr) is "xml" or XmpConstants.DefaultRdfPrefix);
         foreach (var attr in JavaCompat.XmlAttributesByName(used)) {
-            if ("xmlns" == JavaCompat.XmlNodePrefix(attr)) { } else {
-                if (XmpConstants.DefaultRdfPrefix == JavaCompat.XmlNodePrefix(attr)
-                    && XmpConstants.AboutName == attr.LocalName
-                ) {
-                    if (sp is XMPSchema) {
-                        ((XMPSchema)sp).SetAboutAsSimple(attr.Value);
-                    }
-                } else {
-                    if ("http://www.w3.org/XML/1998/namespace" == JavaCompat.XmlNodeNamespaceUri(attr)) {
-                        var attribute = new Types.Attribute(
-                            "http://www.w3.org/XML/1998/namespace",
-                            attr.LocalName,
-                            attr.Value
-                        );
-                        sp.SetAttribute(attribute);
-                    }
+            if (XmpConstants.DefaultRdfPrefix == JavaCompat.XmlNodePrefix(attr)
+                && XmpConstants.AboutName == attr.LocalName
+            ) {
+                yield return new Types.Attribute(
+                    XmpConstants.RdfNamespace,
+                    XmpConstants.AboutName,
+                    attr.Value
+                );
+            } else {
+                if ("http://www.w3.org/XML/1998/namespace" == JavaCompat.XmlNodeNamespaceUri(attr)) {
+                    yield return new Types.Attribute(
+                        "http://www.w3.org/XML/1998/namespace",
+                        attr.LocalName,
+                        attr.Value
+                    );
                 }
             }
         }
