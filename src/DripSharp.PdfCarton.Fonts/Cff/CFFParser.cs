@@ -26,7 +26,25 @@ public class CFFParser {
 
     const string TAG_TTFONLY = "\u0000\u0001\u0000\u0000";
 
+    /// <summary>
+    /// INDEX data that does not overlap takes no more bytes than the font. The rest is for fonts where some does.
+    /// </summary>
+    const int MaxIndexBytesPerFontByte = 4;
+
     string[] stringIndex = null;
+
+    /// <summary>The INDEX data read so far, by position. Any number of dictionaries can name the same one.</summary>
+    Dictionary<int, byte[][]> indexes = null;
+
+    /// <summary>The private dictionaries read so far, by position and size, with their subroutines.</summary>
+    Dictionary<(int, int), IDictionary<string, object>> privateDicts = null;
+
+    long indexBytesLeft;
+
+    /// <summary>
+    /// Starts at the length of the font, without room for overlaps: numbers take far more memory than bytes.
+    /// </summary>
+    long privateDictBytesLeft;
 
     IByteSource source = null;
 
@@ -37,11 +55,28 @@ public class CFFParser {
     }
 
     public virtual IList<CFFFont> Parse(byte[] bytes, IByteSource source) {
-        this.source = source;
-        return Parse(new DataInputByteArray(bytes));
+        return Parse(bytes, source, int.MaxValue);
     }
 
     public virtual IList<CFFFont> Parse(IRandomAccessRead randomAccessRead) {
+        return Parse(randomAccessRead, int.MaxValue);
+    }
+
+    /// <summary>
+    /// Reads only the first font, for fonts in a PDF or an OpenType font, which hold one.
+    /// </summary>
+    internal CFFFont ParseFirst(byte[] bytes, IByteSource source) => Parse(bytes, source, 1)[0];
+
+    /// <inheritdoc cref="ParseFirst(byte[], IByteSource)"/>
+    internal CFFFont ParseFirst(IRandomAccessRead randomAccessRead) =>
+        Parse(randomAccessRead, 1)[0];
+
+    IList<CFFFont> Parse(byte[] bytes, IByteSource source, int maxFonts) {
+        this.source = source;
+        return Parse(new DataInputByteArray(bytes), maxFonts);
+    }
+
+    IList<CFFFont> Parse(IRandomAccessRead randomAccessRead, int maxFonts) {
         var bytes = new byte[(int)randomAccessRead.Length];
         randomAccessRead.Seek(0);
         var remainingBytes = bytes.Length;
@@ -54,7 +89,7 @@ public class CFFParser {
         }
         randomAccessRead.Seek(0);
         this.source = new CFFBytesource(bytes);
-        return Parse(new DataInputRandomAccessRead(randomAccessRead));
+        return Parse(new DataInputRandomAccessRead(randomAccessRead), maxFonts);
     }
 
     public virtual void ParseFirstSubFontROS(
@@ -106,8 +141,12 @@ public class CFFParser {
         return input;
     }
 
-    IList<CFFFont> Parse(IDataInput input) {
+    IList<CFFFont> Parse(IDataInput input, int maxFonts) {
         input = SkipHeader(input);
+        this.indexes = new Dictionary<int, byte[][]>();
+        this.privateDicts = new Dictionary<(int, int), IDictionary<string, object>>();
+        this.indexBytesLeft = (long)MaxIndexBytesPerFontByte * input.Length;
+        this.privateDictBytesLeft = input.Length;
         var nameIndex = ReadStringIndexData(input);
         if (nameIndex.Length == 0) {
             throw new IOException("Name index missing in CFF font");
@@ -118,8 +157,9 @@ public class CFFParser {
         }
         this.stringIndex = ReadStringIndexData(input);
         var globalSubrIndex = ReadIndexData(input);
-        IList<CFFFont> fonts = new List<CFFFont>(nameIndex.Length);
-        for (int i = 0; i < nameIndex.Length; i++) {
+        var count = Math.Min(nameIndex.Length, maxFonts);
+        IList<CFFFont> fonts = new List<CFFFont>(count);
+        for (int i = 0; i < count; i++) {
             var font = ParseFont(input, nameIndex[i], topDictIndex[i]);
             font.SetGlobalSubrIndex(globalSubrIndex);
             font.SetData(this.source);
@@ -191,8 +231,33 @@ public class CFFParser {
         return offsets;
     }
 
-    static byte[][] ReadIndexData(IDataInput input) {
-        var offsets = ReadIndexDataOffsets(input);
+    byte[][] ReadIndexDataAt(IDataInput input, int position) {
+        if (!this.indexes.TryGetValue(position, out var data)) {
+            input.Position = position;
+            var offsets = ReadIndexDataOffsets(input);
+            if (offsets.Length > 0) {
+                Count(
+                    ref this.indexBytesLeft,
+                    (long)input.Position - position + offsets[offsets.Length - 1] - offsets[0]
+                );
+            }
+            data = ReadIndexData(input, offsets);
+            this.indexes[position] = data;
+        }
+        return data;
+    }
+
+    static void Count(ref long bytesLeft, long bytes) {
+        bytesLeft -= Math.Max(0, bytes);
+        if (bytesLeft < 0) {
+            throw new IOException("Data of the CFF font overlaps too much");
+        }
+    }
+
+    static byte[][] ReadIndexData(IDataInput input) =>
+        ReadIndexData(input, ReadIndexDataOffsets(input));
+
+    static byte[][] ReadIndexData(IDataInput input, int[] offsets) {
         if (offsets.Length == 0) {
             return new byte[0][];
         }
@@ -441,8 +506,7 @@ public class CFFParser {
             throw new IOException("CharStrings is missing or empty");
         }
         var charStringsOffset = JavaCompat.NumberIntValue(charStringsEntry.GetNumber(0));
-        input.Position = charStringsOffset;
-        var charStringsIndex = ReadIndexData(input);
+        var charStringsIndex = ReadIndexDataAt(input, charStringsOffset);
         var charsetEntry = topDict.GetEntry("charset");
         ICFFCharset charset;
         if (charsetEntry != null && charsetEntry.HasOperands) {
@@ -550,8 +614,7 @@ public class CFFParser {
             throw new IOException("FDArray is missing for a CIDKeyed Font.");
         }
         var fontDictOffset = JavaCompat.NumberIntValue(fdArrayEntry.GetNumber(0));
-        input.Position = fontDictOffset;
-        var fdIndex = ReadIndexData(input);
+        var fdIndex = ReadIndexDataAt(input, fontDictOffset);
         if (fdIndex.Length == 0) {
             throw new IOException("Font dict index is missing for a CIDKeyed Font");
         }
@@ -574,15 +637,8 @@ public class CFFParser {
             }
             var privateOffset = JavaCompat.NumberIntValue(privateEntry.GetNumber(1));
             var privateSize = JavaCompat.NumberIntValue(privateEntry.GetNumber(0));
-            var privateDict = ReadDictData(input, privateOffset, privateSize);
             privateDictPopulated = true;
-            var privDict = ReadPrivateDict(privateDict);
-            privateDictionaries.Add(privDict);
-            var localSubrOffset = privateDict.GetNumber("Subrs", 0);
-            if (localSubrOffset is int && JavaCompat.UnboxObject<int>((int)localSubrOffset) > 0) {
-                input.Position = privateOffset + JavaCompat.UnboxObject<int>((int)localSubrOffset);
-                privDict["Subrs"] = ReadIndexData(input);
-            }
+            privateDictionaries.Add(ReadPrivateDictAt(input, privateOffset, privateSize));
         }
         if (!privateDictPopulated) {
             throw new IOException("Font DICT invalid without \"Private\" entry");
@@ -597,6 +653,23 @@ public class CFFParser {
         font.SetFontDict(fontDictionaries);
         font.SetPrivDict(privateDictionaries);
         font.FdSelect = fdSelect;
+    }
+
+    IDictionary<string, object> ReadPrivateDictAt(IDataInput input, int offset, int size) {
+        if (!this.privateDicts.TryGetValue((offset, size), out var privDict)) {
+            Count(ref this.privateDictBytesLeft, size);
+            var privateDict = ReadDictData(input, offset, size);
+            privDict = ReadPrivateDict(privateDict);
+            var localSubrOffset = privateDict.GetNumber("Subrs", 0);
+            if (localSubrOffset is int && JavaCompat.UnboxObject<int>((int)localSubrOffset) > 0) {
+                privDict["Subrs"] = ReadIndexDataAt(
+                    input,
+                    offset + JavaCompat.UnboxObject<int>((int)localSubrOffset)
+                );
+            }
+            this.privateDicts[(offset, size)] = privDict;
+        }
+        return privDict;
     }
 
     IDictionary<string, object> ReadPrivateDict(DictData privateDict) {
@@ -652,14 +725,8 @@ public class CFFParser {
         }
         var privateOffset = JavaCompat.NumberIntValue(privateEntry.GetNumber(1));
         var privateSize = JavaCompat.NumberIntValue(privateEntry.GetNumber(0));
-        var privateDict = ReadDictData(input, privateOffset, privateSize);
-        var privDict = ReadPrivateDict(privateDict);
+        var privDict = ReadPrivateDictAt(input, privateOffset, privateSize);
         JavaCompat.ForEach(privDict, font.AddToPrivateDict);
-        var localSubrOffset = privateDict.GetNumber("Subrs", 0);
-        if (localSubrOffset is int && JavaCompat.UnboxObject<int>((int)localSubrOffset) > 0) {
-            input.Position = privateOffset + JavaCompat.UnboxObject<int>((int)localSubrOffset);
-            font.AddToPrivateDict("Subrs", ReadIndexData(input));
-        }
     }
 
     string ReadString(int index) {

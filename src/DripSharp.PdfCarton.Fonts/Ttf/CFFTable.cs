@@ -21,7 +21,7 @@ public class CFFTable : TTFTable {
     internal override void Read(TrueTypeFont ttf, TTFDataStream data) {
         var bytes = data.Read((int)Length);
         var parser = new CFFParser();
-        this.cffFont = parser.Parse(bytes, new CFFBytesource(ttf))[0];
+        this.cffFont = parser.ParseFirst(bytes, new CFFBytesource(ttf));
         base.initialized = true;
     }
 

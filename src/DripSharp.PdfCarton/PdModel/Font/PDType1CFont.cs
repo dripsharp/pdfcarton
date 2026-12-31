@@ -59,7 +59,7 @@ public class PDType1CFont : PDSimpleFont, IPDVectorFont {
                             LOG.LogError("Invalid data for embedded Type1C font {Name}", Name);
                         } else {
                             var cffParser = new CFFParser();
-                            var parsedCffFont = cffParser.Parse(randomAccessRead)[0];
+                            var parsedCffFont = cffParser.ParseFirst(randomAccessRead);
                             if (parsedCffFont is CFFType1Font) {
                                 cffEmbedded = (CFFType1Font)parsedCffFont;
                             } else {

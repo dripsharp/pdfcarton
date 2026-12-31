@@ -67,7 +67,7 @@ public class PDCIDFontType0 : PDCIDFont {
                             fontIsDamaged = true;
                         } else {
                             var cffParser = new CFFParser();
-                            cffFont = cffParser.Parse(randomAccessRead)[0];
+                            cffFont = cffParser.ParseFirst(randomAccessRead);
                         }
                     }
                 } catch (IOException e) {

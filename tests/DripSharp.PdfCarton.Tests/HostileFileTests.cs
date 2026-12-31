@@ -1099,6 +1099,252 @@ public sealed class HostileFileTests : IDisposable {
             Stream($"/Length1 {font.Length}", font)
         );
 
+    // The fonts, or the font dictionaries of a CID font, name the same data of 1 MB, or data that overlaps.
+    [Theory]
+    [InlineData("fonts", 400)]
+    [InlineData("font dictionaries", 400)]
+    [InlineData("private dictionaries", 400)]
+    [InlineData("large private dictionary", 20)]
+    public void CffDataThatIsSharedStaysWithinMemory(string shared, int count) {
+        var normal = CffPage(shared, 1);
+        var pdf = CffPage(shared, count);
+
+        Within(
+            Seconds,
+            () => {
+                Extract(normal);
+                var usual = Allocated(() => Extract(normal));
+                var allocated = Allocated(() => Extract(pdf));
+                Assert.InRange(allocated, 0, usual + (8L << 20));
+
+                using var document = Load(pdf);
+                var font = document.GetPage(0).Resources.GetFont(COSName.GetPDFName("F"));
+                Assert.True(font.IsEmbedded);
+                Assert.False(font.IsDamaged);
+                // The glyph is a square, drawn by a subroutine.
+                using var page = new PDFRenderer(document).RenderImage(0).ToSKBitmap();
+                Assert.Equal(SKColors.Black, page.GetPixel(20, 45));
+            }
+        );
+    }
+
+    [Theory]
+    [InlineData("overlapping subroutines", 400)]
+    [InlineData("overlapping private dictionaries", 20)]
+    public void CffDataThatOverlapsTooMuchIsRefused(string overlapping, int count) {
+        var bytes = SharedCff(overlapping, count);
+
+        Within(
+            Seconds,
+            () => {
+                var allocated = Allocated(() => Assert.Throws<IOException>(() =>
+                    new CFFParser().ParseFirst(new RandomAccessReadBuffer(bytes))
+                ));
+                Assert.InRange(allocated, 0, 400L << 20);
+
+                // The text does not need the glyphs.
+                Extract(CffPage(overlapping, count));
+            }
+        );
+    }
+
+    [Fact]
+    public void AllFontsOfACffFileShareTheirData() {
+        const int count = 400;
+        var bytes = SharedCff("fonts", count);
+        IList<CFFFont> fonts = [];
+
+        var allocated =
+            Allocated(() => fonts = new CFFParser().Parse(new RandomAccessReadBuffer(bytes)));
+
+        Assert.InRange(allocated, 0, 32L << 20);
+        Assert.Equal(count, fonts.Count);
+        Assert.All(
+            fonts,
+            font => {
+                Assert.Same(fonts[0].CharStringBytes[0], font.CharStringBytes[0]);
+                Assert.Equal(fonts[0].GetPath("A").SegmentCount, font.GetPath("A").SegmentCount);
+            }
+        );
+    }
+
+    static void Extract(byte[] pdf) {
+        using var document = Load(pdf);
+        Assert.Equal("A", new PDFTextStripper().GetText(document).Trim());
+    }
+
+    static byte[] CffPage(string attack, int count) {
+        var simple = attack == "fonts";
+        const string descriptor = "/FontDescriptor 5 0 R";
+        return Page(
+            $"BT /F 40 Tf 10 50 Td <{(simple ? "41" : "0000")}> Tj ET",
+            "/Font<</F 4 0 R>>",
+            Bytes(
+                "<</Type/Font/BaseFont/X"
+                    + (simple
+                            ? $"/Subtype/Type1/FirstChar 65/LastChar 65/Widths[1000]{descriptor}>>"
+                            : "/Subtype/Type0/Encoding/Identity-H/ToUnicode 7 0 R/DescendantFonts[<</Type/Font"
+                                + "/Subtype/CIDFontType0/BaseFont/X/CIDSystemInfo<</Registry(Adobe)"
+                                + $"/Ordering(Identity)/Supplement 0>>{descriptor}>>]>>"
+                    )
+            ),
+            Bytes("<</Type/FontDescriptor/FontName/X/Flags 32/FontFile3 6 0 R>>"),
+            Stream($"/Subtype/{(simple ? "Type1C" : "CIDFontType0C")}", SharedCff(attack, count)),
+            Stream(
+                "",
+                Bytes("1 begincodespacerange <0000> <ffff> endcodespacerange 1 beginbfchar <0000> <0041> endbfchar")
+            )
+        );
+    }
+
+    /// <summary>
+    /// A CFF file with this many fonts, or one CID font with this many font dictionaries. They share a
+    /// glyph and a subroutine that draws it, each in an INDEX with 1 MB more, unless the attack says otherwise.
+    /// </summary>
+    static byte[] SharedCff(string attack, int count) {
+        const int size = 1 << 20;
+        const int privateLength = 6;
+        const int headerLength = 11;
+        var simple = attack == "fonts";
+        var fonts = simple ? count : 1;
+        byte[] start = [1, 0, 4, 4, .. Index([.. Enumerable.Repeat("X"u8.ToArray(), fonts)])];
+        // The offsets always take five bytes, so the length does not depend on them.
+        var privates = start.Length + Index(Tops(0, 0, 0, 0)).Length + 4;
+        var overlappingSubrs = attack == "overlapping subroutines";
+        var largePrivate =
+            attack == "large private dictionary" || attack == "overlapping private dictionaries";
+        // Numbers for the operator BlueValues, and then the place of the subroutines.
+        byte[] privateDicts = largePrivate
+            ? [.. Enumerable.Repeat((byte)139, size), 6, .. Offset(size + 1 + privateLength), 19]
+            : [
+                .. Enumerable
+                    .Range(0, count)
+                    .SelectMany(i => (byte[])
+                            [
+                                .. Offset(
+                                    (count - i) * privateLength
+                                        + (overlappingSubrs ? i * headerLength : 0)
+                                ),
+                                19,
+                            ]
+                    ),
+            ];
+        var subrs = privates + privateDicts.Length;
+        // A square of 500 units, and return.
+        byte[] square = [
+            139,
+            139,
+            21,
+            28,
+            1,
+            244,
+            139,
+            5,
+            139,
+            28,
+            1,
+            244,
+            5,
+            28,
+            254,
+            12,
+            139,
+            5,
+            11,
+        ];
+        byte[] subrData = overlappingSubrs
+            ? [
+                .. Enumerable
+                    .Range(0, count)
+                    .SelectMany(i => (byte[])
+                            [
+                                .. Words(1),
+                                4,
+                                .. Words(0, 1),
+                                .. Number(1 + (count - 1 - i) * headerLength + size),
+                            ]
+                    ),
+                .. new byte[size],
+            ]
+            : Index(square, new byte[size]);
+        var charStrings = subrs + subrData.Length;
+        // Calls the first subroutine and ends the glyph.
+        var glyphs = Index([32, 10, 14], new byte[size]);
+        var fdSelect = charStrings + glyphs.Length;
+        byte[] select = [3, .. Words(1, 0), 0, .. Words(2)];
+        var fdArray = fdSelect + select.Length;
+        var dicts = Enumerable
+            .Range(0, count)
+            .Select(i => attack switch {
+                    "private dictionaries" or "overlapping subroutines" => Private(
+                        privateLength,
+                        privates + i * privateLength
+                    ),
+                    "overlapping private dictionaries" => Private(
+                        privateDicts.Length - privateLength - i,
+                        privates + i
+                    ),
+                    "large private dictionary" => Private(privateDicts.Length, privates),
+                    _ => Private(privateLength, privates),
+                }
+            )
+            .ToArray();
+        return [
+            .. start,
+            .. Index(Tops(privates, charStrings, fdSelect, fdArray)),
+            0,
+            0, // no strings
+            0,
+            0, // no global subroutines
+            .. privateDicts,
+            .. subrData,
+            .. glyphs,
+            .. select,
+            .. Index(dicts),
+        ];
+
+        byte[][] Tops(int privates, int charStrings, int fdSelect, int fdArray) => [
+            .. Enumerable.Repeat<byte[]>(
+                simple
+                    ? [.. Offset(charStrings), 17, .. Private(privateLength, privates)]
+                    : [
+                        // ROS with two standard strings
+                        .. (byte[])[140, 140, 139, 12, 30],
+                        .. Offset(charStrings),
+                        17,
+                        .. Offset(fdSelect),
+                        12,
+                        37,
+                        .. Offset(fdArray),
+                        12,
+                        36,
+                    ],
+                fonts
+            ),
+        ];
+
+        static byte[] Private(int length, int position) => [
+            .. Offset(length),
+            .. Offset(position),
+            18,
+        ];
+
+        static byte[] Offset(int value) => [29, .. Number(value)];
+
+        static byte[] Number(int value) => Words(value >> 16, value);
+
+        static byte[] Index(params byte[][] items) {
+            var offset = 1;
+            return [
+                .. Words(items.Length),
+                4,
+                .. Number(offset),
+                .. items.SelectMany(item => Number(offset += item.Length)),
+                .. items.SelectMany(item => item),
+            ];
+        }
+    }
+
     // The page leads to these, so they are copied along with it.
     [Theory]
     [InlineData("objects used twice")]
