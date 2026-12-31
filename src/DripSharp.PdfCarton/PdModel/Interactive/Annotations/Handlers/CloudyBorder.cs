@@ -751,7 +751,7 @@ class CloudyBorder {
     }
 
     // The border is then drawn without the cloud. Throwing would leave a half-made appearance
-    // in the document, since the handlers catch every IOException.
+    // in the document, since the handlers catch an IOException.
     static bool IsOverLimit(double curls) {
         if (curls <= MaxCurls) {
             return false;

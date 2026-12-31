@@ -171,7 +171,7 @@ public class PDPage : IPDContentStream, ICOSObjectable {
         if (contentStream != null) {
             try {
                 return contentStream.CreateView();
-            } catch (IOException e) {
+            } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
                 LOG.LogWarning(e, "skipped malformed content stream");
                 return new RandomAccessReadBuffer(DELIMITER);
             }
@@ -209,7 +209,7 @@ public class PDPage : IPDContentStream, ICOSObjectable {
                     // The rest can be the same stream, thousands of times: do not decode it.
                     LOG.LogWarning(e, "Page contents cut off");
                     break;
-                } catch (IOException e) {
+                } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
                     LOG.LogWarning(e, "malformed substream of content stream skipped");
                 }
             }
@@ -458,7 +458,7 @@ public class PDPage : IPDContentStream, ICOSObjectable {
                 if (annotationFilter(createdAnnotation)) {
                     actuals.Add(createdAnnotation);
                 }
-            } catch (IOException ex) {
+            } catch (IOException ex) when (ExceptionFilters.CanHandle(ex)) {
                 LOG.LogError(ex, "{Message}", ex.Message);
             }
         }

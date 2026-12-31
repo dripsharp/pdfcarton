@@ -239,7 +239,7 @@ public class PDFreeTextAppearanceHandler : PDAbstractAppearanceHandler {
                     annotation.GetNormalAppearanceStream().BBox = Rectangle;
                 }
             }
-        } catch (IOException ex) {
+        } catch (IOException ex) when (ExceptionFilters.CanHandle(ex)) {
             LOG.LogError("{Ex}", ex);
         }
     }
@@ -288,7 +288,7 @@ public class PDFreeTextAppearanceHandler : PDAbstractAppearanceHandler {
                         break;
                 }
             }
-        } catch (IOException ex) {
+        } catch (IOException ex) when (ExceptionFilters.CanHandle(ex)) {
             LOG.LogWarning(ex, "Problem parsing /DA, will use default black");
         }
         return strokingColor;
@@ -333,7 +333,7 @@ public class PDFreeTextAppearanceHandler : PDAbstractAppearanceHandler {
                     this.fontSize = ((COSNumber)@base).FloatValue;
                 }
             }
-        } catch (IOException ex) {
+        } catch (IOException ex) when (ExceptionFilters.CanHandle(ex)) {
             LOG.LogWarning(ex, "Problem parsing /DA, will use default 'Helv 10'");
         }
     }

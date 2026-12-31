@@ -209,7 +209,7 @@ public class COSParser : BaseParser, ICOSParser {
             } else {
                 rebuildTrailer = IsLenient;
             }
-        } catch (IOException) {
+        } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
             if (IsLenient) {
                 rebuildTrailer = true;
             } else {
@@ -287,7 +287,7 @@ public class COSParser : BaseParser, ICOSParser {
                         try {
                             ParseXrefObjStream(prev, false);
                             base.Document.SetHasHybridXRef();
-                        } catch (IOException ex) {
+                        } catch (IOException ex) when (ExceptionFilters.CanHandle(ex)) {
                             if (this.isLenient) {
                                 LOG.LogError(
                                     ex,

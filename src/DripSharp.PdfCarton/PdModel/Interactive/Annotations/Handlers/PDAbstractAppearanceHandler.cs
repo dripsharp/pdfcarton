@@ -328,9 +328,19 @@ public abstract class PDAbstractAppearanceHandler : IPDAppearanceHandler {
     }
 
     public virtual void GenerateAppearanceStreams() {
-        GenerateNormalAppearance();
-        GenerateRolloverAppearance();
-        GenerateDownAppearance();
+        using var backup = new AppearanceBackup(this.annotation.COSObject);
+        try {
+            GenerateNormalAppearance();
+            GenerateRolloverAppearance();
+            GenerateDownAppearance();
+            // A font does without what the page had no time for, and has other widths then.
+            if (PageBudget.IsExceeded) {
+                PageBudget.Check();
+            }
+        } catch (Exception e) when (!ExceptionFilters.CanHandle(e)) {
+            backup.Restore();
+            throw;
+        }
     }
 
     public abstract void GenerateDownAppearance();

@@ -276,7 +276,7 @@ public class BruteForceParser : COSParser {
                         xrefOffset[objKey] = -stmObjNumber;
                     }
                 }
-            } catch (IOException exception) {
+            } catch (IOException exception) when (ExceptionFilters.CanHandle(exception)) {
                 LOG.LogDebug(
                     exception,
                     "Skipped corrupt stream: ({StmObjNumber} 0 at offset {Offset}",

@@ -54,7 +54,7 @@ public class PDSquareAppearanceHandler : PDAbstractAppearanceHandler {
                 }
                 contentStream.DrawShape(lineWidth, hasStroke, hasBackground);
             }
-        } catch (IOException e) {
+        } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
             LOG.LogError("{E}", e);
         }
     }

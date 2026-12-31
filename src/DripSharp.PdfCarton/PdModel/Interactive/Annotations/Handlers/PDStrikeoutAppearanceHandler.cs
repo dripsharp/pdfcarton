@@ -97,7 +97,7 @@ public class PDStrikeoutAppearanceHandler : PDAbstractAppearanceHandler {
                 }
                 cs.Stroke();
             }
-        } catch (IOException ex) {
+        } catch (IOException ex) when (ExceptionFilters.CanHandle(ex)) {
             LOG.LogError("{Ex}", ex);
         }
     }

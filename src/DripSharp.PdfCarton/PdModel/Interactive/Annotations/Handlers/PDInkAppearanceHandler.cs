@@ -76,7 +76,7 @@ public class PDInkAppearanceHandler : PDAbstractAppearanceHandler {
                     cs.Stroke();
                 }
             }
-        } catch (IOException ex) {
+        } catch (IOException ex) when (ExceptionFilters.CanHandle(ex)) {
             LOG.LogError("{Ex}", ex);
         }
     }

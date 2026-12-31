@@ -83,7 +83,7 @@ public class PDLinkAppearanceHandler : PDAbstractAppearanceHandler {
                 }
                 contentStream.DrawShape(lineWidth, hasStroke, false);
             }
-        } catch (IOException e) {
+        } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
             LOG.LogError("{E}", e);
         }
     }

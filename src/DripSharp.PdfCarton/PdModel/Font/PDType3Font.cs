@@ -219,7 +219,7 @@ public class PDType3Font : PDSimpleFont {
                             rect.LowerLeftY = Math.Min(rect.LowerLeftY, glyphBBox.LowerLeftY);
                             rect.UpperRightX = Math.Max(rect.UpperRightX, glyphBBox.UpperRightX);
                             rect.UpperRightY = Math.Max(rect.UpperRightY, glyphBBox.UpperRightY);
-                        } catch (IOException ex) {
+                        } catch (IOException ex) when (ExceptionFilters.CanHandle(ex)) {
                             LOG.LogDebug(
                                 ex,
                                 "error getting the glyph bounding box - font bounding box will be used"

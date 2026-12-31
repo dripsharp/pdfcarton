@@ -117,6 +117,16 @@ public class COSStream : COSDictionary, IDisposable {
         return copy;
     }
 
+    /// <summary>
+    /// Replaces the data that was written to this stream, and returns it. Without any, the stream has
+    /// that of the file, if it is from one. The entries stay the same.
+    /// </summary>
+    internal IRandomAccess ExchangeBuffer(IRandomAccess buffer) {
+        var old = this.randomAccess;
+        this.randomAccess = buffer;
+        return old;
+    }
+
     IRandomAccessStreamCache StreamCache {
         get {
             if (this.streamCache == null) {
@@ -322,7 +332,7 @@ public class COSStream : COSDictionary, IDisposable {
                 var @string = new COSString(array);
                 return @string.String;
             }
-        } catch (IOException e) {
+        } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
             LOG.LogDebug(
                 e,
                 "An exception occurred trying to get the content - returning empty string instead"

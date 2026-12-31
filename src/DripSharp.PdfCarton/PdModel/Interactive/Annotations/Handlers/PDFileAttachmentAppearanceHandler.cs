@@ -52,7 +52,7 @@ public class PDFileAttachmentAppearanceHandler : PDAbstractAppearanceHandler {
                         break;
                 }
             }
-        } catch (IOException e) {
+        } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
             LOG.LogError("{E}", e);
         }
     }

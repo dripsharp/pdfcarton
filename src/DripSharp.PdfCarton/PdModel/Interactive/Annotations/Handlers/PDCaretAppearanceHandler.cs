@@ -58,7 +58,7 @@ public class PDCaretAppearanceHandler : PDAbstractAppearanceHandler {
                 contentStream.ClosePath();
                 contentStream.Fill();
             }
-        } catch (IOException e) {
+        } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
             LOG.LogError("{E}", e);
         }
     }

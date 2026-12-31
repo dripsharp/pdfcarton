@@ -261,7 +261,7 @@ public class PDFunctionType0 : PDFunction {
                     "The function has fewer sample values than its size needs; the others are 0."
                 );
             }
-        } catch (IOException exception) {
+        } catch (IOException exception) when (ExceptionFilters.CanHandle(exception)) {
             LOG.LogError(
                 exception,
                 "IOException while reading the sample values of this function."

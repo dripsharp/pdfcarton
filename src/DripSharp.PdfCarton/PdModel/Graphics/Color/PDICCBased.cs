@@ -97,7 +97,7 @@ public sealed class PDICCBased : PDCIEBasedColorSpace {
             try {
                 FallbackToAlternateColorSpace((Exception)null);
                 return;
-            } catch (IOException e) {
+            } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
                 LOG.LogWarning("Error initializing alternate color space: {Message}", e.Message);
             }
         }

@@ -50,15 +50,22 @@ public class AcroFormOrphanWidgetsProcessor : AbstractProcessor {
                     nonTerminalFieldsMap,
                     seen
                 );
-            } catch (IOException ioe) {
+            } catch (IOException ioe) when (ExceptionFilters.CanHandle(ioe)) {
                 LOG.LogDebug("couldn't read annotations for page {Message}", ioe.Message);
             }
         }
+        var previousFields = acroForm.COSObject.GetItem(COSName.Fields);
         acroForm.Fields = fields;
-        foreach (var field in acroForm.FieldTree) {
-            if (field is PDVariableText) {
-                EnsureFontResources(resources, (PDVariableText)field);
+        try {
+            foreach (var field in acroForm.FieldTree) {
+                if (field is PDVariableText) {
+                    EnsureFontResources(resources, (PDVariableText)field);
+                }
             }
+        } catch (PageLimitException) {
+            // The next call tries again, but not if the form has fields.
+            acroForm.COSObject.SetItem(COSName.Fields, previousFields);
+            throw;
         }
     }
 
@@ -117,7 +124,7 @@ public class AcroFormOrphanWidgetsProcessor : AbstractProcessor {
                                 );
                             }
                         }
-                    } catch (IOException) {
+                    } catch (IOException e) when (ExceptionFilters.CanHandle(e)) {
                         LOG.LogDebug(
                             "unable to add font to AcroForm for font name {FontNameValue}",
                             fontName.Value
@@ -199,7 +206,7 @@ public class AcroFormOrphanWidgetsProcessor : AbstractProcessor {
                         }
                     }
                 }
-            } catch (IOException ioe) {
+            } catch (IOException ioe) when (ExceptionFilters.CanHandle(ioe)) {
                 LOG.LogDebug(
                     "unable to handle font resources for field {FullyQualifiedName}: {Message}",
                     field.FullyQualifiedName,
