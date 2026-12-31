@@ -4890,12 +4890,19 @@ public sealed class NameLifetimeTests {
         var pdf = File(count, inContent);
         var start = Heap();
 
-        var open = Read(pdf, count, inContent);
+        var (open, openNames) = Read(pdf, count, inContent);
 
-        var kept = Heap() - start;
-        Assert.True(kept < 4 << 20, $"{kept:N0} bytes were kept");
+        // The heap at the start can hold buffers of the shared array pool, which go at any later
+        // collection. They could hide names that are kept, so those are counted too.
+        var end = Heap();
+        var keptNames = LiveNames();
+        Assert.True(keptNames <= 1024, $"{keptNames:N0} names were kept");
+        Assert.True(end - start < 4 << 20, $"{end - start:N0} bytes were kept");
         // The names were there: those of a content stream only one at a time.
-        Assert.True(inContent || open - start > 100 << 20, $"{open - start:N0} bytes were used");
+        if (!inContent) {
+            Assert.Equal(count, openNames);
+            Assert.True(open - end > 100 << 20, $"{open - end:N0} bytes were freed");
+        }
         GC.KeepAlive(pdf);
     }
 
@@ -4969,23 +4976,61 @@ public sealed class NameLifetimeTests {
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    static long Read(byte[] pdf, int count, bool inContent) {
+    static (long Heap, int Names) Read(byte[] pdf, int count, bool inContent) {
         using var document = Loader.LoadPDF(pdf);
         if (inContent) {
             Assert.Equal("", new PDFTextStripper().GetText(document).Trim());
-            return 0;
+            return default;
         }
         var names = document.DocumentCatalog.COSObject.GetCOSArray(COSName.GetPDFName("Names"));
         Assert.Equal(count, names.Count);
-        return Heap();
+        var heap = Heap();
+        var live = LiveNames();
+        GC.KeepAlive(names);
+        return (heap, live);
     }
 
+    /// <summary>How many of the names that <see cref="File"/> writes are not collected.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static int LiveNames() {
+        var tables = (WeakNames[])
+            typeof(COSName)
+                .GetField("fileNames", BindingFlags.Static | BindingFlags.NonPublic)!
+                .GetValue(null)!;
+        var live = 0;
+        foreach (var table in tables) {
+            // A finalizer can free handles at any time, under this lock.
+            lock (typeof(WeakNames).GetField("gate", Fields)!.GetValue(table)!) {
+                var slots = (Array)typeof(WeakNames).GetField("slots", Fields)!.GetValue(table)!;
+                var handle = slots.GetType().GetElementType()!.GetField("Name", Fields)!;
+                foreach (var slot in slots) {
+                    var name = (GCHandle)handle.GetValue(slot)!;
+                    if (name.IsAllocated
+                        && name.Target is COSName known
+                        && known.Value.StartsWith("Kept", StringComparison.Ordinal)
+                    ) {
+                        live++;
+                    }
+                }
+            }
+        }
+        return live;
+    }
+
+    // Long strings are not interpolated here, nor joined from a sequence: the buffers for that
+    // would stay in the shared array pool.
     static byte[] File(int count, bool inContent) {
-        var names = string.Concat(Enumerable.Range(0, count).Select(number => $"/Kept{number:x} "));
+        var text = new StringBuilder();
+        for (var number = 0; number < count; number++) {
+            text.Append("/Kept")
+                .Append(number.ToString("x", CultureInfo.InvariantCulture))
+                .Append(' ');
+        }
+        var names = text.ToString();
         return inContent
-            ? Pdf("/MediaBox[0 0 100 100]", "4 0 R", Stream("", Bytes($"{names}n")))
+            ? Pdf("/MediaBox[0 0 100 100]", "4 0 R", Stream("", Bytes(names + "n")))
             : HostileFileTests.Numbered([
-                Bytes($"<</Type/Catalog/Pages 2 0 R/Names[{names}]>>"),
+                Bytes("<</Type/Catalog/Pages 2 0 R/Names[" + names + "]>>"),
                 Bytes("<</Type/Pages/Kids[]/Count 0>>"),
             ]);
     }
