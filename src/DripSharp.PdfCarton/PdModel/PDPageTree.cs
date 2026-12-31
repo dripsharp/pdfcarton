@@ -321,6 +321,37 @@ public class PDPageTree : IEnumerable<PDPage>, ICOSObjectable {
 
     public virtual int Count => this.root.GetInt(COSName.Count, 0);
 
+    /// <summary>
+    /// The count, or the number of pages that exist if a damaged file claims more than those.
+    /// </summary>
+    /// <remarks>
+    /// This reads the page tree, up to as many pages as the count. The same kids are counted once, however
+    /// often the tree has them, so there are never more pages than entries in the arrays of the file.
+    /// </remarks>
+    internal int CountExistingPages() {
+        var claimed = Count;
+        var pages = 0;
+        var seen = new HashSet<COSArray>();
+        var nodes = new Stack<COSDictionary>();
+        nodes.Push(this.root);
+        while (nodes.Count > 0 && pages < claimed) {
+            var kids = nodes.Pop().GetCOSArray(COSName.Kids);
+            if (kids == null || !seen.Add(kids)) {
+                continue;
+            }
+            for (var i = 0; i < kids.Count && pages < claimed; i++) {
+                var kid = kids.GetObject(i);
+                if (kid is COSDictionary node && IsPageTreeNode(node)) {
+                    nodes.Push(node);
+                } else if (kid is null or COSDictionary) {
+                    // A missing page is an empty one, see GetKids.
+                    pages++;
+                }
+            }
+        }
+        return pages;
+    }
+
     public virtual COSDictionary COSObject => this.root;
 
     public virtual void Remove(int index) {

@@ -89,8 +89,9 @@ public class PDPageLabels : ICOSObjectable {
         }
     }
 
+    /// <summary>The index of the last page with each label, for the pages that exist.</summary>
     public virtual IDictionary<string, int> GetPageIndicesByLabels() {
-        var numberOfPages = this.doc.NumberOfPages;
+        var numberOfPages = this.doc.DocumentCatalog.Pages.CountExistingPages();
         IDictionary<string, int> labelMap = JavaCompat.NewJavaDictionary<string, int>();
         ComputeLabels(
             (pageIndex, label) => JavaCompat.MapPut(labelMap, label, pageIndex),
@@ -99,8 +100,12 @@ public class PDPageLabels : ICOSObjectable {
         return labelMap;
     }
 
+    /// <summary>
+    /// The label of each page. There are fewer than the document's NumberOfPages when a damaged file
+    /// claims more pages than it has.
+    /// </summary>
     public virtual string[] GetLabelsByPageIndices() {
-        var numberOfPages = this.doc.NumberOfPages;
+        var numberOfPages = this.doc.DocumentCatalog.Pages.CountExistingPages();
         var map = new string[numberOfPages];
         ComputeLabels(
             (pageIndex, label) => {
