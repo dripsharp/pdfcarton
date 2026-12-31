@@ -3597,6 +3597,85 @@ public sealed class HostileFileTests : IDisposable {
         );
     }
 
+    // Looking for the type of the field of an annotation followed its parents for ever.
+    [Theory]
+    [InlineData("/Subtype/Text/Parent 4 0 R", "null", true)]
+    [InlineData("/Subtype/Widget/Parent 4 0 R", "null", true)]
+    [InlineData("/Subtype/Widget/Parent 5 0 R", "<</Parent 4 0 R>>", true)]
+    [InlineData("/Subtype/Widget/Parent 5 0 R", "<</Parent 5 0 R>>", true)]
+    [InlineData("/Subtype/Widget/Parent 5 0 R", "<<>>", false)]
+    [InlineData("/Subtype/Widget/Parent 5 0 R", "<</FT/Tx/Parent 4 0 R>>", false)]
+    public void PreflightReportsAnAnnotationWhoseParentsAreACycle(
+        string annotation,
+        string parent,
+        bool cycle
+    ) {
+        // The appearance has an operator that does not exist, to show that it is still checked.
+        var pdf = Pdf(
+            "/MediaBox[0 0 100 100]/Resources<<>>/Annots[4 0 R]",
+            "7 0 R",
+            Bytes($"<</Type/Annot{annotation}/Rect[0 0 9 9]/F 4/Contents(x)/AP<</N 6 0 R>>>>"),
+            Bytes(parent),
+            Stream("/Type/XObject/Subtype/Form/BBox[0 0 9 9]/Resources<<>>", Bytes("wrong")),
+            Stream("", [])
+        );
+
+        Within(
+            Seconds,
+            () => {
+                using var input = new RandomAccessReadBuffer(pdf);
+                using var document = (PreflightDocument)new PreflightParser(input).Parse();
+                var result = document.Validate();
+                Assert.False(result.IsValid);
+                Assert.Equal(
+                    cycle ? 1 : 0,
+                    result.ErrorsList.Count(error => error.ErrorCode
+                            == PreflightConstants.ErrorSyntaxDictInvalid
+                        && error.Details.Contains("The Parent entries of an Annotation are a cycle")
+                    )
+                );
+                Assert.Contains(result.ErrorsList, error => error.Details.Contains("wrong"));
+            }
+        );
+    }
+
+    // The parents were followed again for each annotation, here 1.2 billion steps.
+    [Fact]
+    public void PreflightFollowsALongChainOfParentsOnce() {
+        const int annotations = 20_000;
+        const int parents = 60_000;
+        var pdf = Pdf(
+            $"/MediaBox[0 0 100 100]/Resources<<>>/Annots[{string.Concat(Enumerable.Repeat("6 0 R ", annotations))}]",
+            "4 0 R",
+            [
+                Stream("", []),
+                Stream("/Type/XObject/Subtype/Form/BBox[0 0 9 9]/Resources<<>>", []),
+                Bytes("<</Type/Annot/Subtype/Widget/Rect[0 0 9 9]/F 4/AP<</N 5 0 R>>/Parent 7 0 R>>"),
+                .. Enumerable
+                    .Range(8, parents - 1)
+                    .Select(next => Bytes($"<</Parent {next} 0 R>>")),
+                // A button, whose appearance must not be a stream.
+                Bytes("<</FT/Btn>>"),
+            ]
+        );
+
+        Within(
+            20,
+            () => {
+                using var input = new RandomAccessReadBuffer(pdf);
+                using var document = (PreflightDocument)new PreflightParser(input).Parse();
+                Assert.Equal(
+                    annotations,
+                    document
+                        .Validate()
+                        .ErrorsList.Count(error =>
+                            error.Details.Contains("The N Appearance of a Btn widget")
+                        )
+                );
+            }
+        );
+    }
+
     // Copying the page for each of these took 11 GB in all.
     [Theory]
     [InlineData(false)]

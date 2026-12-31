@@ -5,6 +5,7 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System.Collections.Generic;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.PdModel.Graphics.Form;
 using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
@@ -83,6 +84,7 @@ public abstract class AnnotationValidator {
     }
 
     protected internal virtual bool CheckAP() {
+        var isValid = true;
         var ap = this.PdAnnot.Appearance;
         if (ap != null) {
             var apDict = ap.COSObject;
@@ -106,7 +108,8 @@ public abstract class AnnotationValidator {
                 } else {
                     var apn = apDict.GetDictionaryObject(COSName.N);
                     var subtype = this.AnnotDictionary.GetCOSName(COSName.Subtype);
-                    var ft = FieldType;
+                    // Without a type, the rest of the appearance is still checked.
+                    isValid = FindFieldType(out var ft);
                     if (COSName.Widget.Equals(subtype) && COSName.Btn.Equals(ft)) {
                         if (apn is COSStream) {
                             this.Ctx.AddValidationError(
@@ -202,7 +205,7 @@ public abstract class AnnotationValidator {
                 return false;
             }
         }
-        return true;
+        return isValid;
     }
 
     protected internal virtual bool CheckActions() {
@@ -267,20 +270,39 @@ public abstract class AnnotationValidator {
         this.annotFact = fact;
     }
 
-    COSBase FieldType {
-        get {
-            var ft = this.AnnotDictionary.GetDictionaryObject(COSName.Ft);
-            var parent = this.AnnotDictionary;
-            while (ft == null) {
-                var parentBase = parent.GetDictionaryObject(COSName.Parent);
-                if (parentBase is COSDictionary) {
-                    parent = (COSDictionary)parentBase;
-                    ft = parent.GetDictionaryObject(COSName.Ft);
-                } else {
-                    break;
-                }
+    /// <summary>
+    /// Finds the type of the field, which can be in a parent. Returns false, after adding an
+    /// error, when the parents are a cycle.
+    /// </summary>
+    bool FindFieldType(out COSBase ft) {
+        var types = this.Ctx.FieldTypes;
+        var seen = new HashSet<COSDictionary>();
+        var node = this.AnnotDictionary;
+        var isCycle = false;
+        ft = null;
+        while (ft == null && node != null) {
+            if (types.TryGetValue(node, out var known)) {
+                (ft, isCycle) = known;
+                break;
             }
-            return ft;
+            if (!seen.Add(node)) {
+                isCycle = true;
+                break;
+            }
+            ft = node.GetDictionaryObject(COSName.Ft);
+            node = node.GetDictionaryObject(COSName.Parent) as COSDictionary;
         }
+        foreach (var dictionary in seen) {
+            types[dictionary] = (ft, isCycle);
+        }
+        if (isCycle) {
+            this.Ctx.AddValidationError(
+                new ValidationResult.ValidationError(
+                    PreflightConstants.ErrorSyntaxDictInvalid,
+                    "The Parent entries of an Annotation are a cycle"
+                )
+            );
+        }
+        return !isCycle;
     }
 }

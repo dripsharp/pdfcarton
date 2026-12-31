@@ -87,6 +87,13 @@ public class PreflightContext : IDisposable {
         IOUtils.CloseQuietly(this.document);
     }
 
+    /// <summary>
+    /// The field type of each annotation and parent that was looked at, or whether its parents are
+    /// a cycle. Annotations can share a long chain of parents, which is followed once.
+    /// </summary>
+    internal Dictionary<COSDictionary, (COSBase Type, bool IsCycle)> FieldTypes { get; } =
+        new Dictionary<COSDictionary, (COSBase Type, bool IsCycle)>();
+
     public virtual void AddValidationError(ValidationResult.ValidationError error) {
         var pfDoc = this.document;
         error.PageNumber = this.currentPageNumber;
