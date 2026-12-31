@@ -117,6 +117,28 @@ public abstract class PDTriangleBasedShadingType : PDShading {
         return dstMin + src * (dstMax - dstMin) / srcMax;
     }
 
+    void CheckVertexSize() {
+        if (this.bitsPerCoordinate <= 0
+            || this.numberOfColorComponents <= 0
+            || this.bitsPerColorComponent <= 0
+        ) {
+            throw new IOException(
+                "nothing to read, check bitsPerCoordinate, numberOfColorComponents and bitsPerColorComponent"
+            );
+        }
+    }
+
+    /// <summary>The size of a vertex without a flag. What is left of its last byte is not used.</summary>
+    internal long VertexBytes {
+        get {
+            CheckVertexSize();
+            return (2L * this.bitsPerCoordinate
+                    + (long)this.numberOfColorComponents * this.bitsPerColorComponent
+                    + 7
+                ) / 8;
+        }
+    }
+
     internal virtual Vertex ReadVertex(
         ImageInputStream input,
         long maxSrcCoord,
@@ -127,37 +149,36 @@ public abstract class PDTriangleBasedShadingType : PDShading {
         Matrix matrix,
         SKMatrix xform
     ) {
-        if (this.bitsPerCoordinate <= 0
-            || this.numberOfColorComponents <= 0
-            || this.bitsPerColorComponent <= 0
-        ) {
-            throw new IOException(
-                "nothing to read, check bitsPerCoordinate, numberOfColorComponents and bitsPerColorComponent"
-            );
-        }
+        CheckVertexSize();
         var colorComponentTab = new float[this.numberOfColorComponents];
         var x = input.ReadBits(this.bitsPerCoordinate);
         var y = input.ReadBits(this.bitsPerCoordinate);
         var dstX = Interpolate(x, maxSrcCoord, rangeX.Min, rangeX.Max);
         var dstY = Interpolate(y, maxSrcCoord, rangeY.Min, rangeY.Max);
-        LOG.LogDebug(
-            "coord: {Value}",
-            JavaCompat.JavaStringFormat("[%06X,%06X] -> [%f,%f]", x, y, dstX, dstY)
-        );
+        // Formatting takes longer than drawing a small triangle.
+        var isDebugEnabled = LOG.IsEnabled(LogLevel.Debug);
+        if (isDebugEnabled) {
+            LOG.LogDebug(
+                "coord: {Value}",
+                JavaCompat.JavaStringFormat("[%06X,%06X] -> [%f,%f]", x, y, dstX, dstY)
+            );
+        }
         var p = matrix.TransformPoint(dstX, dstY);
         DrawingHelpers.TransformPoint(xform, p, p);
         for (int n = 0; n < this.numberOfColorComponents; ++n) {
             var color = (int)input.ReadBits(this.bitsPerColorComponent);
             colorComponentTab[n] =
                 Interpolate(color, maxSrcColor, colRangeTab[n].Min, colRangeTab[n].Max);
-            LOG.LogDebug(
-                "color[{N}]: {Color}/{Value}-> color[{N2}]: {ColorComponentTab}",
-                n,
-                color,
-                JavaCompat.JavaStringFormat("%02x", color),
-                n,
-                colorComponentTab[n]
-            );
+            if (isDebugEnabled) {
+                LOG.LogDebug(
+                    "color[{N}]: {Color}/{Value}-> color[{N2}]: {ColorComponentTab}",
+                    n,
+                    color,
+                    JavaCompat.JavaStringFormat("%02x", color),
+                    n,
+                    colorComponentTab[n]
+                );
+            }
         }
         var bitOffset = input.BitOffset;
         if (bitOffset != 0) {
@@ -166,11 +187,15 @@ public abstract class PDTriangleBasedShadingType : PDShading {
         return new Vertex(p, colorComponentTab);
     }
 
-    internal abstract IList<ShadedTriangle> CollectTriangles(SKMatrix xform, Matrix matrix);
+    /// <summary>
+    /// Reads the triangles one at a time. Each takes about 300 bytes, for as little as one byte
+    /// of data, so a caller must not keep them.
+    /// </summary>
+    internal abstract IEnumerable<ShadedTriangle> ReadTriangles(SKMatrix xform, Matrix matrix);
 
     public override SKRect GetBounds(SKMatrix xform, Matrix matrix) {
         SKRect bounds = default;
-        foreach (var shadedTriangle in CollectTriangles(xform, matrix)) {
+        foreach (var shadedTriangle in ReadTriangles(xform, matrix)) {
             if (bounds == default) {
                 bounds = DrawingHelpers.Rectangle(
                     shadedTriangle.Corner[0].X,

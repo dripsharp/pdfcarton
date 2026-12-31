@@ -5,6 +5,7 @@
 // IMPORTANT: This mechanically translated derivative has been changed from the upstream source.
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
+using System;
 using System.Collections.Generic;
 using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Util;
@@ -14,7 +15,10 @@ using SkiaSharp;
 namespace DripSharp.PdfCarton.PdModel.Graphics.Shading;
 
 abstract class GouraudShadingContext : TriangleBasedShadingContext {
-    IList<ShadedTriangle> triangleList;
+    // Read as they are drawn, never kept.
+    IEnumerable<ShadedTriangle> triangles;
+
+    bool isDataEmpty = true;
 
     protected internal GouraudShadingContext(
         PDShading shading,
@@ -23,11 +27,11 @@ abstract class GouraudShadingContext : TriangleBasedShadingContext {
         Matrix matrix
     )
         : base(shading, colorModel, xform, matrix) {
-        this.triangleList = new List<ShadedTriangle>();
+        this.triangles = Array.Empty<ShadedTriangle>();
     }
 
-    internal void SetTriangleList(IList<ShadedTriangle> triangleList) {
-        this.triangleList = triangleList;
+    internal void SetTriangles(IEnumerable<ShadedTriangle> triangles) {
+        this.triangles = triangles;
     }
 
     protected internal override IDictionary<PixelPoint, int> CalcPixelTable(SKRectI deviceBounds) {
@@ -40,14 +44,21 @@ abstract class GouraudShadingContext : TriangleBasedShadingContext {
         for (int i = 0; i < deviceBounds.Width + 1; i++) {
             JavaCompat.Fill(array[i], initialValue);
         }
-        CalcPixelTable(this.triangleList, array, deviceBounds);
+        CalcPixelTable(DrawnTriangles(), array, deviceBounds);
         return array;
     }
 
+    IEnumerable<ShadedTriangle> DrawnTriangles() {
+        foreach (var triangle in this.triangles) {
+            this.isDataEmpty = false;
+            yield return triangle;
+        }
+    }
+
     public override void Dispose() {
-        this.triangleList = null;
+        this.triangles = null;
         base.Dispose();
     }
 
-    protected internal override bool IsDataEmpty => this.triangleList.Count == 0;
+    protected internal override bool IsDataEmpty => this.isDataEmpty;
 }

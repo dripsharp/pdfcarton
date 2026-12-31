@@ -42,13 +42,13 @@ abstract class TriangleBasedShadingContext : ShadingContext {
     protected internal abstract int[][] CalcPixelTableArray(SKRectI deviceBounds);
 
     protected internal virtual void CalcPixelTable(
-        IList<ShadedTriangle> triangleList,
+        IEnumerable<ShadedTriangle> triangleList,
         IDictionary<PixelPoint, int> map,
         SKRectI deviceBounds
     ) { }
 
     protected internal virtual int[][] CalcPixelTable(
-        IList<ShadedTriangle> triangleList,
+        IEnumerable<ShadedTriangle> triangleList,
         int[][] array,
         SKRectI deviceBounds
     ) {

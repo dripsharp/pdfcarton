@@ -1937,7 +1937,7 @@ public sealed class AttackFileTests {
     /// Like <see cref="PeakMemory" />, but without what is no longer used. How much of that the
     /// heap holds depends on earlier tests: the larger they made it, the later it is collected.
     /// </summary>
-    static long PeakLiveMemory(Action action) => Peak(
+    internal static long PeakLiveMemory(Action action) => Peak(
         () => {
             GC.Collect();
             // As of the collection, so without what became garbage after it.

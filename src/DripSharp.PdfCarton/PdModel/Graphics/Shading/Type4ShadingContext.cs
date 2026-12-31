@@ -29,7 +29,7 @@ class Type4ShadingContext : GouraudShadingContext {
         LOG.LogDebug("Type4ShadingContext");
         this.bitsPerFlag = shading.BitsPerFlag;
         LOG.LogDebug("bitsPerFlag: {BitsPerFlag}", this.bitsPerFlag);
-        SetTriangleList(shading.CollectTriangles(xform, matrix));
+        SetTriangles(shading.ReadTriangles(xform, matrix));
         CreatePixelTable(deviceBounds);
     }
 }

@@ -25,7 +25,7 @@ class Type5ShadingContext : GouraudShadingContext {
     )
         : base(shading, cm, xform, matrix) {
         LOG.LogDebug("Type5ShadingContext");
-        SetTriangleList(shading.CollectTriangles(xform, matrix));
+        SetTriangles(shading.ReadTriangles(xform, matrix));
         CreatePixelTable(deviceBounds);
     }
 }

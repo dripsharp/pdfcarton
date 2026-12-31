@@ -35,11 +35,11 @@ public class PDShadingType4 : PDTriangleBasedShadingType {
         return new Type4ShadingPaint(this, matrix);
     }
 
-    internal override IList<ShadedTriangle> CollectTriangles(SKMatrix xform, Matrix matrix) {
+    internal override IEnumerable<ShadedTriangle> ReadTriangles(SKMatrix xform, Matrix matrix) {
         var bitsPerFlag = BitsPerFlag;
         var dict = COSObject;
         if (dict is not COSStream) {
-            return Array.Empty<ShadedTriangle>();
+            yield break;
         }
         var rangeX = GetDecodeForParameter(0);
         var rangeY = GetDecodeForParameter(1);
@@ -48,7 +48,7 @@ public class PDShadingType4 : PDTriangleBasedShadingType {
             || JavaCompat.CompareFloat(rangeX.Min, rangeX.Max) == 0
             || JavaCompat.CompareFloat(rangeY.Min, rangeY.Max) == 0
         ) {
-            return Array.Empty<ShadedTriangle>();
+            yield break;
         }
         var colRange = new PDRange[NumberOfColorComponents];
         for (int i = 0; i < colRange.Length; ++i) {
@@ -57,7 +57,6 @@ public class PDShadingType4 : PDTriangleBasedShadingType {
                 throw new IOException("Range missing in shading /Decode entry");
             }
         }
-        IList<ShadedTriangle> list = new List<ShadedTriangle>();
         var maxSrcCoord = JavaCompat.NumberLongValue(Math.Pow(2, BitsPerCoordinate)) - 1;
         var maxSrcColor = JavaCompat.NumberLongValue(Math.Pow(2, BitsPerComponent)) - 1;
         using (Stream imageStream = ((COSStream)dict).CreateInputStream())
@@ -68,103 +67,78 @@ public class PDShadingType4 : PDTriangleBasedShadingType {
             } catch (EndOfStreamException ex) {
                 LOG.LogError("{Ex}", ex);
             }
-            bool eof = false;
-            while (!eof) {
+            Func<Vertex> readVertex = () =>
+                ReadVertex(
+                    mciis,
+                    maxSrcCoord,
+                    maxSrcColor,
+                    rangeX,
+                    rangeY,
+                    colRange,
+                    matrix,
+                    xform
+                );
+            Func<long> readFlag = () => mciis.ReadBits(bitsPerFlag);
+            ShadedTriangle triangle = null;
+            while (true) {
                 PageBudget.Check();
-                Vertex p0;
-                Vertex p1;
-                Vertex p2;
-                Point2D[] ps;
-                float[][] cs;
-                int lastIndex;
                 try {
-                    switch (flag) {
-                        case (byte)0:
-                            p0 = ReadVertex(
-                                mciis,
-                                maxSrcCoord,
-                                maxSrcColor,
-                                rangeX,
-                                rangeY,
-                                colRange,
-                                matrix,
-                                xform
-                            );
-                            flag = (byte)(mciis.ReadBits(bitsPerFlag) & 3);
-                            if (flag != 0) {
-                                LOG.LogError("bad triangle: {Flag}", (sbyte)flag);
-                            }
-                            p1 = ReadVertex(
-                                mciis,
-                                maxSrcCoord,
-                                maxSrcColor,
-                                rangeX,
-                                rangeY,
-                                colRange,
-                                matrix,
-                                xform
-                            );
-                            mciis.ReadBits(bitsPerFlag);
-                            if (flag != 0) {
-                                LOG.LogError("bad triangle: {Flag}", (sbyte)flag);
-                            }
-                            p2 = ReadVertex(
-                                mciis,
-                                maxSrcCoord,
-                                maxSrcColor,
-                                rangeX,
-                                rangeY,
-                                colRange,
-                                matrix,
-                                xform
-                            );
-                            ps = new Point2D[] { p0.point, p1.point, p2.point };
-                            cs = new float[][] { p0.color, p1.color, p2.color };
-                            list.Add(new ShadedTriangle(ps, cs));
-                            flag = (byte)(mciis.ReadBits(bitsPerFlag) & 3);
-                            break;
-                        case (byte)1:
-                        case (byte)2:
-                            lastIndex = list.Count - 1;
-                            if (lastIndex < 0) {
-                                LOG.LogError("broken data stream: {List}, aborting", list.Count);
-                                eof = true;
-                            } else {
-                                var preTri = list[lastIndex];
-                                p2 = ReadVertex(
-                                    mciis,
-                                    maxSrcCoord,
-                                    maxSrcColor,
-                                    rangeX,
-                                    rangeY,
-                                    colRange,
-                                    matrix,
-                                    xform
-                                );
-                                ps = new Point2D[] {
-                                    flag == 1 ? preTri.Corner[1] : preTri.Corner[0],
-                                    preTri.Corner[2],
-                                    p2.point,
-                                };
-                                cs = new float[][] {
-                                    flag == 1 ? preTri.Color[1] : preTri.Color[0],
-                                    preTri.Color[2],
-                                    p2.color,
-                                };
-                                list.Add(new ShadedTriangle(ps, cs));
-                                flag = (byte)(mciis.ReadBits(bitsPerFlag) & 3);
-                            }
-                            break;
-                        default:
-                            LOG.LogError("bad flag {Flag}, aborting", (sbyte)flag);
-                            eof = true;
-                            break;
-                    }
+                    triangle = ReadTriangle(flag, triangle, readVertex, readFlag);
                 } catch (EndOfStreamException) {
-                    eof = true;
+                    triangle = null;
+                }
+                if (triangle == null) {
+                    yield break;
+                }
+                yield return triangle;
+                try {
+                    flag = (byte)(mciis.ReadBits(bitsPerFlag) & 3);
+                } catch (EndOfStreamException) {
+                    yield break;
                 }
             }
         }
-        return list;
+    }
+
+    // Null if the flag does not allow another triangle.
+    static ShadedTriangle ReadTriangle(
+        byte flag,
+        ShadedTriangle previous,
+        Func<Vertex> readVertex,
+        Func<long> readFlag
+    ) {
+        switch (flag) {
+            case (byte)0:
+                var p0 = readVertex();
+                flag = (byte)(readFlag() & 3);
+                if (flag != 0) {
+                    LOG.LogError("bad triangle: {Flag}", (sbyte)flag);
+                }
+                var p1 = readVertex();
+                readFlag();
+                if (flag != 0) {
+                    LOG.LogError("bad triangle: {Flag}", (sbyte)flag);
+                }
+                var p2 = readVertex();
+                return new ShadedTriangle(
+                    new Point2D[] { p0.point, p1.point, p2.point },
+                    new float[][] { p0.color, p1.color, p2.color }
+                );
+            case (byte)1:
+            case (byte)2:
+                if (previous == null) {
+                    LOG.LogError("broken data stream: 0, aborting");
+                    return null;
+                }
+                var next = readVertex();
+                var shared = flag == 1 ? 1 : 0;
+                return new ShadedTriangle(
+                    new Point2D[] { previous.Corner[shared], previous.Corner[2], next.point },
+                    new float[][] { previous.Color[shared], previous.Color[2], next.color }
+                );
+            default:
+                LOG.LogError("bad flag {Flag}, aborting", (sbyte)flag);
+                return null;
+        }
     }
 }

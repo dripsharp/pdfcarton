@@ -32,10 +32,10 @@ public class PDShadingType5 : PDTriangleBasedShadingType {
         return new Type5ShadingPaint(this, matrix);
     }
 
-    internal override IList<ShadedTriangle> CollectTriangles(SKMatrix xform, Matrix matrix) {
+    internal override IEnumerable<ShadedTriangle> ReadTriangles(SKMatrix xform, Matrix matrix) {
         var dict = COSObject;
         if (dict is not COSStream) {
-            return Array.Empty<ShadedTriangle>();
+            yield break;
         }
         var rangeX = GetDecodeForParameter(0);
         var rangeY = GetDecodeForParameter(1);
@@ -44,7 +44,7 @@ public class PDShadingType5 : PDTriangleBasedShadingType {
             || JavaCompat.CompareFloat(rangeX.Min, rangeX.Max) == 0
             || JavaCompat.CompareFloat(rangeY.Min, rangeY.Max) == 0
         ) {
-            return Array.Empty<ShadedTriangle>();
+            yield break;
         }
         var numPerRow = VerticesPerRow;
         var colRange = new PDRange[NumberOfColorComponents];
@@ -54,75 +54,47 @@ public class PDShadingType5 : PDTriangleBasedShadingType {
                 throw new IOException("Range missing in shading /Decode entry");
             }
         }
-        IList<Vertex> vlist = new List<Vertex>();
         var maxSrcCoord = JavaCompat.NumberLongValue(Math.Pow(2, BitsPerCoordinate)) - 1;
         var maxSrcColor = JavaCompat.NumberLongValue(Math.Pow(2, BitsPerComponent)) - 1;
         using (Stream imageStream = ((COSStream)dict).CreateInputStream())
         using (var mciis = new ImageInputStream(imageStream)) {
-            bool eof = false;
-            while (!eof) {
-                PageBudget.Check();
-                Vertex p;
-                try {
-                    p = ReadVertex(
-                        mciis,
-                        maxSrcCoord,
-                        maxSrcColor,
-                        rangeX,
-                        rangeY,
-                        colRange,
-                        matrix,
-                        xform
-                    );
-                    vlist.Add(p);
-                } catch (EndOfStreamException) {
-                    eof = true;
+            // Two rows can be the whole stream, so not even those are kept. Each vertex starts
+            // on a byte, so its place is known.
+            var vertexBytes = VertexBytes;
+            var rowNum = numPerRow < 2 ? 0 : mciis.Bytes.Length / vertexBytes / numPerRow;
+            for (long i = 0; i < rowNum - 1; i++) {
+                var vertex1 = VertexAt(i * numPerRow);
+                var vertex3 = VertexAt((i + 1) * numPerRow);
+                for (int j = 1; j < numPerRow; j++) {
+                    PageBudget.Check();
+                    var vertex2 = VertexAt(i * numPerRow + j);
+                    var vertex4 = VertexAt((i + 1) * numPerRow + j);
+                    yield return Triangle(vertex1, vertex2, vertex3);
+                    yield return Triangle(vertex2, vertex3, vertex4);
+                    vertex1 = vertex2;
+                    vertex3 = vertex4;
                 }
             }
-        }
-        var rowNum = JavaCompat.IntegralDivide(vlist.Count, numPerRow);
-        if (rowNum < 2) {
-            return Array.Empty<ShadedTriangle>();
-        }
-        var latticeArray = JavaCompat.NewJaggedArray<Vertex>(rowNum, numPerRow);
-        for (int i = 0; i < rowNum; i++) {
-            for (int j = 0; j < numPerRow; j++) {
-                latticeArray[i][j] = vlist[i * numPerRow + j];
+
+            Vertex VertexAt(long index) {
+                mciis.Seek(index * vertexBytes);
+                return ReadVertex(
+                    mciis,
+                    maxSrcCoord,
+                    maxSrcColor,
+                    rangeX,
+                    rangeY,
+                    colRange,
+                    matrix,
+                    xform
+                );
             }
         }
-        return CreateShadedTriangleList(rowNum, numPerRow, latticeArray);
     }
 
-    IList<ShadedTriangle> CreateShadedTriangleList(
-        int rowNum,
-        int numPerRow,
-        Vertex[][] latticeArray
-    ) {
-        var ps = new Point2D[3];
-        var cs = new float[3][];
-        IList<ShadedTriangle> list = new List<ShadedTriangle>((rowNum - 1) * (numPerRow - 1));
-        for (int i = 0; i < rowNum - 1; i++) {
-            for (int j = 0; j < numPerRow - 1; j++) {
-                var vertex1 = latticeArray[i][j];
-                var vertex2 = latticeArray[i][j + 1];
-                var vertex3 = latticeArray[i + 1][j];
-                var vertex4 = latticeArray[i + 1][j + 1];
-                ps[0] = vertex1.point;
-                ps[1] = vertex2.point;
-                ps[2] = vertex3.point;
-                cs[0] = vertex1.color;
-                cs[1] = vertex2.color;
-                cs[2] = vertex3.color;
-                list.Add(new ShadedTriangle(ps, cs));
-                ps[0] = vertex2.point;
-                ps[1] = vertex3.point;
-                ps[2] = vertex4.point;
-                cs[0] = vertex2.color;
-                cs[1] = vertex3.color;
-                cs[2] = vertex4.color;
-                list.Add(new ShadedTriangle(ps, cs));
-            }
-        }
-        return list;
-    }
+    static ShadedTriangle Triangle(Vertex a, Vertex b, Vertex c) =>
+        new ShadedTriangle(
+            new Point2D[] { a.point, b.point, c.point },
+            new float[][] { a.color, b.color, c.color }
+        );
 }
