@@ -214,6 +214,12 @@ public sealed class PreflightValidateTests : IDisposable {
     [InlineData("/ColorSpace<</DefaultGray 4 0 R/C 4 0 R>>", "[/CalGray<</WhitePoint[1 1 1]>>]")]
     [InlineData("/ColorSpace<</C[/Indexed 4 0 R 1<0001>]/D[/Pattern 4 0 R]>>", "/DeviceGray")]
     [InlineData("/ColorSpace<</C[/Indexed 4 0 R 1<0001>]/D 4 0 R/E 4 0 R>>", "/DeviceGray")]
+    // This name is always the Pattern color space, never the one that the resources give it.
+    [InlineData("/ColorSpace<</Pattern/Pattern>>", "null")]
+    [InlineData("/ColorSpace<</Pattern[/Pattern]/C/Pattern>>", "null")]
+    [InlineData("/ColorSpace<</Pattern 4 0 R/DefaultRGB/Pattern/C/DeviceRGB>>", "/Pattern")]
+    [InlineData("/ColorSpace<</DefaultRGB 4 0 R/C/DeviceRGB>>", "<</ColorSpace/DeviceRGB>>")]
+    [InlineData("/ColorSpace<</DefaultRGB 4 0 R/C/DeviceRGB>>", "<</ColorSpace[/DeviceRGB]>>")]
     public void OrdinaryColorSpacesAreNotNestedTooDeeply(string resources, string shared) {
         var result = Validate(Write(Pdf("", $"/Resources<<{resources}>>", shared)));
 

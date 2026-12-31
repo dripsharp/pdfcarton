@@ -113,6 +113,10 @@ sealed class ColorSpaceNesting {
     }
 
     static COSBase? Named(COSName name, PDResources resources) {
+        if (name.Equals(COSName.Pattern)) {
+            // Always the Pattern color space itself, whatever the resources have with that name.
+            return null;
+        }
         var colorSpaces = resources.COSObject.GetCOSDictionary(COSName.Colorspace);
         if (!IsDevice(name)) {
             return colorSpaces?.GetItem(name);
@@ -125,7 +129,12 @@ sealed class ColorSpaceNesting {
                     ? COSName.DefaultRgb
                     : COSName.DefaultCmyk
         );
-        var kind = found is COSArray { Count: > 0 } array ? array.GetObject(0) : found;
+        var inside = found;
+        // The limit is for those that are inside themselves.
+        for (var i = 0; i < Nesting.Limit && inside is COSDictionary dictionary; i++) {
+            inside = dictionary.GetDictionaryObject(COSName.Colorspace);
+        }
+        var kind = inside is COSArray { Count: > 0 } array ? array.GetObject(0) : inside;
         return IsDevice(kind) ? null : found;
     }
 
